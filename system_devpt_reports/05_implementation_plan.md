@@ -16,6 +16,7 @@
 | W5 cognition | ✅ KRN-02/04/05/06/07; ⬜ KRN-03 (needs eval corpus) | it. 7 |
 | W6 twin/sim | ✅ TWN-01, SIM-01, SIM-02 | it. 8–9 |
 | W7 G1 last mile | ✅ approval UI + magic-link portal + ledger payment; 🟡 REV-06 send, OPS-01 off-machine | it. 9 |
+| W8 frontend | ✅ FE-01…05: city-twin viewer + read-only `/api/twin/*`; findings de-duplicated to newest active row | it. 16; `system_devpt_reports/frontend/` |
 | Remaining before G1 | real send transport (REV-06), off-machine backups (OPS-01), escrow decision (FIN-02, no-escrow path ready) — full list in §5 | `03` |
 
 Runners: PIE `conda run -n myenv python -m unittest tests.<name>`; FireFlow `cd backend && bun test`.
@@ -97,7 +98,7 @@ Order is gate-first: **safety and proof before revenue, revenue before breadth.*
 | W3.4 ✅ | `modules/economy/assembly.py`: XLSX/CSV + methodology note + confidence columns | one artifact reproducible from a template run |
 | W3.5 *(FF)* | real `send` transport (SMTP/API) behind `approval_gate` + domain SPF/DKIM/DMARC + STOP footer + bounce handling | dry-run default; one approved send recorded with provider id |
 | W3.7 ✅ | `delivery.assign_executors` / `capacity_plan` / `cost_per_verified_record` + `scripts/capacity.py` (REV-03) | 100 records → 1 agent-day, QC 0.5 h, cost/record 12.5, floor 13.89 |
-| W3.6 ✅ (logic) | `modules/economy/approvals.py` + `scripts/approvals.py`; UI not built — the only frontend work permitted | money + external contact stay manual |
+| W3.6 ✅ | `modules/economy/approvals.py` + `scripts/approvals.py` + `/approvals.html` page; money + external contact stay manual |
 
 **Parallel, operational (no code):** 20 qualified prospects/day → 5 approved offers/day → 1 paid pilot. Metric: `time_to_first_revenue`. No new module until gate **G1**.
 
@@ -139,7 +140,7 @@ Every closed ID must produce, in `04_iteration_log.md`: ID · file+symbol · tes
 
 No new social/UI surface, no marketplace launch, no compute/data marketplace productisation, no industrial flywheel, no moonshot ladder, no `eco_sim` build, no second persistence path, no second "brain" in FireFlow.
 
-## 5. Remaining work (open at iteration 15)
+## 5. Remaining work (open at iteration 16)
 
 ### Blocks G1 (first paid pilot)
 | ID | State | What is missing | Unblocked by |
@@ -152,7 +153,7 @@ No new social/UI surface, no marketplace launch, no compute/data marketplace pro
 ### Quality / evidence (not G1 blockers)
 | ID | State | What is missing |
 |---|---|---|
-| TWN-01 | ✅ 7/20 observed | 3 cited rows: Kanpur `road_km`, `power_supply_hours`; Delhi `power_supply_hours` (candidates in `data/twins/series/manifest.json`) |
+| TWN-01 | ✅ 7/20 observed | 3 cited rows: Kanpur `road_km`, `power_supply_hours`; Delhi `power_supply_hours`. Checked 2026-11-06: no comparable city-level source; rejected candidates + URLs are in `data/twins/series/manifest.json`, rows stay missing |
 | SIM-03 | 🟡 Phases A–E done | One lever promoted (Kanpur power capex); Delhi levers are noise after the dividend fix; Kanpur transport fails seed shift |
 | KRN-03 | ⬜ | Gate false-negative rate needs the adversarial eval corpus |
 | C3 OOS forecast | 🟡 | Held-out historical indicators reproduced within tolerance (baseline pop err 0.036 at cap 400) |

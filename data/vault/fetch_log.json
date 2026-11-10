@@ -1,0 +1,126 @@
+{
+ "conflicts": [
+  {
+   "city_id": "delhi_ua",
+   "delta": -440169.0,
+   "field": "population",
+   "h02_city_id": "city_delhi",
+   "h02_value": 16790000,
+   "note": "Census 2011 UA total vs H02 city-series population; different definitions, both kept. H02 records were not modified.",
+   "ua_value": 16349831
+  },
+  {
+   "city_id": "kanpur_ua",
+   "delta": 150496.0,
+   "field": "population",
+   "h02_city_id": "city_kanpur",
+   "h02_value": 2770000,
+   "note": "Census 2011 UA total vs H02 city-series population; different definitions, both kept. H02 records were not modified.",
+   "ua_value": 2920496
+  }
+ ],
+ "entries": [
+  {
+   "attempts": 6,
+   "bytes": 2031740,
+   "first_seen": "2026-11-10",
+   "format": "xlsx",
+   "http_status": 200,
+   "last_checked": "2026-11-10T07:26:13.682020+00:00",
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/census_ua_pca/2026-11-10/PCA11-UA-0000.xlsx",
+   "retrieved_at": "2026-11-10",
+   "sha256": "c38d96e0d1bd027ab141cd13a14d45f6410e72d90fbff8880941c62afce04c72",
+   "source_id": "census_ua_pca",
+   "status": "ok",
+   "transport": "urllib",
+   "url": "https://censusindia.gov.in/nada/index.php/catalog/45261/download/48987/PCA11-UA-0000.xlsx"
+  },
+  {
+   "attempts": 6,
+   "bytes": 2235660,
+   "first_seen": "2026-11-10",
+   "format": "xlsx",
+   "http_status": 200,
+   "last_checked": "2026-11-10T07:26:13.685524+00:00",
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/census_a01/2026-11-10/A-1_NO_OF_VILLAGES_TOWNS_HOUSEHOLDS_POPULATION_AND_AREA.xlsx",
+   "retrieved_at": "2026-11-10",
+   "sha256": "6b649697ed5993da834b674173dab68e1ef9abb97e234155a80884c2fa4584f5",
+   "source_id": "census_a01",
+   "status": "ok",
+   "transport": "urllib",
+   "url": "https://censusindia.gov.in/nada/index.php/catalog/42526/download/46152/A-1_NO_OF_VILLAGES_TOWNS_HOUSEHOLDS_POPULATION_AND_AREA.xlsx"
+  },
+  {
+   "attempts": 5,
+   "bytes": 83903,
+   "first_seen": "2026-11-10",
+   "format": "html",
+   "http_status": 200,
+   "last_checked": "2026-11-10T07:26:13.686163+00:00",
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/rbi_nsdp_table19/2026-11-10/rbi_table19.html",
+   "retrieved_at": "2026-11-10",
+   "sha256": "2f461115abf2c921d2cbf8e48aede9400426469c4f5fae1a89c96b413f273402",
+   "source_id": "rbi_nsdp_table19",
+   "status": "ok",
+   "transport": "urllib",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23468"
+  },
+  {
+   "attempts": 1,
+   "bytes": 82338,
+   "error": "new bytes differ; manifest snapshot kept",
+   "first_seen": "2026-11-10",
+   "format": "html",
+   "http_status": 200,
+   "last_checked": "2026-11-10T07:20:48.371755+00:00",
+   "observed_sha256": "80990e2cffacacd11f66043477e2dc8721774944da9f62754d1cd623ce60d79d",
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/rbi_nsdp_table19/2026-11-10/rbi_table19.html",
+   "retrieved_at": "2026-11-10",
+   "sha256": "2f461115abf2c921d2cbf8e48aede9400426469c4f5fae1a89c96b413f273402",
+   "source_id": "rbi_nsdp_table19",
+   "status": "changed",
+   "transport": "urllib",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23468"
+  },
+  {
+   "attempts": 1,
+   "error": "station feeds need aggregation; no verified city-UA table in H05 (H11)",
+   "first_seen": "2026-11-10T07:26:13.675861+00:00",
+   "format": "unknown",
+   "last_checked": "2026-11-10T07:26:13.675877+00:00",
+   "path": null,
+   "retrieved_at": "2026-11-10T07:26:13.675861+00:00",
+   "sha256": null,
+   "source_id": "cpcb_air_quality",
+   "status": "skipped",
+   "url": "https://cpcb.gov.in/"
+  },
+  {
+   "attempts": 1,
+   "error": "factory-level ASI has no UA join in this seed (H11)",
+   "first_seen": "2026-11-10T07:26:13.676208+00:00",
+   "format": "unknown",
+   "last_checked": "2026-11-10T07:26:13.676213+00:00",
+   "path": null,
+   "retrieved_at": "2026-11-10T07:26:13.676208+00:00",
+   "sha256": null,
+   "source_id": "asi_industrial",
+   "status": "skipped",
+   "url": "https://mospi.gov.in/"
+  },
+  {
+   "attempts": 1,
+   "error": "no verified machine-readable city index table at fetch time (H11)",
+   "first_seen": "2026-11-10T07:26:13.678589+00:00",
+   "format": "unknown",
+   "last_checked": "2026-11-10T07:26:13.678597+00:00",
+   "path": null,
+   "retrieved_at": "2026-11-10T07:26:13.678589+00:00",
+   "sha256": null,
+   "source_id": "mohua_indices",
+   "status": "skipped",
+   "url": "https://mohua.gov.in/"
+  }
+ ],
+ "updated_at": "2026-11-10T07:26:13.686227+00:00"
+}

@@ -1,0 +1,214 @@
+{
+ "ambiguous_cities": [
+  "chennai_ua"
+ ],
+ "ambiguous_ratio": 0.9,
+ "centroids": [
+  [
+   -0.5723,
+   -0.2574,
+   -0.5816
+  ],
+  [
+   1.4444,
+   0.0828,
+   1.6993
+  ],
+  [
+   1.2266,
+   1.1184,
+   1.015
+  ]
+ ],
+ "cities": {
+  "ahmadabad_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 1.2873,
+   "features_imputed": [],
+   "margin": 0.373,
+   "second_distance": 2.0532,
+   "tier": "tier_3"
+  },
+  "bhopal_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 0.7249,
+   "features_imputed": [],
+   "margin": 0.7905,
+   "second_distance": 3.4598,
+   "tier": "tier_3"
+  },
+  "bruhat_bangalore_ua": {
+   "ambiguous": false,
+   "cluster": 2,
+   "distance": 0.6172,
+   "features_imputed": [],
+   "margin": 0.6131,
+   "second_distance": 1.5954,
+   "tier": "tier_2"
+  },
+  "chennai_ua": {
+   "ambiguous": true,
+   "cluster": 2,
+   "distance": 0.9543,
+   "features_imputed": [],
+   "margin": 0.0082,
+   "second_distance": 0.9622,
+   "tier": "tier_2"
+  },
+  "coimbatore_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 1.2303,
+   "features_imputed": [],
+   "margin": 0.5705,
+   "second_distance": 2.8646,
+   "tier": "tier_3"
+  },
+  "delhi_ua": {
+   "ambiguous": false,
+   "cluster": 2,
+   "distance": 0.7589,
+   "features_imputed": [],
+   "margin": 0.5731,
+   "second_distance": 1.7779,
+   "tier": "tier_2"
+  },
+  "ghaziabad_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 1.5394,
+   "features_imputed": [],
+   "margin": 0.4778,
+   "second_distance": 2.9479,
+   "tier": "tier_3"
+  },
+  "greater_mumbai_ua": {
+   "ambiguous": false,
+   "cluster": 1,
+   "distance": 0.7102,
+   "features_imputed": [],
+   "margin": 0.3564,
+   "second_distance": 1.1034,
+   "tier": "tier_1"
+  },
+  "hyderabad_ua": {
+   "ambiguous": false,
+   "cluster": 1,
+   "distance": 0.6876,
+   "features_imputed": [],
+   "margin": 0.3723,
+   "second_distance": 1.0955,
+   "tier": "tier_1"
+  },
+  "indore_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 0.6272,
+   "features_imputed": [],
+   "margin": 0.8128,
+   "second_distance": 3.3497,
+   "tier": "tier_3"
+  },
+  "kanpur_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 1.188,
+   "features_imputed": [],
+   "margin": 0.6287,
+   "second_distance": 3.1999,
+   "tier": "tier_3"
+  },
+  "kochi_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 0.8959,
+   "features_imputed": [],
+   "margin": 0.671,
+   "second_distance": 2.7234,
+   "tier": "tier_3"
+  },
+  "kolkata_ua": {
+   "ambiguous": false,
+   "cluster": 1,
+   "distance": 0.7469,
+   "features_imputed": [],
+   "margin": 0.6209,
+   "second_distance": 1.9703,
+   "tier": "tier_1"
+  },
+  "kozhikode_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 0.9257,
+   "features_imputed": [],
+   "margin": 0.6542,
+   "second_distance": 2.6769,
+   "tier": "tier_3"
+  },
+  "lucknow_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 1.2295,
+   "features_imputed": [],
+   "margin": 0.6026,
+   "second_distance": 3.0938,
+   "tier": "tier_3"
+  },
+  "nagpur_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 1.0886,
+   "features_imputed": [],
+   "margin": 0.6385,
+   "second_distance": 3.0115,
+   "tier": "tier_3"
+  },
+  "patna_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 2.0938,
+   "features_imputed": [],
+   "margin": 0.4568,
+   "second_distance": 3.8544,
+   "tier": "tier_3"
+  },
+  "pune_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 1.2763,
+   "features_imputed": [],
+   "margin": 0.4592,
+   "second_distance": 2.3598,
+   "tier": "tier_3"
+  },
+  "surat_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 0.931,
+   "features_imputed": [],
+   "margin": 0.531,
+   "second_distance": 1.9851,
+   "tier": "tier_3"
+  },
+  "thrissur_ua": {
+   "ambiguous": false,
+   "cluster": 0,
+   "distance": 0.9705,
+   "features_imputed": [],
+   "margin": 0.6625,
+   "second_distance": 2.8752,
+   "tier": "tier_3"
+  }
+ },
+ "features": [
+  "population",
+  "nsdp_per_capita",
+  "density"
+ ],
+ "k": 3,
+ "method": "seeded k-means++ on standardised log features",
+ "seed": 0,
+ "version": "tier-rule-v1"
+}

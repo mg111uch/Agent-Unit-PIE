@@ -1,0 +1,108 @@
+{
+ "created_at": "2026-11-08T06:55:23.784867+00:00",
+ "roots": {
+  "observations": "observations",
+  "raw": "raw"
+ },
+ "schema": "observation/v1",
+ "sources": [
+  {
+   "geography_level": "city",
+   "kind": "collected_series",
+   "license": "per-row (kept on observations)",
+   "notes": "TWN-01 collected series for delhi; read-only input.",
+   "raw_path": "raw/twins_series_delhi/2026-11-06/delhi.json",
+   "retrieval_date": "2026-11-06",
+   "sha256": "35ca175efafee04bd77710ecc895a862da6802f3fca296624c0d98004e1e6aaa",
+   "source_id": "twins_series_delhi",
+   "units": "mixed (per-row, see observations)",
+   "url": null
+  },
+  {
+   "geography_level": "city",
+   "kind": "gap_manifest",
+   "license": "internal",
+   "notes": "Documented gaps and rejected candidates; no values used.",
+   "raw_path": "raw/twins_series_manifest/2026-11-06/manifest.json",
+   "retrieval_date": "2026-11-06",
+   "sha256": "c81276b6e61400775652922200fa8ba009fd726682c7822b0b8e7ed7f56bef82",
+   "source_id": "twins_series_manifest",
+   "units": "n/a",
+   "url": null
+  },
+  {
+   "geography_level": "city",
+   "kind": "code_snapshot",
+   "license": "internal",
+   "notes": "Frozen shaped adapters; placeholders stay placeholders.",
+   "raw_path": "raw/city_adapters/2026-11-06/city_adapters.py",
+   "retrieval_date": "2026-11-06",
+   "sha256": "e3e2293f7d6c70ce282dc10a0a17c9e07d4e7e14f8b36a3245321edd08980c12",
+   "source_id": "city_adapters",
+   "units": "mixed",
+   "url": null
+  },
+  {
+   "geography_level": "city",
+   "kind": "collected_series",
+   "license": "per-row (kept on observations)",
+   "notes": "TWN-01 collected series for kanpur; read-only input.",
+   "raw_path": "raw/twins_series_kanpur/2026-11-06/kanpur.json",
+   "retrieval_date": "2026-11-06",
+   "sha256": "80b948b8422f56c67251185ee588b49b0b1e55877455ac0ac5580c9308928434",
+   "source_id": "twins_series_kanpur",
+   "units": "mixed (per-row, see observations)",
+   "url": null
+  },
+  {
+   "geography_level": "city",
+   "kind": "dataset",
+   "license": "Census of India 2011, Government of India (open government data)",
+   "notes": "Primary Census Abstract, Table PCA11-UA-00, urban agglomerations.",
+   "raw_path": "raw/census_ua_pca/2026-11-10/PCA11-UA-0000.xlsx",
+   "retrieval_date": "2026-11-10",
+   "sha256": "c38d96e0d1bd027ab141cd13a14d45f6410e72d90fbff8880941c62afce04c72",
+   "source_id": "census_ua_pca",
+   "units": "people / households",
+   "url": "https://censusindia.gov.in/nada/index.php/catalog/45261/download/48987/PCA11-UA-0000.xlsx"
+  },
+  {
+   "geography_level": "district",
+   "kind": "dataset",
+   "license": "Census of India 2011, Government of India (open government data)",
+   "notes": "A-01 national table: villages, towns, households, population, area.",
+   "raw_path": "raw/census_a01/2026-11-10/A-1_NO_OF_VILLAGES_TOWNS_HOUSEHOLDS_POPULATION_AND_AREA.xlsx",
+   "retrieval_date": "2026-11-10",
+   "sha256": "6b649697ed5993da834b674173dab68e1ef9abb97e234155a80884c2fa4584f5",
+   "source_id": "census_a01",
+   "units": "people; km2; people/km2",
+   "url": "https://censusindia.gov.in/nada/index.php/catalog/42526/download/46152/A-1_NO_OF_VILLAGES_TOWNS_HOUSEHOLDS_POPULATION_AND_AREA.xlsx"
+  },
+  {
+   "geography_level": "state",
+   "kind": "dataset",
+   "license": "Reserve Bank of India, Handbook of Statistics on Indian States",
+   "notes": "Table 19: Per Capita Net State Domestic Product (current prices).",
+   "raw_path": "raw/rbi_nsdp_table19/2026-11-10/rbi_table19.html",
+   "retrieval_date": "2026-11-10",
+   "sha256": "2f461115abf2c921d2cbf8e48aede9400426469c4f5fae1a89c96b413f273402",
+   "source_id": "rbi_nsdp_table19",
+   "units": "INR per person per year",
+   "url": "https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23468"
+  },
+  {
+   "geography_level": "city",
+   "kind": "method",
+   "license": "internal method",
+   "notes": "H06 tier-pooled imputation configuration.",
+   "raw_path": "raw/impute-pooled-v1/2026-11-10/impute_config.json",
+   "retrieval_date": "2026-11-10",
+   "sha256": "434ec4db503782732ba0f5d5c6728bb079acb34816fad85d9ab314fe623cf593",
+   "source_id": "impute-pooled-v1",
+   "units": "mixed",
+   "url": null
+  }
+ ],
+ "updated_at": "2026-11-10T07:48:21.563728+00:00",
+ "version": "v0.1.0"
+}

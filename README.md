@@ -14,17 +14,25 @@
 
 ---
 
+## Research engine (TWN + SIM + SMDE)
+
+Docs index: `system_devpt_reports/sim_twn/README.md` · live plan:
+`system_devpt_reports/sim_twn/PLAN_STATE.md` ·
+shared types: `codebase/modules/common/README.md`.
+
+---
+
 ## ⚙️ Setup to Get Started
 
 ### Install dependencies
 ```bash
-pip install google-genai python-dotenv
+conda activate <_my_envt_>
+python -m pip install -r requirements.txt
 ```
 
 ### Run Agent
 ```bash
 cd /path/to/Agentic_Unit_PIE
-conda activate myenv
 AGENT_SKIP_AUTH=true python codebase/server.py
 ```
 

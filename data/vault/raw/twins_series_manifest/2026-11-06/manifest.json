@@ -1,0 +1,42 @@
+{"note": "Remaining TWN-01 gaps. Do not fill these with estimates; collect a cited value or leave them missing. Each entry records what was checked so the next pass does not repeat it.",
+ "checked": "2026-11-06",
+ "cities": {
+  "kanpur": {
+   "road_km": {"candidate": "KMC / UP PWD annual report road length for Kanpur Nagar",
+               "why_hard": "city-level road length is not published in one open table; district road statistics aggregate rural roads",
+               "checked": [
+                 {"source": "Kanpur Metro DPR 2017 (RITES 2015 inventory)", "value": 624.3,
+                  "url": "https://upmrcl-media.s3.ap-south-1.amazonaws.com/media/documents/Kanpur_DPR_December_2017.pdf",
+                  "verdict": "rejected — surveyed major-road network by right-of-way only; excludes colony/lane roads, so it is not comparable to Delhi's 18,594 km all-roads total"},
+                 {"source": "Census District Handbook, Kanpur Nagar (2001)", "value": 3446,
+                  "url": "https://censusindia.gov.in/nada/index.php/catalog/43954",
+                  "verdict": "rejected — district total including rural roads, 2000-01"},
+                 {"source": "KMC GIS presentation", "value": 2500,
+                  "url": "http://kmc.up.nic.in/PDF_Files/others/GIS%20Presentation%20for%20Amsterdom%20.pdf",
+                  "verdict": "rejected — land-use line 'Roads and Railways 2500 Km', ambiguous scope, undated"}
+               ]},
+   "power_supply_hours": {"candidate": "UPPCL 'Average Supply Hours at Division' (KESCO divisions)",
+                          "why_hard": "outage hours are reported per feeder, not as one city average",
+                          "checked": [
+                            {"source": "UPPCL Average Supply Hours at Division", "url": "https://feeder.myxenius.com/getAvrghrssuply.php",
+                             "verdict": "unavailable — dynamic endpoint unreachable from this host; no static table published"},
+                            {"source": "UPPCL press statement (2026)", "url": "https://timesofindia.indiatimes.com/city/lucknow/pcl-chief-pushes-for-uninterrupted-power-supply-amid-heatwave/articleshow/131285470.cms",
+                             "verdict": "rejected — state-level target (18 h rural / 24 h urban), not a Kanpur measurement"}
+                          ]}
+  },
+  "delhi": {
+   "power_supply_hours": {"candidate": "DERC performance report / BSES-Tata outage data",
+                          "why_hard": "three discoms with different feeder reliability; no single city series",
+                          "checked": [
+                            {"source": "CEEW IRES 2020 (Delhi households)", "value": ">23",
+                             "url": "https://www.ceew.in/sites/default/files/CEEW-State-of-electricity-access-Executive-Summary-1.pdf",
+                             "verdict": "rejected — reported as '>23 h/day', a bound not a value; household survey, 2020"},
+                            {"source": "DERC / DISCOM monthly performance reports", "url": "https://www.derc.gov.in/sites/default/files/Final_DERC_Aug24.pdf",
+                             "verdict": "rejected — feeder-wise outages and standards-of-performance cases, no city average supply hours"},
+                            {"source": "The Leap Journal, Delhi outages 2024-25", "url": "https://blog.theleapjournal.org/2025/12/an-analysis-of-electricity-outages-in.html",
+                             "verdict": "rejected — zone-wise outage days/intensity; deriving supply hours would be an estimate"}
+                          ]}
+  }
+ },
+ "next": "Re-run scripts/twin_coverage.py after adding rows; it prints remaining missing fields. Do not add a row from the 'checked' lists without a scope field (see TWN-01 in 03_loopholes_and_suggestions.md)."
+}

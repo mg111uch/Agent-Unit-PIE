@@ -37,6 +37,7 @@ All files now live flat in `system_devpt_reports/`; module docs keep their own d
 | `populaDyn_simu/README.md` | 1 | General civilization simulator, policy stack, epoch engine | Simulation/policy questions |
 | `digital_twins/README.md` | 1 | City twins (Kanpur, Delhi), provenance, calibration, contrast lab | City/twin questions |
 | `economy/README.md` | 1 | Opportunity engine, revenue loop, job module, PIE-side economic code | Revenue/jobs questions |
+| `frontend/README.md` | 1 | Combined economy/twin/simulation viewer: page map, read-only API contracts | Frontend questions |
 | `debate_argu/README.md` | 1 | ArguGod debate/belief engine | Debate/belief questions |
 | `fireflow_app/README.md` | 1 | FireFlow app from PIE's perspective: features, endpoints, state machines, human gates | App questions |
 | `codebase_atlas/README.md`, `stock_analyser/README.md`, `virtual_silicon/README.md` | 1 | Codebase atlas, stock research precedent, silicon/simulator module | When those modules are in scope |

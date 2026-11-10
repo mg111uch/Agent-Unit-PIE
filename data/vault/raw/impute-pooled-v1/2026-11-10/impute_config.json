@@ -1,0 +1,17 @@
+{
+ "eligible_scales": [
+  "pop",
+  "income",
+  "area"
+ ],
+ "features": [
+  "population",
+  "nsdp_per_capita",
+  "area_km2"
+ ],
+ "lambda": 1.0,
+ "max_mape": 0.5,
+ "min_coverage": 0.7,
+ "min_donors": 5,
+ "version": "impute-pooled-v1"
+}

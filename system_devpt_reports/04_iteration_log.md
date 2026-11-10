@@ -672,3 +672,55 @@ Delhi's earlier +12…+35% did not survive the dividend fix: its levers are now 
 - Delhi levers: effects are ~1% after the dividend fix — check whether `profit_share` still reaches Delhi workers or whether Delhi firms are cash-constrained.
 - Kanpur transport: fails only the seed-shift attack at 2k; report seed-level spread before retesting.
 - TWN-01 gaps and G1 blockers unchanged.
+
+## Iteration 16 — 2026-11-06 (frontend)
+
+**Goal:** one internal page combining economy, digital twin and simulation.
+**Outcome:** ✅ City-twin viewer shipped inside the existing vanilla HTML/JS app, backed by a read-only API; new `frontend` report track created.
+
+### Changes
+| ID | File + symbol | What changed |
+|---|---|---|
+| FE-01 | `codebase/agent_core/server/twin_routes.py` | `/api/twin/calibration` (anchors, gaps, per-scale lever rows) and `/api/twin/findings`; missing files return `{ok:false}`, never zeros |
+| FE-02 | `codebase/frontend/twin.html`, `twin.js` | Calibration anchor table, lever verdict table, findings with claim badges |
+| FE-03 | `codebase/frontend/index.html` | `Twin` link in the header |
+| FE-04 | `twin_routes._findings` | Skip `metadata.status == "superseded"`; keep newest `updated_at` per city/lever (24 stale rows → 4 current) |
+| FE-05 | `system_devpt_reports/frontend/` | `README.md` (page map + API contract), `status.md`, `roadmap.md`; listed in `00_README_master.md` |
+
+### Verification
+- Smoke via `TestClient(agent_core.server.app)`: `/twin.html` 200, calibration 200 (2 cities, 4 levers), findings 200 (4 rows).
+- No frontend tests (project rule); no new dependencies.
+
+### Open at iteration end
+- Economy panel and compare view are roadmap, not shipped.
+- Findings still inherit gate quality: 1 `FALSIFICATION_PASSED`, 3 `HYPOTHESIS`.
+
+## Iteration 17 — 2026-11-06 (TWN-01 gap check)
+
+**Goal:** close the three remaining twin data gaps (Kanpur `road_km`, `power_supply_hours`; Delhi `power_supply_hours`).
+**Outcome:** ⚠️ No row added. Each gap now has a dated, evidenced rejection list instead of a vague "hard to find"; coverage is unchanged at Kanpur 3/10, Delhi 4/10.
+
+### What was checked
+| Field | Best candidate | Why not used |
+|---|---|---|
+| Kanpur `road_km` | Kanpur Metro DPR 2017, RITES 2015 inventory: 624.3 km | Major-road right-of-way network only; excludes colony/lane roads, not comparable to Delhi's 18,594 km all-roads total |
+| Kanpur `road_km` | Census District Handbook 2001: 3,446 km | District total including rural roads, 2000-01 |
+| Kanpur `road_km` | KMC GIS deck: "Roads and Railways 2500 Km" | Land-use line, ambiguous scope, undated |
+| Kanpur `power_supply_hours` | UPPCL "Average Supply Hours at Division" | Dynamic endpoint unreachable; no static table |
+| Delhi `power_supply_hours` | CEEW IRES 2020: `>23 h/day` | A bound, not a value; household survey |
+| Delhi `power_supply_hours` | DERC/DISCOM monthly reports, Leap 2024-25 | Feeder/zone outage tables; city average would be derived |
+
+### Changes
+| ID | File | What changed |
+|---|---|---|
+| TWN-01 | `data/twins/series/manifest.json` | Per-gap `checked` list with source, value, URL, verdict; `checked: 2026-11-06` |
+| TWN-01 | `03_loopholes_and_suggestions.md` | Register entry records the re-check and the `scope`-attribute prerequisite |
+| TWN-01 | `05_implementation_plan.md` | §5 row points at the manifest evidence |
+
+### Verification
+- `scripts/twin_coverage.py`: Kanpur 3 observed / 5 placeholder / 2 missing; Delhi 4 / 5 / 1 — unchanged, as intended.
+- Manifest parses as JSON.
+
+### Open at iteration end
+- To use a surveyed-network or state-proxy value at all, `city_state.field` needs a `scope` attribute so calibration skips non-comparable rows. Not built.
+- Coverage gain now depends on new fields with city-level sources (water MLD, CPCB PM2.5), not on these three.

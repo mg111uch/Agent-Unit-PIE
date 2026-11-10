@@ -1,0 +1,33 @@
+# Frontend — status
+
+**As of 2026-11-06.**
+
+## Shipped
+
+| Item | Where | Notes |
+|---|---|---|
+| City twin page | `codebase/frontend/twin.html`, `twin.js` | Calibrated anchors, lever verdict table, active findings with claim badges |
+| Read-only twin API | `codebase/agent_core/server/twin_routes.py` | `/api/twin/calibration`, `/api/twin/findings`; registered in `agent_core/server/__init__.py` |
+| Header entry point | `codebase/frontend/index.html` | `Twin` link beside the model menu |
+| Findings de-duplication | `twin_routes._findings` | Drops `superseded` rows, keeps newest per city/lever |
+
+## Verification (smoke)
+
+- `GET /twin.html` → 200; `GET /api/twin/calibration` → 200 (2 cities, 4 levers);
+  `GET /api/twin/findings` → 200 (4 rows, one per city/lever, `final2` claims).
+- Server smoke uses `fastapi.testclient.TestClient(agent_core.server.app)` with
+  `AGENT_SKIP_AUTH=true`; `codebase/server.py` prompts for the `.env.enc`
+  password, so it cannot be started non-interactively.
+
+## Not built
+
+- Economy panel (revenue, budget, jobs) and run-to-run compare view.
+- Any frontend tests — per project rules (smoke checks only).
+- Node build or component framework (OPS-05 still blocked: Node absent).
+
+## Known gaps
+
+- Claims shown are only as good as the gate: currently one lever
+  (`FALSIFICATION_PASSED`) and three `HYPOTHESIS`.
+- `data/twins/calibration/urban_fit.json` is a stale-derived artifact; it is
+  re-derived by `scripts/calibrate_urban.py --from-report ... --regrade`.

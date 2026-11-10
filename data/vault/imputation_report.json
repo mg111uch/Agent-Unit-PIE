@@ -1,0 +1,1330 @@
+{
+ "eligible_scales": [
+  "pop",
+  "income",
+  "area"
+ ],
+ "features": [
+  "population",
+  "nsdp_per_capita",
+  "area_km2"
+ ],
+ "fields": {
+  "age_structure": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "pop",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "air_quality_pm25": {
+   "reason": "registry scales_with=none",
+   "scales_with": "none",
+   "status": "ineligible"
+  },
+  "area_km2": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "area",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "births": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "pop",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "capital_stock_proxy": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "deaths": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "pop",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "density": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "area",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "education": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "employment_rate": {
+   "reason": "registry scales_with=none",
+   "scales_with": "none",
+   "status": "ineligible"
+  },
+  "energy_reliability": {
+   "reason": "governance scaling is not supported by population/income/area",
+   "scales_with": "governance",
+   "status": "ineligible"
+  },
+  "fertility_rate": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "pop",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "gdp_nsdp": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "health": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "household_size": {
+   "already_imputed": [
+    "city_delhi",
+    "city_kanpur"
+   ],
+   "donor_pool": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ],
+   "donors": 20,
+   "filled": [
+    {
+     "city_id": "city_delhi",
+     "interval": [
+      3.3821,
+      4.9049
+     ],
+     "tier": "tier_2",
+     "value": 4.1435,
+     "year": null
+    },
+    {
+     "city_id": "city_kanpur",
+     "interval": [
+      4.438,
+      5.8605
+     ],
+     "tier": "tier_3",
+     "value": 5.1493,
+     "year": null
+    }
+   ],
+   "loo": {
+    "coverage": 0.95,
+    "log_mae": 0.0678,
+    "mape": 0.0686,
+    "n": 20
+   },
+   "loo_by_tier": {
+    "tier_1": {
+     "mape": 0.072,
+     "n": 3
+    },
+    "tier_2": {
+     "mape": 0.1487,
+     "n": 3
+    },
+    "tier_3": {
+     "mape": 0.0507,
+     "n": 14
+    }
+   },
+   "method": "ridge tier effects, lambda=1.00",
+   "scales_with": "pop",
+   "status": "accepted",
+   "targets": [
+    "city_delhi",
+    "city_kanpur"
+   ]
+  },
+  "housing": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "industrial_capacity": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "industrial_units": {
+   "already_imputed": [],
+   "donors": 2,
+   "reason": "insufficient city-scope donors (2 < 5)",
+   "scales_with": "pop",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "leisure": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "literacy_rate": {
+   "already_imputed": [
+    "city_delhi",
+    "city_kanpur"
+   ],
+   "donor_pool": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ],
+   "donors": 20,
+   "filled": [
+    {
+     "city_id": "city_delhi",
+     "interval": [
+      71.3824,
+      88.3868
+     ],
+     "tier": "tier_2",
+     "value": 79.8846,
+     "year": null
+    },
+    {
+     "city_id": "city_kanpur",
+     "interval": [
+      66.1111,
+      81.9954
+     ],
+     "tier": "tier_3",
+     "value": 74.0532,
+     "year": null
+    }
+   ],
+   "loo": {
+    "coverage": 0.9,
+    "log_mae": 0.0414,
+    "mape": 0.0419,
+    "n": 20
+   },
+   "loo_by_tier": {
+    "tier_1": {
+     "mape": 0.0845,
+     "n": 3
+    },
+    "tier_2": {
+     "mape": 0.0384,
+     "n": 3
+    },
+    "tier_3": {
+     "mape": 0.0335,
+     "n": 14
+    }
+   },
+   "method": "ridge tier effects, lambda=1.00",
+   "scales_with": "income",
+   "status": "accepted",
+   "targets": [
+    "city_delhi",
+    "city_kanpur"
+   ]
+  },
+  "material_intensity": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "migration": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "pop",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "municipal_budget_cr": {
+   "already_imputed": [],
+   "donors": 2,
+   "reason": "insufficient city-scope donors (2 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "nsdp_per_capita": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "population": {
+   "already_imputed": [],
+   "donor_pool": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ],
+   "donors": 22,
+   "filled": [],
+   "loo": {
+    "coverage": 0.8636,
+    "log_mae": 0.2376,
+    "mape": 0.2187,
+    "n": 22
+   },
+   "loo_by_tier": {
+    "tier_1": {
+     "mape": 0.2685,
+     "n": 3
+    },
+    "tier_2": {
+     "mape": 0.2575,
+     "n": 4
+    },
+    "tier_3": {
+     "mape": 0.1983,
+     "n": 15
+    }
+   },
+   "method": "ridge tier effects, lambda=1.00",
+   "scales_with": "pop",
+   "status": "no_gap",
+   "targets": []
+  },
+  "power_supply_hours": {
+   "reason": "governance scaling is not supported by population/income/area",
+   "scales_with": "governance",
+   "status": "ineligible"
+  },
+  "road_km": {
+   "already_imputed": [],
+   "donors": 1,
+   "reason": "insufficient city-scope donors (1 < 5)",
+   "scales_with": "pop",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "safety": {
+   "reason": "governance scaling is not supported by population/income/area",
+   "scales_with": "governance",
+   "status": "ineligible"
+  },
+  "savings_rate": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "sc_share": {
+   "already_imputed": [
+    "city_delhi",
+    "city_kanpur"
+   ],
+   "donor_pool": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ],
+   "donors": 20,
+   "filled": [
+    {
+     "city_id": "city_delhi",
+     "interval": [
+      3.1234,
+      22.6962
+     ],
+     "tier": "tier_2",
+     "value": 12.9098,
+     "year": null
+    },
+    {
+     "city_id": "city_kanpur",
+     "interval": [
+      2.5304,
+      20.8139
+     ],
+     "tier": "tier_3",
+     "value": 11.6721,
+     "year": null
+    }
+   ],
+   "loo": {
+    "coverage": 0.9,
+    "log_mae": 0.3523,
+    "mape": 0.4954,
+    "n": 20
+   },
+   "loo_by_tier": {
+    "tier_1": {
+     "mape": 0.2348,
+     "n": 3
+    },
+    "tier_2": {
+     "mape": 0.377,
+     "n": 3
+    },
+    "tier_3": {
+     "mape": 0.5765,
+     "n": 14
+    }
+   },
+   "method": "ridge tier effects, lambda=1.00",
+   "scales_with": "pop",
+   "status": "accepted",
+   "targets": [
+    "city_delhi",
+    "city_kanpur"
+   ]
+  },
+  "sector_shares": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "sex_ratio": {
+   "already_imputed": [
+    "city_delhi",
+    "city_kanpur"
+   ],
+   "donor_pool": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ],
+   "donors": 20,
+   "filled": [
+    {
+     "city_id": "city_delhi",
+     "interval": [
+      762.9797,
+      1052.4012
+     ],
+     "tier": "tier_2",
+     "value": 907.6905,
+     "year": null
+    },
+    {
+     "city_id": "city_kanpur",
+     "interval": [
+      754.0057,
+      1024.3637
+     ],
+     "tier": "tier_3",
+     "value": 889.1847,
+     "year": null
+    }
+   ],
+   "loo": {
+    "coverage": 0.95,
+    "log_mae": 0.0537,
+    "mape": 0.0549,
+    "n": 20
+   },
+   "loo_by_tier": {
+    "tier_1": {
+     "mape": 0.0615,
+     "n": 3
+    },
+    "tier_2": {
+     "mape": 0.0397,
+     "n": 3
+    },
+    "tier_3": {
+     "mape": 0.0568,
+     "n": 14
+    }
+   },
+   "method": "ridge tier effects, lambda=1.00",
+   "scales_with": "pop",
+   "status": "accepted",
+   "targets": [
+    "city_delhi",
+    "city_kanpur"
+   ]
+  },
+  "social_ties_proxy": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "st_share": {
+   "already_imputed": [],
+   "donors": 20,
+   "loo": {
+    "coverage": 0.95,
+    "log_mae": 1.4146,
+    "mape": 8.1774,
+    "n": 20
+   },
+   "loo_by_tier": {
+    "tier_1": {
+     "mape": 0.4863,
+     "n": 3
+    },
+    "tier_2": {
+     "mape": 64.3173,
+     "n": 3
+    },
+    "tier_3": {
+     "mape": 4.2254,
+     "n": 14
+    }
+   },
+   "reason": "LOO threshold failed (MAPE > 50% or coverage < 70%)",
+   "scales_with": "pop",
+   "status": "rejected",
+   "targets": [
+    "city_delhi",
+    "city_kanpur"
+   ]
+  },
+  "status_role_proxy": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "income",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "usable_land": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "area",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "water_supply_mld": {
+   "already_imputed": [],
+   "donors": 0,
+   "reason": "insufficient city-scope donors (0 < 5)",
+   "scales_with": "pop",
+   "status": "rejected",
+   "targets": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "city_delhi",
+    "city_kanpur",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ]
+  },
+  "workforce_participation_rate": {
+   "already_imputed": [
+    "city_delhi",
+    "city_kanpur"
+   ],
+   "donor_pool": [
+    "ahmadabad_ua",
+    "bhopal_ua",
+    "bruhat_bangalore_ua",
+    "chennai_ua",
+    "coimbatore_ua",
+    "delhi_ua",
+    "ghaziabad_ua",
+    "greater_mumbai_ua",
+    "hyderabad_ua",
+    "indore_ua",
+    "kanpur_ua",
+    "kochi_ua",
+    "kolkata_ua",
+    "kozhikode_ua",
+    "lucknow_ua",
+    "nagpur_ua",
+    "patna_ua",
+    "pune_ua",
+    "surat_ua",
+    "thrissur_ua"
+   ],
+   "donors": 20,
+   "filled": [
+    {
+     "city_id": "city_delhi",
+     "interval": [
+      31.9486,
+      47.1592
+     ],
+     "tier": "tier_2",
+     "value": 39.5539,
+     "year": null
+    },
+    {
+     "city_id": "city_kanpur",
+     "interval": [
+      26.7643,
+      40.973
+     ],
+     "tier": "tier_3",
+     "value": 33.8686,
+     "year": null
+    }
+   ],
+   "loo": {
+    "coverage": 0.95,
+    "log_mae": 0.078,
+    "mape": 0.0803,
+    "n": 20
+   },
+   "loo_by_tier": {
+    "tier_1": {
+     "mape": 0.0323,
+     "n": 3
+    },
+    "tier_2": {
+     "mape": 0.1649,
+     "n": 3
+    },
+    "tier_3": {
+     "mape": 0.0725,
+     "n": 14
+    }
+   },
+   "method": "ridge tier effects, lambda=1.00",
+   "scales_with": "pop",
+   "status": "accepted",
+   "targets": [
+    "city_delhi",
+    "city_kanpur"
+   ]
+  }
+ },
+ "generated_at": "2026-11-10T07:49:12.971597+00:00",
+ "kanpur_backmap": {
+  "decision": "no value written; refusal recorded, not filled from memory",
+  "power_supply_hours": {
+   "delhi_value": null,
+   "kanpur_single_donor_scaled": null,
+   "pooled_tier": null,
+   "validation": "no observed Delhi or Kanpur power_supply_hours; nothing to scale and nothing to validate"
+  },
+  "road_km": {
+   "delhi_value": 18594.34,
+   "kanpur_single_donor_scaled": 3067.68,
+   "pooled_tier": null,
+   "validation": "no observed Kanpur road_km, so LOO cannot score a backmap; pooled field rejected for insufficient donors"
+  },
+  "status": "refused"
+ },
+ "lambda": 1.0,
+ "max_mape": 0.5,
+ "min_coverage": 0.7,
+ "min_donors": 5,
+ "universe": [
+  "ahmadabad_ua",
+  "bhopal_ua",
+  "bruhat_bangalore_ua",
+  "chennai_ua",
+  "city_delhi",
+  "city_kanpur",
+  "coimbatore_ua",
+  "delhi_ua",
+  "ghaziabad_ua",
+  "greater_mumbai_ua",
+  "hyderabad_ua",
+  "indore_ua",
+  "kanpur_ua",
+  "kochi_ua",
+  "kolkata_ua",
+  "kozhikode_ua",
+  "lucknow_ua",
+  "nagpur_ua",
+  "patna_ua",
+  "pune_ua",
+  "surat_ua",
+  "thrissur_ua"
+ ],
+ "version": "impute-pooled-v1",
+ "z": 1.96
+}

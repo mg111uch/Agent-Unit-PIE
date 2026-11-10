@@ -1,0 +1,645 @@
+{
+ "fields": {
+  "age_structure": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "demographic",
+   "scales_with": "pop",
+   "unit": "fraction per band",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "air_quality_pm25": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "welfare",
+   "scales_with": "none",
+   "unit": "ug/m3",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    2000
+   ]
+  },
+  "area_km2": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "space",
+   "scales_with": "area",
+   "unit": "km2",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1000000.0
+   ]
+  },
+  "births": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "demographic",
+   "scales_with": "pop",
+   "unit": "people/year",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    100000000.0
+   ]
+  },
+  "capital_stock_proxy": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "income",
+   "unit": "crore INR",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1000000000.0
+   ]
+  },
+  "deaths": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "demographic",
+   "scales_with": "pop",
+   "unit": "people/year",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    100000000.0
+   ]
+  },
+  "density": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "space",
+   "scales_with": "area",
+   "unit": "people/km2",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1000000.0
+   ]
+  },
+  "education": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "welfare",
+   "scales_with": "income",
+   "unit": "index 0-1",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "employment_rate": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "none",
+   "unit": "fraction",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "energy_reliability": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "governance",
+   "unit": "fraction",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "fertility_rate": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "demographic",
+   "scales_with": "pop",
+   "unit": "births per woman",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    12
+   ]
+  },
+  "gdp_nsdp": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "income",
+   "unit": "crore INR/year",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1000000000.0
+   ]
+  },
+  "health": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "welfare",
+   "scales_with": "income",
+   "unit": "index 0-1",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "household_size": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "demographic",
+   "scales_with": "pop",
+   "unit": "people/household",
+   "used_by_model": false,
+   "valid_range": [
+    0.5,
+    30
+   ]
+  },
+  "housing": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "welfare",
+   "scales_with": "income",
+   "unit": "index 0-1",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "industrial_capacity": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "income",
+   "unit": "fraction",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "industrial_units": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "pop",
+   "unit": "count",
+   "used_by_model": true,
+   "valid_range": [
+    0,
+    100000000.0
+   ]
+  },
+  "leisure": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "welfare",
+   "scales_with": "income",
+   "unit": "hours/day",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    24
+   ]
+  },
+  "literacy_rate": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "welfare",
+   "scales_with": "income",
+   "unit": "percent",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    100
+   ]
+  },
+  "material_intensity": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "materials",
+   "scales_with": "income",
+   "unit": "kg per unit output",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1000000.0
+   ]
+  },
+  "migration": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "demographic",
+   "scales_with": "pop",
+   "unit": "people/year",
+   "used_by_model": false,
+   "valid_range": [
+    -100000000.0,
+    100000000.0
+   ]
+  },
+  "municipal_budget_cr": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "income",
+   "unit": "crore INR",
+   "used_by_model": true,
+   "valid_range": [
+    0,
+    100000000.0
+   ]
+  },
+  "nsdp_per_capita": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "income",
+   "unit": "INR/person/year",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    10000000.0
+   ]
+  },
+  "population": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "demographic",
+   "scales_with": "pop",
+   "unit": "people",
+   "used_by_model": true,
+   "valid_range": [
+    0,
+    1000000000.0
+   ]
+  },
+  "power_supply_hours": {
+   "allowed_scopes": [
+    "city",
+    "district"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "governance",
+   "unit": "hours/day",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    24
+   ]
+  },
+  "road_km": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "space",
+   "scales_with": "pop",
+   "unit": "km",
+   "used_by_model": true,
+   "valid_range": [
+    0,
+    1000000.0
+   ]
+  },
+  "safety": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "welfare",
+   "scales_with": "governance",
+   "unit": "index 0-1",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "savings_rate": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "income",
+   "unit": "fraction",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "sc_share": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "demographic",
+   "scales_with": "pop",
+   "unit": "percent",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    100
+   ]
+  },
+  "sector_shares": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "income",
+   "unit": "fraction",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "sex_ratio": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "demographic",
+   "scales_with": "pop",
+   "unit": "females per 1000 males",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    2000
+   ]
+  },
+  "social_ties_proxy": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "welfare",
+   "scales_with": "income",
+   "unit": "index 0-1",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "st_share": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "demographic",
+   "scales_with": "pop",
+   "unit": "percent",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    100
+   ]
+  },
+  "status_role_proxy": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "welfare",
+   "scales_with": "income",
+   "unit": "index 0-1",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1
+   ]
+  },
+  "usable_land": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "space",
+   "scales_with": "area",
+   "unit": "km2",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1000000.0
+   ]
+  },
+  "water_supply_mld": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "space",
+   "scales_with": "pop",
+   "unit": "MLD",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    1000000.0
+   ]
+  },
+  "workforce_participation_rate": {
+   "allowed_scopes": [
+    "city",
+    "district",
+    "state",
+    "national"
+   ],
+   "default_truth": "missing",
+   "group": "economy",
+   "scales_with": "pop",
+   "unit": "percent",
+   "used_by_model": false,
+   "valid_range": [
+    0,
+    100
+   ]
+  }
+ },
+ "scales_with_values": [
+  "pop",
+  "income",
+  "area",
+  "governance",
+  "none"
+ ],
+ "scope_values": [
+  "city",
+  "district",
+  "state",
+  "national"
+ ],
+ "version": "v2"
+}

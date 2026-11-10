@@ -81,7 +81,7 @@
 | Urban calibration + stability | `core/calibration.py`: real series → firms/budget/road ratios, explicit `missing`/`unmapped`, fit report; `scripts/calibrate_urban.py` runs 400/2k/10k, registers findings, writes `data/twins/calibration/urban_fit.{json,md}` |
 | Urban profit share | `behaviours/urban.py`: firms declare `profit_share` (default 0.1) of post-investment profit and `core/urban.py:pay_dividends` pays it at step end; mid-step payout drained the cash that hires the rest of the step |
 | Deterministic hiring | `_nearest_firm` picks the true nearest eligible firm with `(distance, unit_id)` tie-break (was `local[0]`, i.e. grid order) — the Kanpur transport inversion was mid-step dividends, not hiring noise |
-| Urban levers | `core/calibration.py` (`stability(seeds=…)`, `claim_evidence`) + `core/falsify.py` (`falsify_policy`: seed shift, ±magnitude, half horizon, placebo) + `scripts/calibrate_urban.py --seeds --falsify`: power capex both cities + Delhi transport are `FALSIFICATION_PASSED` |
+| Urban levers | `core/calibration.py` (`stability(seeds=…)`, `regrade`, `claim_evidence`) + `core/falsify.py` (`falsify_policy`) + `scripts/calibrate_urban.py --seeds --falsify --regrade`: Kanpur power capex `FALSIFICATION_PASSED`; Delhi levers ~1% (noise); Kanpur transport fails seed shift |
 | Per-sim isolation & lineage | kernel scopes findings/versions/topics per simulator (`sim@commit`, sharded runs, ACTIVE→HISTORICAL validity) |
 
 ## 4. Layout
