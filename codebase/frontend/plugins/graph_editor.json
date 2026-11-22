@@ -1,0 +1,11 @@
+{
+  "id": "graph_editor",
+  "label": "Graph editor",
+  "icon": "M5 7a2 2 0 100-4 2 2 0 000 4zm14 10a2 2 0 100-4 2 2 0 000 4zM5 21a2 2 0 100-4 2 2 0 000 4zM6.7 6.2l10.6 9.6M6.7 17.8l10.6-9.6",
+  "url": "http://localhost:8004/",
+  "start": {
+    "port": 8004,
+    "command": ["modules/graph_editor/main.py"],
+    "ready_timeout": 15
+  }
+}

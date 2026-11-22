@@ -1,0 +1,623 @@
+{
+ "decision": {
+  "blockers": [],
+  "candidate": {
+   "model_id": "population_trend",
+   "version": "v1"
+  },
+  "candidate_error": 634718.298552,
+  "checks": {
+   "assumptions": true,
+   "beats_incumbent": true,
+   "falsification": true
+  },
+  "emitted": {
+   "form": "linear",
+   "header": {
+    "assumptions": [
+     "constant additive population trend fitted to census years only",
+     "2011 is held out; 2012+ official projections are not used for fitting",
+     "a time trend is descriptive, not a causal mechanism"
+    ],
+    "equation": "y = -7.45967e+08 + 379607*year",
+    "experiment_log_ids": [],
+    "features": [
+     "year"
+    ],
+    "fit_error": {
+     "holdout_mae": 634718.298552,
+     "holdout_mape": 0.037808,
+     "kind": "rolling_origin"
+    },
+    "form": "linear",
+    "limitations": [
+     "three training points before the independent year",
+     "one independent year; this is a weak but honest holdout",
+     "does not explain why growth slowed"
+    ],
+    "link": "population_trend",
+    "manifest_version": "v0.1.0",
+    "source_rows": [
+     "delhi_ua:1981",
+     "delhi_ua:1991",
+     "delhi_ua:2001"
+    ],
+    "truth_tier": "observed",
+    "uncertainty": {
+     "incumbent_error": {
+      "mae": 7459570.249434,
+      "mape": 0.444341,
+      "n": 1,
+      "rmse": 7459570.249434
+     },
+     "method": "OLS trend refit before the independent year"
+    }
+   },
+   "identical": false,
+   "params": {
+    "b0": -745967047.7208724,
+    "b1": 379607.0149276104
+   },
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/codebase/modules/model_discovery/generated/population_trend_v1.py",
+   "relative": "codebase/modules/model_discovery/generated/population_trend_v1.py",
+   "sha256": "d0fb11a4666449d3ab3849edad9ef9e941fe12255b864362140fabe3b7f9659f",
+   "version": "v1",
+   "written": true
+  },
+  "falsification": {
+   "applicable": false,
+   "attempted": false,
+   "reason": "data-only trend has no simulation levers",
+   "survived": null
+  },
+  "falsification_applicable": false,
+  "falsification_survived": null,
+  "incumbent": {
+   "model_id": "backcast_constant_growth",
+   "version": "assumed"
+  },
+  "incumbent_error": 7459570.249434,
+  "model_id": "population_trend",
+  "notes": [
+   "falsification not applicable: data-only trend has no simulation levers"
+  ],
+  "promote": true,
+  "registration": {
+   "record": {
+    "assumptions": [
+     "constant additive population trend fitted to census years only",
+     "2011 is held out; 2012+ official projections are not used for fitting",
+     "a time trend is descriptive, not a causal mechanism"
+    ],
+    "content_hash": "5835e9418918c2a84c7be50cdf6868ca72f3d2330200f1198993981f74f2ec56",
+    "created_at": "2026-11-12T07:29:43.208860+00:00",
+    "experiment_log_ids": [],
+    "limitations": [
+     "three training points before the independent year",
+     "one independent year; this is a weak but honest holdout",
+     "does not explain why growth slowed"
+    ],
+    "model_id": "population_trend",
+    "parameters": {
+     "b0": -745967047.7208724,
+     "b1": 379607.0149276104
+    },
+    "prediction_error": {
+     "holdout_mae": 634718.298552,
+     "holdout_mape": 0.037808,
+     "kind": "rolling_origin"
+    },
+    "provenance": {
+     "cities": [
+      "delhi_ua"
+     ],
+     "manifest_version": "v0.1.0",
+     "rows_used": 3,
+     "source_rows": [
+      "delhi_ua:1981",
+      "delhi_ua:1991",
+      "delhi_ua:2001"
+     ]
+    },
+    "specification": {
+     "code_path": "codebase/modules/model_discovery/generated/population_trend_v1.py",
+     "equations": "y = -7.45967e+08 + 379607*year"
+    },
+    "status": "candidate",
+    "status_history": [
+     {
+      "at": "2026-11-12T07:29:43.208860+00:00",
+      "experiment_log_ids": [],
+      "from": null,
+      "reason": "registered",
+      "to": "candidate"
+     }
+    ],
+    "train_set": {
+     "cities": [
+      "delhi_ua"
+     ],
+     "rows": 3
+    },
+    "uncertainty": {
+     "incumbent_error": {
+      "mae": 7459570.249434,
+      "mape": 0.444341,
+      "n": 1,
+      "rmse": 7459570.249434
+     },
+     "method": "OLS trend refit before the independent year"
+    },
+    "validation_set": {
+     "loco": null,
+     "selected_by": "independent_mape",
+     "status": "rolling_origin"
+    },
+    "version": "v1"
+   },
+   "registered": true
+  },
+  "tolerance": 0.0,
+  "version": "v1"
+ },
+ "failures": [
+  {
+   "candidate_form": "linear",
+   "cutoff": 2001,
+   "field": "population",
+   "incumbent_mape": 0.447303,
+   "kind": "backcast_failure"
+  }
+ ],
+ "hypothesis_id": "hyp-0001",
+ "model_id": "population_trend",
+ "promoted": true,
+ "proposals": [
+  {
+   "form": "linear",
+   "hypothesis_id": "hyp-0001",
+   "params": {
+    "b0": -615284638.5249103,
+    "b1": 313748.8235271452
+   },
+   "validation_error": {
+    "mae": 1323749.647093,
+    "mape": 0.095574,
+    "n": 1,
+    "rmse": 1323749.647093
+   }
+  }
+ ],
+ "stages": [
+  {
+   "output": {
+    "cutoff": 2001,
+    "failure": {
+     "cutoffs": [
+      2001
+     ],
+     "error": {
+      "bias": 0.237194,
+      "mae": 3982000.399248,
+      "mape": 0.237194,
+      "n": 1,
+      "rmse": 3982000.399248
+     },
+     "field": "population",
+     "truth": "observed",
+     "truth_mix": [
+      "observed"
+     ],
+     "verdict": "fails: MAPE 23.7%, over-predicts by 23.7% on average",
+     "window": [
+      1981,
+      2011
+     ]
+    },
+    "independent": [
+     {
+      "scope": "state",
+      "truth": "observed",
+      "value": 16787941.0,
+      "year": 2011
+     }
+    ],
+    "independent_years": [
+     2011
+    ],
+    "train": [
+     {
+      "scope": "state",
+      "truth": "observed",
+      "value": 6220406.0,
+      "year": 1981
+     },
+     {
+      "scope": "state",
+      "truth": "observed",
+      "value": 9420644.0,
+      "year": 1991
+     }
+    ],
+    "train_years": [
+     1981,
+     1991
+    ],
+    "validation": [
+     {
+      "scope": "state",
+      "truth": "observed",
+      "value": 13850507.0,
+      "year": 2001
+     }
+    ],
+    "validation_years": [
+     2001
+    ]
+   },
+   "stage": "build",
+   "status": "ok"
+  },
+  {
+   "output": {
+    "candidates": [
+     {
+      "error": {
+       "mae": 1323749.647093,
+       "mape": 0.095574,
+       "n": 1,
+       "rmse": 1323749.647093
+      },
+      "form": "linear",
+      "params": {
+       "b0": -615284638.5249103,
+       "b1": 313748.8235271452
+      },
+      "predicted": [
+       12526757.35290718
+      ],
+      "status": "fitted"
+     },
+     {
+      "error": {
+       "mae": 6195368.046825,
+       "mape": 0.447303,
+       "n": 1,
+       "rmse": 6195368.046825
+      },
+      "form": "log_log",
+      "params": {
+       "b0": 15.842944466923374,
+       "b1": 0.0010449745436261783
+      },
+      "predicted": [
+       7655138.953174939
+      ],
+      "status": "fitted"
+     },
+     {
+      "error": {
+       "mae": 1244191.607406,
+       "mape": 0.08983,
+       "n": 1,
+       "rmse": 1244191.607406
+      },
+      "form": "saturating",
+      "params": {
+       "_fit_cost": 1.811666700746173e-05,
+       "b0": -1155226732.4366274,
+       "b1": 2564412645.6475935,
+       "half": 2392.941166058889
+      },
+      "predicted": [
+       12606315.39259386
+      ],
+      "status": "fitted"
+     },
+     {
+      "error": {
+       "mae": 4429862.995295,
+       "mape": 0.319834,
+       "n": 1,
+       "rmse": 4429862.995295
+      },
+      "form": "threshold",
+      "params": {
+       "_fit_cost": 4.0038772058718225e-05,
+       "b0": 6220405.992387863,
+       "b1": 3200238.012317323,
+       "sharpness": 8.18752643098129,
+       "threshold": 1987.4253763154252
+      },
+      "predicted": [
+       9420644.004705187
+      ],
+      "status": "fitted"
+     }
+    ],
+    "validation_year": 2001
+   },
+   "stage": "simulate",
+   "status": "ok"
+  },
+  {
+   "output": {
+    "beats_incumbent": true,
+    "best": {
+     "error": {
+      "mae": 1323749.647093,
+      "mape": 0.095574,
+      "n": 1,
+      "rmse": 1323749.647093
+     },
+     "form": "linear",
+     "params": {
+      "b0": -615284638.5249103,
+      "b1": 313748.8235271452
+     },
+     "predicted": [
+      12526757.35290718
+     ],
+     "status": "fitted"
+    },
+    "failures": [
+     {
+      "candidate_form": "linear",
+      "cutoff": 2001,
+      "field": "population",
+      "incumbent_mape": 0.447303,
+      "kind": "backcast_failure"
+     }
+    ],
+    "incumbent": {
+     "error": {
+      "mae": 6195368.046825,
+      "mape": 0.447303,
+      "n": 1,
+      "rmse": 6195368.046825
+     },
+     "form": "log_log",
+     "params": {
+      "b0": 15.842944466923374,
+      "b1": 0.0010449745436261783
+     },
+     "predicted": [
+      7655138.953174939
+     ],
+     "status": "fitted"
+    }
+   },
+   "stage": "compare",
+   "status": "ok"
+  },
+  {
+   "output": [
+    {
+     "candidate_form": "linear",
+     "cutoff": 2001,
+     "field": "population",
+     "incumbent_mape": 0.447303,
+     "kind": "backcast_failure"
+    }
+   ],
+   "stage": "locate_failures",
+   "status": "ok"
+  },
+  {
+   "output": {
+    "form": "linear",
+    "hypothesis_id": "hyp-0001",
+    "params": {
+     "b0": -615284638.5249103,
+     "b1": 313748.8235271452
+    },
+    "validation_error": {
+     "mae": 1323749.647093,
+     "mape": 0.095574,
+     "n": 1,
+     "rmse": 1323749.647093
+    }
+   },
+   "stage": "propose",
+   "status": "ok"
+  },
+  {
+   "output": {
+    "form": "linear",
+    "incumbent_error": {
+     "mae": 7459570.249434,
+     "mape": 0.444341,
+     "n": 1,
+     "rmse": 7459570.249434
+    },
+    "independent_error": {
+     "mae": 634718.298552,
+     "mape": 0.037808,
+     "n": 1,
+     "rmse": 634718.298552
+    },
+    "independent_years": [
+     2011
+    ],
+    "params": {
+     "b0": -745967047.7208724,
+     "b1": 379607.0149276104
+    },
+    "predicted": [
+     17422659.298552155
+    ],
+    "threshold_mape": 0.1,
+    "validated": true
+   },
+   "stage": "test_independent",
+   "status": "ok"
+  },
+  {
+   "output": {
+    "blockers": [],
+    "candidate": {
+     "model_id": "population_trend",
+     "version": "v1"
+    },
+    "candidate_error": 634718.298552,
+    "checks": {
+     "assumptions": true,
+     "beats_incumbent": true,
+     "falsification": true
+    },
+    "emitted": {
+     "form": "linear",
+     "header": {
+      "assumptions": [
+       "constant additive population trend fitted to census years only",
+       "2011 is held out; 2012+ official projections are not used for fitting",
+       "a time trend is descriptive, not a causal mechanism"
+      ],
+      "equation": "y = -7.45967e+08 + 379607*year",
+      "experiment_log_ids": [],
+      "features": [
+       "year"
+      ],
+      "fit_error": {
+       "holdout_mae": 634718.298552,
+       "holdout_mape": 0.037808,
+       "kind": "rolling_origin"
+      },
+      "form": "linear",
+      "limitations": [
+       "three training points before the independent year",
+       "one independent year; this is a weak but honest holdout",
+       "does not explain why growth slowed"
+      ],
+      "link": "population_trend",
+      "manifest_version": "v0.1.0",
+      "source_rows": [
+       "delhi_ua:1981",
+       "delhi_ua:1991",
+       "delhi_ua:2001"
+      ],
+      "truth_tier": "observed",
+      "uncertainty": {
+       "incumbent_error": {
+        "mae": 7459570.249434,
+        "mape": 0.444341,
+        "n": 1,
+        "rmse": 7459570.249434
+       },
+       "method": "OLS trend refit before the independent year"
+      }
+     },
+     "identical": false,
+     "params": {
+      "b0": -745967047.7208724,
+      "b1": 379607.0149276104
+     },
+     "path": "/home/manigupt/Hello/Agentic_Unit_PIE/codebase/modules/model_discovery/generated/population_trend_v1.py",
+     "relative": "codebase/modules/model_discovery/generated/population_trend_v1.py",
+     "sha256": "d0fb11a4666449d3ab3849edad9ef9e941fe12255b864362140fabe3b7f9659f",
+     "version": "v1",
+     "written": true
+    },
+    "falsification": {
+     "applicable": false,
+     "attempted": false,
+     "reason": "data-only trend has no simulation levers",
+     "survived": null
+    },
+    "falsification_applicable": false,
+    "falsification_survived": null,
+    "incumbent": {
+     "model_id": "backcast_constant_growth",
+     "version": "assumed"
+    },
+    "incumbent_error": 7459570.249434,
+    "model_id": "population_trend",
+    "notes": [
+     "falsification not applicable: data-only trend has no simulation levers"
+    ],
+    "promote": true,
+    "registration": {
+     "record": {
+      "assumptions": [
+       "constant additive population trend fitted to census years only",
+       "2011 is held out; 2012+ official projections are not used for fitting",
+       "a time trend is descriptive, not a causal mechanism"
+      ],
+      "content_hash": "5835e9418918c2a84c7be50cdf6868ca72f3d2330200f1198993981f74f2ec56",
+      "created_at": "2026-11-12T07:29:43.208860+00:00",
+      "experiment_log_ids": [],
+      "limitations": [
+       "three training points before the independent year",
+       "one independent year; this is a weak but honest holdout",
+       "does not explain why growth slowed"
+      ],
+      "model_id": "population_trend",
+      "parameters": {
+       "b0": -745967047.7208724,
+       "b1": 379607.0149276104
+      },
+      "prediction_error": {
+       "holdout_mae": 634718.298552,
+       "holdout_mape": 0.037808,
+       "kind": "rolling_origin"
+      },
+      "provenance": {
+       "cities": [
+        "delhi_ua"
+       ],
+       "manifest_version": "v0.1.0",
+       "rows_used": 3,
+       "source_rows": [
+        "delhi_ua:1981",
+        "delhi_ua:1991",
+        "delhi_ua:2001"
+       ]
+      },
+      "specification": {
+       "code_path": "codebase/modules/model_discovery/generated/population_trend_v1.py",
+       "equations": "y = -7.45967e+08 + 379607*year"
+      },
+      "status": "candidate",
+      "status_history": [
+       {
+        "at": "2026-11-12T07:29:43.208860+00:00",
+        "experiment_log_ids": [],
+        "from": null,
+        "reason": "registered",
+        "to": "candidate"
+       }
+      ],
+      "train_set": {
+       "cities": [
+        "delhi_ua"
+       ],
+       "rows": 3
+      },
+      "uncertainty": {
+       "incumbent_error": {
+        "mae": 7459570.249434,
+        "mape": 0.444341,
+        "n": 1,
+        "rmse": 7459570.249434
+       },
+       "method": "OLS trend refit before the independent year"
+      },
+      "validation_set": {
+       "loco": null,
+       "selected_by": "independent_mape",
+       "status": "rolling_origin"
+      },
+      "version": "v1"
+     },
+     "registered": true
+    },
+    "tolerance": 0.0,
+    "version": "v1"
+   },
+   "stage": "promote",
+   "status": "ok"
+  }
+ ],
+ "validated_on_independent": true,
+ "version": "discovery-cycle-v1"
+}

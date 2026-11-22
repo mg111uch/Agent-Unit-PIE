@@ -1,0 +1,37 @@
+{
+ "energy_intensity_decline": {
+  "definition": "energy use per capita over real GDP per capita; annual log decline, per country",
+  "quantiles": {
+   "median": 0.01463103588446326,
+   "n": 163,
+   "p10": -0.01326287987025489,
+   "p90": 0.044358329754739044
+  },
+  "source_id": "wdi_eg_use_pcap_kg_oe",
+  "variable": "energy_use_pc",
+  "window": [
+   1990,
+   2012
+  ]
+ },
+ "materials_intensity_decline": {
+  "definition": "domestic material consumption in thousand tonnes over real GDP; annual log decline, per country",
+  "quantiles": {
+   "median": 0.015751019432322846,
+   "n": 32,
+   "p10": -0.0012443834487889838,
+   "p90": 0.033356609794557804
+  },
+  "source_id": "eurostat_mfa",
+  "variable": "DMC",
+  "window": [
+   1990,
+   2012
+  ]
+ },
+ "version": "h23-v1",
+ "window": [
+  1990,
+  2012
+ ]
+}

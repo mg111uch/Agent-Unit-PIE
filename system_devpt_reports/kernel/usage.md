@@ -3,7 +3,7 @@
 How topic graphs are stored, how contradiction detection works through the
 kernel, and how to verify each piece from the command line.
 
-_Last verified: 2026-11-02 (`scripts/smoke_kernel.py` 14/15 — all topic/gate/bus/lineage checks pass; `embedding cold start` fails on this host because the local MiniLM cache is absent, so embedding scoring silently falls back to Jaccard)_
+_Last verified: 2026-11-02 (`scripts/kernel/smoke_kernel.py` 14/15 — all topic/gate/bus/lineage checks pass; `embedding cold start` fails on this host because the local MiniLM cache is absent, so embedding scoring silently falls back to Jaccard)_
 
 _Added since the last stamp: kernel bus (`publish_event/signal/observation`), capability registry (`capability_registry.yaml`), relation retriever over city-graph edges, `claim_strength` evidence ladder, configurable compression `min_support` with `n` on consolidated nodes, and `doctor` reporting of journal mode / busy timeout / write probe._
 
@@ -11,9 +11,9 @@ _Added since the last stamp: kernel bus (`publish_event/signal/observation`), ca
 
 ```
 writers                              canonical store              readers
-scripts/topic_ops.py  ─┐                                   ┌─ debate loop (loop.py)
-scripts/record_removal ┼──► kernel semantic_memory ────────┤─ GET /api/graph
-engine/expand.py      ─┘    (SQLite: data/kernel.db,       └─ scripts/topic_ops.py list
+scripts/kernel/topic_ops.py  ─┐                                   ┌─ debate loop (loop.py)
+scripts/dev/record_removal ┼──► kernel semantic_memory ────────┤─ GET /api/graph
+engine/expand.py      ─┘    (SQLite: data/kernel.db,       └─ scripts/kernel/topic_ops.py list
                              generic_memory +               ┌─ retrieval_engine (per-sim)
                              simulation_versions/runs)      └─ semantic_retriever (per-sim)
                                             │
@@ -38,7 +38,7 @@ engine/expand.py      ─┘    (SQLite: data/kernel.db,       └─ scripts/to
 All commands run in the project conda env from the workspace root:
 
 ```bash
-conda run -n myenv python scripts/topic_ops.py ...
+conda run -n myenv python scripts/kernel/topic_ops.py ...
 ```
 
 > Gotcha: `conda run` does not forward stdin. Use `-c "..."` or write a
@@ -52,21 +52,21 @@ Adding nodes alone never triggers anything. Cross-simulator findings never contr
 
 ```bash
 # 1. Seed two claims in a topic (any topic name; creates it on first add)
-conda run -n myenv python scripts/topic_ops.py add-node --topic demo \
+conda run -n myenv python scripts/kernel/topic_ops.py add-node --topic demo \
   --name ClaimA --premise "A is true"
-conda run -n myenv python scripts/topic_ops.py add-node --topic demo \
+conda run -n myenv python scripts/kernel/topic_ops.py add-node --topic demo \
   --name ClaimB --premise "not A"
 
 # 2. Mark both agreed (or reach this naturally by answering debate questions)
-conda run -n myenv python scripts/topic_ops.py set-stance --topic demo --name ClaimA --stance agree
-conda run -n myenv python scripts/topic_ops.py set-stance --topic demo --name ClaimB --stance agree
+conda run -n myenv python scripts/kernel/topic_ops.py set-stance --topic demo --name ClaimA --stance agree
+conda run -n myenv python scripts/kernel/topic_ops.py set-stance --topic demo --name ClaimB --stance agree
 
 # 3a. Negative control — non-contradicting edge stays silent
-conda run -n myenv python scripts/topic_ops.py add-edge --topic demo \
+conda run -n myenv python scripts/kernel/topic_ops.py add-edge --topic demo \
   --source ClaimA --target ClaimB --relation requires
 
 # 3b. The contradicts edge fires detection
-conda run -n myenv python scripts/topic_ops.py add-edge --topic demo \
+conda run -n myenv python scripts/kernel/topic_ops.py add-edge --topic demo \
   --source ClaimA --target ClaimB --relation contradicts
 ```
 
@@ -96,19 +96,19 @@ Exit codes: `0` success (contradictions are advisory flags, not failures),
 Signals persist as objects with id prefix `contradiction_detected_`:
 
 ```bash
-conda run -n myenv python scripts/topic_ops.py signals --json
-conda run -n myenv python scripts/topic_ops.py signals
+conda run -n myenv python scripts/kernel/topic_ops.py signals --json
+conda run -n myenv python scripts/kernel/topic_ops.py signals
 # also via health check:
-conda run -n myenv python scripts/topic_ops.py doctor --json | jq .contradiction_signals
+conda run -n myenv python scripts/kernel/topic_ops.py doctor --json | jq .contradiction_signals
 ```
 
 ## Debate-loop check (same detector, CLI)
 
 ```bash
 # Check contradictions without writing Python:
-conda run -n myenv python scripts/topic_ops.py check --topic demo --claims ClaimA,ClaimB --json
+conda run -n myenv python scripts/kernel/topic_ops.py check --topic demo --claims ClaimA,ClaimB --json
 # -> [["ClaimA","ClaimB"]] if contradicts edge exists and both stances are agree
-conda run -n myenv python scripts/topic_ops.py doctor --json
+conda run -n myenv python scripts/kernel/topic_ops.py doctor --json
 # shows contradiction_signals count and per-topic parity
 ```
 
@@ -119,8 +119,8 @@ The `check` command wraps `topic_store.check_contradictions` (same detector the 
 Import legacy `graph.json` content into the store once (idempotent):
 
 ```bash
-conda run -n myenv python scripts/backfill_topics.py            # both topics
-conda run -n myenv python scripts/backfill_topics.py my_topic   # one topic
+conda run -n myenv python scripts/kernel/backfill_topics.py            # both topics
+conda run -n myenv python scripts/kernel/backfill_topics.py my_topic   # one topic
 ```
 
 Output reads like:
@@ -137,7 +137,7 @@ dropped from the regenerated view on purpose.
 ## Recording intentional removals
 
 ```bash
-conda run -n myenv python scripts/record_removal.py --name N --premise P \
+conda run -n myenv python scripts/dev/record_removal.py --name N --premise P \
   [--evidence E]... [--source S]... [--contradicts T] [--dry-run] [--json]
 ```
 
@@ -151,14 +151,14 @@ For agents working without a user (simulation hypothesis loop), `belief_state.js
 
 ```bash
 # Agent proposes a claim that contradicts an existing one in same topic
-conda run -n myenv python scripts/topic_ops.py add-node --topic theism_atheism \
+conda run -n myenv python scripts/kernel/topic_ops.py add-node --topic theism_atheism \
   --name "Moral Argument Rebuttal" --premise "Objective moral values do not exist, not from God"
 # -> BLOCKED: New claim contradicts existing claim. Resolve prior claim or re-run with force=True
 #    conflicts: [{Moral Argument, similarity 0.67, contradicts edges}]
 #    Recorded 0 change(s) — no write, no graph.json regeneration
 
 # Only after user approval:
-conda run -n myenv python scripts/topic_ops.py add-node --topic theism_atheism \
+conda run -n myenv python scripts/kernel/topic_ops.py add-node --topic theism_atheism \
   --name "Moral Argument Rebuttal" --premise "..." --force
 # -> node_added (requires explicit user approval)
 ```

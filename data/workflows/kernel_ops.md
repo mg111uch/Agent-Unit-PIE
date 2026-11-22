@@ -32,7 +32,7 @@ Retrieved context often points at intentional removals. Before re-adding
 "missing" code, check the removal rationale log:
 
 ```bash
-conda run -n myenv python scripts/topic_ops.py list \
+conda run -n myenv python scripts/kernel/topic_ops.py list \
   --topic project_history --side decision
 ```
 
@@ -58,12 +58,12 @@ All topic graph mutations go through kernel semantic memory; never hand-edit
 `data/topics/<topic>/graph.json` (it is a regenerated view):
 
 ```bash
-conda run -n myenv python scripts/topic_ops.py topics                 # list topics
-conda run -n myenv python scripts/topic_ops.py add-node --topic T \
+conda run -n myenv python scripts/kernel/topic_ops.py topics                 # list topics
+conda run -n myenv python scripts/kernel/topic_ops.py add-node --topic T \
   --name N --premise P [--side decision]                              # create/append node
-conda run -n myenv python scripts/topic_ops.py add-edge  --topic T \
+conda run -n myenv python scripts/kernel/topic_ops.py add-edge  --topic T \
   --source A --target B --relation {contradicts,requires,supports}    # append edge
-conda run -n myenv python scripts/topic_ops.py list --topic T [--side S]
+conda run -n myenv python scripts/kernel/topic_ops.py list --topic T [--side S]
 ```
 
 `add-node` bootstraps a new topic on first use; every other command errors
@@ -113,7 +113,7 @@ it should persist this learning so future agents benefit.
 3. **Kernel memory** for cross-session learning:
    ```bash
    # Store workflow improvement as a decision
-   conda run -n myenv python scripts/record_removal.py \
+   conda run -n myenv python scripts/dev/record_removal.py \
      --name "Workflow: improved orient step in popu_sim_dev" \
      --premise "Added gap analysis step before proposing policy" \
      --source "data/workflows/popu_sim_dev.json"
@@ -142,7 +142,7 @@ If the count exceeds **200**, prune (keeps newest 200, idempotent below the
 threshold):
 
 ```bash
-conda run -n myenv python scripts/prune_kernel_logs.py --keep 200
+conda run -n myenv python scripts/kernel/prune_kernel_logs.py --keep 200
 # logs: <before> -> 200 rows (kept newest 200)
 ```
 

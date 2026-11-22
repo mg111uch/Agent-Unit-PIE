@@ -1,0 +1,126 @@
+{
+ "gate_stamp": {
+  "gates_passed": "1/8",
+  "passed_gates": [
+   "G4"
+  ],
+  "version": "h22-v1"
+ },
+ "growth_accounting": {
+  "countries": 120,
+  "derived_path": "raw/h22_growth_accounting/2026-11-18/growth_accounting.csv",
+  "derived_source_id": "h22_growth_accounting",
+  "distribution": {
+   "capital_share": {
+    "median": 0.4861013436448023,
+    "n": 120,
+    "p10": 0.2266209734982306,
+    "p90": 0.8187920156916797
+   },
+   "output_growth": {
+    "median": 0.03479490115742742,
+    "n": 120,
+    "p10": 0.0091944114461757,
+    "p90": 0.05398192210656075
+   },
+   "tfp_growth": {
+    "median": 0.004012936791952392,
+    "n": 120,
+    "p10": -0.00766260619613639,
+    "p90": 0.013481669531817701
+   },
+   "tfp_share": {
+    "median": 0.14051352361958297,
+    "n": 120,
+    "p10": -0.3384060935209416,
+    "p90": 0.48469526161718796
+   }
+  },
+  "manifest_sha256": "7372b5e4d29f6bd5602796ed9544883870cc5cd7469b82eeb53d5c019dfb757f",
+  "period": [
+   1990,
+   2014
+  ]
+ },
+ "horizon_years": 50,
+ "label": "MECHANISTIC_SCENARIO",
+ "not_data": true,
+ "not_policy_advice": true,
+ "note": "scenario arithmetic on the growth identity; the observed values are top-decile 50-year or 1990-2014 PWT outcomes, and every ratio says how far the requirement is from them",
+ "observed": {
+  "alpha_median": 0.48485494911670673,
+  "capital_output_median": 3.7509842603165002,
+  "depreciation_median": 0.0436637457460165,
+  "investment_share_median": 0.21150223314762112,
+  "investment_share_top_decile": 0.30855600190162663,
+  "learning_rate_note": "filled from the H22 Wright fit; kept separate so the observed panel stays raw",
+  "learning_rate_top_decile": 0.36986141634303216,
+  "n_countries": 120,
+  "period": [
+   1990,
+   2014
+  ],
+  "population_growth_median": 0.014457796787226848,
+  "tfp_growth_median": 0.005797912937649785,
+  "tfp_growth_top_decile": 0.015320499279740671
+ },
+ "requirements": [
+  {
+   "automation": {
+    "detail": "no robots/automation series is in the vault, so no observed substitution comparator",
+    "status": "unavailable"
+   },
+   "formulas": {
+    "growth": "gY = target**(1/50) - 1",
+    "investment": "s = (K/Y) * (gY + delta)",
+    "learning": "rate = gA / gY",
+    "tfp": "gA = gY - alpha*gY - (1-alpha)*gL"
+   },
+   "investment_ratio": 1.7036460642375648,
+   "learning_ratio": 1.1840858958511618,
+   "observed_investment_share": 0.30855600190162663,
+   "observed_learning_rate": 0.36986141634303216,
+   "observed_tfp_growth": 0.015320499279740671,
+   "required_investment_share": 0.5256702182365848,
+   "required_learning_rate": 0.43794768651131877,
+   "required_output_growth": 0.09647819614318509,
+   "required_tfp_growth": 0.042252402799693146,
+   "status": "ok",
+   "target": 100.0,
+   "tfp_ratio": 2.7578998587576287
+  },
+  {
+   "automation": {
+    "detail": "no robots/automation series is in the vault, so no observed substitution comparator",
+    "status": "unavailable"
+   },
+   "formulas": {
+    "growth": "gY = target**(1/50) - 1",
+    "investment": "s = (K/Y) * (gY + delta)",
+    "learning": "rate = gA / gY",
+    "tfp": "gA = gY - alpha*gY - (1-alpha)*gL"
+   },
+   "investment_ratio": 2.3318422618557793,
+   "learning_ratio": 1.256886541826982,
+   "observed_investment_share": 0.30855600190162663,
+   "observed_learning_rate": 0.36986141634303216,
+   "observed_tfp_growth": 0.015320499279740671,
+   "required_investment_share": 0.7195039253834652,
+   "required_learning_rate": 0.46487383654262326,
+   "required_output_growth": 0.14815362149688283,
+   "required_tfp_growth": 0.06887274242293959,
+   "status": "ok",
+   "target": 1000.0,
+   "tfp_ratio": 4.495463311304395
+  }
+ ],
+ "targets": {
+  "1000x": 1000.0,
+  "100x": 100.0
+ },
+ "technology_sources": [
+  "owid_lcoe",
+  "owid_solar_capacity"
+ ],
+ "version": "h22-v1"
+}

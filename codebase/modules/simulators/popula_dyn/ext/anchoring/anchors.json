@@ -1,0 +1,61 @@
+{
+ "version": "h21-v1",
+ "reference": {
+  "region": "delhi_ua",
+  "country": "IND",
+  "year": 2011,
+  "note": "Engine runs that compare with data are initialized in real units from the vault (ext/initialize.py). The reference names the case that fixes each conversion; an index run that was not initialized is not comparable and must say so."
+ },
+ "variables": {
+  "population": {
+   "unit": "people",
+   "engine_unit": "people (index and real are the same)",
+   "scale": 1.0,
+   "offset": 0.0,
+   "truth": "observed",
+   "source_id": "twins_series_delhi",
+   "method": "identity: population is carried in people, never rescaled",
+   "city_level": true
+  },
+  "output": {
+   "unit": "million 2017 US$ per year (PWT real GDP basis)",
+   "engine_unit": "index output",
+   "scale": 1.0,
+   "offset": 0.0,
+   "truth": "derived",
+   "source_id": "pwt_110",
+   "method": "initialized from IND real GDP per capita x city population; the engine then carries output in the same currency unit, so index 1 = 1 million 2017 US$ per year",
+   "city_level": true
+  },
+  "capital": {
+   "unit": "million 2017 US$ (PWT capital stock basis)",
+   "engine_unit": "index capital",
+   "scale": 1.0,
+   "offset": 0.0,
+   "truth": "derived",
+   "source_id": "pwt_110",
+   "method": "initialized as observed capital-output ratio x output, so capital and output share one currency scale and K/Y is comparable without a hidden constant",
+   "city_level": true
+  },
+  "energy": {
+   "unit": "kg oil equivalent per year",
+   "engine_unit": "index energy",
+   "scale": 1.0,
+   "offset": 0.0,
+   "truth": "derived",
+   "source_id": "wdi_eg_use_pcap_kg_oe",
+   "method": "initialized from national energy use per capita x city population; the engine treats the energy constraint as a supply-capacity stock in kg oil equivalent per year, but its capex flow is energy_capex_share x output, i.e. currency, and the vault carries no energy price to convert the flow into the stock unit. The stock therefore decays at the depreciation rate (G6 rerun, H21). Fixing the flow needs a sourced price/cost curve, which is H23, not a hidden constant here.",
+   "city_level": false
+  },
+  "materials": {
+   "unit": "tonnes per year",
+   "engine_unit": "index materials",
+   "scale": null,
+   "offset": null,
+   "truth": "unsourced",
+   "source_id": "unsourced",
+   "method": "no global extraction/use series is in the vault (H19 balance stays blocked), so the conversion is declared unsourced and any comparison must refuse; the unanchored pack stock (60 index units) binds engine output at the observed start state, which is recorded as a model gap.",
+   "city_level": false
+  }
+ }
+}

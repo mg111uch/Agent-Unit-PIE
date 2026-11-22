@@ -53,6 +53,12 @@ FUTURISTIC_TARGET: Dict[str, float] = {
     # energy and compute: built as capital, cheaper with learning
     "energy_capex_share": 0.5,
     "energy_learning_rate": 0.25,
+    # technology: more learning, faster catch-up, agglomeration and automation
+    "learning_by_doing_rate": 0.2,
+    "catch_up_absorption": 0.02,
+    "agglomeration_exponent": 0.05,
+    "automation_rate": 0.03,
+    "automation_substitution": 0.5,
     "energy_service_rate": 1.5,
     "need_energy": 0.15,
     # ownership: broader claims keep wages linked to demand
@@ -106,8 +112,38 @@ def resolve(name: str = "") -> str:
     return key
 
 
-def base_config() -> Dict[str, Any]:
-    return json.loads(_BASE_PATH.read_text())
+DEFAULTS_MODES = ("sourced", "legacy")
+
+
+def _registry_defaults(mode: str) -> Dict[str, float]:
+    """Sourced medians (H21) or the pre-H21 pack values, from the registry."""
+    from modules.simulators.popula_dyn.ext import registry
+    key = "default" if mode == "sourced" else "legacy_default"
+    return {name: float(entry[key])
+            for name, entry in registry.parameters().items()
+            if entry.get(key) is not None}
+
+
+def apply_defaults(config: Dict[str, Any], mode: str = "sourced"
+                   ) -> Dict[str, Any]:
+    """Put registry defaults into `config['params']` (and mark legacy units)."""
+    if mode not in DEFAULTS_MODES:
+        raise ValueError(f"unknown defaults mode {mode!r}; choose {DEFAULTS_MODES}")
+    params = config.setdefault("params", {})
+    for name, value in _registry_defaults(mode).items():
+        params[name] = value
+    if mode == "legacy":
+        config["meta"] = {**dict(config.get("meta") or {}), "units": "index"}
+        # pre-H22 runs had no productivity mechanisms; pins must reproduce them
+        config.setdefault("productivity", {})["mechanisms"] = []
+        # pre-H23 runs built energy and materials from fixed flows
+        config["resources"] = {"energy_mode": "legacy",
+                               "materials_mode": "legacy"}
+    return config
+
+
+def base_config(mode: str = "sourced") -> Dict[str, Any]:
+    return apply_defaults(json.loads(_BASE_PATH.read_text()), mode)
 
 
 def _deep_update(base: Dict[str, Any], overlay: Dict[str, Any]) -> Dict[str, Any]:
@@ -152,11 +188,16 @@ def futuristic_params(adoption: Any = 0.0,
     return out
 
 
-def build(name: str = "urban", adoption: Any = 0.0
+def build(name: str = "urban", adoption: Any = 0.0, *,
+          defaults: str = "sourced"
           ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    """Return `(config, params_overrides)` for a pack and adoption level."""
+    """Return `(config, params_overrides)` for a pack and adoption level.
+
+    `defaults="sourced"` uses the registry's sourced medians (H21 task 4);
+    `defaults="legacy"` restores the pre-H21 pack values and index units.
+    """
     key = resolve(name)
-    config = base_config()
+    config = base_config(defaults)
     if key == "agrarian":
         config = _deep_update(config, AGRARIAN_OVERRIDES)
         config["meta"] = {**config.get("meta", {}), **PACK_META[key],
@@ -182,6 +223,6 @@ def describe() -> list:
     return [{"name": name, **PACK_META[name]} for name in PACK_NAMES]
 
 
-__all__ = ["PACK_NAMES", "PACK_META", "FUTURISTIC_TARGET",
-           "AGRARIAN_OVERRIDES", "resolve", "base_config",
-           "futuristic_params", "build", "describe"]
+__all__ = ["AGRARIAN_OVERRIDES", "DEFAULTS_MODES", "FUTURISTIC_TARGET",
+           "PACK_META", "PACK_NAMES", "apply_defaults", "base_config", "build",
+           "futuristic_params", "resolve"]

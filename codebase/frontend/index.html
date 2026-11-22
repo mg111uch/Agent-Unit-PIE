@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Coding Agent</title>
+<title>Unit-PIE Terminal</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css"/>
 <link rel="stylesheet" href="style.css"/>
@@ -12,31 +13,88 @@
 <div id="app" class="flex h-screen flex-col">
   <agent-header></agent-header>
   <div class="flex min-h-0 flex-1">
-    <aside class="shrink-0 border-r border-zinc-800 min-h-0" :style="{ width: store.treeWidth + 'px' }">
-      <file-tree></file-tree>
-    </aside>
-    <div @mousedown="store.startResize('left', $event)"
-      class="shrink-0 w-1 cursor-col-resize bg-zinc-800/40 hover:bg-sky-500/60 transition-colors"></div>
-    <main class="flex-1 min-w-0 min-h-0">
-      <code-editor></code-editor>
-    </main>
-    <div @mousedown="store.startResize('right', $event)"
-      class="shrink-0 w-1 cursor-col-resize bg-zinc-800/40 hover:bg-sky-500/60 transition-colors"></div>
-    <aside class="shrink-0 border-l border-zinc-800 flex flex-col min-h-0" :style="{ width: store.chatWidth + 'px' }">
-      <div class="min-h-0 flex-1">
-        <agent-chat></agent-chat>
+    <extension-bar></extension-bar>
+    <div v-show="store.extensionView === 'editor'" class="flex min-w-0 flex-1 min-h-0">
+      <aside class="shrink-0 border-r border-zinc-800 min-h-0" :style="{ width: store.treeWidth + 'px' }">
+        <file-tree></file-tree>
+      </aside>
+      <div @mousedown="store.startResize('left', $event)"
+        class="shrink-0 w-1 cursor-col-resize bg-zinc-800/40 hover:bg-sky-500/60 transition-colors"></div>
+      <main class="flex-1 min-w-0 min-h-0">
+        <code-editor></code-editor>
+      </main>
+      <div @mousedown="store.startResize('right', $event)"
+        class="shrink-0 w-1 cursor-col-resize bg-zinc-800/40 hover:bg-sky-500/60 transition-colors"></div>
+      <aside class="shrink-0 border-l border-zinc-800 flex flex-col min-h-0" :style="{ width: store.chatWidth + 'px' }">
+        <div class="min-h-0 flex-1">
+          <agent-chat></agent-chat>
+        </div>
+        <agent-input></agent-input>
+      </aside>
+    </div>
+    <div v-show="store.extensionView === 'twin'" class="flex-1 min-w-0 min-h-0 bg-zinc-950">
+      <iframe v-if="store.twinVisited" src="/sim_twin/twin.html" title="Sim twin"
+        class="w-full h-full border-0"></iframe>
+    </div>
+    <div v-show="store.extensionView === 'approvals'" class="flex-1 min-w-0 min-h-0 bg-zinc-950">
+      <iframe v-if="store.approvalsVisited" src="/approvals.html" title="Approval inbox"
+        class="w-full h-full border-0"></iframe>
+    </div>
+    <div v-show="store.extensionView === 'paper'" class="flex-1 min-w-0 min-h-0 bg-zinc-950">
+      <iframe v-if="store.paperVisited" src="/stock_paper/paper.html" title="Paper league"
+        class="w-full h-full border-0"></iframe>
+    </div>
+    <div v-for="p in store.plugins" :key="p.id" v-show="store.extensionView === p.id"
+      class="flex-1 min-w-0 min-h-0 flex flex-col bg-zinc-950">
+      <div class="h-9 shrink-0 border-b border-zinc-800/80 flex items-center gap-2 px-3">
+        <span class="text-[10px] font-medium uppercase tracking-wider text-zinc-500 flex-1">{{ p.label }}</span>
+        <button @click="store.restartPlugin(p)" :disabled="store.pluginStatus[p.id] === 'starting'"
+          class="text-[11px] text-zinc-400 hover:text-sky-300 px-2 py-1 rounded hover:bg-zinc-800/60 disabled:opacity-40">↻ Restart</button>
+        <button @click="store.stopPlugin(p)"
+          :disabled="store.pluginStatus[p.id] === 'starting' || store.pluginStatus[p.id] === 'stopped'"
+          class="text-[11px] text-zinc-400 hover:text-red-300 px-2 py-1 rounded hover:bg-zinc-800/60 disabled:opacity-40">Stop</button>
       </div>
-      <agent-input></agent-input>
-    </aside>
+      <div class="flex-1 min-h-0">
+        <div v-if="store.pluginStatus[p.id] === 'error'"
+          class="h-full flex flex-col items-center justify-center gap-2 text-sm text-red-400">
+          <span>Plugin failed to start</span>
+          <span class="text-xs text-zinc-500">{{ store.pluginError[p.id] }}</span>
+        </div>
+        <div v-else-if="store.pluginStatus[p.id] === 'stopped'"
+          class="h-full flex items-center justify-center text-sm text-zinc-600">Plugin stopped</div>
+        <iframe v-else-if="store.pluginVisited[p.id]" :src="p.url" :title="p.label"
+          class="w-full h-full border-0"></iframe>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- Templates -->
+<template id="extension-bar-tmpl">
+  <nav class="shrink-0 w-12 border-r border-zinc-800 bg-zinc-950 flex flex-col items-center gap-1 py-2"
+    aria-label="Extensions">
+    <button v-for="ext in items" :key="ext.id" type="button" @click="store.setExtensionView(ext.id)"
+      :title="ext.label" :aria-label="ext.label" :aria-pressed="store.extensionView === ext.id"
+      class="relative w-10 h-10 flex items-center justify-center rounded-lg transition-colors"
+      :class="store.extensionView === ext.id ? 'text-sky-400 bg-sky-500/10' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60'">
+      <span v-if="store.extensionView === ext.id"
+        class="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-0.5 rounded-full bg-sky-400"></span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" :d="ext.icon"></path>
+      </svg>
+      <span v-if="ext.plugin && store.pluginStatus[ext.id] === 'starting'"
+        class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+      <span v-else-if="ext.plugin && store.pluginStatus[ext.id] === 'error'"
+        class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-red-400"
+        :title="store.pluginError[ext.id]"></span>
+    </button>
+  </nav>
+</template>
 <template id="file-tree-tmpl">
   <div class="flex flex-col h-full min-h-0">
     <div class="px-3 py-2 border-b border-zinc-800/80 flex items-center gap-2 shrink-0">
       <span class="text-[10px] font-medium uppercase tracking-wider text-zinc-500 flex-1">Files</span>
-      <button @click="addProject" title="Add project" class="text-zinc-500 hover:text-zinc-300">
+      <button @click="newFolder" title="New folder in selected location" class="text-zinc-500 hover:text-zinc-300">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>
       </button>
       <button @click="newFile" title="New file" class="text-zinc-500 hover:text-zinc-300 text-sm leading-none">+</button>
@@ -46,14 +104,23 @@
       <input v-model="filter" placeholder="Filter files..." class="w-full bg-zinc-900 border border-zinc-800 rounded px-2 py-1 text-xs text-zinc-200 outline-none focus:border-sky-500/50"/>
     </div>
     <p v-if="error" class="px-3 py-2 text-[11px] text-red-400 break-safe shrink-0">{{ error }}</p>
+    <p v-if="store.fileSelectMode" class="px-3 py-1.5 text-[10px] text-sky-400/80 shrink-0">Select files with checkboxes, then Export from Settings.</p>
     <div ref="listRef" class="flex-1 min-h-0 overflow-y-auto pb-3 text-xs font-mono">
       <div v-for="row in visibleRows" :key="row.pid + '|' + row.path" @click="click(row)"
         @contextmenu.prevent="openMenu(row, $event)"
         :data-key="row.pid + '|' + row.path"
         class="w-full flex items-center pr-1 cursor-pointer select-none"
         :class="row.isRoot ? 'font-medium text-zinc-300 hover:bg-zinc-800/60'
-          : (isActive(row.path, row.pid) ? 'bg-sky-500/15 text-sky-300' : 'text-zinc-400 hover:bg-zinc-800/60')"
+          : (isActive(row.path, row.pid) ? 'bg-sky-500/15 text-sky-300'
+            : (row.type === 'dir' && row.pid === activePid && row.path === selectedDir ? 'bg-zinc-800/50 text-zinc-200'
+              : (selectable(row) && store.isFileSelected(row.pid, row.path) ? 'bg-sky-500/10 text-zinc-200' : 'text-zinc-400 hover:bg-zinc-800/60')))"
         :style="{ paddingLeft: (8 + row.depth * 12) + 'px' }">
+        <button v-if="selectable(row)" type="button" @click.stop="toggleSelect(row)"
+          :title="store.isFileSelected(row.pid, row.path) ? 'Deselect file' : 'Select file for export'"
+          class="mr-1.5 w-3 h-3 shrink-0 flex items-center justify-center rounded-sm border transition-colors"
+          :class="store.isFileSelected(row.pid, row.path) ? 'bg-sky-500 border-sky-500 text-white' : 'border-zinc-600 hover:border-sky-400'">
+          <svg v-if="store.isFileSelected(row.pid, row.path)" class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+        </button>
         <span class="flex-1 min-w-0 truncate py-0.5">
           <span class="inline-block w-3 text-zinc-600">{{ row.type === 'dir' ? (expanded[keyOf(row.pid, row.path)] ? '▾' : '▸') : '' }}</span>{{ row.name || row.path }}<span v-if="row.isRoot && row.active" class="ml-1.5 text-[10px] text-sky-400" title="Agent workspace">●</span>
         </span>
@@ -74,7 +141,7 @@
           <button @click="menuReveal" class="w-full text-left px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 transition-colors">{{ menu.row && menu.row.type === 'dir' ? 'Open Folder' : 'Open Containing Folder' }}</button>
           <div class="my-1 border-t border-zinc-800/80"></div>
           <button @click="menuRename" class="w-full text-left px-3 py-1.5 text-zinc-300 hover:bg-zinc-800 transition-colors">Rename</button>
-          <button @click="menuDelete" class="w-full text-left px-3 py-1.5 text-red-400 hover:bg-red-500/10 transition-colors">Delete</button>
+          <button @click="menuDelete" class="w-full text-left px-3 py-1.5 text-red-400 hover:bg-red-500/10 transition-colors">Move to Trash</button>
         </template>
       </div>
     </teleport>
@@ -242,12 +309,33 @@
                   class="w-6 h-6 flex items-center justify-center rounded border border-zinc-700 text-xs text-zinc-300 hover:bg-zinc-800 disabled:opacity-30">A+</button>
               </div>
             </div>
+            <div class="border-t border-zinc-800">
+              <div class="px-3 py-2 text-[10px] font-medium uppercase tracking-wider text-zinc-500">Files</div>
+              <button @click="toggleFileMode" class="w-full flex items-center justify-between px-3 py-2 text-xs text-zinc-300 hover:bg-zinc-800/60 transition-colors">
+                <span>Select files for export</span>
+                <span class="w-8 h-4 rounded-full transition-colors relative" :class="store.fileSelectMode ? 'bg-sky-500' : 'bg-zinc-700'">
+                  <span class="absolute top-0.5 w-3 h-3 rounded-full bg-white transition-all" :class="store.fileSelectMode ? 'left-4' : 'left-0.5'"></span>
+                </span>
+              </button>
+              <button v-if="store.fileSelectMode" @click="exportFiles" :disabled="!store.selectedFiles.length || exporting"
+                class="w-full flex items-center justify-between px-3 py-2 border-t border-zinc-800/60 text-xs transition-colors"
+                :class="store.selectedFiles.length && !exporting ? 'text-sky-400 hover:bg-sky-500/10' : 'text-zinc-600 cursor-not-allowed'">
+                <span>{{ exporting ? 'Exporting…' : 'Export to text file' }}</span>
+                <span class="text-[10px]">{{ store.selectedFiles.length }} selected</span>
+              </button>
+              <p v-if="exportError" class="px-3 pb-2 text-[10px] text-red-400 break-safe">{{ exportError }}</p>
+            </div>
+            <div class="border-t border-zinc-800">
+              <div class="px-3 py-2 text-[10px] font-medium uppercase tracking-wider text-zinc-500">Projects</div>
+              <button @click="addProject" class="w-full text-left px-3 py-2 text-xs text-zinc-300 hover:bg-zinc-800/60 transition-colors">
+                Add project folder…
+              </button>
+              <p v-if="projectError" class="px-3 pb-2 text-[10px] text-red-400 break-safe">{{ projectError }}</p>
+            </div>
           </div>
         </div>
       </div>
       <div class="flex items-center gap-1 shrink-0">
-        <a href="/twin.html" title="Economy · digital twin · simulation"
-          class="text-xs text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded-lg hover:bg-zinc-800/50">Twin</a>
         <div class="relative model-menu">
           <button @click="toggle" class="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200 transition-colors px-2 py-1 rounded-lg hover:bg-zinc-800/50">
             <span v-if="catalog.active" class="truncate max-w-[11rem]">{{ catalog.active.provider }} · {{ catalog.active.model }}</span>

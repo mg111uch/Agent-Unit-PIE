@@ -224,5 +224,16 @@
    0.0,
    0.02
   ]
+ },
+ "productivity": {
+  "mechanisms": [
+   "learning_by_doing",
+   "catch_up",
+   "human_capital"
+  ]
+ },
+ "resources": {
+  "energy_mode": "demand",
+  "materials_mode": "demand"
  }
 }

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "codebase"))
 
-import scripts.freeze_manifest as fm  # noqa: E402
+from scripts.ops import freeze_manifest as fm  # noqa: E402
 
 
 class FrozenManifestTest(unittest.TestCase):

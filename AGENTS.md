@@ -32,8 +32,8 @@ cd /home/manigupt/Hello/Agentic_Unit_PIE/codebase/agent_tools/atlas_tools && pyt
 ## Kernel & Topic Graphs (lazy-load only when relevant)
 If — and only if — the task touches kernel memory, topics, signals or logs
 (`codebase/kernel/**`, `codebase/modules/argu_god/**`, `data/topics/**`,
-`data/kernel.db`, `scripts/topic_ops.py`, `scripts/backfill_topics.py`,
-`scripts/prune_kernel_logs.py`, `scripts/smoke_kernel.py`):
+`data/kernel.db`, `scripts/kernel/topic_ops.py`, `scripts/kernel/backfill_topics.py`,
+`scripts/kernel/prune_kernel_logs.py`, `scripts/kernel/smoke_kernel.py`):
 1. Read `system_devpt_reports/kernel/README.md` first (documentation map).
 2. Deep manual: `system_devpt_reports/kernel/usage.md`.
 3. Agent operating loop: `data/workflows/kernel_ops.json` + `kernel_ops.md`.

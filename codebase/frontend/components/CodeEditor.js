@@ -22,7 +22,16 @@ function cmModeFor(path) {
 // markers (`#`, `**`, `>`) instead of one flat token per line.
 function cmModeOption(path) {
   const mode = cmModeFor(path)
-  if (mode === 'markdown') return { name: 'markdown', highlightFormatting: true }
+  if (mode === 'markdown') {
+    return {
+      name: 'markdown',
+      highlightFormatting: true,
+      // Lists use variable-2/-3/keyword by default, which colours the whole
+      // bullet line. Give list text its own neutral token instead so only the
+      // marker stays accented.
+      tokenTypeOverrides: { list1: 'md-list-item', list2: 'md-list-item', list3: 'md-list-item' },
+    }
+  }
   return mode
 }
 
@@ -59,6 +68,27 @@ AgentComponents.CodeEditor = {
         tab.content = val
         tab.dirty = val !== tab.saved
       }
+      captureView(currentPath)
+    }
+
+    // Scroll/cursor memory lives on the open tab, so retiring or closing the
+    // tab also forgets it; a freshly opened file still starts at the top.
+    function captureView(path) {
+      if (!cm || !path) return
+      const tab = store.tabFor(path)
+      if (!tab || tab.kind === 'db') return
+      const cur = cm.getCursor()
+      const info = cm.getScrollInfo()
+      tab.view = { line: cur.line, ch: cur.ch, left: info.left, top: info.top }
+    }
+
+    function restoreView(tab) {
+      if (!cm || !tab || !tab.view) return
+      const lastLine = Math.max(0, cm.lineCount() - 1)
+      const line = Math.max(0, Math.min(tab.view.line || 0, lastLine))
+      const ch = Math.max(0, Math.min(tab.view.ch || 0, cm.getLine(line).length))
+      cm.setCursor({ line, ch })
+      cm.scrollTo(tab.view.left || 0, tab.view.top || 0)
     }
 
     function create() {
@@ -101,6 +131,7 @@ AgentComponents.CodeEditor = {
         return
       }
       const sameDoc = currentPath === nextPath && cm.getValue() === (tab ? tab.content : '')
+      if (!sameDoc && currentPath === nextPath) captureView(currentPath)
       currentPath = nextPath
       if (!sameDoc) {
         applying = true
@@ -118,6 +149,8 @@ AgentComponents.CodeEditor = {
         cm.setCursor({ line, ch: 0 })
         cm.scrollIntoView({ line, ch: 0 }, 80)
         cm.focus()
+      } else if (!sameDoc) {
+        restoreView(tab)
       }
     }
 

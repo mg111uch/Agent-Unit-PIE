@@ -1,0 +1,61 @@
+============================================================
+🗺️  LOADED GRAPHDATA JSON
+============================================================
+Loaded from: ../atlas_output
+
+  Graph explorer
+    Interactive:  http://127.0.0.1:8080/view/interactive
+ * Serving Flask app 'modules.codebase_atlas.graph.backend.serve'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:8080
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /view/interactive HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/core/types.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/core/constants.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/core/state.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/render/renderer.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/core/storage.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/render/nodes.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/render/clusters.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/render/edges.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/viewport/viewport.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/viewport/navigation.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/interaction/drag.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/interaction/interaction.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/bootstrap.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/graph_viewer.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/core/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/render/viewport_culler.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/utils/geometry.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/render/styles.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/interaction/events.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/interaction/selection.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /web/layout/layout.js HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:02] "GET /api/child-offsets HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:37] "POST /api/save-positions HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:38] "GET /api/graph/children/F003 HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 13:57:48] "POST /api/save-positions HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "GET /view/interactive HTTP/1.1" 200 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/core/constants.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/core/types.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/core/state.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/render/nodes.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/render/renderer.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/core/storage.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/render/edges.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/render/clusters.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/interaction/drag.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/interaction/interaction.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/viewport/navigation.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/viewport/viewport.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/graph_viewer.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/bootstrap.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/core/events.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/render/styles.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/interaction/events.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/render/viewport_culler.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/utils/geometry.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/interaction/selection.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "[36mGET /web/layout/layout.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [22/Nov/2026 14:15:34] "GET /api/child-offsets HTTP/1.1" 200 -

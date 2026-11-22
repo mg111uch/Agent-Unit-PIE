@@ -1,0 +1,2305 @@
+{
+ "city": "delhi_ua",
+ "failure_thresholds": {
+  "abs_bias": 0.1,
+  "mape": 0.15
+ },
+ "fields": {
+  "density": {
+   "field": "density",
+   "missing_windows": [],
+   "notes": [
+    "density is population / area, so its backcast error is not independent of the population error",
+    "missing years kept missing: 1982-1990, 1992-2000, 2002-2010"
+   ],
+   "segments": [
+    {
+     "all_truth_error": {
+      "bias": 0.237373,
+      "mae": 2687.061883,
+      "mape": 0.237373,
+      "n": 1,
+      "rmse": 2687.061883
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": 0.237373,
+        "mae": 2687.061883,
+        "mape": 0.237373,
+        "n": 1,
+        "rmse": 2687.061883
+       },
+       "cutoff": 2001,
+       "fit": {
+        "growth_per_year": 0.04084467,
+        "intercept": -70.9581733,
+        "slope": 0.04003257
+       },
+       "observed_error": {
+        "bias": 0.237373,
+        "mae": 2687.061883,
+        "mape": 0.237373,
+        "n": 1,
+        "rmse": 2687.061883
+       },
+       "persistence_error": {
+        "bias": -0.174912,
+        "mae": 1980.0,
+        "mape": 0.174912,
+        "n": 1,
+        "rmse": 1980.0
+       },
+       "points": [
+        {
+         "ape": 0.237373,
+         "horizon_years": 10,
+         "observed": 11320.0,
+         "persistence": 9340.0,
+         "predicted": 14007.061883,
+         "truth": "observed",
+         "year": 2011
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        1981,
+        1991,
+        2001
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": 0.237373,
+      "mae": 2687.061883,
+      "mape": 0.237373,
+      "n": 1,
+      "rmse": 2687.061883
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": 0.237373,
+      "mae": 2687.061883,
+      "mape": 0.237373,
+      "n": 1,
+      "rmse": 2687.061883
+     },
+     "scored_truth": "observed",
+     "truth_mix": [
+      "observed"
+     ],
+     "verdict": "fails: MAPE 23.7%, over-predicts by 23.7% on average",
+     "window": [
+      1981,
+      2011
+     ],
+     "years_present": [
+      1981,
+      1991,
+      2001,
+      2011
+     ]
+    }
+   ],
+   "unit": "people/km2",
+   "window_available": [
+    1981,
+    2011
+   ],
+   "window_requested": [
+    1976,
+    2026
+   ]
+  },
+  "gdp_nsdp": {
+   "field": "gdp_nsdp",
+   "missing_windows": [],
+   "notes": [
+    "1993-2002 and 2011-2025 are different base-year series; no prediction crosses the 2003-2010 gap"
+   ],
+   "segments": [
+    {
+     "all_truth_error": {
+      "bias": 0.031139,
+      "mae": 4261.0435,
+      "mape": 0.072095,
+      "n": 12,
+      "rmse": 5723.803674
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": -0.02472,
+        "mae": 2288.2551,
+        "mape": 0.045491,
+        "n": 7,
+        "rmse": 2578.184459
+       },
+       "cutoff": 1995,
+       "fit": {
+        "growth_per_year": 0.15799332,
+        "intercept": -282.47861622,
+        "slope": 0.14668861
+       },
+       "observed_error": {
+        "bias": -0.02472,
+        "mae": 2288.2551,
+        "mape": 0.045491,
+        "n": 7,
+        "rmse": 2578.184459
+       },
+       "persistence_error": {
+        "bias": -0.449714,
+        "mae": 24217.052857,
+        "mape": 0.449714,
+        "n": 7,
+        "rmse": 27347.52919
+       },
+       "points": [
+        {
+         "ape": 0.010964,
+         "horizon_years": 1,
+         "observed": 30420.49,
+         "persistence": 25434.24,
+         "predicted": 30086.960472,
+         "truth": "observed",
+         "year": 1996
+        },
+        {
+         "ape": 0.06872,
+         "horizon_years": 2,
+         "observed": 37411.42,
+         "persistence": 25434.24,
+         "predicted": 34840.499187,
+         "truth": "observed",
+         "year": 1997
+        },
+        {
+         "ape": 0.06972,
+         "horizon_years": 3,
+         "observed": 43368.75,
+         "persistence": 25434.24,
+         "predicted": 40345.065257,
+         "truth": "observed",
+         "year": 1998
+        },
+        {
+         "ape": 0.036132,
+         "horizon_years": 4,
+         "observed": 48470.67,
+         "persistence": 25434.24,
+         "predicted": 46719.315985,
+         "truth": "observed",
+         "year": 1999
+        },
+        {
+         "ape": 0.0602,
+         "horizon_years": 5,
+         "observed": 57566.14,
+         "persistence": 25434.24,
+         "predicted": 54100.655735,
+         "truth": "observed",
+         "year": 2000
+        },
+        {
+         "ape": 0.017429,
+         "horizon_years": 6,
+         "observed": 61575.01,
+         "persistence": 25434.24,
+         "predicted": 62648.197845,
+         "truth": "observed",
+         "year": 2001
+        },
+        {
+         "ape": 0.05527,
+         "horizon_years": 7,
+         "observed": 68746.57,
+         "persistence": 25434.24,
+         "predicted": 72546.194494,
+         "truth": "observed",
+         "year": 2002
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        1993,
+        1994,
+        1995
+       ]
+      },
+      {
+       "all_truth_error": {
+        "bias": 0.110099,
+        "mae": 6951.577467,
+        "mape": 0.110099,
+        "n": 4,
+        "rmse": 8561.553587
+       },
+       "cutoff": 1998,
+       "fit": {
+        "growth_per_year": 0.17754335,
+        "intercept": -315.86103482,
+        "slope": 0.16343036
+       },
+       "observed_error": {
+        "bias": 0.110099,
+        "mae": 6951.577467,
+        "mape": 0.110099,
+        "n": 4,
+        "rmse": 8561.553587
+       },
+       "persistence_error": {
+        "bias": -0.254178,
+        "mae": 15720.8475,
+        "mape": 0.254178,
+        "n": 4,
+        "rmse": 17342.845222
+       },
+       "points": [
+        {
+         "ape": 0.048692,
+         "horizon_years": 1,
+         "observed": 48470.67,
+         "persistence": 43368.75,
+         "predicted": 50830.785279,
+         "truth": "observed",
+         "year": 1999
+        },
+        {
+         "ape": 0.039768,
+         "horizon_years": 2,
+         "observed": 57566.14,
+         "persistence": 43368.75,
+         "predicted": 59855.453169,
+         "truth": "observed",
+         "year": 2000
+        },
+        {
+         "ape": 0.144659,
+         "horizon_years": 3,
+         "observed": 61575.01,
+         "persistence": 43368.75,
+         "predicted": 70482.390827,
+         "truth": "observed",
+         "year": 2001
+        },
+        {
+         "ape": 0.207276,
+         "horizon_years": 4,
+         "observed": 68746.57,
+         "persistence": 43368.75,
+         "predicted": 82996.070594,
+         "truth": "observed",
+         "year": 2002
+        }
+       ],
+       "train_n": 6,
+       "train_years": [
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998
+       ]
+      },
+      {
+       "all_truth_error": {
+        "bias": 0.10631,
+        "mae": 7308.426433,
+        "mape": 0.10631,
+        "n": 1,
+        "rmse": 7308.426433
+       },
+       "cutoff": 2001,
+       "fit": {
+        "growth_per_year": 0.16286707,
+        "intercept": -290.83969495,
+        "slope": 0.15088856
+       },
+       "observed_error": {
+        "bias": 0.10631,
+        "mae": 7308.426433,
+        "mape": 0.10631,
+        "n": 1,
+        "rmse": 7308.426433
+       },
+       "persistence_error": {
+        "bias": -0.104319,
+        "mae": 7171.56,
+        "mape": 0.104319,
+        "n": 1,
+        "rmse": 7171.56
+       },
+       "points": [
+        {
+         "ape": 0.10631,
+         "horizon_years": 1,
+         "observed": 68746.57,
+         "persistence": 61575.01,
+         "predicted": 76054.996433,
+         "truth": "observed",
+         "year": 2002
+        }
+       ],
+       "train_n": 9,
+       "train_years": [
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": 0.031139,
+      "mae": 4261.0435,
+      "mape": 0.072095,
+      "n": 12,
+      "rmse": 5723.803674
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": 0.031139,
+      "mae": 4261.0435,
+      "mape": 0.072095,
+      "n": 12,
+      "rmse": 5723.803674
+     },
+     "scored_truth": "observed",
+     "truth_mix": [
+      "observed"
+     ],
+     "verdict": "within tolerance: MAPE 7.2%, bias +3.1%",
+     "window": [
+      1993,
+      2002
+     ],
+     "years_present": [
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002
+     ]
+    },
+    {
+     "all_truth_error": {
+      "bias": 0.231684,
+      "mae": 208441.219207,
+      "mape": 0.23371,
+      "n": 19,
+      "rmse": 275126.786539
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": 0.283762,
+        "mae": 252052.194518,
+        "mape": 0.283762,
+        "n": 12,
+        "rmse": 328649.111078
+       },
+       "cutoff": 2013,
+       "fit": {
+        "growth_per_year": 0.13430114,
+        "intercept": -240.75995691,
+        "slope": 0.12601672
+       },
+       "observed_error": {
+        "bias": 0.283762,
+        "mae": 252052.194518,
+        "mape": 0.283762,
+        "n": 12,
+        "rmse": 328649.111078
+       },
+       "persistence_error": {
+        "bias": -0.417172,
+        "mae": 351314.753333,
+        "mape": 0.417172,
+        "n": 12,
+        "rmse": 416841.064164
+       },
+       "points": [
+        {
+         "ape": 0.024384,
+         "horizon_years": 1,
+         "observed": 448486.65,
+         "persistence": 404841.01,
+         "predicted": 459422.630783,
+         "truth": "observed",
+         "year": 2014
+        },
+        {
+         "ape": 0.041157,
+         "horizon_years": 2,
+         "observed": 500523.65,
+         "persistence": 404841.01,
+         "predicted": 521123.613157,
+         "truth": "observed",
+         "year": 2015
+        },
+        {
+         "ape": 0.058304,
+         "horizon_years": 3,
+         "observed": 558545.6,
+         "persistence": 404841.01,
+         "predicted": 591111.10771,
+         "truth": "observed",
+         "year": 2016
+        },
+        {
+         "ape": 0.092672,
+         "horizon_years": 4,
+         "observed": 613631.4,
+         "persistence": 404841.01,
+         "predicted": 670498.002464,
+         "truth": "observed",
+         "year": 2017
+        },
+        {
+         "ape": 0.142291,
+         "horizon_years": 5,
+         "observed": 665808.08,
+         "persistence": 404841.01,
+         "predicted": 760546.647566,
+         "truth": "observed",
+         "year": 2018
+        },
+        {
+         "ape": 0.210211,
+         "horizon_years": 6,
+         "observed": 712841.92,
+         "persistence": 404841.01,
+         "predicted": 862688.928227,
+         "truth": "observed",
+         "year": 2019
+        },
+        {
+         "ape": 0.487233,
+         "horizon_years": 7,
+         "observed": 657966.4,
+         "persistence": 404841.01,
+         "predicted": 978549.033472,
+         "truth": "observed",
+         "year": 2020
+        },
+        {
+         "ape": 0.438995,
+         "horizon_years": 8,
+         "observed": 771350.26,
+         "persistence": 404841.01,
+         "predicted": 1109969.282759,
+         "truth": "observed",
+         "year": 2021
+        },
+        {
+         "ape": 0.423819,
+         "horizon_years": 9,
+         "observed": 884269.34,
+         "persistence": 404841.01,
+         "predicted": 1259039.421149,
+         "truth": "observed",
+         "year": 2022
+        },
+        {
+         "ape": 0.445328,
+         "horizon_years": 10,
+         "observed": 988100.71,
+         "persistence": 404841.01,
+         "predicted": 1428129.848843,
+         "truth": "observed",
+         "year": 2023
+        },
+        {
+         "ape": 0.496035,
+         "horizon_years": 11,
+         "observed": 1082815.04,
+         "persistence": 404841.01,
+         "predicted": 1619929.313488,
+         "truth": "observed",
+         "year": 2024
+        },
+        {
+         "ape": 0.544717,
+         "horizon_years": 12,
+         "observed": 1189530.11,
+         "persistence": 404841.01,
+         "predicted": 1837487.664602,
+         "truth": "observed",
+         "year": 2025
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        2011,
+        2012,
+        2013
+       ]
+      },
+      {
+       "all_truth_error": {
+        "bias": 0.16935,
+        "mae": 152144.733626,
+        "mape": 0.16935,
+        "n": 6,
+        "rmse": 153597.681201
+       },
+       "cutoff": 2019,
+       "fit": {
+        "growth_per_year": 0.10865564,
+        "intercept": -194.7390576,
+        "slope": 0.10314815
+       },
+       "observed_error": {
+        "bias": 0.16935,
+        "mae": 152144.733626,
+        "mape": 0.16935,
+        "n": 6,
+        "rmse": 153597.681202
+       },
+       "persistence_error": {
+        "bias": -0.201217,
+        "mae": 234455.23,
+        "mape": 0.229017,
+        "n": 6,
+        "rmse": 281573.273576
+       },
+       "points": [
+        {
+         "ape": 0.250184,
+         "horizon_years": 1,
+         "observed": 657966.4,
+         "persistence": 712841.92,
+         "predicted": 822579.2554,
+         "truth": "observed",
+         "year": 2020
+        },
+        {
+         "ape": 0.182287,
+         "horizon_years": 2,
+         "observed": 771350.26,
+         "persistence": 712841.92,
+         "predicted": 911957.131953,
+         "truth": "observed",
+         "year": 2021
+        },
+        {
+         "ape": 0.143369,
+         "horizon_years": 3,
+         "observed": 884269.34,
+         "persistence": 712841.92,
+         "predicted": 1011046.419006,
+         "truth": "observed",
+         "year": 2022
+        },
+        {
+         "ape": 0.134401,
+         "horizon_years": 4,
+         "observed": 988100.71,
+         "persistence": 712841.92,
+         "predicted": 1120902.316094,
+         "truth": "observed",
+         "year": 2023
+        },
+        {
+         "ape": 0.147652,
+         "horizon_years": 5,
+         "observed": 1082815.04,
+         "persistence": 712841.92,
+         "predicted": 1242694.676136,
+         "truth": "observed",
+         "year": 2024
+        },
+        {
+         "ape": 0.158206,
+         "horizon_years": 6,
+         "observed": 1189530.11,
+         "persistence": 712841.92,
+         "predicted": 1377720.463169,
+         "truth": "observed",
+         "year": 2025
+        }
+       ],
+       "train_n": 9,
+       "train_years": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+       ]
+      },
+      {
+       "all_truth_error": {
+        "bias": -0.019242,
+        "mae": 22888.428947,
+        "mape": 0.019242,
+        "n": 1,
+        "rmse": 22888.428947
+       },
+       "cutoff": 2024,
+       "fit": {
+        "growth_per_year": 0.09251744,
+        "intercept": -165.21170388,
+        "slope": 0.08848461
+       },
+       "observed_error": {
+        "bias": -0.019242,
+        "mae": 22888.428947,
+        "mape": 0.019242,
+        "n": 1,
+        "rmse": 22888.428947
+       },
+       "persistence_error": {
+        "bias": -0.089712,
+        "mae": 106715.07,
+        "mape": 0.089712,
+        "n": 1,
+        "rmse": 106715.07
+       },
+       "points": [
+        {
+         "ape": 0.019242,
+         "horizon_years": 1,
+         "observed": 1189530.11,
+         "persistence": 1082815.04,
+         "predicted": 1166641.681053,
+         "truth": "observed",
+         "year": 2025
+        }
+       ],
+       "train_n": 14,
+       "train_years": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": 0.231684,
+      "mae": 208441.219207,
+      "mape": 0.23371,
+      "n": 19,
+      "rmse": 275126.786539
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": 0.231684,
+      "mae": 208441.219207,
+      "mape": 0.23371,
+      "n": 19,
+      "rmse": 275126.786539
+     },
+     "scored_truth": "observed",
+     "truth_mix": [
+      "observed"
+     ],
+     "verdict": "fails: MAPE 23.4%, over-predicts by 23.2% on average",
+     "window": [
+      2011,
+      2025
+     ],
+     "years_present": [
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ]
+    }
+   ],
+   "unit": "crore INR/year",
+   "window_available": [
+    1993,
+    2025
+   ],
+   "window_requested": [
+    1976,
+    2026
+   ]
+  },
+  "literacy_rate": {
+   "field": "literacy_rate",
+   "missing_windows": [],
+   "notes": [
+    "missing years kept missing: 1982-1990, 1992-2000, 2002-2010"
+   ],
+   "segments": [
+    {
+     "all_truth_error": {
+      "bias": 0.113568,
+      "mae": 9.789599,
+      "mape": 0.113568,
+      "n": 1,
+      "rmse": 9.789599
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": 0.113568,
+        "mae": 9.789599,
+        "mape": 0.113568,
+        "n": 1,
+        "rmse": 9.789599
+       },
+       "cutoff": 2001,
+       "fit": {
+        "growth_per_year": 0.01425055,
+        "intercept": -23.89134656,
+        "slope": 0.01414997
+       },
+       "observed_error": {
+        "bias": 0.113568,
+        "mae": 9.789599,
+        "mape": 0.113568,
+        "n": 1,
+        "rmse": 9.789599
+       },
+       "persistence_error": {
+        "bias": -0.052552,
+        "mae": 4.53,
+        "mape": 0.052552,
+        "n": 1,
+        "rmse": 4.53
+       },
+       "points": [
+        {
+         "ape": 0.113568,
+         "horizon_years": 10,
+         "observed": 86.2,
+         "persistence": 81.67,
+         "predicted": 95.989599,
+         "truth": "observed",
+         "year": 2011
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        1981,
+        1991,
+        2001
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": 0.113568,
+      "mae": 9.789599,
+      "mape": 0.113568,
+      "n": 1,
+      "rmse": 9.789599
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": 0.113568,
+      "mae": 9.789599,
+      "mape": 0.113568,
+      "n": 1,
+      "rmse": 9.789599
+     },
+     "scored_truth": "observed",
+     "truth_mix": [
+      "observed"
+     ],
+     "verdict": "fails: MAPE 11.4%, over-predicts by 11.4% on average",
+     "window": [
+      1981,
+      2011
+     ],
+     "years_present": [
+      1981,
+      1991,
+      2001,
+      2011
+     ]
+    }
+   ],
+   "unit": "percent",
+   "window_available": [
+    1981,
+    2011
+   ],
+   "window_requested": [
+    1976,
+    2026
+   ]
+  },
+  "nsdp_per_capita": {
+   "field": "nsdp_per_capita",
+   "missing_windows": [],
+   "notes": [
+    "1993-2002 and 2011-2025 are different base-year series; no prediction crosses the 2003-2010 gap"
+   ],
+   "segments": [
+    {
+     "all_truth_error": {
+      "bias": 0.022719,
+      "mae": 2807.623486,
+      "mape": 0.066797,
+      "n": 12,
+      "rmse": 3695.432807
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": -0.032365,
+        "mae": 1595.068294,
+        "mape": 0.043196,
+        "n": 7,
+        "rmse": 1856.009968
+       },
+       "cutoff": 1995,
+       "fit": {
+        "growth_per_year": 0.11395223,
+        "intercept": -205.24456567,
+        "slope": 0.10791426
+       },
+       "observed_error": {
+        "bias": -0.032365,
+        "mae": 1595.068294,
+        "mape": 0.043196,
+        "n": 7,
+        "rmse": 1856.009968
+       },
+       "persistence_error": {
+        "bias": -0.372867,
+        "mae": 14832.0,
+        "mape": 0.372867,
+        "n": 7,
+        "rmse": 16438.713618
+       },
+       "points": [
+        {
+         "ape": 0.011638,
+         "horizon_years": 1,
+         "observed": 25952.0,
+         "persistence": 22542.0,
+         "predicted": 25649.978907,
+         "truth": "observed",
+         "year": 1996
+        },
+        {
+         "ape": 0.070378,
+         "horizon_years": 2,
+         "observed": 30736.0,
+         "persistence": 22542.0,
+         "predicted": 28572.85124,
+         "truth": "observed",
+         "year": 1997
+        },
+        {
+         "ape": 0.072912,
+         "horizon_years": 3,
+         "observed": 34332.0,
+         "persistence": 22542.0,
+         "predicted": 31828.791397,
+         "truth": "observed",
+         "year": 1998
+        },
+        {
+         "ape": 0.041529,
+         "horizon_years": 4,
+         "observed": 36992.0,
+         "persistence": 22542.0,
+         "predicted": 35455.753201,
+         "truth": "observed",
+         "year": 1999
+        },
+        {
+         "ape": 0.068007,
+         "horizon_years": 5,
+         "observed": 42378.0,
+         "persistence": 22542.0,
+         "predicted": 39496.015396,
+         "truth": "observed",
+         "year": 2000
+        },
+        {
+         "ape": 0.005615,
+         "horizon_years": 6,
+         "observed": 43751.0,
+         "persistence": 22542.0,
+         "predicted": 43996.674483,
+         "truth": "observed",
+         "year": 2001
+        },
+        {
+         "ape": 0.032293,
+         "horizon_years": 7,
+         "observed": 47477.0,
+         "persistence": 22542.0,
+         "predicted": 49010.193716,
+         "truth": "observed",
+         "year": 2002
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        1993,
+        1994,
+        1995
+       ]
+      },
+      {
+       "all_truth_error": {
+        "bias": 0.101345,
+        "mae": 4518.087029,
+        "mape": 0.101345,
+        "n": 4,
+        "rmse": 5475.541614
+       },
+       "cutoff": 1998,
+       "fit": {
+        "growth_per_year": 0.13351017,
+        "intercept": -239.94932259,
+        "slope": 0.12531917
+       },
+       "observed_error": {
+        "bias": 0.101345,
+        "mae": 4518.087029,
+        "mape": 0.101345,
+        "n": 4,
+        "rmse": 5475.541614
+       },
+       "persistence_error": {
+        "bias": -0.188482,
+        "mae": 8317.5,
+        "mape": 0.188482,
+        "n": 4,
+        "rmse": 9128.558238
+       },
+       "points": [
+        {
+         "ape": 0.046271,
+         "horizon_years": 1,
+         "observed": 36992.0,
+         "persistence": 34332.0,
+         "predicted": 38703.668374,
+         "truth": "observed",
+         "year": 1999
+        },
+        {
+         "ape": 0.035231,
+         "horizon_years": 2,
+         "observed": 42378.0,
+         "persistence": 34332.0,
+         "predicted": 43871.001831,
+         "truth": "observed",
+         "year": 2000
+        },
+        {
+         "ape": 0.136619,
+         "horizon_years": 3,
+         "observed": 43751.0,
+         "persistence": 34332.0,
+         "predicted": 49728.226872,
+         "truth": "observed",
+         "year": 2001
+        },
+        {
+         "ape": 0.187258,
+         "horizon_years": 4,
+         "observed": 47477.0,
+         "persistence": 34332.0,
+         "predicted": 56367.45104,
+         "truth": "observed",
+         "year": 2002
+        }
+       ],
+       "train_n": 6,
+       "train_years": [
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998
+       ]
+      },
+      {
+       "all_truth_error": {
+        "bias": 0.093807,
+        "mae": 4453.655651,
+        "mape": 0.093807,
+        "n": 1,
+        "rmse": 4453.655651
+       },
+       "cutoff": 2001,
+       "fit": {
+        "growth_per_year": 0.12024004,
+        "intercept": -216.45538652,
+        "slope": 0.11354298
+       },
+       "observed_error": {
+        "bias": 0.093807,
+        "mae": 4453.655651,
+        "mape": 0.093807,
+        "n": 1,
+        "rmse": 4453.655651
+       },
+       "persistence_error": {
+        "bias": -0.07848,
+        "mae": 3726.0,
+        "mape": 0.07848,
+        "n": 1,
+        "rmse": 3726.0
+       },
+       "points": [
+        {
+         "ape": 0.093807,
+         "horizon_years": 1,
+         "observed": 47477.0,
+         "persistence": 43751.0,
+         "predicted": 51930.655651,
+         "truth": "observed",
+         "year": 2002
+        }
+       ],
+       "train_n": 9,
+       "train_years": [
+        1993,
+        1994,
+        1995,
+        1996,
+        1997,
+        1998,
+        1999,
+        2000,
+        2001
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": 0.022719,
+      "mae": 2807.623486,
+      "mape": 0.066797,
+      "n": 12,
+      "rmse": 3695.432807
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": 0.022719,
+      "mae": 2807.623486,
+      "mape": 0.066797,
+      "n": 12,
+      "rmse": 3695.432807
+     },
+     "scored_truth": "observed",
+     "truth_mix": [
+      "observed"
+     ],
+     "verdict": "within tolerance: MAPE 6.7%, bias +2.3%",
+     "window": [
+      1993,
+      2002
+     ],
+     "years_present": [
+      1993,
+      1994,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002
+     ]
+    },
+    {
+     "all_truth_error": {
+      "bias": 0.216782,
+      "mae": 91508.235865,
+      "mape": 0.219374,
+      "n": 19,
+      "rmse": 118348.314036
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": 0.265453,
+        "mae": 110494.015498,
+        "mape": 0.265453,
+        "n": 12,
+        "rmse": 141095.16491
+       },
+       "cutoff": 2013,
+       "fit": {
+        "growth_per_year": 0.10990325,
+        "intercept": -197.56420972,
+        "slope": 0.10427285
+       },
+       "observed_error": {
+        "bias": 0.265453,
+        "mae": 110494.015498,
+        "mape": 0.265453,
+        "n": 12,
+        "rmse": 141095.16491
+       },
+       "persistence_error": {
+        "bias": -0.348109,
+        "mae": 140277.583333,
+        "mape": 0.348109,
+        "n": 12,
+        "rmse": 164279.636031
+       },
+       "points": [
+        {
+         "ape": 0.023601,
+         "horizon_years": 1,
+         "observed": 247209.0,
+         "persistence": 227900.0,
+         "predicted": 253043.325517,
+         "truth": "observed",
+         "year": 2014
+        },
+        {
+         "ape": 0.039194,
+         "horizon_years": 2,
+         "observed": 270261.0,
+         "persistence": 227900.0,
+         "predicted": 280853.610373,
+         "truth": "observed",
+         "year": 2015
+        },
+        {
+         "ape": 0.054684,
+         "horizon_years": 3,
+         "observed": 295558.0,
+         "persistence": 227900.0,
+         "predicted": 311720.336027,
+         "truth": "observed",
+         "year": 2016
+        },
+        {
+         "ape": 0.086882,
+         "horizon_years": 4,
+         "observed": 318323.0,
+         "persistence": 227900.0,
+         "predicted": 345979.415269,
+         "truth": "observed",
+         "year": 2017
+        },
+        {
+         "ape": 0.133657,
+         "horizon_years": 5,
+         "observed": 338730.0,
+         "persistence": 227900.0,
+         "predicted": 384003.678795,
+         "truth": "observed",
+         "year": 2018
+        },
+        {
+         "ape": 0.19789,
+         "horizon_years": 6,
+         "observed": 355798.0,
+         "persistence": 227900.0,
+         "predicted": 426206.93261,
+         "truth": "observed",
+         "year": 2019
+        },
+        {
+         "ape": 0.467677,
+         "horizon_years": 7,
+         "observed": 322311.0,
+         "persistence": 227900.0,
+         "predicted": 473048.461345,
+         "truth": "observed",
+         "year": 2020
+        },
+        {
+         "ape": 0.415869,
+         "horizon_years": 8,
+         "observed": 370824.0,
+         "persistence": 227900.0,
+         "predicted": 525038.026507,
+         "truth": "observed",
+         "year": 2021
+        },
+        {
+         "ape": 0.396768,
+         "horizon_years": 9,
+         "observed": 417207.0,
+         "persistence": 227900.0,
+         "predicted": 582741.414049,
+         "truth": "observed",
+         "year": 2022
+        },
+        {
+         "ape": 0.413099,
+         "horizon_years": 10,
+         "observed": 457708.0,
+         "persistence": 227900.0,
+         "predicted": 646786.591645,
+         "truth": "observed",
+         "year": 2023
+        },
+        {
+         "ape": 0.457333,
+         "horizon_years": 11,
+         "observed": 492592.0,
+         "persistence": 227900.0,
+         "predicted": 717870.542656,
+         "truth": "observed",
+         "year": 2024
+        },
+        {
+         "ape": 0.498781,
+         "horizon_years": 12,
+         "observed": 531610.0,
+         "persistence": 227900.0,
+         "predicted": 796766.851184,
+         "truth": "observed",
+         "year": 2025
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        2011,
+        2012,
+        2013
+       ]
+      },
+      {
+       "all_truth_error": {
+        "bias": 0.159674,
+        "mae": 66606.177815,
+        "mape": 0.159674,
+        "n": 6,
+        "rmse": 67149.855137
+       },
+       "cutoff": 2019,
+       "fit": {
+        "growth_per_year": 0.08620209,
+        "intercept": -154.12533511,
+        "slope": 0.08268729
+       },
+       "observed_error": {
+        "bias": 0.159674,
+        "mae": 66606.177815,
+        "mape": 0.159674,
+        "n": 6,
+        "rmse": 67149.855138
+       },
+       "persistence_error": {
+        "bias": -0.152481,
+        "mae": 87406.333333,
+        "mape": 0.187113,
+        "n": 6,
+        "rmse": 104184.396629
+       },
+       "points": [
+        {
+         "ape": 0.245723,
+         "horizon_years": 1,
+         "observed": 322311.0,
+         "persistence": 355798.0,
+         "predicted": 401510.068596,
+         "truth": "observed",
+         "year": 2020
+        },
+        {
+         "ape": 0.176086,
+         "horizon_years": 2,
+         "observed": 370824.0,
+         "persistence": 355798.0,
+         "predicted": 436121.074729,
+         "truth": "observed",
+         "year": 2021
+        },
+        {
+         "ape": 0.135445,
+         "horizon_years": 3,
+         "observed": 417207.0,
+         "persistence": 355798.0,
+         "predicted": 473715.621848,
+         "truth": "observed",
+         "year": 2022
+        },
+        {
+         "ape": 0.12419,
+         "horizon_years": 4,
+         "observed": 457708.0,
+         "persistence": 355798.0,
+         "predicted": 514550.897414,
+         "truth": "observed",
+         "year": 2023
+        },
+        {
+         "ape": 0.134623,
+         "horizon_years": 5,
+         "observed": 492592.0,
+         "persistence": 355798.0,
+         "predicted": 558906.258984,
+         "truth": "observed",
+         "year": 2024
+        },
+        {
+         "ape": 0.141975,
+         "horizon_years": 6,
+         "observed": 531610.0,
+         "persistence": 355798.0,
+         "predicted": 607085.14532,
+         "truth": "observed",
+         "year": 2025
+        }
+       ],
+       "train_n": 9,
+       "train_years": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+       ]
+      },
+      {
+       "all_truth_error": {
+        "bias": -0.024626,
+        "mae": 13091.228565,
+        "mape": 0.024626,
+        "n": 1,
+        "rmse": 13091.228565
+       },
+       "cutoff": 2024,
+       "fit": {
+        "growth_per_year": 0.07125012,
+        "intercept": -126.21453699,
+        "slope": 0.06882631
+       },
+       "observed_error": {
+        "bias": -0.024626,
+        "mae": 13091.228565,
+        "mape": 0.024626,
+        "n": 1,
+        "rmse": 13091.228565
+       },
+       "persistence_error": {
+        "bias": -0.073396,
+        "mae": 39018.0,
+        "mape": 0.073396,
+        "n": 1,
+        "rmse": 39018.0
+       },
+       "points": [
+        {
+         "ape": 0.024626,
+         "horizon_years": 1,
+         "observed": 531610.0,
+         "persistence": 492592.0,
+         "predicted": 518518.771435,
+         "truth": "observed",
+         "year": 2025
+        }
+       ],
+       "train_n": 14,
+       "train_years": [
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": 0.216782,
+      "mae": 91508.235865,
+      "mape": 0.219374,
+      "n": 19,
+      "rmse": 118348.314036
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": 0.216782,
+      "mae": 91508.235865,
+      "mape": 0.219374,
+      "n": 19,
+      "rmse": 118348.314036
+     },
+     "scored_truth": "observed",
+     "truth_mix": [
+      "observed"
+     ],
+     "verdict": "fails: MAPE 21.9%, over-predicts by 21.7% on average",
+     "window": [
+      2011,
+      2025
+     ],
+     "years_present": [
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ]
+    }
+   ],
+   "unit": "INR/person/year",
+   "window_available": [
+    1993,
+    2025
+   ],
+   "window_requested": [
+    1976,
+    2026
+   ]
+  },
+  "population": {
+   "field": "population",
+   "missing_windows": [],
+   "notes": [
+    "2012-2025 are official NCP projections (derived), scored separately from census observations",
+    "missing years kept missing: 1982-1990, 1992-2000, 2002-2010"
+   ],
+   "segments": [
+    {
+     "all_truth_error": {
+      "bias": 0.237194,
+      "mae": 3982000.399248,
+      "mape": 0.237194,
+      "n": 1,
+      "rmse": 3982000.399248
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": 0.237194,
+        "mae": 3982000.399248,
+        "mape": 0.237194,
+        "n": 1,
+        "rmse": 3982000.399248
+       },
+       "cutoff": 2001,
+       "fit": {
+        "growth_per_year": 0.0408361,
+        "intercept": -63.63991634,
+        "slope": 0.04002433
+       },
+       "observed_error": {
+        "bias": 0.237194,
+        "mae": 3982000.399248,
+        "mape": 0.237194,
+        "n": 1,
+        "rmse": 3982000.399248
+       },
+       "persistence_error": {
+        "bias": -0.174973,
+        "mae": 2937434.0,
+        "mape": 0.174973,
+        "n": 1,
+        "rmse": 2937434.0
+       },
+       "points": [
+        {
+         "ape": 0.237194,
+         "horizon_years": 10,
+         "observed": 16787941.0,
+         "persistence": 13850507.0,
+         "predicted": 20769941.399248,
+         "truth": "observed",
+         "year": 2011
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        1981,
+        1991,
+        2001
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": 0.237194,
+      "mae": 3982000.399248,
+      "mape": 0.237194,
+      "n": 1,
+      "rmse": 3982000.399248
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": 0.237194,
+      "mae": 3982000.399248,
+      "mape": 0.237194,
+      "n": 1,
+      "rmse": 3982000.399248
+     },
+     "scored_truth": "observed",
+     "truth_mix": [
+      "observed"
+     ],
+     "verdict": "fails: MAPE 23.7%, over-predicts by 23.7% on average",
+     "window": [
+      1981,
+      2011
+     ],
+     "years_present": [
+      1981,
+      1991,
+      2001,
+      2011
+     ]
+    },
+    {
+     "all_truth_error": {
+      "bias": 0.009262,
+      "mae": 198461.622929,
+      "mape": 0.009262,
+      "n": 18,
+      "rmse": 247584.855952
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": 0.010811,
+        "mae": 230201.479812,
+        "mape": 0.010811,
+        "n": 11,
+        "rmse": 288064.917217
+       },
+       "cutoff": 2014,
+       "fit": {
+        "growth_per_year": 0.02151029,
+        "intercept": -26.14854266,
+        "slope": 0.0212822
+       },
+       "observed_error": {
+        "bias": null,
+        "mae": null,
+        "mape": null,
+        "n": 0,
+        "rmse": null
+       },
+       "persistence_error": {
+        "bias": null,
+        "mae": null,
+        "mape": null,
+        "n": 0,
+        "rmse": null
+       },
+       "points": [
+        {
+         "ape": 0.000736,
+         "horizon_years": 1,
+         "observed": 18520000.0,
+         "persistence": 18142000.0,
+         "predicted": 18533638.512643,
+         "truth": "derived",
+         "year": 2015
+        },
+        {
+         "ape": 0.001815,
+         "horizon_years": 2,
+         "observed": 18898000.0,
+         "persistence": 18142000.0,
+         "predicted": 18932302.359448,
+         "truth": "derived",
+         "year": 2016
+        },
+        {
+         "ape": 0.003244,
+         "horizon_years": 3,
+         "observed": 19277000.0,
+         "persistence": 18142000.0,
+         "predicted": 19339541.579223,
+         "truth": "derived",
+         "year": 2017
+        },
+        {
+         "ape": 0.005064,
+         "horizon_years": 4,
+         "observed": 19656000.0,
+         "persistence": 18142000.0,
+         "predicted": 19755540.630685,
+         "truth": "derived",
+         "year": 2018
+        },
+        {
+         "ape": 0.007262,
+         "horizon_years": 5,
+         "observed": 20035000.0,
+         "persistence": 18142000.0,
+         "predicted": 20180487.940312,
+         "truth": "derived",
+         "year": 2019
+        },
+        {
+         "ape": 0.009825,
+         "horizon_years": 6,
+         "observed": 20414000.0,
+         "persistence": 18142000.0,
+         "predicted": 20614575.987685,
+         "truth": "derived",
+         "year": 2020
+        },
+        {
+         "ape": 0.012355,
+         "horizon_years": 7,
+         "observed": 20801000.0,
+         "persistence": 18142000.0,
+         "predicted": 21058001.39268,
+         "truth": "derived",
+         "year": 2021
+        },
+        {
+         "ape": 0.014908,
+         "horizon_years": 8,
+         "observed": 21195000.0,
+         "persistence": 18142000.0,
+         "predicted": 21510965.00452,
+         "truth": "derived",
+         "year": 2022
+        },
+        {
+         "ape": 0.017865,
+         "horizon_years": 9,
+         "observed": 21588000.0,
+         "persistence": 18142000.0,
+         "predicted": 21973671.992753,
+         "truth": "derived",
+         "year": 2023
+        },
+        {
+         "ape": 0.021123,
+         "horizon_years": 10,
+         "observed": 21982000.0,
+         "persistence": 18142000.0,
+         "predicted": 22446331.940182,
+         "truth": "derived",
+         "year": 2024
+        },
+        {
+         "ape": 0.024721,
+         "horizon_years": 11,
+         "observed": 22376000.0,
+         "persistence": 18142000.0,
+         "predicted": 22929158.937796,
+         "truth": "derived",
+         "year": 2025
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        2012,
+        2013,
+        2014
+       ]
+      },
+      {
+       "all_truth_error": {
+        "bias": 0.007194,
+        "mae": 156075.206125,
+        "mape": 0.007194,
+        "n": 6,
+        "rmse": 173124.104198
+       },
+       "cutoff": 2019,
+       "fit": {
+        "growth_per_year": 0.02045649,
+        "intercept": -24.07052789,
+        "slope": 0.02025007
+       },
+       "observed_error": {
+        "bias": null,
+        "mae": null,
+        "mape": null,
+        "n": 0,
+        "rmse": null
+       },
+       "persistence_error": {
+        "bias": null,
+        "mae": null,
+        "mape": null,
+        "n": 0,
+        "rmse": null
+       },
+       "points": [
+        {
+         "ape": 0.002878,
+         "horizon_years": 1,
+         "observed": 20414000.0,
+         "persistence": 20035000.0,
+         "predicted": 20472741.791269,
+         "truth": "derived",
+         "year": 2020
+        },
+        {
+         "ape": 0.004353,
+         "horizon_years": 2,
+         "observed": 20801000.0,
+         "persistence": 20035000.0,
+         "predicted": 20891542.215192,
+         "truth": "derived",
+         "year": 2021
+        },
+        {
+         "ape": 0.005846,
+         "horizon_years": 3,
+         "observed": 21195000.0,
+         "persistence": 20035000.0,
+         "predicted": 21318909.825517,
+         "truth": "derived",
+         "year": 2022
+        },
+        {
+         "ape": 0.007737,
+         "horizon_years": 4,
+         "observed": 21588000.0,
+         "persistence": 20035000.0,
+         "predicted": 21755019.876801,
+         "truth": "derived",
+         "year": 2023
+        },
+        {
+         "ape": 0.00992,
+         "horizon_years": 5,
+         "observed": 21982000.0,
+         "persistence": 20035000.0,
+         "predicted": 22200051.208694,
+         "truth": "derived",
+         "year": 2024
+        },
+        {
+         "ape": 0.012432,
+         "horizon_years": 6,
+         "observed": 22376000.0,
+         "persistence": 20035000.0,
+         "predicted": 22654186.319278,
+         "truth": "derived",
+         "year": 2025
+        }
+       ],
+       "train_n": 8,
+       "train_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+       ]
+      },
+      {
+       "all_truth_error": {
+        "bias": 0.004632,
+        "mae": 103641.698051,
+        "mape": 0.004632,
+        "n": 1,
+        "rmse": 103641.698051
+       },
+       "cutoff": 2024,
+       "fit": {
+        "growth_per_year": 0.01967265,
+        "intercept": -22.52221676,
+        "slope": 0.01948165
+       },
+       "observed_error": {
+        "bias": null,
+        "mae": null,
+        "mape": null,
+        "n": 0,
+        "rmse": null
+       },
+       "persistence_error": {
+        "bias": null,
+        "mae": null,
+        "mape": null,
+        "n": 0,
+        "rmse": null
+       },
+       "points": [
+        {
+         "ape": 0.004632,
+         "horizon_years": 1,
+         "observed": 22376000.0,
+         "persistence": 21982000.0,
+         "predicted": 22479641.698051,
+         "truth": "derived",
+         "year": 2025
+        }
+       ],
+       "train_n": 13,
+       "train_years": [
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": null,
+      "mae": null,
+      "mape": null,
+      "n": 0,
+      "rmse": null
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": 0.009262,
+      "mae": 198461.622929,
+      "mape": 0.009262,
+      "n": 18,
+      "rmse": 247584.855952
+     },
+     "scored_truth": "derived",
+     "truth_mix": [
+      "derived"
+     ],
+     "verdict": "within tolerance: MAPE 0.9%, bias +0.9% against derived values",
+     "window": [
+      2012,
+      2025
+     ],
+     "years_present": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+     ]
+    }
+   ],
+   "unit": "people",
+   "window_available": [
+    1981,
+    2025
+   ],
+   "window_requested": [
+    1976,
+    2026
+   ]
+  },
+  "sc_share": {
+   "field": "sc_share",
+   "missing_windows": [],
+   "notes": [
+    "missing years kept missing: 1982-1990, 1992-2000, 2002-2010"
+   ],
+   "segments": [
+    {
+     "all_truth_error": {
+      "bias": 0.007288,
+      "mae": 0.122068,
+      "mape": 0.007288,
+      "n": 1,
+      "rmse": 0.122068
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": 0.007288,
+        "mae": 0.122068,
+        "mape": 0.007288,
+        "n": 1,
+        "rmse": 0.122068
+       },
+       "cutoff": 2001,
+       "fit": {
+        "growth_per_year": -0.00317199,
+        "intercept": 9.21467516,
+        "slope": -0.00317703
+       },
+       "observed_error": {
+        "bias": null,
+        "mae": null,
+        "mape": null,
+        "n": 0,
+        "rmse": null
+       },
+       "persistence_error": {
+        "bias": null,
+        "mae": null,
+        "mape": null,
+        "n": 0,
+        "rmse": null
+       },
+       "points": [
+        {
+         "ape": 0.007288,
+         "horizon_years": 10,
+         "observed": 16.75,
+         "persistence": 16.92,
+         "predicted": 16.872068,
+         "truth": "derived",
+         "year": 2011
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        1981,
+        1991,
+        2001
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": null,
+      "mae": null,
+      "mape": null,
+      "n": 0,
+      "rmse": null
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": 0.007288,
+      "mae": 0.122068,
+      "mape": 0.007288,
+      "n": 1,
+      "rmse": 0.122068
+     },
+     "scored_truth": "derived",
+     "truth_mix": [
+      "derived"
+     ],
+     "verdict": "within tolerance: MAPE 0.7%, bias +0.7% against derived values",
+     "window": [
+      1981,
+      2011
+     ],
+     "years_present": [
+      1981,
+      1991,
+      2001,
+      2011
+     ]
+    }
+   ],
+   "unit": "percent",
+   "window_available": [
+    1981,
+    2011
+   ],
+   "window_requested": [
+    1976,
+    2026
+   ]
+  },
+  "sex_ratio": {
+   "field": "sex_ratio",
+   "missing_windows": [],
+   "notes": [
+    "missing years kept missing: 1982-1990, 1992-2000, 2002-2010"
+   ],
+   "segments": [
+    {
+     "all_truth_error": {
+      "bias": -0.041706,
+      "mae": 36.20085,
+      "mape": 0.041706,
+      "n": 1,
+      "rmse": 36.20085
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": -0.041706,
+        "mae": 36.20085,
+        "mape": 0.041706,
+        "n": 1,
+        "rmse": 36.20085
+       },
+       "cutoff": 2001,
+       "fit": {
+        "growth_per_year": 0.00079837,
+        "intercept": 5.11870733,
+        "slope": 0.00079805
+       },
+       "observed_error": {
+        "bias": -0.041706,
+        "mae": 36.20085,
+        "mape": 0.041706,
+        "n": 1,
+        "rmse": 36.20085
+       },
+       "persistence_error": {
+        "bias": -0.054147,
+        "mae": 47.0,
+        "mape": 0.054147,
+        "n": 1,
+        "rmse": 47.0
+       },
+       "points": [
+        {
+         "ape": 0.041706,
+         "horizon_years": 10,
+         "observed": 868.0,
+         "persistence": 821.0,
+         "predicted": 831.79915,
+         "truth": "observed",
+         "year": 2011
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        1981,
+        1991,
+        2001
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": -0.041706,
+      "mae": 36.20085,
+      "mape": 0.041706,
+      "n": 1,
+      "rmse": 36.20085
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": -0.041706,
+      "mae": 36.20085,
+      "mape": 0.041706,
+      "n": 1,
+      "rmse": 36.20085
+     },
+     "scored_truth": "observed",
+     "truth_mix": [
+      "observed"
+     ],
+     "verdict": "within tolerance: MAPE 4.2%, bias -4.2%",
+     "window": [
+      1981,
+      2011
+     ],
+     "years_present": [
+      1981,
+      1991,
+      2001,
+      2011
+     ]
+    }
+   ],
+   "unit": "females/1000 males",
+   "window_available": [
+    1981,
+    2011
+   ],
+   "window_requested": [
+    1976,
+    2026
+   ]
+  },
+  "workforce_participation_rate": {
+   "field": "workforce_participation_rate",
+   "missing_windows": [],
+   "notes": [
+    "missing years kept missing: 1982-1990, 1992-2000, 2002-2010"
+   ],
+   "segments": [
+    {
+     "all_truth_error": {
+      "bias": -0.014109,
+      "mae": 0.469829,
+      "mape": 0.014109,
+      "n": 1,
+      "rmse": 0.469829
+     },
+     "cutoffs": [
+      {
+       "all_truth_error": {
+        "bias": -0.014109,
+        "mae": 0.469829,
+        "mape": 0.014109,
+        "n": 1,
+        "rmse": 0.469829
+       },
+       "cutoff": 2001,
+       "fit": {
+        "growth_per_year": 0.00095433,
+        "intercept": 1.57310515,
+        "slope": 0.00095388
+       },
+       "observed_error": {
+        "bias": null,
+        "mae": null,
+        "mape": null,
+        "n": 0,
+        "rmse": null
+       },
+       "persistence_error": {
+        "bias": null,
+        "mae": null,
+        "mape": null,
+        "n": 0,
+        "rmse": null
+       },
+       "points": [
+        {
+         "ape": 0.014109,
+         "horizon_years": 10,
+         "observed": 33.3,
+         "persistence": 32.81,
+         "predicted": 32.830171,
+         "truth": "derived",
+         "year": 2011
+        }
+       ],
+       "train_n": 3,
+       "train_years": [
+        1981,
+        1991,
+        2001
+       ]
+      }
+     ],
+     "observed_error": {
+      "bias": null,
+      "mae": null,
+      "mape": null,
+      "n": 0,
+      "rmse": null
+     },
+     "scopes": [
+      "state"
+     ],
+     "scored_error": {
+      "bias": -0.014109,
+      "mae": 0.469829,
+      "mape": 0.014109,
+      "n": 1,
+      "rmse": 0.469829
+     },
+     "scored_truth": "derived",
+     "truth_mix": [
+      "derived"
+     ],
+     "verdict": "within tolerance: MAPE 1.4%, bias -1.4% against derived values",
+     "window": [
+      1981,
+      2011
+     ],
+     "years_present": [
+      1981,
+      1991,
+      2001,
+      2011
+     ]
+    }
+   ],
+   "unit": "percent",
+   "window_available": [
+    1981,
+    2011
+   ],
+   "window_requested": [
+    1976,
+    2026
+   ]
+  }
+ },
+ "label": "DATA_VALIDATION",
+ "method": "constant-growth (SIM baseline-equivalent) log-linear fit on each training window; persistence baseline",
+ "min_train": 3,
+ "summary": {
+  "failing_segments": 5,
+  "fields": 8,
+  "observed_segments": 8,
+  "scored_points": 86,
+  "scored_segments": 11
+ },
+ "version": "backcast-v1",
+ "window_requested": [
+  1976,
+  2026
+ ]
+}

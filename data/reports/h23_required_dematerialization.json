@@ -1,0 +1,113 @@
+{
+ "engine": {
+  "binding_share": 0.5686274509803921,
+  "binding_shares": {
+   "capital": 0.0,
+   "coordination": 0.0,
+   "demand": 0.0,
+   "energy": 0.43137254901960786,
+   "finance": 0.0,
+   "labor": 0.0,
+   "land": 0.0,
+   "materials": 0.5686274509803921
+  },
+  "circularity_end": 0.094,
+  "final_multiple": 33.752098756914606,
+  "horizon": 50,
+  "renewable_share_end": 0.6214958718812562,
+  "resources": {
+   "energy": {
+    "mode": "demand",
+    "note": "capacity is built against demand; the legacy mode is the pre-H23 capex-share rule",
+    "parameters": {
+     "energy_capacity_margin": 0.1,
+     "energy_intensity_decline": 0.014631,
+     "energy_renewable_learning": 0.2,
+     "energy_renewable_max": 0.8,
+     "energy_renewable_premium": 1.5,
+     "energy_renewable_rate": 0.03
+    },
+    "version": "h23-v1"
+   },
+   "materials": {
+    "circularity": 0.094,
+    "mode": "demand",
+    "note": "recycling is the Eurostat CMUR definition: recycled material over material demand; extraction pays a rising cost as the reserve is drawn down",
+    "parameters": {
+     "materials_extraction_budget": 1.0,
+     "materials_intensity_decline": 0.015751,
+     "materials_recycling": 0.094,
+     "materials_reserve": 1000000000.0,
+     "materials_scarcity_exponent": 1.0
+    },
+    "version": "h23-v1"
+   }
+  }
+ },
+ "gate_stamp": {
+  "gates_passed": "3/9",
+  "passed_gates": [
+   "G4",
+   "G7",
+   "G9"
+  ],
+  "version": "h23-v1"
+ },
+ "horizon_years": 50,
+ "label": "MECHANISTIC_SCENARIO",
+ "not_data": true,
+ "note": "scenario arithmetic on the material balance; the observed dematerialization is the held-out DMC-per-GDP trend and the observed circularity is the CMUR median",
+ "observed": {
+  "circularity": {
+   "median": 0.075,
+   "n": 405,
+   "p90": 0.18660000000000004,
+   "source_id": "eurostat_cmur",
+   "status": "ok",
+   "window": [
+    2024,
+    2024
+   ]
+  },
+  "dematerialization_median": 0.012002981855308301,
+  "dematerialization_top_decile": 0.0411510936484399,
+  "n_countries": 35,
+  "period": [
+   2013,
+   2023
+  ]
+ },
+ "requirements": [
+  {
+   "circularity_at_observed_dematerialization": 0.9243806620201708,
+   "circularity_if_intensity_falls_with_output": -0.47641979792343925,
+   "circularity_if_no_dematerialization": 0.99075,
+   "dematerialization_ratio": 2.3444868067763425,
+   "note": "primary extraction is (1 - c) * demand; the circularity requirement is arithmetic and falls sharply once observed dematerialization is included",
+   "observed_circularity": 0.075,
+   "observed_dematerialization_top_decile": 0.0411510936484399,
+   "required_dematerialization_flat_primary": 0.09647819614318509,
+   "required_output_growth": 0.09647819614318509,
+   "status": "ok",
+   "target": 100.0
+  },
+  {
+   "circularity_at_observed_dematerialization": 0.992438066202017,
+   "circularity_if_intensity_falls_with_output": -1.8059353629420842,
+   "circularity_if_no_dematerialization": 0.999075,
+   "dematerialization_ratio": 3.6002353366980215,
+   "note": "primary extraction is (1 - c) * demand; the circularity requirement is arithmetic and falls sharply once observed dematerialization is included",
+   "observed_circularity": 0.075,
+   "observed_dematerialization_top_decile": 0.0411510936484399,
+   "required_dematerialization_flat_primary": 0.14815362149688283,
+   "required_output_growth": 0.14815362149688283,
+   "status": "ok",
+   "target": 1000.0
+  }
+ ],
+ "targets": {
+  "1000x": 1000.0,
+  "100x": 100.0
+ },
+ "version": "h23-v1"
+}

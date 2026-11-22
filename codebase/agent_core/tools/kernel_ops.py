@@ -243,7 +243,7 @@ def kernel_emit_dev_change(input_data) -> str:
             sys_path.insert(0, str(root))
         if str(root / "codebase") not in sys_path:
             sys_path.insert(0, str(root / "codebase"))
-        from scripts.emit_dev_change import emit_dev_change
+        from scripts.dev.emit_dev_change import emit_dev_change
 
         event = emit_dev_change(summary, paths, module, importance)
         return json.dumps({

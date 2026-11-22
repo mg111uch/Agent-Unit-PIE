@@ -6,6 +6,9 @@ AgentComponents.AgentHeader = {
     const open = Vue.ref(false)
     const settingsOpen = Vue.ref(false)
     const switchError = Vue.ref(null)
+    const exportError = Vue.ref(null)
+    const exporting = Vue.ref(false)
+    const projectError = Vue.ref(null)
 
     const noProviders = Vue.computed(() => {
       const c = catalog.value
@@ -19,6 +22,11 @@ AgentComponents.AgentHeader = {
     function toggle() { if (canChange.value) { settingsOpen.value = false; open.value = !open.value } }
 
     function toggleSettings() { open.value = false; settingsOpen.value = !settingsOpen.value }
+
+    function toggleFileMode() {
+      exportError.value = null
+      store.toggleFileSelectMode()
+    }
 
     function isActive(name, model) {
       const a = catalog.value.active
@@ -40,6 +48,38 @@ AgentComponents.AgentHeader = {
       } catch (e) { switchError.value = e.message }
     }
 
+    async function addProject() {
+      projectError.value = null
+      const path = window.prompt('Project folder (absolute path):', '/home/')
+      if (!path || !path.trim()) return
+      try {
+        const res = await fetch('/api/projects', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ path: path.trim() }),
+        })
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(data.detail || 'Add project failed')
+        store.projectsVersion++
+        settingsOpen.value = false
+      } catch (e) {
+        projectError.value = String(e.message || e)
+      }
+    }
+
+    async function exportFiles() {
+      exportError.value = null
+      exporting.value = true
+      try {
+        await store.exportSelectedFiles()
+        settingsOpen.value = false
+      } catch (e) {
+        exportError.value = String(e.message || e)
+      } finally {
+        exporting.value = false
+      }
+    }
+
     Vue.onMounted(async () => {
       try {
         const res = await fetch('/api/providers')
@@ -53,6 +93,6 @@ AgentComponents.AgentHeader = {
     }
     if (typeof document !== 'undefined') document.addEventListener('mousedown', closeDropdown)
 
-    return { store, catalog, open, settingsOpen, switchError, noProviders, providerList, canChange, toggle, toggleSettings, isActive, switchModel }
+    return { store, catalog, open, settingsOpen, switchError, noProviders, providerList, canChange, toggle, toggleSettings, toggleFileMode, addProject, projectError, isActive, switchModel, exportFiles, exportError, exporting }
   }
 }

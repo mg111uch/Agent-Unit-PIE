@@ -18,6 +18,7 @@ from typing import Any, Dict, Mapping, Optional
 import numpy as np
 from scipy.stats import qmc
 
+from modules.simulators.popula_dyn.ext import registry
 from modules.simulators.popula_dyn.ext.aggregate import AggregateModel
 
 SAMPLERS = ("sobol", "lhs")
@@ -51,6 +52,7 @@ def sample(ranges: Mapping[str, Any], n: int, method: str = "sobol",
 def run_sweep(config: Mapping[str, Any], n: Optional[int] = None,
               method: Optional[str] = None,
               seed: Optional[int] = None) -> Dict[str, Any]:
+    registry.validate_config(config)
     sampling = dict(config.get("sampling") or {})
     n = int(n if n is not None else sampling.get("n", 100))
     method = method or sampling.get("method", "sobol")
@@ -91,6 +93,10 @@ def summary(results: Mapping[str, Any]) -> Dict[str, Any]:
     out: Dict[str, Any] = {
         "n": n, "targets": targets,
         "share_sustainable": float(np.mean(results["sustainable"])),
+        "share_sustainable_v2": float(np.mean(results["sustainable_v2"]))
+        if "sustainable_v2" in results else None,
+        "share_population_driven": float(np.mean(results["population_driven"]))
+        if "population_driven" in results else None,
         "binder_frequency": {names[i]: int(counts[i])
                              for i in range(len(names))},
         "mechanisms": results.get("mechanisms", []),
@@ -136,6 +142,15 @@ def scenario_records(results: Mapping[str, Any]) -> list:
             "binder_sequence": [names[j] for j in binders[i]],
             "switch_times": list(results["switch_times"][i]),
             "final_multiple": float(results["final_multiple"][i]),
+            "per_capita_multiple": float(results["per_capita_multiple"][i])
+            if "per_capita_multiple" in results else None,
+            "population_growth_share": float(
+                results["population_growth_share"][i])
+            if "population_growth_share" in results else None,
+            "population_driven": bool(results["population_driven"][i])
+            if "population_driven" in results else None,
+            "sustainable_v2": bool(results["sustainable_v2"][i])
+            if "sustainable_v2" in results else None,
             "final_population": float(results["final_population"][i]),
             "peak_population": float(results["peak_population"][i]),
             "fertility_index": float(results["fertility_index"][i]),

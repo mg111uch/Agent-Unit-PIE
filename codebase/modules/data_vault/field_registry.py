@@ -13,9 +13,10 @@ import json
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
-REGISTRY_VERSION = "v2"
+REGISTRY_VERSION = "v3"
 
 ALL_SCOPES = ("city", "district", "state", "national")
+SAMPLE_ONLY = ("sample",)
 CITY_ONLY = ("city", "district")
 SCALES = ("pop", "income", "area", "governance", "none")
 
@@ -32,10 +33,10 @@ _SPECS: Dict[str, tuple] = {
     "employment_rate": ("economy", "fraction", (0, 1), "none", False, ALL_SCOPES),
     "industrial_units": ("economy", "count", (0, 1e8), "pop", True, ALL_SCOPES),
     "industrial_capacity": ("economy", "fraction", (0, 1), "income", False, ALL_SCOPES),
-    "water_supply_mld": ("space", "MLD", (0, 1e6), "pop", False, ALL_SCOPES),
-    "energy_reliability": ("economy", "fraction", (0, 1), "governance", False, ALL_SCOPES),
-    "power_supply_hours": ("economy", "hours/day", (0, 24), "governance", False, CITY_ONLY),
-    "air_quality_pm25": ("welfare", "ug/m3", (0, 2000), "none", False, ALL_SCOPES),
+    "water_supply_mld": ("space", "MLD", (0, 1e6), "pop", False, ALL_SCOPES + SAMPLE_ONLY),
+    "energy_reliability": ("economy", "fraction", (0, 1), "governance", False, ALL_SCOPES + SAMPLE_ONLY),
+    "power_supply_hours": ("economy", "hours/day", (0, 24), "governance", False, CITY_ONLY + SAMPLE_ONLY),
+    "air_quality_pm25": ("welfare", "ug/m3", (0, 2000), "none", False, ALL_SCOPES + SAMPLE_ONLY),
     "road_km": ("space", "km", (0, 1e6), "pop", True, ALL_SCOPES),
     "municipal_budget_cr": ("economy", "crore INR", (0, 1e8), "income", True, ALL_SCOPES),
     # --- demographic ---
@@ -70,6 +71,12 @@ _SPECS: Dict[str, tuple] = {
     "usable_land": ("space", "km2", (0, 1e6), "area", False, ALL_SCOPES),
     # --- materials (a real constraint, never privileged) ---
     "material_intensity": ("materials", "kg per unit output", (0, 1e6), "income", False, ALL_SCOPES),
+    # --- FireFlow industrial graph (H16): sample scope only, never anchors ---
+    "network_firms_sample": ("economy", "count", (0, 1e8), "none", False, SAMPLE_ONLY),
+    "network_headcount_sample": ("economy", "people", (0, 1e9), "none", False, SAMPLE_ONLY),
+    "network_offers_sample": ("economy", "count", (0, 1e8), "none", False, SAMPLE_ONLY),
+    "network_shifts_sample": ("economy", "shifts/day", (0, 24), "none", False, SAMPLE_ONLY),
+    "network_capacity_share_sample": ("economy", "fraction", (0, 1), "none", False, SAMPLE_ONLY),
 }
 
 

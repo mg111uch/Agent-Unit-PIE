@@ -32,6 +32,10 @@
   exists for tasks, escrow, ledger, twins, or pipelines.
 - Secrets + observability. JWT falls back to a default secret; no request
   logging or error tracking in production paths.
+- Vault sample exports. Price-collection and supplier-discovery deliverables can
+  be exported as `sample`-scope vault rows (coverage-tagged, never anchors or
+  city totals) through the PIE ingest adapters; transport is a human-triggered
+  JSON export, not a new FireFlow write path.
 
 ---
 

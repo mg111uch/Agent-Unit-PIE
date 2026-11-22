@@ -47,6 +47,9 @@ class Scope(str, Enum):
     DISTRICT = "district"
     STATE = "state"
     NATIONAL = "national"
+    #: A FireFlow-derived sample: a lower bound for a stated region/period.
+    #: Never a city total and never an anchor (see integration/CONTRACT.md §4).
+    SAMPLE = "sample"
 
 
 def utc_now() -> str:

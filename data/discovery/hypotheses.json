@@ -1,0 +1,97 @@
+{
+ "groups": {
+  "heldout_outcome_gaps": {
+   "created_at": "2026-11-13T06:26:22.036832+00:00",
+   "description": "H12 held-out tier check; open hypotheses, no candidate has been promoted from them yet.",
+   "id": "heldout_outcome_gaps",
+   "origin": "H12_discovery_cycle",
+   "question": "Which city-level mechanisms are missing when aggregate outcomes fail leave-one-city-out prediction?"
+  },
+  "population_backcast_2011": {
+   "created_at": "2026-11-12T07:29:43.205583+00:00",
+   "description": "H12 rolling-origin failure; 2011 is held out.",
+   "id": "population_backcast_2011",
+   "origin": "H12_discovery_cycle",
+   "question": "Why does the constant-growth Delhi population backcast overshoot after 2001, and does an additive trend explain 2011 better?"
+  }
+ },
+ "hypotheses": {
+  "hyp-0001": {
+   "created_at": "2026-11-12T07:29:43.205784+00:00",
+   "evidence": [
+    "validation MAPE 0.095574",
+    "independent MAPE 0.037808, gate promote=True"
+   ],
+   "group_id": "population_backcast_2011",
+   "history": [
+    {
+     "at": "2026-11-12T07:29:43.210391+00:00",
+     "evidence": [
+      "independent MAPE 0.037808, gate promote=True"
+     ],
+     "from": "open",
+     "note": "H12 discovery cycle",
+     "origin": "H12_discovery_cycle",
+     "to": "supported"
+    }
+   ],
+   "id": "hyp-0001",
+   "linked_edge": null,
+   "linked_model": "population_trend@v1",
+   "origin": "H12_discovery_cycle",
+   "statement": "Delhi population linear trend fitted to 1981-1991 predicts 2001 and 2011 better than constant growth.",
+   "status": "supported",
+   "updated_at": "2026-11-12T07:29:43.210391+00:00"
+  },
+  "hyp-0002": {
+   "created_at": "2026-11-13T06:26:22.037182+00:00",
+   "evidence": [
+    "LOCO MAPE 41.0%",
+    "tiers ['tier_1', 'tier_2', 'tier_3']"
+   ],
+   "group_id": "heldout_outcome_gaps",
+   "history": [],
+   "id": "hyp-0002",
+   "linked_edge": null,
+   "linked_model": null,
+   "origin": "H12_discovery_cycle",
+   "statement": "outcome_population LOCO MAPE 41.0% is too high for a city-level association; a missing mechanism is likely.",
+   "status": "open",
+   "updated_at": "2026-11-13T06:26:22.037182+00:00"
+  },
+  "hyp-0003": {
+   "created_at": "2026-11-13T06:26:22.039897+00:00",
+   "evidence": [
+    "LOCO MAPE 25.7%",
+    "tiers ['tier_1', 'tier_2', 'tier_3']"
+   ],
+   "group_id": "heldout_outcome_gaps",
+   "history": [],
+   "id": "hyp-0003",
+   "linked_edge": null,
+   "linked_model": null,
+   "origin": "H12_discovery_cycle",
+   "statement": "outcome_nsdp_per_capita LOCO MAPE 25.7% is too high for a city-level association; a missing mechanism is likely.",
+   "status": "open",
+   "updated_at": "2026-11-13T06:26:22.039897+00:00"
+  },
+  "hyp-0004": {
+   "created_at": "2026-11-13T06:26:22.040163+00:00",
+   "evidence": [
+    "LOCO MAPE 44.9%",
+    "tiers ['tier_1', 'tier_2', 'tier_3']"
+   ],
+   "group_id": "heldout_outcome_gaps",
+   "history": [],
+   "id": "hyp-0004",
+   "linked_edge": null,
+   "linked_model": null,
+   "origin": "H12_discovery_cycle",
+   "statement": "outcome_sc_share LOCO MAPE 44.9% is too high for a city-level association; a missing mechanism is likely.",
+   "status": "open",
+   "updated_at": "2026-11-13T06:26:22.040163+00:00"
+  }
+ },
+ "next_hypothesis": 5,
+ "version": "hypothesis-lab/v1"
+}

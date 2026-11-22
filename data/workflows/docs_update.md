@@ -32,7 +32,7 @@ Scope from changed paths (via `git diff --name-only`):
 - Auto docs:
   ```bash
   conda run -n myenv python -c "import codebase.agent_tools.atlas_tools.run_cmds; ..." # codefiles_map if exists
-  conda run -n myenv python scripts/render_status.py --write  # if status regeneration needed
+  conda run -n myenv python scripts/dev/render_status.py --write  # if status regeneration needed
   ```
 - Include `file:line` citations + `_Last verified: YYYY-MM-DD` bump.
 

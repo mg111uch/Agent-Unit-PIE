@@ -2,6 +2,8 @@
 
 ## Purpose
 
+Rules: every handout follows `system_devpt_reports/sim_twn/PROJECT_RULES.md`; this README records what was built, not the rules.
+
 Shared, stdlib-only types and bookkeeping used by TWN, SIM and SMDE. It owns no
 data and no model: only the provenance contract, the run registry, and example
 adapters onto frozen modules.
@@ -36,7 +38,7 @@ re-reads a run from disk, so reruns are reproducible without live state.
 `city_field_provenance()` maps a frozen field dict through
 `provenance.from_city_field()`. Test: `tests/test_common_adapters.py`.
 If a frozen file truly must change, stop and ask the user, then rerun
-`scripts/freeze_manifest.py` as an explicit manual step.
+`scripts/ops/freeze_manifest.py` as an explicit manual step.
 
 ## Handout history
 
@@ -69,7 +71,8 @@ If a frozen file truly must change, stop and ask the user, then rerun
 
 ## Open items
 
+- H12 adds a deterministic re-run/re-grade CLI in
+  `model_discovery/reproducibility.py`; a generic run-folder diff is still open.
 - H03+: decide whether generated models need their own run-store namespace.
-- Add a CLI or notebook helper to render a run folder diff (not required yet).
 - H06: imputation may populate new fields; run metadata should record the
   vault version plus the imputation model version once that exists.

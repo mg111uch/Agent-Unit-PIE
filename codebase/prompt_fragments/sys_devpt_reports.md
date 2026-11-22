@@ -33,7 +33,7 @@ Status reports are subject to the same verify-before-trusting rule as code — s
 - For removed behavior: delete capability line; if intentional removal, record reason in `project_history` (`contradicts` / why).
 - Append one Recent Changes line; trim to 10.
 - Bump `_Last verified`.
-- Optionally: `python scripts/validate_capabilities.py` (must exit 0 for touched modules).
+- Optionally: `python scripts/dev/validate_capabilities.py` (must exit 0 for touched modules).
 
 ### Schema enforcement
 - Status files without `_Last verified` are treated as empty.
@@ -46,4 +46,4 @@ Status reports are subject to the same verify-before-trusting rule as code — s
 ### Single writer for automated claims
 - Prefer regenerate-from-hypotheses over hand-editing long tables once generator exists. Until then, hand-edit only the thin template.
 
-One-command validation: `python scripts/seed_hypotheses.py --quiet && python scripts/validate_capabilities.py --quiet`
+One-command validation: `python scripts/dev/seed_hypotheses.py --quiet && python scripts/dev/validate_capabilities.py --quiet`

@@ -12,6 +12,7 @@ from agent_core.server.audit import build_tree
 from agent_core.config import EXCLUDE_DIRS, SHOW_TOOL_TOKEN_USAGE, resolve_active_tool_packs
 from agent_core import workspace as _ws
 from agent_core.projects import registry as project_registry
+from agent_core.tools.trash_ops import move_to_trash
 import agent_core.server as _srv
 
 MAX_EDIT_BYTES = 2_000_000
@@ -265,6 +266,27 @@ async def write_file(data: dict, user: dict = Depends(require_auth)):
     return {"status": "ok", "path": _rel(full), "bytes": size}
 
 
+@app.post("/api/files/mkdir")
+async def make_dir(data: dict, user: dict = Depends(require_auth)):
+    path = data.get("path")
+    if not isinstance(path, str) or not path.strip():
+        raise HTTPException(status_code=400, detail="path is required")
+    _srv.set_user_workspace(str(user.get("id")))
+    try:
+        full = _srv.ws_resolve(path)
+    except _srv.PathEscapeError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    if os.path.exists(full):
+        if os.path.isdir(full):
+            return {"status": "ok", "path": _rel(full), "exists": True}
+        raise HTTPException(status_code=400, detail=f"A file already exists: {path}")
+    try:
+        os.makedirs(full)
+    except OSError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {"status": "ok", "path": _rel(full)}
+
+
 @app.post("/api/files/rename")
 async def rename_file(data: dict, user: dict = Depends(require_auth)):
     path = data.get("path")
@@ -306,13 +328,10 @@ async def delete_file(data: dict, user: dict = Depends(require_auth)):
         raise HTTPException(status_code=404, detail=f"Not found: {path}")
     rel = _rel(full)
     try:
-        if os.path.isdir(full):
-            os.rmdir(full)
-        else:
-            os.remove(full)
-    except OSError as e:
+        trashed = move_to_trash(full, _workspace_root())
+    except (OSError, ValueError) as e:
         raise HTTPException(status_code=400, detail=str(e))
-    return {"status": "ok", "path": rel}
+    return {"status": "ok", "path": rel, "trashed": trashed}
 
 
 @app.get("/api/audit")

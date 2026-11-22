@@ -1,0 +1,234 @@
+{
+ "version": "h24-v1",
+ "seed": 0,
+ "pool": 11422,
+ "cap": 10000,
+ "features": [
+  "population",
+  "area_km2",
+  "density"
+ ],
+ "lambda": 1.0,
+ "fields": {
+  "road_km": {
+   "status": "ok",
+   "donors": 10000,
+   "full_pool": {
+    "mape": 1.2417,
+    "coverage": 0.9552
+   },
+   "curve": [
+    {
+     "size": 20,
+     "repeats": 3,
+     "mape": 1.5561,
+     "mape_sd": 0.3811,
+     "by_tier": {
+      "tier_1": {
+       "n": 12,
+       "mape": 0.6022
+      },
+      "tier_2": {
+       "n": 24,
+       "mape": 1.8037
+      },
+      "tier_3": {
+       "n": 24,
+       "mape": 1.7856
+      }
+     }
+    },
+    {
+     "size": 100,
+     "repeats": 3,
+     "mape": 0.9668,
+     "mape_sd": 0.1261,
+     "by_tier": {
+      "tier_1": {
+       "n": 34,
+       "mape": 0.6065
+      },
+      "tier_2": {
+       "n": 140,
+       "mape": 0.9825
+      },
+      "tier_3": {
+       "n": 126,
+       "mape": 1.0465
+      }
+     }
+    },
+    {
+     "size": 500,
+     "repeats": 3,
+     "mape": 1.168,
+     "mape_sd": 0.1051,
+     "by_tier": {
+      "tier_1": {
+       "n": 238,
+       "mape": 0.8928
+      },
+      "tier_2": {
+       "n": 632,
+       "mape": 1.1473
+      },
+      "tier_3": {
+       "n": 630,
+       "mape": 1.2928
+      }
+     }
+    },
+    {
+     "size": 2000,
+     "repeats": 1,
+     "mape": 1.2362,
+     "mape_sd": 0.0,
+     "by_tier": {
+      "tier_1": {
+       "n": 300,
+       "mape": 0.8802
+      },
+      "tier_2": {
+       "n": 829,
+       "mape": 1.2123
+      },
+      "tier_3": {
+       "n": 871,
+       "mape": 1.3816
+      }
+     }
+    },
+    {
+     "size": 5000,
+     "repeats": 1,
+     "mape": 1.2458,
+     "mape_sd": 0.0,
+     "by_tier": {
+      "tier_1": {
+       "n": 770,
+       "mape": 0.8148
+      },
+      "tier_2": {
+       "n": 2051,
+       "mape": 1.1342
+      },
+      "tier_3": {
+       "n": 2179,
+       "mape": 1.5031
+      }
+     }
+    }
+   ]
+  },
+  "gdp_total_ppp": {
+   "status": "ok",
+   "donors": 10000,
+   "full_pool": {
+    "mape": 1.1986,
+    "coverage": 0.9542
+   },
+   "curve": [
+    {
+     "size": 20,
+     "repeats": 3,
+     "mape": 1.5246,
+     "mape_sd": 0.3449,
+     "by_tier": {
+      "tier_1": {
+       "n": 14,
+       "mape": 2.3957
+      },
+      "tier_2": {
+       "n": 15,
+       "mape": 1.7553
+      },
+      "tier_3": {
+       "n": 31,
+       "mape": 1.0196
+      }
+     }
+    },
+    {
+     "size": 100,
+     "repeats": 3,
+     "mape": 1.0461,
+     "mape_sd": 0.241,
+     "by_tier": {
+      "tier_1": {
+       "n": 41,
+       "mape": 0.9107
+      },
+      "tier_2": {
+       "n": 128,
+       "mape": 1.0591
+      },
+      "tier_3": {
+       "n": 131,
+       "mape": 1.0758
+      }
+     }
+    },
+    {
+     "size": 500,
+     "repeats": 3,
+     "mape": 1.211,
+     "mape_sd": 0.0362,
+     "by_tier": {
+      "tier_1": {
+       "n": 225,
+       "mape": 1.504
+      },
+      "tier_2": {
+       "n": 635,
+       "mape": 1.0195
+      },
+      "tier_3": {
+       "n": 640,
+       "mape": 1.298
+      }
+     }
+    },
+    {
+     "size": 2000,
+     "repeats": 1,
+     "mape": 1.2042,
+     "mape_sd": 0.0,
+     "by_tier": {
+      "tier_1": {
+       "n": 276,
+       "mape": 1.2016
+      },
+      "tier_2": {
+       "n": 871,
+       "mape": 1.1065
+      },
+      "tier_3": {
+       "n": 853,
+       "mape": 1.3047
+      }
+     }
+    },
+    {
+     "size": 5000,
+     "repeats": 1,
+     "mape": 1.2134,
+     "mape_sd": 0.0,
+     "by_tier": {
+      "tier_1": {
+       "n": 745,
+       "mape": 1.4252
+      },
+      "tier_2": {
+       "n": 2072,
+       "mape": 1.0793
+      },
+      "tier_3": {
+       "n": 2183,
+       "mape": 1.2685
+      }
+     }
+    }
+   ]
+  }
+ }
+}

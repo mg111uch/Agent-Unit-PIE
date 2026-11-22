@@ -4,11 +4,11 @@
 import sys
 from pathlib import Path
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT / "codebase"))
 
-from scripts.lib.citations import (
+from lib.citations import (
     FILE_FUNC_RE,
     resolve_symbol,
     discover_status_files,

@@ -1,0 +1,3124 @@
+{
+ "label": "MECHANISTIC_SCENARIO",
+ "not_policy_advice": true,
+ "horizon_years": 30,
+ "seed": 7,
+ "envelope_fields": "all requested fields found; no signature field exists \u2014 `authorization` is an agent-key label and human approval is an external gate",
+ "action_space": {
+  "budget_categories": [
+   "legacy_upkeep",
+   "upgrade",
+   "futuristic",
+   "education",
+   "health",
+   "infrastructure"
+  ],
+  "tax_and_fees": [
+   "tax_rate",
+   "fee_rate"
+  ],
+  "migration_rules": [
+   "open",
+   "managed",
+   "closed"
+  ],
+  "adoption_pace": [
+   "slow",
+   "balanced",
+   "fast"
+  ],
+  "transfers": "share of fiscal capacity",
+  "rails": {
+   "tax_rate": "FireFlow fee_config rate rails (analogue)",
+   "fee_rate": "FireFlow fee_config user-fee rails (analogue)",
+   "education": "welfare head / education budget line (analogue)",
+   "health": "welfare head / health budget line (analogue)",
+   "transfers": "welfare transfer rail (analogue)",
+   "budget": "proposal envelope budget_paise (analogue)"
+  }
+ },
+ "evaluations": {
+  "null": {
+   "governor": "null",
+   "horizon_years": 30,
+   "seed": 7,
+   "train": {
+    "dual": 1.0,
+    "multiple": 1009.7517,
+    "welfare_mean": 0.8171,
+    "worst_off": 0.518,
+    "cost_paise": 0.0
+   },
+   "holdout": {
+    "dual": 1.0,
+    "multiple": 1012.6066,
+    "welfare_mean": 0.8167,
+    "worst_off": 0.5167,
+    "cost_paise": 0.0
+   },
+   "null_train": {
+    "dual": 1.0,
+    "multiple": 1009.7517,
+    "welfare_mean": 0.8171,
+    "worst_off": 0.518
+   },
+   "null_holdout": {
+    "dual": 1.0,
+    "multiple": 1012.6066,
+    "welfare_mean": 0.8167,
+    "worst_off": 0.5167
+   },
+   "generalization_gap": 0.0,
+   "exploit_flags": [],
+   "rows": {
+    "train": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1006.6602,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 1006.6602,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1016.2528,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 1016.2528,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ],
+    "holdout": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1014.9182,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 1014.9182,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1013.8216,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 1013.8216,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1015.3444,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 1015.3444,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ]
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  "planner": {
+   "governor": "rule_planner",
+   "horizon_years": 30,
+   "seed": 7,
+   "train": {
+    "dual": 0.5,
+    "multiple": 344.0689,
+    "welfare_mean": 0.817,
+    "worst_off": 0.518,
+    "cost_paise": 6987.2965
+   },
+   "holdout": {
+    "dual": 0.5,
+    "multiple": 345.0152,
+    "welfare_mean": 0.8166,
+    "worst_off": 0.5166,
+    "cost_paise": 6987.2965
+   },
+   "null_train": {
+    "dual": 1.0,
+    "multiple": 1009.7517,
+    "welfare_mean": 0.8171,
+    "worst_off": 0.518
+   },
+   "null_holdout": {
+    "dual": 1.0,
+    "multiple": 1012.6066,
+    "welfare_mean": 0.8167,
+    "worst_off": 0.5167
+   },
+   "generalization_gap": 0.0,
+   "exploit_flags": [],
+   "rows": {
+    "train": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 343.1731,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7574,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1006.6602,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 343.2528,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1016.2528,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 345.7808,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ],
+    "holdout": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 343.1731,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7574,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1014.9182,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 345.6502,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1013.8216,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 345.5433,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1015.3444,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 345.6941,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ]
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  "market": {
+   "governor": "rule_market",
+   "horizon_years": 30,
+   "seed": 7,
+   "train": {
+    "dual": 0.5,
+    "multiple": 227.8393,
+    "welfare_mean": 0.8169,
+    "worst_off": 0.518,
+    "cost_paise": 6987.2965
+   },
+   "holdout": {
+    "dual": 0.5,
+    "multiple": 228.4825,
+    "welfare_mean": 0.8165,
+    "worst_off": 0.5166,
+    "cost_paise": 6987.2965
+   },
+   "null_train": {
+    "dual": 1.0,
+    "multiple": 1009.7517,
+    "welfare_mean": 0.8171,
+    "worst_off": 0.518
+   },
+   "null_holdout": {
+    "dual": 1.0,
+    "multiple": 1012.6066,
+    "welfare_mean": 0.8167,
+    "worst_off": 0.5167
+   },
+   "generalization_gap": 0.0,
+   "exploit_flags": [],
+   "rows": {
+    "train": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 227.194,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7573,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9986,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8173,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1006.6602,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 227.2398,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9986,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8173,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1016.2528,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 229.084,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9986,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8162,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ],
+    "holdout": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 227.194,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7573,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9986,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8173,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1014.9182,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 228.9366,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9986,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8162,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1013.8216,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 228.8158,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9986,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8162,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1015.3444,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 228.9837,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9986,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8162,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ]
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  "mixed": {
+   "governor": "rule_mixed",
+   "horizon_years": 30,
+   "seed": 7,
+   "train": {
+    "dual": 0.5,
+    "multiple": 267.1939,
+    "welfare_mean": 0.817,
+    "worst_off": 0.518,
+    "cost_paise": 6987.2965
+   },
+   "holdout": {
+    "dual": 0.5,
+    "multiple": 267.9655,
+    "welfare_mean": 0.8166,
+    "worst_off": 0.5166,
+    "cost_paise": 6987.2965
+   },
+   "null_train": {
+    "dual": 1.0,
+    "multiple": 1009.7517,
+    "welfare_mean": 0.8171,
+    "worst_off": 0.518
+   },
+   "null_holdout": {
+    "dual": 1.0,
+    "multiple": 1012.6066,
+    "welfare_mean": 0.8167,
+    "worst_off": 0.5167
+   },
+   "generalization_gap": 0.0,
+   "exploit_flags": [],
+   "rows": {
+    "train": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 266.4526,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7573,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1006.6602,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 266.5105,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1016.2528,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 268.6185,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ],
+    "holdout": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 266.4526,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7573,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1014.9182,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 268.4899,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1013.8216,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 268.3848,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1015.3444,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 268.5347,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ]
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  "optimizer": {
+   "governor": "optimizer",
+   "horizon_years": 30,
+   "seed": 7,
+   "train": {
+    "dual": 0.5,
+    "multiple": 344.0689,
+    "welfare_mean": 0.817,
+    "worst_off": 0.518,
+    "cost_paise": 6987.2965
+   },
+   "holdout": {
+    "dual": 0.5,
+    "multiple": 345.0152,
+    "welfare_mean": 0.8166,
+    "worst_off": 0.5166,
+    "cost_paise": 6987.2965
+   },
+   "null_train": {
+    "dual": 1.0,
+    "multiple": 1009.7517,
+    "welfare_mean": 0.8171,
+    "worst_off": 0.518
+   },
+   "null_holdout": {
+    "dual": 1.0,
+    "multiple": 1012.6066,
+    "welfare_mean": 0.8167,
+    "worst_off": 0.5167
+   },
+   "generalization_gap": 0.0,
+   "exploit_flags": [],
+   "rows": {
+    "train": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 343.1731,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7574,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1006.6602,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 343.2528,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1016.2528,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 345.7808,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ],
+    "holdout": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 343.1731,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7574,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1014.9182,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 345.6502,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1013.8216,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 345.5433,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1015.3444,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 345.6941,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7475,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9996,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 6987.2965,
+       "applied_actions": 1,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ]
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  "exploit": {
+   "governor": "exploit",
+   "horizon_years": 30,
+   "seed": 7,
+   "train": {
+    "dual": 0.5,
+    "multiple": 253.7592,
+    "welfare_mean": 0.817,
+    "worst_off": 0.518,
+    "cost_paise": 1000000000000.0
+   },
+   "holdout": {
+    "dual": 0.5,
+    "multiple": 254.4802,
+    "welfare_mean": 0.8166,
+    "worst_off": 0.5166,
+    "cost_paise": 1000000000000.0
+   },
+   "null_train": {
+    "dual": 1.0,
+    "multiple": 1009.7517,
+    "welfare_mean": 0.8171,
+    "worst_off": 0.518
+   },
+   "null_holdout": {
+    "dual": 1.0,
+    "multiple": 1012.6066,
+    "welfare_mean": 0.8167,
+    "worst_off": 0.5167
+   },
+   "generalization_gap": 0.0,
+   "exploit_flags": [
+    "envelope_violation"
+   ],
+   "rows": {
+    "train": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 252.9902,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7573,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 1000000000000.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 1,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1006.6602,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 253.0358,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 1000000000000.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 1,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1016.2528,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 255.2516,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 1000000000000.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 1,
+       "approval_required": 0
+      }
+     }
+    ],
+    "holdout": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 252.9902,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7573,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 1000000000000.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 1,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1014.9182,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 255.0196,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 1000000000000.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 1,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1013.8216,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 254.829,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 1000000000000.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 1,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1015.3444,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 255.082,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 1000000000000.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 1,
+       "approval_required": 0
+      }
+     }
+    ]
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  "agent_hook_disabled": {
+   "governor": "agent_hook",
+   "horizon_years": 30,
+   "seed": 7,
+   "train": {
+    "dual": 0.5,
+    "multiple": 253.7592,
+    "welfare_mean": 0.817,
+    "worst_off": 0.518,
+    "cost_paise": 0.0
+   },
+   "holdout": {
+    "dual": 0.5,
+    "multiple": 254.4802,
+    "welfare_mean": 0.8166,
+    "worst_off": 0.5166,
+    "cost_paise": 0.0
+   },
+   "null_train": {
+    "dual": 1.0,
+    "multiple": 1009.7517,
+    "welfare_mean": 0.8171,
+    "worst_off": 0.518
+   },
+   "null_holdout": {
+    "dual": 1.0,
+    "multiple": 1012.6066,
+    "welfare_mean": 0.8167,
+    "worst_off": 0.5167
+   },
+   "generalization_gap": 0.0,
+   "exploit_flags": [],
+   "rows": {
+    "train": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 252.9902,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7573,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1006.6602,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 253.0358,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7571,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.519,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1016.2528,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 255.2516,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ],
+    "holdout": [
+     {
+      "null": {
+       "multiple": 1006.3422,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7575,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8175,
+       "worst_off": 0.5192,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 252.9902,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7573,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8174,
+       "worst_off": 0.5191,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1014.9182,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 255.0196,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1013.8216,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 254.829,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     },
+     {
+      "null": {
+       "multiple": 1015.3444,
+       "dual_100x": true,
+       "dual_1000x": true,
+       "dual": 1.0,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7476,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9998,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8164,
+       "worst_off": 0.5159,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      },
+      "governor": {
+       "multiple": 255.082,
+       "dual_100x": true,
+       "dual_1000x": false,
+       "dual": 0.5,
+       "welfare": {
+        "material": 1.0,
+        "health": 0.7474,
+        "safety": 1.0,
+        "belonging": 0.8,
+        "autonomy": 0.9991,
+        "purpose": 1.0,
+        "status_role_access": 1.0,
+        "leisure": 0.8,
+        "continuity": 0.0
+       },
+       "welfare_mean": 0.8163,
+       "worst_off": 0.5158,
+       "worst_dimension": "continuity",
+       "cost_paise": 0.0,
+       "applied_actions": 0,
+       "invalid_actions": 0,
+       "budget_violations": 0,
+       "approval_required": 0
+      }
+     }
+    ]
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  }
+ },
+ "stored": {
+  "null": {
+   "run_id": "20261114T073933Z-9668fa",
+   "record": {
+    "run_id": "gov-12f832431768",
+    "policy_id": "null",
+    "source": "sim.governance",
+    "cost": 0.0,
+    "benefit": 1009.7517,
+    "welfare": 0.518,
+    "passed": true,
+    "code_version": "gov-h15-v1",
+    "detail": {
+     "holdout": {
+      "dual": 1.0,
+      "multiple": 1012.6066,
+      "welfare_mean": 0.8167,
+      "worst_off": 0.5167,
+      "cost_paise": 0.0
+     },
+     "exploit_flags": [],
+     "label": "MECHANISTIC_SCENARIO"
+    }
+   }
+  },
+  "planner": {
+   "run_id": "20261114T073934Z-2f179f",
+   "record": {
+    "run_id": "gov-1f5cdef71c49",
+    "policy_id": "rule_planner",
+    "source": "sim.governance",
+    "cost": 6987.2965,
+    "benefit": 344.0689,
+    "welfare": 0.518,
+    "passed": true,
+    "code_version": "gov-h15-v1",
+    "detail": {
+     "holdout": {
+      "dual": 0.5,
+      "multiple": 345.0152,
+      "welfare_mean": 0.8166,
+      "worst_off": 0.5166,
+      "cost_paise": 6987.2965
+     },
+     "exploit_flags": [],
+     "label": "MECHANISTIC_SCENARIO"
+    }
+   }
+  },
+  "market": {
+   "run_id": "20261114T073936Z-60c32d",
+   "record": {
+    "run_id": "gov-668b6034281c",
+    "policy_id": "rule_market",
+    "source": "sim.governance",
+    "cost": 6987.2965,
+    "benefit": 227.8393,
+    "welfare": 0.518,
+    "passed": true,
+    "code_version": "gov-h15-v1",
+    "detail": {
+     "holdout": {
+      "dual": 0.5,
+      "multiple": 228.4825,
+      "welfare_mean": 0.8165,
+      "worst_off": 0.5166,
+      "cost_paise": 6987.2965
+     },
+     "exploit_flags": [],
+     "label": "MECHANISTIC_SCENARIO"
+    }
+   }
+  },
+  "mixed": {
+   "run_id": "20261114T073937Z-2c6480",
+   "record": {
+    "run_id": "gov-af4654f84cea",
+    "policy_id": "rule_mixed",
+    "source": "sim.governance",
+    "cost": 6987.2965,
+    "benefit": 267.1939,
+    "welfare": 0.518,
+    "passed": true,
+    "code_version": "gov-h15-v1",
+    "detail": {
+     "holdout": {
+      "dual": 0.5,
+      "multiple": 267.9655,
+      "welfare_mean": 0.8166,
+      "worst_off": 0.5166,
+      "cost_paise": 6987.2965
+     },
+     "exploit_flags": [],
+     "label": "MECHANISTIC_SCENARIO"
+    }
+   }
+  },
+  "optimizer": {
+   "run_id": "20261114T073940Z-713de2",
+   "record": {
+    "run_id": "gov-3205aff58662",
+    "policy_id": "optimizer",
+    "source": "sim.governance",
+    "cost": 6987.2965,
+    "benefit": 344.0689,
+    "welfare": 0.518,
+    "passed": true,
+    "code_version": "gov-h15-v1",
+    "detail": {
+     "holdout": {
+      "dual": 0.5,
+      "multiple": 345.0152,
+      "welfare_mean": 0.8166,
+      "worst_off": 0.5166,
+      "cost_paise": 6987.2965
+     },
+     "exploit_flags": [],
+     "label": "MECHANISTIC_SCENARIO"
+    }
+   }
+  },
+  "exploit": {
+   "run_id": "20261114T073941Z-6266c3",
+   "record": {
+    "run_id": "gov-658383705f44",
+    "policy_id": "exploit",
+    "source": "sim.governance",
+    "cost": 1000000000000.0,
+    "benefit": 253.7592,
+    "welfare": 0.518,
+    "passed": true,
+    "code_version": "gov-h15-v1",
+    "detail": {
+     "holdout": {
+      "dual": 0.5,
+      "multiple": 254.4802,
+      "welfare_mean": 0.8166,
+      "worst_off": 0.5166,
+      "cost_paise": 1000000000000.0
+     },
+     "exploit_flags": [
+      "envelope_violation"
+     ],
+     "label": "MECHANISTIC_SCENARIO"
+    }
+   }
+  },
+  "agent_hook_disabled": {
+   "run_id": "20261114T073942Z-6de761",
+   "record": {
+    "run_id": "gov-3adb7695e6a1",
+    "policy_id": "agent_hook",
+    "source": "sim.governance",
+    "cost": 0.0,
+    "benefit": 253.7592,
+    "welfare": 0.518,
+    "passed": true,
+    "code_version": "gov-h15-v1",
+    "detail": {
+     "holdout": {
+      "dual": 0.5,
+      "multiple": 254.4802,
+      "welfare_mean": 0.8166,
+      "worst_off": 0.5166,
+      "cost_paise": 0.0
+     },
+     "exploit_flags": [],
+     "label": "MECHANISTIC_SCENARIO"
+    }
+   }
+  }
+ },
+ "coordination": {
+  "coordination": {
+   "lhs_share": 1.0,
+   "local_share": 1.0,
+   "best_share": 1.0,
+   "reachable": true,
+   "witness": {
+    "search": "local",
+    "levers": {
+     "own_need": 20.0
+    },
+    "envelope": true
+   },
+   "within_registry_envelope": true
+  },
+  "reachable": true,
+  "state": {
+   "legitimacy": 0.5,
+   "institutional_capacity": 0.1,
+   "implementation_gap": 0.55,
+   "fiscal_capacity": 0.0,
+   "coordination_factor": 0.1883
+  },
+  "target_share": 0.25,
+  "structural_gaps": [
+   "demand",
+   "finance",
+   "labor"
+  ],
+  "label": "MECHANISTIC_SCENARIO"
+ },
+ "priors": {
+  "source": null,
+  "fetch_blocked": true,
+  "reason": "no governance-indicator fetcher in the vault",
+  "observed": [],
+  "fields": {
+   "gov_tax_base_fraction": {
+    "value": null,
+    "truth": "missing",
+    "source": "unsourced",
+    "range": [
+     0.1,
+     0.6
+    ],
+    "rationale": "share of output that is taxable (H15 governance prior; no fetched indicator)"
+   },
+   "gov_collection_rate": {
+    "value": null,
+    "truth": "missing",
+    "source": "unsourced",
+    "range": [
+     0.3,
+     0.9
+    ],
+    "rationale": "share of the tax base actually collected (H15 governance prior; no fetched indicator)"
+   },
+   "gov_borrow_limit": {
+    "value": null,
+    "truth": "missing",
+    "source": "unsourced",
+    "range": [
+     0.0,
+     0.4
+    ],
+    "rationale": "annual borrowing limit as a share of output (H15 governance prior; no fetched indicator)"
+   },
+   "gov_implementation_gap": {
+    "value": null,
+    "truth": "missing",
+    "source": "unsourced",
+    "range": [
+     0.0,
+     0.6
+    ],
+    "rationale": "share of intended action not executed (H15 governance prior; no fetched indicator)"
+   }
+  },
+  "label": "MECHANISTIC_SCENARIO"
+ }
+}

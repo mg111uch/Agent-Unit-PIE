@@ -1,0 +1,11 @@
+{
+  "id": "planner",
+  "label": "Content planner",
+  "icon": "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01",
+  "url": "http://localhost:8765/",
+  "start": {
+    "port": 8765,
+    "command": ["modules/content_planner/app.py", "--serve"],
+    "ready_timeout": 15
+  }
+}

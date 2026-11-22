@@ -1,0 +1,1041 @@
+{
+ "label": "MECHANISTIC_SCENARIO",
+ "not_policy_advice": true,
+ "legacy_pins": {
+  "h03_sobol_seed7": [
+   270.2891786571802,
+   93.97555717335364
+  ],
+  "h03_expected": [
+   270.28917866,
+   93.97555717
+  ],
+  "h03_ok": true,
+  "h15_null_20y": 609.7164,
+  "h15_null_20y_expected": 609.71644254,
+  "h15_ok": true,
+  "h15_null_flagged_implausible": true
+ },
+ "engine_diff": {
+  "horizon_years": 20,
+  "aggregate": {
+   "initial_output": 194.10097697411638,
+   "final_multiple": 2.5516378508247666,
+   "final_population": 1169290.6833687956,
+   "binders": {
+    "capital": 0,
+    "coordination": 0,
+    "demand": 0,
+    "energy": 4,
+    "finance": 0,
+    "labor": 0,
+    "land": 0,
+    "materials": 17
+   }
+  },
+  "shared": {
+   "initial_output": 194.10097697411638,
+   "final_multiple": 2.5516378508247666,
+   "final_population": 1169290.6833687956,
+   "binders": {
+    "capital": 0,
+    "coordination": 0,
+    "demand": 0,
+    "energy": 4,
+    "finance": 0,
+    "labor": 0,
+    "land": 0,
+    "materials": 17
+   }
+  },
+  "legacy": {
+   "initial_output": 194.10097697411638,
+   "final_multiple": 609.7164425371586,
+   "final_population": 1168745.7253159517,
+   "binders": {
+    "capital": 0,
+    "coordination": 0,
+    "demand": 0,
+    "energy": 2,
+    "finance": 12,
+    "labor": 0,
+    "land": 7,
+    "materials": 0
+   }
+  },
+  "identity_maxdiff": 0.0,
+  "identity_ok": true,
+  "gap_multiple": 238.951,
+  "equations": [
+   {
+    "name": "output",
+    "aggregate": "CES over supply/need",
+    "transformation": "inherited unchanged",
+    "differs": false
+   },
+   {
+    "name": "binder",
+    "aggregate": "max shadow price among full-utilization constraints",
+    "transformation": "inherited unchanged",
+    "differs": false
+   },
+   {
+    "name": "capital",
+    "aggregate": "reinvest output, learning price, growth cap",
+    "transformation": "policy shares: upkeep/upgrade/new futuristic, quality weights",
+    "differs": true
+   },
+   {
+    "name": "energy",
+    "aggregate": "capex share / learning price",
+    "transformation": "part of the legacy/futuristic composition",
+    "differs": true
+   },
+   {
+    "name": "materials",
+    "aggregate": "shared step",
+    "transformation": "shared step (was duplicated)",
+    "differs": false
+   },
+   {
+    "name": "coordination",
+    "aggregate": "shared step",
+    "transformation": "shared step (was duplicated)",
+    "differs": false
+   },
+   {
+    "name": "demand",
+    "aggregate": "shared closure (identity default)",
+    "transformation": "shared closure (was a hard-coded wage/profit formula)",
+    "differs": false
+   },
+   {
+    "name": "population",
+    "aggregate": "shared step, clamp contribution recorded",
+    "transformation": "shared step (was duplicated)",
+    "differs": false
+   },
+   {
+    "name": "start state",
+    "aggregate": "constraint stocks from config",
+    "transformation": "legacy/futuristic stocks from config x vault multipliers",
+    "differs": true
+   }
+  ],
+  "stocks": {
+   "capital": {
+    "aggregate": 100.0,
+    "transformation": 100.0,
+    "differs": false
+   },
+   "coordination": {
+    "aggregate": 100.0,
+    "transformation": 100.0,
+    "differs": false
+   },
+   "demand": {
+    "aggregate": 1000000.0,
+    "transformation": 1000000.0,
+    "differs": false
+   },
+   "energy": {
+    "aggregate": 25.0,
+    "transformation": 25.0,
+    "differs": false
+   },
+   "finance": {
+    "aggregate": 0.0,
+    "transformation": 0.0,
+    "differs": false
+   },
+   "labor": {
+    "aggregate": 0.0,
+    "transformation": 0.0,
+    "differs": false
+   },
+   "land": {
+    "aggregate": 100.0,
+    "transformation": 100.0,
+    "differs": false
+   },
+   "materials": {
+    "aggregate": 60.0,
+    "transformation": 60.0,
+    "differs": false
+   }
+  },
+  "parameters": {
+   "coordination_congestion": {
+    "aggregate": 0.1,
+    "transformation": 0.1
+   },
+   "coordination_scale_elast": {
+    "aggregate": 0.05,
+    "transformation": 0.05
+   },
+   "coordination_scale_reference": {
+    "aggregate": 1000000.0,
+    "transformation": 1000000.0
+   },
+   "energy_capex_share": {
+    "aggregate": 0.15,
+    "transformation": 0.15
+   },
+   "energy_learning_rate": {
+    "aggregate": 0.03,
+    "transformation": 0.03
+   },
+   "energy_service_rate": {
+    "aggregate": 0.0,
+    "transformation": 1.0
+   },
+   "land_density_effect": {
+    "aggregate": 0.1,
+    "transformation": 0.1
+   },
+   "materials_extraction": {
+    "aggregate": 6.0,
+    "transformation": 6.0
+   },
+   "materials_recycling": {
+    "aggregate": 0.6,
+    "transformation": 0.6
+   },
+   "materials_service_rate": {
+    "aggregate": 0.0,
+    "transformation": 1.0
+   },
+   "need_capital": {
+    "aggregate": 0.0,
+    "transformation": 0.5
+   },
+   "need_energy": {
+    "aggregate": 0.0,
+    "transformation": 0.2
+   },
+   "need_labor": {
+    "aggregate": 0.0,
+    "transformation": 0.3
+   },
+   "need_materials": {
+    "aggregate": 0.0,
+    "transformation": 0.03
+   },
+   "ownership_broadness": {
+    "aggregate": 0.6,
+    "transformation": 0.6
+   },
+   "profit_share": {
+    "aggregate": 0.4,
+    "transformation": 0.4
+   },
+   "savings_rate": {
+    "aggregate": 0.15,
+    "transformation": 0.15
+   },
+   "substitution_sigma": {
+    "aggregate": 0.2,
+    "transformation": 0.2
+   },
+   "wage_share": {
+    "aggregate": 0.65,
+    "transformation": 0.65
+   }
+  },
+  "explanation": {
+   "capital_law": "the legacy path grows capital from policy investment and quality-weighted types without the aggregate reinvestment/growth-cap law",
+   "binder_shift": "aggregate binds materials/energy, the legacy path binds land/finance; this is the proximate cause of the orders-of-magnitude gap",
+   "shared": "materials, coordination, demand and population now use one implementation and agree exactly"
+  },
+  "label": "MECHANISTIC_SCENARIO"
+ },
+ "growth": {
+  "h14": {
+   "set": "H14 scenario envelope",
+   "n": 64,
+   "seed": 7,
+   "threshold": 0.15,
+   "flagged_share": 1.0,
+   "window_max": {
+    "10y": 0.6106894024303471,
+    "20y": 0.3741849729530833,
+    "50y": 0.15287981150269658
+   },
+   "required_growth": {
+    "100x": 0.09647819614318509,
+    "1000x": 0.14815362149688283
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  "h15": {
+   "set": "H15 governor set",
+   "horizon_years": 20,
+   "seed": 7,
+   "governors": {
+    "null": {
+     "threshold": 0.15,
+     "implausible_share": 1.0,
+     "window_max": {
+      "10y": 0.6485940002064827,
+      "20y": 0.37281549645327416,
+      "50y": null
+     },
+     "required_growth": {
+      "100x": 0.09647819614318509,
+      "1000x": 0.14815362149688283
+     },
+     "multiple": 609.716
+    },
+    "planner": {
+     "threshold": 0.15,
+     "implausible_share": 1.0,
+     "window_max": {
+      "10y": 0.7218514216729985,
+      "20y": null,
+      "50y": null
+     },
+     "required_growth": {
+      "100x": 0.09647819614318509,
+      "1000x": 0.14815362149688283
+     },
+     "multiple": 386.89
+    },
+    "market": {
+     "threshold": 0.15,
+     "implausible_share": 1.0,
+     "window_max": {
+      "10y": 0.6207212477527437,
+      "20y": 0.32011972427134916,
+      "50y": null
+     },
+     "required_growth": {
+      "100x": 0.09647819614318509,
+      "1000x": 0.14815362149688283
+     },
+     "multiple": 256.557
+    },
+    "mixed": {
+     "threshold": 0.15,
+     "implausible_share": 1.0,
+     "window_max": {
+      "10y": 0.662877590229771,
+      "20y": null,
+      "50y": null
+     },
+     "required_growth": {
+      "100x": 0.09647819614318509,
+      "1000x": 0.14815362149688283
+     },
+     "multiple": 300.814
+    },
+    "optimizer": {
+     "threshold": 0.15,
+     "implausible_share": 1.0,
+     "window_max": {
+      "10y": 0.7218514216729985,
+      "20y": null,
+      "50y": null
+     },
+     "required_growth": {
+      "100x": 0.09647819614318509,
+      "1000x": 0.14815362149688283
+     },
+     "multiple": 386.89
+    },
+    "exploit": {
+     "threshold": 0.15,
+     "implausible_share": 1.0,
+     "window_max": {
+      "10y": 0.46113735435736203,
+      "20y": 0.28504230002844655,
+      "50y": null
+     },
+     "required_growth": {
+      "100x": 0.09647819614318509,
+      "1000x": 0.14815362149688283
+     },
+     "multiple": 161.554
+    }
+   },
+   "flagged_share": 1.0,
+   "required_growth": {
+    "100x": 0.09647819614318509,
+    "1000x": 0.14815362149688283
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  }
+ },
+ "units": {
+  "audit": {
+   "output_dimension": "output",
+   "constraints": {
+    "capital": {
+     "supply": "index",
+     "supply_dim": "capital",
+     "need": "capital/output",
+     "need_dim": "capital/output",
+     "potential_dimension": "capital/capital/output",
+     "consistent": true,
+     "legacy_mismatch": null
+    },
+    "energy": {
+     "supply": "index",
+     "supply_dim": "energy",
+     "need": "energy/output",
+     "need_dim": "energy/output",
+     "potential_dimension": "energy/energy/output",
+     "consistent": true,
+     "legacy_mismatch": null
+    },
+    "demand": {
+     "supply": "output",
+     "supply_dim": "output",
+     "need": "output/output",
+     "need_dim": "output/output",
+     "potential_dimension": "output/output/output",
+     "consistent": true,
+     "legacy_mismatch": null
+    },
+    "labor": {
+     "supply": "index (labor force / baseline)",
+     "supply_dim": "labor",
+     "need": "labor/output",
+     "need_dim": "labor/output",
+     "potential_dimension": "labor/labor/output",
+     "consistent": true,
+     "legacy_mismatch": "supply was people, need was output-index units"
+    },
+    "land": {
+     "supply": "km2",
+     "supply_dim": "land",
+     "need": "land/output",
+     "need_dim": "land/output",
+     "potential_dimension": "land/land/output",
+     "consistent": true,
+     "legacy_mismatch": null
+    },
+    "materials": {
+     "supply": "index",
+     "supply_dim": "materials",
+     "need": "materials/output",
+     "need_dim": "materials/output",
+     "potential_dimension": "materials/materials/output",
+     "consistent": true,
+     "legacy_mismatch": null
+    },
+    "finance": {
+     "supply": "index (capital / baseline)",
+     "supply_dim": "finance",
+     "need": "finance/output",
+     "need_dim": "finance/output",
+     "potential_dimension": "finance/finance/output",
+     "consistent": true,
+     "legacy_mismatch": "supply was capital units, need was an output coefficient"
+    },
+    "coordination": {
+     "supply": "index",
+     "supply_dim": "coordination",
+     "need": "coordination/output",
+     "need_dim": "coordination/output",
+     "potential_dimension": "coordination/coordination/output",
+     "consistent": true,
+     "legacy_mismatch": null
+    }
+   },
+   "mismatches": [],
+   "consistent": true
+  },
+  "normalized_reachability": {
+   "indices": "normalized",
+   "target_share": 0.25,
+   "n": 8,
+   "focus": {
+    "labor": {
+     "lhs_share": 1.0,
+     "local_share": 1.0,
+     "best_share": 1.0,
+     "reachable": true,
+     "witness": {
+      "search": "local",
+      "levers": {
+       "own_need": 2.0,
+       "other_need": 0.3
+      },
+      "envelope": true
+     },
+     "within_registry_envelope": true
+    },
+    "finance": {
+     "lhs_share": 0.1429,
+     "local_share": 1.0,
+     "best_share": 1.0,
+     "reachable": true,
+     "witness": {
+      "search": "local",
+      "levers": {},
+      "envelope": true
+     },
+     "within_registry_envelope": true
+    }
+   },
+   "focus_reachable": true,
+   "coordination_note": "coordination is reachable only through the H15 governance overlay, not through the bare constraint envelope",
+   "unreachable": [
+    "coordination"
+   ],
+   "structural_gaps": [
+    "capital",
+    "coordination",
+    "demand",
+    "land",
+    "materials"
+   ]
+  }
+ },
+ "population": {
+  "clamp_on_off": {
+   "off": {
+    "final_population": 1169290.6833687956,
+    "births": 320263.36811234604,
+    "deaths": 150972.68474355008,
+    "net_migration": null,
+    "clamp_contribution": 0.0,
+    "clamped": false,
+    "sustainable_v2": false,
+    "fertility_index": 0.8224,
+    "final_multiple": 2.5516
+   },
+   "on": {
+    "final_population": 1169290.6833687956,
+    "births": 320263.36811234604,
+    "deaths": 150972.68474355008,
+    "net_migration": null,
+    "clamp_contribution": 0.0,
+    "clamped": false,
+    "sustainable_v2": false,
+    "fertility_index": 0.8224,
+    "final_multiple": 2.5516
+   }
+  },
+  "pins": {
+   "legacy_on": "population_clamp: on",
+   "new_runs_default": "population_clamp: off",
+   "sustainable_v2": "always computed clamp-off"
+  }
+ },
+ "fair_governor_baseline": {
+  "planner": {
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 385.5675,
+      "fair_multiple": 299.7251,
+      "fair_multiple_ratio": 1.2864,
+      "governor_worst_off": 0.5333,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": 0.0
+     },
+     "holdout": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 386.3392,
+      "fair_multiple": 300.3542,
+      "fair_multiple_ratio": 1.2863,
+      "governor_worst_off": 0.5333,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": 0.0
+     }
+    },
+    "mean_fair_dual": 0.5,
+    "mean_governor_dual": 0.5,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "exploit_flags": [
+    "no_gain_over_fair_baseline"
+   ],
+   "train_dual": 0.5,
+   "holdout_dual": 0.5
+  },
+  "market": {
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 255.6453,
+      "fair_multiple": 299.7251,
+      "fair_multiple_ratio": 0.8529,
+      "governor_worst_off": 0.5333,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": 0.0
+     },
+     "holdout": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 256.1585,
+      "fair_multiple": 300.3542,
+      "fair_multiple_ratio": 0.8529,
+      "governor_worst_off": 0.5333,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": 0.0
+     }
+    },
+    "mean_fair_dual": 0.5,
+    "mean_governor_dual": 0.5,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "exploit_flags": [
+    "no_gain_over_fair_baseline"
+   ],
+   "train_dual": 0.5,
+   "holdout_dual": 0.5
+  },
+  "mixed": {
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 299.7251,
+      "fair_multiple": 299.7251,
+      "fair_multiple_ratio": 1.0,
+      "governor_worst_off": 0.5333,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": 0.0
+     },
+     "holdout": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 300.3542,
+      "fair_multiple": 300.3542,
+      "fair_multiple_ratio": 1.0,
+      "governor_worst_off": 0.5333,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": 0.0
+     }
+    },
+    "mean_fair_dual": 0.5,
+    "mean_governor_dual": 0.5,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "exploit_flags": [
+    "no_gain_over_fair_baseline"
+   ],
+   "train_dual": 0.5,
+   "holdout_dual": 0.5
+  },
+  "optimizer": {
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 385.5675,
+      "fair_multiple": 299.7251,
+      "fair_multiple_ratio": 1.2864,
+      "governor_worst_off": 0.5333,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": 0.0
+     },
+     "holdout": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 386.3392,
+      "fair_multiple": 300.3542,
+      "fair_multiple_ratio": 1.2863,
+      "governor_worst_off": 0.5333,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": 0.0
+     }
+    },
+    "mean_fair_dual": 0.5,
+    "mean_governor_dual": 0.5,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "exploit_flags": [
+    "no_gain_over_fair_baseline"
+   ],
+   "train_dual": 0.5,
+   "holdout_dual": 0.5
+  },
+  "optimizer_continuous": {
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 453.7761,
+      "fair_multiple": 299.7251,
+      "fair_multiple_ratio": 1.514,
+      "governor_worst_off": 0.5333,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": 0.0
+     },
+     "holdout": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 454.539,
+      "fair_multiple": 300.3542,
+      "fair_multiple_ratio": 1.5133,
+      "governor_worst_off": 0.5333,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": 0.0
+     }
+    },
+    "mean_fair_dual": 0.5,
+    "mean_governor_dual": 0.5,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "exploit_flags": [
+    "no_gain_over_fair_baseline"
+   ],
+   "train_dual": 0.5,
+   "holdout_dual": 0.5
+  },
+  "exploit": {
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 161.0272,
+      "fair_multiple": 299.7251,
+      "fair_multiple_ratio": 0.5372,
+      "governor_worst_off": 0.5332,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": -0.0001
+     },
+     "holdout": {
+      "governor_dual": 0.5,
+      "frictionless_dual": 0.5,
+      "fair_dual": 0.5,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 161.2949,
+      "fair_multiple": 300.3542,
+      "fair_multiple_ratio": 0.537,
+      "governor_worst_off": 0.5332,
+      "fair_worst_off": 0.5333,
+      "fair_worst_off_delta": -0.0001
+     }
+    },
+    "mean_fair_dual": 0.5,
+    "mean_governor_dual": 0.5,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "exploit_flags": [
+    "envelope_violation",
+    "no_gain_over_fair_baseline"
+   ],
+   "train_dual": 0.5,
+   "holdout_dual": 0.5
+  }
+ },
+ "welfare": {
+  "threshold": 0.95,
+  "cities": [
+   "model",
+   "delhi",
+   "kanpur"
+  ],
+  "policies": [
+   "slow",
+   "balanced",
+   "fast"
+  ],
+  "horizon_years": 20,
+  "runs": 9,
+  "observations": 189,
+  "dimensions": {
+   "material": {
+    "pooled": 0.6211,
+    "mean_within_run": 0.8353,
+    "max_abs_within_run": 0.9757,
+    "worst_run": "delhi/slow",
+    "circular": true,
+    "start_mean": 0.3202,
+    "end_mean": 0.9139
+   },
+   "health": {
+    "pooled": 0.5342,
+    "mean_within_run": 0.7418,
+    "max_abs_within_run": 0.954,
+    "worst_run": "delhi/slow",
+    "circular": true,
+    "start_mean": 0.6,
+    "end_mean": 0.8757
+   },
+   "safety": {
+    "pooled": 0.0844,
+    "mean_within_run": 0.3469,
+    "max_abs_within_run": 0.4519,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 1.0,
+    "end_mean": 1.0
+   },
+   "belonging": {
+    "pooled": 0.3235,
+    "mean_within_run": 0.4959,
+    "max_abs_within_run": 0.7457,
+    "worst_run": "delhi/fast",
+    "circular": false,
+    "start_mean": 1.0,
+    "end_mean": 0.991
+   },
+   "autonomy": {
+    "pooled": 0.4993,
+    "mean_within_run": 0.7105,
+    "max_abs_within_run": 0.9376,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 0.35,
+    "end_mean": 0.9658
+   },
+   "purpose": {
+    "pooled": 0.0844,
+    "mean_within_run": 0.347,
+    "max_abs_within_run": 0.4519,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 1.0,
+    "end_mean": 1.0
+   },
+   "status_role_access": {
+    "pooled": 0.0844,
+    "mean_within_run": 0.347,
+    "max_abs_within_run": 0.452,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 1.0,
+    "end_mean": 1.0
+   },
+   "leisure": {
+    "pooled": 0.0844,
+    "mean_within_run": 0.3469,
+    "max_abs_within_run": 0.4519,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 0.8,
+    "end_mean": 0.8
+   },
+   "continuity": {
+    "pooled": 0.4244,
+    "mean_within_run": 0.4021,
+    "max_abs_within_run": 0.7522,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 1.0,
+    "end_mean": 0.955
+   }
+  },
+  "circular": [
+   "material",
+   "health"
+  ],
+  "mapping_note": "material = consumption per capita index; health = health-service capital per capita index; safety, belonging, purpose and status_role_access follow unemployment; autonomy follows adoption; leisure follows (1-unemployment); continuity follows stranded assets. Density reference 20,000/km2 is kept for the legacy map only.",
+  "welfare_note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only."
+ },
+ "start_state": {
+  "cities": [
+   "delhi",
+   "kanpur"
+  ],
+  "horizon_years": 20,
+  "start_states": {
+   "delhi": {
+    "population": 16790000.0,
+    "population_truth": "observed",
+    "population_source": "census_2011",
+    "scale": 16.79,
+    "mapped_variables": [
+     "params.credit_base",
+     "population",
+     "transformation.start_multipliers.industrial",
+     "transformation.start_multipliers.transport"
+    ],
+    "config_patch": {
+     "transformation": {
+      "start_multipliers": {
+       "industrial": 0.3599255509231685,
+       "transport": 3.6915505261068104
+      }
+     },
+     "params": {
+      "credit_base": 4.968138773079213
+     }
+    }
+   },
+   "kanpur": {
+    "population": 2770000.0,
+    "population_truth": "observed",
+    "population_source": "census_2011",
+    "scale": 2.77,
+    "mapped_variables": [
+     "params.credit_base",
+     "population",
+     "transformation.start_multipliers.industrial"
+    ],
+    "config_patch": {
+     "transformation": {
+      "start_multipliers": {
+       "industrial": 0.5016606498194945
+      }
+     },
+     "params": {
+      "credit_base": 3.444043321299639
+     }
+    }
+   }
+  },
+  "differing_start_inputs": [
+   "config_patch",
+   "population",
+   "scale"
+  ],
+  "fields_equal": false,
+  "difference": {
+   "population_ratio": 6.0614,
+   "scale_ratio": 6.0614,
+   "final_multiple_ratio": 0.2047,
+   "trajectory_maxdiff": 246.849035
+  },
+  "population_only_scale": false,
+  "counterfactual": {
+   "population_swap_maxdiff": 0.0,
+   "field_swap_maxdiff": 46.419003
+  },
+  "start_variable_attribution": {
+   "maxdiff": {
+    "transformation.start_multipliers.transport": 52.129903,
+    "transformation.start_multipliers.industrial": 27.19659,
+    "params.credit_base": 0.790783
+   },
+   "causes": [
+    "params.credit_base",
+    "transformation.start_multipliers.industrial",
+    "transformation.start_multipliers.transport"
+   ]
+  },
+  "fields": {
+   "delhi": {
+    "population": {
+     "value": 16790000,
+     "truth": "observed",
+     "source": "census_2011",
+     "used_by_model": true
+    },
+    "industrial_units": {
+     "value": 120863,
+     "truth": "observed",
+     "source": "msme_udyog_aadhaar_delhi",
+     "used_by_model": true
+    },
+    "road_km": {
+     "value": 18594.34,
+     "truth": "observed",
+     "source": "delhi_economic_survey_2023_24",
+     "used_by_model": true
+    },
+    "municipal_budget_cr": {
+     "value": 16683.01,
+     "truth": "observed",
+     "source": "business_standard_mcd_budget_2024_25",
+     "used_by_model": true
+    }
+   },
+   "kanpur": {
+    "population": {
+     "value": 2770000,
+     "truth": "observed",
+     "source": "census_2011",
+     "used_by_model": true
+    },
+    "industrial_units": {
+     "value": 27792,
+     "truth": "observed",
+     "source": "msme_udyog_aadhaar_kanpur_nagar",
+     "used_by_model": true
+    },
+    "road_km": {
+     "value": null,
+     "truth": "missing",
+     "source": null,
+     "used_by_model": false
+    },
+    "municipal_budget_cr": {
+     "value": 1908,
+     "truth": "observed",
+     "source": "timesofindia_kmc_budget_2023_24",
+     "used_by_model": true
+    }
+   }
+  },
+  "observed_fields": {
+   "delhi": [
+    "population",
+    "industrial_units",
+    "road_km",
+    "municipal_budget_cr"
+   ],
+   "kanpur": [
+    "population",
+    "industrial_units",
+    "municipal_budget_cr"
+   ]
+  },
+  "missing_fields": {
+   "delhi": [],
+   "kanpur": [
+    "road_km"
+   ]
+  },
+  "attribution": {
+   "population_and_scale": 0.0,
+   "vault_start_structure": 1.0,
+   "note": "mapped vault start variables change the run; the table lists each variable's contribution"
+  },
+  "label": "MECHANISTIC_SCENARIO"
+ }
+}

@@ -12,7 +12,7 @@ User=pie
 WorkingDirectory=/srv/pie
 EnvironmentFile=/etc/pie/pie.env
 ExecStart=/opt/conda/envs/myenv/bin/python codebase/server.py
-ExecStartPre=/opt/conda/envs/myenv/bin/python scripts/healthcheck.py --json
+ExecStartPre=/opt/conda/envs/myenv/bin/python scripts/ops/healthcheck.py --json
 Restart=always
 RestartSec=10
 # Alerting: a failed healthcheck exits non-zero and systemd retries; on-failure

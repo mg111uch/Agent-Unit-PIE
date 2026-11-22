@@ -1,7 +1,7 @@
 """Phase 4 capital_engine: cash-basis books + human-approval gate.
 
-Posted income/expense live in the Phase-1 transactions table (market.db
-only). Staged proposals carry status='proposed' and move no money;
+Posted income/expense live in the Phase-1 transactions table
+(`data/economy.db` only; `data/market.db` belongs to stock_analyser). Staged proposals carry status='proposed' and move no money;
 approve_action executes ONLY with explicit human_approved=True
 (paper-gate philosophy: money never moves on agent authority alone).
 Amounts rounded to paise; negatives rejected.

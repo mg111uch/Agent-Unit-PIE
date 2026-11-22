@@ -1,0 +1,767 @@
+{
+ "edges": {
+  "edge-0001": {
+   "confidence": 0.5,
+   "created_at": "2026-11-11T10:19:18.905951+00:00",
+   "direction": "unknown",
+   "evidence": [
+    "firms_per_1000@v1"
+   ],
+   "functional_form": "linear",
+   "id": "edge-0001",
+   "kind": "correlational",
+   "lag": 0,
+   "notes": "H08 data-driven association; not causal",
+   "relation": "correlates_with",
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "population",
+   "target": "firms_per_1000"
+  },
+  "edge-0002": {
+   "confidence": 0.5,
+   "created_at": "2026-11-11T10:19:18.906466+00:00",
+   "direction": "unknown",
+   "evidence": [
+    "firms_per_1000@v1"
+   ],
+   "functional_form": "linear",
+   "id": "edge-0002",
+   "kind": "correlational",
+   "lag": 0,
+   "notes": "H08 data-driven association; not causal",
+   "relation": "correlates_with",
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "nsdp_per_capita",
+   "target": "firms_per_1000"
+  },
+  "edge-0003": {
+   "confidence": 0.5,
+   "created_at": "2026-11-12T07:32:11.722506+00:00",
+   "direction": "unknown",
+   "evidence": [
+    "population_trend@v1"
+   ],
+   "functional_form": "linear",
+   "id": "edge-0003",
+   "kind": "correlational",
+   "lag": 0,
+   "notes": "H12 rolling-origin trend; descriptive, not causal",
+   "relation": "correlates_with",
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "year",
+   "target": "population_trend"
+  }
+ },
+ "next_edge": 4,
+ "nodes": {
+  "age_structure": {
+   "created_at": "2026-11-11T10:19:18.895295+00:00",
+   "description": "demographic field",
+   "id": "age_structure",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "fraction per band"
+  },
+  "air_quality_pm25": {
+   "created_at": "2026-11-11T10:19:18.894027+00:00",
+   "description": "welfare field",
+   "id": "air_quality_pm25",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "none",
+    "valid_range": [
+     0,
+     2000
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "ug/m3"
+  },
+  "area_km2": {
+   "created_at": "2026-11-11T10:19:18.903539+00:00",
+   "description": "space field",
+   "id": "area_km2",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "area",
+    "valid_range": [
+     0,
+     1000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "km2"
+  },
+  "births": {
+   "created_at": "2026-11-11T10:19:18.894666+00:00",
+   "description": "demographic field",
+   "id": "births",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     100000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "people/year"
+  },
+  "capital_stock_proxy": {
+   "created_at": "2026-11-11T10:19:18.902673+00:00",
+   "description": "economy field",
+   "id": "capital_stock_proxy",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1000000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "crore INR"
+  },
+  "deaths": {
+   "created_at": "2026-11-11T10:19:18.894867+00:00",
+   "description": "demographic field",
+   "id": "deaths",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     100000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "people/year"
+  },
+  "density": {
+   "created_at": "2026-11-11T10:19:18.904006+00:00",
+   "description": "space field",
+   "id": "density",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "area",
+    "valid_range": [
+     0,
+     1000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "people/km2"
+  },
+  "education": {
+   "created_at": "2026-11-11T10:19:18.898765+00:00",
+   "description": "welfare field",
+   "id": "education",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "index 0-1"
+  },
+  "employment_rate": {
+   "created_at": "2026-11-11T10:19:18.890267+00:00",
+   "description": "economy field",
+   "id": "employment_rate",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "none",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "fraction"
+  },
+  "energy_reliability": {
+   "created_at": "2026-11-11T10:19:18.893674+00:00",
+   "description": "economy field",
+   "id": "energy_reliability",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "governance",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "fraction"
+  },
+  "fertility_rate": {
+   "created_at": "2026-11-11T10:19:18.895075+00:00",
+   "description": "demographic field",
+   "id": "fertility_rate",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     12
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "births per woman"
+  },
+  "firms_per_1000": {
+   "created_at": "2026-11-11T10:19:18.905432+00:00",
+   "description": "Firm density versus city population and per-capita income.",
+   "id": "firms_per_1000",
+   "kind": "variable",
+   "metadata": {},
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "derived_h08",
+   "unit": "firms per 1000 people"
+  },
+  "gdp_nsdp": {
+   "created_at": "2026-11-11T10:19:18.901130+00:00",
+   "description": "economy field",
+   "id": "gdp_nsdp",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1000000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "crore INR/year"
+  },
+  "health": {
+   "created_at": "2026-11-11T10:19:18.897742+00:00",
+   "description": "welfare field",
+   "id": "health",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "index 0-1"
+  },
+  "household_size": {
+   "created_at": "2026-11-11T10:19:18.895847+00:00",
+   "description": "demographic field",
+   "id": "household_size",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0.5,
+     30
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "people/household"
+  },
+  "housing": {
+   "created_at": "2026-11-11T10:19:18.899308+00:00",
+   "description": "welfare field",
+   "id": "housing",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "index 0-1"
+  },
+  "industrial_capacity": {
+   "created_at": "2026-11-11T10:19:18.893282+00:00",
+   "description": "economy field",
+   "id": "industrial_capacity",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "fraction"
+  },
+  "industrial_units": {
+   "created_at": "2026-11-11T10:19:18.890429+00:00",
+   "description": "economy field",
+   "id": "industrial_units",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     100000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "count"
+  },
+  "leisure": {
+   "created_at": "2026-11-11T10:19:18.900675+00:00",
+   "description": "welfare field",
+   "id": "leisure",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     24
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "hours/day"
+  },
+  "literacy_rate": {
+   "created_at": "2026-11-11T10:19:18.897014+00:00",
+   "description": "welfare field",
+   "id": "literacy_rate",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     100
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "percent"
+  },
+  "material_intensity": {
+   "created_at": "2026-11-11T10:19:18.904960+00:00",
+   "description": "materials field",
+   "id": "material_intensity",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "kg per unit output"
+  },
+  "migration": {
+   "created_at": "2026-11-11T10:19:18.895568+00:00",
+   "description": "demographic field",
+   "id": "migration",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     -100000000.0,
+     100000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "people/year"
+  },
+  "municipal_budget_cr": {
+   "created_at": "2026-11-11T10:19:18.894477+00:00",
+   "description": "economy field",
+   "id": "municipal_budget_cr",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     100000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "crore INR"
+  },
+  "nsdp_per_capita": {
+   "created_at": "2026-11-11T10:19:18.901702+00:00",
+   "description": "economy field",
+   "id": "nsdp_per_capita",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     10000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "INR/person/year"
+  },
+  "population": {
+   "created_at": "2026-11-11T10:19:18.890155+00:00",
+   "description": "demographic field",
+   "id": "population",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     1000000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "people"
+  },
+  "population_trend": {
+   "created_at": "2026-11-12T07:32:11.721835+00:00",
+   "description": "rolling-origin population trend",
+   "id": "population_trend",
+   "kind": "variable",
+   "metadata": {},
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "derived_h12",
+   "unit": "people"
+  },
+  "power_supply_hours": {
+   "created_at": "2026-11-11T10:19:18.893856+00:00",
+   "description": "economy field",
+   "id": "power_supply_hours",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "governance",
+    "valid_range": [
+     0,
+     24
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "hours/day"
+  },
+  "road_km": {
+   "created_at": "2026-11-11T10:19:18.894294+00:00",
+   "description": "space field",
+   "id": "road_km",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     1000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "km"
+  },
+  "safety": {
+   "created_at": "2026-11-11T10:19:18.898247+00:00",
+   "description": "welfare field",
+   "id": "safety",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "governance",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "index 0-1"
+  },
+  "savings_rate": {
+   "created_at": "2026-11-11T10:19:18.903075+00:00",
+   "description": "economy field",
+   "id": "savings_rate",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "fraction"
+  },
+  "sc_share": {
+   "created_at": "2026-11-11T10:19:18.896405+00:00",
+   "description": "demographic field",
+   "id": "sc_share",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     100
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "percent"
+  },
+  "sector_shares": {
+   "created_at": "2026-11-11T10:19:18.902278+00:00",
+   "description": "economy field",
+   "id": "sector_shares",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "fraction"
+  },
+  "sex_ratio": {
+   "created_at": "2026-11-11T10:19:18.896135+00:00",
+   "description": "demographic field",
+   "id": "sex_ratio",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     2000
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "females per 1000 males"
+  },
+  "social_ties_proxy": {
+   "created_at": "2026-11-11T10:19:18.899828+00:00",
+   "description": "welfare field",
+   "id": "social_ties_proxy",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "index 0-1"
+  },
+  "st_share": {
+   "created_at": "2026-11-11T10:19:18.896699+00:00",
+   "description": "demographic field",
+   "id": "st_share",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     100
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "percent"
+  },
+  "status_role_proxy": {
+   "created_at": "2026-11-11T10:19:18.900314+00:00",
+   "description": "welfare field",
+   "id": "status_role_proxy",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "income",
+    "valid_range": [
+     0,
+     1
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "index 0-1"
+  },
+  "usable_land": {
+   "created_at": "2026-11-11T10:19:18.904473+00:00",
+   "description": "space field",
+   "id": "usable_land",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "area",
+    "valid_range": [
+     0,
+     1000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "km2"
+  },
+  "water_supply_mld": {
+   "created_at": "2026-11-11T10:19:18.893489+00:00",
+   "description": "space field",
+   "id": "water_supply_mld",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     1000000.0
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "MLD"
+  },
+  "workforce_participation_rate": {
+   "created_at": "2026-11-11T10:19:18.897334+00:00",
+   "description": "economy field",
+   "id": "workforce_participation_rate",
+   "kind": "field",
+   "metadata": {
+    "scales_with": "pop",
+    "valid_range": [
+     0,
+     100
+    ]
+   },
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "field_registry",
+   "unit": "percent"
+  },
+  "year": {
+   "created_at": "2026-11-12T07:32:11.721030+00:00",
+   "description": "time index used by the backcast",
+   "id": "year",
+   "kind": "variable",
+   "metadata": {},
+   "retired": false,
+   "retired_at": null,
+   "retired_reason": null,
+   "source": "derived_h12",
+   "unit": "calendar year"
+  }
+ },
+ "version": "relationship-graph/v1"
+}

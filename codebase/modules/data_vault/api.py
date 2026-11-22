@@ -6,7 +6,7 @@
     manifest_version()                           -> str | None
 
 `coverage` defaults to the ten TWN fields so it is comparable with
-`scripts/twin_coverage.py`; pass `fields=` to count new registry groups. A
+`scripts/sim/twins/twin_coverage.py`; pass `fields=` to count new registry groups. A
 field with no observation is `missing`, never zero and never interpolated.
 """
 from __future__ import annotations

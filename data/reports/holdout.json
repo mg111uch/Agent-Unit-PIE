@@ -1,0 +1,517 @@
+{
+ "fitted_links": {
+  "firms_per_1000": {
+   "cities": 2,
+   "features": [
+    "population",
+    "nsdp_per_capita"
+   ],
+   "form": "linear",
+   "in_sample": {
+    "mae": 0.0,
+    "mape": 0.0,
+    "n": 2,
+    "rmse": 0.0
+   },
+   "limitations": [
+    "cross-sectional association, not a causal effect",
+    "only 2 cities with usable data; LOCO needs at least 4"
+   ],
+   "link_id": "firms_per_1000",
+   "loco": {
+    "form": "linear",
+    "mae": null,
+    "mape": null,
+    "n_cities": 2,
+    "reason": "only 2 cities with usable data; LOCO needs at least 4",
+    "status": "refused"
+   },
+   "loco_status": "refused",
+   "per_tier": {},
+   "rows": 2,
+   "selected_by": "bic_exploratory",
+   "target": "firms_per_1000",
+   "target_truth_mix": {
+    "derived": 2
+   },
+   "unit": "firms per 1000 people"
+  }
+ },
+ "minimum_loco_cities": 4,
+ "note": "LOCO by tier is a held-out city check; a refused entry means fewer than four usable cities, never a pass",
+ "outcome_links": {
+  "outcome_household_size": {
+   "cities": 20,
+   "features": [
+    "population",
+    "literacy_rate",
+    "sex_ratio"
+   ],
+   "form": "linear",
+   "in_sample": {
+    "mae": 0.280287,
+    "mape": 0.061861,
+    "n": 20,
+    "rmse": 0.356331
+   },
+   "limitations": [
+    "cross-sectional association, not a causal effect"
+   ],
+   "link_id": "outcome_household_size",
+   "loco": {
+    "errors": [],
+    "form": "linear",
+    "mae": 0.393012,
+    "mape": 0.086435,
+    "n_cities": 20,
+    "n_predictions": 20,
+    "per_tier": {
+     "tier_1": {
+      "mae": 0.268978,
+      "mape": 0.061349,
+      "n": 3,
+      "rmse": 0.289956
+     },
+     "tier_2": {
+      "mae": 0.657081,
+      "mape": 0.145796,
+      "n": 3,
+      "rmse": 0.775281
+     },
+     "tier_3": {
+      "mae": 0.363004,
+      "mape": 0.079091,
+      "n": 14,
+      "rmse": 0.462781
+     }
+    },
+    "rmse": 0.50268,
+    "status": "ok"
+   },
+   "loco_status": "ok",
+   "per_tier": {
+    "tier_1": {
+     "mae": 0.268978,
+     "mape": 0.061349,
+     "n": 3,
+     "rmse": 0.289956
+    },
+    "tier_2": {
+     "mae": 0.657081,
+     "mape": 0.145796,
+     "n": 3,
+     "rmse": 0.775281
+    },
+    "tier_3": {
+     "mae": 0.363004,
+     "mape": 0.079091,
+     "n": 14,
+     "rmse": 0.462781
+    }
+   },
+   "rows": 20,
+   "selected_by": "loco_mae",
+   "target": "household_size",
+   "target_truth_mix": {
+    "derived": 20
+   },
+   "unit": "people/household"
+  },
+  "outcome_literacy_rate": {
+   "cities": 20,
+   "features": [
+    "nsdp_per_capita",
+    "household_size",
+    "sex_ratio"
+   ],
+   "form": "linear",
+   "in_sample": {
+    "mae": 1.881945,
+    "mape": 0.023967,
+    "n": 20,
+    "rmse": 2.488645
+   },
+   "limitations": [
+    "cross-sectional association, not a causal effect"
+   ],
+   "link_id": "outcome_literacy_rate",
+   "loco": {
+    "errors": [],
+    "form": "linear",
+    "mae": 2.575851,
+    "mape": 0.032659,
+    "n_cities": 20,
+    "n_predictions": 20,
+    "per_tier": {
+     "tier_1": {
+      "mae": 6.152033,
+      "mape": 0.079881,
+      "n": 3,
+      "rmse": 6.56578
+     },
+     "tier_2": {
+      "mae": 2.274795,
+      "mape": 0.027535,
+      "n": 3,
+      "rmse": 2.440144
+     },
+     "tier_3": {
+      "mae": 1.874039,
+      "mape": 0.023639,
+      "n": 14,
+      "rmse": 2.399422
+     }
+    },
+    "rmse": 3.374851,
+    "status": "ok"
+   },
+   "loco_status": "ok",
+   "per_tier": {
+    "tier_1": {
+     "mae": 6.152033,
+     "mape": 0.079881,
+     "n": 3,
+     "rmse": 6.56578
+    },
+    "tier_2": {
+     "mae": 2.274795,
+     "mape": 0.027535,
+     "n": 3,
+     "rmse": 2.440144
+    },
+    "tier_3": {
+     "mae": 1.874039,
+     "mape": 0.023639,
+     "n": 14,
+     "rmse": 2.399422
+    }
+   },
+   "rows": 20,
+   "selected_by": "loco_mae",
+   "target": "literacy_rate",
+   "target_truth_mix": {
+    "derived": 19,
+    "observed": 1
+   },
+   "unit": "percent"
+  },
+  "outcome_nsdp_per_capita": {
+   "cities": 20,
+   "features": [
+    "population",
+    "literacy_rate",
+    "workforce_participation_rate"
+   ],
+   "form": "linear",
+   "in_sample": {
+    "mae": 39296.384801,
+    "mape": 0.187563,
+    "n": 20,
+    "rmse": 51124.493349
+   },
+   "limitations": [
+    "cross-sectional association, not a causal effect",
+    "latest vault value used; Delhi may contribute a projection"
+   ],
+   "link_id": "outcome_nsdp_per_capita",
+   "loco": {
+    "errors": [],
+    "form": "linear",
+    "mae": 59418.379934,
+    "mape": 0.257216,
+    "n_cities": 20,
+    "n_predictions": 20,
+    "per_tier": {
+     "tier_1": {
+      "mae": 129873.959079,
+      "mape": 0.619896,
+      "n": 3,
+      "rmse": 138306.45499
+     },
+     "tier_2": {
+      "mae": 89034.094294,
+      "mape": 0.172386,
+      "n": 3,
+      "rmse": 144238.472013
+     },
+     "tier_3": {
+      "mae": 37974.531326,
+      "mape": 0.197677,
+      "n": 14,
+      "rmse": 43250.834219
+     }
+    },
+    "rmse": 85436.854504,
+    "status": "ok"
+   },
+   "loco_status": "ok",
+   "per_tier": {
+    "tier_1": {
+     "mae": 129873.959079,
+     "mape": 0.619896,
+     "n": 3,
+     "rmse": 138306.45499
+    },
+    "tier_2": {
+     "mae": 89034.094294,
+     "mape": 0.172386,
+     "n": 3,
+     "rmse": 144238.472013
+    },
+    "tier_3": {
+     "mae": 37974.531326,
+     "mape": 0.197677,
+     "n": 14,
+     "rmse": 43250.834219
+    }
+   },
+   "rows": 20,
+   "selected_by": "loco_mae",
+   "target": "nsdp_per_capita",
+   "target_truth_mix": {
+    "observed": 20
+   },
+   "unit": "INR/person/year"
+  },
+  "outcome_population": {
+   "cities": 22,
+   "features": [
+    "area_km2",
+    "household_size",
+    "literacy_rate"
+   ],
+   "form": "log_log",
+   "in_sample": {
+    "mae": 2316023.888503,
+    "mape": 0.344711,
+    "n": 22,
+    "rmse": 3460908.011492
+   },
+   "limitations": [
+    "cross-sectional association, not a causal effect",
+    "latest vault value used; Delhi may contribute a projection"
+   ],
+   "link_id": "outcome_population",
+   "loco": {
+    "errors": [],
+    "form": "log_log",
+    "mae": 2865135.479879,
+    "mape": 0.410244,
+    "n_cities": 22,
+    "n_predictions": 22,
+    "per_tier": {
+     "tier_1": {
+      "mae": 6027996.502879,
+      "mape": 0.431285,
+      "n": 3,
+      "rmse": 6725405.583258
+     },
+     "tier_2": {
+      "mae": 6918029.801474,
+      "mape": 0.510439,
+      "n": 4,
+      "rmse": 7669973.644764
+     },
+     "tier_3": {
+      "mae": 1151791.456188,
+      "mape": 0.379317,
+      "n": 15,
+      "rmse": 1560268.506112
+     }
+    },
+    "rmse": 4303929.445555,
+    "status": "ok"
+   },
+   "loco_status": "ok",
+   "per_tier": {
+    "tier_1": {
+     "mae": 6027996.502879,
+     "mape": 0.431285,
+     "n": 3,
+     "rmse": 6725405.583258
+    },
+    "tier_2": {
+     "mae": 6918029.801474,
+     "mape": 0.510439,
+     "n": 4,
+     "rmse": 7669973.644764
+    },
+    "tier_3": {
+     "mae": 1151791.456188,
+     "mape": 0.379317,
+     "n": 15,
+     "rmse": 1560268.506112
+    }
+   },
+   "rows": 22,
+   "selected_by": "loco_mae",
+   "target": "population",
+   "target_truth_mix": {
+    "derived": 1,
+    "observed": 21
+   },
+   "unit": "people"
+  },
+  "outcome_sc_share": {
+   "cities": 20,
+   "features": [
+    "nsdp_per_capita",
+    "literacy_rate",
+    "workforce_participation_rate"
+   ],
+   "form": "log_log",
+   "in_sample": {
+    "mae": 2.95873,
+    "mape": 0.371918,
+    "n": 20,
+    "rmse": 3.838837
+   },
+   "limitations": [
+    "cross-sectional association, not a causal effect"
+   ],
+   "link_id": "outcome_sc_share",
+   "loco": {
+    "errors": [],
+    "form": "log_log",
+    "mae": 3.507766,
+    "mape": 0.448612,
+    "n_cities": 20,
+    "n_predictions": 20,
+    "per_tier": {
+     "tier_1": {
+      "mae": 1.651453,
+      "mape": 0.223239,
+      "n": 3,
+      "rmse": 1.96477
+     },
+     "tier_2": {
+      "mae": 3.866285,
+      "mape": 0.253499,
+      "n": 3,
+      "rmse": 4.15211
+     },
+     "tier_3": {
+      "mae": 3.828722,
+      "mape": 0.538716,
+      "n": 14,
+      "rmse": 4.866488
+     }
+    },
+    "rmse": 4.443303,
+    "status": "ok"
+   },
+   "loco_status": "ok",
+   "per_tier": {
+    "tier_1": {
+     "mae": 1.651453,
+     "mape": 0.223239,
+     "n": 3,
+     "rmse": 1.96477
+    },
+    "tier_2": {
+     "mae": 3.866285,
+     "mape": 0.253499,
+     "n": 3,
+     "rmse": 4.15211
+    },
+    "tier_3": {
+     "mae": 3.828722,
+     "mape": 0.538716,
+     "n": 14,
+     "rmse": 4.866488
+    }
+   },
+   "rows": 20,
+   "selected_by": "loco_mae",
+   "target": "sc_share",
+   "target_truth_mix": {
+    "derived": 20
+   },
+   "unit": "percent"
+  },
+  "outcome_sex_ratio": {
+   "cities": 20,
+   "features": [
+    "nsdp_per_capita",
+    "literacy_rate",
+    "household_size"
+   ],
+   "form": "log_log",
+   "in_sample": {
+    "mae": 52.655617,
+    "mape": 0.056654,
+    "n": 20,
+    "rmse": 74.674228
+   },
+   "limitations": [
+    "cross-sectional association, not a causal effect"
+   ],
+   "link_id": "outcome_sex_ratio",
+   "loco": {
+    "errors": [],
+    "form": "log_log",
+    "mae": 62.010097,
+    "mape": 0.066813,
+    "n_cities": 20,
+    "n_predictions": 20,
+    "per_tier": {
+     "tier_1": {
+      "mae": 55.282952,
+      "mape": 0.061381,
+      "n": 3,
+      "rmse": 59.585869
+     },
+     "tier_2": {
+      "mae": 61.153242,
+      "mape": 0.066625,
+      "n": 3,
+      "rmse": 72.50446
+     },
+     "tier_3": {
+      "mae": 63.635239,
+      "mape": 0.068017,
+      "n": 14,
+      "rmse": 92.703254
+     }
+    },
+    "rmse": 85.655305,
+    "status": "ok"
+   },
+   "loco_status": "ok",
+   "per_tier": {
+    "tier_1": {
+     "mae": 55.282952,
+     "mape": 0.061381,
+     "n": 3,
+     "rmse": 59.585869
+    },
+    "tier_2": {
+     "mae": 61.153242,
+     "mape": 0.066625,
+     "n": 3,
+     "rmse": 72.50446
+    },
+    "tier_3": {
+     "mae": 63.635239,
+     "mape": 0.068017,
+     "n": 14,
+     "rmse": 92.703254
+    }
+   },
+   "rows": 20,
+   "selected_by": "loco_mae",
+   "target": "sex_ratio",
+   "target_truth_mix": {
+    "derived": 19,
+    "observed": 1
+   },
+   "unit": "females/1000 males"
+  }
+ },
+ "tiers_seen": [
+  "tier_1",
+  "tier_2",
+  "tier_3"
+ ],
+ "version": "holdout-v1"
+}

@@ -20,7 +20,7 @@ import urllib.request
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Callable, Dict, Optional
 
 from modules.data_vault.store import VaultStore
 
@@ -43,6 +43,7 @@ class SourceSpec:
     units: str = "mixed"
     geography_level: str = "city"
     filename: Optional[str] = None
+    validator: Optional[Callable[[Path], None]] = None
 
 
 def utc_now() -> str:
@@ -136,10 +137,10 @@ def _curl(url: str, dest: Path) -> int:
 
 
 def _download(spec: SourceSpec, dest: Path) -> Dict[str, Any]:
-    """Try urllib, then wget, then curl; return transport metadata."""
+    """Try curl, then wget, then urllib; return transport metadata."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     errors = []
-    for name, fn in (("urllib", _urllib), ("wget", _wget), ("curl", _curl)):
+    for name, fn in (("curl", _curl), ("wget", _wget), ("urllib", _urllib)):
         if name == "wget" and not shutil.which("wget"):
             continue
         if name == "curl" and not shutil.which("curl"):
@@ -166,14 +167,15 @@ def fetch(spec: SourceSpec, store: VaultStore, staging: str | Path, *,
         if entry is None:
             result = {"source_id": spec.source_id, "url": spec.url,
                       "status": "missing", "error": "not in manifest",
-                      "retrieved_at": None, "path": None, "sha256": None}
+                      "retrieved_at": None, "path": None, "sha256": None,
+                      "license": spec.license}
         else:
             check = store.verify_source(spec.source_id)
             result = {"source_id": spec.source_id, "url": spec.url,
                       "status": "ok" if check["ok"] else "checksum_mismatch",
                       "path": check["path"], "sha256": check["actual"],
                       "retrieved_at": entry.get("retrieval_date"),
-                      "checksum_ok": check["ok"]}
+                      "checksum_ok": check["ok"], "license": spec.license}
         log_fetch(store, {**result, "last_checked": utc_now(),
                           "format": spec.format, "offline": True})
         return result
@@ -184,9 +186,21 @@ def fetch(spec: SourceSpec, store: VaultStore, staging: str | Path, *,
     except FetchError as exc:
         result = {"source_id": spec.source_id, "url": spec.url,
                   "status": "blocked", "error": str(exc),
-                  "retrieved_at": utc_now(), "path": None, "sha256": None}
+                  "retrieved_at": utc_now(), "path": None, "sha256": None,
+                  "license": spec.license}
         log_fetch(store, {**result, "format": spec.format})
         return result
+
+    if spec.validator is not None:
+        try:
+            spec.validator(dest)
+        except Exception as exc:
+            result = {"source_id": spec.source_id, "url": spec.url,
+                      "status": "blocked", "error": f"content check: {exc}",
+                      "retrieved_at": utc_now(), "path": None,
+                      "sha256": None, "license": spec.license}
+            log_fetch(store, {**result, **meta, "format": spec.format})
+            return result
 
     digest = sha256_file(dest)
     existing = store.source(spec.source_id)
@@ -196,7 +210,8 @@ def fetch(spec: SourceSpec, store: VaultStore, staging: str | Path, *,
                   "status": "changed", "path": str(store.root / existing["raw_path"]),
                   "sha256": existing["sha256"], "observed_sha256": digest,
                   "retrieved_at": existing.get("retrieval_date"),
-                  "error": "new bytes differ; manifest snapshot kept"}
+                  "error": "new bytes differ; manifest snapshot kept",
+                  "license": spec.license}
         log_fetch(store, {**result, **meta, "format": spec.format,
                           "last_checked": utc_now()})
         return result
@@ -210,7 +225,8 @@ def fetch(spec: SourceSpec, store: VaultStore, staging: str | Path, *,
               "path": str(store.root / entry["raw_path"]),
               "sha256": entry["sha256"], "http_status": meta["http_status"],
               "bytes": meta["bytes"], "transport": meta["transport"],
-              "retrieved_at": entry.get("retrieval_date")}
+              "retrieved_at": entry.get("retrieval_date"),
+              "license": spec.license}
     log_fetch(store, {**result, "format": spec.format,
                       "last_checked": utc_now()})
     return result

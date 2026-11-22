@@ -1,0 +1,509 @@
+{
+ "version": "h19-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "anchor_year": 2023,
+ "countries": 217,
+ "coverage": {
+  "countries": 217,
+  "summary": {
+   "population": {
+    "year": 2023,
+    "countries": 217,
+    "covered": 8039550134.0,
+    "world_total": 8062923417.0,
+    "share": 0.9971011403939768
+   },
+   "gdp_current": {
+    "year": 2023,
+    "countries": 204,
+    "covered": 106374575148853.47,
+    "world_total": 107348614073350.0,
+    "share": 0.9909263949711453
+   },
+   "gdp_constant": {
+    "year": 2023,
+    "countries": 203,
+    "covered": 93297669601944.25,
+    "world_total": 94100947773550.0,
+    "share": 0.9914636548237664
+   }
+  },
+  "indicators": [
+   {
+    "indicator": "capital_stock",
+    "year": 2023,
+    "countries": 177,
+    "covered": 756203100.6398926,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "world total is zero or absent; share undefined"
+   },
+   {
+    "indicator": "current_account",
+    "year": 2023,
+    "countries": 181,
+    "covered": 161353034369.04034,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "world total is zero or absent; share undefined"
+   },
+   {
+    "indicator": "death_rate",
+    "year": 2023,
+    "countries": 217,
+    "covered": 1675.6141167606474,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "per-capita or rate indicator: not additive"
+   },
+   {
+    "indicator": "depreciation_rate",
+    "year": 2023,
+    "countries": 177,
+    "covered": 8.085452990606427,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "per-capita or rate indicator: not additive"
+   },
+   {
+    "indicator": "employment",
+    "year": 2023,
+    "countries": 177,
+    "covered": 3565.7740528322765,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "world total is zero or absent; share undefined"
+   },
+   {
+    "indicator": "energy_imports_share",
+    "year": 2023,
+    "countries": 139,
+    "covered": -1636.5780779939519,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "per-capita or rate indicator: not additive"
+   },
+   {
+    "indicator": "energy_production",
+    "year": 2023,
+    "countries": 139,
+    "covered": 14642822728575.77,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "world total is zero or absent; share undefined"
+   },
+   {
+    "indicator": "energy_use_pc",
+    "year": 2023,
+    "countries": 149,
+    "covered": 337395.9732367984,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "per-capita or rate indicator: not additive"
+   },
+   {
+    "indicator": "energy_use_total",
+    "year": 2023,
+    "countries": 149,
+    "covered": 14603154987102.568,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "world total is zero or absent; share undefined"
+   },
+   {
+    "indicator": "exports",
+    "year": 2023,
+    "countries": 181,
+    "covered": 30432710607318.28,
+    "world_total": 31239173130987.0,
+    "coverage_share": 0.9741842551245773,
+    "basis": "sum of reporting countries / same-definition world total"
+   },
+   {
+    "indicator": "gdp_constant",
+    "year": 2023,
+    "countries": 203,
+    "covered": 93297669601944.25,
+    "world_total": 94100947773550.0,
+    "coverage_share": 0.9914636548237664,
+    "basis": "sum of reporting countries / same-definition world total"
+   },
+   {
+    "indicator": "gdp_current",
+    "year": 2023,
+    "countries": 204,
+    "covered": 106374575148853.47,
+    "world_total": 107348614073350.0,
+    "coverage_share": 0.9909263949711453,
+    "basis": "sum of reporting countries / same-definition world total"
+   },
+   {
+    "indicator": "imports",
+    "year": 2023,
+    "countries": 181,
+    "covered": 29657284308710.367,
+    "world_total": 30343121677826.6,
+    "coverage_share": 0.9773972705775552,
+    "basis": "sum of reporting countries / same-definition world total"
+   },
+   {
+    "indicator": "investment",
+    "year": 2023,
+    "countries": 173,
+    "covered": 28042897030031.58,
+    "world_total": 28616721506410.9,
+    "coverage_share": 0.9799479309238562,
+    "basis": "sum of reporting countries / same-definition world total"
+   },
+   {
+    "indicator": "investment_share",
+    "year": 2023,
+    "countries": 182,
+    "covered": 42.50010101869702,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "per-capita or rate indicator: not additive"
+   },
+   {
+    "indicator": "labor_share",
+    "year": 2023,
+    "countries": 139,
+    "covered": 68.9007993414998,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "per-capita or rate indicator: not additive"
+   },
+   {
+    "indicator": "net_migration",
+    "year": 2023,
+    "countries": 217,
+    "covered": 23016.0,
+    "world_total": 0.0,
+    "coverage_share": null,
+    "basis": "world total is zero or absent; share undefined"
+   },
+   {
+    "indicator": "population",
+    "year": 2023,
+    "countries": 217,
+    "covered": 8039550134.0,
+    "world_total": 8062923417.0,
+    "coverage_share": 0.9971011403939768,
+    "basis": "sum of reporting countries / same-definition world total"
+   },
+   {
+    "indicator": "real_gdp_pwt",
+    "year": 2023,
+    "countries": 182,
+    "covered": 161701949.61645508,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "world total is zero or absent; share undefined"
+   },
+   {
+    "indicator": "savings",
+    "year": 2023,
+    "countries": 158,
+    "covered": 27743812691861.215,
+    "world_total": null,
+    "coverage_share": null,
+    "basis": "world total is zero or absent; share undefined"
+   }
+  ]
+ },
+ "balances": [
+  {
+   "check": "trade",
+   "year": 2023,
+   "lhs": 30432710607318.28,
+   "rhs": 29657284308710.37,
+   "residual": 775426298607.9102,
+   "residual_share": 0.02548002734996074,
+   "n_countries": 181,
+   "status": "residual",
+   "note": "World exports vs imports; FOB/CIF valuation and reporting gaps."
+  },
+  {
+   "check": "capital",
+   "year": 2023,
+   "lhs": 161353034369.04034,
+   "rhs": 0.0,
+   "residual": 161353034369.04034,
+   "residual_share": 0.001503075151569165,
+   "n_countries": 181,
+   "status": "closed",
+   "note": "Sum of current-account balances vs zero; statistical discrepancy."
+  },
+  {
+   "check": "savings_investment",
+   "year": 2023,
+   "lhs": 27742758120459.98,
+   "rhs": 27794856001507.246,
+   "residual": -52097881047.265625,
+   "residual_share": -0.0004853148920177747,
+   "n_countries": 157,
+   "status": "closed",
+   "note": "World savings vs gross capital formation."
+  },
+  {
+   "check": "energy",
+   "year": 2023,
+   "lhs": 14642822728575.764,
+   "rhs": 14566552426674.553,
+   "residual": 76270301901.21094,
+   "residual_share": 0.005235988562505929,
+   "n_countries": 139,
+   "status": "closed",
+   "note": "Derived production vs use in kg oil equivalent."
+  },
+  {
+   "check": "migration",
+   "year": 2023,
+   "lhs": 23016.0,
+   "rhs": 0.0,
+   "residual": 23016.0,
+   "residual_share": 2.85454776259845e-06,
+   "n_countries": 217,
+   "status": "closed",
+   "note": "Sum of net migration vs zero, relative to world population."
+  },
+  {
+   "check": "materials",
+   "year": 2023,
+   "lhs": null,
+   "rhs": null,
+   "residual": null,
+   "residual_share": null,
+   "n_countries": 0,
+   "status": "missing",
+   "note": "Eurostat env_ac_mfa (fetched for H23) reports EU domestic material consumption, not global extraction, so it cannot close a world balance; no global extraction/use series is in the vault (UNEP IRP download page returns 403, OECD and USGS fetchers deferred), so the world materials balance stays blocked rather than approximated."
+  }
+ ],
+ "closed_earth": {
+  "regions": [
+   {
+    "name": "focal",
+    "countries": 1,
+    "codes": [
+     "IND"
+    ]
+   },
+   {
+    "name": "rest_of_world",
+    "countries": 216,
+    "codes": [
+     "ABW",
+     "AFG",
+     "AGO",
+     "ALB",
+     "AND",
+     "ARE",
+     "ARG",
+     "ARM"
+    ]
+   }
+  ],
+  "checks": [
+   {
+    "check_name": "trade",
+    "lhs": 30432710607318.285,
+    "rhs": 29657284308710.36,
+    "residual": 775426298607.9258,
+    "residual_share": 0.02548002734996125,
+    "status": "residual",
+    "note": "world exports equal imports when definitions match"
+   },
+   {
+    "check_name": "capital",
+    "lhs": 161353034369.03995,
+    "rhs": 0.0,
+    "residual": 161353034369.03995,
+    "residual_share": 0.0015168383435915328,
+    "status": "closed",
+    "note": "net capital flows sum to zero at world level"
+   },
+   {
+    "check_name": "energy",
+    "lhs": 14642822728575.77,
+    "rhs": 14603154987102.57,
+    "residual": 39667741473.19922,
+    "residual_share": 0.002716381597554334,
+    "status": "closed",
+    "note": "derived energy production must cover energy use"
+   },
+   {
+    "check_name": "materials",
+    "lhs": null,
+    "rhs": null,
+    "residual": null,
+    "residual_share": null,
+    "status": "missing",
+    "note": "no material supply series; UNEP/OECD and MRIO blocked"
+   }
+  ],
+  "baseline": {
+   "label": "MECHANISTIC_SCENARIO",
+   "status": "ok",
+   "year0": 2023,
+   "years": 50,
+   "demand_growth": 0.0,
+   "supply_growth": 0.0,
+   "binding": {
+    "energy": false,
+    "materials": null
+   },
+   "first_binding_year": null,
+   "energy": {
+    "demand0": 14603154987102.57,
+    "supply0": 14642822728575.77
+   },
+   "note": "observed accounts only; demand growth is a scenario, materials stay missing"
+  },
+  "growth_2pct": {
+   "label": "MECHANISTIC_SCENARIO",
+   "status": "ok",
+   "year0": 2023,
+   "years": 50,
+   "demand_growth": 0.02,
+   "supply_growth": 0.0,
+   "binding": {
+    "energy": true,
+    "materials": null
+   },
+   "first_binding_year": 2024,
+   "energy": {
+    "demand0": 14603154987102.57,
+    "supply0": 14642822728575.77
+   },
+   "note": "observed accounts only; demand growth is a scenario, materials stay missing"
+  },
+  "energy_production_notes": "production derived from energy use and the net-import share; not a primary energy balance"
+ },
+ "descriptive_growth": {
+  "observed": {
+   "status": "ok",
+   "source": "WDI NY.GDP.MKTP.KD WLD",
+   "start_year": 1960,
+   "end_year": 2023,
+   "start_value": 11078650356186.5,
+   "end_value": 94100947773550.0,
+   "cagr": 0.034541060724360584
+  },
+  "engine": {
+   "pack": "urban",
+   "horizon_years": 50,
+   "final_multiple": 33.752098756914606,
+   "cagr": 0.072916725949288,
+   "note": "engine output is in model units; this is a descriptive comparison, not a calibration target"
+  },
+  "note": "descriptive only; nothing was tuned to close the gap"
+ },
+ "sources": {
+  "pwt_110": {
+   "status": "ok",
+   "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+   "license": "Penn World Table 11.0, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_sp_pop_totl": {
+   "status": "ok",
+   "sha256": "f9340a4c8ffad67dfd6b50b6753e234c15f4024611687f3ff22a55cd6d275fde",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_sp_dyn_cdrt_in": {
+   "status": "ok",
+   "sha256": "9a601b84885957ae8f8bf12e92ef6576ff8608a529bbab6599a5fa12569a2865",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_ny_gdp_mktp_cd": {
+   "status": "ok",
+   "sha256": "c39eef23a84975b93bbb922e323c31812064407a005ea3d5465445187df52547",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_ny_gdp_mktp_kd": {
+   "status": "ok",
+   "sha256": "eea33d8aeb6d2d5a7b37e51d4d15ccfd2b4e9c6e60bf16f8919bd3f426aabc15",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_ne_gdi_totl_cd": {
+   "status": "ok",
+   "sha256": "7c0095296efd6459c757dbb4af384b4cdc891a7ff3916298225a2a3779d609a6",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_ny_gns_ictr_cd": {
+   "status": "ok",
+   "sha256": "f288ff7c4805ce76c689c3aae3e96132a68c2d405db6444dbda74339c0e2a9f6",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_bx_gsr_gnfs_cd": {
+   "status": "ok",
+   "sha256": "6f63b2c745f51d15d4be7cfdbf3c34f0f2468d5c9c540ffd44ee6812664c21f1",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_bm_gsr_gnfs_cd": {
+   "status": "ok",
+   "sha256": "2b59157f42b14cfbeffd510cb6a8226dd99557e4291f196b97cef0c3c88bbe96",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_bn_cab_xoka_cd": {
+   "status": "ok",
+   "sha256": "6cb07dcb530404f2aedbafa66b20214b785588759b21defe1f41afe4396f114a",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_sm_pop_netm": {
+   "status": "ok",
+   "sha256": "2d246c436ca08d31e5d11ad8c0711b20ff5159f21ac850e352f7b86671fcd909",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_eg_use_pcap_kg_oe": {
+   "status": "ok",
+   "sha256": "7454f2104d21ecca21de184f50ae83313dbd021d28684719de006fcb7808fc96",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_eg_imp_cons_zs": {
+   "status": "ok",
+   "sha256": "62007492c2df63402097b30782bfccbc819ceef5353d40f9647415fb28676941",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  },
+  "wdi_eg_elc_prod_kh": {
+   "status": "ok",
+   "sha256": "bcbe25fb50b2e494f7ab3c98206866eb8b271ee240db0715a0128214e430f934",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "retrieved_at": "2026-11-16"
+  }
+ },
+ "blocked_sources": {},
+ "model_gaps": {
+  "open": 14,
+  "documented": 7,
+  "blocked": 3
+ },
+ "id_map": {
+  "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/id_map.json",
+  "countries": 217
+ },
+ "disk": {
+  "db_bytes": 47091712,
+  "raw_bytes": 7031858,
+  "report_bytes": 13844,
+  "note": "aggregated SQLite only; no raw rasters"
+ },
+ "not_data": [
+  "all engine outputs",
+  "closed-Earth demand growth"
+ ],
+ "not_policy_advice": true,
+ "runtime_seconds": 5.41
+}

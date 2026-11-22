@@ -1,0 +1,1068 @@
+{
+ "label": "MECHANISTIC_SCENARIO",
+ "not_data": true,
+ "not_policy_advice": true,
+ "version": "h18-v1",
+ "total_parameters": 109,
+ "sourced_count": 11,
+ "percent_sourced": 10.09,
+ "sourced_parameters": [
+  "birth_rate",
+  "capital_reinvest_rate",
+  "death_rate",
+  "energy_learning_rate",
+  "finance_interest_rate",
+  "income_reference",
+  "labor_participation",
+  "materials_recycling",
+  "savings_rate",
+  "transition_urbanization",
+  "wage_share"
+ ],
+ "widened_definition": "H03 config ranges plus birth_rate/death_rate/labor_participation/transition_urbanization",
+ "registry_changes": {
+  "capital_reinvest_rate": {
+   "before": "pwt_110",
+   "after": "pwt_110",
+   "range": [
+    0.121828,
+    0.341197
+   ]
+  },
+  "wage_share": {
+   "before": "pwt_110",
+   "after": "pwt_110",
+   "range": [
+    0.322061,
+    0.637606
+   ]
+  },
+  "savings_rate": {
+   "before": "wdi_ny_gns_ictr_zs",
+   "after": "wdi_ny_gns_ictr_zs",
+   "range": [
+    0.107474,
+    0.352852
+   ]
+  },
+  "labor_participation": {
+   "before": "wdi_sl_tlf_cact_zs",
+   "after": "wdi_sl_tlf_cact_zs",
+   "range": [
+    0.45506,
+    0.74297
+   ]
+  },
+  "finance_interest_rate": {
+   "before": "wdi_fr_inr_lend",
+   "after": "wdi_fr_inr_lend",
+   "range": [
+    0.0435,
+    0.193133
+   ]
+  },
+  "birth_rate": {
+   "before": "owid_crude_birth_rate",
+   "after": "owid_crude_birth_rate",
+   "range": [
+    0.008233,
+    0.032416
+   ]
+  },
+  "death_rate": {
+   "before": "wdi_sp_dyn_cdrt_in",
+   "after": "wdi_sp_dyn_cdrt_in",
+   "range": [
+    0.005047,
+    0.012137
+   ]
+  },
+  "transition_urbanization": {
+   "before": "wdi_sp_urb_totl_in_zs",
+   "after": "wdi_sp_urb_totl_in_zs",
+   "range": [
+    0.289854,
+    0.940377
+   ]
+  },
+  "materials_recycling": {
+   "before": "eurostat_cmur",
+   "after": "eurostat_cmur",
+   "range": [
+    0.026,
+    0.2094
+   ]
+  },
+  "energy_learning_rate": {
+   "before": "owid_lcoe",
+   "after": "owid_lcoe",
+   "range": [
+    0.57882,
+    0.687655
+   ]
+  },
+  "income_reference": {
+   "before": "unsourced",
+   "after": "pwt_110",
+   "range": [
+    0.00255949727499649,
+    0.059073053450351645
+   ]
+  }
+ },
+ "sources": {
+  "pwt_110": {
+   "status": "ok",
+   "url": "https://dataverse.nl/api/access/datafile/554105",
+   "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+   "retrieved_at": "2026-11-16",
+   "license": "Penn World Table 11.0, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 5839841
+  },
+  "wdi_ny_gns_ictr_zs": {
+   "status": "ok",
+   "url": "https://api.worldbank.org/v2/en/indicator/NY.GNS.ICTR.ZS?downloadformat=csv",
+   "sha256": "22dce4d9a8c994ccae54ca8dea806e3212218bfcd98bd834a44743d46bb9f700",
+   "retrieved_at": "2026-11-16",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 85850
+  },
+  "wdi_sl_tlf_cact_zs": {
+   "status": "ok",
+   "url": "https://api.worldbank.org/v2/en/indicator/SL.TLF.CACT.ZS?downloadformat=csv",
+   "sha256": "e154a5d5cc42f74e35c7bad80d598043db0ea59ff288b997e9c88c1d218abf6a",
+   "retrieved_at": "2026-11-16",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 50381
+  },
+  "wdi_fr_inr_lend": {
+   "status": "ok",
+   "url": "https://api.worldbank.org/v2/en/indicator/FR.INR.LEND?downloadformat=csv",
+   "sha256": "e3862c689671f212cd13f4b2dbf7498d70c6432c30ade57303415d297fdc6146",
+   "retrieved_at": "2026-11-16",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 37425
+  },
+  "wdi_sp_dyn_cbrt_in": {
+   "status": "ok",
+   "url": "https://api.worldbank.org/v2/en/indicator/SP.DYN.CBRT.IN?downloadformat=csv",
+   "sha256": "8ece74f98750643a192b2dbd508b0f2f6640545dfc992f589577ff283c582f50",
+   "retrieved_at": "2026-11-16",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 81324
+  },
+  "wdi_sp_dyn_cdrt_in": {
+   "status": "ok",
+   "url": "https://api.worldbank.org/v2/en/indicator/SP.DYN.CDRT.IN?downloadformat=csv",
+   "sha256": "9a601b84885957ae8f8bf12e92ef6576ff8608a529bbab6599a5fa12569a2865",
+   "retrieved_at": "2026-11-16",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 77215
+  },
+  "wdi_sp_urb_totl_in_zs": {
+   "status": "ok",
+   "url": "https://api.worldbank.org/v2/en/indicator/SP.URB.TOTL.IN.ZS?downloadformat=csv",
+   "sha256": "0f0f5e09134f35e4d8986f08497915809728a1112e9ea59e7b3b450ad5b238c6",
+   "retrieved_at": "2026-11-16",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 160134
+  },
+  "eurostat_cmur": {
+   "status": "ok",
+   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/cei_srm030?format=JSON&lang=EN",
+   "sha256": "a0b19c690767bdfa31e6926f4acc73d7032950be063102a4909805fbf6ab9698",
+   "retrieved_at": "2026-11-16",
+   "license": "Eurostat, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 11203
+  },
+  "owid_lcoe": {
+   "status": "ok",
+   "url": "https://ourworldindata.org/grapher/levelized-cost-of-energy.csv",
+   "sha256": "817fc89fb277806c15dd26b88e54ef93d61a6367e20a70888c25b2e7d82d3302",
+   "retrieved_at": "2026-11-16",
+   "license": "Our World in Data, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 36059
+  },
+  "owid_solar_capacity": {
+   "status": "ok",
+   "url": "https://ourworldindata.org/grapher/installed-solar-pv-capacity.csv",
+   "sha256": "b67451e97291c42cd655f8658e785b980216f26fdfb0725aaf7bc5e846ae8c95",
+   "retrieved_at": "2026-11-16",
+   "license": "Our World in Data, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 130425
+  },
+  "owid_crude_birth_rate": {
+   "status": "ok",
+   "url": "https://ourworldindata.org/grapher/crude-birth-rate.csv",
+   "sha256": "ae2049a8d348e99a31694e91a8ebc4a1a103ae54b9c561699229599c351b7f66",
+   "retrieved_at": "2026-11-16",
+   "license": "Our World in Data, CC BY 4.0",
+   "http_status": 200,
+   "bytes": 507994
+  }
+ },
+ "blocked_sources": {},
+ "blocked_parameters": {
+  "substitution_sigma": "No fetched estimate. A CES substitution elasticity must be estimated from production data; the widened 0.8-1.0 range is an assumption.",
+  "materials_extraction": "No fetched series in engine units (index/yr). Physical extraction data exist, but mapping them to this index needs a conversion the project does not have.",
+  "capital_learning_rate": "No fetched capital-cost experience curve. The OWID series cover energy, not the capital stock.",
+  "capital_unit_cost": "Unit normalization, not an empirical quantity.",
+  "energy_unit_cost": "Unit normalization, not an empirical quantity.",
+  "finance_collateral_fraction": "No fetched cross-country collateral haircut series.",
+  "coordination_growth": "No fetched series for the coordination constraint; the engine variable is a mechanism, not an observed rate.",
+  "profit_share": "Would need a fetched capital-share series distinct from PWT labsh; labsh is assigned to wage_share only.",
+  "ownership_broadness": "No fetched ownership-broadness indicator.",
+  "social_withdrawal_weight": "Behavioural mechanism weight; no fetched estimate.",
+  "demographic_transition_weight": "Behavioural mechanism weight; no fetched estimate.",
+  "subsistence_demand": "Engine demand units are model-specific; WDI poverty lines are not convertible without a price level.",
+  "replacement_fertility": "Biological constant (~2.1 births/woman), not a fetched observed range.",
+  "need_*": "Structural input-output coefficients in model units; no fetched mapping.",
+  "*_service_rate": "Service-rate multipliers in model units; no fetched mapping."
+ },
+ "ranges": {
+  "capital_reinvest_rate": {
+   "source_id": "pwt_110",
+   "variable": "csh_i",
+   "transform": "identity",
+   "quantiles": [
+    0.1,
+    0.9
+   ],
+   "window": [
+    2015,
+    2023
+   ],
+   "geography": "country",
+   "definition": "PWT csh_i: share of gross capital formation in GDP at current PPPs. Engine variable is the share of output reinvested in the capital stock; PWT includes residential and government investment and is a proxy, not the same stock.",
+   "source_range": [
+    0.121828,
+    0.341197
+   ],
+   "observed": {
+    "n": 1665,
+    "min": -0.058151,
+    "max": 1.232362,
+    "median": 0.229943
+   },
+   "countries": 185
+  },
+  "wage_share": {
+   "source_id": "pwt_110",
+   "variable": "labsh",
+   "transform": "identity",
+   "quantiles": [
+    0.1,
+    0.9
+   ],
+   "window": [
+    2015,
+    2023
+   ],
+   "geography": "country",
+   "definition": "PWT labsh: share of labour compensation in GDP at current national prices. Direct proxy for the labour share in the demand closure.",
+   "source_range": [
+    0.322061,
+    0.637606
+   ],
+   "observed": {
+    "n": 1260,
+    "min": 0.084364,
+    "max": 0.911995,
+    "median": 0.520339
+   },
+   "countries": 140
+  },
+  "savings_rate": {
+   "source_id": "wdi_ny_gns_ictr_zs",
+   "variable": "NY.GNS.ICTR.ZS",
+   "transform": "scale_0.01",
+   "quantiles": [
+    0.1,
+    0.9
+   ],
+   "window": [
+    2015,
+    2024
+   ],
+   "geography": "country",
+   "definition": "WDI gross savings (% of GNI). Engine savings rate is the share of profit income not consumed; gross national savings is a broader proxy.",
+   "source_range": [
+    0.107474,
+    0.352852
+   ],
+   "observed": {
+    "n": 1601,
+    "min": -0.217826,
+    "max": 0.686109,
+    "median": 0.216633
+   },
+   "countries": 170
+  },
+  "labor_participation": {
+   "source_id": "wdi_sl_tlf_cact_zs",
+   "variable": "SL.TLF.CACT.ZS",
+   "transform": "scale_0.01",
+   "quantiles": [
+    0.1,
+    0.9
+   ],
+   "window": [
+    2015,
+    2024
+   ],
+   "geography": "country",
+   "definition": "WDI/ILO labour force participation rate, 15+ (% of population 15+). Engine participation is labour supply per resident; the age base differs (15+ vs total population).",
+   "source_range": [
+    0.45506,
+    0.74297
+   ],
+   "observed": {
+    "n": 1861,
+    "min": 0.23123,
+    "max": 0.87575,
+    "median": 0.61185
+   },
+   "countries": 187
+  },
+  "finance_interest_rate": {
+   "source_id": "wdi_fr_inr_lend",
+   "variable": "FR.INR.LEND",
+   "transform": "scale_0.01",
+   "quantiles": [
+    0.1,
+    0.9
+   ],
+   "window": [
+    2015,
+    2024
+   ],
+   "geography": "country",
+   "definition": "WDI lending interest rate (%). Engine rate discounts collateral in the finance constraint; the lending rate is a proxy for the cost of credit.",
+   "source_range": [
+    0.0435,
+    0.193133
+   ],
+   "observed": {
+    "n": 1141,
+    "min": 0.0,
+    "max": 1.702938,
+    "median": 0.089844
+   },
+   "countries": 136
+  },
+  "birth_rate": {
+   "source_id": "owid_crude_birth_rate",
+   "variable": "Birth rate",
+   "transform": "scale_0.001",
+   "quantiles": [
+    0.1,
+    0.9
+   ],
+   "window": [
+    2020,
+    2024
+   ],
+   "geography": "country",
+   "definition": "OWID crude birth rate per 1,000 people (UN WPP series), divided by 1,000 to an annual rate. The WDI SP.DYN.CBRT.IN bulk endpoint returns HTTP 502, so the OWID mirror of the same UN series is used. Direct match to the engine birth rate, before the fertility multiplier.",
+   "source_range": [
+    0.008233,
+    0.032416
+   ],
+   "observed": {
+    "n": 1012,
+    "min": 0.004211,
+    "max": 0.046358,
+    "median": 0.01411
+   },
+   "countries": 253
+  },
+  "death_rate": {
+   "source_id": "wdi_sp_dyn_cdrt_in",
+   "variable": "SP.DYN.CDRT.IN",
+   "transform": "scale_0.001",
+   "quantiles": [
+    0.1,
+    0.9
+   ],
+   "window": [
+    2020,
+    2024
+   ],
+   "geography": "country",
+   "definition": "WDI crude death rate per 1,000 people, divided by 1,000. Direct match to the engine death rate.",
+   "source_range": [
+    0.005047,
+    0.012137
+   ],
+   "observed": {
+    "n": 1085,
+    "min": 0.00093,
+    "max": 0.055126,
+    "median": 0.007539
+   },
+   "countries": 217
+  },
+  "transition_urbanization": {
+   "source_id": "wdi_sp_urb_totl_in_zs",
+   "variable": "SP.URB.TOTL.IN.ZS",
+   "transform": "scale_0.01",
+   "quantiles": [
+    0.1,
+    0.9
+   ],
+   "window": [
+    2020,
+    2024
+   ],
+   "geography": "country",
+   "definition": "WDI urban population (% of total). Engine transition_urbanization is a 0-1 transition index; the urban share is a proxy for the urbanization component only.",
+   "source_range": [
+    0.289854,
+    0.940377
+   ],
+   "observed": {
+    "n": 1085,
+    "min": 0.141704,
+    "max": 1.0,
+    "median": 0.634767
+   },
+   "countries": 217
+  },
+  "materials_recycling": {
+   "source_id": "eurostat_cmur",
+   "variable": "cei_srm030",
+   "transform": "scale_0.01",
+   "quantiles": [
+    0.1,
+    0.9
+   ],
+   "window": [
+    2024,
+    2024
+   ],
+   "geography": "country",
+   "definition": "Eurostat circular material use rate: recycled material as a share of material demand (%). Engine recycling is the share of this year's material use met by recycled material. System boundaries differ (EU economy vs one constraint), so the observed rate is an upper-bound proxy for a closed-loop city.",
+   "source_range": [
+    0.026,
+    0.2094
+   ],
+   "observed": {
+    "n": 27,
+    "min": 0.013,
+    "max": 0.327,
+    "median": 0.094
+   },
+   "countries": 27
+  },
+  "energy_learning_rate": {
+   "source_id": "owid_lcoe",
+   "variable": "Solar photovoltaic / Solar capacity",
+   "transform": "learning_curve",
+   "quantiles": null,
+   "window": [
+    2010,
+    2024
+   ],
+   "geography": "world",
+   "definition": "OWID world solar PV LCOE and installed capacity. OLS of log(cost) on log(capacity): elasticity e = -slope, learning rate = 1 - 2^-e at each doubling. Engine energy_learning_rate is the exponent in cost = cost0 * (1 + cumulative output)^-e; cumulative output doubling is used as the capacity-doubling proxy.",
+   "source_range": [
+    0.57882,
+    0.687655
+   ],
+   "observed": {
+    "n": 16,
+    "min": null,
+    "max": null,
+    "median": null
+   },
+   "countries": 1,
+   "learning_curve": {
+    "elasticity": 0.633238,
+    "range": [
+     0.57882,
+     0.687655
+    ],
+    "slope": -0.633238,
+    "slope_se": 0.027764,
+    "n": 16,
+    "learning_rate": 0.3553,
+    "learning_rate_range": [
+     0.3305,
+     0.3791
+    ]
+   }
+  },
+  "income_reference": {
+   "source_id": "pwt_110",
+   "variable": "real_gdp_pwt / population",
+   "transform": "ratio",
+   "quantiles": [
+    0.1,
+    0.9
+   ],
+   "window": [
+    2015,
+    2023
+   ],
+   "geography": "country",
+   "definition": "PWT real GDP per capita: the income scale for the transition signal, stated in the anchored currency unit of output per person per year (H21 task 2).",
+   "source_range": [
+    0.00255949727499649,
+    0.059073053450351645
+   ],
+   "observed": {
+    "n": 1638,
+    "min": 0.000643,
+    "max": 0.331,
+    "median": 0.01599920865294503
+   },
+   "countries": 163
+  }
+ },
+ "ranking": {
+  "design": "saltelli",
+  "evaluations": 1600,
+  "top": [
+   "materials_recycling",
+   "substitution_sigma",
+   "materials_extraction",
+   "coordination_growth",
+   "energy_capex_share",
+   "capital_reinvest_rate",
+   "labor_participation",
+   "finance_interest_rate",
+   "finance_collateral_fraction",
+   "death_rate",
+   "density_stress_weight",
+   "coordination_congestion",
+   "savings_rate",
+   "profit_share",
+   "wage_share"
+  ],
+  "selected": [
+   "materials_recycling",
+   "substitution_sigma",
+   "materials_extraction",
+   "coordination_growth",
+   "energy_capex_share",
+   "capital_reinvest_rate",
+   "labor_participation",
+   "finance_interest_rate",
+   "finance_collateral_fraction",
+   "death_rate",
+   "density_stress_weight",
+   "coordination_congestion",
+   "savings_rate",
+   "profit_share",
+   "wage_share",
+   "capital_learning_rate",
+   "energy_learning_rate",
+   "birth_rate"
+  ],
+  "dropped": [
+   "birth_rate",
+   "capital_learning_rate",
+   "coordination_congestion",
+   "demographic_transition_weight",
+   "density_stress_weight",
+   "energy_learning_rate",
+   "labor_participation",
+   "ownership_broadness",
+   "savings_rate",
+   "social_withdrawal_weight",
+   "subsistence_demand"
+  ],
+  "indices": {
+   "materials_recycling": {
+    "first": 0.471769,
+    "total": 0.626139,
+    "never_matters": false
+   },
+   "substitution_sigma": {
+    "first": 0.084034,
+    "total": 0.226594,
+    "never_matters": false
+   },
+   "materials_extraction": {
+    "first": 0.08225,
+    "total": 0.156045,
+    "never_matters": false
+   },
+   "coordination_growth": {
+    "first": 0.003278,
+    "total": 0.033632,
+    "never_matters": false
+   },
+   "energy_capex_share": {
+    "first": -0.052483,
+    "total": 0.005519,
+    "never_matters": false
+   },
+   "capital_reinvest_rate": {
+    "first": -0.031423,
+    "total": 0.004908,
+    "never_matters": false
+   },
+   "labor_participation": {
+    "first": -0.001758,
+    "total": 0.003558,
+    "never_matters": true
+   },
+   "finance_interest_rate": {
+    "first": -0.04076,
+    "total": 0.002459,
+    "never_matters": false
+   },
+   "finance_collateral_fraction": {
+    "first": -0.032172,
+    "total": 0.002188,
+    "never_matters": false
+   },
+   "death_rate": {
+    "first": -0.034586,
+    "total": 0.001483,
+    "never_matters": false
+   },
+   "density_stress_weight": {
+    "first": -0.009469,
+    "total": 0.001412,
+    "never_matters": true
+   },
+   "coordination_congestion": {
+    "first": -0.000398,
+    "total": 0.001375,
+    "never_matters": true
+   },
+   "savings_rate": {
+    "first": -0.008955,
+    "total": 0.001344,
+    "never_matters": true
+   },
+   "profit_share": {
+    "first": -0.031815,
+    "total": 0.001221,
+    "never_matters": false
+   },
+   "wage_share": {
+    "first": -0.012566,
+    "total": 0.000845,
+    "never_matters": false
+   },
+   "birth_rate": {
+    "first": 0.002795,
+    "total": 0.000661,
+    "never_matters": true
+   },
+   "energy_learning_rate": {
+    "first": 0.007049,
+    "total": 0.00052,
+    "never_matters": true
+   },
+   "transition_urbanization": {
+    "first": -0.020103,
+    "total": 0.000469,
+    "never_matters": false
+   },
+   "social_withdrawal_weight": {
+    "first": 0.002035,
+    "total": 0.000224,
+    "never_matters": true
+   },
+   "ownership_broadness": {
+    "first": 0.004348,
+    "total": 0.000179,
+    "never_matters": true
+   },
+   "demographic_transition_weight": {
+    "first": 0.001988,
+    "total": 7.6e-05,
+    "never_matters": true
+   },
+   "subsistence_demand": {
+    "first": 0.001595,
+    "total": 5.1e-05,
+    "never_matters": true
+   },
+   "capital_learning_rate": {
+    "first": 0.000106,
+    "total": 0.0,
+    "never_matters": true
+   }
+  }
+ },
+ "variance_share": {
+  "basis": "sum of total-order indices over ranked parameters",
+  "sourced_parameters": [
+   "birth_rate",
+   "capital_reinvest_rate",
+   "death_rate",
+   "energy_learning_rate",
+   "finance_interest_rate",
+   "labor_participation",
+   "materials_recycling",
+   "savings_rate",
+   "transition_urbanization",
+   "wage_share"
+  ],
+  "sourced_share": 0.5999,
+  "unsourced_share": 0.4001
+ },
+ "attainability": {
+  "sampled_parameters": [
+   "birth_rate",
+   "capital_learning_rate",
+   "capital_reinvest_rate",
+   "coordination_congestion",
+   "coordination_growth",
+   "death_rate",
+   "demographic_transition_weight",
+   "density_stress_weight",
+   "energy_capex_share",
+   "energy_learning_rate",
+   "finance_collateral_fraction",
+   "finance_interest_rate",
+   "labor_participation",
+   "materials_extraction",
+   "materials_recycling",
+   "ownership_broadness",
+   "profit_share",
+   "savings_rate",
+   "social_withdrawal_weight",
+   "subsistence_demand",
+   "substitution_sigma",
+   "transition_urbanization",
+   "wage_share"
+  ],
+  "sourced_parameters": [
+   "birth_rate",
+   "capital_reinvest_rate",
+   "death_rate",
+   "energy_learning_rate",
+   "finance_interest_rate",
+   "labor_participation",
+   "materials_recycling",
+   "savings_rate",
+   "transition_urbanization",
+   "wage_share"
+  ],
+  "hybrid_changes": {
+   "capital_reinvest_rate": [
+    [
+     0.121828,
+     0.341197
+    ],
+    [
+     0.7,
+     0.98
+    ]
+   ],
+   "energy_learning_rate": [
+    [
+     0.57882,
+     0.687655
+    ],
+    [
+     0.15,
+     0.4
+    ]
+   ],
+   "materials_recycling": [
+    [
+     0.026,
+     0.2094
+    ],
+    [
+     0.95,
+     1.0
+    ]
+   ],
+   "wage_share": [
+    [
+     0.322061,
+     0.637606
+    ],
+    [
+     0.6,
+     0.95
+    ]
+   ],
+   "savings_rate": [
+    [
+     0.107474,
+     0.352852
+    ],
+    [
+     0.0,
+     0.25
+    ]
+   ],
+   "finance_interest_rate": [
+    [
+     0.0435,
+     0.193133
+    ],
+    [
+     0.05,
+     0.2
+    ]
+   ],
+   "birth_rate": [
+    [
+     0.008233,
+     0.032416
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ],
+   "death_rate": [
+    [
+     0.005047,
+     0.012137
+    ],
+    [
+     0.005,
+     0.015
+    ]
+   ],
+   "labor_participation": [
+    [
+     0.45506,
+     0.74297
+    ],
+    [
+     0.3,
+     0.7
+    ]
+   ],
+   "transition_urbanization": [
+    [
+     0.289854,
+     0.940377
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "all_widened": {
+   "n": 320,
+   "reach_100x": 0.7562,
+   "reach_1000x": 0.0125,
+   "dual_pass_100x": 0.5281,
+   "dual_pass_1000x": 0.0125,
+   "median_multiple": 170.8014,
+   "implausible_growth": 1.0
+  },
+  "hybrid": {
+   "n": 320,
+   "reach_100x": 0.2406,
+   "reach_1000x": 0.0,
+   "dual_pass_100x": 0.1906,
+   "dual_pass_1000x": 0.0,
+   "median_multiple": 53.5902,
+   "implausible_growth": 0.9563
+  },
+  "required_recycling_widened": {
+   "basis": "dual_pass_1000x",
+   "n": 4,
+   "min": 0.998,
+   "median": 0.9997,
+   "max": 0.9999
+  },
+  "required_recycling_hybrid": {
+   "basis": "reach_1000x",
+   "n": 0,
+   "min": null,
+   "median": null,
+   "max": null
+  }
+ },
+ "tornado": {
+  "baseline": {
+   "n": 320,
+   "reach_100x": 0.7656,
+   "reach_1000x": 0.0094,
+   "dual_pass_100x": 0.55,
+   "dual_pass_1000x": 0.0063,
+   "median_multiple": 163.666,
+   "implausible_growth": 1.0
+  },
+  "label": "all-widened",
+  "rows": {
+   "birth_rate": {
+    "sourced_range": [
+     0.008233,
+     0.032416
+    ],
+    "widened_range": [
+     0.01,
+     0.03
+    ],
+    "reach_1000x": 0.0094,
+    "dual_pass_1000x": 0.0063,
+    "delta_dual_pass_1000x": 0.0,
+    "flips_1000x": false
+   },
+   "capital_reinvest_rate": {
+    "sourced_range": [
+     0.121828,
+     0.341197
+    ],
+    "widened_range": [
+     0.7,
+     0.98
+    ],
+    "reach_1000x": 0.0031,
+    "dual_pass_1000x": 0.0031,
+    "delta_dual_pass_1000x": -0.0032,
+    "flips_1000x": false
+   },
+   "death_rate": {
+    "sourced_range": [
+     0.005047,
+     0.012137
+    ],
+    "widened_range": [
+     0.005,
+     0.015
+    ],
+    "reach_1000x": 0.0094,
+    "dual_pass_1000x": 0.0063,
+    "delta_dual_pass_1000x": 0.0,
+    "flips_1000x": false
+   },
+   "energy_learning_rate": {
+    "sourced_range": [
+     0.57882,
+     0.687655
+    ],
+    "widened_range": [
+     0.15,
+     0.4
+    ],
+    "reach_1000x": 0.0094,
+    "dual_pass_1000x": 0.0063,
+    "delta_dual_pass_1000x": 0.0,
+    "flips_1000x": false
+   },
+   "finance_interest_rate": {
+    "sourced_range": [
+     0.0435,
+     0.193133
+    ],
+    "widened_range": [
+     0.05,
+     0.2
+    ],
+    "reach_1000x": 0.0094,
+    "dual_pass_1000x": 0.0063,
+    "delta_dual_pass_1000x": 0.0,
+    "flips_1000x": false
+   },
+   "labor_participation": {
+    "sourced_range": [
+     0.45506,
+     0.74297
+    ],
+    "widened_range": [
+     0.3,
+     0.7
+    ],
+    "reach_1000x": 0.0094,
+    "dual_pass_1000x": 0.0063,
+    "delta_dual_pass_1000x": 0.0,
+    "flips_1000x": false
+   },
+   "materials_recycling": {
+    "sourced_range": [
+     0.026,
+     0.2094
+    ],
+    "widened_range": [
+     0.95,
+     1.0
+    ],
+    "reach_1000x": 0.0,
+    "dual_pass_1000x": 0.0,
+    "delta_dual_pass_1000x": -0.0063,
+    "flips_1000x": true
+   },
+   "savings_rate": {
+    "sourced_range": [
+     0.107474,
+     0.352852
+    ],
+    "widened_range": [
+     0.0,
+     0.25
+    ],
+    "reach_1000x": 0.0094,
+    "dual_pass_1000x": 0.0063,
+    "delta_dual_pass_1000x": 0.0,
+    "flips_1000x": false
+   },
+   "transition_urbanization": {
+    "sourced_range": [
+     0.289854,
+     0.940377
+    ],
+    "widened_range": [
+     0.0,
+     1.0
+    ],
+    "reach_1000x": 0.0094,
+    "dual_pass_1000x": 0.0063,
+    "delta_dual_pass_1000x": 0.0,
+    "flips_1000x": false
+   },
+   "wage_share": {
+    "sourced_range": [
+     0.322061,
+     0.637606
+    ],
+    "widened_range": [
+     0.6,
+     0.95
+    ],
+    "reach_1000x": 0.0094,
+    "dual_pass_1000x": 0.0063,
+    "delta_dual_pass_1000x": 0.0,
+    "flips_1000x": false
+   }
+  },
+  "flipped": [
+   "materials_recycling"
+  ]
+ },
+ "materials": {
+  "basis": "dual_pass_1000x",
+  "required_min": 0.998,
+  "required_median": 0.9997,
+  "required_max": 0.9999,
+  "required_n": 4,
+  "observed_range": [
+   0.013,
+   0.327
+  ],
+  "observed_p10_p90": [
+   0.026,
+   0.2094
+  ],
+  "inside_observed": false,
+  "verdict": "outside observed range"
+ },
+ "note_h21": "H21 added income_reference to the sourced set (sourced median GDP per capita, 0.015999 million 2017 US$ per person per year) and wrote its default into the registry. Every other number in this report is the H18 run."
+}

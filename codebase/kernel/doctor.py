@@ -1,6 +1,6 @@
 """Kernel doctor report (KRN-04): one dict, no printing.
 
-`scripts/topic_ops.py doctor` renders this; tests call it directly. Keeping the
+`scripts/kernel/topic_ops.py doctor` renders this; tests call it directly. Keeping the
 diagnostics out of the CLI keeps both files small and lets another surface reuse
 the same checks.
 """
@@ -54,7 +54,7 @@ def build_report(topic_store) -> Dict[str, Any]:
         issues.append(f"db integrity: {integrity}")
     if logs_n > 200:
         issues.append(f"logs table has {logs_n} rows (>200) — "
-                      f"run scripts/prune_kernel_logs.py --keep 200")
+                      f"run scripts/kernel/prune_kernel_logs.py --keep 200")
     for t in topic_store.list_topics():
         tnodes = [n for n in semantic_memory.nodes.values() if n.topic_id == t]
         id2name = {n.node_id: n.title for n in tnodes}
@@ -72,7 +72,7 @@ def build_report(topic_store) -> Dict[str, Any]:
             issues.append(f"topic {t}: {dangling} dangling edge(s)")
         if parity == "STALE":
             issues.append(f"topic {t}: derived export stale — rerun "
-                          f"scripts/backfill_topics.py {t}")
+                          f"scripts/kernel/backfill_topics.py {t}")
         topics_out.append({"topic": t, "nodes": len(tnodes), "edges": len(live),
                            "dangling": dangling, "export": parity})
 

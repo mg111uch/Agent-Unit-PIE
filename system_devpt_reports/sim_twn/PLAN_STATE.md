@@ -15,13 +15,13 @@ every handout; it survives deletion of the handout text.
 | Scripts / tests | `scripts/`, `tests/` |
 | Merge briefing | `system_devpt_reports/MERGE_PROCEDURE.md` (not repo root) |
 | Conda env | `myenv` (`conda run -n myenv ...`) |
-| Test runner | `conda run -n myenv python scripts/run_tests.py` (pytest; unittest fallback) |
+| Test runner | `conda run -n myenv python scripts/ops/run_tests.py` (pytest; unittest fallback) |
 | Data root | `PIE_DATA_ROOT`, default `<repo>/data` (`codebase/paths.py`) |
 | Git | repo present; run metadata reads commit/dirty via `git`, no writes |
 | Pytest | 9.2.0, installed 2026-11-08; suite is stdlib `unittest` style, runs under both |
 | Dev docs | `system_devpt_reports/sim_twn/` (convention: all dev docs stay under `system_devpt_reports/`) |
 
-Baseline before H01: `scripts/twin_coverage.py` → kanpur 3 observed / 5
+Baseline before H01: `scripts/sim/twins/twin_coverage.py` → kanpur 3 observed / 5
 placeholder / 2 missing (30.0%); delhi 4/5/1 (40.0%). `calibrate_urban.py
 --no-stability --agents 200 --city delhi` → firms 7.199 vs 5.128 (2x band),
 budget 1.44 by construction, road 1.107 vs 1.123 (on target).
@@ -35,13 +35,30 @@ budget 1.44 by construction, road 1.107 vs 1.123 (on target).
 | H03 | Bottleneck engine | complete | 2026-11-08 | `popula_dyn/ext/`; scipy 1.17.1 approved/installed for `scipy.stats.qmc`; 5000 scenarios ≈ 0.6 s |
 | H04 | Futuristic pack | complete | 2026-11-09 | `MECHANISTIC_SCENARIO` only; adoption=0 equals urban; transformation paths stored |
 | H05 | City library seed | complete | 2026-11-10 | 20 UAs, 200 observations, 3 live sources; CPCB/ASI not fetched |
-| H06 | Imputation | pending | — | imputed values never anchors |
-| H07 | SMDE core | pending | — | `modules/model_discovery/` |
-| H08 | Model generator + validation lab | pending | — | writes `model_discovery/generated/` |
-| H09 | Human core | pending | — | `popula_dyn/ext/` |
-| H10 | Integration and regimes | pending | — | simultaneous GDP + sustainable population targets |
-| H11 | Data expansion | pending | — | vault ingest only |
-| H12 | Backcast and consolidation | pending | — | final promotion/backcast pass |
+| H06 | Imputation | complete | 2026-11-10 | 5 fields accepted, 10 fills; st_share and thin fields refused; Kanpur backmap refused |
+| H07 | SMDE core | complete | 2026-11-11 | graph/hypotheses/registry/promotion/guard/roles/loop + status CLI; 8 tests |
+| H08 | Model generator + validation lab | complete | 2026-11-11 | forms/fit/validation/experiments/codegen; first link candidate registered, not promoted |
+| H09 | Human core | complete | 2026-11-11 | `popula_dyn/ext/humans/`; typologies, welfare, decisions, social, demography; aggregate cross-check exact |
+| H10 | Integration and regimes | complete | 2026-11-11 | `analysis/` sensitivity/regimes/conditions/ablations/agent runs/transformation welfare; 9 tests; 3 stored runs |
+| H11 | Data expansion | complete (scoped) | 2026-11-12 | Scope held at 20 cities; Delhi 1976-2026 series (88 obs); LOO-vs-pool curves, tier coverage, disk report; top-100/world deferred by user |
+| H12 | Backcast and consolidation | complete | 2026-11-13 | rolling Delhi backcast, LOCO by tier, one promoted discovery cycle, final report, reproducibility check, ARCHITECTURE |
+| H13 | Integration contract and audit | complete | 2026-11-13 | rules installed in place, read-only economy/FF audit, proposed contract (INT-04 awaiting approval), `data_vault/ids.py` + `id_map.json`, static guard tests |
+| H14 | Model validity | complete | 2026-11-14 | 91-parameter registry (all unsourced), range policy, LHS/local reachability audit, engel demand closure, `sustainable_v2` detector, GDP/per-capita decomposition, welfare and start attribution |
+| H15 | Governance engine | complete | 2026-11-15 | governor interface, H13 envelope reuse, fiscal/legitimacy state → coordination, rule/optimizer/hook governors, approval stub, Goodhart harness, fiscal-ready run records |
+| H16 | FF/economy bridges | complete (data blocked) | 2026-11-14 | FF sensor + industrial sample ingest, `twin_bridge_ext`, `fiscal_bridge`, `sim_hints`; contracts approved; 0 real FF rows available |
+| H17 | Model integrity | complete | 2026-11-15 | shared engine step + diff harness, legacy pins, growth flag, unit dimensions + normalized indices, population decomposition + clamp, fair governor baseline, welfare decoupling, vault start-state map; 5 open `model_gap` rows |
+| H18 | Parameter sourcing | complete | 2026-11-16 | PWT 11.0 + WDI + Eurostat CMUR + OWID fetchers; 10/109 parameters sourced (9.2%); hybrid 1000x 0%, 100x dual 19.1%; materials loop outside observed range |
+| H19 | Country closed accounts (L1) | complete | 2026-11-16 | 217 country accounts in `data/country_accounts.db`; 99.7% of world population and 99.1% of GDP covered; world balances close except the FOB/CIF trade residual; closed-Earth focal + rest-of-world runs; materials blocked |
+| H20 | Stylized-fact gates | complete | 2026-11-17 | 6 offline gates; stamp `1/6`; G1 passes, G2 unavailable, G3–G6 fail with `model_gap` rows; headline restated with the stamp |
+| H21 | Unit anchoring, initialization, ledger | complete | 2026-11-18 | real-unit anchors, observed Delhi init, sourced defaults with `legacy_default`, ledger (26 slices, 0 overlaps); stamp `1/6` |
+| H22 | Technology and productivity engine | complete | 2026-11-18 | PWT growth accounting, five selectable mechanisms, Wright fit (LR 0.370), required-vs-observed; 8 gates, stamp `1/8`; G4 the only pass |
+| H23 | Resource engine (energy and materials) | complete (materials global balance blocked) | 2026-11-19 | demand-driven energy, CMUR-shaped materials, Eurostat DMC fetch, G6 rewritten + G9 added; 9 gates, stamp `3/9` (G4, G7, G9 pass) |
+| H24 | Global city layer (L2) | complete (G2 scored and fails; output consistency blocked) | 2026-11-20 | GHSL UCDB 2024A + Eurostat Urban Audit; `data/city_layer.db`, 12,640 rows, `city:<id>`; 19 H05 twins keep their tier; G2 scored 1.149 [1.115, 1.185] vs engine 1.000–1.050; stamp `3/9` |
+| H25 | Shock library and stressed attainability | complete (G10 fails; 3 shock classes unsourced) | 2026-11-21 | 993 episodes / 202 countries / 11,184 country-years from WDI `gdp_constant`; seeded shock interface (`none`/`draw`/`fixed`); recession hybrid dual 100x 63.1%, 1000x 10.9% vs calm 70.0/21.6; G10 engine SD 9.57% vs held-out 2.76–9.48%, stamp `3/10` |
+
+Deferred until H20 passes (not numbered): learning curves and
+demand engine, agent-derived governance, real FF data collection,
+agent-driven economy/governance trials. (Shock library delivered as H25.)
 
 Handouts `H01_base.md` and `H02_data_vault.md` exist in
 `system_devpt_reports/sim_twn/` at this date; later titles are taken from the
@@ -58,13 +75,13 @@ H01 sequence list.
 - Run folder: `$PIE_DATA_ROOT/runs/<utc-stamp>-<6hex>/` with `config.json`,
   `run.json`, `seed.txt`, then `outputs.json`. `load_run` is read-only.
   `data_manifest_version` is `null` until a vault manifest with `version` exists.
-- Frozen guard: `scripts/freeze_manifest.py` writes
+- Frozen guard: `scripts/ops/freeze_manifest.py` writes
   `system_devpt_reports/sim_twn/frozen_manifest.json` (SHA-256 of every file
   under TWN and `popula_dyn/`). Test `tests/test_frozen_files.py` fails on
   changed/missing entries. New files are allowed (extension), so untracked
   additions are reported but do not fail. Manifest regeneration is a manual,
   user-approved step.
-- Test harness: `pytest.ini` declares `tests/`; `scripts/run_tests.py` is the
+- Test harness: `pytest.ini` declares `tests/`; `scripts/ops/run_tests.py` is the
   single command (pytest when installed, unittest otherwise).
   `tests/__init__.py` was added so `-t .` discovery works.
 - Dev docs live in `system_devpt_reports/sim_twn/` (`PLAN_STATE.md`,
@@ -99,7 +116,7 @@ H01 sequence list.
 
 - New SIM code only in `popula_dyn/ext/`: `forms.py`, `constraints.py`,
   `population.py`, `aggregate.py`, `scenarios.py`, `params/model_city.json`;
-  CLI at `scripts/run_bottleneck.py`; tests at `tests/test_bottleneck.py`.
+  CLI at `scripts/sim/engine/run_bottleneck.py`; tests at `tests/test_bottleneck.py`.
   The module README was moved to
   `system_devpt_reports/populaDyn_simu/ext/README.md` (user direction,
   2026-11-08), with the detailed 5,000-run report beside it.
@@ -135,7 +152,7 @@ H01 sequence list.
 
 - New code only in `popula_dyn/ext/`: `packs.py`, `policy_adapter.py`,
   `claim_adapter.py`, `adoption.py`, `transformation.py`; CLIs at
-  `scripts/run_futuristic_sweep.py` and `scripts/run_transformation.py`; tests
+  `scripts/sim/engine/run_futuristic_sweep.py` and `scripts/sim/engine/run_transformation.py`; tests
   at `tests/test_futuristic.py` (19 tests). No frozen file edited.
 - Packs are config overlays, not a second engine. `agrarian`/`urban` are
   `hypothesis`; `futuristic` is `MECHANISTIC_SCENARIO`. Adoption interpolates
@@ -175,7 +192,7 @@ H01 sequence list.
 
 - New code in `modules/data_vault/fetchers/` (`base`, `xlsx`, `names`,
   `census_ua`, `census_district`, `rbi_nsdp`), `modules/data_vault/tiers.py`,
-  `scripts/fetch_cities.py`, `scripts/city_coverage_matrix.py`; tests in
+  `scripts/vault/fetch_cities.py`, `scripts/sim/twins/city_coverage_matrix.py`; tests in
   `tests/test_city_library.py`. No frozen file edited.
 - City ids are `<ua-slug>_ua` so H02's `city_delhi`/`city_kanpur` rows are
   untouched. H02-vs-UA population differences (Delhi -440,169; Kanpur +150,496)
@@ -209,6 +226,308 @@ H01 sequence list.
   Hyderabad's 2011 UA sits in undivided Andhra Pradesh, so its post-2014 NSDP
   may refer to Telangana (noted in `cities.json`); no imputation (H06).
 
+## H06 decisions
+
+- New files: `modules/data_vault/impute.py`, `modules/data_vault/anchor_guard.py`,
+  `scripts/vault/impute_report.py`, `tests/test_imputation.py`. No frozen file edited.
+- Model: ridge per field on standardised `log1p(population)`,
+  `log1p(nsdp_per_capita)`, `log1p(area_km2)` plus tier dummies. Training rows
+  are city-scope `observed`/`derived` only; placeholders are never donors.
+  `lambda=1.0`, no random component; LOO is deterministic.
+- Eligibility: `scales_with` must be `pop`, `income` or `area`. `none`,
+  `governance` and thin/undeclared scales are never imputed.
+- Gates: ≥5 donors, LOO MAPE ≤50 %, interval coverage ≥70 %. Intervals are
+  ridge `mean ± 1.96·se`, clipped to the registry range; they are not empirical
+  quantiles.
+- Accepted: household_size (MAPE 7 %, coverage 95 %), literacy_rate (4/90),
+  sex_ratio (5/95), workforce_participation_rate (8/95), sc_share (50/90).
+  Fills: Delhi and Kanpur only (the UA pool already has these fields).
+- Rejected: `st_share` (MAPE 818 % from zero inflation); all infrastructure
+  fields (`road_km` 1 donor, `industrial_units`/`municipal_budget_cr` 2 donors,
+  the rest 0). Ineligible: `air_quality_pm25`, `employment_rate`,
+  `energy_reliability`, `power_supply_hours`, `safety` (none/governance).
+- Written rows: truth `imputed`, `year=None`, interval, donor pool, method,
+  LOO score, `usable_as_anchor=False`, source `impute-pooled-v1`. The method
+  config is a checksummed raw source. Re-runs append zero rows while values
+  are unchanged.
+- Kanpur backmap: single-donor Delhi scaling gives `road_km` 3,067.68, but
+  there is no observed Kanpur `road_km` to validate and pooled `road_km` is
+  rejected (1 donor); `power_supply_hours` has no observed donor at all.
+  Status `refused`; no unvalidated value written.
+- `anchor_guard.from_fields()` wraps frozen `calibration.from_fields` and
+  rejects imputed/placeholder/missing/unprovenanced rows before delegation.
+- Known limits: 20 donors per field is a small pool; sc_share is borderline at
+  the 50 % gate and its interval is wide; per-tier MAPE for tier_3 sc_share is
+  58 %, above the field's own gate, so treat that tier's fills as weak.
+
+## H07 decisions
+
+- New files: `modules/model_discovery/storage.py`, `graph.py`, `hypotheses.py`,
+  `registry.py`, `promotion.py`, `causal_guard.py`, `roles.py`, `loop.py`,
+  `scripts/sim/discovery/smde_status.py`, `tests/test_smde_core.py`. No frozen file edited.
+- State root: `data/discovery/{graph,hypotheses,models}.json`, overridable by
+  `path=` or `root=` on each store and by `PIE_DATA_ROOT`. One JSON document
+  per store, atomic writes; no second persistence path.
+- Graph: nodes are registry fields plus sim variables. Edge kinds are
+  `correlational`, `causal_candidate`, `causal_identified`, `assumed`.
+  Retirement sets a flag; nodes and edges are never deleted.
+- Hypotheses: statuses `open/supported/refuted/inconclusive`; status changes
+  append history. Competing groups support H03 fertility mechanisms A-D via
+  `create_competing_group`.
+- Registry: `(model_id, version)` is immutable; re-registering raises. Content
+  hash covers specification/provenance/sets/parameters/error, not evolving
+  status. Status only moves `candidate -> validated -> promoted`; rollback
+  re-promotes an earlier version and appends an event.
+- Promotion gate: held-out error must be strictly better than the incumbent
+  (optional tolerance); all applicable attacks must survive; at least one
+  assumption is required. Decisions carry `checks`, `blockers`, `notes` and the
+  raw attack result. `promote_if_allowed` is the only convenience that calls
+  the registry, and only after a `promote=True` decision.
+- Frozen attacks: `falsify_run` (seed shift, birth perturbation, halves) and
+  `falsify_policy` (seed, magnitude, half, placebo) are usable through
+  `frozen_run_attack`/`frozen_policy_attack`. Data-only candidates have no
+  levers and must pass `not_applicable(reason)`; the decision records that as
+  N/A, not as empirical evidence.
+- Causal guard: only `causal_identified` edges allow policy-effect wording.
+  `causal_candidate` is explicitly not enough. Claims with no evidence edge
+  and effect language are rejected.
+- Roles: eight deterministic stages; `validation` calls the promotion gate
+  when a candidate is in context. LLM hooks are injected callables, off by
+  default (`use_llm=True` is required).
+- Loop: stages build -> simulate -> compare -> locate_failures -> propose ->
+  test_independent -> promote. Missing hooks are skipped; promotion is refused
+  unless the independent test stage returned `validated`/`passed`. H08/H12
+  attach builders and proposers.
+- Open items carried forward: graph path queries, automatic hypothesis
+  generation, and hashing generated model files at H08 registration.
+
+## H08 decisions
+
+- New files: `model_discovery/mechanisms.py`, `fit.py`, `validation_lab.py`,
+  `experiments.py`, `codegen.py`, `scripts/sim/discovery/fit_links.py`,
+  `tests/test_model_generator.py`; generated `firms_per_1000_v1.py`. No frozen
+  file edited; no new libraries (numpy/scipy only).
+- Forms: `linear`, `log_log`, `saturating`, `threshold`, plus declared
+  `lagged` that refuses cross-sectional data. H03 form names are recorded in
+  `FormSpec.h03_form`; emitted code plugs in via `forms.register`, not by
+  editing the engine.
+- Fit: ridge with tier intercepts as partial pooling; nonlinear forms use
+  bounded `least_squares`; `stlsq()` provides numpy sequential-thresholded
+  least squares. Selection uses LOCO MAE when ≥4 cities, else BIC and an
+  `exploratory_insufficient_cities` label.
+- Families: linear/nonlinear forms, constant system-dynamics reference,
+  population-only ABM reference, and random forest only when `sklearn` exists
+  (absent here). References are reported but never emitted as mechanisms.
+- First link: `firms_per_1000 = industrial_units / population * 1000`. Only
+  Delhi and Kanpur have city-scope `industrial_units` (2 rows); the other 20
+  cities lack it. Income is state-scope, matched through UA aliases.
+- Result: linear wins by BIC on two points (exploratory only), in-sample MAE 0,
+  LOCO refused, frozen falsification N/A. Emitted
+  `generated/firms_per_1000_v1.py`, registered candidate `firms_per_1000@v1`,
+  added correlational graph edges. Not promoted; registry current is null.
+- Codegen is deterministic (no timestamps), refuses to overwrite a different
+  file at the same version, and identical re-emission is a no-op. Header carries
+  source rows, truth tier, confidence, fit error, manifest version, form,
+  equation, assumptions and limitations.
+- `experiments.synthetic_recovery()` recovers a noisy power law; historical
+  backtest and scenario simulation are hooks only (H12/engine injection).
+- Open risk: the two-point first-link fit is not evidence. More city-scope
+  `industrial_units` rows are required before LOCO/promotion are meaningful.
+
+## H09 decisions
+
+- New package `codebase/modules/simulators/popula_dyn/ext/humans/`: `agents.py`,
+  `typology.py`, `brain_map.py`, `welfare.py`, `decisions.py`, `social.py`,
+  `demography.py`, `evidence.py`, `fidelity.py`, `data/behaviour/evidence.json`;
+  CLI `scripts/sim/humans/benchmark_agents.py`; tests `tests/test_human_core.py` (10).
+  No frozen file edited; no new libraries.
+- Agent state is struct-of-arrays. Traits, body fields and mixed fields draw from
+  three independent `SeedSequence` streams, so swapping a typology changes only
+  trait values (plumbing test asserts every other field is identical).
+- Default traits are the seven named in the handout; all in `[0, 1]`.
+  `AgentState.grow()` appends newborns; expectation mode uses fractional mass,
+  person mode uses unit weights.
+- Typologies: `Null` (null model), `BigFive` (tagged `unvalidated_proxy`),
+  `Zodiac` (tagged `unvalidated`, offsets only in `ZODIAC_TABLE`, imported
+  nowhere else), `Cluster` stub. The permutation test measures eta² against a
+  shuffled null and logs to the H07 lab or `data/discovery/typology_tests.json`.
+  No claim that zodiac affects behaviour.
+- `BrainMapPrior` is reserved: `available()` is False and use raises. No neural
+  or user data.
+- Welfare: nine dimensions, no single score unless explicitly enabled with
+  weights; group means are reported instead.
+- Decisions: seven vectorized logistic rules with Gumbel noise scaled by
+  `1 - rationality`; coefficients are hypotheses, not fitted effects.
+- Social: padded sparse ties, candidate-based formation (proximity + similarity
+  + trust), decay, diffusion, synchronous label propagation, Dunbar cap 150.
+- Demography reuses the H03 `population.fertility_multiplier` mechanisms so
+  signals stay identical. Cross-check against `AggregateModel` (20 years,
+  `record_every_years=1`, `demographic_transition`): max relative error
+  `4.2e-13` against tolerance `1e-6`. Trait fertility modifiers are off by
+  default (`trait_weight=0`), keeping the equality exact; enabling them is a
+  labelled hypothesis.
+- Evidence library: 9 entries (6 strong, 2 mixed, 1 disputed) plus 1 excluded
+  (Stanford prison). Effect sizes are stored as `null`; `prior_for()` returns
+  the weakest matching grade and an explicit caveat.
+- Fidelity keeps one representative per age-band/sex cohort with cohort mass as
+  weight; `variance_retained()` reports the between-cohort share per trait.
+- Benchmark (`seed=0`, 3 iterations): 373 steps/s at 1e4, 30 steps/s at 1e5;
+  stored in `system_devpt_reports/populaDyn_simu/ext/humans_benchmark.json`.
+- Docs: `system_devpt_reports/populaDyn_simu/ext/humans/README.md`; the code
+  directory stays doc-free per the repository rule.
+
+## H10 decisions
+
+- New package `codebase/modules/simulators/popula_dyn/ext/analysis/`:
+  `sensitivity.py`, `regimes.py`, `must_be_true.py`, `ablations.py`,
+  `agent_runs.py`, `transformation_report.py`; scripts `run_regimes.py` and
+  `run_transformation.py --welfare`; tests `tests/test_analysis_tools.py` (9).
+  No new libraries: SALib and scikit-learn are absent, so Sobol is a
+  Saltelli/Jansen design over `scipy.stats.qmc.Sobol` and the tree is a small
+  deterministic CART.
+- Sensitivity objective is `final_multiple`; ranges are the H03 config ranges.
+  Parameters below total index 0.01 are proposed for dropping, never silently
+  removed. Ishigami indices are recovered in tests.
+- Regimes compress binder sequences to ordered token codes, cluster by normalized
+  edit distance (seeded), label by medoid endpoints, and fit a small tree to the
+  regime label. Rules are predictive; duplicate labels (`#2`, `#3`) mean same
+  endpoints with a different middle.
+- “What must be true” reports necessary bounds inside the sampled envelope and a
+  separate `sufficient` flag. If a target is never reached the result is
+  `reachable: false`; no recipe is invented. Conditions are not causal.
+- Ablations rerun `density_form`, `transition_form` and `role_form` over
+  `linear`, `power_law`, `saturating`, `threshold`. Direction-stable metrics are
+  kept; `magnitude_stable` requires a spread of at most 0.10.
+- Selected aggregate scenarios are rerun deterministically and fed through H09
+  demography. Expectation mode must match the aggregate; stochastic person mode
+  is allowed to diverge and is marked unmatched. `equivalence_check` compares
+  urban with `futuristic(adoption=0)` at aggregate and agent level with tolerance
+  `1e-9`; observed worst difference is `0.0`.
+- City reports use the H04 transformation model from the H02 vault start state.
+  Vault provenance is carried through; non-`observed` fields are listed as
+  priors. Welfare is a documented deterministic mapping of aggregate signals,
+  not a measurement. Every claim goes through `claim_adapter.enforce`, so the
+  effective strength is always `MECHANISTIC_SCENARIO`.
+- Recorded results (n=512, seed 7): top total indices `materials_recycling`
+  0.844, `substitution_sigma` 0.436, `materials_extraction` 0.199; 14 parameters
+  proposed for dropping. Four binder regimes, dominated by
+  energy→materials. 100x dual pass 336/512 (65.6%); 1000x 5/512 (1.0%) with
+  `materials_recycling >= 0.998`, `substitution_sigma >= 0.941`,
+  `density_stress_weight <= 0.338` sufficient in-sample. Delhi 169.9x and Kanpur
+  686.4x after 50 years; both sustainable and dual-pass 100x, neither 1000x.
+- Stored runs: regimes `20261111T121706Z-3804fa`, Delhi
+  `20261111T121129Z-150b10`, Kanpur `20261111T121129Z-db3c9d`.
+- Docs: `system_devpt_reports/populaDyn_simu/ext/analysis/README.md` (tools,
+  report format, how to read regime output). The handout’s root `docs/` note was
+  satisfied there, keeping development docs under `system_devpt_reports/`.
+
+## H11 decisions (scoped, 2026-11-12)
+
+- Keep the existing 20-city library. Tasks 1 (top 100) and 2 (world cities)
+  are deferred by user decision; no `cities.json` change and no world fetchers.
+- Delhi series uses published PDFs, parsed with poppler `pdftotext -layout`
+  (`fetchers/pdf.py`); no PDF Python library installed. XLSX files on the DES
+  pages are metadata-only, not data tables.
+- Three sources: `des_stat_abstract_2024` (census population + decennial
+  indicators 1981-2011), `des_sdp_delhi_2025_26` (new series 2011-12..2025-26),
+  `delhi_econ_survey_2003_04` (old series 1993-94..2002-03).
+- All rows are NCT Delhi `state` scope, not the 2011 UA. They are written to
+  `delhi_ua` only; `city_delhi` and H02/RBI rows are untouched.
+- Population after 2011 is an official NCP projection: truth `derived`,
+  `usable_as_anchor=False`, method recorded. Census population stays observed.
+- No interpolation. Missing years are absent; `series_notes.json` records the
+  window, breaks, gaps and the RBI/DES 2011-2024 overlap.
+- Pre-1993 income is logged as `unavailable`: only Economic Surveys from
+  1999-2000 onward are digitised, and all of them use the 1993-94 or 2011-12
+  base. No value typed from memory.
+- Raw PDFs are stored verbatim (10.1 MB raw, 10.4 MB of files); checksum
+  fidelity wins over compression. No duplicate snapshots.
+- LOO-vs-pool uses deterministic subsampling of the 20-22 city-scope donors.
+  Population gains most (0.412 to 0.217 MAPE from n=5 to n=20); `st_share`
+  stays rejected. More cities would not materially help the stable fields.
+- Tier coverage is 3/3/14 cities; 10 of 12 matrix fields are observed in every
+  tier, and `air_quality_pm25`/`municipal_budget_cr` remain missing.
+- `impute.py` now chooses the latest city-scope observation for donors and
+  targets, so state-scope Delhi series cannot mask the 2011 UA row.
+
+## H12 decisions (2026-11-13)
+
+- Backcast model is the SIM baseline-equivalent constant-growth projection:
+  log-linear fit on each training window, with a persistence baseline. It is a
+  data-validation model, not a new mechanism.
+- Series breaks are hard boundaries. Income/NSDP predicts only inside
+  1993-2002 and 2011-2025; 2003-2010 stays missing. Population 2012-2025 is
+  scored as `derived` (official projection), separately from census years.
+- Rolling cutoffs are deterministic and capped at three per segment. Requested
+  window 1976-2026, available 1981-2025; no pre-1981 value is invented.
+- Backcast verdict: the 1993-2002 income/NSDP trend is within tolerance
+  (6.7%/7.2%), but 1981-2001 population, density, 2011 literacy and the
+  2011-2025 income/NSDP trends over-predict by 11-24%. The official population
+  projection segment is consistent (0.9%) but is not reality.
+- LOCO by tier: aggregate outcomes are validated, but errors are uneven.
+  Population 41% MAPE (tier 1 43%, tier 2 51%, tier 3 38%), per-capita income
+  25.7%, `sc_share` 44.9%, literacy 3.3%, household size 8.6%, sex ratio 6.7%.
+  `firms_per_1000` LOCO stays refused (two cities).
+- Discovery cycle: the failed 2001 population cutoff opens `hyp-0001`; forms are
+  fitted on 1981-1991, compared on 2001, then the winner is refit on 1981-2001
+  and tested once on 2011. A linear trend wins (selection is tie-broken toward
+  the simplest form), 2011 MAPE 3.8% versus 44.4% for constant growth. The H07
+  gate promoted `population_trend@v1`; re-running never overwrites it.
+- Held-out gaps open `hyp-0002`-`hyp-0004` (population 41.0%, income 25.7%,
+  `sc_share` 44.9% LOCO MAPE). They remain `open`; no model was promoted from
+  them.
+- `final_report.py` reads a stored run and re-grades from its stored welfare
+  block when present. The H10 Delhi run re-runs to 0 difference and re-grades
+  as `MECHANISTIC_SCENARIO`.
+- Docs moved from the handout's `docs/` wording to
+  `system_devpt_reports/sim_twn/ARCHITECTURE.md`, per repo convention.
+- Frozen files unchanged; no manifest regeneration.
+
+## H13 decisions (2026-11-13)
+
+- `PROJECT_RULES.md` stays at `system_devpt_reports/sim_twn/` (repo convention);
+  it is the docs index entry and is linked from every owned module README.
+  The handout's `docs/` path is not used.
+- System of record is **proposed, not enforced**: FF for transactions and
+  identities, vault for city statistics, kernel schemas for envelopes, SIM for
+  runs. INT-04 stays open until the user approves
+  `integration/CONTRACT.md`.
+- FF observation tier mapping proposed: independently confirmed → `observed`;
+  unconfirmed → `placeholder` (non-anchor); owner-reported enterprise metrics
+  keep their own tier and are never upgraded; verified unit profiles cap at
+  `derived`; market signals stay `placeholder`.
+- `data_vault/ids.py` maps only `delhi_ua` and `kanpur_ua`, both verified from
+  `data/vault/cities.json` city ids/aliases. FF `region` is free text, so the map
+  fixes the spelling PIE sends, not a claim that FF holds the row. Unknown ids
+  and region text return `unmapped`.
+- Guards are static, not runtime: `tests/test_integration_contract.py` rejects
+  FF endpoints, secret paths and `market.db`/ledger writes inside
+  `popula_dyn/ext`, `model_discovery` and `data_vault`. Runtime enforcement
+  belongs to the bridge (H16).
+- `economy/inbox.py` already consumes `GET /api/pie/events` with an injected
+  fetcher; `pie_protocol.py` key lists already match FF `pie/commands.js`. No
+  network client was added.
+- Audit findings: no `future_industry_engine` module exists in FF (freshness
+  flag + manual scan only); `fiscal_runs` and the economy provenance stamp lack
+  `model_version`/`data_manifest_version`; FF gateway receipt dedupe is
+  in-memory. Recorded in `integration/AUDIT.md`.
+- Contract status (2026-11-14): user approved §1 (system of record), §3 (FF
+  tier mapping) and §4 (`sample` + coverage rule). INT-04 is resolved and H16
+  may implement the bridges under these rules. §1 still lists INT-04 as its
+  motivation; the `AUDIT.md` row is unchanged history.
+
+- User decision (2026-11-13): `data/market.db` is `stock_analyser`'s store,
+  unrelated to economy/FF. Economy now defaults to `data/economy.db`
+  (`ledger.get_db_path`), `ff_inbox` moved there, and
+  `scripts/economy/migrate_economy_db.py` copied the existing rows (20 prospects,
+  1 `ff_inbox`) read-only from the stock DB. Source rows left untouched; the
+  stock module never opens `economy.db`. After a verified row-for-row check
+  (`scripts/economy/drop_migrated_economy_tables.py`, `--dry-run` supported), the
+  eight migrated tables were dropped from `data/market.db`; a full
+  pre-drop backup is at
+  `data/backups/market_pre_economy_drop_20261114T065238Z.db`. The stock DB
+  now holds only its 16 market tables.
+
 ## Sim-twin frontend (2026-11-09)
 
 - Read-only dashboard over `data/runs/` exposed by `agent_core/server/twin_routes.py`:
@@ -230,3 +549,750 @@ H01 sequence list.
   type, never upgraded.
 - Smoke-tested with curl (`/twin.html`, assets, both run endpoints, 404 for an
   unknown run) on a temporary port; no frontend test suite added.
+
+## H14 decisions (2026-11-14)
+
+- Registry is the gate: `AggregateModel` calls `registry.validate_names` and
+  `run_sweep` calls `registry.validate_config`; an unregistered parameter or
+  mechanism raises `KeyError`. No exemption list beyond structural config keys.
+- **Zero parameters qualify as sourced** (no fetched document + retrieval), so
+  the source-based attainability run is labelled `baseline-pinned`. The 1000x
+  result rests entirely on the H03/H10 widened, unsourced ranges. Research list:
+  `system_devpt_reports/populaDyn_simu/ext/docs/unsourced_parameters.md`.
+- Range policy keeps the widened envelope but never calls it source-backed.
+  Sobol total-order share from unsourced parameters is 100% (all 19 sampled
+  knobs are unsourced).
+- Reachability uses LHS over registry ranges plus coordinate local search. All
+  constraints can bind after structural levers; `labor` and `finance` need needs
+  outside their registry envelope and are reported as structural gaps (units
+  mismatch, not an error). `demand` binds with `engel` at `need_demand = 2`
+  while competitor needs are 0.1x.
+- Demand closure is a config choice: `identity` remains the default and
+  reproduces H03 exactly (`final_multiple` 270.28917866 / 93.97555717, seed 7,
+  n=4). `engel` is opt-in; `engel_saturation` and `engel_income_scale` are
+  registry entries and unsourced.
+- Compatibility: `sustainable` and `final_multiple` are unchanged. New fields:
+  `per_capita_multiple`, `population_growth_share` (log decomposition),
+  `population_driven` (>0.5), `sustainability`, `sustainable_v2`.
+- `sustainable_v2` uses fertility relative to replacement (30 reproductive
+  years), a dependency proxy `(1-participation)/participation` and population
+  retention. Baseline runs flag it because the model fertility index is ~0.33
+  of replacement while population still grows; documented, not "fixed".
+- Welfare independence is judged on the worst within-run correlation, not the
+  pooled value: `health` (0.99) is `circular`; `material` peaks at 0.92 and the
+  other seven dimensions are below 0.95. The mapping stays illustrative.
+- Start attribution: Delhi/Kanpur differ only in population/scale; vault fields
+  are read but unused by the transformation model. Population-swap and
+  field-swap counterfactuals both give `maxdiff 0.0`. Results are about size
+  interacting with fixed model stocks, not about observed city structure.
+- Docs disambiguation: "~1% lever welfare gain" (old urban pack) and "0.94%/1.0%
+  dual-pass 1000x scenarios" are separate facts and are now written separately
+  in the ext README and ARCHITECTURE.
+- Artifacts: `data/reports/model_validity.json`, `scripts/sim/engine/model_validity.py`,
+  `tests/test_h14_validity.py` (9 tests).
+
+## H15 decisions (2026-11-15)
+
+- New package in `popula_dyn/ext/governance/`: `config.py` (defaults, three
+  archetype tables, FF rail analogues, registry validation), `state.py`,
+  `actions.py`, `governors.py`, `model.py`, `harness.py`, `priors.py`,
+  `__init__.py`; CLI `scripts/sim/engine/governance_report.py`; tests
+  `tests/test_h15_governance.py` (11). No frozen file edited; no new libraries.
+- `PolicyAction` is **not** a new schema: it reuses the H13 PIE proposal keys
+  from `economy.pie_protocol.PROPOSAL_KEYS` through `build_proposal`. All
+  requested fields exist (`budget` is `budget_paise`). No signature field
+  exists; `authorization` is the agent-key label and human approval is an
+  external gate (FF authorize policy / the H15 file stub). The gap is reported,
+  not patched.
+- Governance state drives the `coordination` constraint as
+  `stock × (floor + (1-floor)·institutional_capacity·(1-gap))` with a selectable
+  form (`linear|power_law|saturating|threshold`). Inequality is the unemployment
+  rate — the only distributional signal available; no Gini is invented.
+  Legitimacy is the mean of five welfare dimensions minus that penalty.
+- `NullGovernor` disables the overlay and reproduces the H14 baseline exactly
+  (multiple and population trajectory). Non-null governors rewrite the
+  transformation policy; the fixed archetype allocations make `planner`/`market`
+  /`mixed` underperform the null baseline on the output multiple (horizon 20:
+  385.6/256.2/299.7 vs 609.72; horizon 30: 344.1/227.8/267.2 vs 1009.75, and
+  the null passes both targets while governors pass only 100×). Reported as
+  model behaviour, not tuned.
+- Weak-state rerun of the H14 reachability audit finds coordination reachable
+  (best share 1.0) with the same structural gaps (`demand`, `finance`, `labor`).
+- Harness scores dual target, per-dimension welfare and a **worst-off proxy**
+  (mean of the three lowest welfare dimensions; the aggregate model has no
+  group labels). `ExploitGovernor` is flagged `envelope_violation`. Other flags
+  are dormant at current parameters; the generalization gap is ~0.
+- No governance-indicator fetcher exists in the vault, so all 16
+  `kind=governance` registry entries are `unsourced`; `priors.load()` returns
+  `fetch_blocked=true` with `null`/`missing` values. The registry grew 91 → 107.
+- `evaluation_record` is `fiscal_runs`-shaped and `store_evaluation` writes it
+  through `run_store`. No write to `data/economy.db` or FireFlow happens in H15;
+  that is deferred to H16.
+- Artifacts: `data/reports/governance.json`, `scripts/sim/engine/governance_report.py`,
+  `tests/test_h15_governance.py`.
+
+## H16 decisions (2026-11-14)
+
+- Contract §1/§3/§4 approved by the user before implementation; INT-04 is
+  resolved. `Scope.SAMPLE` was added to `modules/common/provenance.py` and
+  `sample` to the registry scope values. Sample rows can never anchor because
+  `Observation.usable_as_anchor` requires `Scope.CITY` and provenance sets
+  `usable_as_anchor=False`.
+- FireFlow has **no data**: 0 rows in `observations`,
+  `observation_confirmations`, `businesses`, `twin_snapshots`; no server on the
+  local ports; no export file. Per the handout the shared-login block is
+  reported, not worked around. Adapters are verified against synthetic fixtures
+  that mirror the FF schemas; live ingest is 0 rows, coverage `{}`.
+- Transport is an exported JSON file (human-triggered), never HTTP or FF SQL.
+  `scripts/vault/ff_ingest.py` exits cleanly with `blocked=true` when the export is
+  absent.
+- Sensor tiering: only an independent confirmation (confirmer ≠ reporter)
+  promotes to `observed`; a claimed `confirmation_count` is not trusted;
+  otherwise `placeholder`. Only registered metrics are written; unknown metrics,
+  other regions, missing values and invalid confidence are counted.
+- Industrial aggregation writes five `network_*_sample` fields and never
+  populates `industrial_units`. Tier is the weakest contributor (`derived` only
+  if every profile is verified). No coverage estimate against an independent
+  count: `rows_available` is used when present, otherwise coverage is `None`.
+- `economy/twin_bridge.py` is untouched. `twin_bridge_ext` uses only
+  `record_outcome` + `sync_economy`, filters tiers (imputed = flagged prior,
+  placeholder/sample excluded) and stamps `MECHANISTIC_SCENARIO` plus
+  `model_version` / `data_manifest_version` / `fee_policy_version`; absent
+  stamps are `None` with a `missing` list.
+- `economy/fiscal_bridge.py` writes H15 evaluations via
+  `fiscal.record_fiscal` with `source=sim.governance.scenario` and adds
+  `query_evaluations`; `fiscal_runs` stays the single store.
+- `economy/sim_hints.py` exports binder/gap hints as zero-evidence priors, so
+  `score_with_evidence` caps at `WATCH`; no opportunity or ledger write.
+- No SIM-to-FF write path; `transactions` stays empty in the bridge test. FF
+  repo read-only, not edited. `revenue_job.py` untouched.
+- Artifacts: `tests/test_h16_bridges.py` (8 tests),
+  `tests/fixtures/ff_sensor_export_sample.json`,
+  `tests/fixtures/ff_business_export_sample.json`, `scripts/vault/ff_ingest.py`.
+
+## H17 decisions (2026-11-15)
+
+- Output-integrity rules are installed in `PROJECT_RULES.md` and enforced by a
+  ledger: `ext/analysis/model_gaps.py` writes
+  `data/reports/model_gaps.json`, merging by `id`. A failed check stays `open`;
+  nothing is tuned away.
+- One shared step (`ext/engine.py: advance_common`) now implements materials,
+  coordination, demand and population for both engines. `AggregateModel` and
+  `TransformationModel(shared_step=True)` agree exactly (`maxdiff 0`). The
+  capital-composition law (policy shares, quality weights vs reinvestment/growth
+  cap) stays a documented intentional transformation layer; it is the remaining
+  engine gap and is recorded as `engine_gap`, not removed.
+- Legacy pins are unchanged: H03 Sobol seed 7 `[270.28917866, 93.97555717]`;
+  H15 `NullGovernor` 20y `609.71644254`; legacy transformation 50y
+  `1547.17614316`. New behaviour is opt-in, so old reports reproduce.
+- Unit dimensions are declared in `ext/units.py`; a test fails on mismatch.
+  Normalized `labor`/`finance` indices are opt-in (`config["indices"] =
+  "normalized"`); the default stays `legacy` to keep pins. With normalized
+  indices both become reachable (best share 1.0) inside the envelope.
+- `population_clamp` is `on` for legacy reproduction and defaults to `off` for
+  new runs. No mechanism grows population against fertility in the runs
+  reported: births/deaths are recorded per run, net migration is `None` (no
+  mechanism), and the clamp contribution is 0. `sustainable_v2` is always read
+  on the clamp-off population; `sustainable` (H03) is unchanged.
+- Growth is measured, never clipped. `implausible_growth_threshold` (15%/yr,
+  `unsourced`) flags every H14 envelope run and every H15 governor at this
+  horizon; required rates are always reported over 50 years (9.65% for 100x,
+  14.82% for 1000x) so a short run is not judged against a different bar.
+- `frictionless_ref` is kept; comparisons now use `null_with_friction`
+  (`FrictionNullGovernor`, balanced policy under the same delay/gap/fiscal
+  limit). No governor beats the fair baseline on the dual target yet; that is
+  `governor_no_gain`, not a reason to relabel the baseline.
+- Optimizer widened to `search="continuous"` with reported bounds and
+  `n_samples`; the default stays `archetypes` for H15 reproducibility.
+- Welfare: `material` is consumption per capita and `health` is health-service
+  capital per capita, both indexed to the start year. They still correlate with
+  GDP above 0.95 at horizon 20 (flagged `circular`, recorded as two
+  `model_gap` rows); the remaining dimensions are below the threshold.
+- The twin drives the start state through `params/start_state_map.json`:
+  population, capital-composition multipliers, credit base and rate parameters.
+  Only `observed`/`derived` rows are applied; `imputed`, `placeholder`, `sample`
+  and `missing` are listed as rejected. Ratios go through the frozen
+  calibration adapter. Field-swap maxdiff is now 46.42 (was 0); population swap
+  is 0 and `population_only_scale` is False. Stored-run replay passes
+  `mapped=False`, so pre-H17 runs reproduce exactly (the H10 default run replays
+  `169.8881698729008`); the only replay difference had been the new start-state
+  patch, not the engine.
+- Artifacts: `ext/engine.py`, `ext/units.py`, `ext/start_state.py`,
+  `ext/analysis/engine_diff.py`, `ext/analysis/growth_plausibility.py`,
+  `ext/analysis/welfare_map.py`, `ext/analysis/model_gaps.py`,
+  `ext/governance/baseline.py`, registry `h17-v1` (109 entries, all
+  unsourced), `scripts/sim/engine/h17_integrity_report.py`,
+  `tests/test_h17_integrity.py`.
+
+## H18 decisions (2026-11-16)
+
+- Ten parameters are sourced from fetched public files, each with a vault
+  manifest id, sha256, retrieval date, variable, transform, window and
+  quantile rule: `capital_reinvest_rate`, `wage_share` (PWT 11.0);
+  `savings_rate`, `labor_participation`, `finance_interest_rate`, `death_rate`,
+  `transition_urbanization` (WDI); `birth_rate` (OWID/UN WPP); 
+  `materials_recycling` (Eurostat CMUR); `energy_learning_rate` (OWID solar
+  LCOE/capacity). Registry `h18-v1`; 99 of 109 remain `unsourced` (90.8%).
+- Cross-country p10-p90 is the default range rule; pooled country-years for
+  PWT/WDI, latest common year for Eurostat, a log-log OLS fit for the learning
+  curve. Every sourced range is a proxy, not calibration; definition
+  mismatches live in the registry `provenance` block.
+- WDI `SP.DYN.CBRT.IN` bulk CSV is blocked (HTTP 502 HTML). `birth_rate` uses
+  the OWID crude-birth-rate CSV (same UN WPP series, CC BY 4.0). The blocked
+  WDI source is logged; no value is typed from memory.
+- Fetchers validate content before registration: an HTML error page is
+  `blocked`, never a manifest snapshot. Downloads try curl first.
+- Hybrid = sourced where available, widened elsewhere. At n=320: all-widened
+  100x reach 75.6%/dual 52.8%, 1000x reach/dual 1.2%; hybrid 100x
+  reach 24.1%/dual 19.1%, 1000x 0.0%/0.0%. Sourcing removes the 1000x claim
+  rather than rescuing it.
+- Tornado: only `materials_recycling` flips 1000x on its own (0.6% → 0.0%).
+  `capital_reinvest_rate` cuts dual-pass by 0.3pp without flipping. The OWID
+  learning fit [0.579, 0.688] is above the widened [0.15, 0.4], yet does not
+  rescue 1000x either.
+- Materials verdict: widened 1000x runs need recycling ≥ 0.998. Eurostat CMUR
+  is 1.3-32.7% (p10-p90 2.6-20.9%). The near-closed loop is outside the
+  observed range; this is the dominant unsupported assumption, not growth
+  accounting.
+- Artifacts: `data_vault/fetchers/{pwt,world_bank,eurostat,owid}.py`,
+  `ext/analysis/sourcing.py`, `ext/params/h18_sources.json`,
+  `scripts/sim/sourcing/h18_sourcing_report.py`, `tests/test_h18_sourcing.py`,
+  `data/reports/h18_sourcing.json`.
+
+## H19 decisions (2026-11-16)
+
+- Country ids are `country:<ISO3>`. `data/vault/id_map.json` gains a
+  `countries` block (217 economies) built from WDI `Metadata_Country`: name,
+  region, income, `boundary_type` and `historical_boundaries`. The flag is
+  data-derived from `SpecialNotes` boundary keywords; only Serbia and
+  Montenegro are flagged. `WLD` and other aggregates stay `unmapped`.
+- No MRIO and no direct UN WPP file: size and license were not approved. PWT
+  11.0 and WDI cover the accounts. Material extraction/use has no fetched
+  global series, so it stays `missing` and is logged blocked rather than
+  zero-filled.
+- The database is one SQLite file, `data/country_accounts.db`, with aggregated
+  `country`, `country_year`, `world_total`, `coverage`, `balances` and `meta`
+  tables. No per-observation vault rows and no raw rasters. Rebuild is
+  idempotent and takes about 4.5 s offline.
+- Energy production is **derived** as use × (1 - net-import share), because the
+  fetched WDI electricity series ends in 2011 and is not a primary energy
+  balance. It is labelled `derived`, never observed.
+- Anchor year 2023 (PWT's last year). Coverage at that year: population 99.7%
+  of the WDI world aggregate, GDP 99.1%. GDP coverage is lower because 204 of
+  217 economies report current GDP in 2023.
+- Balance checks at 2023: trade residual +$775B (2.55%, FOB/CIF and reporting
+  gaps) stays `open`; current account +$161B (0.15% of GDP), savings minus
+  investment -$52B (0.05% of GDP), derived energy +0.52%, and net migration
+  0.0003% of population all close within tolerance and are recorded as
+  `documented`. Materials is `blocked`. Residuals are written to
+  `data/reports/model_gaps.json`, never forced to zero.
+- Closed Earth defaults to `focal=IND` plus `rest_of_world`; every country is
+  assigned exactly once and the region list accepts more entries without code
+  change. At observed 2023 demand energy does not bind (supply is 0.27% above
+  use); a 2%/yr demand scenario with fixed supply binds from 2024. Materials
+  cannot be tested and stay `missing`.
+- Descriptive growth: observed world real GDP CAGR 3.45% (1960-2023) versus the
+  urban engine's 1.89%/yr over 50 years. This is a reported gap, not a tuning
+  target.
+- Artifacts: `data_vault/ids.py`, `data/vault/id_map.json`,
+  `ext/earth/accounts.py`, `ext/earth/closed.py`,
+  `scripts/sim/earth/h19_country_accounts.py`, `tests/test_h19_accounts.py`,
+  `data/country_accounts.db`, `data/reports/h19_accounts.json`.
+
+## H20 decisions (2026-11-17)
+
+- Gate statuses are `pass`, `fail`, `unavailable`. A gate with a failing
+  component is `fail`; a gate with an unavailable required component and no
+  failure is `unavailable`; only a gate whose required components all pass is
+  `pass`. `unavailable` is never rewritten as a pass.
+- The six gates are G1 growth frontier, G2 urban scaling, G3 demographic
+  transition, G4 capital-output and savings, G5 engine backcast, G6 world
+  materials and energy. Every gate runs offline from `data/vault` and
+  `data/country_accounts.db`; each cites manifest ids.
+- Splits: G1 by window end year (train ≤ 2000, test > 2000); G3 and G5 by
+  country and time respectively (G3 holds out every third sorted ISO3);
+  G2, G4 and G6 are descriptive panels with no fitted parameter, recorded as
+  such. Test data is never used for tuning.
+- Tolerances come from the data: G1 test p10-p90 bands, G3 the held-out 95%
+  slope CI, G4/G6 observed country p10-p90, G5 the H12 trend MAPE plus 2
+  percentage points.
+- G2 is `unavailable`: the 20-city library has population, households, area and
+  density but no city output or infrastructure series. G4's capital-output
+  component is `unavailable`: PWT K/Y is currency and the engine K/Y is index
+  units, with no declared conversion. G6 materials is `unavailable`: no global
+  extraction/use series.
+- G3 fails on units: mechanism C has the observed sign but an elasticity of
+  −1.2e-5 against −0.288 observed, because `income_reference=1.0` while model
+  output per capita is ~1e-3; mechanism B has the opposite sign. Recorded as a
+  unit-normalisation gap, not tuned.
+- G4 fails on the investment share (engine 0.45 vs observed 0.112–0.358);
+  savings (0.15) is inside the observed band (0.092–0.350).
+- G5 fails: engine growth MAPE is 4.2% vs 2.1% (population), 254.3% vs 17.1%
+  (GDP) and 273.2% vs 16.0% (income). The start-up transient is included.
+- G6 fails: engine energy stock CAGR is 9.47%/yr against a country band of
+  −1.06% to 4.19% (world 1.70%). The closed-Earth binding year is descriptive.
+- Stamp `1/6`: only G1 passes. Headline 100x/1000x and dual-pass proportions are
+  restated with the stamp; 1000x is 0.0% under sourced ranges.
+- Artifacts: `ext/gates/{framework,data,g1_growth,g2_scaling,g3_fertility,
+  g4_capital,g5_backcast,g6_world}.py`, `scripts/sim/engine/run_gates.py`,
+  `tests/test_h20_gates.py`, `data/reports/gates.json`; `final_report.py`
+  renders the stamp.
+
+## H21 unit anchoring, initialization and validation ledger (2026-11-18)
+
+Build order: registry/anchors → initialization → splits/ledger → gate wiring →
+defaults → one gate rerun. Real paths (handout said `docs/`, `ext/units/`):
+
+- `ext/anchoring/anchors.py` + `anchors.json` — index→real conversion per state
+  variable (population, output, capital, energy, materials), with source id and
+  method. `materials` is `unsourced`; `anchors.require()` refuses a comparison.
+  The package is `anchoring/`, not `units/`, because `ext/units.py` already
+  exists and a package would shadow it.
+- `ext/initialize.py` — `init_from_vault(region, year)`, `apply_initial(config,
+  report)`, `transient_diagnostic(config)`. `delhi_ua` 2011 is the reference.
+- `ext/gates/splits.py` — `country_split` (`sha256("h21:"+ISO3) mod 3`, fold 0
+  held out) and `latest_held_out` (years outside a sourcing window).
+- `ext/gates/ledger.py` — builds `data/reports/data_use_ledger.json` from
+  registry provenance + each gate's declared slices; `check()` fails the run.
+- `ext/packs.py` — `build(..., defaults="sourced"|"legacy")`; sourced medians
+  from the registry `default` field, pre-H21 values in `legacy_default`.
+- `scripts/sim/engine/run_gates.py` — writes the ledger, exits non-zero on an
+  overlap, marks the H18 headline `stale`.
+- `tests/test_h21_foundation.py` — anchors, ledger, splits, init, defaults.
+
+Ledger: 26 slices (11 sourcing, 15 gate), 0 overlaps, clean. Overlaps removed:
+G4's investment share now uses WDI gross capital formation on years ≤2014 plus a
+country fold (it previously scored PWT `csh_i`, the series that set
+`capital_reinvest_rate`); G4's savings uses the current-US$ series on the same
+years; G3 moved to 2019 (outside the 2020–2024 birth-rate window) with a hashed
+country fold. Full table in `system_devpt_reports/sim_twn/validation_ledger.md`.
+
+Sourced defaults (H21 task 4): `capital_reinvest_rate` 0.229943,
+`wage_share` 0.520339, `savings_rate` 0.216633, `labor_participation` 0.61185,
+`finance_interest_rate` 0.089844, `birth_rate` 0.01411, `death_rate` 0.007539,
+`transition_urbanization` 0.634767, `materials_recycling` 0.094,
+`energy_learning_rate` 0.6332375 (two observed points, midpoint), and
+`income_reference` 0.0159992087 (newly sourced: PWT real GDP per capita median,
+2015–2023). `income_reference` is now stated in million 2017 US$ per person per
+year; `population.fertility_multiplier` converts output per capita through the
+anchor. Legacy mode keeps `income_reference=1.0` and index income.
+
+Transient (first year, anchored variables): capital +82.4% → −4.7%, energy
++112.5% → −4.0%, population +0.8% → +0.3%; `transient_diagnostic` passes its 25%
+bound. Materials is unanchored and its pack stock goes 60 → 0 in year 1.
+
+Gate rerun (one pass, no iteration). Stamp stays `1/6`:
+
+| Gate | H20 | H21 | Numbers |
+|---|---|---|---|
+| G1 growth frontier | pass | **fail** | 20/30/50y multiple 1.73 flat vs held-out p10 1.22/1.44/2.36; 50y now outside |
+| G2 urban scaling | unavailable | unavailable | still no city output or infrastructure series |
+| G3 demographic transition | fail | **fail** | held-out slope −0.311 (2019, n=65); mechanism C −7.2e-4, B +2.9e-6 (opposite sign) |
+| G4 capital-output and savings | fail | **pass** | investment 0.2299 inside [0.1541, 0.3368]; savings 0.2166 inside [0.1157, 0.3463]; K/Y 3.519 vs median 3.858, not scored |
+| G5 engine backcast | fail | **fail** | population 6.3% vs 2.1%, GDP 93.0% vs 17.1%, income 92.6% vs 16.0% |
+| G6 world materials and energy | fail | **fail** | energy CAGR −4.0%/yr vs observed [−1.06%, 4.19%]; materials unavailable |
+
+Findings recorded as model gaps, not tuned:
+
+1. Materials has no unit anchor; its unanchored stock collapses in year 1 and
+   binds engine output at the observed start state, so income per capita is
+   0.00022 million against a 0.016 reference and G3's transition signal stays
+   near zero. H23 owns this.
+2. The energy capex flow is `energy_capex_share x output` (currency) while the
+   energy stock is in kg oil equivalent; no energy price converts the flow, so
+   the initialized stock decays at the depreciation rate (G6).
+3. Sourced defaults halve the reinvestment share (0.45 → 0.2299), so engine
+   growth slows and G1's 50-year multiple falls below the observed p10. This is
+   the missing productivity mechanism, not a tuning error. H22 owns this.
+4. G5 improves from 254% to 93% GDP MAPE after observed initialization but still
+   loses to the trend baseline; the remaining error is the capital composition
+   and the binding materials constraint.
+
+Decisions: the ledger rule is accepted and appended to `PROJECT_RULES.md`; the
+H18 headline proportions are marked `stale` because they predate the sourced
+defaults; the sourced defaults are sourcing, not gate tuning, and the gate that
+scores them uses a different source and disjoint years.
+
+Artifacts: `data/reports/gates.json` (with `units`/`slices` per gate and a
+`ledger` block), `data/reports/data_use_ledger.json`,
+`system_devpt_reports/sim_twn/validation_ledger.md`,
+`tests/test_h21_foundation.py`. Fast suite, `h17` legacy pins (now run with
+`defaults="legacy"`), `h18` report consistency and the frozen-manifest check
+pass; no frontend or Playwright tests were run.
+
+Test cleanup before H22 (2026-11-18): removed six one-time artifact checks that
+only re-read a committed report (`h18` report shape and materials verdict,
+`h20` gates.json stamp, `h14` registry counts, `h15` static priors file, the
+vacuous `>=0` smoke assertion) and trimmed the `h19` report-shape tail while
+keeping its coverage/balance/closed-Earth behaviour. Behaviour, ledger, anchor
+and split guards stay. Fast suite and `freeze_manifest --check` green.
+
+## H22 technology and productivity engine (2026-11-18)
+
+Scope: `popula_dyn/ext/` only. Frozen code untouched. No package installed;
+the PWT Data sheet is read with the existing stdlib XLSX reader.
+
+Built:
+
+- `analysis/growth_accounting.py` — `dlnY = a dlnK + (1-a)(dlnL + dlnh) + dlnA`
+  on the PWT panel and on engine trajectories. `a = 1 - labsh` averaged over
+  the window, TFP as the residual, PWT `rtfpna` kept as a cross-check
+  (median |residual - reported| = 0.2%). `sustained_tfp()` gives each country's
+  best 50-year TFP CAGR, used by the percentile and required-vs-observed code.
+- `productivity.py` — five mechanisms on one state: `learning_by_doing`,
+  `catch_up`, `human_capital`, `agglomeration`, `automation`. A strength of 0 is
+  an exact no-op, so no form is privileged by construction. Learning-by-doing is
+  the reduced form `dlnA = rate * max(gY, 0)` (rate capped at 0.9): the
+  cumulative-output form `dCum/(Cum + scale)` diverged numerically once output
+  grew quickly, so it was replaced rather than tuned. Catch-up closes a log gap
+  to a declared frontier at `absorption`/yr; human capital is labour-augmenting
+  toward `human_capital_max`; agglomeration multiplies output by
+  `(pop/pop0) ** exponent`; automation multiplies labour supply by
+  `1 + substitution * level`, with the level approaching 1 at `automation_rate`.
+- `technology.py` — Wright fit of OWID solar LCOE on OWID installed capacity
+  (a proxy for cumulative production), 2010-2024. LR = 0.370 per doubling,
+  n = 15, r2 = 0.986. Batteries, robots and compute return `unavailable` with
+  the reason; no cost number is invented.
+- `analysis/required_vs_observed.py` — scenario arithmetic for 100x/1000x in 50
+  years against observed top-decile 50-year outcomes: 100x needs TFP 4.23%/yr
+  (2.76x the observed 1.532%), investment share 0.53 (1.70x), learning rate
+  0.44 (1.18x); 1000x needs 6.89% (4.50x), 0.72 (2.33x), 0.46 (1.26x).
+  Automation substitution has no comparator and is reported `unavailable`.
+- `aggregate.py` — productivity hooks on supply (labour multiplier), output
+  (TFP x agglomeration) and one step per year; new trajectories
+  `output_trajectory`, `state_trajectory`, `labor_trajectory`,
+  `human_trajectory`, `tfp_trajectory` and `productivity`.
+- `params/registry.json` — 9 `kind: technology` entries (118 total), all
+  `unsourced` except the comparator note; `packs.py` sets the urban pack to
+  learning + catch-up + human capital, the futuristic target interpolates
+  agglomeration and automation with adoption, and `defaults="legacy"` sets the
+  mechanism list to `[]`.
+- Gates `g7_growth_accounting.py` and `g8_convergence.py`; the gate set is now
+  eight and `framework.VERSION` is `h22-v1`.
+
+Gate result (one pass, never tuned):
+
+| Gate | H21 | H22 | Evidence |
+|---|---|---|---|
+| G1 growth frontier | fail | fail | productivity add is still below the held-out band at the scored horizons |
+| G2 urban scaling | unavailable | unavailable | still no city output or infrastructure series |
+| G3 demographic transition | fail | fail | density series missing; role gap unchanged |
+| G4 capital-output and savings | pass | **pass** | investment 0.2299 in [0.1541, 0.3368], savings 0.2166 in [0.1157, 0.3463] |
+| G5 engine backcast | fail | fail | population 6.3% vs 2.1%, GDP 92.7% vs 17.1% |
+| G6 world materials and energy | fail | fail | energy CAGR still negative; materials unavailable |
+| G7 growth accounting | — | fail | capital share 1.204 vs held-out [0.311, 0.828]; TFP share -0.252 passes |
+| G8 convergence | — | fail | engine beta -0.0140 vs observed -0.0030 (95% CI [-0.0066, 0.0006]) |
+
+Stamp `1/8`. Findings recorded as gaps, not tuned:
+
+1. G7's capital share above 1 means the engine's capital grows faster than
+   output at the scored horizon: capital accumulation is still exogenous to
+   the productivity path, and the TFP share only just clears the band from the
+   negative side.
+2. G8's engine converges ~4.6x faster than the held-out countries. The gap is
+   the catch-up strength (`catch_up_absorption = 0.01`/yr against an observed
+   0.30%/yr per log point). Left as an unsourced prior; H22 reports it.
+3. G1 stays failing after the mechanisms: baseline urban is 5.6468x over 50
+   years (~3.55%/yr), inside the observed world growth rate, but the gate scores
+   a specific set of windows and the urban pack still misses them. Recorded, not
+   re-aimed.
+4. The automation form has no observed comparator (no robots/battery/compute
+   series in the vault), so its strength is an unsourced prior and the registry
+   marks it as such.
+
+Baseline numbers (stamp `1/8`): urban 50-year output multiple 5.6468
+(3.55%/yr) with mechanisms, legacy pin exactly 2.5516 with `mechanisms = []`.
+
+Artifacts: `data/reports/gates.json` (eight rows, stamp `1/8`),
+`data/reports/data_use_ledger.json` (11 sourcing + 17 gate slices, 0 overlaps),
+`data/reports/model_gaps.json` (19 rows), `data/reports/
+h22_required_vs_observed.json`, `data/reports/growth_accounting.csv`
+(vault source `h22_growth_accounting`, sha256 in the manifest),
+`tests/test_h22_technology.py` (12 tests). Fast suite and
+`freeze_manifest --check` green.
+
+## H23 resource engine (2026-11-19)
+
+Scope: `popula_dyn/ext/resources/`, `analysis/dematerialization.py`,
+`data_vault/fetchers/materials_flows.py`, the G6 rewrite and the new G9. Frozen
+code untouched, no package installed, `scripts/` stays at the workspace root.
+
+Sources (user approved all four; one fetched):
+
+| Source | Outcome |
+|---|---|
+| Eurostat `env_ac_mfa` | **fetched**, DMC by material class, thousand tonnes, 35 countries, 1990–2025; `data/vault/raw/eurostat_mfa/2026-11-19/`, sha256 `5877529b…`; also added the `GEO_TO_ISO3` map so a country fold can join PWT |
+| UNEP IRP global material flows | not fetched: the download page returns 403 from this host |
+| OECD material flows | deferred (no fetcher written) |
+| USGS Mineral Commodity Summaries | deferred (per-commodity files, no tidy panel) |
+
+Built:
+
+- `resources/energy.py` — `demand = output * intensity / service_rate`, with
+  `intensity = need0 * (1 - energy_intensity_decline) ** t`. Capacity is built
+  only against the unmet gap, with a spare margin, capped by the share of demand
+  the capex budget covers and by a physical build rate
+  (`build_rate * stock + 1`), so a cheap technology cannot conjure capacity in
+  one year. Unit cost is a fossil learning curve blended with a renewable
+  premium that itself learns; the renewable share approaches its ceiling at
+  `energy_renewable_rate`. `mode = "legacy"` is the pre-H23
+  `capex_share * output` rule.
+- `resources/materials.py` — in-use stock, extraction with a cost curve rising
+  in `cumulative_extraction / reserve`, and recycling exactly on the Eurostat
+  CMUR definition (`recycled / demand`), so the observed CMUR is a like-for-like
+  comparator. Intensity follows `materials_intensity_decline`; an extraction
+  budget cannot be exceeded and a shortfall stays a shortfall.
+- Observed start states re-express the energy intensity on the first step
+  (`resources.energy_calibrate`, set by `initialize.apply_initial`): the pack
+  `need_energy` is on the index scale and read the observed stock as unbounded
+  supply. `AggregateModel` prefers the constraint `need` (0.2 / 0.03) over a
+  registry entry without a default.
+- `packs.build(..., defaults="legacy")` sets both resource modes to `legacy`
+  alongside `productivity.mechanisms = []`; the legacy pin stays exact at
+  2.5516.
+- `analysis/dematerialization.py` — required circularity
+  `1 - (1 - c0) / (M * (1 + gI) ** 50)` on the material balance, plus the
+  intensity decline that keeps primary extraction flat (`gI = -gY`).
+- `params/registry.json` — 11 new `kind: resource` entries (129 total, 13
+  sourced). Sourced defaults come from
+  `scripts/sim/earth/h23_resource_sourcing.py`, not from memory.
+
+Sourcing (window 1990–2012, deliberately disjoint from the gate windows):
+
+| Parameter | Median | p10–p90 | n |
+|---|---|---|---|
+| `energy_intensity_decline` (WDI energy use pc / PWT real GDP pc) | 1.463%/yr | −1.33% … 4.44% | 163 |
+| `materials_intensity_decline` (Eurostat DMC / PWT real GDP) | 1.575%/yr | −0.12% … 3.34% | 32 |
+
+Gate result (one pass, never tuned):
+
+| Gate | H22 | H23 | Evidence |
+|---|---|---|---|
+| G1 growth frontier | fail | fail | 20/30/50-year multiples 36.13/44.26/33.75; far above the held-out band (fails high) |
+| G2 urban scaling | unavailable | unavailable | still no city output or infrastructure series |
+| G3 demographic transition | fail | fail | density series missing; role gap unchanged |
+| G4 capital-output and savings | pass | **pass** | unchanged |
+| G5 engine backcast | fail | fail | population 6.3% vs 2.1%, GDP 36.3% vs 17.1% |
+| G6 world materials and energy | fail | fail | window rewritten to 2013–2024; engine −2.30%/yr vs observed country band [−1.60%, 4.19%], world 1.42%/yr |
+| G7 growth accounting | fail | **pass** | capital share 0.490 inside the held-out band; flipped only because the H23 baseline moved |
+| G8 convergence | fail | fail | engine β still ~4.6x the observed |
+| G9 material intensity | — | **pass** | engine 3.25%/yr inside the held-out [0.24%, 3.34%] (n=11) |
+
+Stamp `3/9`. G6 before/after, honestly:
+
+- Before: the energy stock was `energy_capex_share * output`, compounding with
+  output (the handout's 9.47%/yr against 1.70% observed), and the window was
+  50 years from the 2023 pack start.
+- After: the gate starts from the observed 2013 state, so its energy stock is
+  observed kg oil equivalent. Over 2013–2024 the run's output falls ~7% and the
+  energy stock falls with it, −2.30%/yr, below the country p10 of −1.60%. With
+  pack calibration instead of the observed start, the same rule grows output
+  33.8x over the window. Both are reported; neither is tuned to clear the band.
+  The observed-init result is the one the gate scores.
+
+Materials answer (task 4): materials is still the binding constraint in 57% of
+the years of the 50-year urban run. The 0.998 recycling requirement is
+structural, not an artifact of the old fixed flows:
+
+| Target (50y) | Circularity, no dematerialization | Circularity at observed top decile | Dematerialization for flat primary extraction |
+|---|---|---|---|
+| 100x | 0.9908 | 0.9244 | 9.65%/yr = 2.34x observed |
+| 1000x | 0.9991 | 0.9924 | 14.82%/yr = 3.60x observed |
+
+Observed: top-decile dematerialization 4.12%/yr, median 1.20% (n=35), CMUR
+median 7.50%. Even at the observed top decile, 1000x still needs 0.9924
+circularity, so the requirement is not a tuning problem.
+
+Blocked (task 6): the world materials balance. Eurostat `env_ac_mfa` is EU
+domestic material *consumption*, not global extraction, so it cannot close a
+world extraction-vs-use check; with UNEP returning 403 and OECD/USGS deferred,
+the balance stays `blocked` with `MATERIALS_BALANCE_NOTE` as the recorded
+reason instead of an approximation. G6's `materials` row stays `unavailable`
+for the same reason.
+
+Artifacts: `data/reports/gates.json` (nine rows, stamp `3/9`),
+`data/reports/data_use_ledger.json` (13 sourcing + 19 gate slices = 32, 0
+overlaps), `data/reports/h23_sourcing.json`,
+`data/reports/h23_required_dematerialization.json`,
+`tests/test_h23_resources.py` (18 tests). Fast suite and
+`freeze_manifest --check` green.
+
+## H24 global city layer (2026-11-20)
+
+Scope: `data_vault/fetchers/{ghsl,urban_audit}.py`,
+`popula_dyn/ext/cities/`, the G2 rewrite and `scripts/vault/fetch_city_layer.py`.
+One persistence path: `data/city_layer.db` (SQLite). No raw raster is stored —
+the four GHSL theme CSVs are read straight out of the checked-in zips. No
+package installed.
+
+Sources (user approved four on 2026-11-19):
+
+| Source | Size | Licence | Outcome |
+|---|---|---|---|
+| GHSL UCDB 2024A (4 themes) | 127 MB zipped, 36 MB is the largest CSV | EU, CC BY 4.0 | **fetched**; 11,422 urban centres, largest theme 551 columns, sha256 `bc879d82…` (general), `df884496…` (built), `c4424aff…` (infra), `09fafad4…` (socioeconomic) |
+| Eurostat Urban Audit `urb_cpop1` + `urb_lpop1` | 1.1 MB | Eurostat, CC BY 4.0 | **fetched**; 653 cities + 545 FUAs, population 2021, sha256 `c3d60c9c…` / `236d42f5…` |
+| Census of India extension | in vault | Government of India | **reused** `cities.json` (20 UAs) and `census_a01`; no fetch |
+| UN WUP 2018 | — | UN terms | **blocked**: every city-table URL returns 404 from this host; GHSL already supplies population, so nothing is typed from memory |
+| OECD metro areas | — | OECD | **blocked**: oecd.org 403 and no metropolitan dataflow in the OECD SDMX API |
+
+Built:
+
+- `fetchers/ghsl.py` — four theme specs, fetch/parse out of the zip, a country
+  name→ISO3 map with aliases, and `city_rows()` merging the themes on
+  `ID_UC_G0`. Every GHSL value is truth tier `derived`: population and area are
+  zonal statistics and GDP is a downscaled PPP raster sum, not a city account.
+- `fetchers/urban_audit.py` — JSON-stat flatten/unflatten for
+  `urb_cpop1`/`urb_lpop1`, indicator `DE1001V`, 2021. Boundary suffix `C` is an
+  administrative city, `F`/`T` a functional urban area (`T` is cross-border).
+- `ext/cities/table.py` — `data/city_layer.db` with `city`, `city_source` and
+  `meta`; the `city:<id>` resolver (bare ids also accepted), `boundary_type` on
+  every row, `country:<ISO3>` links, and one provenance row per value. A value
+  with no manifest source is NULL, never zero.
+- `ext/cities/consistency.py` — city sums against the H19 country accounts.
+- `ext/cities/imputation.py` — H06 ridge/LOO design re-run on the larger pool.
+- `tiers.assign` takes the feature names, so the global rule clusters on
+  population, GHSL income and density instead of borrowing the NSDP column.
+
+City table: **12,640 rows** — 11,422 urban centres, 673 administrative cities,
+545 FUAs, 20 H05 urban agglomerations. 12,608 rows link to a country (183
+countries); 32 stay `country` NULL because the territory is not in the WDI 217
+(Taiwan 21, Réunion 6, Martinique 2, French Guiana, Mayotte, Western Sahara 2,
+Jersey, Northern Cyprus). Output: 11,422 rows carry a `derived` proxy, 0 rows
+observed, 1,218 rows (Eurostat/H05 boundaries) have no output at all.
+
+Tiers (global k-means, `tier-rule-v1`, features population/income/density):
+1,718 tier_1, 4,778 tier_2, 4,926 tier_3 over the urban centres. India:
+242 / 1,372 / 311. Region counts are dominated by Eastern & South-Eastern Asia
+(3,117) and Central & Southern Asia (2,895). 19 of the 20 H05 cities match a
+GHSL urban centre and **keep their H05 tier** (Delhi↔New Delhi, Mumbai,
+Bengaluru, …); Ghaziabad has no separate urban centre (it is inside the Delhi
+UC) and stays unmatched. The 1,218 Eurostat/H05 rows are not in the clustering
+pool, so their tier is NULL rather than borrowed.
+
+Country consistency (urban centres only; Eurostat rows would double count):
+
+- population: median city share 0.41, p90 0.65, **one residual** — Curaçao at
+  1.037 of the national population (GHSL 2025 against a WDI 2024 count) logged
+  as `city_consistency_pop_CUW`.
+- output: the city figure is PPP and the national account is MER, so the strict
+  test is not available; the ratio (median 0.67, 40 countries above 1) is
+  reported and the mismatch logged as `city_output_ppp_mer` (`documented`).
+
+G2 rerun (held-out city fold, `sha256(h24:city_id) mod 3 == 0`):
+
+| Estimate | beta | 95% CI | n |
+|---|---|---|---|
+| Output, global | **1.149** | [1.115, 1.185] | 3,877 |
+| Output, India | 1.049 | [0.991, 1.099] | 663 |
+| Road length, global | 1.065 | [1.034, 1.094] | 3,877 |
+| Engine agglomeration (`urban` → `futuristic`) | 1.000 → 1.050 | — | simulated 1M/2M |
+
+G2 is now **scored and fails**: the observed output elasticity is above the
+engine's whole pack range. India alone would be inside. Road length has no
+engine counterpart, so it is reported and not scored. The gate detail says the
+output proxy is `derived`. This is recorded as `gate_g2`, not tuned.
+
+Imputation (H06 design, ridge λ=1, tiers as dummies, LOO on observed values):
+
+| Field | Pool | MAPE at n=20 | n=100 | n=500 | n=2,000 | n=5,000 | Coverage |
+|---|---|---|---|---|---|---|---|
+| `road_km` | 10,000 | 1.556 | 0.967 | 1.168 | 1.236 | 1.246 | 0.955 |
+| `gdp_total_ppp` | 10,000 | 1.525 | 1.046 | 1.211 | 1.204 | 1.213 | 0.954 |
+
+Error falls sharply to ~100 donors and then rises as the pool includes more
+small, dispersed cities: the H06 rule does not improve with scale, it saturates.
+Per-tier tables are in `data/reports/city_imputation.json`.
+
+Disk and runtime (task 7): 129.8 MB of raw zips, no extracted copy, 0 duplicate
+files, build+reports in ~10 s. The four GHSL themes repeat name/country columns;
+the parser keys on `ID_UC_G0` and stores one merged row per urban centre.
+
+Blocked: UN WUP 2018 (404) and OECD metro areas (403 / no dataflow) are
+`blocked` rows in the fetch log; the output consistency test stays documented
+until a national PPP series enters the vault.
+
+Artifacts: `data/city_layer.db`, `data/reports/{gates,city_layer,
+city_consistency,city_imputation,model_gaps,data_use_ledger}.json`,
+`tests/test_h24_cities.py` (9 tests), G2 in `tests/test_h20_gates.py`. Stamp is
+still `3/9` (G4, G7, G9 pass; G2 moved from `unavailable` to `fail`).
+
+## H25 shock library and stressed attainability (2026-11-21)
+
+Task 1 — episodes. Source is WDI `gdp_constant` already in
+`data/country_accounts.db`; no new fetch was needed or approved. Rule, stated
+once in `shocks/library.py`: recession = a maximal run of ≥1 year with annual
+log growth ≤ −1%; crisis = a recession whose cumulative loss reaches 5%;
+global-sync = a year in which ≥50% of ≥40 reporting countries contract; a
+global-sync episode whose trough is 2020–21 is labelled pandemic. Found **993
+episodes** across 202 countries and 11,184 country-years (rate 0.089, median
+depth 4.9%, median duration 1 year, 49% crises, 15% global). The only
+global-sync year is **2020**; 148 episodes carry the pandemic label. Episode
+rate/depth by income: High 0.080/0.047, Low 0.112/0.054, Lower middle
+0.082/0.047, Upper middle 0.097/0.052. Calibration keeps the train country fold
+only: all-recession rate 0.0874, crisis 0.0429, global 0.0134.
+
+Classes that stayed `unsourced`: **commodity/energy price** (no price series in
+the vault), **conflict** and **disaster** (no fetched series). The pandemic label
+is set by output co-movement and is now **confirmed** by the crude death rate
+added to the accounts on 2026-11-22 (WDI `SP.DYN.CDRT.IN`, already in the vault):
+weighted 7.52/1,000 in 2015–19, 8.01 in 2020 (+6.5%) and 8.72 in 2021 (+15.9%),
+with 76 and 117 countries more than 10% above their own baseline. The gap
+`shock_pandemic_mortality_missing` is closed.
+
+Task 2 — interface. `shocks/schedule.py` hits five targets (`capital`,
+`productivity`, `demand`, `population`, `supply`) with modes `none` (default,
+strict no-op), `draw` (seeded, from the train-fold distributions) and `fixed`
+(explicit event list for tests/replay). Stock targets apply once, flow targets
+every year of the episode; both pins still reproduce (legacy 2.5516, sourced
+33.752). Transmission ratios (capital 1.0, productivity 0.5, demand 1.0,
+population 0.10, supply 0.50) are **hypotheses**; frequency, depth and duration
+are observed. `aggregate.py` calls `self.shocks.apply` before supply each year
+and reports `results["shocks"]`.
+
+Task 3 — stress. Base is `packs.build("urban")` with H21 sourced defaults and
+annual recording; the H18 rows stay marked stale. Seed 23, n=320:
+
+| Set | Regime | dual 100x | dual 1000x | recovery (median/p90) | final scar |
+|---|---|---|---|---|---|
+| all-widened | none | 67.8% | 32.8% | — | — |
+| all-widened | recession | 64.4% | 20.3% | 1 / 3 y | 40.6% |
+| all-widened | global | 67.2% | 30.3% | 1 / 4 y | 11.6% |
+| hybrid | none | 70.0% | 21.6% | — | — |
+| hybrid | recession | 63.1% | 10.9% | 1 / 3 y | 40.8% |
+| hybrid | global | 69.7% | 19.7% | 1 / 4.8 y | 11.5% |
+
+Recovery is measured against a **same-draw no-shock counterfactual**, so 1 year
+means the path regains the calm level one year after its first shock; the scar
+is the end-of-horizon gap to that counterfactual, and repeated recession draws
+accumulate it (1-4% of shocked paths are still below the counterfactual at the
+horizon). Per-governor on the H15 urban harness,
+calm vs shocked, 50 years: all governors have dual 0.00 when shocked and worst
+dimension `continuity`; `agent_hook_disabled` is the only one with a calm dual
+(0.50) and shock removes it. `null_with_friction` dual is 0 in both.
+
+Task 4 — G10. Held-out country band (pooled p10/median/p90) is
+2.76/4.73/9.48%/yr (n=63 test, 139 train); the engine under train-fold shocks
+scores **9.57%** → **fail**, logged as `gate_g10`, not tuned. Inside by income
+only Low income and Upper middle. Cause noted: one city, no cross-country income
+heterogeneity, so a single SD cannot match every group; the pooled band is
+scored and groups are reported.
+
+Stamp: **`3/10`** (G4, G7, G9 pass; G1, G2, G3, G5, G6, G8, G10 fail).
+Artifacts: `data/reports/{h25_episodes,h25_shocks,gates,model_gaps,
+data_use_ledger}.json`, `tests/test_h25_shocks.py` (9 tests). Ledger: 37 slices
+(13 sourcing, 24 gate), 0 overlaps. Model gaps: 23 rows (14 open, 6 documented,
+3 blocked).
+
+### H25 follow-up (2026-11-22): growth attribution for H26
+
+`ext/analysis/growth_sources.py` (report `data/reports/growth_sources.json`,
+`scripts/sim/engine/growth_sources.py`) attributes the G1 gap. Headlines: the
+pack reaches **10.28x at 20 years with every TFP mechanism off** (band
+1.22–3.28x); the capital elasticity is **−0.15**, so capital never binds; energy
+and materials are the binder in 43%/57% of years; and `substitution_sigma` 0.01
+vs 0.05 moves the 50-year multiple from 0.25x to 31.4x. Cause: energy and
+materials demand are defined as a fraction of output, so those factors follow
+output and cannot constrain it — the engine has no diminishing returns to the
+reproducible factor. Open gap `growth_structure_ak`; no default changed. This is
+H26's `structural_misfit` input, and the production-structure choice is out of
+H26 scope ("no new mechanisms").

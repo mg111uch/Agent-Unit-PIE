@@ -31,11 +31,23 @@ const AgentStore = Vue.reactive({
   editorError: null,
   editorVersion: 0,
   treeVersion: 0,
+  projectsVersion: 0,
   saving: false,
   treeWidth: 240,
   chatWidth: 416,
   wordWrap: false,
   mdPreview: false,
+  fileSelectMode: false,
+  selectedFiles: [],
+  activeProjectId: '',
+  extensionView: 'editor',
+  twinVisited: false,
+  approvalsVisited: false,
+  paperVisited: false,
+  plugins: [],
+  pluginVisited: {},
+  pluginStatus: {},
+  pluginError: {},
   textSize: 110,
 })
 
@@ -106,6 +118,151 @@ AgentStore.setMdPreview = (on) => {
 }
 
 AgentStore.toggleMdPreview = () => AgentStore.setMdPreview(!AgentStore.mdPreview)
+
+AgentStore.startPlugin = async (plugin) => {
+  AgentStore.pluginStatus[plugin.id] = 'starting'
+  delete AgentStore.pluginError[plugin.id]
+  try {
+    const res = await fetch('/api/plugins/' + encodeURIComponent(plugin.id) + '/start',
+      { method: 'POST' })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok || data.ok === false) throw new Error(data.detail || 'Could not start plugin')
+    AgentStore.pluginStatus[plugin.id] = 'ready'
+    return true
+  } catch (e) {
+    AgentStore.pluginStatus[plugin.id] = 'error'
+    AgentStore.pluginError[plugin.id] = String(e.message || e)
+    return false
+  }
+}
+
+AgentStore.stopPlugin = async (plugin) => {
+  try {
+    const res = await fetch('/api/plugins/' + encodeURIComponent(plugin.id) + '/stop',
+      { method: 'POST' })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok || data.ok === false) throw new Error(data.detail || 'Could not stop plugin')
+    AgentStore.pluginStatus[plugin.id] = 'stopped'
+    delete AgentStore.pluginVisited[plugin.id]
+    return true
+  } catch (e) {
+    AgentStore.pluginError[plugin.id] = String(e.message || e)
+    AgentStore.pluginStatus[plugin.id] = 'error'
+    return false
+  }
+}
+
+AgentStore.restartPlugin = async (plugin) => {
+  AgentStore.pluginStatus[plugin.id] = 'starting'
+  delete AgentStore.pluginError[plugin.id]
+  delete AgentStore.pluginVisited[plugin.id]
+  try {
+    const res = await fetch('/api/plugins/' + encodeURIComponent(plugin.id) + '/restart',
+      { method: 'POST' })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok || data.ok === false) throw new Error(data.detail || 'Could not restart plugin')
+    AgentStore.pluginStatus[plugin.id] = 'ready'
+    AgentStore.pluginVisited[plugin.id] = true
+    return true
+  } catch (e) {
+    AgentStore.pluginStatus[plugin.id] = 'error'
+    AgentStore.pluginError[plugin.id] = String(e.message || e)
+    return false
+  }
+}
+
+AgentStore.setExtensionView = async (view) => {
+  const plugin = AgentStore.plugins.find(p => p.id === view)
+  if (plugin && plugin.autoStart && AgentStore.pluginStatus[view] !== 'ready') {
+    if (!(await AgentStore.startPlugin(plugin))) return
+  }
+  if (view === 'twin') AgentStore.twinVisited = true
+  if (view === 'approvals') AgentStore.approvalsVisited = true
+  if (view === 'paper') AgentStore.paperVisited = true
+  if (plugin) AgentStore.pluginVisited[view] = true
+  AgentStore.extensionView = view
+}
+
+// File export mode: pick several tree files and download their contents as
+// one text file, each section headed by the workspace-relative path.
+AgentStore.toggleFileSelectMode = () => {
+  AgentStore.fileSelectMode = !AgentStore.fileSelectMode
+  if (!AgentStore.fileSelectMode) AgentStore.selectedFiles = []
+}
+
+AgentStore.isFileSelected = (pid, path) =>
+  AgentStore.selectedFiles.some(f => f.pid === pid && f.path === path)
+
+AgentStore.toggleFileSelected = (pid, path) => {
+  const i = AgentStore.selectedFiles.findIndex(f => f.pid === pid && f.path === path)
+  if (i >= 0) AgentStore.selectedFiles.splice(i, 1)
+  else AgentStore.selectedFiles.push({ pid, path })
+}
+
+AgentStore.exportSelectedFiles = async () => {
+  const entries = AgentStore.selectedFiles
+    .map(f => ({ pid: f.pid, path: f.path }))
+    .sort((a, b) => (a.path + '|' + a.pid).localeCompare(b.path + '|' + b.pid))
+  if (!entries.length) return 0
+
+  const keyOf = e => e.pid + '|' + e.path
+  const contents = new Map()
+  const restorePid = AgentStore.activeProjectId
+
+  async function activate(pid) {
+    const res = await fetch('/api/projects/activate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: pid }),
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error(data.detail || `Could not activate project ${pid}`)
+  }
+
+  async function readEntry(entry, allowTab) {
+    const tab = allowTab ? AgentStore.tabFor(entry.path) : null
+    if (tab && tab.kind !== 'db') {
+      contents.set(keyOf(entry), tab.content)
+      return
+    }
+    const res = await fetch('/api/files/read?path=' + encodeURIComponent(entry.path))
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok || data.error) {
+      throw new Error(data.detail || data.error || `Could not read ${entry.path}`)
+    }
+    contents.set(keyOf(entry), data.content)
+  }
+
+  const switched = entries.some(e => e.pid !== restorePid)
+  try {
+    // Read the active project first so open tabs (including unsaved edits) win.
+    for (const entry of entries.filter(e => e.pid === restorePid)) await readEntry(entry, true)
+    const others = [...new Set(entries.map(e => e.pid))].filter(pid => pid !== restorePid)
+    for (const pid of others) {
+      await activate(pid)
+      for (const entry of entries.filter(e => e.pid === pid)) await readEntry(entry, false)
+    }
+  } finally {
+    if (switched) {
+      try { await activate(restorePid || 'default') } catch (_) {}
+    }
+  }
+
+  const sections = entries.map(e => `=== ${e.path} ===\n${contents.get(keyOf(e))}`)
+  const blob = new Blob([sections.join('\n\n')], { type: 'text/plain;charset=utf-8' })
+  const url = URL.createObjectURL(blob)
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '').replace('T', '-')
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `files_export_${stamp}.txt`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 0)
+  AgentStore.fileSelectMode = false
+  AgentStore.selectedFiles = []
+  return entries.length
+}
 
 const WRITE_TOOLS = new Set(['Write', 'edit_file', 'cross_file_edit', 'undo_last_edit', 'execute_command'])
 

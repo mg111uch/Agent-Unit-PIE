@@ -1,0 +1,11 @@
+{
+  "id": "codebase_atlas",
+  "label": "Codebase atlas",
+  "icon": "M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7zM11 8h2M8 11v2M16 11v2",
+  "url": "http://localhost:8080/view/interactive",
+  "start": {
+    "port": 8080,
+    "command": ["-m", "modules.codebase_atlas.main", "--load", "--serve", "--output-dir", "../atlas_output", "--port", "8080"],
+    "ready_timeout": 20
+  }
+}

@@ -1,7 +1,7 @@
 """Fiscal persistence: policy + economy runs -> queryable cost-vs-benefit.
 
-One domain store only (market.db alongside Phase-1 tables; kernel.db stays
-cognition-only). `fiscal_runs` accumulates one row per run across sessions.
+One domain store only (`data/economy.db`, alongside the Phase-1 tables;
+`data/market.db` is the stock store and `kernel.db` stays cognition-only). `fiscal_runs` accumulates one row per run across sessions.
 record_* use INSERT OR IGNORE -> content-hash ids are idempotent.
 """
 from __future__ import annotations

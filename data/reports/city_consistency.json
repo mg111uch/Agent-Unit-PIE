@@ -1,0 +1,1867 @@
+{
+ "version": "h24-v1",
+ "boundary_type": "urban_centre",
+ "cities": 11390,
+ "countries": 183,
+ "source_ids": [
+  "ghsl_ucdb_general",
+  "ghsl_ucdb_socioeconomic",
+  "wdi_sp_pop_totl",
+  "wdi_ny_gdp_mktp_cd"
+ ],
+ "population": {
+  "countries_checked": 183,
+  "median_share": 0.4106,
+  "p90_share": 0.6473,
+  "residual_countries": 1,
+  "tolerance": 1.02,
+  "residuals": [
+   {
+    "country": "CUW",
+    "city_population": 162058.5603,
+    "national_population": 156263.0,
+    "population_share": 1.037088500156787,
+    "excess": 5795.560300000012
+   }
+  ]
+ },
+ "output": {
+  "countries_checked": 182,
+  "median_ratio": 0.6733,
+  "above_one": 40,
+  "status": "diagnostic (PPP vs MER)"
+ },
+ "rows": [
+  {
+   "country": "ABW",
+   "cities": 1,
+   "city_population": 58101.1546,
+   "national_population": 108785.0,
+   "population_share": 0.534091599025601,
+   "city_output_ppp": 1616081152.0,
+   "national_gdp_mer": 4167588070.29217,
+   "output_ratio": 0.3877737254120473
+  },
+  {
+   "country": "AFG",
+   "cities": 74,
+   "city_population": 18002837.80101,
+   "national_population": 43844111.0,
+   "population_share": 0.4106101683988986,
+   "city_output_ppp": 41722886464.0,
+   "national_gdp_mer": 17778508875.7396,
+   "output_ratio": 2.3468158525338807
+  },
+  {
+   "country": "AGO",
+   "cities": 56,
+   "city_population": 25186870.96498001,
+   "national_population": 39040039.0,
+   "population_share": 0.6451548617812602,
+   "city_output_ppp": 93859441408.0,
+   "national_gdp_mer": 122174889423.635,
+   "output_ratio": 0.7682383986659266
+  },
+  {
+   "country": "ALB",
+   "cities": 6,
+   "city_population": 1403008.3515,
+   "national_population": 2349580.0,
+   "population_share": 0.5971315518092596,
+   "city_output_ppp": 20314193088.0,
+   "national_gdp_mer": 30540188271.3421,
+   "output_ratio": 0.6651626672210847
+  },
+  {
+   "country": "ARE",
+   "cities": 15,
+   "city_population": 7023127.010490002,
+   "national_population": 11513149.0,
+   "population_share": 0.6100092173296813,
+   "city_output_ppp": 456938766528.0,
+   "national_gdp_mer": 552324919095.872,
+   "output_ratio": 0.8273006535283357
+  },
+  {
+   "country": "ARG",
+   "cities": 77,
+   "city_population": 29784153.821250007,
+   "national_population": 45851378.0,
+   "population_share": 0.649580342410865,
+   "city_output_ppp": 718148790976.0,
+   "national_gdp_mer": 683097891618.597,
+   "output_ratio": 1.0513116784394547
+  },
+  {
+   "country": "ARM",
+   "cities": 2,
+   "city_population": 1112415.97901,
+   "national_population": 3086700.0,
+   "population_share": 0.3603900537823565,
+   "city_output_ppp": 21482994304.0,
+   "national_gdp_mer": 29243452882.3545,
+   "output_ratio": 0.7346257772782653
+  },
+  {
+   "country": "AUS",
+   "cities": 35,
+   "city_population": 15420565.162449999,
+   "national_population": 27614411.0,
+   "population_share": 0.5584245545722485,
+   "city_output_ppp": 714286436096.0,
+   "national_gdp_mer": 1798518933689.21,
+   "output_ratio": 0.3971525807797979
+  },
+  {
+   "country": "AUT",
+   "cities": 8,
+   "city_population": 3080312.38491,
+   "national_population": 9208163.0,
+   "population_share": 0.3345197500207153,
+   "city_output_ppp": 188450130944.0,
+   "national_gdp_mer": 579470021095.418,
+   "output_ratio": 0.32521118277656164
+  },
+  {
+   "country": "AZE",
+   "cities": 20,
+   "city_population": 4332633.57822,
+   "national_population": 10246996.0,
+   "population_share": 0.42281987601244303,
+   "city_output_ppp": 90410120160.0,
+   "national_gdp_mer": 75937647058.8235,
+   "output_ratio": 1.190583638836817
+  },
+  {
+   "country": "BDI",
+   "cities": 10,
+   "city_population": 2272096.56092,
+   "national_population": 14390003.0,
+   "population_share": 0.15789409918260616,
+   "city_output_ppp": 958270346.0,
+   "national_gdp_mer": 3364713864.08488,
+   "output_ratio": 0.2847999517072238
+  },
+  {
+   "country": "BEL",
+   "cities": 16,
+   "city_population": 3859158.78964,
+   "national_population": 11941781.0,
+   "population_share": 0.3231644249413048,
+   "city_output_ppp": 207003672448.0,
+   "national_gdp_mer": 725466462859.646,
+   "output_ratio": 0.2853387207342877
+  },
+  {
+   "country": "BEN",
+   "cities": 24,
+   "city_population": 5739833.834159998,
+   "national_population": 14814460.0,
+   "population_share": 0.3874480631869132,
+   "city_output_ppp": 20906084728.0,
+   "national_gdp_mer": 24566420903.5337,
+   "output_ratio": 0.8510024643025152
+  },
+  {
+   "country": "BFA",
+   "cities": 19,
+   "city_population": 6512137.5817100005,
+   "national_population": 24074580.0,
+   "population_share": 0.27049849184118685,
+   "city_output_ppp": 17313617120.0,
+   "national_gdp_mer": 27627297461.3181,
+   "output_ratio": 0.6266851524019449
+  },
+  {
+   "country": "BGD",
+   "cities": 239,
+   "city_population": 90556239.03264992,
+   "national_population": 175686899.0,
+   "population_share": 0.5154410462481321,
+   "city_output_ppp": 548787613024.0,
+   "national_gdp_mer": 456319229255.578,
+   "output_ratio": 1.2026396825732535
+  },
+  {
+   "country": "BGR",
+   "cities": 6,
+   "city_population": 1948292.6659600001,
+   "national_population": 6433302.0,
+   "population_share": 0.3028448945751342,
+   "city_output_ppp": 75666790528.0,
+   "national_gdp_mer": 130777235529.606,
+   "output_ratio": 0.5785929808163759
+  },
+  {
+   "country": "BHR",
+   "cities": 1,
+   "city_population": 1361833.134,
+   "national_population": 1600366.0,
+   "population_share": 0.850951053696467,
+   "city_output_ppp": 62989893632.0,
+   "national_gdp_mer": 48965725531.9149,
+   "output_ratio": 1.2864078485050614
+  },
+  {
+   "country": "BHS",
+   "cities": 1,
+   "city_population": 261235.2051,
+   "national_population": 403033.0,
+   "population_share": 0.6481732391640387,
+   "city_output_ppp": 6619175424.0,
+   "national_gdp_mer": 15832800000.0,
+   "output_ratio": 0.41806726693951796
+  },
+  {
+   "country": "BIH",
+   "cities": 5,
+   "city_population": 512326.74792000005,
+   "national_population": 3140095.0,
+   "population_share": 0.16315644842592344,
+   "city_output_ppp": 8326525696.0,
+   "national_gdp_mer": 32599982936.3931,
+   "output_ratio": 0.2554150323405432
+  },
+  {
+   "country": "BLR",
+   "cities": 14,
+   "city_population": 5227846.588949999,
+   "national_population": 9085991.0,
+   "population_share": 0.5753743965793053,
+   "city_output_ppp": 121952566144.0,
+   "national_gdp_mer": 93397215864.198,
+   "output_ratio": 1.305740915460716
+  },
+  {
+   "country": "BLZ",
+   "cities": 1,
+   "city_population": 76330.51281,
+   "national_population": 422924.0,
+   "population_share": 0.18048281206552477,
+   "city_output_ppp": 822669888.0,
+   "national_gdp_mer": 3326500000.0,
+   "output_ratio": 0.24730794769277017
+  },
+  {
+   "country": "BOL",
+   "cities": 13,
+   "city_population": 7147955.74488,
+   "national_population": 12581843.0,
+   "population_share": 0.5681167492616146,
+   "city_output_ppp": 58230980032.0,
+   "national_gdp_mer": 64768947525.3256,
+   "output_ratio": 0.8990570675744088
+  },
+  {
+   "country": "BRA",
+   "cities": 366,
+   "city_population": 120740773.36910991,
+   "national_population": 212812405.0,
+   "population_share": 0.5673577786459859,
+   "city_output_ppp": 1926037672352.0,
+   "national_gdp_mer": 2279920092492.13,
+   "output_ratio": 0.8447829723043895
+  },
+  {
+   "country": "BRB",
+   "cities": 1,
+   "city_population": 152912.0999,
+   "national_population": 282623.0,
+   "population_share": 0.5410461990000813,
+   "city_output_ppp": 2694533632.0,
+   "national_gdp_mer": 8016550000.0,
+   "output_ratio": 0.3361213529510825
+  },
+  {
+   "country": "BRN",
+   "cities": 2,
+   "city_population": 146320.09682,
+   "national_population": 466330.0,
+   "population_share": 0.3137694268436515,
+   "city_output_ppp": 10201067520.0,
+   "national_gdp_mer": 15031980994.1121,
+   "output_ratio": 0.6786242960256317
+  },
+  {
+   "country": "BTN",
+   "cities": 1,
+   "city_population": 76648.17601,
+   "national_population": 796682.0,
+   "population_share": 0.09620924786803266,
+   "city_output_ppp": 1741010816.0,
+   "national_gdp_mer": 3579320145.13077,
+   "output_ratio": 0.486408241064559
+  },
+  {
+   "country": "BWA",
+   "cities": 7,
+   "city_population": 766735.63373,
+   "national_population": 2562122.0,
+   "population_share": 0.2992580500577256,
+   "city_output_ppp": 10815929664.0,
+   "national_gdp_mer": 19928479839.4476,
+   "output_ratio": 0.5427373161996187
+  },
+  {
+   "country": "CAF",
+   "cities": 7,
+   "city_population": 1676128.90547,
+   "national_population": 5513282.0,
+   "population_share": 0.3040165377845719,
+   "city_output_ppp": 2075351196.0,
+   "national_gdp_mer": 3066109226.40165,
+   "output_ratio": 0.6768679922194448
+  },
+  {
+   "country": "CAN",
+   "cities": 54,
+   "city_population": 21922953.012339994,
+   "national_population": 41651653.0,
+   "population_share": 0.5263405275257622,
+   "city_output_ppp": 1071434696192.0,
+   "national_gdp_mer": 2319899772425.92,
+   "output_ratio": 0.46184525250916353
+  },
+  {
+   "country": "CHE",
+   "cities": 17,
+   "city_population": 2834223.36527,
+   "national_population": 9092436.0,
+   "population_share": 0.31171221499606927,
+   "city_output_ppp": 198468326656.0,
+   "national_gdp_mer": 1043529899250.92,
+   "output_ratio": 0.19018940118387317
+  },
+  {
+   "country": "CHL",
+   "cities": 38,
+   "city_population": 12865487.10747,
+   "national_population": 19859921.0,
+   "population_share": 0.6478115953970814,
+   "city_output_ppp": 313103700928.0,
+   "national_gdp_mer": 357371159574.862,
+   "output_ratio": 0.8761302990998946
+  },
+  {
+   "country": "CHN",
+   "cities": 1974,
+   "city_population": 650483241.3381104,
+   "national_population": 1406585000.0,
+   "population_share": 0.4624556932841673,
+   "city_output_ppp": 12387174620976.0,
+   "national_gdp_mer": 19498039388042.6,
+   "output_ratio": 0.6353036002467294
+  },
+  {
+   "country": "CIV",
+   "cities": 39,
+   "city_population": 11565677.74774,
+   "national_population": 32711547.0,
+   "population_share": 0.3535656001759868,
+   "city_output_ppp": 70560501584.0,
+   "national_gdp_mer": 99773555666.1988,
+   "output_ratio": 0.7072064447624414
+  },
+  {
+   "country": "CMR",
+   "cities": 44,
+   "city_population": 16459841.8793,
+   "national_population": 29879337.0,
+   "population_share": 0.5508770786748046,
+   "city_output_ppp": 66307959696.0,
+   "national_gdp_mer": 58933453923.761,
+   "output_ratio": 1.1251327604484034
+  },
+  {
+   "country": "COD",
+   "cities": 189,
+   "city_population": 53852982.52919997,
+   "national_population": 112832473.0,
+   "population_share": 0.4772826571761834,
+   "city_output_ppp": 61970911178.0,
+   "national_gdp_mer": 91030531316.9936,
+   "output_ratio": 0.680770619279372
+  },
+  {
+   "country": "COG",
+   "cities": 6,
+   "city_population": 4687617.42,
+   "national_population": 6484437.0,
+   "population_share": 0.7229027624140693,
+   "city_output_ppp": 13939963400.0,
+   "national_gdp_mer": 16306633778.765,
+   "output_ratio": 0.8548645654968379
+  },
+  {
+   "country": "COL",
+   "cities": 83,
+   "city_population": 33242562.504960004,
+   "national_population": 53425635.0,
+   "population_share": 0.6222211959663185,
+   "city_output_ppp": 495533906048.0,
+   "national_gdp_mer": 457410034202.523,
+   "output_ratio": 1.083347257372577
+  },
+  {
+   "country": "COM",
+   "cities": 2,
+   "city_population": 412020.7284,
+   "national_population": 882847.0,
+   "population_share": 0.46669550714903035,
+   "city_output_ppp": 1759280960.0,
+   "national_gdp_mer": 1814920856.27026,
+   "output_ratio": 0.9693430729620891
+  },
+  {
+   "country": "CPV",
+   "cities": 2,
+   "city_population": 249751.05473000003,
+   "national_population": 527326.0,
+   "population_share": 0.4736179417096825,
+   "city_output_ppp": 1261792832.0,
+   "national_gdp_mer": 3056630435.32463,
+   "output_ratio": 0.41280516526231315
+  },
+  {
+   "country": "CRI",
+   "cities": 5,
+   "city_population": 2630802.6031,
+   "national_population": 5152950.0,
+   "population_share": 0.5105430099457592,
+   "city_output_ppp": 51352312128.0,
+   "national_gdp_mer": 102904921157.478,
+   "output_ratio": 0.49902678657529176
+  },
+  {
+   "country": "CUB",
+   "cities": 27,
+   "city_population": 5149372.858589999,
+   "national_population": 10937203.0,
+   "population_share": 0.4708125887934968,
+   "city_output_ppp": 70298832208.0,
+   "national_gdp_mer": 107352000000.0,
+   "output_ratio": 0.6548441781056711
+  },
+  {
+   "country": "CUW",
+   "cities": 1,
+   "city_population": 162058.5603,
+   "national_population": 156263.0,
+   "population_share": 1.037088500156787,
+   "city_output_ppp": 3139584000.0,
+   "national_gdp_mer": 3561178212.2905,
+   "output_ratio": 0.8816138403757849
+  },
+  {
+   "country": "CYP",
+   "cities": 4,
+   "city_population": 520332.0925,
+   "national_population": 1370754.0,
+   "population_share": 0.3795955309997272,
+   "city_output_ppp": 20232510720.0,
+   "national_gdp_mer": 41225787247.3309,
+   "output_ratio": 0.4907731803547286
+  },
+  {
+   "country": "CZE",
+   "cities": 12,
+   "city_population": 2381921.39248,
+   "national_population": 10886878.0,
+   "population_share": 0.21878828737494807,
+   "city_output_ppp": 138215767552.0,
+   "national_gdp_mer": 391026962800.475,
+   "output_ratio": 0.35346863695055686
+  },
+  {
+   "country": "DEU",
+   "cities": 99,
+   "city_population": 28953688.575929996,
+   "national_population": 83491249.0,
+   "population_share": 0.34678710550766817,
+   "city_output_ppp": 1776983984384.0,
+   "national_gdp_mer": 5050922925047.05,
+   "output_ratio": 0.3518137201365921
+  },
+  {
+   "country": "DJI",
+   "cities": 3,
+   "city_population": 884191.37364,
+   "national_population": 1184076.0,
+   "population_share": 0.746735322428628,
+   "city_output_ppp": 4575118688.0,
+   "national_gdp_mer": 4624533092.31886,
+   "output_ratio": 0.9893147257609779
+  },
+  {
+   "country": "DNK",
+   "cities": 5,
+   "city_population": 1839652.3174500002,
+   "national_population": 6009169.0,
+   "population_share": 0.3061408852788131,
+   "city_output_ppp": 130634719744.0,
+   "national_gdp_mer": 462526660468.393,
+   "output_ratio": 0.2824371672147686
+  },
+  {
+   "country": "DOM",
+   "cities": 17,
+   "city_population": 7130319.349540001,
+   "national_population": 11520487.0,
+   "population_share": 0.618925167793688,
+   "city_output_ppp": 119294437440.0,
+   "national_gdp_mer": 127407463759.043,
+   "output_ratio": 0.9363222053114046
+  },
+  {
+   "country": "DZA",
+   "cities": 109,
+   "city_population": 20551457.16316,
+   "national_population": 47435312.0,
+   "population_share": 0.4332522818266695,
+   "city_output_ppp": 209331194688.0,
+   "national_gdp_mer": 287031225987.736,
+   "output_ratio": 0.72929763640749
+  },
+  {
+   "country": "ECU",
+   "cities": 34,
+   "city_population": 10362011.2285,
+   "national_population": 18289896.0,
+   "population_share": 0.5665429277727987,
+   "city_output_ppp": 115198038944.0,
+   "national_gdp_mer": 130320560400.0,
+   "output_ratio": 0.8839590513608626
+  },
+  {
+   "country": "EGY",
+   "cities": 214,
+   "city_population": 80660623.57274002,
+   "national_population": 118365995.0,
+   "population_share": 0.6814509823766531,
+   "city_output_ppp": 824959222752.0,
+   "national_gdp_mer": 365254630179.737,
+   "output_ratio": 2.2585866258452314
+  },
+  {
+   "country": "ERI",
+   "cities": 8,
+   "city_population": 1370494.17033,
+   "national_population": 3607003.0,
+   "population_share": 0.37995370958382907,
+   "city_output_ppp": 2988467424.0,
+   "national_gdp_mer": 2065001626.01626,
+   "output_ratio": 1.4471985815165014
+  },
+  {
+   "country": "ESP",
+   "cities": 85,
+   "city_population": 24939276.576730013,
+   "national_population": 49355143.0,
+   "population_share": 0.505302488470756,
+   "city_output_ppp": 946913271296.0,
+   "national_gdp_mer": 1906453309985.88,
+   "output_ratio": 0.4966884142066995
+  },
+  {
+   "country": "EST",
+   "cities": 2,
+   "city_population": 523948.15675,
+   "national_population": 1366475.0,
+   "population_share": 0.38343047384694195,
+   "city_output_ppp": 31495883264.0,
+   "national_gdp_mer": 47030833798.5866,
+   "output_ratio": 0.6696858362937749
+  },
+  {
+   "country": "ETH",
+   "cities": 184,
+   "city_population": 29107744.48799001,
+   "national_population": 135472051.0,
+   "population_share": 0.21486162107333867,
+   "city_output_ppp": 75968061096.0,
+   "national_gdp_mer": 126358758448.356,
+   "output_ratio": 0.6012093030104347
+  },
+  {
+   "country": "FIN",
+   "cities": 6,
+   "city_population": 1457159.75031,
+   "national_population": 5646436.0,
+   "population_share": 0.2580671684421819,
+   "city_output_ppp": 81197376768.0,
+   "national_gdp_mer": 317039368819.607,
+   "output_ratio": 0.25611133743519626
+  },
+  {
+   "country": "FJI",
+   "cities": 2,
+   "city_population": 296460.43606,
+   "national_population": 933154.0,
+   "population_share": 0.317697224745326,
+   "city_output_ppp": 3182412352.0,
+   "national_gdp_mer": 6198013062.06553,
+   "output_ratio": 0.5134568643421735
+  },
+  {
+   "country": "FRA",
+   "cities": 73,
+   "city_population": 23225989.16193999,
+   "national_population": 68720337.0,
+   "population_share": 0.3379783944007724,
+   "city_output_ppp": 1260561680896.0,
+   "national_gdp_mer": 3366315927447.33,
+   "output_ratio": 0.37446327322340217
+  },
+  {
+   "country": "GAB",
+   "cities": 5,
+   "city_population": 1535398.68569,
+   "national_population": 2593130.0,
+   "population_share": 0.5921024729535349,
+   "city_output_ppp": 18607017024.0,
+   "national_gdp_mer": 21427119323.2764,
+   "output_ratio": 0.8683863072432276
+  },
+  {
+   "country": "GBR",
+   "cities": 143,
+   "city_population": 40148872.033989996,
+   "national_population": 69487000.0,
+   "population_share": 0.5777896877687912,
+   "city_output_ppp": 1165811811264.0,
+   "national_gdp_mer": 4002587541846.01,
+   "output_ratio": 0.2912645380209031
+  },
+  {
+   "country": "GEO",
+   "cities": 3,
+   "city_population": 1288750.8266,
+   "national_population": 3935766.0,
+   "population_share": 0.3274459982122921,
+   "city_output_ppp": 24485564672.0,
+   "national_gdp_mer": 38143612855.1367,
+   "output_ratio": 0.6419309247131946
+  },
+  {
+   "country": "GHA",
+   "cities": 53,
+   "city_population": 17916187.716620002,
+   "national_population": 35064272.0,
+   "population_share": 0.5109527931057574,
+   "city_output_ppp": 65024198784.0,
+   "national_gdp_mer": 114209905278.717,
+   "output_ratio": 0.5693393985864487
+  },
+  {
+   "country": "GIN",
+   "cities": 24,
+   "city_population": 5647131.50766,
+   "national_population": 15099727.0,
+   "population_share": 0.37398898057296,
+   "city_output_ppp": 18616539636.0,
+   "national_gdp_mer": 28346024753.2924,
+   "output_ratio": 0.6567601558958521
+  },
+  {
+   "country": "GMB",
+   "cities": 3,
+   "city_population": 1591407.5858800001,
+   "national_population": 2822093.0,
+   "population_share": 0.5639103976658459,
+   "city_output_ppp": 3341149312.0,
+   "national_gdp_mer": 2593673987.53306,
+   "output_ratio": 1.2881917033751384
+  },
+  {
+   "country": "GNB",
+   "cities": 3,
+   "city_population": 830659.72458,
+   "national_population": 2249515.0,
+   "population_share": 0.36926169622340815,
+   "city_output_ppp": 1853331600.0,
+   "national_gdp_mer": 2527930272.92988,
+   "output_ratio": 0.7331418986695318
+  },
+  {
+   "country": "GNQ",
+   "cities": 2,
+   "city_population": 1519278.4729,
+   "national_population": 1938431.0,
+   "population_share": 0.7837671152081245,
+   "city_output_ppp": 24812883968.0,
+   "national_gdp_mer": 12823210425.9217,
+   "output_ratio": 1.9349978003824666
+  },
+  {
+   "country": "GRC",
+   "cities": 8,
+   "city_population": 4635233.656039999,
+   "national_population": 10413962.0,
+   "population_share": 0.44509799978528813,
+   "city_output_ppp": 120031190144.0,
+   "national_gdp_mer": 280635521324.441,
+   "output_ratio": 0.42771203580188516
+  },
+  {
+   "country": "GTM",
+   "cities": 31,
+   "city_population": 5779063.69186,
+   "national_population": 18687881.0,
+   "population_share": 0.3092412506190509,
+   "city_output_ppp": 64059238960.0,
+   "national_gdp_mer": 123306008821.471,
+   "output_ratio": 0.5195143332613124
+  },
+  {
+   "country": "GUY",
+   "cities": 2,
+   "city_population": 233832.4695,
+   "national_population": 835986.0,
+   "population_share": 0.27970859500039474,
+   "city_output_ppp": 6851009536.0,
+   "national_gdp_mer": 27097477218.2254,
+   "output_ratio": 0.2528283161132101
+  },
+  {
+   "country": "HND",
+   "cities": 16,
+   "city_population": 4346376.646559999,
+   "national_population": 11005850.0,
+   "population_share": 0.39491512664264905,
+   "city_output_ppp": 25419749376.0,
+   "national_gdp_mer": 39601409103.3005,
+   "output_ratio": 0.641890022390174
+  },
+  {
+   "country": "HRV",
+   "cities": 5,
+   "city_population": 1112758.35824,
+   "national_population": 3876200.0,
+   "population_share": 0.2870745467829317,
+   "city_output_ppp": 47968909056.0,
+   "national_gdp_mer": 105060182186.274,
+   "output_ratio": 0.45658505494450863
+  },
+  {
+   "country": "HTI",
+   "cities": 21,
+   "city_population": 4381828.4264400005,
+   "national_population": 11906095.0,
+   "population_share": 0.36803237555554535,
+   "city_output_ppp": 16726699376.0,
+   "national_gdp_mer": 32077278409.2339,
+   "output_ratio": 0.5214500794800903
+  },
+  {
+   "country": "HUN",
+   "cities": 13,
+   "city_population": 2811159.53001,
+   "national_population": 9514251.0,
+   "population_share": 0.29546829592891755,
+   "city_output_ppp": 135741814656.0,
+   "national_gdp_mer": 246490213513.054,
+   "output_ratio": 0.5506985965948348
+  },
+  {
+   "country": "IDN",
+   "cities": 369,
+   "city_population": 148771007.07341987,
+   "national_population": 285721236.0,
+   "population_share": 0.5206858585527744,
+   "city_output_ppp": 2139433213104.0,
+   "national_gdp_mer": 1445642584163.81,
+   "output_ratio": 1.4799185058189837
+  },
+  {
+   "country": "IND",
+   "cities": 1925,
+   "city_population": 577451699.8553281,
+   "national_population": 1463865525.0,
+   "population_share": 0.3944704551023073,
+   "city_output_ppp": 4267873470756.0,
+   "national_gdp_mer": 3956067115771.63,
+   "output_ratio": 1.078817256092874
+  },
+  {
+   "country": "IRL",
+   "cities": 5,
+   "city_population": 1521056.1873399997,
+   "national_population": 5484367.0,
+   "population_share": 0.2773439828771488,
+   "city_output_ppp": 199875121664.0,
+   "national_gdp_mer": 721701359046.313,
+   "output_ratio": 0.2769499033895731
+  },
+  {
+   "country": "IRN",
+   "cities": 169,
+   "city_population": 52184031.54938001,
+   "national_population": 92417681.0,
+   "population_share": 0.5646541980357634,
+   "city_output_ppp": 761828575680.0,
+   "national_gdp_mer": 362682115433.364,
+   "output_ratio": 2.1005407856124947
+  },
+  {
+   "country": "IRQ",
+   "cities": 86,
+   "city_population": 32661478.210939996,
+   "national_population": 47020774.0,
+   "population_share": 0.6946180471410359,
+   "city_output_ppp": 285473295808.0,
+   "national_gdp_mer": 254367293538.462,
+   "output_ratio": 1.1222877431953906
+  },
+  {
+   "country": "ISL",
+   "cities": 1,
+   "city_population": 206894.8836,
+   "national_population": 392404.0,
+   "population_share": 0.5272496804313921,
+   "city_output_ppp": 12531154944.0,
+   "national_gdp_mer": 38582528789.0033,
+   "output_ratio": 0.3247883261496224
+  },
+  {
+   "country": "ISR",
+   "cities": 22,
+   "city_population": 6501362.32094,
+   "national_population": 10122800.0,
+   "population_share": 0.6422494093472162,
+   "city_output_ppp": 215546085888.0,
+   "national_gdp_mer": 610777842873.595,
+   "output_ratio": 0.35290423253387215
+  },
+  {
+   "country": "ITA",
+   "cities": 88,
+   "city_population": 21348724.092290003,
+   "national_population": 58915656.0,
+   "population_share": 0.36236079748123323,
+   "city_output_ppp": 873448325888.0,
+   "national_gdp_mer": 2551556954100.35,
+   "output_ratio": 0.34231974500289686
+  },
+  {
+   "country": "JAM",
+   "cities": 6,
+   "city_population": 1283416.3296599998,
+   "national_population": 2837077.0,
+   "population_share": 0.4523727518357802,
+   "city_output_ppp": 13361791584.0,
+   "national_gdp_mer": 22704903217.5631,
+   "output_ratio": 0.5884980638747735
+  },
+  {
+   "country": "JOR",
+   "cities": 16,
+   "city_population": 8448525.66701,
+   "national_population": 11520684.0,
+   "population_share": 0.733335422359471,
+   "city_output_ppp": 79860809504.0,
+   "national_gdp_mer": 61610052535.2113,
+   "output_ratio": 1.2962301802673848
+  },
+  {
+   "country": "JPN",
+   "cities": 135,
+   "city_population": 83815283.28886999,
+   "national_population": 123366734.0,
+   "population_share": 0.6793993856469442,
+   "city_output_ppp": 3566781267328.0,
+   "national_gdp_mer": 4435162999976.94,
+   "output_ratio": 0.8042052270337178
+  },
+  {
+   "country": "KAZ",
+   "cities": 32,
+   "city_population": 9191116.32046,
+   "national_population": 20843754.0,
+   "population_share": 0.4409530222079957,
+   "city_output_ppp": 269431366624.0,
+   "national_gdp_mer": 306239209650.024,
+   "output_ratio": 0.8798068899534821
+  },
+  {
+   "country": "KEN",
+   "cities": 45,
+   "city_population": 14661030.34483,
+   "national_population": 57532493.0,
+   "population_share": 0.2548304372075446,
+   "city_output_ppp": 102790409160.0,
+   "national_gdp_mer": 135941278878.815,
+   "output_ratio": 0.7561383121283758
+  },
+  {
+   "country": "KGZ",
+   "cities": 8,
+   "city_population": 2358620.11003,
+   "national_population": 7343064.0,
+   "population_share": 0.3212038067528759,
+   "city_output_ppp": 15865833960.0,
+   "national_gdp_mer": 22623752095.4613,
+   "output_ratio": 0.7012910101319113
+  },
+  {
+   "country": "KHM",
+   "cities": 12,
+   "city_population": 4113210.1577200005,
+   "national_population": 17847982.0,
+   "population_share": 0.23045799562774102,
+   "city_output_ppp": 17276409016.0,
+   "national_gdp_mer": 51267065842.9641,
+   "output_ratio": 0.3369884492496466
+  },
+  {
+   "country": "KOR",
+   "cities": 49,
+   "city_population": 39029665.4208,
+   "national_population": 51684564.0,
+   "population_share": 0.7551512947037727,
+   "city_output_ppp": 1682771636480.0,
+   "national_gdp_mer": 1872374961553.15,
+   "output_ratio": 0.8987364555890704
+  },
+  {
+   "country": "KWT",
+   "cities": 3,
+   "city_population": 3860164.7786700004,
+   "national_population": 4865298.0,
+   "population_share": 0.7934076758854237,
+   "city_output_ppp": 186992456192.0,
+   "national_gdp_mer": 157209026926.418,
+   "output_ratio": 1.1894511393389782
+  },
+  {
+   "country": "LAO",
+   "cities": 3,
+   "city_population": 328858.33954,
+   "national_population": 7873046.0,
+   "population_share": 0.04177015345013861,
+   "city_output_ppp": 5386749056.0,
+   "national_gdp_mer": 18302970218.5902,
+   "output_ratio": 0.294310103314746
+  },
+  {
+   "country": "LBN",
+   "cities": 8,
+   "city_population": 2476090.8233499997,
+   "national_population": 5849421.0,
+   "population_share": 0.4233052849760685,
+   "city_output_ppp": 27270060160.0,
+   "national_gdp_mer": 25971643441.3408,
+   "output_ratio": 1.0499936294594443
+  },
+  {
+   "country": "LBR",
+   "cities": 9,
+   "city_population": 2600352.9779400006,
+   "national_population": 5731206.0,
+   "population_share": 0.453718288601038,
+   "city_output_ppp": 4553680584.0,
+   "national_gdp_mer": 5245938900.0,
+   "output_ratio": 0.8680391958053495
+  },
+  {
+   "country": "LBY",
+   "cities": 13,
+   "city_population": 3205874.3036899995,
+   "national_population": 7458555.0,
+   "population_share": 0.4298251207760752,
+   "city_output_ppp": 52330975520.0,
+   "national_gdp_mer": 48098909613.6316,
+   "output_ratio": 1.0879867327630437
+  },
+  {
+   "country": "LKA",
+   "cities": 21,
+   "city_population": 7484508.254090001,
+   "national_population": 21756000.0,
+   "population_share": 0.3440204198423424,
+   "city_output_ppp": 114605153888.0,
+   "national_gdp_mer": 108825231671.196,
+   "output_ratio": 1.053111967951214
+  },
+  {
+   "country": "LSO",
+   "cities": 1,
+   "city_population": 296516.0661,
+   "national_population": 2363325.0,
+   "population_share": 0.12546563257275237,
+   "city_output_ppp": 1245422464.0,
+   "national_gdp_mer": 2573572920.05159,
+   "output_ratio": 0.4839274046973708
+  },
+  {
+   "country": "LTU",
+   "cities": 4,
+   "city_population": 749478.5271800001,
+   "national_population": 2888774.0,
+   "population_share": 0.25944519272881855,
+   "city_output_ppp": 39127184384.0,
+   "national_gdp_mer": 95210150818.3512,
+   "output_ratio": 0.41095601727015085
+  },
+  {
+   "country": "LUX",
+   "cities": 1,
+   "city_population": 161302.506,
+   "national_population": 686970.0,
+   "population_share": 0.23480283855190182,
+   "city_output_ppp": 18624169984.0,
+   "national_gdp_mer": 101157829491.107,
+   "output_ratio": 0.1841100197354204
+  },
+  {
+   "country": "LVA",
+   "cities": 2,
+   "city_population": 568238.83568,
+   "national_population": 1847785.0,
+   "population_share": 0.30752432543829505,
+   "city_output_ppp": 15022153472.0,
+   "national_gdp_mer": 48618869160.3254,
+   "output_ratio": 0.3089778460799449
+  },
+  {
+   "country": "MAR",
+   "cities": 72,
+   "city_population": 20526948.504699998,
+   "national_population": 38430770.0,
+   "population_share": 0.5341279528018824,
+   "city_output_ppp": 172353057088.0,
+   "national_gdp_mer": 182374250612.28,
+   "output_ratio": 0.9450514889539717
+  },
+  {
+   "country": "MDA",
+   "cities": 5,
+   "city_population": 729591.80437,
+   "national_population": 2360527.0,
+   "population_share": 0.30908005050143467,
+   "city_output_ppp": 13617248256.0,
+   "national_gdp_mer": 20351796275.2943,
+   "output_ratio": 0.669093188227833
+  },
+  {
+   "country": "MDG",
+   "cities": 22,
+   "city_population": 6614121.971840001,
+   "national_population": 32740678.0,
+   "population_share": 0.20201542472150397,
+   "city_output_ppp": 11791293200.0,
+   "national_gdp_mer": 19620352035.7899,
+   "output_ratio": 0.6009725604561656
+  },
+  {
+   "country": "MDV",
+   "cities": 1,
+   "city_population": 229283.1943,
+   "national_population": 529676.0,
+   "population_share": 0.4328744256866462,
+   "city_output_ppp": 2848569856.0,
+   "national_gdp_mer": 7741066860.6337,
+   "output_ratio": 0.36798155955557915
+  },
+  {
+   "country": "MEX",
+   "cities": 182,
+   "city_population": 70498901.24548,
+   "national_population": 131946900.0,
+   "population_share": 0.5342975185129776,
+   "city_output_ppp": 1447403939232.0,
+   "national_gdp_mer": 1832641364775.52,
+   "output_ratio": 0.7897911544789846
+  },
+  {
+   "country": "MKD",
+   "cities": 7,
+   "city_population": 760399.3682100001,
+   "national_population": 1820909.0,
+   "population_share": 0.4175932834699593,
+   "city_output_ppp": 14398869760.0,
+   "national_gdp_mer": 19101199817.0174,
+   "output_ratio": 0.7538201734936012
+  },
+  {
+   "country": "MLI",
+   "cities": 22,
+   "city_population": 6913358.03043,
+   "national_population": 25198821.0,
+   "population_share": 0.27435244015702165,
+   "city_output_ppp": 17024568576.0,
+   "national_gdp_mer": 30069148580.7688,
+   "output_ratio": 0.5661805997023918
+  },
+  {
+   "country": "MLT",
+   "cities": 1,
+   "city_population": 366065.5113,
+   "national_population": 579704.0,
+   "population_share": 0.6314697005713261,
+   "city_output_ppp": 13024534528.0,
+   "national_gdp_mer": 27771821560.9411,
+   "output_ratio": 0.4689838043003269
+  },
+  {
+   "country": "MMR",
+   "cities": 113,
+   "city_population": 21522850.90040999,
+   "national_population": 54850648.0,
+   "population_share": 0.3923900935575089,
+   "city_output_ppp": 121159214528.0,
+   "national_gdp_mer": 81665773809.5238,
+   "output_ratio": 1.4835984388097538
+  },
+  {
+   "country": "MNE",
+   "cities": 2,
+   "city_population": 205605.89151,
+   "national_population": 623129.0,
+   "population_share": 0.32995718624875425,
+   "city_output_ppp": 4385357120.0,
+   "national_gdp_mer": 9232801464.79257,
+   "output_ratio": 0.4749757846221081
+  },
+  {
+   "country": "MNG",
+   "cities": 2,
+   "city_population": 1731839.25641,
+   "national_population": 3568978.0,
+   "population_share": 0.485247949527848,
+   "city_output_ppp": 23319546112.0,
+   "national_gdp_mer": 25369107325.4549,
+   "output_ratio": 0.9192103534759221
+  },
+  {
+   "country": "MOZ",
+   "cities": 44,
+   "city_population": 10472333.079990001,
+   "national_population": 35631653.0,
+   "population_share": 0.2939053397267312,
+   "city_output_ppp": 18335933686.0,
+   "national_gdp_mer": 22337997046.1913,
+   "output_ratio": 0.8208405457339935
+  },
+  {
+   "country": "MRT",
+   "cities": 6,
+   "city_population": 2118111.1386700002,
+   "national_population": 5315065.0,
+   "population_share": 0.3985108627401547,
+   "city_output_ppp": 14777525792.0,
+   "national_gdp_mer": 11679910946.4371,
+   "output_ratio": 1.265208772547004
+  },
+  {
+   "country": "MUS",
+   "cities": 1,
+   "city_population": 557430.5551,
+   "national_population": 1243741.0,
+   "population_share": 0.4481886141085644,
+   "city_output_ppp": 11477954560.0,
+   "national_gdp_mer": 16157804491.7614,
+   "output_ratio": 0.7103659761357071
+  },
+  {
+   "country": "MWI",
+   "cities": 8,
+   "city_population": 2609331.57979,
+   "national_population": 22216120.0,
+   "population_share": 0.11745217345738139,
+   "city_output_ppp": 6898634816.0,
+   "national_gdp_mer": 14918276698.303,
+   "output_ratio": 0.46242839944004666
+  },
+  {
+   "country": "MYS",
+   "cities": 43,
+   "city_population": 19607956.823269993,
+   "national_population": 35977838.0,
+   "population_share": 0.5450009759694285,
+   "city_output_ppp": 596712428992.0,
+   "national_gdp_mer": 472193128644.597,
+   "output_ratio": 1.2637041769430835
+  },
+  {
+   "country": "NAM",
+   "cities": 4,
+   "city_population": 636834.36586,
+   "national_population": 3092816.0,
+   "population_share": 0.20590761489205955,
+   "city_output_ppp": 2931291488.0,
+   "national_gdp_mer": 15080340653.5276,
+   "output_ratio": 0.19437833370921306
+  },
+  {
+   "country": "NCL",
+   "cities": 1,
+   "city_population": 153190.4912,
+   "national_population": 295333.0,
+   "population_share": 0.518704280253138,
+   "city_output_ppp": 3396000768.0,
+   "national_gdp_mer": 8548919387.12607,
+   "output_ratio": 0.3972432788539429
+  },
+  {
+   "country": "NER",
+   "cities": 33,
+   "city_population": 6663315.517110001,
+   "national_population": 27917831.0,
+   "population_share": 0.238675974401808,
+   "city_output_ppp": 8587669384.0,
+   "national_gdp_mer": 21646191388.2507,
+   "output_ratio": 0.3967288854639475
+  },
+  {
+   "country": "NGA",
+   "cities": 425,
+   "city_population": 115334176.99311993,
+   "national_population": 237527782.0,
+   "population_share": 0.4855607879718252,
+   "city_output_ppp": 484611622392.0,
+   "national_gdp_mer": 290794361542.112,
+   "output_ratio": 1.6665096937301513
+  },
+  {
+   "country": "NIC",
+   "cities": 10,
+   "city_population": 2483120.85659,
+   "national_population": 7007502.0,
+   "population_share": 0.3543517870690583,
+   "city_output_ppp": 16257594720.0,
+   "national_gdp_mer": 22237167113.0916,
+   "output_ratio": 0.7311000829070863
+  },
+  {
+   "country": "NLD",
+   "cities": 43,
+   "city_population": 8827921.373019999,
+   "national_population": 18087633.0,
+   "population_share": 0.48806393700159656,
+   "city_output_ppp": 511966696576.0,
+   "national_gdp_mer": 1332767651100.39,
+   "output_ratio": 0.38413799746212207
+  },
+  {
+   "country": "NOR",
+   "cities": 8,
+   "city_population": 1584773.00138,
+   "national_population": 5610870.0,
+   "population_share": 0.2824469291535894,
+   "city_output_ppp": 133336865024.0,
+   "national_gdp_mer": 530755719438.879,
+   "output_ratio": 0.2512207784872582
+  },
+  {
+   "country": "NPL",
+   "cities": 22,
+   "city_population": 7528664.9943,
+   "national_population": 29618118.0,
+   "population_share": 0.2541912012876713,
+   "city_output_ppp": 27579749888.0,
+   "national_gdp_mer": 45489810283.1132,
+   "output_ratio": 0.6062841264088147
+  },
+  {
+   "country": "NZL",
+   "cities": 9,
+   "city_population": 2639977.33073,
+   "national_population": 5324700.0,
+   "population_share": 0.49579832304730787,
+   "city_output_ppp": 113763695616.0,
+   "national_gdp_mer": 264057413739.965,
+   "output_ratio": 0.4308293942772261
+  },
+  {
+   "country": "OMN",
+   "cities": 9,
+   "city_population": 2083987.7809899997,
+   "national_population": 5494691.0,
+   "population_share": 0.3792729711261288,
+   "city_output_ppp": 84118412160.0,
+   "national_gdp_mer": 109604780696.23,
+   "output_ratio": 0.7674702839206845
+  },
+  {
+   "country": "PAK",
+   "cities": 299,
+   "city_population": 112661399.29292004,
+   "national_population": 255219554.0,
+   "population_share": 0.4414293400611461,
+   "city_output_ppp": 598912535488.0,
+   "national_gdp_mer": 407307214476.222,
+   "output_ratio": 1.4704196591709613
+  },
+  {
+   "country": "PAN",
+   "cities": 5,
+   "city_population": 2357728.0071,
+   "national_population": 4571189.0,
+   "population_share": 0.5157800316504086,
+   "city_output_ppp": 77560568064.0,
+   "national_gdp_mer": 90462600000.0,
+   "output_ratio": 0.8573771709413615
+  },
+  {
+   "country": "PER",
+   "cities": 43,
+   "city_population": 19486086.26817,
+   "national_population": 34576665.0,
+   "population_share": 0.5635617624825876,
+   "city_output_ppp": 254046305984.0,
+   "national_gdp_mer": 334854659181.893,
+   "output_ratio": 0.7586763361891945
+  },
+  {
+   "country": "PHL",
+   "cities": 117,
+   "city_population": 51365823.13554996,
+   "national_population": 116786962.0,
+   "population_share": 0.43982497922627667,
+   "city_output_ppp": 514128616136.0,
+   "national_gdp_mer": 487086123720.417,
+   "output_ratio": 1.055518913593821
+  },
+  {
+   "country": "PNG",
+   "cities": 10,
+   "city_population": 1235732.34828,
+   "national_population": 10762817.0,
+   "population_share": 0.11481495488402339,
+   "city_output_ppp": 6732446672.0,
+   "national_gdp_mer": 32498658653.8415,
+   "output_ratio": 0.20716075527025457
+  },
+  {
+   "country": "POL",
+   "cities": 63,
+   "city_population": 11565493.725550001,
+   "national_population": 36435861.0,
+   "population_share": 0.31742062375169344,
+   "city_output_ppp": 524071885568.0,
+   "national_gdp_mer": 1035491784197.44,
+   "output_ratio": 0.506109168190246
+  },
+  {
+   "country": "PRI",
+   "cities": 3,
+   "city_population": 924723.6338199999,
+   "national_population": 3184835.0,
+   "population_share": 0.29035213247154085,
+   "city_output_ppp": 35893586944.0,
+   "national_gdp_mer": 129368484000.0,
+   "output_ratio": 0.27745232713711016
+  },
+  {
+   "country": "PRK",
+   "cities": 92,
+   "city_population": 14622442.004630003,
+   "national_population": 26571036.0,
+   "population_share": 0.5503150876251119,
+   "city_output_ppp": 31921493968.0,
+   "national_gdp_mer": null,
+   "output_ratio": null
+  },
+  {
+   "country": "PRT",
+   "cities": 9,
+   "city_population": 3884755.6420999994,
+   "national_population": 10804871.0,
+   "population_share": 0.3595374384479,
+   "city_output_ppp": 140472898048.0,
+   "national_gdp_mer": 346639825141.821,
+   "output_ratio": 0.4052416596694515
+  },
+  {
+   "country": "PRY",
+   "cities": 9,
+   "city_population": 2360826.9671,
+   "national_population": 7013078.0,
+   "population_share": 0.3366320704118791,
+   "city_output_ppp": 39519686336.0,
+   "national_gdp_mer": 49278227554.3339,
+   "output_ratio": 0.8019705313553701
+  },
+  {
+   "country": "PSE",
+   "cities": 14,
+   "city_population": 4119756.7308000005,
+   "national_population": 5413596.0,
+   "population_share": 0.7610018794900839,
+   "city_output_ppp": 39087432928.0,
+   "national_gdp_mer": 17167100000.0,
+   "output_ratio": 2.2768803658160084
+  },
+  {
+   "country": "PYF",
+   "cities": 1,
+   "city_population": 109747.1257,
+   "national_population": 282465.0,
+   "population_share": 0.3885335376064291,
+   "city_output_ppp": 3088005632.0,
+   "national_gdp_mer": 6323716355.05009,
+   "output_ratio": 0.48832133805842404
+  },
+  {
+   "country": "QAT",
+   "cities": 4,
+   "city_population": 2197630.6536000003,
+   "national_population": 2972215.0,
+   "population_share": 0.7393915492654469,
+   "city_output_ppp": 199908104704.0,
+   "national_gdp_mer": 215559615384.615,
+   "output_ratio": 0.9273912664360224
+  },
+  {
+   "country": "ROU",
+   "cities": 29,
+   "city_population": 6086123.58229,
+   "national_population": 19020271.0,
+   "population_share": 0.31998090785825295,
+   "city_output_ppp": 275233676288.0,
+   "national_gdp_mer": 428677977854.826,
+   "output_ratio": 0.6420522875126776
+  },
+  {
+   "country": "RUS",
+   "cities": 253,
+   "city_population": 67917859.06253998,
+   "national_population": 143513328.0,
+   "population_share": 0.4732512304539407,
+   "city_output_ppp": 2228330776384.0,
+   "national_gdp_mer": 2561310169358.74,
+   "output_ratio": 0.8699964584694925
+  },
+  {
+   "country": "RWA",
+   "cities": 5,
+   "city_population": 2227270.31833,
+   "national_population": 14569341.0,
+   "population_share": 0.15287378600926427,
+   "city_output_ppp": 11219424440.0,
+   "national_gdp_mer": 16372132990.2271,
+   "output_ratio": 0.6852756721862161
+  },
+  {
+   "country": "SAU",
+   "cities": 45,
+   "city_population": 25995103.409630004,
+   "national_population": 36973555.0,
+   "population_share": 0.7030728695044337,
+   "city_output_ppp": 1195262557312.0,
+   "national_gdp_mer": 1276942933333.33,
+   "output_ratio": 0.9360344351426013
+  },
+  {
+   "country": "SDN",
+   "cities": 80,
+   "city_population": 21569440.812480003,
+   "national_population": 51662147.0,
+   "population_share": 0.41750957064327976,
+   "city_output_ppp": 92411495728.0,
+   "national_gdp_mer": 60162634574.4689,
+   "output_ratio": 1.536028074262833
+  },
+  {
+   "country": "SEN",
+   "cities": 25,
+   "city_population": 8989274.546050001,
+   "national_population": 18931966.0,
+   "population_share": 0.4748199181241928,
+   "city_output_ppp": 30243787120.0,
+   "national_gdp_mer": 37006536238.3731,
+   "output_ratio": 0.8172552795859717
+  },
+  {
+   "country": "SGP",
+   "cities": 2,
+   "city_population": 6078066.7629,
+   "national_population": 6111175.0,
+   "population_share": 0.9945823451136648,
+   "city_output_ppp": 528343837696.0,
+   "national_gdp_mer": 603869516998.738,
+   "output_ratio": 0.8749304656441271
+  },
+  {
+   "country": "SLB",
+   "cities": 1,
+   "city_population": 137201.4211,
+   "national_population": 838645.0,
+   "population_share": 0.16359892576716012,
+   "city_output_ppp": 228060832.0,
+   "national_gdp_mer": 1749572442.95016,
+   "output_ratio": 0.13035232288835083
+  },
+  {
+   "country": "SLE",
+   "cities": 12,
+   "city_population": 3657083.9076799997,
+   "national_population": 8819794.0,
+   "population_share": 0.41464504813604486,
+   "city_output_ppp": 7624490612.0,
+   "national_gdp_mer": 7464157904.43509,
+   "output_ratio": 1.0214803477656391
+  },
+  {
+   "country": "SLV",
+   "cities": 12,
+   "city_population": 2748190.29933,
+   "national_population": 6365503.0,
+   "population_share": 0.43173183632621015,
+   "city_output_ppp": 25175374144.0,
+   "national_gdp_mer": 36708110000.0,
+   "output_ratio": 0.6858259426595377
+  },
+  {
+   "country": "SOM",
+   "cities": 39,
+   "city_population": 11892652.187150003,
+   "national_population": 19654739.0,
+   "population_share": 0.6050781029017991,
+   "city_output_ppp": 19966651788.0,
+   "national_gdp_mer": 12995200000.2658,
+   "output_ratio": 1.5364636009904893
+  },
+  {
+   "country": "SRB",
+   "cities": 13,
+   "city_population": 2473292.08605,
+   "national_population": 6549143.0,
+   "population_share": 0.37765125697362234,
+   "city_output_ppp": 63142177280.0,
+   "national_gdp_mer": 99953324472.9042,
+   "output_ratio": 0.631716629866742
+  },
+  {
+   "country": "SSD",
+   "cities": 17,
+   "city_population": 3710477.2449100004,
+   "national_population": 12188788.0,
+   "population_share": 0.3044172435282327,
+   "city_output_ppp": 1426722530.0,
+   "national_gdp_mer": 11997800760.2242,
+   "output_ratio": 0.11891533777839959
+  },
+  {
+   "country": "STP",
+   "cities": 1,
+   "city_population": 154878.0805,
+   "national_population": 240254.0,
+   "population_share": 0.6446430881483763,
+   "city_output_ppp": 356387136.0,
+   "national_gdp_mer": 981293586.906408,
+   "output_ratio": 0.36318094885704255
+  },
+  {
+   "country": "SUR",
+   "cities": 1,
+   "city_population": 253625.5111,
+   "national_population": 639850.0,
+   "population_share": 0.3963827633038994,
+   "city_output_ppp": 3013318144.0,
+   "national_gdp_mer": 4523657796.86421,
+   "output_ratio": 0.6661242470835936
+  },
+  {
+   "country": "SVK",
+   "cities": 7,
+   "city_population": 849439.94838,
+   "national_population": 5413813.0,
+   "population_share": 0.1569023437603035,
+   "city_output_ppp": 42699073920.0,
+   "national_gdp_mer": 154530066506.895,
+   "output_ratio": 0.2763156380191864
+  },
+  {
+   "country": "SVN",
+   "cities": 2,
+   "city_population": 333007.98203,
+   "national_population": 2130986.0,
+   "population_share": 0.15626943679123187,
+   "city_output_ppp": 13612186880.0,
+   "national_gdp_mer": 79648204979.3618,
+   "output_ratio": 0.17090387515358504
+  },
+  {
+   "country": "SWE",
+   "cities": 17,
+   "city_population": 3677987.5267299996,
+   "national_population": 10596620.0,
+   "population_share": 0.3470906314211512,
+   "city_output_ppp": 234744842112.0,
+   "national_gdp_mer": 668998664082.081,
+   "output_ratio": 0.3508898518266676
+  },
+  {
+   "country": "SWZ",
+   "cities": 1,
+   "city_population": 93405.68221,
+   "national_population": 1256174.0,
+   "population_share": 0.07435728028919561,
+   "city_output_ppp": 959948928.0,
+   "national_gdp_mer": 5160679612.81734,
+   "output_ratio": 0.18601211468656562
+  },
+  {
+   "country": "SYR",
+   "cities": 39,
+   "city_population": 12215595.713930003,
+   "national_population": 25620427.0,
+   "population_share": 0.4767912616729613,
+   "city_output_ppp": 38152491728.0,
+   "national_gdp_mer": 23737634644.3994,
+   "output_ratio": 1.6072575174208272
+  },
+  {
+   "country": "TCD",
+   "cities": 31,
+   "city_population": 5772192.376240001,
+   "national_population": 21003705.0,
+   "population_share": 0.2748178179154583,
+   "city_output_ppp": 9011639548.0,
+   "national_gdp_mer": 21472835225.4338,
+   "output_ratio": 0.4196762771842089
+  },
+  {
+   "country": "TGO",
+   "cities": 17,
+   "city_population": 4348466.2008,
+   "national_population": 8591626.0,
+   "population_share": 0.506128432592387,
+   "city_output_ppp": 10744680044.0,
+   "national_gdp_mer": 11889949067.4697,
+   "output_ratio": 0.903677550091186
+  },
+  {
+   "country": "THA",
+   "cities": 54,
+   "city_population": 26731066.187380005,
+   "national_population": 71619863.0,
+   "population_share": 0.3732353716926267,
+   "city_output_ppp": 676795352384.0,
+   "national_gdp_mer": 577009981112.015,
+   "output_ratio": 1.1729352602873149
+  },
+  {
+   "country": "TJK",
+   "cities": 22,
+   "city_population": 3357320.9991800003,
+   "national_population": 10786734.0,
+   "population_share": 0.31124536854065377,
+   "city_output_ppp": 16662975120.0,
+   "national_gdp_mer": 17660626562.4832,
+   "output_ratio": 0.9435098500637271
+  },
+  {
+   "country": "TKM",
+   "cities": 10,
+   "city_population": 2110136.59106,
+   "national_population": 7618847.0,
+   "population_share": 0.27696272035125524,
+   "city_output_ppp": 37472708672.0,
+   "national_gdp_mer": 49828621355.6516,
+   "output_ratio": 0.7520318173071392
+  },
+  {
+   "country": "TLS",
+   "cities": 1,
+   "city_population": 381794.1787,
+   "national_population": 1418517.0,
+   "population_share": 0.2691502313331458,
+   "city_output_ppp": 2594209792.0,
+   "national_gdp_mer": 1902180257.82737,
+   "output_ratio": 1.3638085987513358
+  },
+  {
+   "country": "TON",
+   "cities": 1,
+   "city_population": 51990.7662,
+   "national_population": 103742.0,
+   "population_share": 0.5011544620308072,
+   "city_output_ppp": 311349952.0,
+   "national_gdp_mer": 679218218.578017,
+   "output_ratio": 0.45839458289536067
+  },
+  {
+   "country": "TTO",
+   "cities": 3,
+   "city_population": 724414.0043,
+   "national_population": 1367764.0,
+   "population_share": 0.5296337703726667,
+   "city_output_ppp": 18140221696.0,
+   "national_gdp_mer": 25942749718.4685,
+   "output_ratio": 0.6992405158612033
+  },
+  {
+   "country": "TUN",
+   "cities": 24,
+   "city_population": 5924741.108499999,
+   "national_population": 12348573.0,
+   "population_share": 0.47979156040944965,
+   "city_output_ppp": 46098750704.0,
+   "national_gdp_mer": 57502836548.0878,
+   "output_ratio": 0.801677855760195
+  },
+  {
+   "country": "TUR",
+   "cities": 174,
+   "city_population": 55369145.711999975,
+   "national_population": 85878556.0,
+   "population_share": 0.6447377353666727,
+   "city_output_ppp": 1676289699136.0,
+   "national_gdp_mer": 1597293229287.0,
+   "output_ratio": 1.0494564607177748
+  },
+  {
+   "country": "TZA",
+   "cities": 45,
+   "city_population": 17885682.607960004,
+   "national_population": 70545865.0,
+   "population_share": 0.25353268555088243,
+   "city_output_ppp": 57600874908.0,
+   "national_gdp_mer": 90143496090.4411,
+   "output_ratio": 0.6389909134454799
+  },
+  {
+   "country": "UGA",
+   "cities": 25,
+   "city_population": 8476696.522819998,
+   "national_population": 51384894.0,
+   "population_share": 0.16496475642861105,
+   "city_output_ppp": 24810120200.0,
+   "national_gdp_mer": 61985829288.1496,
+   "output_ratio": 0.4002547111964376
+  },
+  {
+   "country": "UKR",
+   "cities": 75,
+   "city_population": 16796610.335829996,
+   "national_population": 38980376.0,
+   "population_share": 0.4308991359095663,
+   "city_output_ppp": 340022846424.0,
+   "national_gdp_mer": 214233312784.397,
+   "output_ratio": 1.5871614083015966
+  },
+  {
+   "country": "URY",
+   "cities": 8,
+   "city_population": 1852137.66159,
+   "national_population": 3384688.0,
+   "population_share": 0.5472107507663926,
+   "city_output_ppp": 37978789632.0,
+   "national_gdp_mer": 85347696277.6859,
+   "output_ratio": 0.4449890423337593
+  },
+  {
+   "country": "USA",
+   "cities": 344,
+   "city_population": 137024968.47949004,
+   "national_population": 341784857.0,
+   "population_share": 0.4009100042705814,
+   "city_output_ppp": 9543812694016.0,
+   "national_gdp_mer": 30769700000000.0,
+   "output_ratio": 0.31016918247548725
+  },
+  {
+   "country": "UZB",
+   "cities": 72,
+   "city_population": 15298838.579559999,
+   "national_population": 37053428.0,
+   "population_share": 0.41288591650845363,
+   "city_output_ppp": 130724158528.0,
+   "national_gdp_mer": 147038081129.405,
+   "output_ratio": 0.8890496769537718
+  },
+  {
+   "country": "VEN",
+   "cities": 70,
+   "city_population": 18739213.34370001,
+   "national_population": 28516896.0,
+   "population_share": 0.657126685306143,
+   "city_output_ppp": 102864245552.0,
+   "national_gdp_mer": 99661244155.6306,
+   "output_ratio": 1.0321388863194163
+  },
+  {
+   "country": "VNM",
+   "cities": 128,
+   "city_population": 40186000.32305997,
+   "national_population": 101598527.0,
+   "population_share": 0.3955372337539891,
+   "city_output_ppp": 528058587596.0,
+   "national_gdp_mer": 514697215165.065,
+   "output_ratio": 1.0259596750035844
+  },
+  {
+   "country": "VUT",
+   "cities": 1,
+   "city_population": 72613.04782,
+   "national_population": 335169.0,
+   "population_share": 0.21664607353305348,
+   "city_output_ppp": 186226080.0,
+   "national_gdp_mer": 1353658840.63993,
+   "output_ratio": 0.13757238855837806
+  },
+  {
+   "country": "WSM",
+   "cities": 1,
+   "city_population": 60041.65661,
+   "national_population": 219306.0,
+   "population_share": 0.27378027327113713,
+   "city_output_ppp": 356482048.0,
+   "national_gdp_mer": 1287936621.64619,
+   "output_ratio": 0.27678539612015896
+  },
+  {
+   "country": "XKX",
+   "cities": 6,
+   "city_population": 566524.85378,
+   "national_population": 1576876.0,
+   "population_share": 0.3592703889081957,
+   "city_output_ppp": 7352680800.0,
+   "national_gdp_mer": 12456403306.8191,
+   "output_ratio": 0.5902731807001519
+  },
+  {
+   "country": "YEM",
+   "cities": 58,
+   "city_population": 13747938.113240002,
+   "national_population": 41773878.0,
+   "population_share": 0.32910370718370946,
+   "city_output_ppp": 18193416522.0,
+   "national_gdp_mer": 21606160663.0318,
+   "output_ratio": 0.8420476365858459
+  },
+  {
+   "country": "ZAF",
+   "cities": 81,
+   "city_population": 32258408.998399988,
+   "national_population": 64747319.0,
+   "population_share": 0.4982199957715622,
+   "city_output_ppp": 482859028048.0,
+   "national_gdp_mer": 427184325997.307,
+   "output_ratio": 1.130329458883386
+  },
+  {
+   "country": "ZMB",
+   "cities": 30,
+   "city_population": 8376594.256330001,
+   "national_population": 21913874.0,
+   "population_share": 0.38225072647264474,
+   "city_output_ppp": 32287990240.0,
+   "national_gdp_mer": 28879806220.1264,
+   "output_ratio": 1.1180127038905971
+  },
+  {
+   "country": "ZWE",
+   "cities": 14,
+   "city_population": 3769189.68107,
+   "national_population": 16950795.0,
+   "population_share": 0.2223606433249886,
+   "city_output_ppp": 11698657232.0,
+   "national_gdp_mer": 51215643905.5886,
+   "output_ratio": 0.2284196065867182
+  }
+ ],
+ "note": "Eurostat cities/FUAs are excluded from national sums: they describe the same ground as an urban centre."
+}

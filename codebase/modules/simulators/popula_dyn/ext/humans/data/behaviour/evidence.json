@@ -1,0 +1,159 @@
+{
+ "version": "v1",
+ "scope": "Behavioural evidence used to justify H09 parameter choices. Directions are qualitative; no effect size is stored unless a source reports one, and nothing here is treated as a fitted estimate.",
+ "grading": {
+  "strong": "Replicated across cultures or laboratories, or a robust empirical regularity.",
+  "mixed": "Real but contested, small, or only partly replicated; use as a weak prior.",
+  "disputed": "Popular but unsupported for humans, or contradicted by later work; scenario only.",
+  "excluded": "Discredited; never used as a prior."
+ },
+ "parameters": [
+  "welfare.belonging",
+  "welfare.safety",
+  "welfare.health",
+  "welfare.purpose",
+  "welfare.autonomy",
+  "social.dunbar_cap",
+  "social.conformity",
+  "social.trust",
+  "decisions.cooperate",
+  "decisions.fairness",
+  "decisions.trade",
+  "decisions.move",
+  "decisions.reproduce",
+  "demography.fertility"
+ ],
+ "entries": [
+  {
+   "id": "harlow_attachment",
+   "claim": "Contact comfort and a stable caregiver matter for development; deprivation harms later social functioning.",
+   "informs": ["welfare.belonging", "welfare.health", "demography.fertility"],
+   "evidence_type": "experiment",
+   "effect": {"direction": "positive", "standardized_size": null, "measure": "qualitative", "note": "Animal experiments; human generalisation is directional only."},
+   "prior": "literature",
+   "replication_status": "strong",
+   "sources": [
+    {"citation": "Harlow, H. F. (1958). The nature of love. American Psychologist, 13(12), 673-685.", "year": 1958}
+   ],
+   "caveats": "Rhesus macaque experiments; unethical by modern standards; supports attachment needs, not a specific parameter value."
+  },
+  {
+   "id": "ultimatum_cross_cultural",
+   "claim": "Fairness and punishment responses vary across societies but rejections of very unequal offers are widespread.",
+   "informs": ["decisions.fairness", "decisions.cooperate"],
+   "evidence_type": "cross_cultural_experiment",
+   "effect": {"direction": "positive", "standardized_size": null, "measure": "offer rejection rates", "note": "Heterogeneous across 15 small-scale societies."},
+   "prior": "literature",
+   "replication_status": "strong",
+   "sources": [
+    {"citation": "Henrich, J., Boyd, R., Bowles, S., Camerer, C., Fehr, E., Gintis, H., & McElreath, R. (2001). In search of Homo economicus. American Economic Review, 91(2), 73-78.", "year": 2001}
+   ],
+   "caveats": "Stake sizes and anonymity differ from everyday life; use direction, not a coefficient."
+  },
+  {
+   "id": "public_goods_cross_cultural",
+   "claim": "Conditional cooperation and costly punishment appear across societies, with substantial variation.",
+   "informs": ["decisions.cooperate", "social.trust", "decisions.trade"],
+   "evidence_type": "cross_cultural_experiment",
+   "effect": {"direction": "positive", "standardized_size": null, "measure": "contribution and punishment", "note": "Differences track market integration and payoffs."},
+   "prior": "literature",
+   "replication_status": "strong",
+   "sources": [
+    {"citation": "Henrich, J., McElreath, R., Barr, A., Ensminger, J., Barrett, C., Bolyanatz, A., et al. (2006). Costly punishment across human societies. Science, 312(5781), 1767-1770.", "year": 2006}
+   ],
+   "caveats": "Lab games with artificial incentives; group size and anonymity matter."
+  },
+  {
+   "id": "ostrom_commons",
+   "claim": "Communities can govern shared resources sustainably with locally designed rules, monitoring and graduated sanctions.",
+   "informs": ["decisions.cooperate", "social.trust", "social.conformity"],
+   "evidence_type": "field_cases",
+   "effect": {"direction": "positive", "standardized_size": null, "measure": "case comparison", "note": "Design principles, not a single effect size."},
+   "prior": "literature",
+   "replication_status": "strong",
+   "sources": [
+    {"citation": "Ostrom, E. (1990). Governing the Commons: The Evolution of Institutions for Collective Action. Cambridge University Press.", "year": 1990}
+   ],
+   "caveats": "Selected successful and failed cases; does not imply commons always succeed."
+  },
+  {
+   "id": "dunbar_group_size",
+   "claim": "Primate group size correlates with relative neocortex size; the human estimate is around 150.",
+   "informs": ["social.dunbar_cap", "social.trust"],
+   "evidence_type": "comparative_analysis",
+   "effect": {"direction": "positive", "standardized_size": null, "measure": "group size vs neocortex ratio", "note": "The 150 figure is an extrapolation with wide uncertainty."},
+   "prior": "literature",
+   "replication_status": "strong",
+   "sources": [
+    {"citation": "Dunbar, R. I. M. (1992). Neocortex size as a constraint on group size in primates. Journal of Human Evolution, 22(6), 469-493.", "year": 1992}
+   ],
+   "caveats": "Human number is inferred, not measured; treat 150 as a soft cap, not a law."
+  },
+  {
+   "id": "asch_conformity",
+   "claim": "A substantial share of participants conform to an obviously wrong majority judgement on some trials.",
+   "informs": ["social.conformity", "decisions.cooperate"],
+   "evidence_type": "experiment",
+   "effect": {"direction": "positive", "standardized_size": null, "measure": "line-judgement error rate", "note": "Strong individual variation; many trials show independence."},
+   "prior": "literature",
+   "replication_status": "mixed",
+   "sources": [
+    {"citation": "Asch, S. E. (1951). Effects of group pressure upon the modification and distortion of judgments. In H. Guetzkow (Ed.), Groups, Leadership and Men (pp. 177-190). Carnegie Press.", "year": 1951}
+   ],
+   "caveats": "Lab setting with confederates; effect sizes vary by culture and task; use as a weak prior."
+  },
+  {
+   "id": "milgram_obedience",
+   "claim": "Many participants continue following an authority instruction that appears harmful, under laboratory conditions.",
+   "informs": ["social.conformity", "decisions.cooperate"],
+   "evidence_type": "experiment",
+   "effect": {"direction": "positive", "standardized_size": null, "measure": "maximum shock level", "note": "Replications find lower but non-zero obedience."},
+   "prior": "literature",
+   "replication_status": "mixed",
+   "sources": [
+    {"citation": "Milgram, S. (1963). Behavioral study of obedience. Journal of Abnormal and Social Psychology, 67(4), 371-378.", "year": 1963}
+   ],
+   "caveats": "Ethical concerns, demand characteristics, small sample; not a general theory of obedience."
+  },
+  {
+   "id": "calhoun_density",
+   "claim": "Extreme crowding in rodents produced abnormal social behaviour and reduced reproduction.",
+   "informs": ["demography.fertility", "welfare.safety"],
+   "evidence_type": "animal_experiment",
+   "effect": {"direction": "negative", "standardized_size": null, "measure": "rodent behaviour", "note": "Not established for humans at realistic densities."},
+   "prior": "literature",
+   "replication_status": "disputed",
+   "sources": [
+    {"citation": "Calhoun, J. B. (1962). Population density and social pathology. Scientific American, 206(2), 139-148.", "year": 1962}
+   ],
+   "caveats": "Rodent 'behavioural sink' under artificial confinement; human density effects are confounded with poverty and design. Used only as a labelled scenario."
+  },
+  {
+   "id": "demographic_transition",
+   "claim": "Fertility tends to fall with income, urbanisation, education and autonomy, after a lag.",
+   "informs": ["demography.fertility", "welfare.autonomy"],
+   "evidence_type": "empirical_regularity",
+   "effect": {"direction": "negative", "standardized_size": null, "measure": "cross-country fertility vs development", "note": "Timing and magnitude vary widely."},
+   "prior": "literature",
+   "replication_status": "strong",
+   "sources": [
+    {"citation": "Notestein, F. W. (1945). Population: The long view. In T. W. Schultz (Ed.), Food for the World (pp. 36-57). University of Chicago Press.", "year": 1945},
+    {"citation": "Lee, R. (2003). The demographic transition: Three centuries of fundamental change. Journal of Economic Perspectives, 17(4), 167-190.", "year": 2003}
+   ],
+   "caveats": "A regularity, not a mechanism; causal drivers remain contested."
+  }
+ ],
+ "excluded": [
+  {
+   "id": "stanford_prison",
+   "claim": "Guards and prisoners rapidly adopted abusive roles in a simulated prison.",
+   "reason": "Discredited: demand characteristics, coaching and selective reporting; later analyses and participant accounts do not support the original narrative.",
+   "sources": [
+    {"citation": "Haney, C., Banks, W. C., & Zimbardo, P. G. (1973). Interpersonal dynamics in a simulated prison. International Journal of Criminology and Penology, 1, 69-97.", "year": 1973},
+    {"citation": "Le Texier, T. (2019). Debunking the Stanford Prison Experiment. American Psychologist, 74(7), 823-839.", "year": 2019},
+    {"citation": "Carnahan, T., & McFarland, S. (2007). Revisiting the Stanford Prison Experiment. Personality and Social Psychology Bulletin, 33(5), 603-614.", "year": 2007}
+   ],
+   "caveats": "Never used as a prior in this package."
+  }
+ ]
+}

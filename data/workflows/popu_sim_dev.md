@@ -9,8 +9,8 @@ detect contradictions, run simulations, and auto-register findings.
 Entry point. Initialize context for popu_sim topic.
 
 ```bash
-conda run -n myenv python scripts/topic_ops.py topics --json
-conda run -n myenv python scripts/topic_ops.py list --topic popu_sim --json
+conda run -n myenv python scripts/kernel/topic_ops.py topics --json
+conda run -n myenv python scripts/kernel/topic_ops.py list --topic popu_sim --json
 ls data/units/simulations/popula_dyn/  # legacy codebase/units/simulations fallback
 ```
 
@@ -25,7 +25,7 @@ from kernel.retrieval.retrieval_engine import retrieval_engine
 print(retrieval_engine.search_semantic_memory('population', simulator='popula_dyn', include_historical=False))
 "
 # or via CLI (includes only ACTIVE for that sim):
-conda run -n myenv python scripts/topic_ops.py list --topic popu_sim --json | python3 -m json.tool
+conda run -n myenv python scripts/kernel/topic_ops.py list --topic popu_sim --json | python3 -m json.tool
 ```
 
 Key questions (filtered `simulator=popula_dyn`, `HISTORICAL` hidden):
@@ -50,7 +50,7 @@ If `diff -- simulators/popula_dyn` empty, no new version — no sprawl.
 Find untested parameter ranges to identify promising next experiments.
 
 ```bash
-conda run -n myenv python scripts/find_untested_parameters.py --topic popu_sim --suggest
+conda run -n myenv python scripts/sim/discovery/find_untested_parameters.py --topic popu_sim --suggest
 ```
 
 This outputs:
@@ -86,7 +86,7 @@ Justification: birth_rate 0.06 worked (IMPROVED); 0.05 is between 0.04(failed) a
 Dry-run node creation to detect contradictions before committing.
 
 ```bash
-conda run -n myenv python scripts/topic_ops.py add-node --dry-run --json --topic popu_sim \
+conda run -n myenv python scripts/kernel/topic_ops.py add-node --dry-run --json --topic popu_sim \
   --name "run_policy_birth05 Policy: birth_rate 0.04->0.05" \
   --premise "Verdict: POLICY_CANDIDATE..."
 ```
@@ -103,7 +103,7 @@ Policy contradicts an existing claim. Options:
 
 ```bash
 # Check what contradicted
-conda run -n myenv python scripts/topic_ops.py check --topic popu_sim \
+conda run -n myenv python scripts/kernel/topic_ops.py check --topic popu_sim \
   --claims "run_policy_birth05 Policy: birth_rate 0.04->0.05,run_policy_birth06 Findings" --json
 ```
 
@@ -113,12 +113,12 @@ Mark policy as agreed (required for contradiction edge detection).
 
 ```bash
 # Add policy node
-conda run -n myenv python scripts/topic_ops.py add-node --topic popu_sim \
+conda run -n myenv python scripts/kernel/topic_ops.py add-node --topic popu_sim \
   --name "run_policy_birth05 Policy: birth_rate 0.04->0.05" \
   --premise "Verdict: POLICY_CANDIDATE..." --json
 
 # Set stance to agree
-conda run -n myenv python scripts/topic_ops.py set-stance --topic popu_sim \
+conda run -n myenv python scripts/kernel/topic_ops.py set-stance --topic popu_sim \
   --name "run_policy_birth05 Policy: birth_rate 0.04->0.05" --stance agree --json
 ```
 
@@ -186,7 +186,7 @@ from kernel.hypothesis.contradiction_gate import check_topic_contradiction
 print(check_topic_contradiction('popu_sim', 'run_policy_birth05 Findings', 'Status: IMPROVED...', {'observation':{'simulator':'popula_dyn','version_id':'popula_dyn@1a7d783'}}))
 "
 # If contradiction found, add edge:
-conda run -n myenv python scripts/topic_ops.py add-edge --topic popu_sim \
+conda run -n myenv python scripts/kernel/topic_ops.py add-edge --topic popu_sim \
   --source "run_policy_birth05 Findings" --target "run_policy_birth06 Findings" \
   --relation contradicts --json
 # Cross-sim (popu vs eco) never contradicts — strict isolation
@@ -216,7 +216,7 @@ echo "iteration $i / MAX"
 Terminal. Verify final state.
 
 ```bash
-conda run -n myenv python scripts/topic_ops.py doctor --json
-conda run -n myenv python scripts/topic_ops.py list --topic popu_sim --json
+conda run -n myenv python scripts/kernel/topic_ops.py doctor --json
+conda run -n myenv python scripts/kernel/topic_ops.py list --topic popu_sim --json
 ls -R data/units/simulations/
 ```

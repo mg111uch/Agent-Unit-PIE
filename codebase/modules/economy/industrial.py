@@ -1,7 +1,7 @@
 """Phase 7 industrial graph lite: supplier/capability queries over Units.
 
 No new tables: capabilities indexed in-memory from the units table.
-Pure reads + in-memory BFS; never writes. SQLite/market.db only.
+Pure reads + in-memory BFS; never writes. SQLite/`data/economy.db` only.
 """
 from __future__ import annotations
 import json

@@ -1,0 +1,245 @@
+{
+ "events": [
+  {
+   "at": "2026-11-11T10:19:18.889794+00:00",
+   "event": "register",
+   "model_id": "firms_per_1000",
+   "status": "candidate",
+   "version": "v1"
+  },
+  {
+   "at": "2026-11-12T07:29:43.208924+00:00",
+   "event": "register",
+   "model_id": "population_trend",
+   "status": "candidate",
+   "version": "v1"
+  },
+  {
+   "at": "2026-11-12T07:29:43.209320+00:00",
+   "event": "status",
+   "from": "candidate",
+   "model_id": "population_trend",
+   "reason": "H12 independent 2011 test",
+   "to": "validated",
+   "version": "v1"
+  },
+  {
+   "at": "2026-11-12T07:29:43.209692+00:00",
+   "event": "status",
+   "from": "validated",
+   "model_id": "population_trend",
+   "reason": "H12: additive trend beats constant growth on 2011",
+   "to": "promoted",
+   "version": "v1"
+  },
+  {
+   "at": "2026-11-12T07:29:43.210013+00:00",
+   "event": "promote",
+   "model_id": "population_trend",
+   "reason": "H12: additive trend beats constant growth on 2011",
+   "version": "v1"
+  }
+ ],
+ "models": {
+  "firms_per_1000": {
+   "current": null,
+   "latest": "v1",
+   "promotions": [],
+   "versions": {
+    "v1": {
+     "assumptions": [
+      "cross-sectional association only; no time ordering or natural experiment",
+      "target is derived as industrial_units / population * 1000",
+      "state-scope income is matched through the city's UA/state alias",
+      "tier effects are fitting aids, not causal controls"
+     ],
+     "content_hash": "764e4c9fbce315ce2cc9682baf8a4a5b8b00a7152aa42945ef4e8175919466bd",
+     "created_at": "2026-11-11T10:19:18.889706+00:00",
+     "experiment_log_ids": [],
+     "limitations": [
+      "only 2 cities have city-scope industrial_units",
+      "leave-one-city-out is refused below 4 cities",
+      "candidate is not promoted"
+     ],
+     "model_id": "firms_per_1000",
+     "parameters": {
+      "b0": 10.5934644213,
+      "b1": -2.02e-07,
+      "b2": -5.7e-09
+     },
+     "prediction_error": {
+      "holdout_mae": null,
+      "in_sample_mae": 0.0,
+      "in_sample_mape": 0.0,
+      "kind": "in_sample"
+     },
+     "provenance": {
+      "cities": [
+       "city_delhi",
+       "city_kanpur"
+      ],
+      "manifest_version": "v0.1.0",
+      "rows_used": 2,
+      "source_rows": [
+       "city_delhi:2020",
+       "city_kanpur:2022"
+      ]
+     },
+     "specification": {
+      "code_path": "codebase/modules/model_discovery/generated/firms_per_1000_v1.py",
+      "equations": "y = 10.5935 + -2.02e-07*population + -5.7e-09*nsdp_per_capita"
+     },
+     "status": "candidate",
+     "status_history": [
+      {
+       "at": "2026-11-11T10:19:18.889706+00:00",
+       "experiment_log_ids": [],
+       "from": null,
+       "reason": "registered",
+       "to": "candidate"
+      }
+     ],
+     "train_set": {
+      "cities": [
+       "city_delhi",
+       "city_kanpur"
+      ],
+      "rows": 2
+     },
+     "uncertainty": {
+      "loco": {
+       "form": "linear",
+       "mae": null,
+       "mape": null,
+       "n_cities": 2,
+       "reason": "only 2 cities with usable data; LOCO needs at least 4",
+       "status": "refused"
+      },
+      "method": "ridge with tier effects",
+      "noise": {
+       "form": "linear",
+       "mae_mean": 0.165556,
+       "mae_std": 0.147702,
+       "noise": 0.05,
+       "repeats": 5,
+       "status": "ok"
+      }
+     },
+     "validation_set": {
+      "loco": {
+       "form": "linear",
+       "mae": null,
+       "mape": null,
+       "n_cities": 2,
+       "reason": "only 2 cities with usable data; LOCO needs at least 4",
+       "status": "refused"
+      },
+      "selected_by": "bic_exploratory",
+      "status": "exploratory_insufficient_cities"
+     },
+     "version": "v1"
+    }
+   }
+  },
+  "population_trend": {
+   "current": "v1",
+   "latest": "v1",
+   "promotions": [
+    {
+     "at": "2026-11-12T07:29:43.210008+00:00",
+     "reason": "H12: additive trend beats constant growth on 2011",
+     "version": "v1"
+    }
+   ],
+   "versions": {
+    "v1": {
+     "assumptions": [
+      "constant additive population trend fitted to census years only",
+      "2011 is held out; 2012+ official projections are not used for fitting",
+      "a time trend is descriptive, not a causal mechanism"
+     ],
+     "content_hash": "5835e9418918c2a84c7be50cdf6868ca72f3d2330200f1198993981f74f2ec56",
+     "created_at": "2026-11-12T07:29:43.208860+00:00",
+     "experiment_log_ids": [],
+     "limitations": [
+      "three training points before the independent year",
+      "one independent year; this is a weak but honest holdout",
+      "does not explain why growth slowed"
+     ],
+     "model_id": "population_trend",
+     "parameters": {
+      "b0": -745967047.7208724,
+      "b1": 379607.0149276104
+     },
+     "prediction_error": {
+      "holdout_mae": 634718.298552,
+      "holdout_mape": 0.037808,
+      "kind": "rolling_origin"
+     },
+     "provenance": {
+      "cities": [
+       "delhi_ua"
+      ],
+      "manifest_version": "v0.1.0",
+      "rows_used": 3,
+      "source_rows": [
+       "delhi_ua:1981",
+       "delhi_ua:1991",
+       "delhi_ua:2001"
+      ]
+     },
+     "specification": {
+      "code_path": "codebase/modules/model_discovery/generated/population_trend_v1.py",
+      "equations": "y = -7.45967e+08 + 379607*year"
+     },
+     "status": "promoted",
+     "status_history": [
+      {
+       "at": "2026-11-12T07:29:43.208860+00:00",
+       "experiment_log_ids": [],
+       "from": null,
+       "reason": "registered",
+       "to": "candidate"
+      },
+      {
+       "at": "2026-11-12T07:29:43.209312+00:00",
+       "experiment_log_ids": [],
+       "from": "candidate",
+       "reason": "H12 independent 2011 test",
+       "to": "validated"
+      },
+      {
+       "at": "2026-11-12T07:29:43.209685+00:00",
+       "experiment_log_ids": [],
+       "from": "validated",
+       "reason": "H12: additive trend beats constant growth on 2011",
+       "to": "promoted"
+      }
+     ],
+     "train_set": {
+      "cities": [
+       "delhi_ua"
+      ],
+      "rows": 3
+     },
+     "uncertainty": {
+      "incumbent_error": {
+       "mae": 7459570.249434,
+       "mape": 0.444341,
+       "n": 1,
+       "rmse": 7459570.249434
+      },
+      "method": "OLS trend refit before the independent year"
+     },
+     "validation_set": {
+      "loco": null,
+      "selected_by": "independent_mape",
+      "status": "rolling_origin"
+     },
+     "version": "v1"
+    }
+   }
+  }
+ },
+ "version": "model-registry/v1"
+}

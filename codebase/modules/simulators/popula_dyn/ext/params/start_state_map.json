@@ -1,0 +1,127 @@
+{
+ "version": "h17-v1",
+ "note": "Vault field -> engine start variable. min_tier is the lowest truth tier allowed; observed/derived only. Transforms are declared here, not in code. reference values are model-city scales, not observations.",
+ "fields": {
+  "population": {
+   "variable": "population",
+   "transform": "identity",
+   "unit": "people",
+   "min_tier": "derived",
+   "used_by": "TransformationModel population and capital scale"
+  },
+  "area_km2": {
+   "variable": "population.area_km2",
+   "transform": "identity",
+   "unit": "km2",
+   "min_tier": "derived",
+   "used_by": "density, land pressure, health"
+  },
+  "capital_stock_proxy": {
+   "variable": "transformation.start_multipliers.capital",
+   "transform": "ratio_to_model",
+   "model_value": 100.0,
+   "unit": "index multiplier",
+   "min_tier": "derived",
+   "used_by": "all legacy capital types"
+  },
+  "usable_land": {
+   "variable": "transformation.start_multipliers.land",
+   "transform": "ratio_to_model",
+   "model_value": 100.0,
+   "unit": "index multiplier",
+   "min_tier": "derived",
+   "used_by": "land stock"
+  },
+  "gdp_nsdp": {
+   "variable": "transformation.start_multipliers.demand",
+   "transform": "ratio_to_model",
+   "model_value": 1000000.0,
+   "unit": "index multiplier",
+   "min_tier": "derived",
+   "used_by": "demand stock baseline"
+  },
+  "industrial_units": {
+   "variable": "transformation.start_multipliers.industrial",
+   "transform": "per_capita_ratio",
+   "reference": 20000.0,
+   "reference_population": 1000000.0,
+   "unit": "index multiplier",
+   "min_tier": "derived",
+   "used_by": "industrial legacy capital"
+  },
+  "road_km": {
+   "variable": "transformation.start_multipliers.transport",
+   "transform": "per_capita_ratio",
+   "reference": 300.0,
+   "reference_population": 1000000.0,
+   "unit": "index multiplier",
+   "min_tier": "derived",
+   "used_by": "transport legacy capital"
+  },
+  "municipal_budget_cr": {
+   "variable": "params.credit_base",
+   "transform": "per_capita_ratio",
+   "reference": 200.0,
+   "reference_population": 1000000.0,
+   "unit": "index",
+   "min_tier": "derived",
+   "used_by": "finance credit line"
+  },
+  "workforce_participation_rate": {
+   "variable": "params.labor_participation",
+   "transform": "percent_to_share",
+   "unit": "share",
+   "min_tier": "derived",
+   "used_by": "labor index and dependency ratio"
+  },
+  "savings_rate": {
+   "variable": "params.savings_rate",
+   "transform": "identity",
+   "unit": "share",
+   "min_tier": "derived",
+   "used_by": "demand closure and transition finance"
+  },
+  "births": {
+   "variable": "params.birth_rate",
+   "transform": "count_per_year_over_population",
+   "unit": "rate/yr",
+   "min_tier": "derived",
+   "used_by": "population step"
+  },
+  "deaths": {
+   "variable": "params.death_rate",
+   "transform": "count_per_year_over_population",
+   "unit": "rate/yr",
+   "min_tier": "derived",
+   "used_by": "population step"
+  },
+  "material_intensity": {
+   "variable": "params.need_materials",
+   "transform": "identity",
+   "unit": "materials/output",
+   "min_tier": "derived",
+   "used_by": "materials constraint"
+  },
+  "energy_reliability": {
+   "variable": "params.energy_service_rate",
+   "transform": "identity",
+   "unit": "fraction",
+   "min_tier": "derived",
+   "used_by": "energy supply"
+  },
+  "fertility_rate": {
+   "variable": "params.replacement_fertility",
+   "transform": "identity",
+   "unit": "births/woman",
+   "min_tier": "derived",
+   "used_by": "sustainability detector"
+  },
+  "migration": {
+   "variable": "unmapped.net_migration_rate",
+   "transform": "count_per_year_over_population",
+   "unit": "rate/yr",
+   "min_tier": "derived",
+   "used_by": "not applied: the aggregate engine has no migration mechanism (H17 out of scope)"
+  }
+ }
+}

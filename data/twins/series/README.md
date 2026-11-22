@@ -1,6 +1,6 @@
 # Twin series (TWN-01)
 
-One file per city: `<city>.json`, consumed by `scripts/twin_coverage.py`.
+One file per city: `<city>.json`, consumed by `scripts/sim/twins/twin_coverage.py`.
 
 ```json
 {"city_id": "city_kanpur",

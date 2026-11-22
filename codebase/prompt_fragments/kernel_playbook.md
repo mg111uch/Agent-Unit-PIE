@@ -7,7 +7,7 @@ The kernel provides persistent memory across sessions. Use it to recall past wor
 - Do not spam memory every step. Only store information at or above a moderate importance threshold (0.5+).
 - If the kernel is unavailable, proceed normally — do not claim memory operations succeeded when they did not.
 - **Kernel owns cognition; modules orchestrate** — argu_god (and any future module) calls into kernel; it does not reimplement.
-- **Topic graphs live in kernel memory** — all topic node/edge writes go through `argu_god/engine/topic_store.py` (SQLite, canonical); `data/topics/*/graph.json` is a regenerated view, never hand-edit or read it as truth. Mutate via `scripts/topic_ops.py`, query via its `list` subcommand (see `system_devpt_reports/kernel/usage.md`).
+- **Topic graphs live in kernel memory** — all topic node/edge writes go through `argu_god/engine/topic_store.py` (SQLite, canonical); `data/topics/*/graph.json` is a regenerated view, never hand-edit or read it as truth. Mutate via `scripts/kernel/topic_ops.py`, query via its `list` subcommand (see `system_devpt_reports/kernel/usage.md`).
 - **Contradiction detection is kernel-side** — adding a `contradicts` edge between two nodes whose stance is `"agree"` in belief_state raises a `contradiction_detected` signal automatically (CLI output flags it; debate responses include it). Do not duplicate this logic elsewhere.
 - **Don't build empty kernel files ahead of a real consumer** — Tier 5 stubs stay empty until a second module genuinely needs them.
 
@@ -24,5 +24,5 @@ For simulation development topics (e.g., `popu_sim`):
   Interpretation: {why it happened}
   ```
 - Use `SimulationConnector.generate_structured_premise()` to auto-generate
-- **Gap analysis**: Run `scripts/find_untested_parameters.py --topic <name> --suggest` before proposing new policies
+- **Gap analysis**: Run `scripts/sim/discovery/find_untested_parameters.py --topic <name> --suggest` before proposing new policies
 - **Self-sustaining loop**: See `data/workflows/popu_sim_dev.json` for the simulation development workflow

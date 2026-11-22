@@ -1,0 +1,119 @@
+{
+ "version": "h24-v1",
+ "generated_at": "2026-11-20T08:32:37.069787+00:00",
+ "runtime_seconds": 9.5,
+ "fetched": [
+  {
+   "source_id": "ghsl_ucdb_general",
+   "status": "ok",
+   "sha256": "bc879d823205",
+   "bytes": null
+  },
+  {
+   "source_id": "ghsl_ucdb_built",
+   "status": "ok",
+   "sha256": "df8844961b66",
+   "bytes": null
+  },
+  {
+   "source_id": "ghsl_ucdb_infrastructure",
+   "status": "ok",
+   "sha256": "c4424aff23a4",
+   "bytes": null
+  },
+  {
+   "source_id": "ghsl_ucdb_socioeconomic",
+   "status": "ok",
+   "sha256": "09fafad4ea50",
+   "bytes": null
+  },
+  {
+   "source_id": "eurostat_urb_cities",
+   "status": "ok",
+   "sha256": "c3d60c9c6fac",
+   "bytes": null
+  },
+  {
+   "source_id": "eurostat_urb_fua",
+   "status": "ok",
+   "sha256": "236d42f517bc",
+   "bytes": null
+  }
+ ],
+ "blocked": [
+  {
+   "source_id": "un_wup_2018",
+   "url": "https://population.un.org/wup/Download/",
+   "reason": "every WUP 2018 city-table URL tried returns 404 from this host; GHSL already supplies city population, so no WUP row is typed from memory"
+  },
+  {
+   "source_id": "oecd_metro_areas",
+   "url": "https://www.oecd.org/en/data/datasets/oecd-metropolitan-areas-database.html",
+   "reason": "oecd.org answers 403 from this host and the OECD SDMX API has no metropolitan dataflow; listed blocked rather than retried"
+  }
+ ],
+ "raw": {
+  "ghsl_ucdb_general": {
+   "bytes": 6902089,
+   "sha256": "bc879d82320504f89df2041b7936221c8239cd808abe93980493aed062b4f3d6",
+   "retrieved": "2026-11-19"
+  },
+  "ghsl_ucdb_built": {
+   "bytes": 80490852,
+   "sha256": "df8844961b663104e8e51ee656eafebed5336e5a946d92f6d7f31d4be75a9032",
+   "retrieved": "2026-11-19"
+  },
+  "ghsl_ucdb_infrastructure": {
+   "bytes": 8539674,
+   "sha256": "c4424aff23a443ec6136f29985df7dcd4abdf2b712607c35204f1273f9682cca",
+   "retrieved": "2026-11-19"
+  },
+  "ghsl_ucdb_socioeconomic": {
+   "bytes": 32700516,
+   "sha256": "09fafad4ea502235ad161b9d49b916f8a8f0afc1f0e8613354cddab0a4c75670",
+   "retrieved": "2026-11-19"
+  },
+  "eurostat_urb_cities": {
+   "bytes": 593592,
+   "sha256": "c3d60c9c6fac75be782a3e2ed1e2364146cd6b34031fd393ba78606c52a75ed4",
+   "retrieved": "2026-11-19"
+  },
+  "eurostat_urb_fua": {
+   "bytes": 542840,
+   "sha256": "236d42f517bcfc501279007ae13a88c89fd4830a72943dbc04b9280678134e21",
+   "retrieved": "2026-11-19"
+  }
+ },
+ "raw_bytes": 129769563,
+ "compression": {
+  "policy": "raw zips are stored once; theme CSVs are streamed out of the zip and never extracted under data/vault/raw",
+  "duplicate_files": 0,
+  "dedupe": "the four GHSL themes share ID_UC_G0 and the general/built themes repeat name and country columns; the parser keys on ID_UC_G0 and the city table stores one merged row per urban centre, so no column is kept twice"
+ },
+ "counts": {
+  "cities": 12640,
+  "with_country": 12608,
+  "with_population": 12640,
+  "with_area": 11422,
+  "with_density": 11422,
+  "with_built_up": 11422,
+  "with_road": 11410,
+  "with_output": 11422,
+  "observed_output": 0,
+  "derived_output": 11422,
+  "by_boundary": {
+   "administrative": 673,
+   "functional_urban_area": 545,
+   "urban_centre": 11422
+  },
+  "by_tier": {
+   "none": 1198,
+   "tier_1": 1721,
+   "tier_2": 4781,
+   "tier_3": 4940
+  }
+ },
+ "tier_version": "tier-rule-v1",
+ "missing_policy": "a value with no manifest source is NULL, never zero",
+ "next": "conda run -n myenv python scripts/sim/engine/run_gates.py"
+}

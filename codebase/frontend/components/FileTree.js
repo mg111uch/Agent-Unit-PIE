@@ -10,6 +10,7 @@ AgentComponents.FileTree = {
     const error = Vue.ref(null)
     const listRef = Vue.ref(null)
     const allFiles = Vue.ref(null)
+    const selectedDir = Vue.ref('')
 
     const keyOf = (pid, path) => (pid || '') + '|' + (path || '')
     const activePid = Vue.computed(() => (projects.value.find(p => p.active) || {}).id || '')
@@ -20,6 +21,7 @@ AgentComponents.FileTree = {
         const res = await fetch('/api/projects')
         const data = await res.json()
         projects.value = data.projects || []
+        store.activeProjectId = (projects.value.find(p => p.active) || {}).id || ''
       } catch (_) {}
     }
 
@@ -40,6 +42,7 @@ AgentComponents.FileTree = {
         if (!res.ok) throw new Error(data.detail || 'Switch failed')
         store.resetEditor()
         projects.value = projects.value.map(p => ({ ...p, active: p.id === pid }))
+        store.activeProjectId = pid
         error.value = null
         return true
       } catch (e) {
@@ -101,9 +104,22 @@ AgentComponents.FileTree = {
       if (await ensureActive(pid)) store.openFile(path)
     }
 
+    const parentOf = (path) => (path || '').includes('/')
+      ? path.slice(0, path.lastIndexOf('/'))
+      : ''
+
     async function click(row) {
+      selectedDir.value = row.type === 'dir' ? row.path : parentOf(row.path)
       if (row.type === 'dir') await toggle(row)
       else await open(row.pid, row.path)
+    }
+
+    function selectable(row) {
+      return store.fileSelectMode && row.type === 'file' && !store.isDbPath(row.path)
+    }
+
+    function toggleSelect(row) {
+      if (selectable(row)) store.toggleFileSelected(row.pid, row.path)
     }
 
     function isActive(path, pid) {
@@ -183,13 +199,29 @@ AgentComponents.FileTree = {
       } catch (e) { error.value = String(e.message || e) }
     }
 
-    async function addProject() {
-      const path = window.prompt('Project folder (absolute path):', '/home/')
-      if (!path || !path.trim()) return
+    async function newFolder() {
+      const base = selectedDir.value || ''
+      const name = window.prompt(base ? `New folder inside ${base}:` : 'New folder in workspace root:')
+      if (!name || !name.trim()) return
+      const clean = name.trim().replace(/^\/+|\/+$/g, '')
+      if (!clean) return
+      const path = base ? base + '/' + clean : clean
       try {
-        await postJson('/api/projects', { path: path.trim() })
+        const data = await postJson('/api/files/mkdir', { path })
         error.value = null
-        await loadProjects()
+        const pid = activePid.value
+        if (pid) {
+          expanded[keyOf(pid, '')] = true
+          const parts = data.path.split('/')
+          parts.pop()
+          let prefix = ''
+          for (const part of parts) {
+            prefix = prefix ? prefix + '/' + part : part
+            expanded[keyOf(pid, prefix)] = true
+          }
+        }
+        await refresh()
+        selectedDir.value = data.path
       } catch (e) { error.value = String(e.message || e) }
     }
 
@@ -229,7 +261,8 @@ AgentComponents.FileTree = {
 
     async function remove(row) {
       if (!(await ensureActive(row.pid))) return
-      if (!window.confirm(`Delete ${row.path}?`)) return
+      const kind = row.type === 'dir' ? 'folder' : 'file'
+      if (!window.confirm(`Move ${kind} ${row.path} to trash?`)) return
       try {
         await postJson('/api/files/delete', { path: row.path })
         store.discardPath(row.path)
@@ -344,6 +377,7 @@ AgentComponents.FileTree = {
     Vue.watch(filter, (v) => { if (v.trim()) ensureAllFiles() })
     Vue.watch(() => store.treeVersion, () => { allFiles.value = null })
     Vue.watch(() => store.treeVersion, refresh)
+    Vue.watch(() => store.projectsVersion, loadProjects)
     Vue.onMounted(async () => {
       await loadProjects()
       await refresh()
@@ -351,8 +385,8 @@ AgentComponents.FileTree = {
 
     return {
       store, listRef, projects, roots, visibleRows, expanded, filter, error, click, isActive,
-      refresh, newFile, addProject, removeProject, menu, openMenu, menuRename, menuDelete, menuSetActive,
-      menuRemoveProject, menuCopyPath, menuReveal, keyOf,
+      refresh, newFile, newFolder, removeProject, menu, openMenu, menuRename, menuDelete, menuSetActive,
+      menuRemoveProject, menuCopyPath, menuReveal, keyOf, activePid, selectable, toggleSelect, selectedDir,
     }
   }
 }

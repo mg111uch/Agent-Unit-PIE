@@ -1,0 +1,56 @@
+{
+ "environment": {
+  "numpy": "2.4.6",
+  "platform": "Linux-7.0.0-30-generic-x86_64-with-glibc2.43",
+  "processor": "unknown",
+  "python": "3.11.17"
+ },
+ "params": {
+  "iterations": 3,
+  "max_degree": 8,
+  "seed": 0,
+  "sizes": [
+   10000,
+   100000
+  ],
+  "step": "decisions.propensities + social.diffuse"
+ },
+ "results": [
+  {
+   "agents": 10000,
+   "build_seconds": 0.023267,
+   "iterations": 3,
+   "mean_degree": 8.0,
+   "seconds_per_step": 0.00268,
+   "state_mb": 3.7,
+   "steps_per_sec": 373.171,
+   "traits": [
+    "risk_tolerance",
+    "time_preference",
+    "trust",
+    "cooperativeness",
+    "conformity",
+    "effort",
+    "fairness_sensitivity"
+   ]
+  },
+  {
+   "agents": 100000,
+   "build_seconds": 0.287531,
+   "iterations": 3,
+   "mean_degree": 8.0,
+   "seconds_per_step": 0.032863,
+   "state_mb": 37.0,
+   "steps_per_sec": 30.43,
+   "traits": [
+    "risk_tolerance",
+    "time_preference",
+    "trust",
+    "cooperativeness",
+    "conformity",
+    "effort",
+    "fairness_sensitivity"
+   ]
+  }
+ ]
+}

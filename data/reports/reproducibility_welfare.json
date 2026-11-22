@@ -1,0 +1,309 @@
+{
+ "passed": true,
+ "regrade": {
+  "claim_strength": [
+   "MECHANISTIC_SCENARIO"
+  ],
+  "claims": [
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "final_multiple": 169.8882,
+     "horizon": 50,
+     "policy": "balanced"
+    },
+    "mechanistic_scenario": true,
+    "statement": "delhi reaches 169.9x output after 50 years under the balanced policy."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "final_population": 23606028.280810583,
+     "peak_population": 23606028.280810583,
+     "sustainable": true
+    },
+    "mechanistic_scenario": true,
+    "statement": "Population is sustained relative to its peak at year 50."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "dual_pass_1000x": false,
+     "dual_pass_100x": true
+    },
+    "mechanistic_scenario": true,
+    "statement": "Dual-pass 100x is reached; 1000x is not reached."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "final_adoption": 0.9992,
+     "final_unemployment_rate": 0.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Final futuristic adoption is 99.9% of quality-weighted capital."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.6798,
+     "dimension": "material",
+     "end": 1.0,
+     "max": 1.0,
+     "mean": 0.836,
+     "min": 0.3109,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 0.3202
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension material improves from 0.320 to 1.000."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.0,
+     "dimension": "health",
+     "end": 0.6,
+     "max": 0.6,
+     "mean": 0.6,
+     "min": 0.6,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 0.6
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension health is flat from 0.600 to 0.600."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.0,
+     "dimension": "safety",
+     "end": 1.0,
+     "max": 1.0,
+     "mean": 0.9978,
+     "min": 0.9115,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 1.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension safety is flat from 1.000 to 1.000."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": -0.0009,
+     "dimension": "belonging",
+     "end": 0.9991,
+     "max": 1.0,
+     "mean": 0.9931,
+     "min": 0.9284,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 1.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension belonging worsens from 1.000 to 0.999."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.6495,
+     "dimension": "autonomy",
+     "end": 0.9995,
+     "max": 0.9995,
+     "mean": 0.9118,
+     "min": 0.35,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 0.35
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension autonomy improves from 0.350 to 1.000."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.0,
+     "dimension": "purpose",
+     "end": 1.0,
+     "max": 1.0,
+     "mean": 0.9982,
+     "min": 0.9292,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 1.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension purpose is flat from 1.000 to 1.000."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.0,
+     "dimension": "status_role_access",
+     "end": 1.0,
+     "max": 1.0,
+     "mean": 0.998,
+     "min": 0.9204,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 1.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension status_role_access is flat from 1.000 to 1.000."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.0,
+     "dimension": "leisure",
+     "end": 0.8,
+     "max": 0.8,
+     "mean": 0.7989,
+     "min": 0.7558,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 0.8
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension leisure is flat from 0.800 to 0.800."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": -0.0047,
+     "dimension": "continuity",
+     "end": 0.9953,
+     "max": 1.0,
+     "mean": 0.9731,
+     "min": 0.8979,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 1.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension continuity worsens from 1.000 to 0.995."
+   }
+  ],
+  "dimensions": {
+   "autonomy": {
+    "change": 0.6495,
+    "end": 0.9995,
+    "max": 0.9995,
+    "mean": 0.9118,
+    "min": 0.35,
+    "start": 0.35
+   },
+   "belonging": {
+    "change": -0.0009,
+    "end": 0.9991,
+    "max": 1.0,
+    "mean": 0.9931,
+    "min": 0.9284,
+    "start": 1.0
+   },
+   "continuity": {
+    "change": -0.0047,
+    "end": 0.9953,
+    "max": 1.0,
+    "mean": 0.9731,
+    "min": 0.8979,
+    "start": 1.0
+   },
+   "health": {
+    "change": 0.0,
+    "end": 0.6,
+    "max": 0.6,
+    "mean": 0.6,
+    "min": 0.6,
+    "start": 0.6
+   },
+   "leisure": {
+    "change": 0.0,
+    "end": 0.8,
+    "max": 0.8,
+    "mean": 0.7989,
+    "min": 0.7558,
+    "start": 0.8
+   },
+   "material": {
+    "change": 0.6798,
+    "end": 1.0,
+    "max": 1.0,
+    "mean": 0.836,
+    "min": 0.3109,
+    "start": 0.3202
+   },
+   "purpose": {
+    "change": 0.0,
+    "end": 1.0,
+    "max": 1.0,
+    "mean": 0.9982,
+    "min": 0.9292,
+    "start": 1.0
+   },
+   "safety": {
+    "change": 0.0,
+    "end": 1.0,
+    "max": 1.0,
+    "mean": 0.9978,
+    "min": 0.9115,
+    "start": 1.0
+   },
+   "status_role_access": {
+    "change": 0.0,
+    "end": 1.0,
+    "max": 1.0,
+    "mean": 0.998,
+    "min": 0.9204,
+    "start": 1.0
+   }
+  },
+  "note": "regraded from the stored report; no rerun needed",
+  "run_id": "20261112T073008Z-1b7397",
+  "source": "stored welfare block"
+ },
+ "rerun": {
+  "city": "delhi",
+  "comparison": {
+   "compared": 6,
+   "identical": true,
+   "max_abs_diff": 0.0,
+   "mismatches": [],
+   "only_fresh": [],
+   "only_stored": [
+    "city_start.fields.industrial_units",
+    "city_start.fields.municipal_budget_cr",
+    "city_start.fields.road_km",
+    "city_start.population",
+    "city_start.scale",
+    "rows[0].adoption",
+    "rows[0].multiple",
+    "rows[0].population",
+    "rows[0].stranded_assets",
+    "rows[0].transition_debt",
+    "rows[0].unemployment_rate",
+    "rows[0].year",
+    "rows[10].adoption",
+    "rows[10].multiple",
+    "rows[10].population",
+    "rows[10].stranded_assets",
+    "rows[10].transition_debt",
+    "rows[10].unemployment_rate",
+    "rows[10].year",
+    "rows[1].adoption"
+   ],
+   "tolerance": 1e-09
+  },
+  "policy": "balanced",
+  "run_id": "20261112T073008Z-1b7397"
+ },
+ "run_id": "20261112T073008Z-1b7397"
+}

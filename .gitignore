@@ -13,7 +13,11 @@ atlas_output/
 generated_reports/
 data/market.db
 data/bhav_copy.db
+data/city_layer.db
+data/country_accounts.db
 data/raw_nse/
 data/runs/
 data/units/
+data/vault/
+data/backups/
 data/chroma_db/6bb1c6cd-e3b1-4e4f-b026-ca31b41bf0d4/

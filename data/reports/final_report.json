@@ -1,0 +1,1034 @@
+{
+ "backcast": {
+  "failures": [
+   {
+    "cutoffs": [
+     2001
+    ],
+    "error": {
+     "bias": 0.237373,
+     "mae": 2687.061883,
+     "mape": 0.237373,
+     "n": 1,
+     "rmse": 2687.061883
+    },
+    "field": "density",
+    "truth": "observed",
+    "truth_mix": [
+     "observed"
+    ],
+    "verdict": "fails: MAPE 23.7%, over-predicts by 23.7% on average",
+    "window": [
+     1981,
+     2011
+    ]
+   },
+   {
+    "cutoffs": [
+     2013,
+     2019,
+     2024
+    ],
+    "error": {
+     "bias": 0.231684,
+     "mae": 208441.219207,
+     "mape": 0.23371,
+     "n": 19,
+     "rmse": 275126.786539
+    },
+    "field": "gdp_nsdp",
+    "truth": "observed",
+    "truth_mix": [
+     "observed"
+    ],
+    "verdict": "fails: MAPE 23.4%, over-predicts by 23.2% on average",
+    "window": [
+     2011,
+     2025
+    ]
+   },
+   {
+    "cutoffs": [
+     2001
+    ],
+    "error": {
+     "bias": 0.113568,
+     "mae": 9.789599,
+     "mape": 0.113568,
+     "n": 1,
+     "rmse": 9.789599
+    },
+    "field": "literacy_rate",
+    "truth": "observed",
+    "truth_mix": [
+     "observed"
+    ],
+    "verdict": "fails: MAPE 11.4%, over-predicts by 11.4% on average",
+    "window": [
+     1981,
+     2011
+    ]
+   },
+   {
+    "cutoffs": [
+     2013,
+     2019,
+     2024
+    ],
+    "error": {
+     "bias": 0.216782,
+     "mae": 91508.235865,
+     "mape": 0.219374,
+     "n": 19,
+     "rmse": 118348.314036
+    },
+    "field": "nsdp_per_capita",
+    "truth": "observed",
+    "truth_mix": [
+     "observed"
+    ],
+    "verdict": "fails: MAPE 21.9%, over-predicts by 21.7% on average",
+    "window": [
+     2011,
+     2025
+    ]
+   },
+   {
+    "cutoffs": [
+     2001
+    ],
+    "error": {
+     "bias": 0.237194,
+     "mae": 3982000.399248,
+     "mape": 0.237194,
+     "n": 1,
+     "rmse": 3982000.399248
+    },
+    "field": "population",
+    "truth": "observed",
+    "truth_mix": [
+     "observed"
+    ],
+    "verdict": "fails: MAPE 23.7%, over-predicts by 23.7% on average",
+    "window": [
+     1981,
+     2011
+    ]
+   }
+  ],
+  "label": "DATA_VALIDATION",
+  "rows": [
+   {
+    "bias": 0.237373,
+    "field": "density",
+    "mae": 2687.061883,
+    "mape": 0.237373,
+    "n": 1,
+    "truth": "observed",
+    "verdict": "fails: MAPE 23.7%, over-predicts by 23.7% on average",
+    "window": [
+     1981,
+     2011
+    ]
+   },
+   {
+    "bias": 0.031139,
+    "field": "gdp_nsdp",
+    "mae": 4261.0435,
+    "mape": 0.072095,
+    "n": 12,
+    "truth": "observed",
+    "verdict": "within tolerance: MAPE 7.2%, bias +3.1%",
+    "window": [
+     1993,
+     2002
+    ]
+   },
+   {
+    "bias": 0.231684,
+    "field": "gdp_nsdp",
+    "mae": 208441.219207,
+    "mape": 0.23371,
+    "n": 19,
+    "truth": "observed",
+    "verdict": "fails: MAPE 23.4%, over-predicts by 23.2% on average",
+    "window": [
+     2011,
+     2025
+    ]
+   },
+   {
+    "bias": 0.113568,
+    "field": "literacy_rate",
+    "mae": 9.789599,
+    "mape": 0.113568,
+    "n": 1,
+    "truth": "observed",
+    "verdict": "fails: MAPE 11.4%, over-predicts by 11.4% on average",
+    "window": [
+     1981,
+     2011
+    ]
+   },
+   {
+    "bias": 0.022719,
+    "field": "nsdp_per_capita",
+    "mae": 2807.623486,
+    "mape": 0.066797,
+    "n": 12,
+    "truth": "observed",
+    "verdict": "within tolerance: MAPE 6.7%, bias +2.3%",
+    "window": [
+     1993,
+     2002
+    ]
+   },
+   {
+    "bias": 0.216782,
+    "field": "nsdp_per_capita",
+    "mae": 91508.235865,
+    "mape": 0.219374,
+    "n": 19,
+    "truth": "observed",
+    "verdict": "fails: MAPE 21.9%, over-predicts by 21.7% on average",
+    "window": [
+     2011,
+     2025
+    ]
+   },
+   {
+    "bias": 0.237194,
+    "field": "population",
+    "mae": 3982000.399248,
+    "mape": 0.237194,
+    "n": 1,
+    "truth": "observed",
+    "verdict": "fails: MAPE 23.7%, over-predicts by 23.7% on average",
+    "window": [
+     1981,
+     2011
+    ]
+   },
+   {
+    "bias": 0.009262,
+    "field": "population",
+    "mae": 198461.622929,
+    "mape": 0.009262,
+    "n": 18,
+    "truth": "derived",
+    "verdict": "within tolerance: MAPE 0.9%, bias +0.9% against derived values",
+    "window": [
+     2012,
+     2025
+    ]
+   },
+   {
+    "bias": 0.007288,
+    "field": "sc_share",
+    "mae": 0.122068,
+    "mape": 0.007288,
+    "n": 1,
+    "truth": "derived",
+    "verdict": "within tolerance: MAPE 0.7%, bias +0.7% against derived values",
+    "window": [
+     1981,
+     2011
+    ]
+   },
+   {
+    "bias": -0.041706,
+    "field": "sex_ratio",
+    "mae": 36.20085,
+    "mape": 0.041706,
+    "n": 1,
+    "truth": "observed",
+    "verdict": "within tolerance: MAPE 4.2%, bias -4.2%",
+    "window": [
+     1981,
+     2011
+    ]
+   },
+   {
+    "bias": -0.014109,
+    "field": "workforce_participation_rate",
+    "mae": 0.469829,
+    "mape": 0.014109,
+    "n": 1,
+    "truth": "derived",
+    "verdict": "within tolerance: MAPE 1.4%, bias -1.4% against derived values",
+    "window": [
+     1981,
+     2011
+    ]
+   }
+  ],
+  "summary": {
+   "failing_segments": 5,
+   "fields": 8,
+   "observed_segments": 8,
+   "scored_points": 86,
+   "scored_segments": 11
+  },
+  "window_requested": [
+   1976,
+   2026
+  ]
+ },
+ "binder_sequence": [
+  {
+   "binder": "energy",
+   "year": 0
+  },
+  {
+   "binder": "finance",
+   "year": 5
+  },
+  {
+   "binder": "finance",
+   "year": 10
+  },
+  {
+   "binder": "land",
+   "year": 15
+  },
+  {
+   "binder": "land",
+   "year": 20
+  },
+  {
+   "binder": "land",
+   "year": 25
+  },
+  {
+   "binder": "land",
+   "year": 30
+  },
+  {
+   "binder": "land",
+   "year": 35
+  },
+  {
+   "binder": "land",
+   "year": 40
+  },
+  {
+   "binder": "land",
+   "year": 45
+  },
+  {
+   "binder": "land",
+   "year": 50
+  }
+ ],
+ "city": "delhi",
+ "dual_target": {
+  "dual_pass_1000x": false,
+  "dual_pass_100x": true,
+  "final_multiple": 169.8881698729008,
+  "sustainable": true
+ },
+ "gates": {
+  "headline": {
+   "attainability": [
+    {
+     "dual_pass_1000x": 0.0125,
+     "dual_pass_100x": 0.5281,
+     "median_multiple": 170.8014,
+     "parameter_set": "all_widened",
+     "reach_1000x": 0.0125,
+     "reach_100x": 0.7562
+    },
+    {
+     "dual_pass_1000x": 0.0,
+     "dual_pass_100x": 0.1906,
+     "median_multiple": 53.5902,
+     "parameter_set": "hybrid",
+     "reach_1000x": 0.0,
+     "reach_100x": 0.2406
+    }
+   ],
+   "gates_passed": "1/8",
+   "gates_version": "h22-v1",
+   "label": "MECHANISTIC_SCENARIO",
+   "note": "the stamp travels with every headline number; a failing gate weakens that number, it does not delete it",
+   "required_recycling_widened": {
+    "basis": "dual_pass_1000x",
+    "max": 0.9999,
+    "median": 0.9997,
+    "min": 0.998,
+    "n": 4
+   },
+   "stale": true,
+   "stale_reason": "the attainability proportions are the H18 run under the pre-H21 pack defaults and index units; H21 changed the defaults to sourced medians, so these proportions must be re-run before quoting (tracked as an H22/H23 task)",
+   "survives": {
+    "1000x": "1000x does not survive the sourced ranges: 1.25% widened, 0.0% hybrid.",
+    "100x": "100x remains a scenario proportion, not a forecast: 75.6% reach under widened draws, 24.1% under sourced ranges.",
+    "dual_pass": "dual pass is 52.8% widened and 19.1% hybrid; both are MECHANISTIC_SCENARIO.",
+    "growth_frontier": "G1 passes: the urban pack's 20/30/50-year multiples sit inside the held-out country band.",
+    "materials": "the closed-loop materials claim is not supported by an observed recycling series (0.998 required vs 1.3-32.7% observed)."
+   }
+  },
+  "label": "MECHANISTIC_SCENARIO",
+  "rows": [
+   {
+    "detail": "urban adoption 0 is outside the observed test band for at least one horizon; reported, not tuned",
+    "metric": "sustained 20/30/50-year GDP multiples",
+    "name": "G1",
+    "status": "fail",
+    "title": "growth frontier"
+   },
+   {
+    "detail": "the city library has 20 cities and 20 population values but no city output series and no city infrastructure stock series; 20 paired cities are needed, so beta cannot be estimated and the agglomeration mechanism cannot be scored",
+    "metric": "city output and infrastructure scaling exponents (beta)",
+    "name": "G2",
+    "status": "unavailable",
+    "title": "urban scaling"
+   },
+   {
+    "detail": "density_stress: no country land-area or density series in the vault, so the observed density elasticity cannot be estimated; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model-side elasticity is measured in model units; there is no output-unit conversion to GDP per capita, so the magnitude gap is a unit-normalisation gap, not a tuned effect.",
+    "metric": "held-out country elasticity of log birth rate to log GDP pc",
+    "name": "G3",
+    "status": "fail",
+    "title": "demographic transition"
+   },
+   {
+    "detail": "investment_share: pass (engine value is inside the held-out p10-p90 band); savings_rate: pass (engine value is inside the held-out p10-p90 band). Capital-output is 3.519 against an observed median of 3.857730141532604; it is not scored because the run starts from the same observed K/Y, so the comparison would be an identity. Sourcing and gate slices are disjoint by year and country fold.",
+    "metric": "engine investment and savings shares vs held-out observed p10-p90",
+    "name": "G4",
+    "status": "pass",
+    "title": "capital-output and savings"
+   },
+   {
+    "detail": "population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 92.7% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 92.3% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away.",
+    "metric": "rolling-origin MAPE of engine growth path vs H12 trend",
+    "name": "G5",
+    "status": "fail",
+    "title": "engine backcast"
+   },
+   {
+    "detail": "energy: fail (engine energy CAGR is outside the observed country p10-p90 band; reported, not tuned); closed_earth: descriptive (H19 closed Earth fixes supply; the engine grows an energy stock, so the two are compared descriptively and this row does not decide the gate); materials: unavailable (no manifest source for global material extraction or use; the H19 materials balance is missing, so no gate can be scored). The energy start stock is the observed value (H21 task 3), so the comparison tests the growth path, not the level; materials stay unavailable.",
+    "metric": "engine energy stock CAGR vs observed country energy-use CAGR",
+    "name": "G6",
+    "status": "fail",
+    "title": "world materials and energy"
+   },
+   {
+    "detail": "capital_share: fail; tfp_share: pass. Engine run: urban pack calibration (shares only), 20 years, alpha=0.490 from the train fold; observed 1990-2014, n_test=38, n_train=82.",
+    "metric": "engine capital and TFP shares of growth vs held-out countries",
+    "name": "G7",
+    "status": "fail",
+    "title": "growth accounting"
+   },
+   {
+    "detail": "observed beta=-0.0030/yr per log income (95% CI -0.0066..0.0006, n=53); engine beta=-0.0140 over a 3.0x TFP gap. engine speed is outside the held-out interval; reported, not tuned",
+    "metric": "convergence speed: growth difference per log income point",
+    "name": "G8",
+    "status": "fail",
+    "title": "conditional convergence"
+   }
+  ],
+  "stamp": {
+   "failed": 6,
+   "failed_gates": [
+    "G1",
+    "G3",
+    "G5",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "gates_passed": "1/8",
+   "passed": 1,
+   "total": 8,
+   "unavailable": 1,
+   "unavailable_gates": [
+    "G2"
+   ],
+   "version": "h22-v1"
+  }
+ },
+ "holdout": {
+  "minimum_loco_cities": 4,
+  "rows": [
+   {
+    "form": "linear",
+    "link": "firms_per_1000",
+    "mae": null,
+    "mape": null,
+    "per_tier": {},
+    "status": "refused",
+    "table": "fitted_links"
+   },
+   {
+    "form": "linear",
+    "link": "outcome_household_size",
+    "mae": 0.393012,
+    "mape": 0.086435,
+    "per_tier": {
+     "tier_1": {
+      "mae": 0.268978,
+      "mape": 0.061349,
+      "n": 3,
+      "rmse": 0.289956
+     },
+     "tier_2": {
+      "mae": 0.657081,
+      "mape": 0.145796,
+      "n": 3,
+      "rmse": 0.775281
+     },
+     "tier_3": {
+      "mae": 0.363004,
+      "mape": 0.079091,
+      "n": 14,
+      "rmse": 0.462781
+     }
+    },
+    "status": "ok",
+    "table": "outcome_links"
+   },
+   {
+    "form": "linear",
+    "link": "outcome_literacy_rate",
+    "mae": 2.575851,
+    "mape": 0.032659,
+    "per_tier": {
+     "tier_1": {
+      "mae": 6.152033,
+      "mape": 0.079881,
+      "n": 3,
+      "rmse": 6.56578
+     },
+     "tier_2": {
+      "mae": 2.274795,
+      "mape": 0.027535,
+      "n": 3,
+      "rmse": 2.440144
+     },
+     "tier_3": {
+      "mae": 1.874039,
+      "mape": 0.023639,
+      "n": 14,
+      "rmse": 2.399422
+     }
+    },
+    "status": "ok",
+    "table": "outcome_links"
+   },
+   {
+    "form": "linear",
+    "link": "outcome_nsdp_per_capita",
+    "mae": 59418.379934,
+    "mape": 0.257216,
+    "per_tier": {
+     "tier_1": {
+      "mae": 129873.959079,
+      "mape": 0.619896,
+      "n": 3,
+      "rmse": 138306.45499
+     },
+     "tier_2": {
+      "mae": 89034.094294,
+      "mape": 0.172386,
+      "n": 3,
+      "rmse": 144238.472013
+     },
+     "tier_3": {
+      "mae": 37974.531326,
+      "mape": 0.197677,
+      "n": 14,
+      "rmse": 43250.834219
+     }
+    },
+    "status": "ok",
+    "table": "outcome_links"
+   },
+   {
+    "form": "log_log",
+    "link": "outcome_population",
+    "mae": 2865135.479879,
+    "mape": 0.410244,
+    "per_tier": {
+     "tier_1": {
+      "mae": 6027996.502879,
+      "mape": 0.431285,
+      "n": 3,
+      "rmse": 6725405.583258
+     },
+     "tier_2": {
+      "mae": 6918029.801474,
+      "mape": 0.510439,
+      "n": 4,
+      "rmse": 7669973.644764
+     },
+     "tier_3": {
+      "mae": 1151791.456188,
+      "mape": 0.379317,
+      "n": 15,
+      "rmse": 1560268.506112
+     }
+    },
+    "status": "ok",
+    "table": "outcome_links"
+   },
+   {
+    "form": "log_log",
+    "link": "outcome_sc_share",
+    "mae": 3.507766,
+    "mape": 0.448612,
+    "per_tier": {
+     "tier_1": {
+      "mae": 1.651453,
+      "mape": 0.223239,
+      "n": 3,
+      "rmse": 1.96477
+     },
+     "tier_2": {
+      "mae": 3.866285,
+      "mape": 0.253499,
+      "n": 3,
+      "rmse": 4.15211
+     },
+     "tier_3": {
+      "mae": 3.828722,
+      "mape": 0.538716,
+      "n": 14,
+      "rmse": 4.866488
+     }
+    },
+    "status": "ok",
+    "table": "outcome_links"
+   },
+   {
+    "form": "log_log",
+    "link": "outcome_sex_ratio",
+    "mae": 62.010097,
+    "mape": 0.066813,
+    "per_tier": {
+     "tier_1": {
+      "mae": 55.282952,
+      "mape": 0.061381,
+      "n": 3,
+      "rmse": 59.585869
+     },
+     "tier_2": {
+      "mae": 61.153242,
+      "mape": 0.066625,
+      "n": 3,
+      "rmse": 72.50446
+     },
+     "tier_3": {
+      "mae": 63.635239,
+      "mape": 0.068017,
+      "n": 14,
+      "rmse": 92.703254
+     }
+    },
+    "status": "ok",
+    "table": "outcome_links"
+   }
+  ]
+ },
+ "links": [
+  {
+   "classification": "data_driven",
+   "confidence": 0.5,
+   "evidence": [
+    "firms_per_1000@v1"
+   ],
+   "functional_form": "linear",
+   "kind": "correlational",
+   "models": [
+    {
+     "error": {
+      "holdout_mae": null,
+      "in_sample_mae": 0.0,
+      "in_sample_mape": 0.0,
+      "kind": "in_sample"
+     },
+     "model_id": "firms_per_1000",
+     "status": "candidate",
+     "validation": "exploratory_insufficient_cities",
+     "version": "v1"
+    }
+   ],
+   "relation": "correlates_with",
+   "source": "population",
+   "target": "firms_per_1000"
+  },
+  {
+   "classification": "data_driven",
+   "confidence": 0.5,
+   "evidence": [
+    "firms_per_1000@v1"
+   ],
+   "functional_form": "linear",
+   "kind": "correlational",
+   "models": [
+    {
+     "error": {
+      "holdout_mae": null,
+      "in_sample_mae": 0.0,
+      "in_sample_mape": 0.0,
+      "kind": "in_sample"
+     },
+     "model_id": "firms_per_1000",
+     "status": "candidate",
+     "validation": "exploratory_insufficient_cities",
+     "version": "v1"
+    }
+   ],
+   "relation": "correlates_with",
+   "source": "nsdp_per_capita",
+   "target": "firms_per_1000"
+  },
+  {
+   "classification": "data_driven",
+   "confidence": 0.5,
+   "evidence": [
+    "population_trend@v1"
+   ],
+   "functional_form": "linear",
+   "kind": "correlational",
+   "models": [
+    {
+     "error": {
+      "holdout_mae": 634718.298552,
+      "holdout_mape": 0.037808,
+      "kind": "rolling_origin"
+     },
+     "model_id": "population_trend",
+     "status": "promoted",
+     "validation": "rolling_origin",
+     "version": "v1"
+    }
+   ],
+   "relation": "correlates_with",
+   "source": "year",
+   "target": "population_trend"
+  },
+  {
+   "classification": "assumed",
+   "confidence": null,
+   "evidence": [
+    "H03 config"
+   ],
+   "functional_form": "mechanism",
+   "kind": "assumed",
+   "mechanism": "density_stress",
+   "models": [],
+   "relation": "modifies",
+   "source": "population",
+   "tag": "hypothesis",
+   "target": "fertility_multiplier"
+  },
+  {
+   "classification": "assumed",
+   "confidence": null,
+   "evidence": [
+    "H03 config"
+   ],
+   "functional_form": "mechanism",
+   "kind": "assumed",
+   "mechanism": "demographic_transition",
+   "models": [],
+   "relation": "modifies",
+   "source": "population",
+   "tag": "empirical_regularity",
+   "target": "fertility_multiplier"
+  },
+  {
+   "classification": "assumed",
+   "confidence": null,
+   "evidence": [
+    "H03 config"
+   ],
+   "functional_form": "mechanism",
+   "kind": "assumed",
+   "mechanism": "social_withdrawal",
+   "models": [],
+   "relation": "modifies",
+   "source": "population",
+   "tag": "hypothesis",
+   "target": "fertility_multiplier"
+  }
+ ],
+ "open_items": [
+  "Delhi population backcast over-predicts after 2001; the cause of slower growth is not identified.",
+  "LOCO for the fitted firms link is refused (two cities).",
+  "PM2.5 and municipal budget are missing in every tier.",
+  "Six carried fields from MERGE_PROCEDURE.md are still unmapped."
+ ],
+ "policy": "balanced",
+ "run_id": "20261112T073008Z-1b7397",
+ "version": "final-report-v1",
+ "welfare": {
+  "claim_strength": [
+   "MECHANISTIC_SCENARIO"
+  ],
+  "claims": [
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "final_multiple": 169.8882,
+     "horizon": 50,
+     "policy": "balanced"
+    },
+    "mechanistic_scenario": true,
+    "statement": "delhi reaches 169.9x output after 50 years under the balanced policy."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "final_population": 23606028.280810583,
+     "peak_population": 23606028.280810583,
+     "sustainable": true
+    },
+    "mechanistic_scenario": true,
+    "statement": "Population is sustained relative to its peak at year 50."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "dual_pass_1000x": false,
+     "dual_pass_100x": true
+    },
+    "mechanistic_scenario": true,
+    "statement": "Dual-pass 100x is reached; 1000x is not reached."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "final_adoption": 0.9992,
+     "final_unemployment_rate": 0.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Final futuristic adoption is 99.9% of quality-weighted capital."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.6798,
+     "dimension": "material",
+     "end": 1.0,
+     "max": 1.0,
+     "mean": 0.836,
+     "min": 0.3109,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 0.3202
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension material improves from 0.320 to 1.000."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.0,
+     "dimension": "health",
+     "end": 0.6,
+     "max": 0.6,
+     "mean": 0.6,
+     "min": 0.6,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 0.6
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension health is flat from 0.600 to 0.600."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.0,
+     "dimension": "safety",
+     "end": 1.0,
+     "max": 1.0,
+     "mean": 0.9978,
+     "min": 0.9115,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 1.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension safety is flat from 1.000 to 1.000."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": -0.0009,
+     "dimension": "belonging",
+     "end": 0.9991,
+     "max": 1.0,
+     "mean": 0.9931,
+     "min": 0.9284,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 1.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension belonging worsens from 1.000 to 0.999."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.6495,
+     "dimension": "autonomy",
+     "end": 0.9995,
+     "max": 0.9995,
+     "mean": 0.9118,
+     "min": 0.35,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 0.35
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension autonomy improves from 0.350 to 1.000."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.0,
+     "dimension": "purpose",
+     "end": 1.0,
+     "max": 1.0,
+     "mean": 0.9982,
+     "min": 0.9292,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 1.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension purpose is flat from 1.000 to 1.000."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.0,
+     "dimension": "status_role_access",
+     "end": 1.0,
+     "max": 1.0,
+     "mean": 0.998,
+     "min": 0.9204,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 1.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension status_role_access is flat from 1.000 to 1.000."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": 0.0,
+     "dimension": "leisure",
+     "end": 0.8,
+     "max": 0.8,
+     "mean": 0.7989,
+     "min": 0.7558,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 0.8
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension leisure is flat from 0.800 to 0.800."
+   },
+   {
+    "claim_strength": "MECHANISTIC_SCENARIO",
+    "domain": "transformation",
+    "evidence": {
+     "change": -0.0047,
+     "dimension": "continuity",
+     "end": 0.9953,
+     "max": 1.0,
+     "mean": 0.9731,
+     "min": 0.8979,
+     "note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only.",
+     "start": 1.0
+    },
+    "mechanistic_scenario": true,
+    "statement": "Welfare dimension continuity worsens from 1.000 to 0.995."
+   }
+  ],
+  "dimensions": {
+   "autonomy": {
+    "change": 0.6495,
+    "end": 0.9995,
+    "max": 0.9995,
+    "mean": 0.9118,
+    "min": 0.35,
+    "start": 0.35
+   },
+   "belonging": {
+    "change": -0.0009,
+    "end": 0.9991,
+    "max": 1.0,
+    "mean": 0.9931,
+    "min": 0.9284,
+    "start": 1.0
+   },
+   "continuity": {
+    "change": -0.0047,
+    "end": 0.9953,
+    "max": 1.0,
+    "mean": 0.9731,
+    "min": 0.8979,
+    "start": 1.0
+   },
+   "health": {
+    "change": 0.0,
+    "end": 0.6,
+    "max": 0.6,
+    "mean": 0.6,
+    "min": 0.6,
+    "start": 0.6
+   },
+   "leisure": {
+    "change": 0.0,
+    "end": 0.8,
+    "max": 0.8,
+    "mean": 0.7989,
+    "min": 0.7558,
+    "start": 0.8
+   },
+   "material": {
+    "change": 0.6798,
+    "end": 1.0,
+    "max": 1.0,
+    "mean": 0.836,
+    "min": 0.3109,
+    "start": 0.3202
+   },
+   "purpose": {
+    "change": 0.0,
+    "end": 1.0,
+    "max": 1.0,
+    "mean": 0.9982,
+    "min": 0.9292,
+    "start": 1.0
+   },
+   "safety": {
+    "change": 0.0,
+    "end": 1.0,
+    "max": 1.0,
+    "mean": 0.9978,
+    "min": 0.9115,
+    "start": 1.0
+   },
+   "status_role_access": {
+    "change": 0.0,
+    "end": 1.0,
+    "max": 1.0,
+    "mean": 0.998,
+    "min": 0.9204,
+    "start": 1.0
+   }
+  },
+  "label": "MECHANISTIC_SCENARIO",
+  "source": "stored welfare block"
+ }
+}

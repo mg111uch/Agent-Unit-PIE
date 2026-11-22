@@ -8,10 +8,14 @@ flagged `ambiguous` rather than silently forced into one tier.
 
 A missing feature is filled with the column median *for clustering only*. It is
 recorded in `features_imputed` and never becomes a vault observation.
+
+The feature names are a parameter: the H05 seed clusters on NSDP per capita, the
+H24 global city layer clusters on the GHSL downscaled income instead. Same rule,
+different column -- never the same column under two names.
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 import numpy as np
 
@@ -24,9 +28,10 @@ TIER_NAMES = ("tier_1", "tier_2", "tier_3")
 AMBIGUOUS_RATIO = 0.90
 
 
-def _matrix(rows: List[Dict[str, Any]]) -> tuple:
+def _matrix(rows: List[Dict[str, Any]], features: Sequence[str] = FEATURES
+            ) -> tuple:
     raw, imputed = [], []
-    for name in FEATURES:
+    for name in features:
         column = [r.get(name) for r in rows]
         present = [v for v in column if isinstance(v, (int, float)) and v is not None]
         median = float(np.median(present)) if present else 1.0
@@ -70,18 +75,19 @@ def _kmeans(X: np.ndarray, k: int, seed: int, max_iter: int = 200) -> tuple:
     return labels, centers, distances
 
 
-def assign(rows: List[Dict[str, Any]], *, k: int = K, seed: int = SEED) -> Dict[str, Any]:
+def assign(rows: List[Dict[str, Any]], *, k: int = K, seed: int = SEED,
+           features: Sequence[str] = FEATURES) -> Dict[str, Any]:
     """Cluster `rows`; each row needs city_id and the three feature values."""
     rows = sorted(rows, key=lambda r: (-(r.get("population") or 0), r["city_id"]))
     if len(rows) < k:
         ordered = list(rows)
         return {"version": VERSION, "method": "population_order_fallback",
-                "seed": seed, "k": len(ordered), "features": list(FEATURES),
+                "seed": seed, "k": len(ordered), "features": list(features),
                 "cities": {r["city_id"]: {"tier": TIER_NAMES[min(i, 2)],
                                           "cluster": i, "ambiguous": False,
                                           "features_imputed": []}
                            for i, r in enumerate(ordered)}}
-    X, _mean, _scale = _matrix(rows)
+    X, _mean, _scale = _matrix(rows, features)
     labels, centers, distances = _kmeans(X, k, seed)
     order = sorted(range(k), key=lambda j: -float(
         np.mean([rows[i].get("population") or 0 for i in range(len(rows))
@@ -106,7 +112,7 @@ def assign(rows: List[Dict[str, Any]], *, k: int = K, seed: int = SEED) -> Dict[
         "method": "seeded k-means++ on standardised log features",
         "seed": seed,
         "k": k,
-        "features": list(FEATURES),
+        "features": list(features),
         "ambiguous_ratio": AMBIGUOUS_RATIO,
         "centroids": [[round(float(v), 4) for v in c] for c in centers],
         "cities": cities,

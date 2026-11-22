@@ -129,11 +129,10 @@ def _vector_rows(universe: Dict[str, Dict[str, Any]]) -> Tuple[Dict[str, Any], D
         logs[name] = np.log1p(np.asarray(
             [universe[c].get(name) if universe[c].get(name) is not None
              else medians[name] for c in city_ids], dtype=float))
-    tier_mode = "tier_1"
-    tiers = [universe[c].get("tier") for c in city_ids]
-    counts = {t: tiers.count(t) for t in TIERS}
-    if any(counts.values()):
-        tier_mode = max(TIERS, key=lambda t: counts[t])
+    raw_tiers = [universe[c].get("tier") for c in city_ids]
+    counts = {t: raw_tiers.count(t) for t in TIERS}
+    tier_mode = max(TIERS, key=lambda t: counts[t]) if any(counts.values()) else "tier_1"
+    effective = [t if t in TIERS else tier_mode for t in raw_tiers]
     stats, columns = {}, []
     for name in FEATURE_NAMES:
         mean, std = float(logs[name].mean()), float(logs[name].std())
@@ -142,13 +141,11 @@ def _vector_rows(universe: Dict[str, Dict[str, Any]]) -> Tuple[Dict[str, Any], D
         columns.append((logs[name] - mean) / std)
     X = np.column_stack([
         np.ones(len(city_ids)), *columns,
-        np.asarray([1.0 if universe[c].get("tier") == t else 0.0
-                    for c in city_ids for t in TIERS[1:]]).reshape(len(city_ids), 2),
+        np.asarray([1.0 if tier == t else 0.0
+                    for tier in effective for t in TIERS[1:]]).reshape(len(city_ids), 2),
     ])
     return {"city_ids": city_ids, "tier_mode": tier_mode, "stats": stats}, \
-        {"X": X, "tier": np.asarray([
-            universe[c].get("tier") if universe[c].get("tier") in TIERS
-            else tier_mode for c in city_ids])}
+        {"X": X, "tier": np.asarray(effective)}
 
 
 def _fit(X: np.ndarray, y: np.ndarray, lam: float = LAMBDA) -> Tuple[np.ndarray, float, np.ndarray]:
@@ -215,7 +212,9 @@ def _field_rows(store: VaultStore, universe: Dict[str, Dict[str, Any]],
                 field: str) -> Tuple[List[str], List[float], List[str], List[str]]:
     donors, values, targets, rejected_targets = [], [], [], []
     for city in sorted(universe):
-        obs = store.latest(city, field)
+        # Donor/target decisions are city-scope only. H11 adds state-scope
+        # series for Delhi; those must not mask the city-scope 2011 census row.
+        obs = _latest(store, city, field, scopes=("city",))
         if obs is not None and obs.scope is Scope.CITY \
                 and obs.provenance.truth in ANCHOR_TRUTHS:
             value = _numeric(obs)

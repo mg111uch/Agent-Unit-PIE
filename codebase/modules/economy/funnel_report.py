@@ -1,7 +1,7 @@
 """Funnel report (REV-01): real numbers or explicit "unknown".
 
 Two sources, never invented:
-- PIE `market.db`: prospects + transactions (always available)
+- PIE `economy.db`: prospects + transactions (always available)
 - FireFlow `GET /api/metrics/funnel`: contacted/responses/proposals/pilots/won
   (merged in when a `ff` payload is supplied)
 
@@ -73,9 +73,9 @@ def build(db_path: Optional[str] = None,
     stages: Dict[str, Any] = {}
     for s in STAGES:
         if s in money:
-            stages[s] = {"value": money[s], "source": "market.db:transactions"}
+            stages[s] = {"value": money[s], "source": "economy.db:transactions"}
         elif s in local:
-            stages[s] = {"value": local[s], "source": "market.db:prospects"}
+            stages[s] = {"value": local[s], "source": "economy.db:prospects"}
         else:
             value = _ff_stage(ff or {}, s)
             stages[s] = ({"value": value, "source": "fireflow:/api/metrics/funnel"}

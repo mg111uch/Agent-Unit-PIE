@@ -1,0 +1,10 @@
+{
+ "_comment": "Synthetic FireFlow business-profile export shape (H16). Capacity blocks match backend/routes/businesses.js; not real data.",
+ "rows_available": 5,
+ "retrieved_at": "2026-11-03T09:00:00Z",
+ "businesses": [
+  {"id": 11, "unit_id": "unit_11", "display_name": "Kanpur Machining", "region": "Kanpur", "capabilities": ["machining"], "capacity": {"headcount": 12, "shifts": 2, "offerings": [{"capability": "machining", "quantity": 100}]}, "verification_status": "verified"},
+  {"id": 12, "unit_id": "unit_12", "display_name": "Kanpur Fabrication", "region": "Kanpur", "capabilities": ["fabrication"], "capacity": {"headcount": 8, "shifts": 1, "offerings": []}},
+  {"id": 13, "unit_id": "unit_13", "display_name": "Delhi Traders", "region": "Delhi", "capabilities": ["trading"], "capacity": {"headcount": 40, "shifts": 3, "offerings": [{"capability": "trading", "quantity": 5}]}, "verification_status": "verified"}
+ ]
+}

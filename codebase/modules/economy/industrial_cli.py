@@ -9,7 +9,7 @@ Suppliers output: {"suppliers": [...]} ranked most-capable first.
 Ladder output: {"target":..., "path": [...], "rungs": [{"capability":...,
   "have": bool, "suppliers": n}]} — base first, target last; have-first order
 within missing (climb rung by rung, no jumps).
-Uses a temp market.db (never touches the real ledger). All logic lives in
+Uses a temp economy.db (never touches the real ledger). All logic lives in
 industrial.py / objects.py / ledger.py.
 """
 from __future__ import annotations

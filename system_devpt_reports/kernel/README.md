@@ -22,11 +22,11 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | `codebase/prompt_fragments/kernel_playbook.md` | Rules injected into server-assembled agent prompts. |
 | `codebase/prompt_fragments/onboarding.md` | Cheap-orientation order for agents (`project_history`, capabilities, reports); in `FRAGMENT_ORDER`. |
 | `codebase/development/` | Orchestrator: `workflow_engine.py`, `contracts.py`, `development_state.py`, `develop_tools.py`, `validation_gate.py`, `eval_harness.py`. |
-| `scripts/topic_ops.py` | CLI: `add-node` / `add-edge` / `neighbors` / `batch` / `set-stance` / `check` / `signals` / `list` / `topics` / `doctor`. |
-| `scripts/backfill_topics.py` | One-shot legacy `graph.json` → kernel migration + parity check. |
-| `scripts/prune_kernel_logs.py` | Trim logs table (`--keep N`, default 200). |
-| `scripts/smoke_kernel.py` | Regression harness for all of the above (9/9 at last smoke). |
-| `scripts/link_gap_blockers.py` · `render_status.py` · `render_recent_changes.py` · `render_index.py` · `record_removal.py` · `emit_dev_change.py` · `detect_tool_bypass.py` | Gap linking · status regeneration · recent-changes from events · health index · removal rationale · `dev_change` emission · tool-bypass detection. |
+| `scripts/kernel/topic_ops.py` | CLI: `add-node` / `add-edge` / `neighbors` / `batch` / `set-stance` / `check` / `signals` / `list` / `topics` / `doctor`. |
+| `scripts/kernel/backfill_topics.py` | One-shot legacy `graph.json` → kernel migration + parity check. |
+| `scripts/kernel/prune_kernel_logs.py` | Trim logs table (`--keep N`, default 200). |
+| `scripts/kernel/smoke_kernel.py` | Regression harness for all of the above (9/9 at last smoke). |
+| `scripts/dev/link_gap_blockers.py` · `render_status.py` · `render_recent_changes.py` · `render_index.py` · `record_removal.py` · `emit_dev_change.py` · `detect_tool_bypass.py` | Gap linking · status regeneration · recent-changes from events · health index · removal rationale · `dev_change` emission · tool-bypass detection. |
 | Canonical store | `data/kernel.db` via `argu_god/engine/topic_store.py`; `data/topics/*/graph.json` is a **derived view** (one SQLite persistence path). |
 
 ## 3. Features (shipped)
@@ -39,7 +39,7 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | Hypothesis → semantic memory export | `export_to_semantic_memory` uses hypothesis_type as node_type (`capability_claim` / `known_gap`) and stores `status` in metadata; validated capabilities + gaps searchable via `search_semantic_memory`. |
 | Sharded simulations & episodic | `modules/simulators/simulation_connector.py:SimulationConnector(simulator)` shards `data/units/simulations/{sim}/{run}` (+ legacy `codebase/units/simulations` fallback/migration), persists `simulation_runs` (per-sim) and `episodic_memory` + `data/memory/episodic/{sim}_{run}.json` (immutable raw). |
 | Citation cache | `citation_cache` table (path+symbol+mtime keyed); `validate_capabilities` re-resolves citations only when cited paths change, else marks “cached (mtime unchanged)”. |
-| Removal rationale log | `scripts/record_removal.py` records `side=decision` nodes + `contradicts` edges for `project_history` via kernel semantic memory (idempotent, `--dry-run`/`--json`; `graph.json` is a regenerated view); a `contradicts` edge between agreed beliefs emits a kernel `contradiction_detected` signal; `validate_capabilities` FAIL detail suggests the exact `record_removal` command. |
+| Removal rationale log | `scripts/dev/record_removal.py` records `side=decision` nodes + `contradicts` edges for `project_history` via kernel semantic memory (idempotent, `--dry-run`/`--json`; `graph.json` is a regenerated view); a `contradicts` edge between agreed beliefs emits a kernel `contradiction_detected` signal; `validate_capabilities` FAIL detail suggests the exact `record_removal` command. |
 | Supersedes refinements | `topic_ops.py add-node --supersedes NAME` bypasses the similarity gate, marks the prior node `superseded` (exported status, gate-skipped, history kept); `--stance` (decisions default `agree`) lets `contradicts` detection fire. |
 | Cross-topic evidence | `--evidence TOPIC:NAME` pointers stored in node metadata, both directions via `topic_ops.py neighbors`; `batch --file spec.json` runs many mutations in one hydrate. |
 
@@ -66,7 +66,7 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | Dry-run gate verdict | `topic_ops.py --dry-run add-node` runs the gate without writing and reports `would_block` + conflicts (text and `--json`), so agents can pre-check phrasing. |
 | Claim-strength ladder | `kernel/hypothesis/claim_strength.py`: `HYPOTHESIS → REPLICATED → FALSIFICATION_PASSED → VALIDATED_OOS`, thresholds from `PIE_MIN_SEEDS`/`PIE_MIN_N`; `check()` never raises, `enforce()` downgrades an overstated claim and keeps `claim_strength_requested`; `kernel_bus.publish_observation` runs it whenever metadata carries `claim_strength`. Under the ladder, one urban lever sits at `FALSIFICATION_PASSED` (Kanpur power capex, 3 seeds, n=37,200, `falsify_policy` attacks); the rest stay `HYPOTHESIS`.
 | Hypothesis primitive | `develop_hypothesis({id,title,type})` creates/attaches a `WORLD`/`MODEL`/`DEVELOPMENT` hypothesis and auto-advances `hypothesis→decide_branch` — code is source. |
-| Roadmap–gap linking | `scripts/link_gap_blockers.py` links `known_gap` hypotheses to near-term roadmap bullets with `requires`/`required_by` edges (idempotent ids, `--dry-run`); queryable via `get_neighbors`. |
+| Roadmap–gap linking | `scripts/dev/link_gap_blockers.py` links `known_gap` hypotheses to near-term roadmap bullets with `requires`/`required_by` edges (idempotent ids, `--dry-run`); queryable via `get_neighbors`. |
 
 ### 3.4 Event / signal fabric & activation
 
@@ -75,10 +75,10 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | Kernel bus | `kernel/kernel_bus.py`: thin `publish_event`/`publish_signal`/`publish_observation` + `subscribe` over existing engines (no new engine logic, `kernel.db` only); revived `events/event_extractor.py` + `signals/signal_router.py` from empty stubs. |
 | Capability activation registry | `kernel/capability_registry.yaml`: machine-readable inventory of every kernel module (`ACTIVE`/`PARTIALLY_ACTIVE`/`DORMANT`/`EXPERIMENTAL`/`DEPRECATED`, inputs/outputs/consumers); **66 entries at creation, 16/8/42**; answers “which dormant capabilities fit X”. |
 | Versioned unit schema artifact | `schemas/unit_schema.py:UNIT_SCHEMA_VERSION` + `export_json.py` emits `unit_schema.v1.json` (single source; **vendored into FireFlow with drift jest** — the old “vendoring deferred” row is stale, DOC-03). |
-| `dev_change` events | `dev_change` event type (`development` category) emitted via `EventEngine.create_event` / `scripts/emit_dev_change.py` / the `kernel_emit_dev_change` agent tool; `timeline_engine.add_event` records summary + paths in the timeline. |
+| `dev_change` events | `dev_change` event type (`development` category) emitted via `EventEngine.create_event` / `scripts/dev/emit_dev_change.py` / the `kernel_emit_dev_change` agent tool; `timeline_engine.add_event` records summary + paths in the timeline. |
 | Lock visibility | `kernel/persistence/db.py`: `PRAGMA busy_timeout` (env `PIE_DB_BUSY_TIMEOUT_MS`, default 5000) on read and write connections; `topic_ops.py doctor` prints journal mode, timeout and a `BEGIN IMMEDIATE` write probe, and fails the report when a writer is locked. |
 | Capability regression signal | `validate_capabilities` detects regressions (previously-`supported` caps now FAIL, via `citation_cache`) and emits a `capability_regression` kernel signal. |
-| Tool-bypass detection | `scripts/detect_tool_bypass.py` surfaces repeated raw Reads on atlas-indexed files via `pattern_engine.detect_repeated_events`. |
+| Tool-bypass detection | `scripts/ops/detect_tool_bypass.py` surfaces repeated raw Reads on atlas-indexed files via `pattern_engine.detect_repeated_events`. |
 
 [SUGGESTION KRN-01 · P1] Report DORMANT count each iteration; DEPRECATE and archive capabilities with no planned consumer. [/SUGGESTION]
 [SUGGESTION KRN-02 · P1] Activate relation/hierarchy retrievers via the city graph first. [/SUGGESTION]
@@ -99,10 +99,10 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 
 | Capability | Description |
 |---|---|
-| Status regeneration | `scripts/render_status.py` regenerates Current Capability / Known Gaps / Recent Changes from `capability_claim` + `known_gap` hypotheses and `dev_change` events, preserving other sections; the `_Last verified` header is preserved; idempotent on all 5 status files and passes `report_schema_check_tool`. |
-| Status from events | `scripts/render_recent_changes.py` drives status Recent Changes from the last 10 `dev_change` events (hybrid: event bullets + uncovered manual bullets, cap 10); newest-first, idempotent. |
-| Generated capability sections | status capability sections carry a generated-cache marker (`> Capability section generated by scripts/render_status.py`); `render_status --write` is idempotent on all 5 status files. |
-| Project health index | `scripts/render_index.py` writes a `generated_reports/INDEX.md` health badge from report inventory + schema check + capability validation. |
+| Status regeneration | `scripts/dev/render_status.py` regenerates Current Capability / Known Gaps / Recent Changes from `capability_claim` + `known_gap` hypotheses and `dev_change` events, preserving other sections; the `_Last verified` header is preserved; idempotent on all 5 status files and passes `report_schema_check_tool`. |
+| Status from events | `scripts/dev/render_recent_changes.py` drives status Recent Changes from the last 10 `dev_change` events (hybrid: event bullets + uncovered manual bullets, cap 10); newest-first, idempotent. |
+| Generated capability sections | status capability sections carry a generated-cache marker (`> Capability section generated by scripts/dev/render_status.py`); `render_status --write` is idempotent on all 5 status files. |
+| Project health index | `scripts/dev/render_index.py` writes a `generated_reports/INDEX.md` health badge from report inventory + schema check + capability validation. |
 | Agent onboarding | `onboarding.md` fragment (in `FRAGMENT_ORDER`) points agents at `project_history` + `list_capabilities`/`report_inventory` instead of full-report reads. |
 
 ## 4. Architecture (writers → canonical store → readers)
@@ -125,7 +125,7 @@ topic_ops.py / record_removal.py / engine/expand.py ──► kernel semantic_me
 [SUGGESTION KRN-03 · P2] Measure the gate's false-negative rate (paraphrases) with the adversarial eval; optional embedding *candidate* retrieval in a sidecar. [/SUGGESTION]
 [SUGGESTION KRN-06 · P1] Encode `claim_strength ∈ {HYPOTHESIS, REPLICATED, FALSIFICATION_PASSED, VALIDATED_OOS}` in the gate so “no finding above HYPOTHESIS without multi-seed + falsify” can't be bypassed. [/SUGGESTION]
 
-## 6. CLI reference (`conda run -n myenv python scripts/topic_ops.py …`)
+## 6. CLI reference (`conda run -n myenv python scripts/kernel/topic_ops.py …`)
 
 Worked examples, expected stdout/`--json` and exit codes: `usage.md` §Contradiction quickstart. Flags:
 

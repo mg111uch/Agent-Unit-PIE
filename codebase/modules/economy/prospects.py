@@ -3,7 +3,7 @@
 Pure functions, no DB. A prospect is public-market evidence for one
 concrete economic pain (PhasePlan: search pain, not companies).
 IDs are content-hash (opp_/tsk_ style): pro_<12hex>, idempotent.
-Ledger persistence lives in ledger.record_prospect (market.db).
+Ledger persistence lives in ledger.record_prospect (`data/economy.db`).
 """
 from __future__ import annotations
 import hashlib

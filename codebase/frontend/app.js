@@ -3,6 +3,7 @@ const AgentComponents = {}
 const scripts = [
   'components/Markdown.js',
   'components/AgentHeader.js',
+  'components/ExtensionBar.js',
   'components/FileTree.js',
   'components/MarkdownPreview.js',
   'components/CodeEditor.js',
@@ -22,7 +23,14 @@ scripts.forEach(src => {
   document.body.appendChild(s)
 })
 
-function mountApp() {
+async function mountApp() {
+  // Plugins are discovered from frontend/plugins/*.json via the server.
+  try {
+    const res = await fetch('/api/plugins')
+    if (res.ok) AgentStore.plugins = (await res.json()).plugins || []
+  } catch (e) {
+    console.warn('[app] plugin discovery failed:', e)
+  }
   try {
     const app = Vue.createApp({
       setup() {

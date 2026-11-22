@@ -38,5 +38,5 @@
                           ]}
   }
  },
- "next": "Re-run scripts/twin_coverage.py after adding rows; it prints remaining missing fields. Do not add a row from the 'checked' lists without a scope field (see TWN-01 in 03_loopholes_and_suggestions.md)."
+ "next": "Re-run scripts/sim/twins/twin_coverage.py after adding rows; it prints remaining missing fields. Do not add a row from the 'checked' lists without a scope field (see TWN-01 in 03_loopholes_and_suggestions.md)."
 }

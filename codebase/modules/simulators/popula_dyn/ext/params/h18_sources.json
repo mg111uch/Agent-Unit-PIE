@@ -1,0 +1,123 @@
+{
+ "version": "h18-v1",
+ "note": "Sourcing map for H18. Each sourced parameter names a fetched dataset, variable, transform, quantile rule and window. Values are computed from the manifest snapshot at report time; nothing here is a remembered number.",
+ "parameters": {
+  "capital_reinvest_rate": {
+   "dataset": "pwt",
+   "source_id": "pwt_110",
+   "variable": "csh_i",
+   "transform": "identity",
+   "quantiles": [0.1, 0.9],
+   "window": [2015, 2023],
+   "geography": "country",
+   "definition": "PWT csh_i: share of gross capital formation in GDP at current PPPs. Engine variable is the share of output reinvested in the capital stock; PWT includes residential and government investment and is a proxy, not the same stock."
+  },
+  "wage_share": {
+   "dataset": "pwt",
+   "source_id": "pwt_110",
+   "variable": "labsh",
+   "transform": "identity",
+   "quantiles": [0.1, 0.9],
+   "window": [2015, 2023],
+   "geography": "country",
+   "definition": "PWT labsh: share of labour compensation in GDP at current national prices. Direct proxy for the labour share in the demand closure."
+  },
+  "savings_rate": {
+   "dataset": "world_bank",
+   "source_id": "wdi_ny_gns_ictr_zs",
+   "variable": "NY.GNS.ICTR.ZS",
+   "transform": "scale_0.01",
+   "quantiles": [0.1, 0.9],
+   "window": [2015, 2024],
+   "geography": "country",
+   "definition": "WDI gross savings (% of GNI). Engine savings rate is the share of profit income not consumed; gross national savings is a broader proxy."
+  },
+  "labor_participation": {
+   "dataset": "world_bank",
+   "source_id": "wdi_sl_tlf_cact_zs",
+   "variable": "SL.TLF.CACT.ZS",
+   "transform": "scale_0.01",
+   "quantiles": [0.1, 0.9],
+   "window": [2015, 2024],
+   "geography": "country",
+   "definition": "WDI/ILO labour force participation rate, 15+ (% of population 15+). Engine participation is labour supply per resident; the age base differs (15+ vs total population)."
+  },
+  "finance_interest_rate": {
+   "dataset": "world_bank",
+   "source_id": "wdi_fr_inr_lend",
+   "variable": "FR.INR.LEND",
+   "transform": "scale_0.01",
+   "quantiles": [0.1, 0.9],
+   "window": [2015, 2024],
+   "geography": "country",
+   "definition": "WDI lending interest rate (%). Engine rate discounts collateral in the finance constraint; the lending rate is a proxy for the cost of credit."
+  },
+  "birth_rate": {
+   "dataset": "owid_series",
+   "source_id": "owid_crude_birth_rate",
+   "variable": "Birth rate",
+   "transform": "scale_0.001",
+   "quantiles": [0.1, 0.9],
+   "window": [2020, 2024],
+   "geography": "country",
+   "definition": "OWID crude birth rate per 1,000 people (UN WPP series), divided by 1,000 to an annual rate. The WDI SP.DYN.CBRT.IN bulk endpoint returns HTTP 502, so the OWID mirror of the same UN series is used. Direct match to the engine birth rate, before the fertility multiplier."
+  },
+  "death_rate": {
+   "dataset": "world_bank",
+   "source_id": "wdi_sp_dyn_cdrt_in",
+   "variable": "SP.DYN.CDRT.IN",
+   "transform": "scale_0.001",
+   "quantiles": [0.1, 0.9],
+   "window": [2020, 2024],
+   "geography": "country",
+   "definition": "WDI crude death rate per 1,000 people, divided by 1,000. Direct match to the engine death rate."
+  },
+  "transition_urbanization": {
+   "dataset": "world_bank",
+   "source_id": "wdi_sp_urb_totl_in_zs",
+   "variable": "SP.URB.TOTL.IN.ZS",
+   "transform": "scale_0.01",
+   "quantiles": [0.1, 0.9],
+   "window": [2020, 2024],
+   "geography": "country",
+   "definition": "WDI urban population (% of total). Engine transition_urbanization is a 0-1 transition index; the urban share is a proxy for the urbanization component only."
+  },
+  "materials_recycling": {
+   "dataset": "eurostat",
+   "source_id": "eurostat_cmur",
+   "variable": "cei_srm030",
+   "transform": "scale_0.01",
+   "quantiles": [0.1, 0.9],
+   "window": "latest",
+   "geography": "country",
+   "definition": "Eurostat circular material use rate: recycled material as a share of material demand (%). Engine recycling is the share of this year's material use met by recycled material. System boundaries differ (EU economy vs one constraint), so the observed rate is an upper-bound proxy for a closed-loop city."
+  },
+  "energy_learning_rate": {
+   "dataset": "owid",
+   "source_id": "owid_lcoe",
+   "variable": "Solar photovoltaic / Solar capacity",
+   "transform": "learning_curve",
+   "quantiles": null,
+   "window": [2010, 2024],
+   "geography": "world",
+   "definition": "OWID world solar PV LCOE and installed capacity. OLS of log(cost) on log(capacity): elasticity e = -slope, learning rate = 1 - 2^-e at each doubling. Engine energy_learning_rate is the exponent in cost = cost0 * (1 + cumulative output)^-e; cumulative output doubling is used as the capacity-doubling proxy."
+  }
+ },
+ "blocked": {
+  "substitution_sigma": "No fetched estimate. A CES substitution elasticity must be estimated from production data; the widened 0.8-1.0 range is an assumption.",
+  "materials_extraction": "No fetched series in engine units (index/yr). Physical extraction data exist, but mapping them to this index needs a conversion the project does not have.",
+  "capital_learning_rate": "No fetched capital-cost experience curve. The OWID series cover energy, not the capital stock.",
+  "capital_unit_cost": "Unit normalization, not an empirical quantity.",
+  "energy_unit_cost": "Unit normalization, not an empirical quantity.",
+  "finance_collateral_fraction": "No fetched cross-country collateral haircut series.",
+  "coordination_growth": "No fetched series for the coordination constraint; the engine variable is a mechanism, not an observed rate.",
+  "profit_share": "Would need a fetched capital-share series distinct from PWT labsh; labsh is assigned to wage_share only.",
+  "ownership_broadness": "No fetched ownership-broadness indicator.",
+  "social_withdrawal_weight": "Behavioural mechanism weight; no fetched estimate.",
+  "demographic_transition_weight": "Behavioural mechanism weight; no fetched estimate.",
+  "subsistence_demand": "Engine demand units are model-specific; WDI poverty lines are not convertible without a price level.",
+  "replacement_fertility": "Biological constant (~2.1 births/woman), not a fetched observed range.",
+  "need_*": "Structural input-output coefficients in model units; no fetched mapping.",
+  "*_service_rate": "Service-rate multipliers in model units; no fetched mapping."
+ }
+}

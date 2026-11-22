@@ -6,9 +6,13 @@ each pass.
 
 | File | Contents |
 |---|---|
-| `PLAN_STATE.md` | Recon facts, H01–H12 status, decisions and deviations |
+| `PROJECT_RULES.md` | Standing rules for every handout (procedure, hard rules, doc conventions) — read first |
+| `ARCHITECTURE.md` | module map, data flow, validation/reporting contract, integration view, open items |
+| `PLAN_STATE.md` | Recon facts, H01–H21 status, decisions and deviations |
 | `frozen_manifest.json` | SHA-256 of every frozen TWN/SIM file (H01 guard) |
-| `H01_base.md`, `H02_data_vault.md`, `H03_bottleneck_engine.md` | Working handouts (delete after use) |
+| `integration/AUDIT.md` | Read-only economy/FireFlow audit with verified/inferred marks |
+| `integration/CONTRACT.md` | Proposed system of record, flows, tier mapping (awaiting approval) |
+| `H01_base.md` … `H19_country_closed_accounts.md` | Working handouts with completion reports appended |
 | `../populaDyn_simu/ext/README.md` | H03 SIM extension contract, mechanisms, scoring |
 | `../populaDyn_simu/ext/H03_5000_run_report.md` | Detailed 5,000-scenario result |
 
@@ -20,3 +24,9 @@ Module contracts live next to the code:
 - `system_devpt_reports/populaDyn_simu/ext/README.md` — new SIM code contract
 
 Master doc set remains `system_devpt_reports/00_README_master.md`.
+
+## Standing rules
+
+Every handout follows `PROJECT_RULES.md` (procedure + hard rules). It lives
+here, with the handouts, because this repo keeps development docs under
+`system_devpt_reports/` rather than `docs/`.

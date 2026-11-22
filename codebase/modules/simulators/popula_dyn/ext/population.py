@@ -49,8 +49,26 @@ def _clip01(x):
     return np.clip(np.asarray(x, dtype=float), 0.0, 1.0)
 
 
+def _income_ratio(per_capita, params, units_mode: str):
+    """Income per person relative to the declared reference (H21 anchors).
+
+    `declared` converts the engine index through `anchoring.anchors`, so the
+    reference is a currency value per person per year. `index` is the legacy
+    path: no conversion, reference in index units, used only to reproduce runs
+    recorded before H21.
+    """
+    if str(units_mode) == "index":
+        return per_capita / np.maximum(params("income_reference", 1.0), 1e-9)
+    from modules.simulators.popula_dyn.ext.anchoring import anchors
+    real = anchors.to_real("output", per_capita)
+    return np.asarray(real, dtype=float) / np.maximum(
+        params("income_reference", 0.016), 1e-9)
+
+
 def fertility_multiplier(pop, output, area, labor_need, params,
-                         selected: Iterable[str]) -> Tuple[Any, Dict[str, Any]]:
+                         selected: Iterable[str], *,
+                         units_mode: str = "declared"
+                         ) -> Tuple[Any, Dict[str, Any]]:
     """Multiplicative fertility multiplier plus per-mechanism diagnostics.
 
     `params(name, default)` returns a scalar or a per-scenario array.
@@ -83,8 +101,7 @@ def fertility_multiplier(pop, output, area, labor_need, params,
         sharpness=params("role_sharpness", 8.0)))
     income = forms.apply(
         params("transition_form", "saturating"),
-        (output / np.maximum(pop, 1e-9))
-        / np.maximum(params("income_reference", 1.0), 1e-9),
+        _income_ratio(output / np.maximum(pop, 1e-9), params, units_mode),
         half=params("transition_half", 1.0),
         exponent=params("transition_exponent", 1.0),
         threshold=params("transition_threshold", 0.5),

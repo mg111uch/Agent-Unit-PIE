@@ -1,0 +1,50 @@
+GraphEditor server starting at http://localhost:8004
+INFO:     Started server process [8651]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60230 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60230 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60238 - "GET /static/script/main.js?v=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60230 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60254 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60238 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60260 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60270 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60280 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60270 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60280 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60260 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60260 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60270 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60260 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50774 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50774 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50788 - "GET /static/script/main.js?v=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50774 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50788 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50804 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50800 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50814 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50798 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50788 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50804 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50804 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50804 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50788 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50798 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52794 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52794 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52806 - "GET /static/script/main.js?v=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52816 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52806 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52818 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52828 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52794 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52844 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52844 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52816 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52794 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52794 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52816 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52844 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK

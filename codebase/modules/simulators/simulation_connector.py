@@ -684,5 +684,5 @@ class SimulationConnector:
         except Exception as e:
             import subprocess as sp, json as _js
             meta_json = _js.dumps({"observation": obs, "baseline": obs.get("baseline"), "metric": obs.get("metric"), "outcome": verdict, "direction": obs.get("direction"), "horizon": obs.get("horizon"), "simulator": obs.get("simulator"), "version_id": obs.get("version_id"), "claim_strength": obs.get("claim_strength", "HYPOTHESIS"), "validity": {"valid_for_version": obs.get("version_id"), "status": "ACTIVE", "simulator": obs.get("simulator")}})
-            result = sp.run(["python", "scripts/topic_ops.py", "add-node", "--topic", self.topic, "--name", name, "--premise", premise, "--side", "argument", "--type", "observation", "--metadata", meta_json, "--json"], capture_output=True, text=True, cwd=str(self.base_path.parent.parent.parent))
+            result = sp.run(["python", "scripts/kernel/topic_ops.py", "add-node", "--topic", self.topic, "--name", name, "--premise", premise, "--side", "argument", "--type", "observation", "--metadata", meta_json, "--json"], capture_output=True, text=True, cwd=str(self.base_path.parent.parent.parent))
             return {"run_id": run_id, "name": name, "verdict": verdict, "observation": obs, "returncode": result.returncode, "stdout": result.stdout, "stderr": result.stderr + f" direct_err:{e}"}

@@ -1,7 +1,8 @@
-"""Phase 1 ledger: economy tables in data/market.db (SQLite only).
+"""Phase 1 ledger: economy tables in data/economy.db (SQLite only).
 
-Same db-path/connect pattern as stock_analyser/data/store.py.
-record_* use INSERT OR IGNORE → content-hash ids are idempotent.
+`data/market.db` belongs to `stock_analyser` (market bars); the economy never
+opens it. Same db-path/connect pattern as `stock_analyser/data/store.py`.
+record_* use INSERT OR IGNORE -> content-hash ids are idempotent.
 """
 from __future__ import annotations
 import json
@@ -67,14 +68,14 @@ def get_db_path(db_path: Optional[str] = None) -> Path:
     # Tests and deployments isolate state with PIE_DATA_ROOT.
     env = os.environ.get("PIE_DATA_ROOT")
     if env:
-        return Path(env) / "market.db"
-    # codebase/modules/economy/ledger.py -> workspace/data/market.db
+        return Path(env) / "economy.db"
+    # codebase/modules/economy/ledger.py -> workspace/data/economy.db
     here = Path(__file__).resolve()
     ws = here.parents[3]  # .../Agentic_Unit_PIE
-    cand = ws / "data" / "market.db"
+    cand = ws / "data" / "economy.db"
     if cand.parent.exists():
         return cand
-    return Path("data/market.db")
+    return Path("data/economy.db")
 
 
 def connect(db_path: Optional[str] = None) -> sqlite3.Connection:

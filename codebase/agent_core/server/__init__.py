@@ -164,6 +164,12 @@ from agent_core.server import economy_routes as _economy_routes  # noqa: F401
 # Read-only economy/twin/simulation viewer (registers /api/twin/*)
 from agent_core.server import twin_routes as _twin_routes  # noqa: F401
 
+# Paper-league portfolio / trees / actions (registers /api/paper/*)
+from agent_core.server import paper_routes as _paper_routes  # noqa: F401
+
+# Extension-bar plugin discovery + background start (registers /api/plugins/*)
+from agent_core.server import plugin_routes as _plugin_routes  # noqa: F401
+
 # Serve frontend at / (no-cache for development)
 _frontend_dir = os.path.normpath(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "frontend"))
 if os.path.isdir(_frontend_dir):

@@ -1,8 +1,9 @@
 # Economy (Level 1) — PIE-side economic layer ("Moonshot economic layer")
 
 > Agent rule: shipped features → §2; unimplemented → `02_roadmap_master.md` + this dir's `roadmap.md`; next task → `status.md` (doc-set level: `04_iteration_log.md`). **No Status column; no session-step labels** (`Phase X`, `Twin-bridge X`, …) — name features by what they are.
-> Code: `$PIE_ROOT/codebase/modules/economy/` · Ledger/domain store: `data/market.db` (stock precedent; `kernel.db` stays cognition-only) · Docs: `system_devpt_reports/economy/` · FireFlow counterpart: `fireflow_app/README.md`.
+> Code: `$PIE_ROOT/codebase/modules/economy/` · Ledger/domain store: `data/economy.db` (`data/market.db` belongs to `stock_analyser`; `kernel.db` stays cognition-only) · Docs: `system_devpt_reports/economy/` · FireFlow counterpart: `fireflow_app/README.md`.
 > **Level-2 files (same dir, still live):** `roadmap.md` (unimplemented/deferred only), `status.md` (next task + recent changes).
+> Project rules: `system_devpt_reports/sim_twn/PROJECT_RULES.md`; the TWN/SIM/economy integration contract is `system_devpt_reports/sim_twn/integration/CONTRACT.md` (proposed, awaiting approval).
 
 ## 1. Purpose & position
 
@@ -15,7 +16,7 @@ The economy module turns PIE cognition into **earning**: score demand with evide
 ### 2.1 Economic core
 | Feature | Notes |
 |---|---|
-| Economic Object Model (Unit / Opportunity / Task / Transaction + ledger in `market.db`) | shared language with FireFlow |
+| Economic Object Model (Unit / Opportunity / Task / Transaction + ledger in `economy.db`) | shared language with FireFlow |
 | Opportunity engine | demand×fit×margin×speed×cost×scalability×adjacency + debate hook — `scoring.py`, `challenge.py`, `score_cli.py` (FireFlow thin proxy) |
 | Opportunity evidence + expected value | `scoring.score_with_evidence`: `{confidence, evidence_age, evidence_count, source_diversity}` gate/scale the 7-factor score (no-evidence PASS capped at WATCH); EV = P×contribution − loss − opportunity_cost |
 | Twin snapshots → Unit ledger | `twin_bridge.py`: CityTwin/CompanyTwin snapshot to ledger |
@@ -26,22 +27,22 @@ The economy module turns PIE cognition into **earning**: score demand with evide
 | Execution pipeline | `execution.py` `run_experiment` / `record_outcome_tx`: score→stage→approve→delta |
 | Economic loop subgraph | `data/workflows/economic_loop.json` (12-node observe→pivot→observe), wired into `research_development` subgraphs |
 | Industrial graph lite | `industrial.py` suppliers/map/gaps/paths — supplier/capability queries, no new tables |
-| Fiscal ledger | `fiscal.py` `record_fiscal`/`query_fiscal`; `fiscal_runs` in `market.db` — runs → queryable cost-vs-benefit |
+| Fiscal ledger | `fiscal.py` `record_fiscal`/`query_fiscal`; `fiscal_runs` in `economy.db` — runs → queryable cost-vs-benefit |
 | Barter kernel | `scoring.barter_price` wraps popula_dyn `core/scarcity.py`; used by sim `trade_ag`/`produce`; no currency, no ledger writes |
 | Economic event adapter | `event_adapter.py`: FireFlow-shaped `PaymentSettled` → kernel event + `capital_flow` signal via `kernel_bus` (score_cli proxy pattern, **no external calls**) |
 [LOOPHOLE INT-01 · S1] The event adapter is shape-only; no documented live FireFlow→kernel transport. [/LOOPHOLE]
-[LOOPHOLE INT-04 · S2] `market.db` ledger/prospects overlap FireFlow's authoritative store — declare ownership. [/LOOPHOLE]
+[LOOPHOLE INT-04 · S2] `economy.db` ledger/prospects overlap FireFlow's authoritative store — declare ownership. `market.db` is stock-only and no longer used by economy/FF code. [/LOOPHOLE]
 
 ### 2.2 Revenue acquisition (prospect → offer → outreach → delivery)
 | Feature | Notes |
 |---|---|
-| Prospect evidence + pain score + decision | `prospects.py`: `pro_<hash>` id; evidence/triggers/value/contactability/confidence; geometric-mean pain (evidence×value×fit×access×urgency×pilot_prob); decide IGNORE / RESEARCH / OUTREACH / PILOT; persisted in `market.db.prospects` |
+| Prospect evidence + pain score + decision | `prospects.py`: `pro_<hash>` id; evidence/triggers/value/contactability/confidence; geometric-mean pain (evidence×value×fit×access×urgency×pilot_prob); decide IGNORE / RESEARCH / OUTREACH / PILOT; persisted in `economy.db.prospects` |
 | Prospect discovery + ranking | `discovery.py`: manual/signal collectors; **honest deferred stubs for live Udyam / GeM / ONDC**; `rank()` dedups and orders by pain with decision attached |
 | Service templates + quote | `service_templates.py`: 2 seeds (`supplier_discovery_100`, `price_collection_50`); cost-plus quote; `instantiate()` emits FireFlow tasks + PIE proposal envelope |
 | Outreach drafts + gates | `outreach.py`: evidence-only drafts (STOP footer), approval gate (price/confidence), keyword response classifier, 7-day frequency cap |
 | Delivery bridge + margin gate | `delivery.py`: template→project tree; `check_margin()` blocks negative-contribution payouts; `worker_brief()` earn-path instructions |
 | Revenue metrics + experiments | `revenue.py`: funnel conversions, time-to-first-revenue, min-N A/B with kernel-ready findings |
-| Live discovery job | `revenue_job.py`: real 2026 expansion seeds → rank → top-5 priced offers; persists to `market.db`, **sends nothing** |
+| Live discovery job | `revenue_job.py`: real 2026 expansion seeds → rank → top-5 priced offers; persists to `economy.db`, **sends nothing** |
 
 ### 2.3 Job-search agent
 | Feature | Notes |
@@ -61,7 +62,7 @@ Never build a LinkedIn scraper/automation bot; use official APIs, public ATS fee
 cd $PIE_ROOT
 # 1. Dry run: 20 seeds → rank → top-5 offers, no writes
 conda run -n myenv python codebase/modules/economy/revenue_job.py --no-persist
-# 2. Live: persists to market.db, sends nothing (drop the flag)
+# 2. Live: persists to economy.db, sends nothing (drop the flag)
 conda run -n myenv python codebase/modules/economy/revenue_job.py
 # 3. Inspect the CRM
 conda run -n myenv python -c "import sys;sys.path.insert(0,'codebase');from modules.economy import ledger;print(len(ledger.list_table('prospects')))"

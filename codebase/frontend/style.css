@@ -51,7 +51,7 @@ textarea::-webkit-scrollbar-thumb { background:#52525b; border-radius:3px; }
 .markdown-body tr:nth-child(even) { background:#18181b; }
 .markdown-body hr { border:0; border-top:1px solid #27272a; margin:1rem 0; }
 .markdown-body img { max-width:100%; border-radius:6px; }
-.markdown-body strong { font-weight:600; color:#e4e4e7; }
+.markdown-body strong { font-weight:600; color:#569cd6; }
 
 /* Markdown display rules — system_devpt_reports/MARKDOWN_DISPLAY_RULES.md */
 .md-preview { max-width:56rem; margin:0 auto; padding:2rem 2.5rem 4rem; }
@@ -109,6 +109,10 @@ textarea::-webkit-scrollbar-thumb { background:#52525b; border-radius:3px; }
 /* Markdown editor — VS Code Dark+ token colours (scoped via .cm-md) */
 .cm-md .CodeMirror { line-height:1.75; }
 .cm-md .cm-formatting { color:#6e7681; font-weight:400; font-style:normal; }
+.cm-md .cm-md-list-item { color:#e4e4e7; }
+.cm-md .cm-formatting-list { color:#569cd6; font-weight:600; }
+.cm-md .cm-formatting-strong { color:#569cd6; font-weight:600; }
+.cm-md .cm-formatting-code { color:#dcdcaa; }
 .cm-md .cm-header { color:#569cd6; font-weight:400; font-size:1em; }
 .cm-md .cm-strong { color:#569cd6; font-weight:700; }
 .cm-md .cm-em { color:#c586c0; font-style:italic; }

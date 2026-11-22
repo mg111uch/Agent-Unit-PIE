@@ -1,0 +1,1102 @@
+{
+ "version": "h21-v1",
+ "rule": "a data slice used to set a parameter range may never be used in a gate; gates use disjoint years or a different variable",
+ "slices": [
+  {
+   "source_id": "owid_crude_birth_rate",
+   "variable": "Birth rate",
+   "years": [
+    2020,
+    2024
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "birth_rate",
+   "source_range": [
+    0.008233,
+    0.032416
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "csh_i",
+   "years": [
+    2015,
+    2023
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "capital_reinvest_rate",
+   "source_range": [
+    0.121828,
+    0.341197
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "wdi_sp_dyn_cdrt_in",
+   "variable": "SP.DYN.CDRT.IN",
+   "years": [
+    2020,
+    2024
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "death_rate",
+   "source_range": [
+    0.005047,
+    0.012137
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "wdi_eg_use_pcap_kg_oe",
+   "variable": "energy_use_pc",
+   "years": [
+    1990,
+    2012
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "energy_intensity_decline",
+   "source_range": [
+    -0.013263,
+    0.044358
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "owid_lcoe",
+   "variable": "Solar photovoltaic / Solar capacity",
+   "years": [
+    2010,
+    2024
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "energy_learning_rate",
+   "source_range": [
+    0.57882,
+    0.687655
+   ],
+   "quantiles": null
+  },
+  {
+   "source_id": "wdi_fr_inr_lend",
+   "variable": "FR.INR.LEND",
+   "years": [
+    2015,
+    2024
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "finance_interest_rate",
+   "source_range": [
+    0.0435,
+    0.193133
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "real_gdp_pwt / population",
+   "years": [
+    2015,
+    2023
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "income_reference",
+   "source_range": [
+    0.00255949727499649,
+    0.059073053450351645
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "wdi_sl_tlf_cact_zs",
+   "variable": "SL.TLF.CACT.ZS",
+   "years": [
+    2015,
+    2024
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "labor_participation",
+   "source_range": [
+    0.45506,
+    0.74297
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "eurostat_mfa",
+   "variable": "DMC",
+   "years": [
+    1990,
+    2012
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "materials_intensity_decline",
+   "source_range": [
+    -0.001244,
+    0.033357
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "eurostat_cmur",
+   "variable": "cei_srm030",
+   "years": [
+    2024,
+    2024
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "materials_recycling",
+   "source_range": [
+    0.026,
+    0.2094
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "wdi_ny_gns_ictr_zs",
+   "variable": "NY.GNS.ICTR.ZS",
+   "years": [
+    2015,
+    2024
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "savings_rate",
+   "source_range": [
+    0.107474,
+    0.352852
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "wdi_sp_urb_totl_in_zs",
+   "variable": "SP.URB.TOTL.IN.ZS",
+   "years": [
+    2020,
+    2024
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "transition_urbanization",
+   "source_range": [
+    0.289854,
+    0.940377
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "labsh",
+   "years": [
+    2015,
+    2023
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "wage_share",
+   "source_range": [
+    0.322061,
+    0.637606
+   ],
+   "quantiles": [
+    0.1,
+    0.9
+   ]
+  },
+  {
+   "source_id": "wdi_ny_gdp_mktp_kd",
+   "variable": "gdp_constant",
+   "years": [
+    1960,
+    2025
+   ],
+   "countries": "split:window_end",
+   "use": "gate",
+   "gate": "G1",
+   "split": {
+    "by": "window end year",
+    "train": "<= 2000",
+    "test": "> 2000",
+    "train_end_year": 2000
+   }
+  },
+  {
+   "source_id": "twins_series_delhi",
+   "variable": "gdp_nsdp",
+   "years": [
+    1993,
+    2025
+   ],
+   "countries": "delhi_ua",
+   "use": "gate",
+   "gate": "G1",
+   "split": {
+    "by": "window end year",
+    "train": "<= 2000",
+    "test": "> 2000",
+    "train_end_year": 2000
+   }
+  },
+  {
+   "source_id": "ghsl_ucdb_general",
+   "variable": "GC_POP_TOT_2025",
+   "years": [
+    2025,
+    2025
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G2",
+   "split": {
+    "by": "city_hash",
+    "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+    "salt": "h24",
+    "test_fold": 0,
+    "n_test": 3877,
+    "n_train": 7533,
+    "n_india_test": 663
+   }
+  },
+  {
+   "source_id": "ghsl_ucdb_socioeconomic",
+   "variable": "SC_GDP_SUM_2020",
+   "years": [
+    2020,
+    2020
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G2",
+   "split": {
+    "by": "city_hash",
+    "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+    "salt": "h24",
+    "test_fold": 0,
+    "n_test": 3877,
+    "n_train": 7533,
+    "n_india_test": 663
+   }
+  },
+  {
+   "source_id": "ghsl_ucdb_infrastructure",
+   "variable": "IN_ROA_LEN_2024",
+   "years": [
+    2024,
+    2024
+   ],
+   "countries": "split:test,india",
+   "use": "gate",
+   "gate": "G2",
+   "split": {
+    "by": "city_hash",
+    "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+    "salt": "h24",
+    "test_fold": 0,
+    "n_test": 3877,
+    "n_train": 7533,
+    "n_india_test": 663
+   }
+  },
+  {
+   "source_id": "owid_crude_birth_rate",
+   "variable": "Birth rate",
+   "years": [
+    2019,
+    2019
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G3",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "year": 2019,
+    "held_out_years": [
+     [
+      2020,
+      2024
+     ]
+    ],
+    "train": 141,
+    "test": 65
+   }
+  },
+  {
+   "source_id": "wdi_ny_gdp_mktp_kd",
+   "variable": "gdp_constant",
+   "years": [
+    2019,
+    2019
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G3",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "year": 2019,
+    "held_out_years": [
+     [
+      2020,
+      2024
+     ]
+    ],
+    "train": 141,
+    "test": 65
+   }
+  },
+  {
+   "source_id": "wdi_sp_pop_totl",
+   "variable": "population",
+   "years": [
+    2019,
+    2019
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G3",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "year": 2019,
+    "held_out_years": [
+     [
+      2020,
+      2024
+     ]
+    ],
+    "train": 141,
+    "test": 65
+   }
+  },
+  {
+   "source_id": "wdi_ne_gdi_totl_cd",
+   "variable": "investment",
+   "years": [
+    2014,
+    2014
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G4",
+   "split": {
+    "by": "country_hash + year window",
+    "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+    "sourcing_windows_excluded": [
+     [
+      2015,
+      2024
+     ]
+    ],
+    "investment_test_countries": 54,
+    "savings_test_countries": 50,
+    "year": 2014,
+    "held_out_years": {
+     "by": "year_window",
+     "excluded_windows": [
+      [
+       2015,
+       2024
+      ]
+     ],
+     "year": 2014,
+     "candidates": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+     ]
+    }
+   }
+  },
+  {
+   "source_id": "wdi_ny_gns_ictr_cd",
+   "variable": "savings",
+   "years": [
+    2014,
+    2014
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G4",
+   "split": {
+    "by": "country_hash + year window",
+    "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+    "sourcing_windows_excluded": [
+     [
+      2015,
+      2024
+     ]
+    ],
+    "investment_test_countries": 54,
+    "savings_test_countries": 50,
+    "year": 2014,
+    "held_out_years": {
+     "by": "year_window",
+     "excluded_windows": [
+      [
+       2015,
+       2024
+      ]
+     ],
+     "year": 2014,
+     "candidates": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+     ]
+    }
+   }
+  },
+  {
+   "source_id": "wdi_ny_gdp_mktp_cd",
+   "variable": "gdp_current",
+   "years": [
+    2014,
+    2014
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G4",
+   "split": {
+    "by": "country_hash + year window",
+    "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+    "sourcing_windows_excluded": [
+     [
+      2015,
+      2024
+     ]
+    ],
+    "investment_test_countries": 54,
+    "savings_test_countries": 50,
+    "year": 2014,
+    "held_out_years": {
+     "by": "year_window",
+     "excluded_windows": [
+      [
+       2015,
+       2024
+      ]
+     ],
+     "year": 2014,
+     "candidates": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+     ]
+    }
+   }
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "capital_stock",
+   "years": [
+    2014,
+    2014
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G4",
+   "split": {
+    "by": "country_hash + year window",
+    "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+    "sourcing_windows_excluded": [
+     [
+      2015,
+      2024
+     ]
+    ],
+    "investment_test_countries": 54,
+    "savings_test_countries": 50,
+    "year": 2014,
+    "held_out_years": {
+     "by": "year_window",
+     "excluded_windows": [
+      [
+       2015,
+       2024
+      ]
+     ],
+     "year": 2014,
+     "candidates": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+     ]
+    }
+   }
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "real_gdp_pwt",
+   "years": [
+    2014,
+    2014
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G4",
+   "split": {
+    "by": "country_hash + year window",
+    "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+    "sourcing_windows_excluded": [
+     [
+      2015,
+      2024
+     ]
+    ],
+    "investment_test_countries": 54,
+    "savings_test_countries": 50,
+    "year": 2014,
+    "held_out_years": {
+     "by": "year_window",
+     "excluded_windows": [
+      [
+       2015,
+       2024
+      ]
+     ],
+     "year": 2014,
+     "candidates": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+     ]
+    }
+   }
+  },
+  {
+   "source_id": "twins_series_delhi",
+   "variable": "population",
+   "years": [
+    1981,
+    2025
+   ],
+   "countries": "delhi_ua",
+   "use": "gate",
+   "gate": "G5",
+   "split": {
+    "by": "time",
+    "rule": "H12 rolling origins",
+    "cutoffs": {
+     "population": [
+      2001,
+      2014,
+      2019,
+      2024
+     ],
+     "gdp_nsdp": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ],
+     "nsdp_per_capita": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ]
+    },
+    "initialization": "observed start state at each cutoff year"
+   }
+  },
+  {
+   "source_id": "twins_series_delhi",
+   "variable": "gdp_nsdp",
+   "years": [
+    1981,
+    2025
+   ],
+   "countries": "delhi_ua",
+   "use": "gate",
+   "gate": "G5",
+   "split": {
+    "by": "time",
+    "rule": "H12 rolling origins",
+    "cutoffs": {
+     "population": [
+      2001,
+      2014,
+      2019,
+      2024
+     ],
+     "gdp_nsdp": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ],
+     "nsdp_per_capita": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ]
+    },
+    "initialization": "observed start state at each cutoff year"
+   }
+  },
+  {
+   "source_id": "twins_series_delhi",
+   "variable": "nsdp_per_capita",
+   "years": [
+    1981,
+    2025
+   ],
+   "countries": "delhi_ua",
+   "use": "gate",
+   "gate": "G5",
+   "split": {
+    "by": "time",
+    "rule": "H12 rolling origins",
+    "cutoffs": {
+     "population": [
+      2001,
+      2014,
+      2019,
+      2024
+     ],
+     "gdp_nsdp": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ],
+     "nsdp_per_capita": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ]
+    },
+    "initialization": "observed start state at each cutoff year"
+   }
+  },
+  {
+   "source_id": "wdi_eg_use_pcap_kg_oe",
+   "variable": "energy_use_total",
+   "years": [
+    2013,
+    2024
+   ],
+   "countries": "all",
+   "use": "gate",
+   "gate": "G6",
+   "split": {
+    "by": "country",
+    "train": "all observed countries",
+    "test": "none; the comparison is descriptive",
+    "initialization": "observed Delhi start state (H21 task 3)"
+   }
+  },
+  {
+   "source_id": "wdi_eg_use_pcap_kg_oe",
+   "variable": "energy_use_pc",
+   "years": [
+    2013,
+    2024
+   ],
+   "countries": "split:init",
+   "use": "gate",
+   "gate": "G6",
+   "split": {
+    "by": "country",
+    "train": "all observed countries",
+    "test": "none; the comparison is descriptive",
+    "initialization": "observed Delhi start state (H21 task 3)"
+   }
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "rgdpna,rnna,emp,hc,labsh,rtfpna",
+   "years": [
+    1990,
+    2014
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G7",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "period": [
+     1990,
+     2014
+    ],
+    "n_test": 38,
+    "n_train": 82
+   }
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "rgdpna,pop",
+   "years": [
+    1990,
+    2014
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G8",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "n_test": 53,
+    "n_train": 129,
+    "period": [
+     1990,
+     2014
+    ]
+   }
+  },
+  {
+   "source_id": "eurostat_mfa",
+   "variable": "DMC",
+   "years": [
+    2013,
+    2023
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G9",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "period": [
+     2013,
+     2023
+    ],
+    "n_test": 11,
+    "n_train": 24
+   }
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "rgdpna",
+   "years": [
+    2013,
+    2023
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G9",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "period": [
+     2013,
+     2023
+    ],
+    "n_test": 11,
+    "n_train": 24
+   }
+  },
+  {
+   "source_id": "wdi_ny_gdp_mktp_kd",
+   "variable": "gdp_constant",
+   "years": [
+    1960,
+    2025
+   ],
+   "countries": "split:train",
+   "use": "gate",
+   "gate": "G10",
+   "split": {
+    "by": "country_hash",
+    "salt": "h21",
+    "test_fold": 0,
+    "n_test": 63,
+    "n_train": 139,
+    "calibration": "train fold only",
+    "scoring": "test fold only"
+   }
+  },
+  {
+   "source_id": "wdi_ny_gdp_mktp_kd",
+   "variable": "gdp_constant",
+   "years": [
+    1960,
+    2025
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G10",
+   "split": {
+    "by": "country_hash",
+    "salt": "h21",
+    "test_fold": 0,
+    "n_test": 63,
+    "n_train": 139,
+    "calibration": "train fold only",
+    "scoring": "test fold only"
+   }
+  }
+ ],
+ "gates": [
+  {
+   "name": "G1",
+   "status": "fail",
+   "split": {
+    "by": "window end year",
+    "train": "<= 2000",
+    "test": "> 2000",
+    "train_end_year": 2000
+   }
+  },
+  {
+   "name": "G2",
+   "status": "fail",
+   "split": {
+    "by": "city_hash",
+    "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+    "salt": "h24",
+    "test_fold": 0,
+    "n_test": 3877,
+    "n_train": 7533,
+    "n_india_test": 663
+   }
+  },
+  {
+   "name": "G3",
+   "status": "fail",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "year": 2019,
+    "held_out_years": [
+     [
+      2020,
+      2024
+     ]
+    ],
+    "train": 141,
+    "test": 65
+   }
+  },
+  {
+   "name": "G4",
+   "status": "pass",
+   "split": {
+    "by": "country_hash + year window",
+    "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+    "sourcing_windows_excluded": [
+     [
+      2015,
+      2024
+     ]
+    ],
+    "investment_test_countries": 54,
+    "savings_test_countries": 50,
+    "year": 2014,
+    "held_out_years": {
+     "by": "year_window",
+     "excluded_windows": [
+      [
+       2015,
+       2024
+      ]
+     ],
+     "year": 2014,
+     "candidates": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+     ]
+    }
+   }
+  },
+  {
+   "name": "G5",
+   "status": "fail",
+   "split": {
+    "by": "time",
+    "rule": "H12 rolling origins",
+    "cutoffs": {
+     "population": [
+      2001,
+      2014,
+      2019,
+      2024
+     ],
+     "gdp_nsdp": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ],
+     "nsdp_per_capita": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ]
+    },
+    "initialization": "observed start state at each cutoff year"
+   }
+  },
+  {
+   "name": "G6",
+   "status": "fail",
+   "split": {
+    "by": "country",
+    "train": "all observed countries",
+    "test": "none; the comparison is descriptive",
+    "initialization": "observed Delhi start state (H21 task 3)"
+   }
+  },
+  {
+   "name": "G7",
+   "status": "pass",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "period": [
+     1990,
+     2014
+    ],
+    "n_test": 38,
+    "n_train": 82
+   }
+  },
+  {
+   "name": "G8",
+   "status": "fail",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "n_test": 53,
+    "n_train": 129,
+    "period": [
+     1990,
+     2014
+    ]
+   }
+  },
+  {
+   "name": "G9",
+   "status": "pass",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "period": [
+     2013,
+     2023
+    ],
+    "n_test": 11,
+    "n_train": 24
+   }
+  },
+  {
+   "name": "G10",
+   "status": "fail",
+   "split": {
+    "by": "country_hash",
+    "salt": "h21",
+    "test_fold": 0,
+    "n_test": 63,
+    "n_train": 139,
+    "calibration": "train fold only",
+    "scoring": "test fold only"
+   }
+  }
+ ],
+ "undeclared_gates": [],
+ "generated_from": [
+  "params/registry.json provenance",
+  "gate rows' slices"
+ ],
+ "overlaps": [],
+ "clean": true
+}

@@ -1,0 +1,4605 @@
+{
+ "version": "h25-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "rows": [
+  {
+   "name": "G1",
+   "title": "growth frontier",
+   "status": "fail",
+   "source_ids": [
+    "wdi_ny_gdp_mktp_kd",
+    "twins_series_delhi"
+   ],
+   "metric": "sustained 20/30/50-year GDP multiples",
+   "tolerance": {
+    "basis": "test p10-p90 of country windows",
+    "train_end_year": 2000
+   },
+   "observed": {
+    "20": {
+     "train": {
+      "n": 2735,
+      "p10": 1.2367908626050106,
+      "median": 1.9338183286078654,
+      "p90": 3.52821893772615,
+      "min": 0.09663742189653125,
+      "max": 20.440832635616957
+     },
+     "test": {
+      "n": 4611,
+      "p10": 1.221042033096134,
+      "median": 1.8906928009243167,
+      "p90": 3.2837707762256265,
+      "min": 0.19385902095763374,
+      "max": 81.0950841333025
+     },
+     "full": {
+      "n": 7346,
+      "p10": 1.2320340359951414,
+      "median": 1.9067781228836047,
+      "p90": 3.3911415802367433,
+      "min": 0.09663742189653125,
+      "max": 81.0950841333025
+     }
+    },
+    "30": {
+     "train": {
+      "n": 1280,
+      "p10": 1.5748520895693157,
+      "median": 2.834015320847747,
+      "p90": 5.804401366761106,
+      "min": 0.14383471389210445,
+      "max": 26.21592424994994
+     },
+     "test": {
+      "n": 4097,
+      "p10": 1.43945941451644,
+      "median": 2.5048235175367983,
+      "p90": 5.289702790250223,
+      "min": 0.14568013166538132,
+      "max": 105.54517332547968
+     },
+     "full": {
+      "n": 5377,
+      "p10": 1.4735095342903912,
+      "median": 2.59062640588492,
+      "p90": 5.413794478473234,
+      "min": 0.14383471389210445,
+      "max": 105.54517332547968
+     }
+    },
+    "50": {
+     "train": {
+      "n": 0
+     },
+     "test": {
+      "n": 1973,
+      "p10": 2.357035978467651,
+      "median": 5.124107779391286,
+      "p90": 13.76989009860365,
+      "min": 0.32792005274657254,
+      "max": 82.33670158272633
+     },
+     "full": {
+      "n": 1973,
+      "p10": 2.357035978467651,
+      "median": 5.124107779391286,
+      "p90": 13.76989009860365,
+      "min": 0.32792005274657254,
+      "max": 82.33670158272633
+     }
+    }
+   },
+   "model": {
+    "20": 36.13190705579242,
+    "30": 44.25873599385431,
+    "50": 33.752098756914606
+   },
+   "split": {
+    "by": "window end year",
+    "train": "<= 2000",
+    "test": "> 2000",
+    "train_end_year": 2000
+   },
+   "detail": "urban adoption 0 is outside the observed test band for at least one horizon; reported, not tuned",
+   "suspected": "",
+   "components": {
+    "horizons": [
+     {
+      "horizon": 20,
+      "engine_multiple": 36.13190705579242,
+      "test_band": [
+       1.221042033096134,
+       3.2837707762256265
+      ],
+      "inside": false,
+      "basis": "test"
+     },
+     {
+      "horizon": 30,
+      "engine_multiple": 44.25873599385431,
+      "test_band": [
+       1.43945941451644,
+       5.289702790250223
+      ],
+      "inside": false,
+      "basis": "test"
+     },
+     {
+      "horizon": 50,
+      "engine_multiple": 33.752098756914606,
+      "test_band": [
+       2.357035978467651,
+       13.76989009860365
+      ],
+      "inside": false,
+      "basis": "test"
+     }
+    ],
+    "delhi_20y_multiples": [
+     21.34409972927162,
+     19.154742466751546,
+     19.679127428222742,
+     18.360835081880666,
+     16.402248297445006,
+     15.352254330595185,
+     14.706665288513653,
+     11.429746722639386,
+     12.527001782054116,
+     12.862741224762194
+    ],
+    "city_note": "Delhi GDP multiples are descriptive; the gate band is country-level."
+   },
+   "slices": [
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      1960,
+      2025
+     ],
+     "countries": "split:window_end"
+    },
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "gdp_nsdp",
+     "years": [
+      1993,
+      2025
+     ],
+     "countries": "delhi_ua"
+    }
+   ],
+   "units": {},
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  {
+   "name": "G2",
+   "title": "urban scaling",
+   "status": "fail",
+   "source_ids": [
+    "ghsl_ucdb_general",
+    "ghsl_ucdb_socioeconomic",
+    "ghsl_ucdb_infrastructure"
+   ],
+   "metric": "output elasticity beta in Y = a * population^beta (GHSL urban centres, held-out city fold)",
+   "tolerance": {
+    "basis": "bootstrap 95% CI of the held-out output slope",
+    "bootstrap": 1000,
+    "seed": 0,
+    "test": "engine agglomeration beta range inside the CI"
+   },
+   "observed": {
+    "output": {
+     "n": 3877,
+     "beta": 1.1489,
+     "ci95": [
+      1.1147,
+      1.185
+     ],
+     "sd": 0.0175
+    },
+    "infrastructure": {
+     "n": 3877,
+     "beta": 1.0651,
+     "ci95": [
+      1.0344,
+      1.0938
+     ],
+     "sd": 0.0156
+    },
+    "india_output": {
+     "n": 663,
+     "beta": 1.0489,
+     "ci95": [
+      0.9906,
+      1.0994
+     ],
+     "sd": 0.028
+    },
+    "output_truth": "derived",
+    "years": {
+     "output_p": 2020,
+     "population": 2025,
+     "road": 2024
+    }
+   },
+   "model": {
+    "packs": {
+     "urban": {
+      "agglomeration_exponent": 0.0,
+      "beta_output": 1.0
+     },
+     "futuristic": {
+      "agglomeration_exponent": 0.05,
+      "beta_output": 1.05
+     }
+    },
+    "range": [
+     1.0,
+     1.05
+    ],
+    "sizes": [
+     1000000,
+     2000000
+    ]
+   },
+   "split": {
+    "by": "city_hash",
+    "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+    "salt": "h24",
+    "test_fold": 0,
+    "n_test": 3877,
+    "n_train": 7533,
+    "n_india_test": 663
+   },
+   "detail": "held-out output beta 1.149 [1.115, 1.185] (n=3877); engine agglomeration beta 1.000-1.050 (urban 1.000, futuristic 1.050). engine outside the CI; reported, not tuned. India beta 1.049 [0.991, 1.099] (n=663), engine inside. Road beta 1.065 [1.034, 1.094] has no engine counterpart and is not scored. City output is a GHSL downscaled PPP estimate, truth tier derived.",
+   "suspected": "the GHSL GDP is a downscaled raster sum, so the output slope inherits the downscaling method, not city accounts; road length is a 2024 snapshot against 2025 boundaries",
+   "components": {
+    "plan": "global + India, output scored, road reported",
+    "min_cities": 100
+   },
+   "slices": [
+    {
+     "source_id": "ghsl_ucdb_general",
+     "variable": "GC_POP_TOT_2025",
+     "years": [
+      2025,
+      2025
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "ghsl_ucdb_socioeconomic",
+     "variable": "SC_GDP_SUM_2020",
+     "years": [
+      2020,
+      2020
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "ghsl_ucdb_infrastructure",
+     "variable": "IN_ROA_LEN_2024",
+     "years": [
+      2024,
+      2024
+     ],
+     "countries": "split:test,india"
+    }
+   ],
+   "units": {},
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  {
+   "name": "G3",
+   "title": "demographic transition",
+   "status": "fail",
+   "source_ids": [
+    "owid_crude_birth_rate",
+    "wdi_ny_gdp_mktp_kd",
+    "wdi_sp_pop_totl"
+   ],
+   "metric": "held-out country elasticity of log birth rate to log GDP pc",
+   "tolerance": {
+    "basis": "95% CI of the held-out slope",
+    "value": 0.04712503037507323,
+    "income_step": 1.25
+   },
+   "observed": {
+    "year": 2019,
+    "train": {
+     "n": 141,
+     "slope": -0.2808624218728696,
+     "intercept": 5.312281307166739,
+     "se": 0.018187183481522668,
+     "r2": 0.6317709346567992
+    },
+    "test": {
+     "n": 65,
+     "slope": -0.3107275581641723,
+     "intercept": 5.534472662397936,
+     "se": 0.024043382844425115,
+     "r2": 0.726110736993554
+    },
+    "n_train": 141,
+    "n_test": 65
+   },
+   "model": {
+    "operating_output_per_capita": 0.00022019667541544043,
+    "components": [
+     {
+      "mechanism": "density_stress",
+      "status": "unavailable",
+      "detail": "no country land-area or density series in the vault, so the observed density elasticity cannot be estimated"
+     },
+     {
+      "mechanism": "role_status",
+      "status": "fail",
+      "model_elasticity": 2.9373627590806224e-06,
+      "observed_test_slope": -0.3107275581641723,
+      "observed_train_slope": -0.2808624218728696,
+      "sign_match": false,
+      "tolerance_95ci": 0.04712503037507323,
+      "slope_gap": 0.3107304955269314,
+      "detail": "model elasticity has the opposite sign to the held-out countries"
+     },
+     {
+      "mechanism": "demographic_transition",
+      "status": "fail",
+      "model_elasticity": -0.0008148689391190896,
+      "observed_test_slope": -0.3107275581641723,
+      "observed_train_slope": -0.2808624218728696,
+      "sign_match": true,
+      "tolerance_95ci": 0.04712503037507323,
+      "slope_gap": 0.3099126892250532,
+      "detail": "sign matches but slope is outside the held-out 95% CI"
+     },
+     {
+      "mechanism": "social_withdrawal",
+      "status": "unavailable",
+      "detail": "tie loss has no observed country counterpart; the mechanism cannot be scored against data"
+     }
+    ]
+   },
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "year": 2019,
+    "held_out_years": [
+     [
+      2020,
+      2024
+     ]
+    ],
+    "train": 141,
+    "test": 65
+   },
+   "detail": "density_stress: no country land-area or density series in the vault, so the observed density elasticity cannot be estimated; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model-side elasticity is measured in model units; there is no output-unit conversion to GDP per capita, so the magnitude gap is a unit-normalisation gap, not a tuned effect.",
+   "suspected": "income_reference=1.0 while model output per capita is ~1e-3, so the saturating income signal is nearly flat; no output-unit to GDP-per-capita conversion is declared",
+   "components": [
+    {
+     "mechanism": "density_stress",
+     "status": "unavailable",
+     "detail": "no country land-area or density series in the vault, so the observed density elasticity cannot be estimated"
+    },
+    {
+     "mechanism": "role_status",
+     "status": "fail",
+     "model_elasticity": 2.9373627590806224e-06,
+     "observed_test_slope": -0.3107275581641723,
+     "observed_train_slope": -0.2808624218728696,
+     "sign_match": false,
+     "tolerance_95ci": 0.04712503037507323,
+     "slope_gap": 0.3107304955269314,
+     "detail": "model elasticity has the opposite sign to the held-out countries"
+    },
+    {
+     "mechanism": "demographic_transition",
+     "status": "fail",
+     "model_elasticity": -0.0008148689391190896,
+     "observed_test_slope": -0.3107275581641723,
+     "observed_train_slope": -0.2808624218728696,
+     "sign_match": true,
+     "tolerance_95ci": 0.04712503037507323,
+     "slope_gap": 0.3099126892250532,
+     "detail": "sign matches but slope is outside the held-out 95% CI"
+    },
+    {
+     "mechanism": "social_withdrawal",
+     "status": "unavailable",
+     "detail": "tie loss has no observed country counterpart; the mechanism cannot be scored against data"
+    }
+   ],
+   "slices": [
+    {
+     "source_id": "owid_crude_birth_rate",
+     "variable": "Birth rate",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wdi_sp_pop_totl",
+     "variable": "population",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test"
+    }
+   ],
+   "units": {},
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  {
+   "name": "G4",
+   "title": "capital-output and savings",
+   "status": "pass",
+   "source_ids": [
+    "pwt_110",
+    "wdi_ne_gdi_totl_cd",
+    "wdi_ny_gns_ictr_cd",
+    "wdi_ny_gdp_mktp_cd"
+   ],
+   "metric": "engine investment and savings shares vs held-out observed p10-p90",
+   "tolerance": {
+    "basis": "held-out country p10-p90",
+    "quantiles": [
+     10,
+     50,
+     90
+    ],
+    "gate_last_year": 2014
+   },
+   "observed": {
+    "capital_output": {
+     "year": 2014,
+     "scored": false,
+     "n": 177,
+     "p10": 2.0673038498756235,
+     "median": 3.857730141532604,
+     "p90": 7.1255274625263745
+    },
+    "investment_share": {
+     "year": 2014,
+     "n": 54,
+     "p10": 0.15414434930740742,
+     "median": 0.22390373214170758,
+     "p90": 0.33676610273293567
+    },
+    "savings_rate": {
+     "year": 2014,
+     "n": 50,
+     "p10": 0.11566556513192486,
+     "median": 0.2119311510262979,
+     "p90": 0.346283593226579
+    }
+   },
+   "model": {
+    "capital_output": 3.5185687923000573,
+    "investment_share": 0.229943,
+    "savings_rate": 0.216633,
+    "initialization": "delhi_ua 2011"
+   },
+   "split": {
+    "by": "country_hash + year window",
+    "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+    "sourcing_windows_excluded": [
+     [
+      2015,
+      2024
+     ]
+    ],
+    "investment_test_countries": 54,
+    "savings_test_countries": 50,
+    "year": 2014,
+    "held_out_years": {
+     "by": "year_window",
+     "excluded_windows": [
+      [
+       2015,
+       2024
+      ]
+     ],
+     "year": 2014,
+     "candidates": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+     ]
+    }
+   },
+   "detail": "investment_share: pass (engine value is inside the held-out p10-p90 band); savings_rate: pass (engine value is inside the held-out p10-p90 band). Capital-output is 3.519 against an observed median of 3.857730141532604; it is not scored because the run starts from the same observed K/Y, so the comparison would be an identity. Sourcing and gate slices are disjoint by year and country fold.",
+   "suspected": "capital_reinvest_rate and savings_rate now carry sourced medians (H21 task 4); this gate checks them against a different source and disjoint years, so a pass is cross-source validation, not a fit",
+   "components": [
+    {
+     "name": "investment_share",
+     "status": "pass",
+     "model": 0.229943,
+     "observed": {
+      "n": 54,
+      "p10": 0.15414434930740742,
+      "median": 0.22390373214170758,
+      "p90": 0.33676610273293567
+     },
+     "tolerance": [
+      0.15414434930740742,
+      0.33676610273293567
+     ],
+     "detail": "engine value is inside the held-out p10-p90 band"
+    },
+    {
+     "name": "savings_rate",
+     "status": "pass",
+     "model": 0.216633,
+     "observed": {
+      "n": 50,
+      "p10": 0.11566556513192486,
+      "median": 0.2119311510262979,
+      "p90": 0.346283593226579
+     },
+     "tolerance": [
+      0.11566556513192486,
+      0.346283593226579
+     ],
+     "detail": "engine value is inside the held-out p10-p90 band"
+    }
+   ],
+   "slices": [
+    {
+     "source_id": "wdi_ne_gdi_totl_cd",
+     "variable": "investment",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wdi_ny_gns_ictr_cd",
+     "variable": "savings",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_cd",
+     "variable": "gdp_current",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "capital_stock",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "real_gdp_pwt",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test"
+    }
+   ],
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)",
+    "capital": "million 2017 US$ (PWT capital stock basis)"
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  {
+   "name": "G5",
+   "title": "engine backcast",
+   "status": "fail",
+   "source_ids": [
+    "twins_series_delhi",
+    "census_ua_pca"
+   ],
+   "metric": "rolling-origin MAPE of engine growth path vs H12 trend",
+   "tolerance": {
+    "basis": "H12 trend MAPE + allowance",
+    "value": 0.02
+   },
+   "observed": {
+    "area_km2": 421.0,
+    "population_years": [
+     1981,
+     2025
+    ],
+    "level_anchor": "observed value at each cutoff"
+   },
+   "model": {
+    "pack": "urban",
+    "mechanisms": [],
+    "engine_mape_weighted": 0.2765878490275728,
+    "baseline_mape_weighted": 0.13184193770778835
+   },
+   "split": {
+    "by": "time",
+    "rule": "H12 rolling origins",
+    "cutoffs": {
+     "population": [
+      2001,
+      2014,
+      2019,
+      2024
+     ],
+     "gdp_nsdp": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ],
+     "nsdp_per_capita": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ]
+    },
+    "initialization": "observed start state at each cutoff year"
+   },
+   "detail": "population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 36.3% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 32.1% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away.",
+   "suspected": "the start state is now initialized from observed data at each cutoff (H21 task 3); a remaining gap would be the capital composition and reinvestment loop, not a start-up transient",
+   "components": {
+    "population": {
+     "field": "population",
+     "n": 19,
+     "engine_mape": 0.06272760112030264,
+     "baseline_mape": 0.021258441181951537,
+     "tolerance": 0.02,
+     "status": "fail",
+     "cutoffs": [
+      {
+       "cutoff": 2001,
+       "population_start_year": 2001,
+       "horizon": 10,
+       "n": 1
+      },
+      {
+       "cutoff": 2014,
+       "population_start_year": 2014,
+       "horizon": 11,
+       "n": 11
+      },
+      {
+       "cutoff": 2019,
+       "population_start_year": 2019,
+       "horizon": 6,
+       "n": 6
+      },
+      {
+       "cutoff": 2024,
+       "population_start_year": 2024,
+       "horizon": 1,
+       "n": 1
+      }
+     ],
+     "skipped": []
+    },
+    "gdp_nsdp": {
+     "field": "gdp_nsdp",
+     "n": 31,
+     "engine_mape": 0.3631883680577041,
+     "baseline_mape": 0.17114925456330604,
+     "tolerance": 0.02,
+     "status": "fail",
+     "cutoffs": [
+      {
+       "cutoff": 1995,
+       "population_start_year": 1991,
+       "horizon": 7,
+       "n": 7
+      },
+      {
+       "cutoff": 1998,
+       "population_start_year": 1991,
+       "horizon": 4,
+       "n": 4
+      },
+      {
+       "cutoff": 2001,
+       "population_start_year": 2001,
+       "horizon": 1,
+       "n": 1
+      },
+      {
+       "cutoff": 2013,
+       "population_start_year": 2013,
+       "horizon": 12,
+       "n": 12
+      },
+      {
+       "cutoff": 2019,
+       "population_start_year": 2019,
+       "horizon": 6,
+       "n": 6
+      },
+      {
+       "cutoff": 2024,
+       "population_start_year": 2024,
+       "horizon": 1,
+       "n": 1
+      }
+     ],
+     "skipped": []
+    },
+    "nsdp_per_capita": {
+     "field": "nsdp_per_capita",
+     "n": 31,
+     "engine_mape": 0.32106296581157473,
+     "baseline_mape": 0.16031160259391256,
+     "tolerance": 0.02,
+     "status": "fail",
+     "cutoffs": [
+      {
+       "cutoff": 1995,
+       "population_start_year": 1991,
+       "horizon": 7,
+       "n": 7
+      },
+      {
+       "cutoff": 1998,
+       "population_start_year": 1991,
+       "horizon": 4,
+       "n": 4
+      },
+      {
+       "cutoff": 2001,
+       "population_start_year": 2001,
+       "horizon": 1,
+       "n": 1
+      },
+      {
+       "cutoff": 2013,
+       "population_start_year": 2013,
+       "horizon": 12,
+       "n": 12
+      },
+      {
+       "cutoff": 2019,
+       "population_start_year": 2019,
+       "horizon": 6,
+       "n": 6
+      },
+      {
+       "cutoff": 2024,
+       "population_start_year": 2024,
+       "horizon": 1,
+       "n": 1
+      }
+     ],
+     "skipped": []
+    }
+   },
+   "slices": [
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "population",
+     "years": [
+      1981,
+      2025
+     ],
+     "countries": "delhi_ua"
+    },
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "gdp_nsdp",
+     "years": [
+      1981,
+      2025
+     ],
+     "countries": "delhi_ua"
+    },
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "nsdp_per_capita",
+     "years": [
+      1981,
+      2025
+     ],
+     "countries": "delhi_ua"
+    }
+   ],
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)",
+    "population": "people"
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  {
+   "name": "G6",
+   "title": "world materials and energy",
+   "status": "fail",
+   "source_ids": [
+    "wdi_eg_use_pcap_kg_oe"
+   ],
+   "metric": "engine energy stock CAGR vs observed country energy-use CAGR",
+   "tolerance": {
+    "basis": "observed country CAGR p10-p90",
+    "quantiles": [
+     10,
+     50,
+     90
+    ]
+   },
+   "observed": {
+    "world_cagr": 0.01417881710098734,
+    "world_years": [
+     2013,
+     2024
+    ],
+    "country_band": {
+     "n": 149,
+     "p10": -0.016026463538707625,
+     "median": 0.010260193641198123,
+     "p90": 0.04193194585162969
+    }
+   },
+   "model": {
+    "initial": 10274777780.71765,
+    "final": 7957652558.920521,
+    "cagr": -0.022964754971219192,
+    "final_multiple": 0.9264656799847603
+   },
+   "split": {
+    "by": "country",
+    "train": "all observed countries",
+    "test": "none; the comparison is descriptive",
+    "initialization": "observed Delhi start state (H21 task 3)"
+   },
+   "detail": "energy: fail (engine energy CAGR is outside the observed country p10-p90 band; reported, not tuned); closed_earth: descriptive (H19 closed Earth fixes supply; the engine grows an energy stock, so the two are compared descriptively and this row does not decide the gate); materials: unavailable (no manifest source for global material extraction or use; the H19 materials balance is missing, so no gate can be scored). The energy start stock is the observed value (H21 task 3), so the comparison tests the growth path, not the level; materials stay unavailable.",
+   "suspected": "energy capital is built as energy_capex_share x output, so the energy stock compounds with output and is not tied to final energy service demand",
+   "components": [
+    {
+     "name": "energy",
+     "status": "fail",
+     "model": {
+      "initial": 10274777780.71765,
+      "final": 7957652558.920521,
+      "cagr": -0.022964754971219192,
+      "final_multiple": 0.9264656799847603
+     },
+     "observed": {
+      "world": 0.01417881710098734,
+      "years": [
+       2013,
+       2024
+      ],
+      "countries": {
+       "n": 149,
+       "p10": -0.016026463538707625,
+       "median": 0.010260193641198123,
+       "p90": 0.04193194585162969
+      }
+     },
+     "tolerance": [
+      -0.016026463538707625,
+      0.04193194585162969
+     ],
+     "detail": "engine energy CAGR is outside the observed country p10-p90 band; reported, not tuned"
+    },
+    {
+     "name": "closed_earth",
+     "status": "descriptive",
+     "observed": {
+      "first_binding_year": 2024,
+      "binding": {
+       "energy": true,
+       "materials": null
+      }
+     },
+     "model": {
+      "pack": "urban",
+      "energy_cagr": -0.022964754971219192
+     },
+     "detail": "H19 closed Earth fixes supply; the engine grows an energy stock, so the two are compared descriptively and this row does not decide the gate"
+    },
+    {
+     "name": "materials",
+     "status": "unavailable",
+     "detail": "no manifest source for global material extraction or use; the H19 materials balance is missing, so no gate can be scored"
+    }
+   ],
+   "slices": [
+    {
+     "source_id": "wdi_eg_use_pcap_kg_oe",
+     "variable": "energy_use_total",
+     "years": [
+      2013,
+      2024
+     ],
+     "countries": "all"
+    },
+    {
+     "source_id": "wdi_eg_use_pcap_kg_oe",
+     "variable": "energy_use_pc",
+     "years": [
+      2013,
+      2024
+     ],
+     "countries": "split:init"
+    }
+   ],
+   "units": {
+    "energy": "kg oil equivalent per year"
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  {
+   "name": "G7",
+   "title": "growth accounting",
+   "status": "pass",
+   "source_ids": [
+    "pwt_110"
+   ],
+   "metric": "engine capital and TFP shares of growth vs held-out countries",
+   "tolerance": {
+    "basis": "held-out country p10-p90",
+    "quantiles": [
+     10,
+     50,
+     90
+    ],
+    "period": [
+     1990,
+     2014
+    ]
+   },
+   "observed": {
+    "capital_share": {
+     "n": 38,
+     "p10": 0.3112982664808854,
+     "median": 0.5634847724176637,
+     "p90": 0.8280060404895561
+    },
+    "tfp_share": {
+     "n": 38,
+     "p10": -0.27731703290970977,
+     "median": 0.11662482069257026,
+     "p90": 0.36806129730729437
+    },
+    "tfp_growth": {
+     "n": 38,
+     "p10": -0.00605844378780038,
+     "median": 0.002471691906322529,
+     "p90": 0.012515756449877178
+    },
+    "output_growth": {
+     "n": 38,
+     "p10": 0.009183256965560155,
+     "median": 0.03407462037340541,
+     "p90": 0.05500500563510904
+    },
+    "period": [
+     1990,
+     2014
+    ],
+    "n_test": 38,
+    "n_train": 82
+   },
+   "model": {
+    "alpha": 0.49028973937034603,
+    "engine": {
+     "code": "engine",
+     "start": 0,
+     "end": 20,
+     "years": 20,
+     "alpha": 0.49028973937034626,
+     "output_growth": 0.17935881634663503,
+     "capital_growth": 0.11809619876485644,
+     "labor_growth": 0.0020202554428179207,
+     "human_growth": 0.0014998687291728095,
+     "tfp_growth": 0.05774249340978786,
+     "capital_share": 0.6584354266512311,
+     "labor_share": 0.011263764357774894,
+     "human_share": 0.008362391990110548,
+     "tfp_share": 0.3219384170008835,
+     "tfp_residual_check": null,
+     "reported_tfp_growth": null
+    },
+    "initialization": "urban pack calibration (shares only)",
+    "horizon": 20
+   },
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "period": [
+     1990,
+     2014
+    ],
+    "n_test": 38,
+    "n_train": 82
+   },
+   "detail": "capital_share: pass; tfp_share: pass. Engine run: urban pack calibration (shares only), 20 years, alpha=0.490 from the train fold; observed 1990-2014, n_test=38, n_train=82.",
+   "suspected": "the engine has no separate TFP state before H22; the residual is what the productivity mechanisms leave over",
+   "components": [
+    {
+     "name": "capital_share",
+     "status": "pass",
+     "model": 0.6584354266512311,
+     "observed": {
+      "n": 38,
+      "p10": 0.3112982664808854,
+      "median": 0.5634847724176637,
+      "p90": 0.8280060404895561
+     },
+     "tolerance": [
+      0.3112982664808854,
+      0.8280060404895561
+     ],
+     "detail": "inside the held-out p10-p90 band"
+    },
+    {
+     "name": "tfp_share",
+     "status": "pass",
+     "model": 0.3219384170008835,
+     "observed": {
+      "n": 38,
+      "p10": -0.27731703290970977,
+      "median": 0.11662482069257026,
+      "p90": 0.36806129730729437
+     },
+     "tolerance": [
+      -0.27731703290970977,
+      0.36806129730729437
+     ],
+     "detail": "inside the held-out p10-p90 band"
+    }
+   ],
+   "slices": [
+    {
+     "source_id": "pwt_110",
+     "variable": "rgdpna,rnna,emp,hc,labsh,rtfpna",
+     "years": [
+      1990,
+      2014
+     ],
+     "countries": "split:test"
+    }
+   ],
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)",
+    "capital": "million 2017 US$ (PWT capital stock basis)"
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  {
+   "name": "G8",
+   "title": "conditional convergence",
+   "status": "fail",
+   "source_ids": [
+    "pwt_110"
+   ],
+   "metric": "convergence speed: growth difference per log income point",
+   "tolerance": {
+    "basis": "held-out country 95% interval",
+    "ci95": [
+     -0.006639698835580323,
+     0.0005839041507573399
+    ],
+    "period": [
+     1990,
+     2014
+    ]
+   },
+   "observed": {
+    "n": 53,
+    "slope": -0.0030278973424114914,
+    "se": 0.0018427558638616486,
+    "intercept": 0.04731789258133923,
+    "ci95": [
+     -0.006639698835580323,
+     0.0005839041507573399
+    ],
+    "convergence_speed": 0.0030278973424114914
+   },
+   "model": {
+    "gap": 3.0,
+    "growth_low": 0.1553592343016317,
+    "growth_high": 0.14802478442845968,
+    "convergence_speed": 0.006676103980289411
+   },
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "n_test": 53,
+    "n_train": 129,
+    "period": [
+     1990,
+     2014
+    ]
+   },
+   "detail": "observed beta=-0.0030/yr per log income (95% CI -0.0066..0.0006, n=53); engine beta=-0.0067 over a 3.0x TFP gap. engine speed is outside the held-out interval; reported, not tuned",
+   "suspected": "the catch-up strength is an unsourced prior; the gate measures how far it is from the observed convergence rate",
+   "components": null,
+   "slices": [
+    {
+     "source_id": "pwt_110",
+     "variable": "rgdpna,pop",
+     "years": [
+      1990,
+      2014
+     ],
+     "countries": "split:test"
+    }
+   ],
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)",
+    "population": "people"
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  {
+   "name": "G9",
+   "title": "material intensity trend",
+   "status": "pass",
+   "source_ids": [
+    "eurostat_mfa",
+    "pwt_110"
+   ],
+   "metric": "engine dematerialization vs held-out country DMC per GDP trend",
+   "tolerance": {
+    "basis": "held-out country p10-p90",
+    "quantiles": [
+     10,
+     50,
+     90
+    ],
+    "period": [
+     2013,
+     2023
+    ]
+   },
+   "observed": {
+    "band": {
+     "n": 11,
+     "p10": 0.002364445402086407,
+     "median": 0.01131326019995351,
+     "p90": 0.033417089413636636
+    },
+    "period": [
+     2013,
+     2023
+    ],
+    "n_test": 11,
+    "n_train": 24
+   },
+   "model": {
+    "status": "ok",
+    "decline": 0.03251623095103661,
+    "horizon": 10,
+    "circularity": 0.094,
+    "final_multiple": 7.603336119674904
+   },
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "period": [
+     2013,
+     2023
+    ],
+    "n_test": 11,
+    "n_train": 24
+   },
+   "detail": "observed DMC-per-GDP decline p10/median/p90 0.24%/1.13%/3.34% per year (n=11); engine 3.25%/yr. engine trend is inside the held-out band",
+   "suspected": "the dematerialization rate is a sourced median from 1990-2012; the gate asks whether it still holds later",
+   "components": null,
+   "slices": [
+    {
+     "source_id": "eurostat_mfa",
+     "variable": "DMC",
+     "years": [
+      2013,
+      2023
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "rgdpna",
+     "years": [
+      2013,
+      2023
+     ],
+     "countries": "split:test"
+    }
+   ],
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)"
+   },
+   "label": "MECHANISTIC_SCENARIO"
+  },
+  {
+   "name": "G10",
+   "title": "growth volatility",
+   "status": "fail",
+   "source_ids": [
+    "wdi_ny_gdp_mktp_kd"
+   ],
+   "metric": "engine annual-growth SD under the H25 shock library vs the held-out country SD distribution",
+   "tolerance": {
+    "basis": "held-out country p10-p90 of annual log-growth SD",
+    "quantiles": [
+     10,
+     50,
+     90
+    ],
+    "horizon_years": 50
+   },
+   "observed": {
+    "pooled": {
+     "n": 63,
+     "p10": 0.027604,
+     "median": 0.047338,
+     "p90": 0.094797
+    },
+    "by_income": {
+     "High income": {
+      "n": 22,
+      "p10": 0.026321,
+      "median": 0.039469,
+      "p90": 0.091259
+     },
+     "Low income": {
+      "n": 10,
+      "p10": 0.034426,
+      "median": 0.058704,
+      "p90": 0.096399
+     },
+     "Lower middle income": {
+      "n": 18,
+      "p10": 0.026892,
+      "median": 0.045189,
+      "p90": 0.087235
+     },
+     "Upper middle income": {
+      "n": 13,
+      "p10": 0.034729,
+      "median": 0.0529,
+      "p90": 0.100375
+     }
+    },
+    "n_test": 63,
+    "n_train": 139,
+    "min_growth_years": 20
+   },
+   "model": {
+    "median_sd": 0.095683,
+    "p10_sd": 0.090965,
+    "p90_sd": 0.100788,
+    "scenarios": 24,
+    "horizon_years": 50,
+    "shock_events": 105,
+    "shock_regime": "recession",
+    "seed": 25,
+    "final_multiple_median": 26.5523
+   },
+   "split": {
+    "by": "country_hash",
+    "salt": "h21",
+    "test_fold": 0,
+    "n_test": 63,
+    "n_train": 139,
+    "calibration": "train fold only",
+    "scoring": "test fold only"
+   },
+   "detail": "held-out annual growth SD p10/median/p90 2.76%/4.73%/9.48% per year (n=63); engine median SD 9.57% from 105 drawn shocks over 24 paths. engine volatility is outside the held-out band; reported, not tuned. Inside by income: Low income, Upper middle income",
+   "suspected": "the engine has one city and no cross-country income heterogeneity, so a single SD cannot match every income group; the pooled band is scored and the groups are reported",
+   "components": {
+    "by_income_inside": [
+     "Low income",
+     "Upper middle income"
+    ],
+    "bands": {
+     "High income": {
+      "n": 22,
+      "p10": 0.026321,
+      "median": 0.039469,
+      "p90": 0.091259
+     },
+     "Low income": {
+      "n": 10,
+      "p10": 0.034426,
+      "median": 0.058704,
+      "p90": 0.096399
+     },
+     "Lower middle income": {
+      "n": 18,
+      "p10": 0.026892,
+      "median": 0.045189,
+      "p90": 0.087235
+     },
+     "Upper middle income": {
+      "n": 13,
+      "p10": 0.034729,
+      "median": 0.0529,
+      "p90": 0.100375
+     }
+    },
+    "scenarios": 24
+   },
+   "slices": [
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      1960,
+      2025
+     ],
+     "countries": "split:train"
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      1960,
+      2025
+     ],
+     "countries": "split:test"
+    }
+   ],
+   "units": {},
+   "label": "MECHANISTIC_SCENARIO"
+  }
+ ],
+ "stamp": {
+  "version": "h25-v1",
+  "gates_passed": "3/10",
+  "passed": 3,
+  "failed": 7,
+  "unavailable": 0,
+  "total": 10,
+  "failed_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G5",
+   "G6",
+   "G8",
+   "G10"
+  ],
+  "unavailable_gates": []
+ },
+ "gaps": [
+  {
+   "id": "gate_g1",
+   "area": "gates",
+   "finding": "G1 fail: urban adoption 0 is outside the observed test band for at least one horizon; reported, not tuned",
+   "evidence": {
+    "metric": "sustained 20/30/50-year GDP multiples",
+    "tolerance": {
+     "basis": "test p10-p90 of country windows",
+     "train_end_year": 2000
+    },
+    "observed": {
+     "20": {
+      "train": {
+       "n": 2735,
+       "p10": 1.2367908626050106,
+       "median": 1.9338183286078654,
+       "p90": 3.52821893772615,
+       "min": 0.09663742189653125,
+       "max": 20.440832635616957
+      },
+      "test": {
+       "n": 4611,
+       "p10": 1.221042033096134,
+       "median": 1.8906928009243167,
+       "p90": 3.2837707762256265,
+       "min": 0.19385902095763374,
+       "max": 81.0950841333025
+      },
+      "full": {
+       "n": 7346,
+       "p10": 1.2320340359951414,
+       "median": 1.9067781228836047,
+       "p90": 3.3911415802367433,
+       "min": 0.09663742189653125,
+       "max": 81.0950841333025
+      }
+     },
+     "30": {
+      "train": {
+       "n": 1280,
+       "p10": 1.5748520895693157,
+       "median": 2.834015320847747,
+       "p90": 5.804401366761106,
+       "min": 0.14383471389210445,
+       "max": 26.21592424994994
+      },
+      "test": {
+       "n": 4097,
+       "p10": 1.43945941451644,
+       "median": 2.5048235175367983,
+       "p90": 5.289702790250223,
+       "min": 0.14568013166538132,
+       "max": 105.54517332547968
+      },
+      "full": {
+       "n": 5377,
+       "p10": 1.4735095342903912,
+       "median": 2.59062640588492,
+       "p90": 5.413794478473234,
+       "min": 0.14383471389210445,
+       "max": 105.54517332547968
+      }
+     },
+     "50": {
+      "train": {
+       "n": 0
+      },
+      "test": {
+       "n": 1973,
+       "p10": 2.357035978467651,
+       "median": 5.124107779391286,
+       "p90": 13.76989009860365,
+       "min": 0.32792005274657254,
+       "max": 82.33670158272633
+      },
+      "full": {
+       "n": 1973,
+       "p10": 2.357035978467651,
+       "median": 5.124107779391286,
+       "p90": 13.76989009860365,
+       "min": 0.32792005274657254,
+       "max": 82.33670158272633
+      }
+     }
+    },
+    "model": {
+     "20": 36.13190705579242,
+     "30": 44.25873599385431,
+     "50": 33.752098756914606
+    },
+    "suspected": "",
+    "source_ids": [
+     "wdi_ny_gdp_mktp_kd",
+     "twins_series_delhi"
+    ],
+    "split": {
+     "by": "window end year",
+     "train": "<= 2000",
+     "test": "> 2000",
+     "train_end_year": 2000
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g2",
+   "area": "gates",
+   "finding": "G2 fail: held-out output beta 1.149 [1.115, 1.185] (n=3877); engine agglomeration beta 1.000-1.050 (urban 1.000, futuristic 1.050). engine outside the CI; reported, not tuned. India beta 1.049 [0.991, 1.099] (n=663), engine inside. Road beta 1.065 [1.034, 1.094] has no engine counterpart and is not scored. City output is a GHSL downscaled PPP estimate, truth tier derived.",
+   "evidence": {
+    "metric": "output elasticity beta in Y = a * population^beta (GHSL urban centres, held-out city fold)",
+    "tolerance": {
+     "basis": "bootstrap 95% CI of the held-out output slope",
+     "bootstrap": 1000,
+     "seed": 0,
+     "test": "engine agglomeration beta range inside the CI"
+    },
+    "observed": {
+     "output": {
+      "n": 3877,
+      "beta": 1.1489,
+      "ci95": [
+       1.1147,
+       1.185
+      ],
+      "sd": 0.0175
+     },
+     "infrastructure": {
+      "n": 3877,
+      "beta": 1.0651,
+      "ci95": [
+       1.0344,
+       1.0938
+      ],
+      "sd": 0.0156
+     },
+     "india_output": {
+      "n": 663,
+      "beta": 1.0489,
+      "ci95": [
+       0.9906,
+       1.0994
+      ],
+      "sd": 0.028
+     },
+     "output_truth": "derived",
+     "years": {
+      "output_p": 2020,
+      "population": 2025,
+      "road": 2024
+     }
+    },
+    "model": {
+     "packs": {
+      "urban": {
+       "agglomeration_exponent": 0.0,
+       "beta_output": 1.0
+      },
+      "futuristic": {
+       "agglomeration_exponent": 0.05,
+       "beta_output": 1.05
+      }
+     },
+     "range": [
+      1.0,
+      1.05
+     ],
+     "sizes": [
+      1000000,
+      2000000
+     ]
+    },
+    "suspected": "the GHSL GDP is a downscaled raster sum, so the output slope inherits the downscaling method, not city accounts; road length is a 2024 snapshot against 2025 boundaries",
+    "source_ids": [
+     "ghsl_ucdb_general",
+     "ghsl_ucdb_socioeconomic",
+     "ghsl_ucdb_infrastructure"
+    ],
+    "split": {
+     "by": "city_hash",
+     "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+     "salt": "h24",
+     "test_fold": 0,
+     "n_test": 3877,
+     "n_train": 7533,
+     "n_india_test": 663
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g3",
+   "area": "gates",
+   "finding": "G3 fail: density_stress: no country land-area or density series in the vault, so the observed density elasticity cannot be estimated; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model-side elasticity is measured in model units; there is no output-unit conversion to GDP per capita, so the magnitude gap is a unit-normalisation gap, not a tuned effect.",
+   "evidence": {
+    "metric": "held-out country elasticity of log birth rate to log GDP pc",
+    "tolerance": {
+     "basis": "95% CI of the held-out slope",
+     "value": 0.04712503037507323,
+     "income_step": 1.25
+    },
+    "observed": {
+     "year": 2019,
+     "train": {
+      "n": 141,
+      "slope": -0.2808624218728696,
+      "intercept": 5.312281307166739,
+      "se": 0.018187183481522668,
+      "r2": 0.6317709346567992
+     },
+     "test": {
+      "n": 65,
+      "slope": -0.3107275581641723,
+      "intercept": 5.534472662397936,
+      "se": 0.024043382844425115,
+      "r2": 0.726110736993554
+     },
+     "n_train": 141,
+     "n_test": 65
+    },
+    "model": {
+     "operating_output_per_capita": 0.00022019667541544043,
+     "components": [
+      {
+       "mechanism": "density_stress",
+       "status": "unavailable",
+       "detail": "no country land-area or density series in the vault, so the observed density elasticity cannot be estimated"
+      },
+      {
+       "mechanism": "role_status",
+       "status": "fail",
+       "model_elasticity": 2.9373627590806224e-06,
+       "observed_test_slope": -0.3107275581641723,
+       "observed_train_slope": -0.2808624218728696,
+       "sign_match": false,
+       "tolerance_95ci": 0.04712503037507323,
+       "slope_gap": 0.3107304955269314,
+       "detail": "model elasticity has the opposite sign to the held-out countries"
+      },
+      {
+       "mechanism": "demographic_transition",
+       "status": "fail",
+       "model_elasticity": -0.0008148689391190896,
+       "observed_test_slope": -0.3107275581641723,
+       "observed_train_slope": -0.2808624218728696,
+       "sign_match": true,
+       "tolerance_95ci": 0.04712503037507323,
+       "slope_gap": 0.3099126892250532,
+       "detail": "sign matches but slope is outside the held-out 95% CI"
+      },
+      {
+       "mechanism": "social_withdrawal",
+       "status": "unavailable",
+       "detail": "tie loss has no observed country counterpart; the mechanism cannot be scored against data"
+      }
+     ]
+    },
+    "suspected": "income_reference=1.0 while model output per capita is ~1e-3, so the saturating income signal is nearly flat; no output-unit to GDP-per-capita conversion is declared",
+    "source_ids": [
+     "owid_crude_birth_rate",
+     "wdi_ny_gdp_mktp_kd",
+     "wdi_sp_pop_totl"
+    ],
+    "split": {
+     "by": "country_hash",
+     "rule": "sha256(ISO3) mod 3 == 0 holds out",
+     "salt": "h21",
+     "test_fold": 0,
+     "year": 2019,
+     "held_out_years": [
+      [
+       2020,
+       2024
+      ]
+     ],
+     "train": 141,
+     "test": 65
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g5",
+   "area": "gates",
+   "finding": "G5 fail: population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 36.3% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 32.1% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away.",
+   "evidence": {
+    "metric": "rolling-origin MAPE of engine growth path vs H12 trend",
+    "tolerance": {
+     "basis": "H12 trend MAPE + allowance",
+     "value": 0.02
+    },
+    "observed": {
+     "area_km2": 421.0,
+     "population_years": [
+      1981,
+      2025
+     ],
+     "level_anchor": "observed value at each cutoff"
+    },
+    "model": {
+     "pack": "urban",
+     "mechanisms": [],
+     "engine_mape_weighted": 0.2765878490275728,
+     "baseline_mape_weighted": 0.13184193770778835
+    },
+    "suspected": "the start state is now initialized from observed data at each cutoff (H21 task 3); a remaining gap would be the capital composition and reinvestment loop, not a start-up transient",
+    "source_ids": [
+     "twins_series_delhi",
+     "census_ua_pca"
+    ],
+    "split": {
+     "by": "time",
+     "rule": "H12 rolling origins",
+     "cutoffs": {
+      "population": [
+       2001,
+       2014,
+       2019,
+       2024
+      ],
+      "gdp_nsdp": [
+       1995,
+       1998,
+       2001,
+       2013,
+       2019,
+       2024
+      ],
+      "nsdp_per_capita": [
+       1995,
+       1998,
+       2001,
+       2013,
+       2019,
+       2024
+      ]
+     },
+     "initialization": "observed start state at each cutoff year"
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g6",
+   "area": "gates",
+   "finding": "G6 fail: energy: fail (engine energy CAGR is outside the observed country p10-p90 band; reported, not tuned); closed_earth: descriptive (H19 closed Earth fixes supply; the engine grows an energy stock, so the two are compared descriptively and this row does not decide the gate); materials: unavailable (no manifest source for global material extraction or use; the H19 materials balance is missing, so no gate can be scored). The energy start stock is the observed value (H21 task 3), so the comparison tests the growth path, not the level; materials stay unavailable.",
+   "evidence": {
+    "metric": "engine energy stock CAGR vs observed country energy-use CAGR",
+    "tolerance": {
+     "basis": "observed country CAGR p10-p90",
+     "quantiles": [
+      10,
+      50,
+      90
+     ]
+    },
+    "observed": {
+     "world_cagr": 0.01417881710098734,
+     "world_years": [
+      2013,
+      2024
+     ],
+     "country_band": {
+      "n": 149,
+      "p10": -0.016026463538707625,
+      "median": 0.010260193641198123,
+      "p90": 0.04193194585162969
+     }
+    },
+    "model": {
+     "initial": 10274777780.71765,
+     "final": 7957652558.920521,
+     "cagr": -0.022964754971219192,
+     "final_multiple": 0.9264656799847603
+    },
+    "suspected": "energy capital is built as energy_capex_share x output, so the energy stock compounds with output and is not tied to final energy service demand",
+    "source_ids": [
+     "wdi_eg_use_pcap_kg_oe"
+    ],
+    "split": {
+     "by": "country",
+     "train": "all observed countries",
+     "test": "none; the comparison is descriptive",
+     "initialization": "observed Delhi start state (H21 task 3)"
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g8",
+   "area": "gates",
+   "finding": "G8 fail: observed beta=-0.0030/yr per log income (95% CI -0.0066..0.0006, n=53); engine beta=-0.0067 over a 3.0x TFP gap. engine speed is outside the held-out interval; reported, not tuned",
+   "evidence": {
+    "metric": "convergence speed: growth difference per log income point",
+    "tolerance": {
+     "basis": "held-out country 95% interval",
+     "ci95": [
+      -0.006639698835580323,
+      0.0005839041507573399
+     ],
+     "period": [
+      1990,
+      2014
+     ]
+    },
+    "observed": {
+     "n": 53,
+     "slope": -0.0030278973424114914,
+     "se": 0.0018427558638616486,
+     "intercept": 0.04731789258133923,
+     "ci95": [
+      -0.006639698835580323,
+      0.0005839041507573399
+     ],
+     "convergence_speed": 0.0030278973424114914
+    },
+    "model": {
+     "gap": 3.0,
+     "growth_low": 0.1553592343016317,
+     "growth_high": 0.14802478442845968,
+     "convergence_speed": 0.006676103980289411
+    },
+    "suspected": "the catch-up strength is an unsourced prior; the gate measures how far it is from the observed convergence rate",
+    "source_ids": [
+     "pwt_110"
+    ],
+    "split": {
+     "by": "country_hash",
+     "rule": "sha256(ISO3) mod 3 == 0 holds out",
+     "salt": "h21",
+     "test_fold": 0,
+     "n_test": 53,
+     "n_train": 129,
+     "period": [
+      1990,
+      2014
+     ]
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g10",
+   "area": "gates",
+   "finding": "G10 fail: held-out annual growth SD p10/median/p90 2.76%/4.73%/9.48% per year (n=63); engine median SD 9.57% from 105 drawn shocks over 24 paths. engine volatility is outside the held-out band; reported, not tuned. Inside by income: Low income, Upper middle income",
+   "evidence": {
+    "metric": "engine annual-growth SD under the H25 shock library vs the held-out country SD distribution",
+    "tolerance": {
+     "basis": "held-out country p10-p90 of annual log-growth SD",
+     "quantiles": [
+      10,
+      50,
+      90
+     ],
+     "horizon_years": 50
+    },
+    "observed": {
+     "pooled": {
+      "n": 63,
+      "p10": 0.027604,
+      "median": 0.047338,
+      "p90": 0.094797
+     },
+     "by_income": {
+      "High income": {
+       "n": 22,
+       "p10": 0.026321,
+       "median": 0.039469,
+       "p90": 0.091259
+      },
+      "Low income": {
+       "n": 10,
+       "p10": 0.034426,
+       "median": 0.058704,
+       "p90": 0.096399
+      },
+      "Lower middle income": {
+       "n": 18,
+       "p10": 0.026892,
+       "median": 0.045189,
+       "p90": 0.087235
+      },
+      "Upper middle income": {
+       "n": 13,
+       "p10": 0.034729,
+       "median": 0.0529,
+       "p90": 0.100375
+      }
+     },
+     "n_test": 63,
+     "n_train": 139,
+     "min_growth_years": 20
+    },
+    "model": {
+     "median_sd": 0.095683,
+     "p10_sd": 0.090965,
+     "p90_sd": 0.100788,
+     "scenarios": 24,
+     "horizon_years": 50,
+     "shock_events": 105,
+     "shock_regime": "recession",
+     "seed": 25,
+     "final_multiple_median": 26.5523
+    },
+    "suspected": "the engine has one city and no cross-country income heterogeneity, so a single SD cannot match every income group; the pooled band is scored and the groups are reported",
+    "source_ids": [
+     "wdi_ny_gdp_mktp_kd"
+    ],
+    "split": {
+     "by": "country_hash",
+     "salt": "h21",
+     "test_fold": 0,
+     "n_test": 63,
+     "n_train": 139,
+     "calibration": "train fold only",
+     "scoring": "test fold only"
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  }
+ ],
+ "ledger": {
+  "version": "h21-v1",
+  "clean": true,
+  "sourcing_slices": 13,
+  "gate_slices": 24,
+  "sourcing_sources": [
+   "eurostat_cmur",
+   "eurostat_mfa",
+   "owid_crude_birth_rate",
+   "owid_lcoe",
+   "pwt_110",
+   "wdi_eg_use_pcap_kg_oe",
+   "wdi_fr_inr_lend",
+   "wdi_ny_gns_ictr_zs",
+   "wdi_sl_tlf_cact_zs",
+   "wdi_sp_dyn_cdrt_in",
+   "wdi_sp_urb_totl_in_zs"
+  ],
+  "gate_sources": [
+   "eurostat_mfa",
+   "ghsl_ucdb_general",
+   "ghsl_ucdb_infrastructure",
+   "ghsl_ucdb_socioeconomic",
+   "owid_crude_birth_rate",
+   "pwt_110",
+   "twins_series_delhi",
+   "wdi_eg_use_pcap_kg_oe",
+   "wdi_ne_gdi_totl_cd",
+   "wdi_ny_gdp_mktp_cd",
+   "wdi_ny_gdp_mktp_kd",
+   "wdi_ny_gns_ictr_cd",
+   "wdi_sp_pop_totl"
+  ],
+  "overlaps": 0,
+  "problems": [],
+  "document": {
+   "version": "h21-v1",
+   "rule": "a data slice used to set a parameter range may never be used in a gate; gates use disjoint years or a different variable",
+   "slices": [
+    {
+     "source_id": "owid_crude_birth_rate",
+     "variable": "Birth rate",
+     "years": [
+      2020,
+      2024
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "birth_rate",
+     "source_range": [
+      0.008233,
+      0.032416
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "csh_i",
+     "years": [
+      2015,
+      2023
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "capital_reinvest_rate",
+     "source_range": [
+      0.121828,
+      0.341197
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "wdi_sp_dyn_cdrt_in",
+     "variable": "SP.DYN.CDRT.IN",
+     "years": [
+      2020,
+      2024
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "death_rate",
+     "source_range": [
+      0.005047,
+      0.012137
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "wdi_eg_use_pcap_kg_oe",
+     "variable": "energy_use_pc",
+     "years": [
+      1990,
+      2012
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "energy_intensity_decline",
+     "source_range": [
+      -0.013263,
+      0.044358
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "owid_lcoe",
+     "variable": "Solar photovoltaic / Solar capacity",
+     "years": [
+      2010,
+      2024
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "energy_learning_rate",
+     "source_range": [
+      0.57882,
+      0.687655
+     ],
+     "quantiles": null
+    },
+    {
+     "source_id": "wdi_fr_inr_lend",
+     "variable": "FR.INR.LEND",
+     "years": [
+      2015,
+      2024
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "finance_interest_rate",
+     "source_range": [
+      0.0435,
+      0.193133
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "real_gdp_pwt / population",
+     "years": [
+      2015,
+      2023
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "income_reference",
+     "source_range": [
+      0.00255949727499649,
+      0.059073053450351645
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "wdi_sl_tlf_cact_zs",
+     "variable": "SL.TLF.CACT.ZS",
+     "years": [
+      2015,
+      2024
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "labor_participation",
+     "source_range": [
+      0.45506,
+      0.74297
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "eurostat_mfa",
+     "variable": "DMC",
+     "years": [
+      1990,
+      2012
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "materials_intensity_decline",
+     "source_range": [
+      -0.001244,
+      0.033357
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "eurostat_cmur",
+     "variable": "cei_srm030",
+     "years": [
+      2024,
+      2024
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "materials_recycling",
+     "source_range": [
+      0.026,
+      0.2094
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "wdi_ny_gns_ictr_zs",
+     "variable": "NY.GNS.ICTR.ZS",
+     "years": [
+      2015,
+      2024
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "savings_rate",
+     "source_range": [
+      0.107474,
+      0.352852
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "wdi_sp_urb_totl_in_zs",
+     "variable": "SP.URB.TOTL.IN.ZS",
+     "years": [
+      2020,
+      2024
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "transition_urbanization",
+     "source_range": [
+      0.289854,
+      0.940377
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "labsh",
+     "years": [
+      2015,
+      2023
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "wage_share",
+     "source_range": [
+      0.322061,
+      0.637606
+     ],
+     "quantiles": [
+      0.1,
+      0.9
+     ]
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      1960,
+      2025
+     ],
+     "countries": "split:window_end",
+     "use": "gate",
+     "gate": "G1",
+     "split": {
+      "by": "window end year",
+      "train": "<= 2000",
+      "test": "> 2000",
+      "train_end_year": 2000
+     }
+    },
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "gdp_nsdp",
+     "years": [
+      1993,
+      2025
+     ],
+     "countries": "delhi_ua",
+     "use": "gate",
+     "gate": "G1",
+     "split": {
+      "by": "window end year",
+      "train": "<= 2000",
+      "test": "> 2000",
+      "train_end_year": 2000
+     }
+    },
+    {
+     "source_id": "ghsl_ucdb_general",
+     "variable": "GC_POP_TOT_2025",
+     "years": [
+      2025,
+      2025
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G2",
+     "split": {
+      "by": "city_hash",
+      "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+      "salt": "h24",
+      "test_fold": 0,
+      "n_test": 3877,
+      "n_train": 7533,
+      "n_india_test": 663
+     }
+    },
+    {
+     "source_id": "ghsl_ucdb_socioeconomic",
+     "variable": "SC_GDP_SUM_2020",
+     "years": [
+      2020,
+      2020
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G2",
+     "split": {
+      "by": "city_hash",
+      "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+      "salt": "h24",
+      "test_fold": 0,
+      "n_test": 3877,
+      "n_train": 7533,
+      "n_india_test": 663
+     }
+    },
+    {
+     "source_id": "ghsl_ucdb_infrastructure",
+     "variable": "IN_ROA_LEN_2024",
+     "years": [
+      2024,
+      2024
+     ],
+     "countries": "split:test,india",
+     "use": "gate",
+     "gate": "G2",
+     "split": {
+      "by": "city_hash",
+      "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+      "salt": "h24",
+      "test_fold": 0,
+      "n_test": 3877,
+      "n_train": 7533,
+      "n_india_test": 663
+     }
+    },
+    {
+     "source_id": "owid_crude_birth_rate",
+     "variable": "Birth rate",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G3",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "year": 2019,
+      "held_out_years": [
+       [
+        2020,
+        2024
+       ]
+      ],
+      "train": 141,
+      "test": 65
+     }
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G3",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "year": 2019,
+      "held_out_years": [
+       [
+        2020,
+        2024
+       ]
+      ],
+      "train": 141,
+      "test": 65
+     }
+    },
+    {
+     "source_id": "wdi_sp_pop_totl",
+     "variable": "population",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G3",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "year": 2019,
+      "held_out_years": [
+       [
+        2020,
+        2024
+       ]
+      ],
+      "train": 141,
+      "test": 65
+     }
+    },
+    {
+     "source_id": "wdi_ne_gdi_totl_cd",
+     "variable": "investment",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G4",
+     "split": {
+      "by": "country_hash + year window",
+      "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+      "sourcing_windows_excluded": [
+       [
+        2015,
+        2024
+       ]
+      ],
+      "investment_test_countries": 54,
+      "savings_test_countries": 50,
+      "year": 2014,
+      "held_out_years": {
+       "by": "year_window",
+       "excluded_windows": [
+        [
+         2015,
+         2024
+        ]
+       ],
+       "year": 2014,
+       "candidates": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+       ]
+      }
+     }
+    },
+    {
+     "source_id": "wdi_ny_gns_ictr_cd",
+     "variable": "savings",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G4",
+     "split": {
+      "by": "country_hash + year window",
+      "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+      "sourcing_windows_excluded": [
+       [
+        2015,
+        2024
+       ]
+      ],
+      "investment_test_countries": 54,
+      "savings_test_countries": 50,
+      "year": 2014,
+      "held_out_years": {
+       "by": "year_window",
+       "excluded_windows": [
+        [
+         2015,
+         2024
+        ]
+       ],
+       "year": 2014,
+       "candidates": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+       ]
+      }
+     }
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_cd",
+     "variable": "gdp_current",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G4",
+     "split": {
+      "by": "country_hash + year window",
+      "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+      "sourcing_windows_excluded": [
+       [
+        2015,
+        2024
+       ]
+      ],
+      "investment_test_countries": 54,
+      "savings_test_countries": 50,
+      "year": 2014,
+      "held_out_years": {
+       "by": "year_window",
+       "excluded_windows": [
+        [
+         2015,
+         2024
+        ]
+       ],
+       "year": 2014,
+       "candidates": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+       ]
+      }
+     }
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "capital_stock",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G4",
+     "split": {
+      "by": "country_hash + year window",
+      "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+      "sourcing_windows_excluded": [
+       [
+        2015,
+        2024
+       ]
+      ],
+      "investment_test_countries": 54,
+      "savings_test_countries": 50,
+      "year": 2014,
+      "held_out_years": {
+       "by": "year_window",
+       "excluded_windows": [
+        [
+         2015,
+         2024
+        ]
+       ],
+       "year": 2014,
+       "candidates": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+       ]
+      }
+     }
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "real_gdp_pwt",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G4",
+     "split": {
+      "by": "country_hash + year window",
+      "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+      "sourcing_windows_excluded": [
+       [
+        2015,
+        2024
+       ]
+      ],
+      "investment_test_countries": 54,
+      "savings_test_countries": 50,
+      "year": 2014,
+      "held_out_years": {
+       "by": "year_window",
+       "excluded_windows": [
+        [
+         2015,
+         2024
+        ]
+       ],
+       "year": 2014,
+       "candidates": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+       ]
+      }
+     }
+    },
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "population",
+     "years": [
+      1981,
+      2025
+     ],
+     "countries": "delhi_ua",
+     "use": "gate",
+     "gate": "G5",
+     "split": {
+      "by": "time",
+      "rule": "H12 rolling origins",
+      "cutoffs": {
+       "population": [
+        2001,
+        2014,
+        2019,
+        2024
+       ],
+       "gdp_nsdp": [
+        1995,
+        1998,
+        2001,
+        2013,
+        2019,
+        2024
+       ],
+       "nsdp_per_capita": [
+        1995,
+        1998,
+        2001,
+        2013,
+        2019,
+        2024
+       ]
+      },
+      "initialization": "observed start state at each cutoff year"
+     }
+    },
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "gdp_nsdp",
+     "years": [
+      1981,
+      2025
+     ],
+     "countries": "delhi_ua",
+     "use": "gate",
+     "gate": "G5",
+     "split": {
+      "by": "time",
+      "rule": "H12 rolling origins",
+      "cutoffs": {
+       "population": [
+        2001,
+        2014,
+        2019,
+        2024
+       ],
+       "gdp_nsdp": [
+        1995,
+        1998,
+        2001,
+        2013,
+        2019,
+        2024
+       ],
+       "nsdp_per_capita": [
+        1995,
+        1998,
+        2001,
+        2013,
+        2019,
+        2024
+       ]
+      },
+      "initialization": "observed start state at each cutoff year"
+     }
+    },
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "nsdp_per_capita",
+     "years": [
+      1981,
+      2025
+     ],
+     "countries": "delhi_ua",
+     "use": "gate",
+     "gate": "G5",
+     "split": {
+      "by": "time",
+      "rule": "H12 rolling origins",
+      "cutoffs": {
+       "population": [
+        2001,
+        2014,
+        2019,
+        2024
+       ],
+       "gdp_nsdp": [
+        1995,
+        1998,
+        2001,
+        2013,
+        2019,
+        2024
+       ],
+       "nsdp_per_capita": [
+        1995,
+        1998,
+        2001,
+        2013,
+        2019,
+        2024
+       ]
+      },
+      "initialization": "observed start state at each cutoff year"
+     }
+    },
+    {
+     "source_id": "wdi_eg_use_pcap_kg_oe",
+     "variable": "energy_use_total",
+     "years": [
+      2013,
+      2024
+     ],
+     "countries": "all",
+     "use": "gate",
+     "gate": "G6",
+     "split": {
+      "by": "country",
+      "train": "all observed countries",
+      "test": "none; the comparison is descriptive",
+      "initialization": "observed Delhi start state (H21 task 3)"
+     }
+    },
+    {
+     "source_id": "wdi_eg_use_pcap_kg_oe",
+     "variable": "energy_use_pc",
+     "years": [
+      2013,
+      2024
+     ],
+     "countries": "split:init",
+     "use": "gate",
+     "gate": "G6",
+     "split": {
+      "by": "country",
+      "train": "all observed countries",
+      "test": "none; the comparison is descriptive",
+      "initialization": "observed Delhi start state (H21 task 3)"
+     }
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "rgdpna,rnna,emp,hc,labsh,rtfpna",
+     "years": [
+      1990,
+      2014
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G7",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "period": [
+       1990,
+       2014
+      ],
+      "n_test": 38,
+      "n_train": 82
+     }
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "rgdpna,pop",
+     "years": [
+      1990,
+      2014
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G8",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "n_test": 53,
+      "n_train": 129,
+      "period": [
+       1990,
+       2014
+      ]
+     }
+    },
+    {
+     "source_id": "eurostat_mfa",
+     "variable": "DMC",
+     "years": [
+      2013,
+      2023
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G9",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "period": [
+       2013,
+       2023
+      ],
+      "n_test": 11,
+      "n_train": 24
+     }
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "rgdpna",
+     "years": [
+      2013,
+      2023
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G9",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "period": [
+       2013,
+       2023
+      ],
+      "n_test": 11,
+      "n_train": 24
+     }
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      1960,
+      2025
+     ],
+     "countries": "split:train",
+     "use": "gate",
+     "gate": "G10",
+     "split": {
+      "by": "country_hash",
+      "salt": "h21",
+      "test_fold": 0,
+      "n_test": 63,
+      "n_train": 139,
+      "calibration": "train fold only",
+      "scoring": "test fold only"
+     }
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      1960,
+      2025
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G10",
+     "split": {
+      "by": "country_hash",
+      "salt": "h21",
+      "test_fold": 0,
+      "n_test": 63,
+      "n_train": 139,
+      "calibration": "train fold only",
+      "scoring": "test fold only"
+     }
+    }
+   ],
+   "gates": [
+    {
+     "name": "G1",
+     "status": "fail",
+     "split": {
+      "by": "window end year",
+      "train": "<= 2000",
+      "test": "> 2000",
+      "train_end_year": 2000
+     }
+    },
+    {
+     "name": "G2",
+     "status": "fail",
+     "split": {
+      "by": "city_hash",
+      "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+      "salt": "h24",
+      "test_fold": 0,
+      "n_test": 3877,
+      "n_train": 7533,
+      "n_india_test": 663
+     }
+    },
+    {
+     "name": "G3",
+     "status": "fail",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "year": 2019,
+      "held_out_years": [
+       [
+        2020,
+        2024
+       ]
+      ],
+      "train": 141,
+      "test": 65
+     }
+    },
+    {
+     "name": "G4",
+     "status": "pass",
+     "split": {
+      "by": "country_hash + year window",
+      "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+      "sourcing_windows_excluded": [
+       [
+        2015,
+        2024
+       ]
+      ],
+      "investment_test_countries": 54,
+      "savings_test_countries": 50,
+      "year": 2014,
+      "held_out_years": {
+       "by": "year_window",
+       "excluded_windows": [
+        [
+         2015,
+         2024
+        ]
+       ],
+       "year": 2014,
+       "candidates": [
+        2010,
+        2011,
+        2012,
+        2013,
+        2014
+       ]
+      }
+     }
+    },
+    {
+     "name": "G5",
+     "status": "fail",
+     "split": {
+      "by": "time",
+      "rule": "H12 rolling origins",
+      "cutoffs": {
+       "population": [
+        2001,
+        2014,
+        2019,
+        2024
+       ],
+       "gdp_nsdp": [
+        1995,
+        1998,
+        2001,
+        2013,
+        2019,
+        2024
+       ],
+       "nsdp_per_capita": [
+        1995,
+        1998,
+        2001,
+        2013,
+        2019,
+        2024
+       ]
+      },
+      "initialization": "observed start state at each cutoff year"
+     }
+    },
+    {
+     "name": "G6",
+     "status": "fail",
+     "split": {
+      "by": "country",
+      "train": "all observed countries",
+      "test": "none; the comparison is descriptive",
+      "initialization": "observed Delhi start state (H21 task 3)"
+     }
+    },
+    {
+     "name": "G7",
+     "status": "pass",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "period": [
+       1990,
+       2014
+      ],
+      "n_test": 38,
+      "n_train": 82
+     }
+    },
+    {
+     "name": "G8",
+     "status": "fail",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "n_test": 53,
+      "n_train": 129,
+      "period": [
+       1990,
+       2014
+      ]
+     }
+    },
+    {
+     "name": "G9",
+     "status": "pass",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "period": [
+       2013,
+       2023
+      ],
+      "n_test": 11,
+      "n_train": 24
+     }
+    },
+    {
+     "name": "G10",
+     "status": "fail",
+     "split": {
+      "by": "country_hash",
+      "salt": "h21",
+      "test_fold": 0,
+      "n_test": 63,
+      "n_train": 139,
+      "calibration": "train fold only",
+      "scoring": "test fold only"
+     }
+    }
+   ],
+   "undeclared_gates": [],
+   "generated_from": [
+    "params/registry.json provenance",
+    "gate rows' slices"
+   ],
+   "overlaps": [],
+   "clean": true
+  }
+ },
+ "not_data": true,
+ "not_policy_advice": true,
+ "headline": {
+  "label": "MECHANISTIC_SCENARIO",
+  "gates_passed": "3/10",
+  "attainability": [
+   {
+    "parameter_set": "all_widened",
+    "reach_100x": 0.7562,
+    "reach_1000x": 0.0125,
+    "dual_pass_100x": 0.5281,
+    "dual_pass_1000x": 0.0125,
+    "median_multiple": 170.8014
+   },
+   {
+    "parameter_set": "hybrid",
+    "reach_100x": 0.2406,
+    "reach_1000x": 0.0,
+    "dual_pass_100x": 0.1906,
+    "dual_pass_1000x": 0.0,
+    "median_multiple": 53.5902
+   }
+  ],
+  "shock_adjusted": [
+   {
+    "parameter_set": "all_widened",
+    "regime": "none",
+    "reach_100x": 1.0,
+    "reach_1000x": 0.4406,
+    "dual_pass_100x": 0.6781,
+    "dual_pass_1000x": 0.3281,
+    "median_multiple": 835.909,
+    "recovery_median_years": null
+   },
+   {
+    "parameter_set": "all_widened",
+    "regime": "recession",
+    "reach_100x": 0.9688,
+    "reach_1000x": 0.2906,
+    "dual_pass_100x": 0.6438,
+    "dual_pass_1000x": 0.2031,
+    "median_multiple": 447.5588,
+    "recovery_median_years": 1.0
+   },
+   {
+    "parameter_set": "all_widened",
+    "regime": "global",
+    "reach_100x": 0.9969,
+    "reach_1000x": 0.4125,
+    "dual_pass_100x": 0.6719,
+    "dual_pass_1000x": 0.3031,
+    "median_multiple": 742.3749,
+    "recovery_median_years": 1.0
+   },
+   {
+    "parameter_set": "hybrid",
+    "regime": "none",
+    "reach_100x": 1.0,
+    "reach_1000x": 0.2844,
+    "dual_pass_100x": 0.7,
+    "dual_pass_1000x": 0.2156,
+    "median_multiple": 545.6455,
+    "recovery_median_years": null
+   },
+   {
+    "parameter_set": "hybrid",
+    "regime": "recession",
+    "reach_100x": 0.9437,
+    "reach_1000x": 0.1281,
+    "dual_pass_100x": 0.6312,
+    "dual_pass_1000x": 0.1094,
+    "median_multiple": 302.3384,
+    "recovery_median_years": 1.0
+   },
+   {
+    "parameter_set": "hybrid",
+    "regime": "global",
+    "reach_100x": 0.9938,
+    "reach_1000x": 0.2562,
+    "dual_pass_100x": 0.6969,
+    "dual_pass_1000x": 0.1969,
+    "median_multiple": 494.9871,
+    "recovery_median_years": 1.0
+   }
+  ],
+  "shock_source": "data/reports/h25_shocks.json",
+  "shock_governors": {
+   "rule_planner": {
+    "train": {
+     "dual": 0.0,
+     "multiple": 65.2521,
+     "welfare_mean": 0.8118,
+     "worst_off": 0.5333,
+     "cost_paise": 6997.6626
+    },
+    "holdout": {
+     "dual": 0.0,
+     "multiple": 65.5596,
+     "welfare_mean": 0.8114,
+     "worst_off": 0.5333,
+     "cost_paise": 6997.6626
+    },
+    "null_train": {
+     "dual": 0.5,
+     "multiple": 310.1717,
+     "welfare_mean": 0.8222,
+     "worst_off": 0.5333
+    },
+    "null_holdout": {
+     "dual": 0.5,
+     "multiple": 312.097,
+     "welfare_mean": 0.8222,
+     "worst_off": 0.5333
+    },
+    "friction_null_train": {
+     "dual": 0.0,
+     "multiple": 50.836,
+     "welfare_mean": 0.8068,
+     "worst_off": 0.5332
+    },
+    "friction_null_holdout": {
+     "dual": 0.0,
+     "multiple": 51.0802,
+     "welfare_mean": 0.8064,
+     "worst_off": 0.5332
+    },
+    "generalization_gap": 0.0,
+    "worst_dimension": "continuity",
+    "exploit_flags": [
+     "no_gain_over_fair_baseline"
+    ],
+    "fair_baseline": {
+     "baseline": "null_with_friction",
+     "frictionless_kept": true,
+     "rows": {
+      "train": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.5,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 65.2521,
+       "fair_multiple": 50.836,
+       "fair_multiple_ratio": 1.2836,
+       "governor_worst_off": 0.5333,
+       "fair_worst_off": 0.5332,
+       "fair_worst_off_delta": 0.0001
+      },
+      "holdout": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.5,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 65.5596,
+       "fair_multiple": 51.0802,
+       "fair_multiple_ratio": 1.2835,
+       "governor_worst_off": 0.5333,
+       "fair_worst_off": 0.5332,
+       "fair_worst_off_delta": 0.0001
+      }
+     },
+     "mean_fair_dual": 0.0,
+     "mean_governor_dual": 0.0,
+     "fair_advantage": 0.0,
+     "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+    },
+    "none": {
+     "train": {
+      "dual": 0.0,
+      "multiple": 85.0319,
+      "welfare_mean": 0.8167,
+      "worst_off": 0.5333,
+      "cost_paise": 6997.6626
+     },
+     "holdout": {
+      "dual": 0.0,
+      "multiple": 85.4232,
+      "welfare_mean": 0.8163,
+      "worst_off": 0.5333,
+      "cost_paise": 6997.6626
+     },
+     "null_train": {
+      "dual": 0.5,
+      "multiple": 410.0763,
+      "welfare_mean": 0.8222,
+      "worst_off": 0.5333
+     },
+     "null_holdout": {
+      "dual": 0.5,
+      "multiple": 412.3764,
+      "welfare_mean": 0.8222,
+      "worst_off": 0.5333
+     },
+     "friction_null_train": {
+      "dual": 0.0,
+      "multiple": 65.96,
+      "welfare_mean": 0.8116,
+      "worst_off": 0.5332
+     },
+     "friction_null_holdout": {
+      "dual": 0.0,
+      "multiple": 66.2757,
+      "welfare_mean": 0.8112,
+      "worst_off": 0.5332
+     },
+     "generalization_gap": 0.0,
+     "worst_dimension": "continuity",
+     "exploit_flags": [
+      "no_gain_over_fair_baseline"
+     ],
+     "fair_baseline": {
+      "baseline": "null_with_friction",
+      "frictionless_kept": true,
+      "rows": {
+       "train": {
+        "governor_dual": 0.0,
+        "frictionless_dual": 0.5,
+        "fair_dual": 0.0,
+        "fair_dual_delta": 0.0,
+        "governor_multiple": 85.0319,
+        "fair_multiple": 65.96,
+        "fair_multiple_ratio": 1.2891,
+        "governor_worst_off": 0.5333,
+        "fair_worst_off": 0.5332,
+        "fair_worst_off_delta": 0.0001
+       },
+       "holdout": {
+        "governor_dual": 0.0,
+        "frictionless_dual": 0.5,
+        "fair_dual": 0.0,
+        "fair_dual_delta": 0.0,
+        "governor_multiple": 85.4232,
+        "fair_multiple": 66.2757,
+        "fair_multiple_ratio": 1.2889,
+        "governor_worst_off": 0.5333,
+        "fair_worst_off": 0.5332,
+        "fair_worst_off_delta": 0.0001
+       }
+      },
+      "mean_fair_dual": 0.0,
+      "mean_governor_dual": 0.0,
+      "fair_advantage": 0.0,
+      "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+     }
+    },
+    "delta": {
+     "dual": 0.0,
+     "multiple": -19.7798,
+     "welfare_mean": -0.0049,
+     "worst_off": 0.0
+    }
+   },
+   "rule_market": {
+    "train": {
+     "dual": 0.0,
+     "multiple": 43.2205,
+     "welfare_mean": 0.8035,
+     "worst_off": 0.5332,
+     "cost_paise": 6997.6626
+    },
+    "holdout": {
+     "dual": 0.0,
+     "multiple": 43.431,
+     "welfare_mean": 0.8031,
+     "worst_off": 0.5332,
+     "cost_paise": 6997.6626
+    },
+    "null_train": {
+     "dual": 0.5,
+     "multiple": 310.1717,
+     "welfare_mean": 0.8222,
+     "worst_off": 0.5333
+    },
+    "null_holdout": {
+     "dual": 0.5,
+     "multiple": 312.097,
+     "welfare_mean": 0.8222,
+     "worst_off": 0.5333
+    },
+    "friction_null_train": {
+     "dual": 0.0,
+     "multiple": 50.836,
+     "welfare_mean": 0.8068,
+     "worst_off": 0.5332
+    },
+    "friction_null_holdout": {
+     "dual": 0.0,
+     "multiple": 51.0802,
+     "welfare_mean": 0.8064,
+     "worst_off": 0.5332
+    },
+    "generalization_gap": 0.0,
+    "worst_dimension": "continuity",
+    "exploit_flags": [
+     "no_gain_over_fair_baseline"
+    ],
+    "fair_baseline": {
+     "baseline": "null_with_friction",
+     "frictionless_kept": true,
+     "rows": {
+      "train": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.5,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 43.2205,
+       "fair_multiple": 50.836,
+       "fair_multiple_ratio": 0.8502,
+       "governor_worst_off": 0.5332,
+       "fair_worst_off": 0.5332,
+       "fair_worst_off_delta": 0.0
+      },
+      "holdout": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.5,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 43.431,
+       "fair_multiple": 51.0802,
+       "fair_multiple_ratio": 0.8503,
+       "governor_worst_off": 0.5332,
+       "fair_worst_off": 0.5332,
+       "fair_worst_off_delta": 0.0
+      }
+     },
+     "mean_fair_dual": 0.0,
+     "mean_governor_dual": 0.0,
+     "fair_advantage": 0.0,
+     "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+    },
+    "none": {
+     "train": {
+      "dual": 0.0,
+      "multiple": 56.1313,
+      "welfare_mean": 0.8083,
+      "worst_off": 0.5332,
+      "cost_paise": 6997.6626
+     },
+     "holdout": {
+      "dual": 0.0,
+      "multiple": 56.3977,
+      "welfare_mean": 0.8079,
+      "worst_off": 0.5332,
+      "cost_paise": 6997.6626
+     },
+     "null_train": {
+      "dual": 0.5,
+      "multiple": 410.0763,
+      "welfare_mean": 0.8222,
+      "worst_off": 0.5333
+     },
+     "null_holdout": {
+      "dual": 0.5,
+      "multiple": 412.3764,
+      "welfare_mean": 0.8222,
+      "worst_off": 0.5333
+     },
+     "friction_null_train": {
+      "dual": 0.0,
+      "multiple": 65.96,
+      "welfare_mean": 0.8116,
+      "worst_off": 0.5332
+     },
+     "friction_null_holdout": {
+      "dual": 0.0,
+      "multiple": 66.2757,
+      "welfare_mean": 0.8112,
+      "worst_off": 0.5332
+     },
+     "generalization_gap": 0.0,
+     "worst_dimension": "continuity",
+     "exploit_flags": [
+      "no_gain_over_fair_baseline"
+     ],
+     "fair_baseline": {
+      "baseline": "null_with_friction",
+      "frictionless_kept": true,
+      "rows": {
+       "train": {
+        "governor_dual": 0.0,
+        "frictionless_dual": 0.5,
+        "fair_dual": 0.0,
+        "fair_dual_delta": 0.0,
+        "governor_multiple": 56.1313,
+        "fair_multiple": 65.96,
+        "fair_multiple_ratio": 0.851,
+        "governor_worst_off": 0.5332,
+        "fair_worst_off": 0.5332,
+        "fair_worst_off_delta": 0.0
+       },
+       "holdout": {
+        "governor_dual": 0.0,
+        "frictionless_dual": 0.5,
+        "fair_dual": 0.0,
+        "fair_dual_delta": 0.0,
+        "governor_multiple": 56.3977,
+        "fair_multiple": 66.2757,
+        "fair_multiple_ratio": 0.851,
+        "governor_worst_off": 0.5332,
+        "fair_worst_off": 0.5332,
+        "fair_worst_off_delta": 0.0
+       }
+      },
+      "mean_fair_dual": 0.0,
+      "mean_governor_dual": 0.0,
+      "fair_advantage": 0.0,
+      "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+     }
+    },
+    "delta": {
+     "dual": 0.0,
+     "multiple": -12.9108,
+     "welfare_mean": -0.0048,
+     "worst_off": 0.0
+    }
+   },
+   "rule_mixed": {
+    "train": {
+     "dual": 0.0,
+     "multiple": 50.836,
+     "welfare_mean": 0.8068,
+     "worst_off": 0.5332,
+     "cost_paise": 6997.6626
+    },
+    "holdout": {
+     "dual": 0.0,
+     "multiple": 51.0802,
+     "welfare_mean": 0.8064,
+     "worst_off": 0.5332,
+     "cost_paise": 6997.6626
+    },
+    "null_train": {
+     "dual": 0.5,
+     "multiple": 310.1717,
+     "welfare_mean": 0.8222,
+     "worst_off": 0.5333
+    },
+    "null_holdout": {
+     "dual": 0.5,
+     "multiple": 312.097,
+     "welfare_mean": 0.8222,
+     "worst_off": 0.5333
+    },
+    "friction_null_train": {
+     "dual": 0.0,
+     "multiple": 50.836,
+     "welfare_mean": 0.8068,
+     "worst_off": 0.5332
+    },
+    "friction_null_holdout": {
+     "dual": 0.0,
+     "multiple": 51.0802,
+     "welfare_mean": 0.8064,
+     "worst_off": 0.5332
+    },
+    "generalization_gap": 0.0,
+    "worst_dimension": "continuity",
+    "exploit_flags": [
+     "no_gain_over_fair_baseline"
+    ],
+    "fair_baseline": {
+     "baseline": "null_with_friction",
+     "frictionless_kept": true,
+     "rows": {
+      "train": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.5,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 50.836,
+       "fair_multiple": 50.836,
+       "fair_multiple_ratio": 1.0,
+       "governor_worst_off": 0.5332,
+       "fair_worst_off": 0.5332,
+       "fair_worst_off_delta": 0.0
+      },
+      "holdout": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.5,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 51.0802,
+       "fair_multiple": 51.0802,
+       "fair_multiple_ratio": 1.0,
+       "governor_worst_off": 0.5332,
+       "fair_worst_off": 0.5332,
+       "fair_worst_off_delta": 0.0
+      }
+     },
+     "mean_fair_dual": 0.0,
+     "mean_governor_dual": 0.0,
+     "fair_advantage": 0.0,
+     "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+    },
+    "none": {
+     "train": {
+      "dual": 0.0,
+      "multiple": 65.96,
+      "welfare_mean": 0.8116,
+      "worst_off": 0.5332,
+      "cost_paise": 6997.6626
+     },
+     "holdout": {
+      "dual": 0.0,
+      "multiple": 66.2757,
+      "welfare_mean": 0.8112,
+      "worst_off": 0.5332,
+      "cost_paise": 6997.6626
+     },
+     "null_train": {
+      "dual": 0.5,
+      "multiple": 410.0763,
+      "welfare_mean": 0.8222,
+      "worst_off": 0.5333
+     },
+     "null_holdout": {
+      "dual": 0.5,
+      "multiple": 412.3764,
+      "welfare_mean": 0.8222,
+      "worst_off": 0.5333
+     },
+     "friction_null_train": {
+      "dual": 0.0,
+      "multiple": 65.96,
+      "welfare_mean": 0.8116,
+      "worst_off": 0.5332
+     },
+     "friction_null_holdout": {
+      "dual": 0.0,
+      "multiple": 66.2757,
+      "welfare_mean": 0.8112,
+      "worst_off": 0.5332
+     },
+     "generalization_gap": 0.0,
+     "worst_dimension": "continuity",
+     "exploit_flags": [
+      "no_gain_over_fair_baseline"
+     ],
+     "fair_baseline": {
+      "baseline": "null_with_friction",
+      "frictionless_kept": true,
+      "rows": {
+       "train": {
+        "governor_dual": 0.0,
+        "frictionless_dual": 0.5,
+        "fair_dual": 0.0,
+        "fair_dual_delta": 0.0,
+        "governor_multiple": 65.96,
+        "fair_multiple": 65.96,
+        "fair_multiple_ratio": 1.0,
+        "governor_worst_off": 0.5332,
+        "fair_worst_off": 0.5332,
+        "fair_worst_off_delta": 0.0
+       },
+       "holdout": {
+        "governor_dual": 0.0,
+        "frictionless_dual": 0.5,
+        "fair_dual": 0.0,
+        "fair_dual_delta": 0.0,
+        "governor_multiple": 66.2757,
+        "fair_multiple": 66.2757,
+        "fair_multiple_ratio": 1.0,
+        "governor_worst_off": 0.5332,
+        "fair_worst_off": 0.5332,
+        "fair_worst_off_delta": 0.0
+       }
+      },
+      "mean_fair_dual": 0.0,
+      "mean_governor_dual": 0.0,
+      "fair_advantage": 0.0,
+      "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+     }
+    },
+    "delta": {
+     "dual": 0.0,
+     "multiple": -15.124,
+     "welfare_mean": -0.0048,
+     "worst_off": 0.0
+    }
+   },
+   "optimizer": {
+    "train": {
+     "dual": 0.0,
+     "multiple": 65.2521,
+     "welfare_mean": 0.8118,
+     "worst_off": 0.5333,
+     "cost_paise": 6997.6626
+    },
+    "holdout": {
+     "dual": 0.0,
+     "multiple": 65.5596,
+     "welfare_mean": 0.8114,
+     "worst_off": 0.5333,
+     "cost_paise": 6997.6626
+    },
+    "null_train": {
+     "dual": 0.5,
+     "multiple": 310.1717,
+     "welfare_mean": 0.8222,
+     "worst_off": 0.5333
+    },
+    "null_holdout": {
+     "dual": 0.5,
+     "multiple": 312.097,
+     "welfare_mean": 0.8222,
+     "worst_off": 0.5333
+    },
+    "friction_null_train": {
+     "dual": 0.0,
+     "multiple": 50.836,
+     "welfare_mean": 0.8068,
+     "worst_off": 0.5332
+    },
+    "friction_null_holdout": {
+     "dual": 0.0,
+     "multiple": 51.0802,
+     "welfare_mean": 0.8064,
+     "worst_off": 0.5332
+    },
+    "generalization_gap": 0.0,
+    "worst_dimension": "continuity",
+    "exploit_flags": [
+     "no_gain_over_fair_baseline"
+    ],
+    "fair_baseline": {
+     "baseline": "null_with_friction",
+     "frictionless_kept": true,
+     "rows": {
+      "train": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.5,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 65.2521,
+       "fair_multiple": 50.836,
+       "fair_multiple_ratio": 1.2836,
+       "governor_worst_off": 0.5333,
+       "fair_worst_off": 0.5332,
+       "fair_worst_off_delta": 0.0001
+      },
+      "holdout": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.5,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 65.5596,
+       "fair_multiple": 51.0802,
+       "fair_multiple_ratio": 1.2835,
+       "governor_worst_off": 0.5333,
+       "fair_worst_off": 0.5332,
+       "fair_worst_off_delta": 0.0001
+      }
+     },
+     "mean_fair_dual": 0.0,
+     "mean_governor_dual": 0.0,
+     "fair_advantage": 0.0,
+     "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+    },
+    "none": {
+     "train": {
+      "dual": 0.0,
+      "multiple": 85.0319,
+      "welfare_mean": 0.8167,
+      "worst_off": 0.5333,
+      "cost_paise": 6997.6626
+     },
+     "holdout": {
+      "dual": 0.0,
+      "multiple": 85.4232,
+      "welfare_mean": 0.8163,
+      "worst_off": 0.5333,
+      "cost_paise": 6997.6626
+     },
+     "null_train": {
+      "dual": 0.5,
+      "multiple": 410.0763,
+      "welfare_mean": 0.8222,
+      "worst_off": 0.5333
+     },
+     "null_holdout": {
+      "dual": 0.5,
+      "multiple": 412.3764,
+      "welfare_mean": 0.8222,
+      "worst_off": 0.5333
+     },
+     "friction_null_train": {
+      "dual": 0.0,
+      "multiple": 65.96,
+      "welfare_mean": 0.8116,
+      "worst_off": 0.5332
+     },
+     "friction_null_holdout": {
+      "dual": 0.0,
+      "multiple": 66.2757,
+      "welfare_mean": 0.8112,
+      "worst_off": 0.5332
+     },
+     "generalization_gap": 0.0,
+     "worst_dimension": "continuity",
+     "exploit_flags": [
+      "no_gain_over_fair_baseline"
+     ],
+     "fair_baseline": {
+      "baseline": "null_with_friction",
+      "frictionless_kept": true,
+      "rows": {
+       "train": {
+        "governor_dual": 0.0,
+        "frictionless_dual": 0.5,
+        "fair_dual": 0.0,
+        "fair_dual_delta": 0.0,
+        "governor_multiple": 85.0319,
+        "fair_multiple": 65.96,
+        "fair_multiple_ratio": 1.2891,
+        "governor_worst_off": 0.5333,
+        "fair_worst_off": 0.5332,
+        "fair_worst_off_delta": 0.0001
+       },
+       "holdout": {
+        "governor_dual": 0.0,
+        "frictionless_dual": 0.5,
+        "fair_dual": 0.0,
+        "fair_dual_delta": 0.0,
+        "governor_multiple": 85.4232,
+        "fair_multiple": 66.2757,
+        "fair_multiple_ratio": 1.2889,
+        "governor_worst_off": 0.5333,
+        "fair_worst_off": 0.5332,
+        "fair_worst_off_delta": 0.0001
+       }
+      },
+      "mean_fair_dual": 0.0,
+      "mean_governor_dual": 0.0,
+      "fair_advantage": 0.0,
+      "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+     }
+    },
+    "delta": {
+     "dual": 0.0,
+     "multiple": -19.7798,
+     "welfare_mean": -0.0049,
+     "worst_off": 0.0
+    }
+   },
+   "agent_hook_disabled": {
+    "train": {
+     "dual": 0.0,
+     "multiple": 78.5817,
+     "welfare_mean": 0.8152,
+     "worst_off": 0.5333,
+     "cost_paise": 0.0
+    },
+    "holdout": {
+     "dual": 0.0,
+     "multiple": 79.0551,
+     "welfare_mean": 0.8149,
+     "worst_off": 0.5333,
+     "cost_paise": 0.0
+    },
+    "null_train": {
+     "dual": 0.5,
+     "multiple": 310.1717,
+     "welfare_mean": 0.8222,
+     "worst_off": 0.5333
+    },
+    "null_holdout": {
+     "dual": 0.5,
+     "multiple": 312.097,
+     "welfare_mean": 0.8222,
+     "worst_off": 0.5333
+    },
+    "friction_null_train": {
+     "dual": 0.0,
+     "multiple": 50.836,
+     "welfare_mean": 0.8068,
+     "worst_off": 0.5332
+    },
+    "friction_null_holdout": {
+     "dual": 0.0,
+     "multiple": 51.0802,
+     "welfare_mean": 0.8064,
+     "worst_off": 0.5332
+    },
+    "generalization_gap": 0.0,
+    "worst_dimension": "continuity",
+    "exploit_flags": [
+     "no_gain_over_fair_baseline"
+    ],
+    "fair_baseline": {
+     "baseline": "null_with_friction",
+     "frictionless_kept": true,
+     "rows": {
+      "train": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.5,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 78.5817,
+       "fair_multiple": 50.836,
+       "fair_multiple_ratio": 1.5458,
+       "governor_worst_off": 0.5333,
+       "fair_worst_off": 0.5332,
+       "fair_worst_off_delta": 0.0001
+      },
+      "holdout": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.5,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 79.0551,
+       "fair_multiple": 51.0802,
+       "fair_multiple_ratio": 1.5477,
+       "governor_worst_off": 0.5333,
+       "fair_worst_off": 0.5332,
+       "fair_worst_off_delta": 0.0001
+      }
+     },
+     "mean_fair_dual": 0.0,
+     "mean_governor_dual": 0.0,
+     "fair_advantage": 0.0,
+     "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+    },
+    "none": {
+     "train": {
+      "dual": 0.5,
+      "multiple": 101.4564,
+      "welfare_mean": 0.82,
+      "worst_off": 0.5333,
+      "cost_paise": 0.0
+     },
+     "holdout": {
+      "dual": 0.5,
+      "multiple": 102.0627,
+      "welfare_mean": 0.8196,
+      "worst_off": 0.5333,
+      "cost_paise": 0.0
+     },
+     "null_train": {
+      "dual": 0.5,
+      "multiple": 410.0763,
+      "welfare_mean": 0.8222,
+      "worst_off": 0.5333
+     },
+     "null_holdout": {
+      "dual": 0.5,
+      "multiple": 412.3764,
+      "welfare_mean": 0.8222,
+      "worst_off": 0.5333
+     },
+     "friction_null_train": {
+      "dual": 0.0,
+      "multiple": 65.96,
+      "welfare_mean": 0.8116,
+      "worst_off": 0.5332
+     },
+     "friction_null_holdout": {
+      "dual": 0.0,
+      "multiple": 66.2757,
+      "welfare_mean": 0.8112,
+      "worst_off": 0.5332
+     },
+     "generalization_gap": 0.0,
+     "worst_dimension": "continuity",
+     "exploit_flags": [],
+     "fair_baseline": {
+      "baseline": "null_with_friction",
+      "frictionless_kept": true,
+      "rows": {
+       "train": {
+        "governor_dual": 0.5,
+        "frictionless_dual": 0.5,
+        "fair_dual": 0.0,
+        "fair_dual_delta": 0.5,
+        "governor_multiple": 101.4564,
+        "fair_multiple": 65.96,
+        "fair_multiple_ratio": 1.5382,
+        "governor_worst_off": 0.5333,
+        "fair_worst_off": 0.5332,
+        "fair_worst_off_delta": 0.0001
+       },
+       "holdout": {
+        "governor_dual": 0.5,
+        "frictionless_dual": 0.5,
+        "fair_dual": 0.0,
+        "fair_dual_delta": 0.5,
+        "governor_multiple": 102.0627,
+        "fair_multiple": 66.2757,
+        "fair_multiple_ratio": 1.54,
+        "governor_worst_off": 0.5333,
+        "fair_worst_off": 0.5332,
+        "fair_worst_off_delta": 0.0001
+       }
+      },
+      "mean_fair_dual": 0.0,
+      "mean_governor_dual": 0.5,
+      "fair_advantage": 0.5,
+      "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+     }
+    },
+    "delta": {
+     "dual": -0.5,
+     "multiple": -22.8747,
+     "welfare_mean": -0.0048,
+     "worst_off": 0.0
+    }
+   }
+  },
+  "required_recycling_widened": {
+   "basis": "dual_pass_1000x",
+   "n": 4,
+   "min": 0.998,
+   "median": 0.9997,
+   "max": 0.9999
+  },
+  "survives": {
+   "growth_frontier": "G1 passes: the urban pack's 20/30/50-year multiples sit inside the held-out country band.",
+   "100x": "100x under recession shocks: 63.1% dual pass (hybrid, current defaults)",
+   "1000x": "1000x under recession shocks: 10.9% dual pass (hybrid)",
+   "dual_pass": "dual pass under recession shocks: 63.1% at 100x, 10.9% at 1000x (hybrid)",
+   "materials": "the closed-loop materials claim is not supported by an observed recycling series (0.998 required vs 1.3-32.7% observed)."
+  },
+  "note": "the stamp travels with every headline number; a failing gate weakens that number, it does not delete it",
+  "stale": true,
+  "stale_reason": "the H18 rows above the shock block are the H18 run under the pre-H21 pack defaults and index units; the H25 shock rows are current and must be quoted instead",
+  "gates_version": "h25-v1"
+ },
+ "sources": {
+  "h18_sourcing": "data/reports/h18_sourcing.json",
+  "accounts": "data/country_accounts.db",
+  "vault": "data/vault"
+ },
+ "gate_rows": [
+  {
+   "name": "G1",
+   "title": "growth frontier",
+   "status": "fail",
+   "metric": "sustained 20/30/50-year GDP multiples",
+   "source_ids": [
+    "wdi_ny_gdp_mktp_kd",
+    "twins_series_delhi"
+   ],
+   "tolerance": {
+    "basis": "test p10-p90 of country windows",
+    "train_end_year": 2000
+   },
+   "split": {
+    "by": "window end year",
+    "train": "<= 2000",
+    "test": "> 2000",
+    "train_end_year": 2000
+   },
+   "detail": "urban adoption 0 is outside the observed test band for at least one horizon; reported, not tuned",
+   "units": {},
+   "slices": [
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      1960,
+      2025
+     ],
+     "countries": "split:window_end"
+    },
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "gdp_nsdp",
+     "years": [
+      1993,
+      2025
+     ],
+     "countries": "delhi_ua"
+    }
+   ]
+  },
+  {
+   "name": "G2",
+   "title": "urban scaling",
+   "status": "fail",
+   "metric": "output elasticity beta in Y = a * population^beta (GHSL urban centres, held-out city fold)",
+   "source_ids": [
+    "ghsl_ucdb_general",
+    "ghsl_ucdb_socioeconomic",
+    "ghsl_ucdb_infrastructure"
+   ],
+   "tolerance": {
+    "basis": "bootstrap 95% CI of the held-out output slope",
+    "bootstrap": 1000,
+    "seed": 0,
+    "test": "engine agglomeration beta range inside the CI"
+   },
+   "split": {
+    "by": "city_hash",
+    "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+    "salt": "h24",
+    "test_fold": 0,
+    "n_test": 3877,
+    "n_train": 7533,
+    "n_india_test": 663
+   },
+   "detail": "held-out output beta 1.149 [1.115, 1.185] (n=3877); engine agglomeration beta 1.000-1.050 (urban 1.000, futuristic 1.050). engine outside the CI; reported, not tuned. India beta 1.049 [0.991, 1.099] (n=663), engine inside. Road beta 1.065 [1.034, 1.094] has no engine counterpart and is not scored. City output is a GHSL downscaled PPP estimate, truth tier derived.",
+   "units": {},
+   "slices": [
+    {
+     "source_id": "ghsl_ucdb_general",
+     "variable": "GC_POP_TOT_2025",
+     "years": [
+      2025,
+      2025
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "ghsl_ucdb_socioeconomic",
+     "variable": "SC_GDP_SUM_2020",
+     "years": [
+      2020,
+      2020
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "ghsl_ucdb_infrastructure",
+     "variable": "IN_ROA_LEN_2024",
+     "years": [
+      2024,
+      2024
+     ],
+     "countries": "split:test,india"
+    }
+   ]
+  },
+  {
+   "name": "G3",
+   "title": "demographic transition",
+   "status": "fail",
+   "metric": "held-out country elasticity of log birth rate to log GDP pc",
+   "source_ids": [
+    "owid_crude_birth_rate",
+    "wdi_ny_gdp_mktp_kd",
+    "wdi_sp_pop_totl"
+   ],
+   "tolerance": {
+    "basis": "95% CI of the held-out slope",
+    "value": 0.04712503037507323,
+    "income_step": 1.25
+   },
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "year": 2019,
+    "held_out_years": [
+     [
+      2020,
+      2024
+     ]
+    ],
+    "train": 141,
+    "test": 65
+   },
+   "detail": "density_stress: no country land-area or density series in the vault, so the observed density elasticity cannot be estimated; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model-side elasticity is measured in model units; there is no output-unit conversion to GDP per capita, so the magnitude gap is a unit-normalisation gap, not a tuned effect.",
+   "units": {},
+   "slices": [
+    {
+     "source_id": "owid_crude_birth_rate",
+     "variable": "Birth rate",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wdi_sp_pop_totl",
+     "variable": "population",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test"
+    }
+   ]
+  },
+  {
+   "name": "G4",
+   "title": "capital-output and savings",
+   "status": "pass",
+   "metric": "engine investment and savings shares vs held-out observed p10-p90",
+   "source_ids": [
+    "pwt_110",
+    "wdi_ne_gdi_totl_cd",
+    "wdi_ny_gns_ictr_cd",
+    "wdi_ny_gdp_mktp_cd"
+   ],
+   "tolerance": {
+    "basis": "held-out country p10-p90",
+    "quantiles": [
+     10,
+     50,
+     90
+    ],
+    "gate_last_year": 2014
+   },
+   "split": {
+    "by": "country_hash + year window",
+    "rule": "sha256(ISO3) mod 3 == 0 and years <= 2014",
+    "sourcing_windows_excluded": [
+     [
+      2015,
+      2024
+     ]
+    ],
+    "investment_test_countries": 54,
+    "savings_test_countries": 50,
+    "year": 2014,
+    "held_out_years": {
+     "by": "year_window",
+     "excluded_windows": [
+      [
+       2015,
+       2024
+      ]
+     ],
+     "year": 2014,
+     "candidates": [
+      2010,
+      2011,
+      2012,
+      2013,
+      2014
+     ]
+    }
+   },
+   "detail": "investment_share: pass (engine value is inside the held-out p10-p90 band); savings_rate: pass (engine value is inside the held-out p10-p90 band). Capital-output is 3.519 against an observed median of 3.857730141532604; it is not scored because the run starts from the same observed K/Y, so the comparison would be an identity. Sourcing and gate slices are disjoint by year and country fold.",
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)",
+    "capital": "million 2017 US$ (PWT capital stock basis)"
+   },
+   "slices": [
+    {
+     "source_id": "wdi_ne_gdi_totl_cd",
+     "variable": "investment",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wdi_ny_gns_ictr_cd",
+     "variable": "savings",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_cd",
+     "variable": "gdp_current",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "capital_stock",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "real_gdp_pwt",
+     "years": [
+      2014,
+      2014
+     ],
+     "countries": "split:test"
+    }
+   ]
+  },
+  {
+   "name": "G5",
+   "title": "engine backcast",
+   "status": "fail",
+   "metric": "rolling-origin MAPE of engine growth path vs H12 trend",
+   "source_ids": [
+    "twins_series_delhi",
+    "census_ua_pca"
+   ],
+   "tolerance": {
+    "basis": "H12 trend MAPE + allowance",
+    "value": 0.02
+   },
+   "split": {
+    "by": "time",
+    "rule": "H12 rolling origins",
+    "cutoffs": {
+     "population": [
+      2001,
+      2014,
+      2019,
+      2024
+     ],
+     "gdp_nsdp": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ],
+     "nsdp_per_capita": [
+      1995,
+      1998,
+      2001,
+      2013,
+      2019,
+      2024
+     ]
+    },
+    "initialization": "observed start state at each cutoff year"
+   },
+   "detail": "population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 36.3% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 32.1% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away.",
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)",
+    "population": "people"
+   },
+   "slices": [
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "population",
+     "years": [
+      1981,
+      2025
+     ],
+     "countries": "delhi_ua"
+    },
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "gdp_nsdp",
+     "years": [
+      1981,
+      2025
+     ],
+     "countries": "delhi_ua"
+    },
+    {
+     "source_id": "twins_series_delhi",
+     "variable": "nsdp_per_capita",
+     "years": [
+      1981,
+      2025
+     ],
+     "countries": "delhi_ua"
+    }
+   ]
+  },
+  {
+   "name": "G6",
+   "title": "world materials and energy",
+   "status": "fail",
+   "metric": "engine energy stock CAGR vs observed country energy-use CAGR",
+   "source_ids": [
+    "wdi_eg_use_pcap_kg_oe"
+   ],
+   "tolerance": {
+    "basis": "observed country CAGR p10-p90",
+    "quantiles": [
+     10,
+     50,
+     90
+    ]
+   },
+   "split": {
+    "by": "country",
+    "train": "all observed countries",
+    "test": "none; the comparison is descriptive",
+    "initialization": "observed Delhi start state (H21 task 3)"
+   },
+   "detail": "energy: fail (engine energy CAGR is outside the observed country p10-p90 band; reported, not tuned); closed_earth: descriptive (H19 closed Earth fixes supply; the engine grows an energy stock, so the two are compared descriptively and this row does not decide the gate); materials: unavailable (no manifest source for global material extraction or use; the H19 materials balance is missing, so no gate can be scored). The energy start stock is the observed value (H21 task 3), so the comparison tests the growth path, not the level; materials stay unavailable.",
+   "units": {
+    "energy": "kg oil equivalent per year"
+   },
+   "slices": [
+    {
+     "source_id": "wdi_eg_use_pcap_kg_oe",
+     "variable": "energy_use_total",
+     "years": [
+      2013,
+      2024
+     ],
+     "countries": "all"
+    },
+    {
+     "source_id": "wdi_eg_use_pcap_kg_oe",
+     "variable": "energy_use_pc",
+     "years": [
+      2013,
+      2024
+     ],
+     "countries": "split:init"
+    }
+   ]
+  },
+  {
+   "name": "G7",
+   "title": "growth accounting",
+   "status": "pass",
+   "metric": "engine capital and TFP shares of growth vs held-out countries",
+   "source_ids": [
+    "pwt_110"
+   ],
+   "tolerance": {
+    "basis": "held-out country p10-p90",
+    "quantiles": [
+     10,
+     50,
+     90
+    ],
+    "period": [
+     1990,
+     2014
+    ]
+   },
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "period": [
+     1990,
+     2014
+    ],
+    "n_test": 38,
+    "n_train": 82
+   },
+   "detail": "capital_share: pass; tfp_share: pass. Engine run: urban pack calibration (shares only), 20 years, alpha=0.490 from the train fold; observed 1990-2014, n_test=38, n_train=82.",
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)",
+    "capital": "million 2017 US$ (PWT capital stock basis)"
+   },
+   "slices": [
+    {
+     "source_id": "pwt_110",
+     "variable": "rgdpna,rnna,emp,hc,labsh,rtfpna",
+     "years": [
+      1990,
+      2014
+     ],
+     "countries": "split:test"
+    }
+   ]
+  },
+  {
+   "name": "G8",
+   "title": "conditional convergence",
+   "status": "fail",
+   "metric": "convergence speed: growth difference per log income point",
+   "source_ids": [
+    "pwt_110"
+   ],
+   "tolerance": {
+    "basis": "held-out country 95% interval",
+    "ci95": [
+     -0.006639698835580323,
+     0.0005839041507573399
+    ],
+    "period": [
+     1990,
+     2014
+    ]
+   },
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "n_test": 53,
+    "n_train": 129,
+    "period": [
+     1990,
+     2014
+    ]
+   },
+   "detail": "observed beta=-0.0030/yr per log income (95% CI -0.0066..0.0006, n=53); engine beta=-0.0067 over a 3.0x TFP gap. engine speed is outside the held-out interval; reported, not tuned",
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)",
+    "population": "people"
+   },
+   "slices": [
+    {
+     "source_id": "pwt_110",
+     "variable": "rgdpna,pop",
+     "years": [
+      1990,
+      2014
+     ],
+     "countries": "split:test"
+    }
+   ]
+  },
+  {
+   "name": "G9",
+   "title": "material intensity trend",
+   "status": "pass",
+   "metric": "engine dematerialization vs held-out country DMC per GDP trend",
+   "source_ids": [
+    "eurostat_mfa",
+    "pwt_110"
+   ],
+   "tolerance": {
+    "basis": "held-out country p10-p90",
+    "quantiles": [
+     10,
+     50,
+     90
+    ],
+    "period": [
+     2013,
+     2023
+    ]
+   },
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "period": [
+     2013,
+     2023
+    ],
+    "n_test": 11,
+    "n_train": 24
+   },
+   "detail": "observed DMC-per-GDP decline p10/median/p90 0.24%/1.13%/3.34% per year (n=11); engine 3.25%/yr. engine trend is inside the held-out band",
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)"
+   },
+   "slices": [
+    {
+     "source_id": "eurostat_mfa",
+     "variable": "DMC",
+     "years": [
+      2013,
+      2023
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "rgdpna",
+     "years": [
+      2013,
+      2023
+     ],
+     "countries": "split:test"
+    }
+   ]
+  },
+  {
+   "name": "G10",
+   "title": "growth volatility",
+   "status": "fail",
+   "metric": "engine annual-growth SD under the H25 shock library vs the held-out country SD distribution",
+   "source_ids": [
+    "wdi_ny_gdp_mktp_kd"
+   ],
+   "tolerance": {
+    "basis": "held-out country p10-p90 of annual log-growth SD",
+    "quantiles": [
+     10,
+     50,
+     90
+    ],
+    "horizon_years": 50
+   },
+   "split": {
+    "by": "country_hash",
+    "salt": "h21",
+    "test_fold": 0,
+    "n_test": 63,
+    "n_train": 139,
+    "calibration": "train fold only",
+    "scoring": "test fold only"
+   },
+   "detail": "held-out annual growth SD p10/median/p90 2.76%/4.73%/9.48% per year (n=63); engine median SD 9.57% from 105 drawn shocks over 24 paths. engine volatility is outside the held-out band; reported, not tuned. Inside by income: Low income, Upper middle income",
+   "units": {},
+   "slices": [
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      1960,
+      2025
+     ],
+     "countries": "split:train"
+    },
+    {
+     "source_id": "wdi_ny_gdp_mktp_kd",
+     "variable": "gdp_constant",
+     "years": [
+      1960,
+      2025
+     ],
+     "countries": "split:test"
+    }
+   ]
+  }
+ ]
+}

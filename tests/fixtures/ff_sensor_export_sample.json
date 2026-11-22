@@ -1,0 +1,18 @@
+{
+ "_comment": "Synthetic FireFlow observation export shape (H16). Trusted-observation rows plus confirmations; not real data.",
+ "rows_available": 40,
+ "observations": [
+  {"id": 901, "reporter_id": 3, "business_id": null, "metric": "power_supply_hours", "value": 18.5, "region": "Kanpur", "source": "sms", "device": "android", "geography": {"region": "Kanpur", "ward": "civil_lines"}, "evidence": {"photo": true}, "confidence": 0.8, "confirmation_count": 2, "created_at": "2026-11-02 10:00:00"},
+  {"id": 902, "reporter_id": 3, "business_id": 12, "metric": "water_supply_mld", "value": 420.5, "region": "Kanpur", "source": "app", "device": "android", "geography": {"region": "Kanpur"}, "evidence": {}, "confidence": 0.6, "confirmation_count": 0, "created_at": "2026-11-02 11:00:00"},
+  {"id": 903, "reporter_id": 7, "business_id": null, "metric": "noise_level", "value": 55.0, "region": "Kanpur", "source": "app", "device": "ios", "geography": {"region": "Kanpur"}, "evidence": {}, "confidence": 0.7, "confirmation_count": 0, "created_at": "2026-11-02 12:00:00"},
+  {"id": 904, "reporter_id": 7, "business_id": null, "metric": "power_supply_hours", "value": 12.0, "region": "Kanpur", "source": "sms", "device": "feature", "geography": {"region": "Kanpur"}, "evidence": {}, "confidence": 0.5, "confirmation_count": 1, "created_at": "2026-11-02 13:00:00"},
+  {"id": 905, "reporter_id": 8, "business_id": null, "metric": "power_supply_hours", "value": 20.0, "region": "Delhi", "source": "sms", "device": "android", "geography": {"region": "Delhi"}, "evidence": {}, "confidence": 0.9, "confirmation_count": 3, "created_at": "2026-11-02 14:00:00"},
+  {"id": 906, "reporter_id": 9, "business_id": null, "metric": "power_supply_hours", "value": null, "region": "Kanpur", "source": "sms", "device": "android", "geography": {"region": "Kanpur"}, "evidence": {}, "confidence": 0.4, "confirmation_count": 0, "created_at": "2026-11-02 15:00:00"}
+ ],
+ "observation_confirmations": [
+  {"observation_id": 901, "confirmer_id": 5},
+  {"observation_id": 901, "confirmer_id": 6},
+  {"observation_id": 903, "confirmer_id": 9},
+  {"observation_id": 904, "confirmer_id": 7}
+ ]
+}

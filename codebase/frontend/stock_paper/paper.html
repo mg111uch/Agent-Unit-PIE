@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIE — Paper league</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<header>
+  <h1>Paper League</h1>
+  <span class="meta" id="asof"></span>
+  <span class="badge" id="mode">—</span>
+  <span class="spacer"></span>
+  <input id="jwt" placeholder="human JWT (blank in dev)" size="26">
+  <button id="save">Use token</button>
+  <button id="refresh" class="primary">↻ Refresh</button>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="portfolio" class="active">Portfolio</button>
+  <button data-tab="trees">Trees</button>
+  <button data-tab="shadow">Shadow</button>
+  <button data-tab="datasets">Datasets</button>
+  <button data-tab="actions">Actions</button>
+</nav>
+<main>
+  <div id="msg"></div>
+
+  <section id="tab-portfolio">
+    <div class="bar">
+      <label class="meta">Tree <select id="tree"></select></label>
+      <label class="meta"><input type="checkbox" id="cached"> cached / offline</label>
+    </div>
+    <div id="portfolio"><p class="empty">Loading…</p></div>
+  </section>
+
+  <section id="tab-trees" hidden>
+    <div id="trees"><p class="empty">Loading…</p></div>
+  </section>
+
+  <section id="tab-shadow" hidden>
+    <div class="bar"><label class="meta">Horizon <input id="shadow-h" type="number" value="21" min="1" style="width:64px"></label>
+      <button id="shadow-go">Run read</button></div>
+    <div id="shadow"><p class="empty">Loading…</p></div>
+  </section>
+
+  <section id="tab-datasets" hidden>
+    <div class="card">
+      <h2>Registered research datasets</h2>
+      <div id="datasets"><p class="empty">Loading…</p></div>
+    </div>
+    <div class="card" id="ds-detail-card" hidden>
+      <h2 id="ds-detail-title">Dataset detail</h2>
+      <div id="ds-detail"></div>
+    </div>
+    <div class="card">
+      <h2>NSE bhav archive · coverage</h2>
+      <div class="grid" id="bhav-summary"><div class="kv"><b>…</b><span>loading</span></div></div>
+    </div>
+    <div class="card">
+      <h2>Daily bars · OHLCV &amp; delivery</h2>
+      <form id="f-series" style="margin-bottom:10px">
+        <label>Symbol <input name="symbol" list="bhav-syms" value="RELIANCE" size="16"></label>
+        <datalist id="bhav-syms"></datalist>
+        <label>Days <select name="days"><option>30</option><option selected>60</option>
+          <option>120</option><option>250</option></select></label>
+        <button type="submit" class="primary">Load series</button>
+      </form>
+      <div id="chart"></div>
+      <div id="series"></div>
+    </div>
+    <div class="card">
+      <h2>Participant-wise F&amp;O open interest</h2>
+      <form id="f-oi" style="margin-bottom:10px">
+        <label>Date (blank = latest) <input name="date" placeholder="YYYY-MM-DD" size="14"></label>
+        <button type="submit">Load OI</button>
+      </form>
+      <div id="oi"></div>
+    </div>
+  </section>
+
+  <section id="tab-actions" hidden>
+    <p class="meta">Actions mutate the paper ledger. Confirm before each runs. A refresh follows automatically.</p>
+    <div class="card">
+      <h2>Step next day</h2>
+      <form id="f-next">
+        <label>Trees (space-separated, blank = all)<input name="trees" size="34"></label>
+        <button class="primary" type="submit">Next day</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Rotate / migrate</h2>
+      <form id="f-migrate">
+        <label>From tree<input name="from_tree" required size="22"></label>
+        <label>To tree<input name="to_tree" required size="22"></label>
+        <button class="danger" type="submit">Plan migration</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Promote / launch from a COMPLETE run</h2>
+      <form id="f-promote">
+        <label>Run id<input name="run" required size="30"></label>
+        <label>Policy<input name="policy" required size="18"></label>
+        <button type="submit">Promote</button>
+        <button type="button" data-alt="launch">Launch cohort</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Backfill daily bars</h2>
+      <form id="f-backfill">
+        <label>Universe / symbols<input name="universe" value="MY_UNIVERSE_200" size="24"></label>
+        <label>Span<select name="span"><option>1mo</option><option>5d</option><option>1y</option></select></label>
+        <button type="submit">Backfill</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Retire expired trees</h2>
+      <form id="f-retire">
+        <label>Window (days)<input name="window_days" type="number" value="21" min="1" style="width:72px"></label>
+        <button class="danger" type="submit">Retire</button>
+      </form>
+    </div>
+    <h2>Output</h2>
+    <pre id="out">—</pre>
+  </section>
+</main>
+<script src="paper_data.js"></script>
+<script src="paper.js"></script>
+</body>
+</html>

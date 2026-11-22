@@ -404,10 +404,9 @@ def list_capabilities_tool(params: dict) -> str:
         _sys2 = sys
         _sys2.path.insert(0, str(_project_root()))
         _sys2.path.insert(0, str(_project_root() / "codebase"))
-        _sys2.path.insert(0, str(_project_root() / "scripts"))
         from kernel.hypothesis.hypothesis_engine import hypothesis_engine
-        from scripts.seed_hypotheses import seed_all
-        from scripts.validate_capabilities import validate_capabilities
+        from scripts.dev.seed_hypotheses import seed_all
+        from scripts.dev.validate_capabilities import validate_capabilities
         if not hypothesis_engine.hypotheses:
             seed_all(hypothesis_engine)
         validate_capabilities(hypothesis_engine)

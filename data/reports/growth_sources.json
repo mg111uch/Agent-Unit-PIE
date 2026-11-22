@@ -1,0 +1,311 @@
+{
+ "version": "h26-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "base": "urban pack, sourced defaults, one scenario",
+ "baseline": {
+  "20": {
+   "multiple": 36.1319,
+   "tfp": 3.5135,
+   "implausible": true
+  },
+  "30": {
+   "multiple": 44.2587,
+   "tfp": 3.9754,
+   "implausible": false
+  },
+  "50": {
+   "multiple": 33.7521,
+   "tfp": 4.2109,
+   "implausible": false
+  }
+ },
+ "core_without_tfp_mechanisms": {
+  "20": {
+   "multiple": 10.2818,
+   "tfp": 1.0,
+   "implausible": false
+  },
+  "30": {
+   "multiple": 8.5864,
+   "tfp": 1.0,
+   "implausible": false
+  },
+  "50": {
+   "multiple": 4.1486,
+   "tfp": 1.0,
+   "implausible": false
+  }
+ },
+ "mechanism_counterfactuals": {
+  "without_learning_by_doing": {
+   "20": {
+    "multiple": 12.902,
+    "tfp": 1.2547,
+    "implausible": false
+   },
+   "30": {
+    "multiple": 14.9321,
+    "tfp": 1.4127,
+    "implausible": false
+   },
+   "50": {
+    "multiple": 13.5404,
+    "tfp": 1.8066,
+    "implausible": false
+   }
+  },
+  "without_catch_up": {
+   "20": {
+    "multiple": 30.4221,
+    "tfp": 2.9583,
+    "implausible": true
+   },
+   "30": {
+    "multiple": 36.7488,
+    "tfp": 3.3009,
+    "implausible": false
+   },
+   "50": {
+    "multiple": 26.3721,
+    "tfp": 3.3009,
+    "implausible": false
+   }
+  },
+  "without_human_capital": {
+   "20": {
+    "multiple": 36.1319,
+    "tfp": 3.5135,
+    "implausible": true
+   },
+   "30": {
+    "multiple": 44.2587,
+    "tfp": 3.9754,
+    "implausible": false
+   },
+   "50": {
+    "multiple": 33.7521,
+    "tfp": 4.2109,
+    "implausible": false
+   }
+  }
+ },
+ "capital_elasticity": {
+  "20": -0.151,
+  "30": -0.1452,
+  "50": -0.1381
+ },
+ "capital_elasticity_note": "dln(multiple)/dln(initial capital); near 1 is constant returns to the reproducible factor, near 0 means capital never binds",
+ "bands": {
+  "20": {
+   "p10": 1.221,
+   "p90": 3.284,
+   "inside": false,
+   "core_inside": false
+  },
+  "30": {
+   "p10": 1.439,
+   "p90": 5.29,
+   "inside": false,
+   "core_inside": false
+  },
+  "50": {
+   "p10": 2.357,
+   "p90": 13.77,
+   "inside": false,
+   "core_inside": true
+  }
+ },
+ "growth_controls": {
+  "energy_build_rate": 0.15,
+  "energy_capacity_margin": 0.1,
+  "energy_intensity_decline": 0.014631,
+  "substitution_sigma": 0.2,
+  "capital_reinvest_rate": 0.229943,
+  "note": "the energy demand rule sets demand = output x intensity, so energy capacity is a constant fraction of output and the capacity build cap, not a factor endowment, sets the growth rate"
+ },
+ "sigma_sweep": {
+  "0.01": 0.2544,
+  "0.05": 31.4447,
+  "0.1": 31.3248,
+  "0.2": 33.7521,
+  "0.3": 40.2735,
+  "0.5": 70.9114
+ },
+ "potentials": {
+  "scan": {
+   "0": {
+    "potential": {
+     "capital": 200.0,
+     "coordination": 95000.0,
+     "demand": 1000000.0,
+     "energy": 125.0,
+     "finance": 183.5,
+     "labor": 2039500.0,
+     "land": 9000.0,
+     "materials": 2200.0
+    },
+    "output": 194.39,
+    "binder": "energy",
+    "potential_over_output": {
+     "capital": 1.029,
+     "coordination": 488.708,
+     "demand": 5144.298,
+     "energy": 0.643,
+     "finance": 0.944,
+     "labor": 10491.795,
+     "land": 46.299,
+     "materials": 11.317
+    }
+   },
+   "1": {
+    "potential": {
+     "capital": 279.4,
+     "coordination": 96909.3,
+     "demand": 10137.7,
+     "energy": 143.8,
+     "finance": 256.4,
+     "labor": 2053900.7,
+     "land": 9000.0,
+     "materials": 2160.0
+    },
+    "output": 235.07,
+    "binder": "energy",
+    "potential_over_output": {
+     "capital": 1.189,
+     "coordination": 412.25,
+     "demand": 43.126,
+     "energy": 0.612,
+     "finance": 1.091,
+     "labor": 8737.243,
+     "land": 38.286,
+     "materials": 9.189
+    }
+   },
+   "5": {
+    "potential": {
+     "capital": 1042.9,
+     "coordination": 104937.7,
+     "demand": 10490.3,
+     "energy": 241.8,
+     "finance": 956.9,
+     "labor": 2112315.9,
+     "land": 9000.0,
+     "materials": 2007.8
+    },
+    "output": 569.67,
+    "binder": "energy",
+    "potential_over_output": {
+     "capital": 1.831,
+     "coordination": 184.209,
+     "demand": 18.415,
+     "energy": 0.424,
+     "finance": 1.68,
+     "labor": 3707.996,
+     "land": 15.799,
+     "materials": 3.525
+    }
+   },
+   "10": {
+    "potential": {
+     "capital": 3578.3,
+     "coordination": 115914.6,
+     "demand": 11240.6,
+     "energy": 438.5,
+     "finance": 3283.3,
+     "labor": 2187087.4,
+     "land": 9000.0,
+     "materials": 1834.1
+    },
+    "output": 1478.01,
+    "binder": "energy",
+    "potential_over_output": {
+     "capital": 2.421,
+     "coordination": 78.426,
+     "demand": 7.605,
+     "energy": 0.297,
+     "finance": 2.221,
+     "labor": 1479.749,
+     "land": 6.089,
+     "materials": 1.241
+    }
+   },
+   "20": {
+    "potential": {
+     "capital": 24728.8,
+     "coordination": 141430.1,
+     "demand": 15228.7,
+     "energy": 1328.8,
+     "finance": 22690.2,
+     "labor": 2341583.1,
+     "land": 9000.0,
+     "materials": 1535.2
+    },
+    "output": 7023.68,
+    "binder": "energy",
+    "potential_over_output": {
+     "capital": 3.521,
+     "coordination": 20.136,
+     "demand": 2.168,
+     "energy": 0.189,
+     "finance": 3.231,
+     "labor": 333.384,
+     "land": 1.281,
+     "materials": 0.219
+    }
+   },
+   "30": {
+    "potential": {
+     "capital": 70371.0,
+     "coordination": 172557.6,
+     "demand": 17378.9,
+     "energy": 3856.6,
+     "finance": 64569.8,
+     "labor": 2502538.3,
+     "land": 9000.0,
+     "materials": 1291.0
+    },
+    "output": 8603.46,
+    "binder": "materials",
+    "potential_over_output": {
+     "capital": 8.179,
+     "coordination": 20.057,
+     "demand": 2.02,
+     "energy": 0.448,
+     "finance": 7.505,
+     "labor": 290.876,
+     "land": 1.046,
+     "materials": 0.15
+    }
+   },
+   "50": {
+    "potential": {
+     "capital": 105493.9,
+     "coordination": 256873.8,
+     "demand": 16787.8,
+     "energy": 3101.4,
+     "finance": 96797.2,
+     "labor": 2852984.4,
+     "land": 9000.0,
+     "materials": 928.3
+    },
+    "output": 6561.07,
+    "binder": "materials",
+    "potential_over_output": {
+     "capital": 16.079,
+     "coordination": 39.151,
+     "demand": 2.559,
+     "energy": 0.473,
+     "finance": 14.753,
+     "labor": 434.835,
+     "land": 1.372,
+     "materials": 0.141
+    }
+   }
+  },
+  "binder_share": {
+   "energy": 0.4314,
+   "materials": 0.5686
+  },
+  "note": "a potential that stays a constant fraction of output cannot constrain growth; the binder only says which factor is cheapest, not which one limits the level"
+ }
+}

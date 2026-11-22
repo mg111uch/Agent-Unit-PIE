@@ -1,0 +1,621 @@
+{
+ "label": "MECHANISTIC_SCENARIO",
+ "not_data": true,
+ "registry": {
+  "total": 91,
+  "unsourced": 91,
+  "sourced": 0,
+  "share_unsourced": 1.0,
+  "unsourced_names": [
+   "area_km2",
+   "birth_rate",
+   "capital_growth_cap",
+   "capital_learning_rate",
+   "capital_reinvest_rate",
+   "capital_service_rate",
+   "capital_unit_cost",
+   "coordination_congestion",
+   "coordination_congestion_half",
+   "coordination_depreciation",
+   "coordination_growth",
+   "coordination_scale_elast",
+   "coordination_scale_reference",
+   "coordination_service_rate",
+   "credit_base",
+   "death_rate",
+   "demand_closure",
+   "demand_service_rate",
+   "demographic_transition_weight",
+   "density_exponent",
+   "density_form",
+   "density_half",
+   "density_reference",
+   "density_sharpness",
+   "density_stress_weight",
+   "density_threshold",
+   "dependency_ratio_max",
+   "employment_target",
+   "energy_capex_share",
+   "energy_growth_cap",
+   "energy_learning_rate",
+   "energy_service_rate",
+   "energy_unit_cost",
+   "engel_income_scale",
+   "engel_saturation",
+   "finance_collateral_fraction",
+   "finance_interest_rate",
+   "finance_service_rate",
+   "full_util_threshold",
+   "horizon_years",
+   "income_reference",
+   "initial_demand",
+   "labor_participation",
+   "labor_service_rate",
+   "land_density_effect",
+   "land_service_rate",
+   "materials_extraction",
+   "materials_recycling",
+   "materials_service_rate",
+   "need_capital",
+   "need_coordination",
+   "need_demand",
+   "need_energy",
+   "need_finance",
+   "need_labor",
+   "need_land",
+   "need_materials",
+   "ownership_broadness",
+   "population",
+   "profit_leakage",
+   "profit_share",
+   "record_every_years",
+   "replacement_fertility",
+   "role_exponent",
+   "role_form",
+   "role_half",
+   "role_sharpness",
+   "role_status_weight",
+   "role_threshold",
+   "savings_rate",
+   "social_withdrawal_weight",
+   "state_cap",
+   "subsistence_demand",
+   "substitution_sigma",
+   "transition_autonomy",
+   "transition_education",
+   "transition_exponent",
+   "transition_form",
+   "transition_half",
+   "transition_sharpness",
+   "transition_threshold",
+   "transition_urbanization",
+   "wage_share",
+   "weight_capital",
+   "weight_coordination",
+   "weight_demand",
+   "weight_energy",
+   "weight_finance",
+   "weight_labor",
+   "weight_land",
+   "weight_materials"
+  ]
+ },
+ "range_policy": {
+  "sourced_parameters": [],
+  "unsourced_share": 1.0,
+  "source_based": {
+   "label": "baseline-pinned (no sourced ranges)",
+   "n": 1,
+   "sampled_parameters": [],
+   "reach_100x": 0.0,
+   "reach_1000x": 0.0,
+   "dual_pass_100x": 0.0,
+   "dual_pass_1000x": 0.0,
+   "median_multiple": 2.5516
+  },
+  "widened": {
+   "label": "widened H03/H10 envelope",
+   "n": 128,
+   "sampled_parameters": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "wage_share"
+   ],
+   "reach_100x": 0.75,
+   "reach_1000x": 0.0156,
+   "dual_pass_100x": 0.6562,
+   "dual_pass_1000x": 0.0156,
+   "median_multiple": 181.9052
+  },
+  "verdict": "no parameter has a fetched source; the 1000x result rests entirely on unsourced ranges",
+  "unsourced_variance": {
+   "share": 1.0,
+   "drivers": [
+    "materials_recycling",
+    "substitution_sigma",
+    "materials_extraction",
+    "coordination_growth",
+    "energy_capex_share",
+    "capital_reinvest_rate",
+    "ownership_broadness",
+    "finance_collateral_fraction",
+    "social_withdrawal_weight",
+    "wage_share"
+   ],
+   "dropped": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "wage_share"
+   ],
+   "indices": {
+    "materials_recycling": {
+     "first": 0.699395,
+     "total": 1.140759,
+     "never_matters": false
+    },
+    "substitution_sigma": {
+     "first": 0.138009,
+     "total": 0.305768,
+     "never_matters": false
+    },
+    "materials_extraction": {
+     "first": 0.085365,
+     "total": 0.090955,
+     "never_matters": false
+    },
+    "coordination_growth": {
+     "first": 0.020815,
+     "total": 0.084961,
+     "never_matters": false
+    },
+    "energy_capex_share": {
+     "first": 0.003862,
+     "total": 0.00647,
+     "never_matters": true
+    },
+    "capital_reinvest_rate": {
+     "first": 0.003004,
+     "total": 0.00445,
+     "never_matters": true
+    },
+    "ownership_broadness": {
+     "first": -0.006814,
+     "total": 0.00195,
+     "never_matters": true
+    },
+    "finance_collateral_fraction": {
+     "first": -0.001914,
+     "total": 0.00092,
+     "never_matters": true
+    },
+    "social_withdrawal_weight": {
+     "first": 0.007535,
+     "total": 0.000567,
+     "never_matters": true
+    },
+    "wage_share": {
+     "first": 0.002973,
+     "total": 0.000492,
+     "never_matters": true
+    },
+    "density_stress_weight": {
+     "first": -0.004023,
+     "total": 0.000335,
+     "never_matters": true
+    },
+    "energy_learning_rate": {
+     "first": -0.000422,
+     "total": 0.000289,
+     "never_matters": true
+    },
+    "coordination_congestion": {
+     "first": -0.000834,
+     "total": 0.000189,
+     "never_matters": true
+    },
+    "profit_share": {
+     "first": -0.00076,
+     "total": 0.000172,
+     "never_matters": true
+    },
+    "savings_rate": {
+     "first": -0.001192,
+     "total": 6.7e-05,
+     "never_matters": true
+    },
+    "demographic_transition_weight": {
+     "first": -0.000328,
+     "total": 5.9e-05,
+     "never_matters": true
+    },
+    "finance_interest_rate": {
+     "first": -0.00012,
+     "total": 4.7e-05,
+     "never_matters": true
+    },
+    "subsistence_demand": {
+     "first": 0.001384,
+     "total": 1.6e-05,
+     "never_matters": true
+    },
+    "capital_learning_rate": {
+     "first": -1e-06,
+     "total": 0.0,
+     "never_matters": true
+    }
+   }
+  }
+ },
+ "reachability": {
+  "target_share": 0.25,
+  "lhs": {
+   "n": 128,
+   "seed": 7
+  },
+  "constraints": {
+   "capital": {
+    "lhs_share": 0.1961,
+    "local_share": 1.0,
+    "best_share": 1.0,
+    "reachable": true,
+    "witness": {
+     "search": "local",
+     "levers": {
+      "own_need": 2.0,
+      "own_stock": 0.01,
+      "own_service": 0.1
+     },
+     "envelope": true
+    },
+    "within_registry_envelope": true
+   },
+   "coordination": {
+    "lhs_share": 0.8824,
+    "local_share": 1.0,
+    "best_share": 1.0,
+    "reachable": true,
+    "witness": {
+     "search": "local",
+     "levers": {
+      "own_stock": 0.01,
+      "other_need": 0.1
+     },
+     "envelope": true
+    },
+    "within_registry_envelope": true
+   },
+   "demand": {
+    "lhs_share": 0.0,
+    "local_share": 0.9804,
+    "best_share": 0.9804,
+    "reachable": true,
+    "witness": {
+     "search": "local",
+     "levers": {
+      "other_stock": 50.0,
+      "demand_closure": "engel",
+      "own_need": 2.0,
+      "other_need": 0.1
+     },
+     "envelope": true
+    },
+    "within_registry_envelope": true
+   },
+   "energy": {
+    "lhs_share": 0.2353,
+    "local_share": 1.0,
+    "best_share": 1.0,
+    "reachable": true,
+    "witness": {
+     "search": "local",
+     "levers": {
+      "own_need": 2.0,
+      "own_stock": 0.01,
+      "own_service": 0.3
+     },
+     "envelope": true
+    },
+    "within_registry_envelope": true
+   },
+   "finance": {
+    "lhs_share": 0.1765,
+    "local_share": 1.0,
+    "best_share": 1.0,
+    "reachable": true,
+    "witness": {
+     "search": "local",
+     "levers": {
+      "own_need": 20.0
+     },
+     "envelope": false
+    },
+    "within_registry_envelope": false,
+    "gap": "reachable only at need_finance=8, outside the registry envelope: units mismatch"
+   },
+   "labor": {
+    "lhs_share": 0.0,
+    "local_share": 1.0,
+    "best_share": 1.0,
+    "reachable": true,
+    "witness": {
+     "search": "local",
+     "levers": {
+      "own_need": 10000.0,
+      "other_need": 0.6
+     },
+     "envelope": false
+    },
+    "within_registry_envelope": false,
+    "gap": "reachable only at need_labor=3000, outside the registry envelope: units mismatch"
+   },
+   "land": {
+    "lhs_share": 0.9412,
+    "local_share": 1.0,
+    "best_share": 1.0,
+    "reachable": true,
+    "witness": {
+     "search": "local",
+     "levers": {
+      "own_stock": 0.01
+     },
+     "envelope": true
+    },
+    "within_registry_envelope": true
+   },
+   "materials": {
+    "lhs_share": 0.9216,
+    "local_share": 1.0,
+    "best_share": 1.0,
+    "reachable": true,
+    "witness": {
+     "search": "local",
+     "levers": {
+      "own_need": 5.0,
+      "own_stock": 0.2
+     },
+     "envelope": true
+    },
+    "within_registry_envelope": true
+   }
+  },
+  "unreachable": [],
+  "structural_gaps": [
+   "finance",
+   "labor"
+  ]
+ },
+ "welfare_independence": {
+  "threshold": 0.95,
+  "cities": [
+   "model",
+   "delhi",
+   "kanpur"
+  ],
+  "policies": [
+   "slow",
+   "balanced",
+   "fast"
+  ],
+  "horizon_years": 50,
+  "runs": 9,
+  "observations": 459,
+  "dimensions": {
+   "material": {
+    "pooled": 0.5048,
+    "mean_within_run": 0.7608,
+    "max_abs_within_run": 0.917,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 0.3202,
+    "end_mean": 0.9947
+   },
+   "health": {
+    "pooled": 0.4152,
+    "mean_within_run": -0.5335,
+    "max_abs_within_run": 0.9917,
+    "worst_run": "model/balanced",
+    "circular": true,
+    "start_mean": 0.6667,
+    "end_mean": 0.6354
+   },
+   "safety": {
+    "pooled": 0.0831,
+    "mean_within_run": 0.2535,
+    "max_abs_within_run": 0.2661,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 1.0,
+    "end_mean": 1.0
+   },
+   "belonging": {
+    "pooled": 0.371,
+    "mean_within_run": 0.6827,
+    "max_abs_within_run": 0.7783,
+    "worst_run": "delhi/fast",
+    "circular": false,
+    "start_mean": 1.0,
+    "end_mean": 0.9983
+   },
+   "autonomy": {
+    "pooled": 0.428,
+    "mean_within_run": 0.6556,
+    "max_abs_within_run": 0.7854,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 0.35,
+    "end_mean": 0.9984
+   },
+   "purpose": {
+    "pooled": 0.0831,
+    "mean_within_run": 0.2535,
+    "max_abs_within_run": 0.2661,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 1.0,
+    "end_mean": 1.0
+   },
+   "status_role_access": {
+    "pooled": 0.0831,
+    "mean_within_run": 0.2535,
+    "max_abs_within_run": 0.2661,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 1.0,
+    "end_mean": 1.0
+   },
+   "leisure": {
+    "pooled": 0.0831,
+    "mean_within_run": 0.0634,
+    "max_abs_within_run": 0.2661,
+    "worst_run": "delhi/slow",
+    "circular": false,
+    "start_mean": 0.8,
+    "end_mean": 0.8
+   },
+   "continuity": {
+    "pooled": 0.4569,
+    "mean_within_run": 0.7124,
+    "max_abs_within_run": 0.7912,
+    "worst_run": "delhi/balanced",
+    "circular": false,
+    "start_mean": 1.0,
+    "end_mean": 0.9913
+   }
+  },
+  "circular": [
+   "health"
+  ],
+  "mapping_note": "material is a monotone log map of the output multiple; health is density; safety, belonging, purpose and status_role_access are driven by unemployment; autonomy by adoption; leisure by (1-unemployment); continuity by stranded assets. High correlation with GDP is therefore expected for material and any unemployment-driven dimension whenever unemployment tracks output.",
+  "welfare_note": "Welfare dimensions are deterministic mappings of aggregate model signals, not survey or clinical measurements. They are scenario diagnostics only."
+ },
+ "start_attribution": {
+  "cities": [
+   "delhi",
+   "kanpur"
+  ],
+  "horizon_years": 50,
+  "start_states": {
+   "delhi": {
+    "population": 16790000.0,
+    "population_truth": "observed",
+    "population_source": "census_2011",
+    "scale": 16.79
+   },
+   "kanpur": {
+    "population": 2770000.0,
+    "population_truth": "observed",
+    "population_source": "census_2011",
+    "scale": 2.77
+   }
+  },
+  "differing_start_inputs": [
+   "population",
+   "scale"
+  ],
+  "fields_equal": false,
+  "difference": {
+   "population_ratio": 6.0614,
+   "scale_ratio": 6.0614,
+   "final_multiple_ratio": 0.2483,
+   "trajectory_maxdiff": 512.234762
+  },
+  "population_only_scale": true,
+  "counterfactual": {
+   "population_swap_maxdiff": 0.0,
+   "field_swap_maxdiff": 0.0
+  },
+  "fields": {
+   "delhi": {
+    "industrial_units": {
+     "value": 120863,
+     "truth": "observed",
+     "source": "msme_udyog_aadhaar_delhi",
+     "used_by_model": false
+    },
+    "road_km": {
+     "value": 18594.34,
+     "truth": "observed",
+     "source": "delhi_economic_survey_2023_24",
+     "used_by_model": false
+    },
+    "municipal_budget_cr": {
+     "value": 16683.01,
+     "truth": "observed",
+     "source": "business_standard_mcd_budget_2024_25",
+     "used_by_model": false
+    }
+   },
+   "kanpur": {
+    "industrial_units": {
+     "value": 27792,
+     "truth": "observed",
+     "source": "msme_udyog_aadhaar_kanpur_nagar",
+     "used_by_model": false
+    },
+    "road_km": {
+     "value": null,
+     "truth": "missing",
+     "source": null,
+     "used_by_model": false
+    },
+    "municipal_budget_cr": {
+     "value": 1908,
+     "truth": "observed",
+     "source": "timesofindia_kmc_budget_2023_24",
+     "used_by_model": false
+    }
+   }
+  },
+  "observed_fields": {
+   "delhi": [
+    "industrial_units",
+    "road_km",
+    "municipal_budget_cr"
+   ],
+   "kanpur": [
+    "industrial_units",
+    "municipal_budget_cr"
+   ]
+  },
+  "missing_fields": {
+   "delhi": [],
+   "kanpur": [
+    "road_km"
+   ]
+  },
+  "attribution": {
+   "population_and_scale": 1.0,
+   "vault_start_structure": 0.0,
+   "note": "only population and its derived capital scale enter the run; vault fields are read but unused, so no observed city structure is being tested"
+  },
+  "label": "MECHANISTIC_SCENARIO"
+ }
+}

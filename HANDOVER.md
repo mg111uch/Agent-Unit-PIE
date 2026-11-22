@@ -106,7 +106,7 @@ develop_orient({"query":"drift reward","module":"/home/manigupt/Hello/control-wo
 develop_orient({"query":"population","module":"popula_dyn"})
 ```
 
-`applicable` = engine `allowed` minus descriptor `skip_nodes` (no engine change). Run descriptor `commands` via `bash workdir` (externals) or `develop.*` (native). Close every run with one kernel node (`scripts/topic_ops.py add-node`, decision/argument) on the module topic, plus playbook entries for cross-module lessons.
+`applicable` = engine `allowed` minus descriptor `skip_nodes` (no engine change). Run descriptor `commands` via `bash workdir` (externals) or `develop.*` (native). Close every run with one kernel node (`scripts/kernel/topic_ops.py add-node`, decision/argument) on the module topic, plus playbook entries for cross-module lessons.
 
 Loop mandate: ALL module work — native sims AND external dirs — runs inside the `research_development` loop via `develop.*` primitives (orient → hypothesis → decide_branch → experiment/modify → analyze → validate → loop). No raw execution outside the loop: no direct training launches, no manual experiment runs, no hand-written kernel nodes. Descriptor `commands` execute as loop experiment steps with the worker reporting back through `develop_analyze`/`develop_validate`, so gates, lineage sync, and docs-freshness apply to externals exactly as to native sims. Direct terminal use is for read-only inspection (logs, plots, `ps`) only.
 

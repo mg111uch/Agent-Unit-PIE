@@ -1,0 +1,851 @@
+{
+ "version": "h17-v1",
+ "count": 23,
+ "status_counts": {
+  "open": 14,
+  "documented": 6,
+  "blocked": 3
+ },
+ "gaps": [
+  {
+   "id": "city_consistency_pop_CUW",
+   "area": "cities",
+   "finding": "sum of GHSL urban-centre populations exceeds the national population for this country; the city layer is not reconciled to the account",
+   "evidence": {
+    "city_population": 162058.5603,
+    "national_population": 156263.0,
+    "share": 1.0371,
+    "boundary_type": "urban_centre",
+    "year": 2025
+   },
+   "status": "open",
+   "action": null,
+   "source": "H24 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "city_output_ppp_mer",
+   "area": "cities",
+   "finding": "city output cannot yet be checked against the national account: the city figure is a downscaled GDP in PPP and the national figure is at market exchange rates; the ratio is reported, not scored",
+   "evidence": {
+    "countries": 182,
+    "median_ratio": 0.6733,
+    "p90_ratio": 1.2843,
+    "above_one": 40,
+    "city_year": 2020,
+    "national_concept": "WDI NY.GDP.MKTP.CD (MER)"
+   },
+   "status": "documented",
+   "action": "fetch a national GDP PPP series, then re-run as a strict check",
+   "source": "H24 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "engine_gap",
+   "area": "engine",
+   "finding": "the two engines still disagree because the legacy path composes capital from policy shares without the aggregate reinvestment/growth cap; the shared step covers materials, coordination, demand and population and agrees exactly",
+   "evidence": {
+    "aggregate": 2.5516378508247666,
+    "shared": 2.5516378508247666,
+    "legacy": 609.7164425371586,
+    "identity_maxdiff": 0.0,
+    "gap_multiple": 238.951
+   },
+   "status": "open",
+   "action": null,
+   "source": "H17 task 2",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g1",
+   "area": "gates",
+   "finding": "G1 fail: urban adoption 0 is outside the observed test band for at least one horizon; reported, not tuned",
+   "evidence": {
+    "metric": "sustained 20/30/50-year GDP multiples",
+    "tolerance": {
+     "basis": "test p10-p90 of country windows",
+     "train_end_year": 2000
+    },
+    "observed": {
+     "20": {
+      "train": {
+       "n": 2735,
+       "p10": 1.2367908626050106,
+       "median": 1.9338183286078654,
+       "p90": 3.52821893772615,
+       "min": 0.09663742189653125,
+       "max": 20.440832635616957
+      },
+      "test": {
+       "n": 4611,
+       "p10": 1.221042033096134,
+       "median": 1.8906928009243167,
+       "p90": 3.2837707762256265,
+       "min": 0.19385902095763374,
+       "max": 81.0950841333025
+      },
+      "full": {
+       "n": 7346,
+       "p10": 1.2320340359951414,
+       "median": 1.9067781228836047,
+       "p90": 3.3911415802367433,
+       "min": 0.09663742189653125,
+       "max": 81.0950841333025
+      }
+     },
+     "30": {
+      "train": {
+       "n": 1280,
+       "p10": 1.5748520895693157,
+       "median": 2.834015320847747,
+       "p90": 5.804401366761106,
+       "min": 0.14383471389210445,
+       "max": 26.21592424994994
+      },
+      "test": {
+       "n": 4097,
+       "p10": 1.43945941451644,
+       "median": 2.5048235175367983,
+       "p90": 5.289702790250223,
+       "min": 0.14568013166538132,
+       "max": 105.54517332547968
+      },
+      "full": {
+       "n": 5377,
+       "p10": 1.4735095342903912,
+       "median": 2.59062640588492,
+       "p90": 5.413794478473234,
+       "min": 0.14383471389210445,
+       "max": 105.54517332547968
+      }
+     },
+     "50": {
+      "train": {
+       "n": 0
+      },
+      "test": {
+       "n": 1973,
+       "p10": 2.357035978467651,
+       "median": 5.124107779391286,
+       "p90": 13.76989009860365,
+       "min": 0.32792005274657254,
+       "max": 82.33670158272633
+      },
+      "full": {
+       "n": 1973,
+       "p10": 2.357035978467651,
+       "median": 5.124107779391286,
+       "p90": 13.76989009860365,
+       "min": 0.32792005274657254,
+       "max": 82.33670158272633
+      }
+     }
+    },
+    "model": {
+     "20": 36.13190705579242,
+     "30": 44.25873599385431,
+     "50": 33.752098756914606
+    },
+    "suspected": "",
+    "source_ids": [
+     "wdi_ny_gdp_mktp_kd",
+     "twins_series_delhi"
+    ],
+    "split": {
+     "by": "window end year",
+     "train": "<= 2000",
+     "test": "> 2000",
+     "train_end_year": 2000
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g10",
+   "area": "gates",
+   "finding": "G10 fail: held-out annual growth SD p10/median/p90 2.76%/4.73%/9.48% per year (n=63); engine median SD 9.57% from 105 drawn shocks over 24 paths. engine volatility is outside the held-out band; reported, not tuned. Inside by income: Low income, Upper middle income",
+   "evidence": {
+    "metric": "engine annual-growth SD under the H25 shock library vs the held-out country SD distribution",
+    "tolerance": {
+     "basis": "held-out country p10-p90 of annual log-growth SD",
+     "quantiles": [
+      10,
+      50,
+      90
+     ],
+     "horizon_years": 50
+    },
+    "observed": {
+     "pooled": {
+      "n": 63,
+      "p10": 0.027604,
+      "median": 0.047338,
+      "p90": 0.094797
+     },
+     "by_income": {
+      "High income": {
+       "n": 22,
+       "p10": 0.026321,
+       "median": 0.039469,
+       "p90": 0.091259
+      },
+      "Low income": {
+       "n": 10,
+       "p10": 0.034426,
+       "median": 0.058704,
+       "p90": 0.096399
+      },
+      "Lower middle income": {
+       "n": 18,
+       "p10": 0.026892,
+       "median": 0.045189,
+       "p90": 0.087235
+      },
+      "Upper middle income": {
+       "n": 13,
+       "p10": 0.034729,
+       "median": 0.0529,
+       "p90": 0.100375
+      }
+     },
+     "n_test": 63,
+     "n_train": 139,
+     "min_growth_years": 20
+    },
+    "model": {
+     "median_sd": 0.095683,
+     "p10_sd": 0.090965,
+     "p90_sd": 0.100788,
+     "scenarios": 24,
+     "horizon_years": 50,
+     "shock_events": 105,
+     "shock_regime": "recession",
+     "seed": 25,
+     "final_multiple_median": 26.5523
+    },
+    "suspected": "the engine has one city and no cross-country income heterogeneity, so a single SD cannot match every income group; the pooled band is scored and the groups are reported",
+    "source_ids": [
+     "wdi_ny_gdp_mktp_kd"
+    ],
+    "split": {
+     "by": "country_hash",
+     "salt": "h21",
+     "test_fold": 0,
+     "n_test": 63,
+     "n_train": 139,
+     "calibration": "train fold only",
+     "scoring": "test fold only"
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g2",
+   "area": "gates",
+   "finding": "G2 fail: held-out output beta 1.149 [1.115, 1.185] (n=3877); engine agglomeration beta 1.000-1.050 (urban 1.000, futuristic 1.050). engine outside the CI; reported, not tuned. India beta 1.049 [0.991, 1.099] (n=663), engine inside. Road beta 1.065 [1.034, 1.094] has no engine counterpart and is not scored. City output is a GHSL downscaled PPP estimate, truth tier derived.",
+   "evidence": {
+    "metric": "output elasticity beta in Y = a * population^beta (GHSL urban centres, held-out city fold)",
+    "tolerance": {
+     "basis": "bootstrap 95% CI of the held-out output slope",
+     "bootstrap": 1000,
+     "seed": 0,
+     "test": "engine agglomeration beta range inside the CI"
+    },
+    "observed": {
+     "output": {
+      "n": 3877,
+      "beta": 1.1489,
+      "ci95": [
+       1.1147,
+       1.185
+      ],
+      "sd": 0.0175
+     },
+     "infrastructure": {
+      "n": 3877,
+      "beta": 1.0651,
+      "ci95": [
+       1.0344,
+       1.0938
+      ],
+      "sd": 0.0156
+     },
+     "india_output": {
+      "n": 663,
+      "beta": 1.0489,
+      "ci95": [
+       0.9906,
+       1.0994
+      ],
+      "sd": 0.028
+     },
+     "output_truth": "derived",
+     "years": {
+      "output_p": 2020,
+      "population": 2025,
+      "road": 2024
+     }
+    },
+    "model": {
+     "packs": {
+      "urban": {
+       "agglomeration_exponent": 0.0,
+       "beta_output": 1.0
+      },
+      "futuristic": {
+       "agglomeration_exponent": 0.05,
+       "beta_output": 1.05
+      }
+     },
+     "range": [
+      1.0,
+      1.05
+     ],
+     "sizes": [
+      1000000,
+      2000000
+     ]
+    },
+    "suspected": "the GHSL GDP is a downscaled raster sum, so the output slope inherits the downscaling method, not city accounts; road length is a 2024 snapshot against 2025 boundaries",
+    "source_ids": [
+     "ghsl_ucdb_general",
+     "ghsl_ucdb_socioeconomic",
+     "ghsl_ucdb_infrastructure"
+    ],
+    "split": {
+     "by": "city_hash",
+     "rule": "sha256(h24:city_id) mod 3 == 0 holds out",
+     "salt": "h24",
+     "test_fold": 0,
+     "n_test": 3877,
+     "n_train": 7533,
+     "n_india_test": 663
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g3",
+   "area": "gates",
+   "finding": "G3 fail: density_stress: no country land-area or density series in the vault, so the observed density elasticity cannot be estimated; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model-side elasticity is measured in model units; there is no output-unit conversion to GDP per capita, so the magnitude gap is a unit-normalisation gap, not a tuned effect.",
+   "evidence": {
+    "metric": "held-out country elasticity of log birth rate to log GDP pc",
+    "tolerance": {
+     "basis": "95% CI of the held-out slope",
+     "value": 0.04712503037507323,
+     "income_step": 1.25
+    },
+    "observed": {
+     "year": 2019,
+     "train": {
+      "n": 141,
+      "slope": -0.2808624218728696,
+      "intercept": 5.312281307166739,
+      "se": 0.018187183481522668,
+      "r2": 0.6317709346567992
+     },
+     "test": {
+      "n": 65,
+      "slope": -0.3107275581641723,
+      "intercept": 5.534472662397936,
+      "se": 0.024043382844425115,
+      "r2": 0.726110736993554
+     },
+     "n_train": 141,
+     "n_test": 65
+    },
+    "model": {
+     "operating_output_per_capita": 0.00022019667541544043,
+     "components": [
+      {
+       "mechanism": "density_stress",
+       "status": "unavailable",
+       "detail": "no country land-area or density series in the vault, so the observed density elasticity cannot be estimated"
+      },
+      {
+       "mechanism": "role_status",
+       "status": "fail",
+       "model_elasticity": 2.9373627590806224e-06,
+       "observed_test_slope": -0.3107275581641723,
+       "observed_train_slope": -0.2808624218728696,
+       "sign_match": false,
+       "tolerance_95ci": 0.04712503037507323,
+       "slope_gap": 0.3107304955269314,
+       "detail": "model elasticity has the opposite sign to the held-out countries"
+      },
+      {
+       "mechanism": "demographic_transition",
+       "status": "fail",
+       "model_elasticity": -0.0008148689391190896,
+       "observed_test_slope": -0.3107275581641723,
+       "observed_train_slope": -0.2808624218728696,
+       "sign_match": true,
+       "tolerance_95ci": 0.04712503037507323,
+       "slope_gap": 0.3099126892250532,
+       "detail": "sign matches but slope is outside the held-out 95% CI"
+      },
+      {
+       "mechanism": "social_withdrawal",
+       "status": "unavailable",
+       "detail": "tie loss has no observed country counterpart; the mechanism cannot be scored against data"
+      }
+     ]
+    },
+    "suspected": "income_reference=1.0 while model output per capita is ~1e-3, so the saturating income signal is nearly flat; no output-unit to GDP-per-capita conversion is declared",
+    "source_ids": [
+     "owid_crude_birth_rate",
+     "wdi_ny_gdp_mktp_kd",
+     "wdi_sp_pop_totl"
+    ],
+    "split": {
+     "by": "country_hash",
+     "rule": "sha256(ISO3) mod 3 == 0 holds out",
+     "salt": "h21",
+     "test_fold": 0,
+     "year": 2019,
+     "held_out_years": [
+      [
+       2020,
+       2024
+      ]
+     ],
+     "train": 141,
+     "test": 65
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g5",
+   "area": "gates",
+   "finding": "G5 fail: population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 36.3% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 32.1% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away.",
+   "evidence": {
+    "metric": "rolling-origin MAPE of engine growth path vs H12 trend",
+    "tolerance": {
+     "basis": "H12 trend MAPE + allowance",
+     "value": 0.02
+    },
+    "observed": {
+     "area_km2": 421.0,
+     "population_years": [
+      1981,
+      2025
+     ],
+     "level_anchor": "observed value at each cutoff"
+    },
+    "model": {
+     "pack": "urban",
+     "mechanisms": [],
+     "engine_mape_weighted": 0.2765878490275728,
+     "baseline_mape_weighted": 0.13184193770778835
+    },
+    "suspected": "the start state is now initialized from observed data at each cutoff (H21 task 3); a remaining gap would be the capital composition and reinvestment loop, not a start-up transient",
+    "source_ids": [
+     "twins_series_delhi",
+     "census_ua_pca"
+    ],
+    "split": {
+     "by": "time",
+     "rule": "H12 rolling origins",
+     "cutoffs": {
+      "population": [
+       2001,
+       2014,
+       2019,
+       2024
+      ],
+      "gdp_nsdp": [
+       1995,
+       1998,
+       2001,
+       2013,
+       2019,
+       2024
+      ],
+      "nsdp_per_capita": [
+       1995,
+       1998,
+       2001,
+       2013,
+       2019,
+       2024
+      ]
+     },
+     "initialization": "observed start state at each cutoff year"
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g6",
+   "area": "gates",
+   "finding": "G6 fail: energy: fail (engine energy CAGR is outside the observed country p10-p90 band; reported, not tuned); closed_earth: descriptive (H19 closed Earth fixes supply; the engine grows an energy stock, so the two are compared descriptively and this row does not decide the gate); materials: unavailable (no manifest source for global material extraction or use; the H19 materials balance is missing, so no gate can be scored). The energy start stock is the observed value (H21 task 3), so the comparison tests the growth path, not the level; materials stay unavailable.",
+   "evidence": {
+    "metric": "engine energy stock CAGR vs observed country energy-use CAGR",
+    "tolerance": {
+     "basis": "observed country CAGR p10-p90",
+     "quantiles": [
+      10,
+      50,
+      90
+     ]
+    },
+    "observed": {
+     "world_cagr": 0.01417881710098734,
+     "world_years": [
+      2013,
+      2024
+     ],
+     "country_band": {
+      "n": 149,
+      "p10": -0.016026463538707625,
+      "median": 0.010260193641198123,
+      "p90": 0.04193194585162969
+     }
+    },
+    "model": {
+     "initial": 10274777780.71765,
+     "final": 7957652558.920521,
+     "cagr": -0.022964754971219192,
+     "final_multiple": 0.9264656799847603
+    },
+    "suspected": "energy capital is built as energy_capex_share x output, so the energy stock compounds with output and is not tied to final energy service demand",
+    "source_ids": [
+     "wdi_eg_use_pcap_kg_oe"
+    ],
+    "split": {
+     "by": "country",
+     "train": "all observed countries",
+     "test": "none; the comparison is descriptive",
+     "initialization": "observed Delhi start state (H21 task 3)"
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "gate_g8",
+   "area": "gates",
+   "finding": "G8 fail: observed beta=-0.0030/yr per log income (95% CI -0.0066..0.0006, n=53); engine beta=-0.0067 over a 3.0x TFP gap. engine speed is outside the held-out interval; reported, not tuned",
+   "evidence": {
+    "metric": "convergence speed: growth difference per log income point",
+    "tolerance": {
+     "basis": "held-out country 95% interval",
+     "ci95": [
+      -0.006639698835580323,
+      0.0005839041507573399
+     ],
+     "period": [
+      1990,
+      2014
+     ]
+    },
+    "observed": {
+     "n": 53,
+     "slope": -0.0030278973424114914,
+     "se": 0.0018427558638616486,
+     "intercept": 0.04731789258133923,
+     "ci95": [
+      -0.006639698835580323,
+      0.0005839041507573399
+     ],
+     "convergence_speed": 0.0030278973424114914
+    },
+    "model": {
+     "gap": 3.0,
+     "growth_low": 0.1553592343016317,
+     "growth_high": 0.14802478442845968,
+     "convergence_speed": 0.006676103980289411
+    },
+    "suspected": "the catch-up strength is an unsourced prior; the gate measures how far it is from the observed convergence rate",
+    "source_ids": [
+     "pwt_110"
+    ],
+    "split": {
+     "by": "country_hash",
+     "rule": "sha256(ISO3) mod 3 == 0 holds out",
+     "salt": "h21",
+     "test_fold": 0,
+     "n_test": 53,
+     "n_train": 129,
+     "period": [
+      1990,
+      2014
+     ]
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "governor_no_gain",
+   "area": "governance",
+   "finding": "no governor beats the friction-adjusted balanced baseline on the dual target, so the governance overlay adds no measured value yet",
+   "evidence": {
+    "governors": [
+     "exploit",
+     "market",
+     "mixed",
+     "optimizer",
+     "optimizer_continuous",
+     "planner"
+    ],
+    "mean_fair_dual": 0.5
+   },
+   "status": "open",
+   "action": null,
+   "source": "H17 task 6",
+   "not_tuned": true
+  },
+  {
+   "id": "growth_structure_ak",
+   "area": "gates",
+   "finding": "G1 fails high because the production function is homogeneous in a capacity basket: energy and materials demand are defined as a fraction of output, so those factors follow output and cannot limit it. With every H22 TFP mechanism off the pack still reaches 10.3x at 20 years against a 1.22-3.28x held-out band; doubling initial capital lowers the 20-year multiple (elasticity -0.15); and substitution_sigma 0.01 vs 0.05 flips the 50-year multiple from 0.25x to 31.4x",
+   "evidence": {
+    "core_multiples": {
+     "20": 10.2818,
+     "30": 8.5864,
+     "50": 4.1486
+    },
+    "baseline_multiples": {
+     "20": 36.1319,
+     "30": 44.2587,
+     "50": 33.7521
+    },
+    "capital_elasticity": {
+     "20": -0.151,
+     "30": -0.1452,
+     "50": -0.1381
+    },
+    "binder_share": {
+     "energy": 0.4314,
+     "materials": 0.5686
+    },
+    "sigma_sweep": {
+     "0.01": 0.2544,
+     "0.05": 31.4447,
+     "0.1": 31.3248,
+     "0.2": 33.7521,
+     "0.3": 40.2735,
+     "0.5": 70.9114
+    },
+    "growth_controls": {
+     "energy_build_rate": 0.15,
+     "energy_capacity_margin": 0.1,
+     "energy_intensity_decline": 0.014631,
+     "substitution_sigma": 0.2,
+     "capital_reinvest_rate": 0.229943,
+     "note": "the energy demand rule sets demand = output x intensity, so energy capacity is a constant fraction of output and the capacity build cap, not a factor endowment, sets the growth rate"
+    }
+   },
+   "status": "open",
+   "action": "choose the production structure (hard Leontief, or CES with a scarce non-reproducible factor, and energy demand on realised use) before changing any default; no default changed here",
+   "source": "H26 task A",
+   "not_tuned": true
+  },
+  {
+   "id": "h19_balance_capital",
+   "area": "earth",
+   "finding": "the world capital balance closes within tolerance; the residual is reported, not removed",
+   "evidence": {
+    "year": 2023,
+    "lhs": 161353034369.04034,
+    "rhs": 0.0,
+    "residual": 161353034369.04034,
+    "residual_share": 0.001503075151569165,
+    "n_countries": 181,
+    "status": "closed"
+   },
+   "status": "documented",
+   "action": "residual visible in data/reports/h19_accounts.json",
+   "source": "H19 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h19_balance_energy",
+   "area": "earth",
+   "finding": "the world energy balance closes within tolerance; the residual is reported, not removed",
+   "evidence": {
+    "year": 2023,
+    "lhs": 14642822728575.764,
+    "rhs": 14566552426674.553,
+    "residual": 76270301901.21094,
+    "residual_share": 0.005235988562505929,
+    "n_countries": 139,
+    "status": "closed"
+   },
+   "status": "documented",
+   "action": "residual visible in data/reports/h19_accounts.json",
+   "source": "H19 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h19_balance_materials",
+   "area": "earth",
+   "finding": "the world materials balance cannot be checked: Eurostat env_ac_mfa (fetched for H23) reports EU domestic material consumption, not global extraction, so it cannot close a world balance; no global extraction/use series is in the vault (UNEP IRP download page returns 403, OECD and USGS fetchers deferred), so the world materials balance stays blocked rather than approximated.",
+   "evidence": {
+    "year": 2023,
+    "lhs": null,
+    "rhs": null,
+    "residual": null,
+    "residual_share": null,
+    "n_countries": 0,
+    "status": "missing"
+   },
+   "status": "blocked",
+   "action": "residual visible in data/reports/h19_accounts.json",
+   "source": "H19 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h19_balance_migration",
+   "area": "earth",
+   "finding": "the world migration balance closes within tolerance; the residual is reported, not removed",
+   "evidence": {
+    "year": 2023,
+    "lhs": 23016.0,
+    "rhs": 0.0,
+    "residual": 23016.0,
+    "residual_share": 2.85454776259845e-06,
+    "n_countries": 217,
+    "status": "closed"
+   },
+   "status": "documented",
+   "action": "residual visible in data/reports/h19_accounts.json",
+   "source": "H19 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h19_balance_savings_investment",
+   "area": "earth",
+   "finding": "the world savings_investment balance closes within tolerance; the residual is reported, not removed",
+   "evidence": {
+    "year": 2023,
+    "lhs": 27742758120459.98,
+    "rhs": 27794856001507.246,
+    "residual": -52097881047.265625,
+    "residual_share": -0.0004853148920177747,
+    "n_countries": 157,
+    "status": "closed"
+   },
+   "status": "documented",
+   "action": "residual visible in data/reports/h19_accounts.json",
+   "source": "H19 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h19_balance_trade",
+   "area": "earth",
+   "finding": "the world trade balance leaves a residual; it is reported, not forced to zero",
+   "evidence": {
+    "year": 2023,
+    "lhs": 30432710607318.28,
+    "rhs": 29657284308710.37,
+    "residual": 775426298607.9102,
+    "residual_share": 0.02548002734996074,
+    "n_countries": 181,
+    "status": "residual"
+   },
+   "status": "open",
+   "action": "residual visible in data/reports/h19_accounts.json",
+   "source": "H19 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "shock_conflict_disaster_unsourced",
+   "area": "shocks",
+   "finding": "conflict and disaster shocks are unsourced: no fetched series covers them, so they are absent from the library rather than invented",
+   "evidence": {
+    "classes": [
+     "conflict",
+     "disaster"
+    ]
+   },
+   "status": "blocked",
+   "action": null,
+   "source": "H25 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "shock_energy_price_unsourced",
+   "area": "shocks",
+   "finding": "commodity and energy price episodes are unsourced: no energy or commodity price series is in the vault",
+   "evidence": {
+    "classes": [
+     "commodity",
+     "energy_price"
+    ],
+    "vault_sources_checked": 42
+   },
+   "status": "blocked",
+   "action": "fetch an energy/commodity price panel before adding the class",
+   "source": "H25 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "shock_transmission_assumed",
+   "area": "shocks",
+   "finding": "shock frequency, depth and duration are observed, but the share of the loss that reaches capital, productivity, demand, population and supply is a hypothesis",
+   "evidence": {
+    "transmission": {
+     "capital": 1.0,
+     "productivity": 0.5,
+     "demand": 1.0,
+     "population": 0.1,
+     "supply": 0.5
+    }
+   },
+   "status": "documented",
+   "action": null,
+   "source": "H25 task 2",
+   "not_tuned": true
+  },
+  {
+   "id": "welfare_circular_health",
+   "area": "welfare",
+   "finding": "`health` still tracks GDP above the 0.95 threshold within a run, so it adds little independent welfare information",
+   "evidence": {
+    "max_abs_within_run": 0.954,
+    "worst_run": "delhi/slow",
+    "threshold": 0.95
+   },
+   "status": "open",
+   "action": null,
+   "source": "H17 task 7",
+   "not_tuned": true
+  },
+  {
+   "id": "welfare_circular_material",
+   "area": "welfare",
+   "finding": "`material` still tracks GDP above the 0.95 threshold within a run, so it adds little independent welfare information",
+   "evidence": {
+    "max_abs_within_run": 0.9757,
+    "worst_run": "delhi/slow",
+    "threshold": 0.95
+   },
+   "status": "open",
+   "action": null,
+   "source": "H17 task 7",
+   "not_tuned": true
+  }
+ ]
+}

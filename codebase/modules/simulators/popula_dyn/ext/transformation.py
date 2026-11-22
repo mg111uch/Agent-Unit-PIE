@@ -17,7 +17,7 @@ from typing import Any, Dict, Mapping, Optional
 import numpy as np
 
 from modules.simulators.popula_dyn.ext.aggregate import EPS, AggregateModel
-from modules.simulators.popula_dyn.ext import packs, population
+from modules.simulators.popula_dyn.ext import engine, packs, start_state
 
 CAPITAL_TYPES = ("industrial", "transport", "logistics", "compute", "energy")
 
@@ -91,9 +91,14 @@ def make_policy(policy: Any = "balanced") -> Dict[str, Any]:
 def _default_stocks(config: Mapping[str, Any]) -> Dict[str, float]:
     cap = float((config.get("constraints") or {}).get("capital", {}).get("stock", 0))
     energy = float((config.get("constraints") or {}).get("energy", {}).get("stock", 0))
-    return {"industrial": 0.60 * cap, "transport": 0.15 * cap,
-            "logistics": 0.15 * cap, "compute": 0.10 * cap,
-            "energy": energy}
+    mult = dict((config.get("transformation") or {}).get(
+        "start_multipliers") or {})
+    cap_mult = float(mult.get("capital", 1.0))
+    return {"industrial": 0.60 * cap * cap_mult * float(mult.get("industrial", 1.0)),
+            "transport": 0.15 * cap * cap_mult * float(mult.get("transport", 1.0)),
+            "logistics": 0.15 * cap * cap_mult * float(mult.get("logistics", 1.0)),
+            "compute": 0.10 * cap * cap_mult * float(mult.get("compute", 1.0)),
+            "energy": energy * float(mult.get("energy", 1.0))}
 
 
 def _full(value: Any, n: int) -> np.ndarray:
@@ -106,39 +111,55 @@ def _full(value: Any, n: int) -> np.ndarray:
 
 
 def city_start_state(city: str, config: Mapping[str, Any],
-                     root: Optional[str] = None) -> Dict[str, Any]:
-    """Start population/capital scale from the vault, else the model city."""
+                     root: Optional[str] = None,
+                     mapped: bool = True) -> Dict[str, Any]:
+    """Start state from the vault through `params/start_state_map.json`.
+
+    Only `observed`/`derived` rows at city scope are applied; `imputed`,
+    `placeholder`, `sample` and `missing` rows are listed as rejected, never
+    converted into a start value. The returned `config_patch` carries capital
+    composition multipliers and parameter overrides into the engine.
+
+    `mapped=False` is the legacy reproduction path used when replaying a stored
+    run: population is read from the vault, but no mapped variable is applied,
+    because the stored run predates the map and has no start-state snapshot.
+    """
     key = str(city or "model").strip().lower()
     pop_cfg = dict(config.get("population") or {})
     model_pop = float(pop_cfg.get("population", 1e6))
     out = {"city": key, "population": model_pop, "scale": 1.0,
            "population_source": "model_city", "population_truth": "placeholder",
-           "fields": {}, "note": "model-city fallback"}
+           "fields": {}, "mapped": {}, "rejected": {}, "config_patch": {},
+           "outcome": {}, "note": "model-city fallback"}
     if key in ("", "model", "model_city"):
         return out
+    city_id = key if key.startswith("city_") else f"city_{key}"
     try:
         from modules.data_vault import api
-        city_id = key if key.startswith("city_") else f"city_{key}"
-        obs = api.get(city_id, "population", root=root)
     except Exception as exc:  # vault absent is a valid state, not an error
         out["note"] = f"vault unavailable: {type(exc).__name__}"
         return out
-    if not obs or obs.get("value") in (None, 0):
-        out["note"] = "vault population missing"
+    fetched = start_state.from_vault(city_id, root=root)
+    out["mapped"] = fetched["variables"]
+    out["rejected"] = fetched["rejected"]
+    out["outcome"] = fetched["outcome"]
+    out["config_patch"] = (start_state.patch_config(
+        config, fetched["variables"], base_population=model_pop)
+        if mapped else {})
+    pop = fetched["variables"].get("population")
+    if pop is None:
+        out["note"] = "vault population missing or below derived tier"
         return out
-    pop = float(obs["value"])
-    truth = str((obs.get("provenance") or {}).get("truth") or "missing")
-    out.update({"population": pop, "scale": pop / max(model_pop, EPS),
-                "population_source": (obs.get("provenance") or {}).get(
-                    "source", "vault"),
-                "population_truth": truth, "note": "vault population"})
-    try:
-        for name in ("industrial_units", "road_km", "municipal_budget_cr"):
-            row = api.get(city_id, name, root=root)
-            if row and row.get("value") not in (None, 0):
-                out["fields"][name] = row["value"]
-    except Exception:
-        pass
+    truth = pop["truth"]
+    out.update({"population": float(pop["value"]),
+                "scale": float(pop["value"]) / max(model_pop, EPS),
+                "population_source": pop["source"],
+                "population_truth": truth,
+                "note": ("vault start state (mapped)" if mapped else
+                         "vault population (legacy start state)")})
+    for cid in ("industrial_units", "road_km", "municipal_budget_cr"):
+        if cid in fetched["raw"]:
+            out["fields"][cid] = fetched["raw"][cid]["value"]
     return out
 
 
@@ -148,10 +169,16 @@ class TransformationModel(AggregateModel):
     def __init__(self, config: Mapping[str, Any],
                  params: Optional[Mapping[str, Any]] = None,
                  policy: Any = "balanced",
-                 city_state: Optional[Mapping[str, Any]] = None):
+                 city_state: Optional[Mapping[str, Any]] = None,
+                 shared_step: bool = False):
+        city_state = dict(city_state or {})
+        patch = city_state.get("config_patch") or {}
+        if patch:
+            config = start_state.merge_config(config, patch)
         super().__init__(config, params)
+        self.shared_step = bool(shared_step)
         self.policy = make_policy(policy)
-        self.city_start = dict(city_state or {})
+        self.city_start = dict(city_state)
         self._base_participation = self.participation.copy()
         block = dict(config.get("transformation") or {})
         defaults = _default_stocks(self.config)
@@ -166,6 +193,8 @@ class TransformationModel(AggregateModel):
         if self.city_start.get("population"):
             self.population = _full(self.city_start["population"], self.n)
             self.peak_population = self.population.copy()
+            self.initial_pop = self.population.copy()
+            engine.init_population_log(self)
         self.unemployment = np.zeros(self.n)
         self.retraining = np.zeros(self.n)
         self.stranded_assets = np.zeros(self.n)
@@ -175,6 +204,13 @@ class TransformationModel(AggregateModel):
         self.t = 0
         self._history: Dict[str, list] = {}
         self._sync_state()
+        mult = dict((self.config.get("transformation") or {}).get(
+            "start_multipliers") or {})
+        for name in ("land", "materials"):
+            if name in self.state and mult.get(name):
+                self.state[name] = self.state[name] * float(mult[name])
+        if mult.get("demand"):
+            self.demand = self.demand * float(mult["demand"])
         # Job scale normalizes the H03 output index to the starting labour
         # force; it is a units bridge, not a data estimate. At year 0 the model
         # starts at full employment.
@@ -230,6 +266,11 @@ class TransformationModel(AggregateModel):
 
     # --- run ------------------------------------------------------------
     def run(self) -> Dict[str, Any]:
+        if self.shared_step:
+            result = super().run()
+            result["pack"] = "transformation_shared"
+            result["shared_step"] = True
+            return result
         self._history = {}
         self._last_output = self._output(self._supply())
         self._append_history()
@@ -241,6 +282,14 @@ class TransformationModel(AggregateModel):
         result.update(trails)
         result["record_years"] = list(
             range(int(result["horizon_years"]) + 1))
+        result["growth_plausibility"] = engine.growth_assessment(
+            trails["multiple_trajectory"], result["record_years"],
+            threshold=float(self.config.get("implausible_growth_threshold",
+                                            engine.DEFAULT_GROWTH_THRESHOLD)),
+            targets=list((self.config.get("scoring") or {}).get(
+                "targets", [100, 1000])),
+            horizon=int(result["horizon_years"]))
+        result["implausible_growth"] = result["growth_plausibility"]["implausible"]
         result.update({
             "pack": "transformation",
             "policy": dict(self.policy),
@@ -257,6 +306,9 @@ class TransformationModel(AggregateModel):
     # --- annual transition step ----------------------------------------
     def _update(self, supply: Mapping[str, np.ndarray],
                 output: np.ndarray) -> None:
+        if self.shared_step:
+            AggregateModel._update(self, supply, output)
+            return
         p = self.policy
         invest_share = float(p["investment_share"])
         rate = float(p["interest_rate"])
@@ -335,39 +387,8 @@ class TransformationModel(AggregateModel):
             + displaced * float(p["retraining_share"]), 0.0)
         self.unemployment = np.maximum(labor_force - employed - self.retraining, 0.0)
 
-        # H03 material, coordination, demand and population updates
-        if "materials" in self.constraints:
-            c = self.constraints["materials"]
-            used = self._need("materials") * output
-            recycled = self._p("materials_recycling", 0.5) * used
-            self.state["materials"] = np.clip(np.nan_to_num(
-                self.state["materials"] * (1.0 - c.depreciation)
-                + self._p("materials_extraction", c.supply_flow)
-                + recycled - used, nan=0.0, posinf=self.state_cap),
-                0.0, self.state_cap)
-        if "coordination" in self.constraints:
-            c = self.constraints["coordination"]
-            self.state["coordination"] = np.clip(np.nan_to_num(
-                self.state["coordination"]
-                * (1.0 + self._p("coordination_growth", 0.02)
-                   - self._p("coordination_depreciation", c.depreciation)),
-                nan=EPS, posinf=self.state_cap), 0.0, self.state_cap)
-        self.demand = np.clip(np.nan_to_num(
-            self._p("wage_share", 0.6) * output
-            + self._p("ownership_broadness", 0.5)
-            * self._p("profit_share", 0.4) * output
-            * (1.0 - self._p("savings_rate", 0.2))
-            + self.population * self._p("subsistence_demand", 0.0),
-            nan=EPS, posinf=self.state_cap), EPS, self.state_cap)
-        fert, _ = population.fertility_multiplier(
-            self.population, output, self.area,
-            float(np.mean(self._need("labor"))), self._p, self.mechanisms)
-        births = self.population * self.birth_rate * fert
-        deaths = self.population * self.death_rate
-        self.population = np.clip(np.nan_to_num(
-            self.population + births - deaths, nan=EPS,
-            posinf=self.state_cap), 1.0, self.state_cap)
-        self.peak_population = np.maximum(self.peak_population, self.population)
+        # H03 shared step: materials, coordination, demand and population
+        engine.advance_common(self, output)
 
         self._sync_state()
         self._last_output = output.copy()
