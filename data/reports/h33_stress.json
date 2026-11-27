@@ -1,0 +1,170 @@
+{
+ "version": "h33-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "model": "core_v2",
+ "seeds": [
+  7,
+  23,
+  42
+ ],
+ "horizon_years": 50,
+ "shock_source": "H25 train-fold recession calibration",
+ "continuous": {
+  "null_with_friction": {
+   "multiple_ratio": {
+    "median": 1.0,
+    "min": 0.8327602876073816,
+    "max": 1.2361459291607846,
+    "n": 3
+   },
+   "population_ratio": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 3
+   },
+   "dual": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "welfare_delta": {
+    "status": "unavailable",
+    "reason": "core_v2 has no welfare dimensions"
+   },
+   "worst_off_delta": {
+    "status": "unavailable",
+    "reason": "no group labels in the core"
+   }
+  },
+  "coordination_0.15": {
+   "multiple_ratio": {
+    "median": 0.9203125,
+    "min": 0.7663997021886683,
+    "max": 1.1376405504307845,
+    "n": 3
+   },
+   "population_ratio": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 3
+   },
+   "dual": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "welfare_delta": {
+    "status": "unavailable",
+    "reason": "core_v2 has no welfare dimensions"
+   },
+   "worst_off_delta": {
+    "status": "unavailable",
+    "reason": "no group labels in the core"
+   }
+  },
+  "coordination_0.25": {
+   "multiple_ratio": {
+    "median": 0.8671875000000001,
+    "min": 0.7221593119095262,
+    "max": 1.071970297944118,
+    "n": 3
+   },
+   "population_ratio": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 3
+   },
+   "dual": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "welfare_delta": {
+    "status": "unavailable",
+    "reason": "core_v2 has no welfare dimensions"
+   },
+   "worst_off_delta": {
+    "status": "unavailable",
+    "reason": "no group labels in the core"
+   }
+  },
+  "coordination_0.40": {
+   "multiple_ratio": {
+    "median": 0.7875000000000001,
+    "min": 0.655798726490813,
+    "max": 0.9734649192141178,
+    "n": 3
+   },
+   "population_ratio": {
+    "median": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "n": 3
+   },
+   "dual": {
+    "median": 0.0,
+    "min": 0.0,
+    "max": 0.0,
+    "n": 3
+   },
+   "welfare_delta": {
+    "status": "unavailable",
+    "reason": "core_v2 has no welfare dimensions"
+   },
+   "worst_off_delta": {
+    "status": "unavailable",
+    "reason": "no group labels in the core"
+   }
+  }
+ },
+ "friction_null_holdout_dual": 0.0,
+ "winners": [],
+ "governor_doc": {
+  "regime": "recession",
+  "base": "core_v2 posterior median with H25 train-fold recession shocks",
+  "friction_null_holdout": {
+   "dual": 0.0
+  },
+  "governors": {
+   "null_with_friction": {
+    "holdout": {
+     "dual": 0.0
+    },
+    "friction_null_holdout": {
+     "dual": 0.0
+    }
+   },
+   "coordination_0.15": {
+    "holdout": {
+     "dual": 0.0
+    },
+    "friction_null_holdout": {
+     "dual": 0.0
+    }
+   },
+   "coordination_0.25": {
+    "holdout": {
+     "dual": 0.0
+    },
+    "friction_null_holdout": {
+     "dual": 0.0
+    }
+   },
+   "coordination_0.40": {
+    "holdout": {
+     "dual": 0.0
+    },
+    "friction_null_holdout": {
+     "dual": 0.0
+    }
+   }
+  }
+ },
+ "note": "recession mode changes the path; no governor beats the friction null on dual unless a winner is listed"
+}

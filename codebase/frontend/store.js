@@ -35,6 +35,7 @@ const AgentStore = Vue.reactive({
   saving: false,
   treeWidth: 240,
   chatWidth: 416,
+  chatVisible: true,
   wordWrap: false,
   mdPreview: false,
   fileSelectMode: false,
@@ -55,6 +56,7 @@ const _savedTree = parseInt(localStorage.getItem('agent_tree_width'), 10)
 if (_savedTree >= 120) AgentStore.treeWidth = _savedTree
 const _savedChat = parseInt(localStorage.getItem('agent_chat_width'), 10)
 if (_savedChat >= 280) AgentStore.chatWidth = _savedChat
+AgentStore.chatVisible = localStorage.getItem('agent_chat_visible') !== '0'
 AgentStore.wordWrap = localStorage.getItem('agent_word_wrap') === '1'
 AgentStore.mdPreview = localStorage.getItem('agent_md_preview') === '1'
 
@@ -110,6 +112,11 @@ AgentStore.startResize = (side, e) => {
 AgentStore.toggleWordWrap = () => {
   AgentStore.wordWrap = !AgentStore.wordWrap
   localStorage.setItem('agent_word_wrap', AgentStore.wordWrap ? '1' : '0')
+}
+
+AgentStore.toggleChatVisible = () => {
+  AgentStore.chatVisible = !AgentStore.chatVisible
+  localStorage.setItem('agent_chat_visible', AgentStore.chatVisible ? '1' : '0')
 }
 
 AgentStore.setMdPreview = (on) => {

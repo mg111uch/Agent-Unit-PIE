@@ -65,6 +65,7 @@ const LARGE_GRAPH_THRESHOLD = 200;
 export class GraphViewer {
     constructor(options = {}) {
         this.options = options;
+        this.source = options.source || "unified";
         this.graphData =
             options.graphData;
         this._hadViewportSnapshot = false;
@@ -470,6 +471,7 @@ export class GraphViewer {
                     "application/json",
             },
             body: JSON.stringify({
+                source: this.source,
                 graph_type: graphType,
                 positions,
                 child_offsets,
@@ -480,7 +482,9 @@ export class GraphViewer {
         try {
             const response =
                 await fetch(
-                    "/api/child-offsets"
+                    `/api/child-offsets?graph=${
+                        encodeURIComponent(this.source)
+                    }`
                 );
             if (!response.ok) {
                 return;
@@ -591,7 +595,11 @@ export class GraphViewer {
         try {
             const response =
                 await fetch(
-                    `/api/graph/children/${encodeURIComponent(nodeId)}`
+                    `/api/graph/children/${
+                        encodeURIComponent(nodeId)
+                    }?graph=${
+                        encodeURIComponent(this.source)
+                    }`
                 );
             if (!response.ok) {
                 return {

@@ -1,0 +1,31 @@
+{
+ "bounds": {
+  "source_id": "wpp_2024",
+  "window": [
+   1990,
+   2023
+  ],
+  "years_below_replacement": {
+   "p10": 0.0,
+   "p50": 8.0,
+   "p90": 34.0,
+   "n_countries": 237,
+   "basis": "longest run of TFR < 2.1"
+  },
+  "dependency_ratio_proxy": {
+   "p50": 0.21754426885921432,
+   "p90": 0.24478503085263187,
+   "n": 8058,
+   "basis": "derived from observed life expectancy at birth and at 65; not measured age shares"
+  },
+  "replacement_tfr": 2.1,
+  "note": "thresholds are observed ranges, never tuned to a model result"
+ },
+ "collapse_case": {
+  "years": 60,
+  "final_population": 568684.8261089021,
+  "declined": true,
+  "triggered": true,
+  "dependency_ratio": 0.7327240185957999
+ }
+}

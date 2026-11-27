@@ -15,10 +15,10 @@ Generate compact, hierarchical documentation that helps LLM agents understand yo
 - Docstrings (the semantic source of function behavior) are locked inside source files
 
 **The Solution:**
-- **3-Layer Navigation**: base.md (100 LOC) → children/*.md (300 LOC) → source code
-- **60-70% Context Reduction**: Ultra-compact notation eliminates redundancy
-- **Impact Analysis**: Inline "what breaks if" matrix for every function
-- **Docstrings Inline**: Every function includes its docstring so agents understand behavior without reading source files
+- **3-Layer Navigation**: code_atlas.md (100 LOC) → children/*.md (300 LOC) → source code
+- **60–70% Context Reduction**: ultra-compact notation (estimate; no benchmark data checked in)
+- **Impact Analysis**: call-chain/risk data in `graphdata.json`; inline "what breaks if" matrix is partial, not every function
+- **Docstrings Inline**: included when the parser extracts them; coverage varies by file
 - **Multi-Language**: Python, JavaScript/TypeScript, React, HTML
 
 ---
@@ -50,53 +50,54 @@ python -m modules.codebase_atlas.main \
 
 ## 🛠️ Configuration
 
-Edit `codebase_atlas/config.py` to customize:
+Settings live on the `AtlasConfig` dataclass in `codebase_atlas/config.py`:
 
 ```python
-# Key settings
-MAX_FILES_PER_CHILD = 10        # Files per children/*.md
-BASE_MAX_LOC = 100              # Base.md line limit
-IMPACT_DEPTH = 3                # Track call chains 3 levels deep
-RISK_THRESHOLD_HIGH = 3         # 3+ dependents = HIGH risk
+# Key fields (defaults)
+max_files_per_child: int = 10   # Files per children/*.md
+base_max_loc: int = 100         # code_atlas.md line limit
+impact_depth: int = 3           # Track call chains 3 levels deep
+risk_threshold_high: int = 3    # 3+ dependents = HIGH risk
+risk_threshold_medium: int = 2  # 2 dependents = MEDIUM risk
 ```
 
 ### Ignore Directories
 
-Additional directories can be ignored via CLI or config:
+Additional directories can be ignored via CLI (from `codebase/`) or config:
 
 ```bash
-# CLI: pass directory names (space-separated)
-python -m codebase_atlas.main --ignore-dirs docs examples deprecated
+python -m modules.codebase_atlas.main --ignore-dirs docs examples deprecated
 ```
 
 ```python
-# codebase_atlas/config.py
-
-# Ignore additional directories
-IGNORE_DIRS.update({'docs', 'examples', 'deprecated'})
+# config.py — ignore_dirs is a field on AtlasConfig
+config.ignore_dirs.update({'docs', 'examples', 'deprecated'})
 ```
 
 ### Add custom entry point patterns
+
+`ENTRY_POINT_PATTERNS['python']` is a real constant in `config.py`:
+
+```python
 ENTRY_POINT_PATTERNS['python'].append('app.run')
+```
 
 ### Adjust impact depth (default: 3)
-IMPACT_DEPTH = 5  # Track deeper call chains (slower)
+
+```python
+config.impact_depth = 5  # Track deeper call chains (slower)
+```
 
 ### Change risk thresholds
-RISK_THRESHOLD_HIGH = 5    # More lenient
-RISK_THRESHOLD_MEDIUM = 3
+
+```python
+config.risk_threshold_high = 5    # More lenient
+config.risk_threshold_medium = 3  # default is 2
 ```
 
 ### Group Files by Functionality
 
-```python
-# Override default directory-based grouping
-CUSTOM_GROUPING = {
-    'core': ['entities.py', 'components.py', 'systems.py'],
-    'api': ['routes.py', 'handlers.py', 'middleware.py'],
-    'data': ['models.py', 'database.py', 'migrations/']
-}
-```
+Grouping is directory/heuristic-based via `get_file_category()` and `MODULE_CATEGORIES` in `config.py`. There is no `CUSTOM_GROUPING` override.
 
 ---
 
@@ -122,14 +123,14 @@ project_dir/
 │   │   └── tests.md            # Layer 2: Tests module details
 │   ├── graphdata.json          # Always generated (not just --serve). Consumed by code_rag agent tools. Contains project_id in metadata.
 │   ├── code_rag.db             # Auto-generated SQLite DB with FTS5 from graphdata.json + source code
-│   └── node_positions.json     # Only persisted during --serve interactive sessions
+│   └── node_positions.json     # Saved by the viewer (--serve or --load); module copies under atlas_l0_stage1/<module>/
 └── codebase/                      # Layer 3: Agent reads only when implementing
 ```
 
 ## 📖 Output Format
 
 A single unified format designed for both LLM agents and human readers.
-Every function includes its signature, impact analysis, and docstring inline.
+Functions include a signature and, when available, impact analysis and docstring inline.
 
 ```markdown
 F001│main.py│250│⚡
@@ -170,6 +171,8 @@ S:  = Summary / docstring
 ---
 
 ## 📊 Performance
+
+> Illustrative estimates — no benchmark data is checked into the repo.
 
 | Project Size | Atlas Generation | Context Saved | Agent Speed |
 |--------------|------------------|---------------|-------------|

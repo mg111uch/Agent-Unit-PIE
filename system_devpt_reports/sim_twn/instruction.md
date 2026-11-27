@@ -1,8 +1,10 @@
 # Instructions: continue the digital-twin project
 
 You are the next implementation agent for the digital-twin project in this
-workspace (`/home/manigupt/Hello/Agentic_Unit_PIE`). H01–H25 are done. No
-handout is currently open; the gated items in §7 are what can start next.
+workspace (`/home/manigupt/Hello/Agentic_Unit_PIE`). H01–H33 are done (H33 on
+2026-11-26). H32 rejected all six admitted-extension candidates; H33 produced
+the final research report. Gated agent/governance work stays closed: the entry
+criteria remain 1/3 (gate count and governor dual fail).
 
 ## 1. Read only this, in this order
 
@@ -15,27 +17,65 @@ handout is currently open; the gated items in §7 are what can start next.
 3. `system_devpt_reports/sim_twn/ARCHITECTURE.md` — module map, data flow,
    current script folders.
 4. `system_devpt_reports/sim_twn/validation_ledger.md` — the data-use rule and
-   the current 37 slices. Read it before touching any gate.
-5. `system_devpt_reports/sim_twn/00_START_H26-H29.md` — the plan index (H26 first).
-6. `system_devpt_reports/sim_twn/combined_completion_reports.md` — the last
-   completed handouts, H21–H25, including their completion reports.
+   the current 41 slices. Read it before touching any gate.
+5. `system_devpt_reports/sim_twn/00_START_H26-H29.md` — the plan index (H28/H29
+   next; H26/H27 are complete).
+6. `system_devpt_reports/sim_twn/H27_world_share_closure.md` — the **last
+   completed** handout; its completion report covers world share, the materials
+   curve/balance and coupling.
+7. `system_devpt_reports/sim_twn/combined_completion_reports.md` — the last
+   completed handouts, H21–H27, including their completion reports.
 
-Do not re-open completed handouts H01–H25; their completion reports are inside
+Do not re-open completed handouts H01–H27; their completion reports are inside
 the same files and in `PLAN_STATE.md`.
 
 Also read `AGENTS.md` (repo root) for this workspace's own working rules, and
 `scripts/README.md` for where the scripts live.
 
-## 2. Current state you inherit (2026-11-21, after H25)
+## 2. Current state you inherit (2026-11-25, after H30)
 
-- **H21–H25 are complete.** Completion reports are at the end of their handout
-  files and in `PLAN_STATE.md`.
-- Stamp: **`3/10`** — G4, G7, G9 pass; G1, G2, G3, G5, G6, G8, G10 fail;
-  none unavailable. `data/reports/gates.json`, gaps in
-  `data/reports/model_gaps.json` (23 rows: 14 open, 6 documented, 3 blocked).
-  Gate rows are derived from the last run, not accumulated.
-- Ledger: **37 slices (13 sourcing, 24 gate), 0 overlaps.** Sourcing windows end
-  in 2012; G6 and G9 start in 2013. Keep that separation for anything new.
+- **H21–H31 are complete.** Completion reports are at the end of their handout
+  files and in `PLAN_STATE.md` / `combined_completion_reports.md`.
+- **H30 delivered:** leakage/path/pin/dependency audit, knob-effect table,
+  positive/negative controls for all 11 gates, G11 accuracy redesign, governor
+  continuous metrics. Stamp **3/11** (G11 lost its pass; G6 status fixed);
+  controlled stamp 3/11, `n_valid=11`. H29 city numbers and the H28 G11 pass are
+  superseded — see `system_devpt_reports/sim_twn/audit_h30.md`.
+- **H29 delivered:** selectable open-city flows (`ext/open_city.py`), Delhi
+  city calibration with held-out cutoffs (`ext/calibration/city.py`), calibrated
+  G5, Delhi/Kanpur transformation paths, a governor rerun and the entry table
+  (`ext/governance/entry.py`). Script `scripts/sim/engine/h29_city.py` →
+  `data/reports/h29_*.json`. Entry criteria 1/3 — G5 vs trend passes on
+  held-out origins; gate count (4<6) and governor dual fail. Start nothing.
+- **H28 delivered:** `ext/demography/` (cohort engine, WPP data path, fertility
+  mechanism tests, sustainability v3, scenario answer); G11 added and passes;
+  G3 rerun with WPP density and declared units; G5 cohort backcast reported.
+  Script `scripts/sim/engine/h28_demography.py` → `data/reports/h28_*.json`.
+- **H27 delivered:** the manual data path (`data_vault/manual.py`,
+  `scripts/vault_ingest_manual.py`, `docs/manual_drop.md`), the OECD FUA fetcher
+  (57,331 rows, 553 FUAs), world-share metrics (`ext/earth/world_share.py`),
+  the UNEP world materials balance (`ext/earth/materials_balance.py`), the
+  closed-Earth coupling scenarios (`ext/earth/coupling.py`) and the materials
+  curve in `ext/analysis/dematerialization.py`. One script runs them:
+  `scripts/sim/earth/h27_world_share.py` → `data/reports/h27_*.json`.
+- Key H27 numbers: world 2023 output 161.7 T 2017 US$ (182 countries) and
+  energy 14.60 P kgoe (149); Delhi 0.0556% → 0.3185% of world output, Kanpur
+  0.0097% → 0.0554%; headline multiple 33.752, world-share-normalised 5.728,
+  anchored multiple 0.763 (reported, open gap). UNEP 2019 DE 288.57 Gt vs DMC
+  287.23 Gt (0.46% residual), extraction growth 2.34%/yr. World energy spare is
+  0.59%, so Delhi binds at world level for 100x/1000x.
+- Baseline stamp: **`3/11`** — G4, G7, G9 pass; G1, G2, G3, G5, G6, G8, G10,
+  G11 fail. `data/reports/gates.json`, gaps in `data/reports/model_gaps.json`
+  (**48 rows: 24 open, 15 documented, 9 blocked**). The H26 calibrated-ensemble
+  median scores **`1/10`**; that is a separate configuration, not the baseline.
+  Gate rows are derived from the last run, not accumulated. No gate was rerun in
+  H27 (report-only), so the stamp is unchanged.
+- **Still blocked:** WPP age structure (`h27_wpp_age_structure`), MRIO
+  (`h27_mrio`), city material series (`h27_world_city_materials`), manual
+  licences (`h27_manual_license`, open until the user supplies sidecar notes).
+- Ledger: **49 slices (15 sourcing, 30 gate, 4 calibration), 0 overlaps.**
+  Sourcing ends 2012 (plus WPP demography 1990–2010); gates start 2013/G3-G11
+  2019; calibration targets are 1970–1990. Keep that separation for anything new.
 - Infrastructure you inherit and should treat as fixed:
   - `ext/anchoring/` — unit anchors; `materials` still has no global anchor.
   - `ext/initialize.py` — observed start state, `resources.energy_calibrate`.
@@ -46,21 +86,32 @@ Also read `AGENTS.md` (repo root) for this workspace's own working rules, and
   - `ext/resources/{energy,materials}.py` — `demand` (default) and `legacy`
     modes; `packs.build(..., defaults="legacy")` clears the H22 mechanisms and
     sets both resource modes, so the legacy pin stays exactly 2.5516.
-  - `ext/analysis/dematerialization.py` — required circularity for 100x/1000x.
-  - `ext/earth/accounts.py` — H19 balances; `MATERIALS_BALANCE_NOTE` records why
-    the world materials balance is blocked.
+  - `ext/analysis/dematerialization.py` — required circularity for 100x/1000x
+    plus the H27 curve vs allowed extraction growth (`gX=0` is the old point).
+  - `ext/earth/accounts.py` — H19 balances; `MATERIALS_BALANCE_NOTE` points to
+    the H27 UNEP balance instead of calling it blocked.
+  - `ext/earth/world_share.py`, `materials_balance.py`, `coupling.py` — H27
+    world shares/target modes, the UNEP DE-vs-DMC balance, and closed-Earth
+    binding scenarios.
   - `ext/shocks/` — `library.py` (episode rule over `gdp_constant`),
     `schedule.py` (`none`/`draw`/`fixed` over five targets), `stress.py`
     (stressed attainability and calm-vs-shock governors). `aggregate.py` calls
     `self.shocks.apply` before supply; the default mode is a strict no-op, so
     the legacy 2.5516 and sourced 33.752 pins stay exact.
+  - `ext/pins/` — `baseline_pins.json` (pinned + historical multiples with
+    gate stamps) and `compute()`; `tests/test_baseline_stability.py` fails on an
+    undocumented move.
+  - `ext/calibration/` — `targets` (free slices), `simulate`, `emulator`,
+    `history_matching`, `identifiability`, `ensemble`; `posterior.json` holds
+    the calibrated band as `derived`. `params/registry.json` now carries
+    `status` (`active` 30 / `frozen` 99) and `frozen_at`; defaults did not move.
   - `ext/cities/` — `table.py` owns `data/city_layer.db` (12,640 rows:
     11,422 GHSL urban centres, 673 Eurostat cities, 545 FUAs, 20 H05 UAs),
     `city:<id>` resolver, `city_source` provenance; `consistency.py` and
     `imputation.py` write reports only. `tiers.assign` takes feature names.
   - Vault fetchers `materials_flows.py` (`eurostat_mfa`), `ghsl.py` (4 UCDB
     themes) and `urban_audit.py` (`urb_cpop1`/`urb_lpop1`).
-- Current baseline numbers (stamp `3/10`): urban 20/30/50-year multiples
+- Current baseline numbers (stamp `3/11`): urban 20/30/50-year multiples
   36.13/44.26/33.75 (~7.3%/yr at 50y); legacy pin exactly 2.5516. Every
   headline number you publish carries the stamp.
 - Open findings carried forward, with owners:
@@ -70,7 +121,9 @@ Also read `AGENTS.md` (repo root) for this workspace's own working rules, and
     (`derived`), so the result is about that product — do not tune it.
   - H24 blocked sources: UN WUP 2018 (404) and OECD metro areas (403 / no SDMX
     dataflow) are logged `blocked`; the city-vs-country output test is
-    `documented` because city GDP is PPP and national GDP is MER.
+    `documented` because city GDP is PPP and national GDP is MER. The OECD half
+    is superseded: H27 fetches `DSD_FUA_ECO@DF_ECONOMY` (553 FUAs), though the
+    city layer is not rebuilt with it.
   - G1 fails high (33.75x at 50y vs the held-out band); the H22 mechanisms did
     not close it. Not H24/H25's job to re-aim. The 2026-11-22 attribution
     (`ext/analysis/growth_sources.py`, open gap `growth_structure_ak`) shows it
@@ -82,9 +135,17 @@ Also read `AGENTS.md` (repo root) for this workspace's own working rules, and
     output falls ~7% over 2013–2024, and energy follows at −2.30%/yr against
     the country band [−1.60%, 4.19%]. The pack-calibration run grows 33.8x over
     the same window. Both are reported; never tune either.
-  - The world materials balance stays blocked: Eurostat DMC is EU domestic
-    *consumption*, not global extraction; UNEP returns 403 and the OECD/USGS
-    fetchers are deferred. Do not approximate it.
+  - **H27 anchored-run finding (open, do not tune):** an anchored city run
+    (Delhi 2011 start output 89,903 M USD) ends at multiple **0.763** — it
+    declines — while the unanchored headline pack is **33.752**. The likely
+    cause is the land/density constraint binding after `apply_initial`. The
+    world-share report carries both (`multiple`, `anchored_multiple`); it is a
+    `model_gap`, not something to average away or re-fit.
+  - The world materials balance is now **computable** from the manually
+    ingested UNEP MFA drop (`ext/earth/materials_balance.py`, task 5), which
+    supersedes the old blocked note. Eurostat DMC is still EU domestic
+    *consumption*, not global extraction, so do not substitute it. `unep_mfa`
+    and `wpp_2024` licences remain unconfirmed (`h27_manual_license`, open).
   - G5 (backcast) and G8 (convergence) are unchanged. Several resource priors
     (`energy_build_rate`, `energy_renewable_*`, `materials_reserve`,
     `materials_scarcity_exponent`, `materials_extraction_budget`) are unsourced.
@@ -101,6 +162,13 @@ Also read `AGENTS.md` (repo root) for this workspace's own working rules, and
   - Under H25 recession shocks the hybrid dual pass is 63.1%/10.9%
     (100x/1000x) vs 70.0%/21.6% calm; per-governor dual is 0 for all governors
     when shocked, and `continuity` is the worst dimension everywhere.
+  - H26 calibration (2026-11-23): four free-slice targets on 12 country
+    instances. **No draw in the widened prior matches them jointly**:
+    investment share and population growth are structural misfits, and growth
+    cannot be satisfied together with capital-output. The ensemble is the
+    least-implausible decile (39 of 384 draws, ABC accepted 0), 0 parameters are
+    identified (64 weak, 57 unidentified), and 30 stay active. Ensemble gates
+    score 1/10 (G10 0.67 share, G9 0.33) vs the 3/10 baseline.
 - Verification is offline: gates read `data/vault/` snapshots and
   `data/country_accounts.db` only. No fetching during a gate run.
 - Handout files are short. Implementation detail belongs in module READMEs and
@@ -116,6 +184,13 @@ Everything runs in the project conda env; never the system python:
 cd /home/manigupt/Hello/Agentic_Unit_PIE
 conda run -n myenv python scripts/sim/engine/run_gates.py
 conda run -n myenv python scripts/sim/discovery/final_report.py
+conda run -n myenv python scripts/vault_ingest_manual.py --dry-run
+conda run -n myenv python scripts/vault/fetch_oecd_fua.py
+conda run -n myenv python scripts/sim/earth/h27_world_share.py
+conda run -n myenv python scripts/sim/engine/h28_demography.py
+conda run -n myenv python scripts/sim/engine/h29_city.py
+conda run -n myenv python scripts/sim/engine/h30_audit.py
+conda run -n myenv python scripts/sim/engine/h31_core_v2.py
 conda run -n myenv python scripts/sim/earth/h23_required_dematerialization.py --no-write
 conda run -n myenv python scripts/sim/earth/h25_shocks.py --n 320 --seed 23
 conda run -n myenv python scripts/ops/freeze_manifest.py --check
@@ -138,7 +213,8 @@ license or size is not already approved.
   Never edit `digital_twins/` or `popula_dyn/` outside `ext/`, and never edit
   frozen `falsify.py`, `claim_strength.py`, `calibration.py`.
 - Resources: `ext/resources/`; analysis: `ext/analysis/`; shocks (H25):
-  `ext/shocks/`.
+  `ext/shocks/`; cohort demography (H28): `ext/demography/` (scalar mode is the
+  default; set `population.demography_mode="cohort"` to activate).
 - Gates: `ext/gates/` (one module per gate, `framework.py`, `data.py`).
 - Parameters: `ext/params/registry.json` (single list; unknown names are
   rejected) and `ext/params/model_city.json` (pack defaults, including the
@@ -188,12 +264,17 @@ Stop and ask (state the size, license and what it unblocks):
 
 - H25 delivered G10. Do not renumber gates; G1–G10 stay as they are and any
   new gate is G11.
-- Next handouts: **H26 → H27 → H28/H29** (`00_START_H26-H29.md`). H26
-  (calibration, identifiability, parsimony) goes first because it supersedes
-  every headline; one user decision is pending there — the active-parameter
-  budget (handout proposes ≤30). H27 needs user-supplied files in
-  `data/vault/inbox/`; without them its world-share and materials tasks stay
-  `blocked`.
+- No numbered handout remains. `core_v2` is selectable by
+  `config["core"]="core_v2"`; `extended_v1` keeps its pins and 3/11 stamp.
+  Gated agent/governance work stays closed; entry criteria remain unmet (1/3).
+  Final deliverable: `docs/RESEARCH_REPORT.md`; spec in `ext/h33/README.md`.
+  H26 calibrated on four free slices, found a structural misfit (no draw matches
+  the targets jointly), kept 30 active parameters and froze 99. H27 delivered
+  the manual path, OECD FUA fetch, world-share metrics, materials curve and
+  balance, and closed-Earth coupling; its reports are `h27_*.json` and its gaps
+  use the `h27_world_` prefix (the manual rows are owned by
+  `scripts/vault_ingest_manual.py`). WPP age structure and MRIO stay `blocked`
+  (`h27_wpp_age_structure`, `h27_mrio`).
 - Gated, not numbered: agent-level economy and agent-derived governance start
   only when (a) ≥6 gates are pass or unavailable-with-reason, (b) G5 matches or
   beats the H12 trend baseline, (c) at least one governor beats
@@ -230,6 +311,15 @@ Stop and ask (state the size, license and what it unblocks):
   10. **Shock calibration is train-fold only.** `library.report()` calibrates on
       train countries and G10 scores held-out countries. Never draw from the
       full set to make G10 look better.
+  11. **UNEP MFA is wide and double-counts if you sum every category.** `DE`
+      and `DMC` are non-zero only for the four primary categories (`Biomass`,
+      `Metal ores`, `Non-metallic minerals`, `Fossil fuels`); the product and
+      waste rows are trade-side and zero — summing them anyway inflates the
+      total. Only primary categories are summed in `materials_balance.py`.
+  12. **`world_total` only exists for 2023.** For any earlier year world
+      output/energy must be summed from `country_year`; the covered-country
+      count differs per indicator (182 for PWT GDP, 149 for energy), so a world
+      total is never a complete world. Report coverage, do not rescale.
 
 ## 8. Reporting shape (per handout)
 

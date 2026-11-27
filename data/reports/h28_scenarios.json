@@ -1,0 +1,155 @@
+{
+ "horizon_years": 50,
+ "label": "MECHANISTIC_SCENARIO",
+ "cases": {
+  "scalar_comparison": {
+   "final_multiple": 33.752098756914606,
+   "population_ratio": 1.2130319439389585
+  },
+  "high_welfare": {
+   "final_multiple": 180.24747476986315,
+   "population_ratio": 1.121719879946146,
+   "declines": false,
+   "final_dependency_ratio": 0.952760313357277,
+   "median_age_trajectory": [
+    34.22,
+    38.82613824408012,
+    42.01810763093836,
+    44.4120972892481,
+    46.31189252575896,
+    47.87599668833736
+   ],
+   "dependency_trajectory": [
+    0.5151515151515151,
+    0.5688877030983147,
+    0.6542892269118293,
+    0.7523098470768019,
+    0.8532301188295169,
+    0.952760313357277
+   ],
+   "sustainability_v3_triggered": true,
+   "mechanisms": [
+    "density_stress",
+    "demographic_transition",
+    "social_withdrawal"
+   ],
+   "diagnostics": {
+    "density_stress": 0.5286842483535659,
+    "role_scarcity": 0.6229843784983591,
+    "demographic_transition": 0.6556603607618825,
+    "social_withdrawal": 0.5758343134259625
+   },
+   "identity_residual": 4.656612873077393e-10
+  },
+  "high_density": {
+   "final_multiple": 33.752086390464584,
+   "population_ratio": 1.1578041577766787,
+   "declines": false,
+   "final_dependency_ratio": 0.950040240995576,
+   "median_age_trajectory": [
+    34.22,
+    38.666002219528515,
+    41.72382836148673,
+    44.03591350760853,
+    45.86074150224882,
+    47.35442576431985
+   ],
+   "dependency_trajectory": [
+    0.5151515151515151,
+    0.5756002972632258,
+    0.6628128349395614,
+    0.7583899942658524,
+    0.8555038207726283,
+    0.950040240995576
+   ],
+   "sustainability_v3_triggered": true,
+   "mechanisms": [
+    "demographic_transition",
+    "density_stress"
+   ],
+   "diagnostics": {
+    "density_stress": 0.8224184815629322,
+    "role_scarcity": 0.6660358316218673,
+    "demographic_transition": 0.4740798127507634,
+    "social_withdrawal": 0.7442271565923997
+   },
+   "identity_residual": -3.4924596548080444e-10
+  },
+  "high_isolation": {
+   "final_multiple": 5.646838964610903,
+   "population_ratio": 1.181675062950688,
+   "declines": false,
+   "final_dependency_ratio": 0.9486424375598027,
+   "median_age_trajectory": [
+    34.22,
+    38.580410040920924,
+    41.55966292584238,
+    43.791355622213075,
+    45.55987937989319,
+    47.01269904910861
+   ],
+   "dependency_trajectory": [
+    0.5151515151515151,
+    0.5791456670045063,
+    0.6677326696935032,
+    0.7631350873007693,
+    0.8577822252950135,
+    0.9486424375598027
+   ],
+   "sustainability_v3_triggered": true,
+   "mechanisms": [
+    "demographic_transition",
+    "density_stress"
+   ],
+   "diagnostics": {
+    "density_stress": 0.5416365997934117,
+    "role_scarcity": 0.6665634211996976,
+    "demographic_transition": 0.4224103573494875,
+    "social_withdrawal": 0.6041000104965546
+   },
+   "identity_residual": 4.0745362639427185e-10
+  },
+  "combined": {
+   "final_multiple": 5.646838957740174,
+   "population_ratio": 1.1630964202125293,
+   "declines": false,
+   "final_dependency_ratio": 0.9500391855960458,
+   "median_age_trajectory": [
+    34.22,
+    38.667550212238886,
+    41.70415279715216,
+    43.97790372887284,
+    45.78026634072352,
+    47.26211373679667
+   ],
+   "dependency_trajectory": [
+    0.5151515151515151,
+    0.5755512480792487,
+    0.6636418892192467,
+    0.7601027772165441,
+    0.856693762152975,
+    0.9500391855960458
+   ],
+   "sustainability_v3_triggered": true,
+   "mechanisms": [
+    "demographic_transition",
+    "density_stress"
+   ],
+   "diagnostics": {
+    "density_stress": 0.8230835515368441,
+    "role_scarcity": 0.6665617714963018,
+    "demographic_transition": 0.4226172843980529,
+    "social_withdrawal": 0.744822661516573
+   },
+   "identity_residual": 2.3283064365386963e-10
+  }
+ },
+ "decline_scenarios": [],
+ "answer": {
+  "population_decline_in_scenarios": [],
+  "plain": "No: none of the four high-welfare / high-density / high-isolation scenarios produces population decline over 50 years in this configuration; the constructed collapse case does, but it assumes fertility far below replacement for 60 years.",
+  "mechanism": "the active switches are demographic_transition, density_stress and role_status; social_withdrawal has no observed counterpart and stays inactive. Rising dependency here comes from cohort aging, not from a fertility-driven collapse.",
+  "support": "cohort identities hold to ~1e-9 people; dependency and median-age trajectories are derived from the three-band state",
+  "limits": "no age shares, city fertility or female-LFP/education series are in the vault; mechanism strength is a scenario assumption, not a fitted city effect"
+ }
+}

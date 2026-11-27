@@ -13,7 +13,8 @@
 ## Graph JSON Structure
 {
   "nodes": [ { "id", "name", "side", ... } ],
-  "edges": [ { "source", "target", "relation": "supports|refutes|related" } ]
+  "edges": [ { "source", "target", "relation": "contradicts|requires|supports|supersedes" } ]
+  // legacy "refutes" is normalized to "contradicts" on write; "related" survives only in backfilled data
 }
 
 ## Personal Mindmap Schema (mindmap.json)

@@ -110,4 +110,45 @@ def table(path: str | Path, index: int = 0, header_row: int = 0) -> List[Dict[st
     return out
 
 
-__all__ = ["XlsxError", "sheet_names", "read_sheet", "table"]
+def head(path: str | Path, index: int = 0,
+         limit: int = 40) -> List[Dict[int, Any]]:
+    """First `limit` rows only; stops reading instead of parsing the workbook.
+
+    A 26 MB UN WPP export has 22,000 rows; a validator that needs the header
+    must not pay for all of them.
+    """
+    rows: List[Dict[int, Any]] = []
+    with zipfile.ZipFile(path) as z:
+        shared = _shared_strings(z)
+        target = _sheet_path(z, index)
+        with z.open(target) as fh:
+            for _, elem in ET.iterparse(fh, events=("end",)):
+                if elem.tag != M + "row":
+                    continue
+                values: Dict[int, Any] = {}
+                for cell in elem.findall(M + "c"):
+                    col = _column(cell.get("r", ""))
+                    if col < 0:
+                        continue
+                    raw = cell.find(M + "v")
+                    if raw is None:
+                        inline = cell.find(M + "is")
+                        value = "".join(t.text or ""
+                                        for t in inline.iter(M + "t")) \
+                            if inline is not None else None
+                    else:
+                        value = raw.text
+                        if cell.get("t") == "s":
+                            try:
+                                value = shared[int(value)]
+                            except (ValueError, IndexError):
+                                value = None
+                    values[col] = value
+                rows.append(values)
+                elem.clear()
+                if len(rows) >= limit:
+                    break
+    return rows
+
+
+__all__ = ["XlsxError", "head", "read_sheet", "sheet_names", "table"]

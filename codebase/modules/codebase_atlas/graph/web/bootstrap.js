@@ -53,7 +53,43 @@ function updateSummary(graphData) {
     summary.textContent =
         `${nodes} nodes \u00b7 ${edges} edges`;
 }
+async function setupSourceSelector(current) {
+    const select = document.getElementById("graph-source");
+    if (!select) {
+        return;
+    }
+    try {
+        const response = await fetch("/api/graphs");
+        if (!response.ok) {
+            return;
+        }
+        const data = await response.json();
+        select.innerHTML = "";
+        for (const source of data.sources || []) {
+            const option = document.createElement("option");
+            option.value = source.id;
+            option.textContent = source.label;
+            select.appendChild(option);
+        }
+        select.value = current || data.current || "unified";
+        select.addEventListener("change", () => {
+            const url = new URL(window.location.href);
+            if (select.value === "unified") {
+                url.searchParams.delete("graph");
+            } else {
+                url.searchParams.set("graph", select.value);
+            }
+            window.location.assign(url.toString());
+        });
+    } catch (error) {
+        console.warn("Could not load graph sources", error);
+    }
+}
+
 async function bootstrap() {
+    const source =
+        window.GRAPH_CONFIG?.source || "unified";
+    await setupSourceSelector(source);
     const graphData = window.GRAPH_DATA;
     if (!graphData) {
         showLoadError(
@@ -66,7 +102,7 @@ async function bootstrap() {
             graphData.children_by_parent || {};
         viewer = await createGraphViewer(
             graphData,
-            { childData }
+            { childData, source }
         );
         updateSummary(graphData);
         hideLoadingOverlay();

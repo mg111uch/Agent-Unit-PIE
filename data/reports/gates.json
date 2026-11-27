@@ -171,7 +171,14 @@
     }
    ],
    "units": {},
-   "label": "MECHANISTIC_SCENARIO"
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G2",
@@ -289,7 +296,14 @@
     }
    ],
    "units": {},
-   "label": "MECHANISTIC_SCENARIO"
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G3",
@@ -298,7 +312,8 @@
    "source_ids": [
     "owid_crude_birth_rate",
     "wdi_ny_gdp_mktp_kd",
-    "wdi_sp_pop_totl"
+    "wdi_sp_pop_totl",
+    "wpp_2024"
    ],
    "metric": "held-out country elasticity of log birth rate to log GDP pc",
    "tolerance": {
@@ -322,6 +337,16 @@
      "se": 0.024043382844425115,
      "r2": 0.726110736993554
     },
+    "density_train": {
+     "slope": -0.03850537650927186,
+     "se": 0.015420508287007521,
+     "n": 141
+    },
+    "density_test": {
+     "slope": -0.04964966675344378,
+     "se": 0.025239569482878765,
+     "n": 65
+    },
     "n_train": 141,
     "n_test": 65
    },
@@ -330,8 +355,14 @@
     "components": [
      {
       "mechanism": "density_stress",
-      "status": "unavailable",
-      "detail": "no country land-area or density series in the vault, so the observed density elasticity cannot be estimated"
+      "status": "pass",
+      "model_elasticity": -0.005313895465831644,
+      "observed_test_slope": -0.04964966675344378,
+      "observed_train_slope": -0.03850537650927186,
+      "sign_match": true,
+      "tolerance_95ci": 0.04946955618644238,
+      "slope_gap": 0.04433577128761214,
+      "detail": "matches sign and slope within the held-out 95% CI"
      },
      {
       "mechanism": "role_status",
@@ -377,13 +408,19 @@
     "train": 141,
     "test": 65
    },
-   "detail": "density_stress: no country land-area or density series in the vault, so the observed density elasticity cannot be estimated; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model-side elasticity is measured in model units; there is no output-unit conversion to GDP per capita, so the magnitude gap is a unit-normalisation gap, not a tuned effect.",
-   "suspected": "income_reference=1.0 while model output per capita is ~1e-3, so the saturating income signal is nearly flat; no output-unit to GDP-per-capita conversion is declared",
+   "detail": "density_stress: matches sign and slope within the held-out 95% CI; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model point is initialised from vault data and declares output/population units; density comes from WPP 2024 on the same held-out fold. Magnitudes are model scenarios, not fits.",
+   "suspected": "income_reference and transition weights remain scenario values; a unit-declared start state does not by itself close the magnitude gap between model output and GDP per capita",
    "components": [
     {
      "mechanism": "density_stress",
-     "status": "unavailable",
-     "detail": "no country land-area or density series in the vault, so the observed density elasticity cannot be estimated"
+     "status": "pass",
+     "model_elasticity": -0.005313895465831644,
+     "observed_test_slope": -0.04964966675344378,
+     "observed_train_slope": -0.03850537650927186,
+     "sign_match": true,
+     "tolerance_95ci": 0.04946955618644238,
+     "slope_gap": 0.04433577128761214,
+     "detail": "matches sign and slope within the held-out 95% CI"
     },
     {
      "mechanism": "role_status",
@@ -440,10 +477,29 @@
       2019
      ],
      "countries": "split:test"
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Population Density, as of 1 July (persons per square km)",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test"
     }
    ],
-   "units": {},
-   "label": "MECHANISTIC_SCENARIO"
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)",
+    "population": "people"
+   },
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G4",
@@ -612,7 +668,14 @@
     "output": "million 2017 US$ per year (PWT real GDP basis)",
     "capital": "million 2017 US$ (PWT capital stock basis)"
    },
-   "label": "MECHANISTIC_SCENARIO"
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G5",
@@ -638,6 +701,41 @@
    "model": {
     "pack": "urban",
     "mechanisms": [],
+    "population_cohort_backcast": {
+     "field": "population",
+     "n": 19,
+     "engine_mape": 0.06370769771079347,
+     "baseline_mape": 0.021258441181951537,
+     "tolerance": 0.02,
+     "status": "fail",
+     "cutoffs": [
+      {
+       "cutoff": 2001,
+       "population_start_year": 2001,
+       "horizon": 10,
+       "n": 1
+      },
+      {
+       "cutoff": 2014,
+       "population_start_year": 2014,
+       "horizon": 11,
+       "n": 11
+      },
+      {
+       "cutoff": 2019,
+       "population_start_year": 2019,
+       "horizon": 6,
+       "n": 6
+      },
+      {
+       "cutoff": 2024,
+       "population_start_year": 2024,
+       "horizon": 1,
+       "n": 1
+      }
+     ],
+     "skipped": []
+    },
     "engine_mape_weighted": 0.2765878490275728,
     "baseline_mape_weighted": 0.13184193770778835
    },
@@ -836,7 +934,14 @@
     "output": "million 2017 US$ per year (PWT real GDP basis)",
     "population": "people"
    },
-   "label": "MECHANISTIC_SCENARIO"
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G6",
@@ -955,7 +1060,14 @@
    "units": {
     "energy": "kg oil equivalent per year"
    },
-   "label": "MECHANISTIC_SCENARIO"
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G7",
@@ -1095,7 +1207,14 @@
     "output": "million 2017 US$ per year (PWT real GDP basis)",
     "capital": "million 2017 US$ (PWT capital stock basis)"
    },
-   "label": "MECHANISTIC_SCENARIO"
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G8",
@@ -1163,7 +1282,14 @@
     "output": "million 2017 US$ per year (PWT real GDP basis)",
     "population": "people"
    },
-   "label": "MECHANISTIC_SCENARIO"
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G9",
@@ -1245,7 +1371,14 @@
    "units": {
     "output": "million 2017 US$ per year (PWT real GDP basis)"
    },
-   "label": "MECHANISTIC_SCENARIO"
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G10",
@@ -1377,16 +1510,201 @@
     }
    ],
    "units": {},
-   "label": "MECHANISTIC_SCENARIO"
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
+  },
+  {
+   "name": "G11",
+   "title": "age structure",
+   "status": "fail",
+   "source_ids": [
+    "wpp_2024"
+   ],
+   "metric": "held-out median-age error (years), 1990-2019 cohort projection",
+   "tolerance": {
+    "basis": "naive constant-median-age predictor and train-fold MAE plus fixed years",
+    "naive_mae": 8.814549295774645,
+    "naive_margin": 0.95,
+    "years": 2.0,
+    "train_mae": 7.961178591942464
+   },
+   "observed": {
+    "year": 2019,
+    "median_age_p50": 28.88,
+    "n_train": 166,
+    "n_test": 71
+   },
+   "model": {
+    "test_mae": 8.507129772283573,
+    "train_mae": 7.961178591942464,
+    "accuracy_beats_naive": false,
+    "generalisation_ok": true,
+    "dependency_proxy_rows": 71,
+    "dependency_model_p50": 0.8946426168201597,
+    "dependency_observed_p50": 0.21986334797462176
+   },
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(h21:ISO3) mod 3 == 0",
+    "salt": "h21",
+    "train": 166,
+    "test": 71
+   },
+   "detail": "held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored",
+   "suspected": "initial age shares are derived from median age, not measured; a real age/sex table is needed to score dependency directly",
+   "components": [
+    {
+     "country": "AFG",
+     "model_median_age": 30.18339976003141,
+     "observed_median_age": 16.234,
+     "abs_error": 13.949399760031408,
+     "model_dependency": 1.037595465322269,
+     "observed_dependency_proxy": 0.20714637517675286
+    },
+    {
+     "country": "AGO",
+     "model_median_age": 29.570780465493282,
+     "observed_median_age": 16.302,
+     "abs_error": 13.268780465493283,
+     "model_dependency": 0.9931666750310496,
+     "observed_dependency_proxy": 0.20932261185389608
+    },
+    {
+     "country": "AND",
+     "model_median_age": 46.06955069509182,
+     "observed_median_age": 41.731,
+     "abs_error": 4.3385506950918185,
+     "model_dependency": 0.9170460192718891,
+     "observed_dependency_proxy": 0.2558800447097434
+    },
+    {
+     "country": "ARG",
+     "model_median_age": 39.49449905857368,
+     "observed_median_age": 30.763,
+     "abs_error": 8.731499058573679,
+     "model_dependency": 0.8456291431948132,
+     "observed_dependency_proxy": 0.23173318411909377
+    },
+    {
+     "country": "AZE",
+     "model_median_age": 38.84566758503884,
+     "observed_median_age": 30.699,
+     "abs_error": 8.146667585038838,
+     "model_dependency": 0.7927783722651536,
+     "observed_dependency_proxy": 0.2046391049256378
+    },
+    {
+     "country": "BEL",
+     "model_median_age": 44.28813290561305,
+     "observed_median_age": 40.735,
+     "abs_error": 3.5531329056130474,
+     "model_dependency": 0.8881676785089992,
+     "observed_dependency_proxy": 0.24859778823241888
+    },
+    {
+     "country": "BES",
+     "model_median_age": 42.60226350977399,
+     "observed_median_age": 39.565,
+     "abs_error": 3.037263509773993,
+     "model_dependency": 0.6114030119603819,
+     "observed_dependency_proxy": 0.218871784248482
+    },
+    {
+     "country": "BFA",
+     "model_median_age": 29.481228031121525,
+     "observed_median_age": 16.444,
+     "abs_error": 13.037228031121526,
+     "model_dependency": 1.0068267490087142,
+     "observed_dependency_proxy": 0.20307722982852588
+    },
+    {
+     "country": "BHR",
+     "model_median_age": 41.73643087697002,
+     "observed_median_age": 31.21,
+     "abs_error": 10.526430876970018,
+     "model_dependency": 0.7364235799898938,
+     "observed_dependency_proxy": 0.2373774403201153
+    },
+    {
+     "country": "BLM",
+     "model_median_age": 45.23477271139921,
+     "observed_median_age": 37.967,
+     "abs_error": 7.2677727113992106,
+     "model_dependency": 0.7102752473195755,
+     "observed_dependency_proxy": 0.25702662721893493
+    }
+   ],
+   "slices": [
+    {
+     "source_id": "wpp_2024",
+     "variable": "Median Age, as of 1 July (years)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Crude Birth Rate (births per 1,000 population)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Crude Death Rate (deaths per 1,000 population)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Life Expectancy at Birth, both sexes (years)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Net Number of Migrants (thousands)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test"
+    }
+   ],
+   "units": {},
+   "label": "MECHANISTIC_SCENARIO",
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   }
  ],
  "stamp": {
   "version": "h25-v1",
-  "gates_passed": "3/10",
+  "gates_passed": "3/11",
   "passed": 3,
-  "failed": 7,
+  "failed": 8,
   "unavailable": 0,
-  "total": 10,
+  "total": 11,
   "failed_gates": [
    "G1",
    "G2",
@@ -1394,9 +1712,86 @@
    "G5",
    "G6",
    "G8",
-   "G10"
+   "G10",
+   "G11"
   ],
-  "unavailable_gates": []
+  "unavailable_gates": [],
+  "gates_passed_valid": "3/11",
+  "n_valid": 11,
+  "invalid_gates": []
+ },
+ "controls": {
+  "version": "h30-v1",
+  "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger",
+  "gates": {
+   "G1": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   },
+   "G2": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   },
+   "G3": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   },
+   "G4": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   },
+   "G5": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   },
+   "G6": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   },
+   "G7": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   },
+   "G8": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   },
+   "G9": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   },
+   "G10": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   },
+   "G11": {
+    "valid": true,
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected"
+   }
+  },
+  "invalid": []
  },
  "gaps": [
   {
@@ -1597,7 +1992,7 @@
   {
    "id": "gate_g3",
    "area": "gates",
-   "finding": "G3 fail: density_stress: no country land-area or density series in the vault, so the observed density elasticity cannot be estimated; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model-side elasticity is measured in model units; there is no output-unit conversion to GDP per capita, so the magnitude gap is a unit-normalisation gap, not a tuned effect.",
+   "finding": "G3 fail: density_stress: matches sign and slope within the held-out 95% CI; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model point is initialised from vault data and declares output/population units; density comes from WPP 2024 on the same held-out fold. Magnitudes are model scenarios, not fits.",
    "evidence": {
     "metric": "held-out country elasticity of log birth rate to log GDP pc",
     "tolerance": {
@@ -1621,6 +2016,16 @@
       "se": 0.024043382844425115,
       "r2": 0.726110736993554
      },
+     "density_train": {
+      "slope": -0.03850537650927186,
+      "se": 0.015420508287007521,
+      "n": 141
+     },
+     "density_test": {
+      "slope": -0.04964966675344378,
+      "se": 0.025239569482878765,
+      "n": 65
+     },
      "n_train": 141,
      "n_test": 65
     },
@@ -1629,8 +2034,14 @@
      "components": [
       {
        "mechanism": "density_stress",
-       "status": "unavailable",
-       "detail": "no country land-area or density series in the vault, so the observed density elasticity cannot be estimated"
+       "status": "pass",
+       "model_elasticity": -0.005313895465831644,
+       "observed_test_slope": -0.04964966675344378,
+       "observed_train_slope": -0.03850537650927186,
+       "sign_match": true,
+       "tolerance_95ci": 0.04946955618644238,
+       "slope_gap": 0.04433577128761214,
+       "detail": "matches sign and slope within the held-out 95% CI"
       },
       {
        "mechanism": "role_status",
@@ -1661,11 +2072,12 @@
       }
      ]
     },
-    "suspected": "income_reference=1.0 while model output per capita is ~1e-3, so the saturating income signal is nearly flat; no output-unit to GDP-per-capita conversion is declared",
+    "suspected": "income_reference and transition weights remain scenario values; a unit-declared start state does not by itself close the magnitude gap between model output and GDP per capita",
     "source_ids": [
      "owid_crude_birth_rate",
      "wdi_ny_gdp_mktp_kd",
-     "wdi_sp_pop_totl"
+     "wdi_sp_pop_totl",
+     "wpp_2024"
     ],
     "split": {
      "by": "country_hash",
@@ -1709,6 +2121,41 @@
     "model": {
      "pack": "urban",
      "mechanisms": [],
+     "population_cohort_backcast": {
+      "field": "population",
+      "n": 19,
+      "engine_mape": 0.06370769771079347,
+      "baseline_mape": 0.021258441181951537,
+      "tolerance": 0.02,
+      "status": "fail",
+      "cutoffs": [
+       {
+        "cutoff": 2001,
+        "population_start_year": 2001,
+        "horizon": 10,
+        "n": 1
+       },
+       {
+        "cutoff": 2014,
+        "population_start_year": 2014,
+        "horizon": 11,
+        "n": 11
+       },
+       {
+        "cutoff": 2019,
+        "population_start_year": 2019,
+        "horizon": 6,
+        "n": 6
+       },
+       {
+        "cutoff": 2024,
+        "population_start_year": 2024,
+        "horizon": 1,
+        "n": 1
+       }
+      ],
+      "skipped": []
+     },
      "engine_mape_weighted": 0.2765878490275728,
      "baseline_mape_weighted": 0.13184193770778835
     },
@@ -1938,13 +2385,59 @@
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
    "not_tuned": true
+  },
+  {
+   "id": "gate_g11",
+   "area": "gates",
+   "finding": "G11 fail: held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored",
+   "evidence": {
+    "metric": "held-out median-age error (years), 1990-2019 cohort projection",
+    "tolerance": {
+     "basis": "naive constant-median-age predictor and train-fold MAE plus fixed years",
+     "naive_mae": 8.814549295774645,
+     "naive_margin": 0.95,
+     "years": 2.0,
+     "train_mae": 7.961178591942464
+    },
+    "observed": {
+     "year": 2019,
+     "median_age_p50": 28.88,
+     "n_train": 166,
+     "n_test": 71
+    },
+    "model": {
+     "test_mae": 8.507129772283573,
+     "train_mae": 7.961178591942464,
+     "accuracy_beats_naive": false,
+     "generalisation_ok": true,
+     "dependency_proxy_rows": 71,
+     "dependency_model_p50": 0.8946426168201597,
+     "dependency_observed_p50": 0.21986334797462176
+    },
+    "suspected": "initial age shares are derived from median age, not measured; a real age/sex table is needed to score dependency directly",
+    "source_ids": [
+     "wpp_2024"
+    ],
+    "split": {
+     "by": "country_hash",
+     "rule": "sha256(h21:ISO3) mod 3 == 0",
+     "salt": "h21",
+     "train": 166,
+     "test": 71
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
   }
  ],
  "ledger": {
   "version": "h21-v1",
   "clean": true,
-  "sourcing_slices": 13,
-  "gate_slices": 24,
+  "sourcing_slices": 15,
+  "gate_slices": 30,
+  "calibration_slices": 4,
   "sourcing_sources": [
    "eurostat_cmur",
    "eurostat_mfa",
@@ -1956,7 +2449,8 @@
    "wdi_ny_gns_ictr_zs",
    "wdi_sl_tlf_cact_zs",
    "wdi_sp_dyn_cdrt_in",
-   "wdi_sp_urb_totl_in_zs"
+   "wdi_sp_urb_totl_in_zs",
+   "wpp_2024"
   ],
   "gate_sources": [
    "eurostat_mfa",
@@ -1971,6 +2465,11 @@
    "wdi_ny_gdp_mktp_cd",
    "wdi_ny_gdp_mktp_kd",
    "wdi_ny_gns_ictr_cd",
+   "wdi_sp_pop_totl",
+   "wpp_2024"
+  ],
+  "calibration_sources": [
+   "pwt_110",
    "wdi_sp_pop_totl"
   ],
   "overlaps": 0,
@@ -2035,6 +2534,22 @@
       0.1,
       0.9
      ]
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Population Density, as of 1 July (persons per square km)",
+     "years": [
+      1990,
+      2010
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "density_fertility_coef",
+     "source_range": [
+      -0.08,
+      -0.02
+     ],
+     "quantiles": null
     },
     {
      "source_id": "wdi_eg_use_pcap_kg_oe",
@@ -2186,6 +2701,22 @@
      ]
     },
     {
+     "source_id": "wpp_2024",
+     "variable": "Total Fertility Rate (live births per woman)",
+     "years": [
+      1990,
+      2010
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "transition_income_coef",
+     "source_range": [
+      -0.3,
+      -0.15
+     ],
+     "quantiles": null
+    },
+    {
      "source_id": "wdi_sp_urb_totl_in_zs",
      "variable": "SP.URB.TOTL.IN.ZS",
      "years": [
@@ -2222,6 +2753,54 @@
       0.1,
       0.9
      ]
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "rgdpna",
+     "years": [
+      1970,
+      1990
+     ],
+     "countries": "all",
+     "use": "calibration",
+     "target": "growth_multiple",
+     "free_because": "G7 uses 1990-2014 and G9 2013-2023"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "csh_i",
+     "years": [
+      1970,
+      1989
+     ],
+     "countries": "all",
+     "use": "calibration",
+     "target": "investment_share",
+     "free_because": "sourcing uses 2015-2023"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "rnna",
+     "years": [
+      1970,
+      1989
+     ],
+     "countries": "all",
+     "use": "calibration",
+     "target": "capital_output",
+     "free_because": "G4 uses 2014 and G7 1990-2014"
+    },
+    {
+     "source_id": "wdi_sp_pop_totl",
+     "variable": "population",
+     "years": [
+      1970,
+      1990
+     ],
+     "countries": "all",
+     "use": "calibration",
+     "target": "population_growth",
+     "free_because": "G3 uses 2019"
     },
     {
      "source_id": "wdi_ny_gdp_mktp_kd",
@@ -2372,6 +2951,32 @@
     {
      "source_id": "wdi_sp_pop_totl",
      "variable": "population",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G3",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(ISO3) mod 3 == 0 holds out",
+      "salt": "h21",
+      "test_fold": 0,
+      "year": 2019,
+      "held_out_years": [
+       [
+        2020,
+        2024
+       ]
+      ],
+      "train": 141,
+      "test": 65
+     }
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Population Density, as of 1 July (persons per square km)",
      "years": [
       2019,
       2019
@@ -2885,6 +3490,96 @@
       "calibration": "train fold only",
       "scoring": "test fold only"
      }
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Median Age, as of 1 July (years)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G11",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(h21:ISO3) mod 3 == 0",
+      "salt": "h21",
+      "train": 166,
+      "test": 71
+     }
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Crude Birth Rate (births per 1,000 population)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G11",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(h21:ISO3) mod 3 == 0",
+      "salt": "h21",
+      "train": 166,
+      "test": 71
+     }
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Crude Death Rate (deaths per 1,000 population)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G11",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(h21:ISO3) mod 3 == 0",
+      "salt": "h21",
+      "train": 166,
+      "test": 71
+     }
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Life Expectancy at Birth, both sexes (years)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G11",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(h21:ISO3) mod 3 == 0",
+      "salt": "h21",
+      "train": 166,
+      "test": 71
+     }
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Net Number of Migrants (thousands)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test",
+     "use": "gate",
+     "gate": "G11",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(h21:ISO3) mod 3 == 0",
+      "salt": "h21",
+      "train": 166,
+      "test": 71
+     }
     }
    ],
    "gates": [
@@ -3067,11 +3762,23 @@
       "calibration": "train fold only",
       "scoring": "test fold only"
      }
+    },
+    {
+     "name": "G11",
+     "status": "fail",
+     "split": {
+      "by": "country_hash",
+      "rule": "sha256(h21:ISO3) mod 3 == 0",
+      "salt": "h21",
+      "train": 166,
+      "test": 71
+     }
     }
    ],
    "undeclared_gates": [],
    "generated_from": [
     "params/registry.json provenance",
+    "ext/calibration/targets.py SLICES",
     "gate rows' slices"
    ],
    "overlaps": [],
@@ -3082,7 +3789,7 @@
  "not_policy_advice": true,
  "headline": {
   "label": "MECHANISTIC_SCENARIO",
-  "gates_passed": "3/10",
+  "gates_passed": "3/11",
   "attainability": [
    {
     "parameter_set": "all_widened",
@@ -4049,7 +4756,14 @@
      ],
      "countries": "delhi_ua"
     }
-   ]
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G2",
@@ -4106,7 +4820,14 @@
      ],
      "countries": "split:test,india"
     }
-   ]
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G3",
@@ -4116,7 +4837,8 @@
    "source_ids": [
     "owid_crude_birth_rate",
     "wdi_ny_gdp_mktp_kd",
-    "wdi_sp_pop_totl"
+    "wdi_sp_pop_totl",
+    "wpp_2024"
    ],
    "tolerance": {
     "basis": "95% CI of the held-out slope",
@@ -4138,8 +4860,11 @@
     "train": 141,
     "test": 65
    },
-   "detail": "density_stress: no country land-area or density series in the vault, so the observed density elasticity cannot be estimated; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model-side elasticity is measured in model units; there is no output-unit conversion to GDP per capita, so the magnitude gap is a unit-normalisation gap, not a tuned effect.",
-   "units": {},
+   "detail": "density_stress: matches sign and slope within the held-out 95% CI; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model point is initialised from vault data and declares output/population units; density comes from WPP 2024 on the same held-out fold. Magnitudes are model scenarios, not fits.",
+   "units": {
+    "output": "million 2017 US$ per year (PWT real GDP basis)",
+    "population": "people"
+   },
    "slices": [
     {
      "source_id": "owid_crude_birth_rate",
@@ -4167,8 +4892,24 @@
       2019
      ],
      "countries": "split:test"
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Population Density, as of 1 July (persons per square km)",
+     "years": [
+      2019,
+      2019
+     ],
+     "countries": "split:test"
     }
-   ]
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G4",
@@ -4271,7 +5012,14 @@
      ],
      "countries": "split:test"
     }
-   ]
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G5",
@@ -4348,7 +5096,14 @@
      ],
      "countries": "delhi_ua"
     }
-   ]
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G6",
@@ -4395,7 +5150,14 @@
      ],
      "countries": "split:init"
     }
-   ]
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G7",
@@ -4444,7 +5206,14 @@
      ],
      "countries": "split:test"
     }
-   ]
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G8",
@@ -4492,7 +5261,14 @@
      ],
      "countries": "split:test"
     }
-   ]
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G9",
@@ -4550,7 +5326,14 @@
      ],
      "countries": "split:test"
     }
-   ]
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   },
   {
    "name": "G10",
@@ -4599,7 +5382,93 @@
      ],
      "countries": "split:test"
     }
-   ]
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
+  },
+  {
+   "name": "G11",
+   "title": "age structure",
+   "status": "fail",
+   "metric": "held-out median-age error (years), 1990-2019 cohort projection",
+   "source_ids": [
+    "wpp_2024"
+   ],
+   "tolerance": {
+    "basis": "naive constant-median-age predictor and train-fold MAE plus fixed years",
+    "naive_mae": 8.814549295774645,
+    "naive_margin": 0.95,
+    "years": 2.0,
+    "train_mae": 7.961178591942464
+   },
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(h21:ISO3) mod 3 == 0",
+    "salt": "h21",
+    "train": 166,
+    "test": 71
+   },
+   "detail": "held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored",
+   "units": {},
+   "slices": [
+    {
+     "source_id": "wpp_2024",
+     "variable": "Median Age, as of 1 July (years)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Crude Birth Rate (births per 1,000 population)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Crude Death Rate (deaths per 1,000 population)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Life Expectancy at Birth, both sexes (years)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test"
+    },
+    {
+     "source_id": "wpp_2024",
+     "variable": "Net Number of Migrants (thousands)",
+     "years": [
+      1990,
+      2019
+     ],
+     "countries": "split:test"
+    }
+   ],
+   "valid": true,
+   "control": {
+    "positive_ok": true,
+    "negative_ok": true,
+    "detail": "positive and negative controls behaved as expected",
+    "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger"
+   }
   }
  ]
 }

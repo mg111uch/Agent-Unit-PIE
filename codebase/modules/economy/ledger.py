@@ -302,6 +302,21 @@ def get_prospect(pid: str, db_path: Optional[str] = None) -> Optional[Dict[str, 
         con.close()
 
 
+def set_fireflow_id(pid: str, fireflow_id: str,
+                    db_path: Optional[str] = None) -> bool:
+    """Attach the FireFlow id to a PIE prospect (INT-04 id map only)."""
+    con = connect(db_path)
+    try:
+        con.executescript(SCHEMA)
+        _migrate_actor(con)
+        cur = con.execute("UPDATE prospects SET fireflow_id=? WHERE prospect_id=?",
+                          (str(fireflow_id), pid))
+        con.commit()
+        return cur.rowcount > 0
+    finally:
+        con.close()
+
+
 def list_table(table: str, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
     assert table in ("units", "opportunities", "tasks", "transactions", "prospects")
     con = connect(db_path)

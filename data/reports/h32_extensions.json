@@ -1,0 +1,301 @@
+{
+ "version": "h32-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "protocol": "system_devpt_reports/sim_twn/h32_protocol.md",
+ "baseline_score": 0.3839,
+ "baseline_gates": {
+  "passed": [
+   "G1",
+   "G4",
+   "G6",
+   "G8"
+  ],
+  "stamp": "4/11",
+  "controls_invalid": []
+ },
+ "admitted": [],
+ "candidates": [
+  {
+   "id": "energy",
+   "order": 1,
+   "decision": "rejected",
+   "source": "ext/resources/energy.py (H23)",
+   "base_score": 0.3839,
+   "score": 0.3839,
+   "held_out_delta": 0.0,
+   "by_target": {
+    "growth_multiple": 0.42816757636559283,
+    "investment_share": 0.42846685548391106,
+    "capital_output": 0.42516170595899216,
+    "population_growth": 0.19166195628275268,
+    "human_capital_growth": 0.0577611653437558,
+    "death_rate": 0.3037576813600572,
+    "employment_rate": 0.18008934717998637,
+    "implied_depreciation": 0.9935568017563241,
+    "tfp_growth": 0.44661189716377137
+   },
+   "n_held_out": 40,
+   "parameters_added": 1,
+   "active_total": 31,
+   "gates_before": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "4/11",
+    "controls_invalid": []
+   },
+   "gates_after": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "4/11",
+    "controls_invalid": []
+   },
+   "reasons": [
+    "held_out_delta 0.0000 < 0.10",
+    "active-parameter budget exceeded"
+   ]
+  },
+  {
+   "id": "materials",
+   "order": 2,
+   "decision": "rejected",
+   "source": "ext/resources/materials.py (H23)",
+   "base_score": 0.3839,
+   "score": 0.3839,
+   "held_out_delta": 0.0,
+   "by_target": {
+    "growth_multiple": 0.42816757636559283,
+    "investment_share": 0.42846685548391106,
+    "capital_output": 0.42516170595899216,
+    "population_growth": 0.19166195628275268,
+    "human_capital_growth": 0.0577611653437558,
+    "death_rate": 0.3037576813600572,
+    "employment_rate": 0.18008934717998637,
+    "implied_depreciation": 0.9935568017563241,
+    "tfp_growth": 0.44661189716377137
+   },
+   "n_held_out": 40,
+   "parameters_added": 1,
+   "active_total": 31,
+   "gates_before": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "4/11",
+    "controls_invalid": []
+   },
+   "gates_after": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "4/11",
+    "controls_invalid": []
+   },
+   "reasons": [
+    "held_out_delta 0.0000 < 0.10",
+    "active-parameter budget exceeded"
+   ]
+  },
+  {
+   "id": "learning",
+   "order": 3,
+   "decision": "rejected",
+   "source": "ext/productivity.py learning_by_doing (H22)",
+   "base_score": 0.3839,
+   "score": 0.4146,
+   "held_out_delta": -0.08,
+   "by_target": {
+    "growth_multiple": 0.5721245516980813,
+    "investment_share": 0.42846685548391106,
+    "capital_output": 0.4862320006248188,
+    "population_growth": 0.19166195628275268,
+    "human_capital_growth": 0.0577611653437558,
+    "death_rate": 0.3037576813600572,
+    "employment_rate": 0.18008934717998637,
+    "implied_depreciation": 0.9935568017563241,
+    "tfp_growth": 0.5181475308557899
+   },
+   "n_held_out": 40,
+   "parameters_added": 0,
+   "active_total": 30,
+   "gates_before": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "4/11",
+    "controls_invalid": []
+   },
+   "gates_after": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "4/11",
+    "controls_invalid": []
+   },
+   "reasons": [
+    "held_out_delta -0.0800 < 0.10",
+    "a target worsened by more than 5%"
+   ]
+  },
+  {
+   "id": "satiation",
+   "order": 4,
+   "decision": "rejected",
+   "source": "ext/demand.py engel (H14)",
+   "base_score": 0.3839,
+   "score": 0.3697,
+   "held_out_delta": 0.0371,
+   "by_target": {
+    "growth_multiple": 0.4543627937398612,
+    "investment_share": 0.42846685548391106,
+    "capital_output": 0.27062239130085863,
+    "population_growth": 0.19166195628275268,
+    "human_capital_growth": 0.0577611653437558,
+    "death_rate": 0.3037576813600572,
+    "employment_rate": 0.18008934717998637,
+    "implied_depreciation": 0.9935568017563241,
+    "tfp_growth": 0.44661189716377137
+   },
+   "n_held_out": 40,
+   "parameters_added": 0,
+   "active_total": 30,
+   "gates_before": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "4/11",
+    "controls_invalid": []
+   },
+   "gates_after": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G7",
+     "G8"
+    ],
+    "stamp": "5/11",
+    "controls_invalid": []
+   },
+   "reasons": [
+    "held_out_delta 0.0371 < 0.10",
+    "a target worsened by more than 5%"
+   ]
+  },
+  {
+   "id": "shocks",
+   "order": 5,
+   "decision": "rejected",
+   "source": "ext/shocks/library.py + schedule.py (H25)",
+   "base_score": 0.3839,
+   "score": 0.3554,
+   "held_out_delta": 0.0743,
+   "by_target": {
+    "growth_multiple": 0.4424463730960864,
+    "investment_share": 0.42846685548391106,
+    "capital_output": 0.15427721647938147,
+    "population_growth": 0.19166195628275268,
+    "human_capital_growth": 0.0577611653437558,
+    "death_rate": 0.3037576813600572,
+    "employment_rate": 0.18008934717998637,
+    "implied_depreciation": 0.9935568017563241,
+    "tfp_growth": 0.44661189716377137
+   },
+   "n_held_out": 40,
+   "parameters_added": 0,
+   "active_total": 30,
+   "gates_before": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "4/11",
+    "controls_invalid": []
+   },
+   "gates_after": {
+    "passed": [
+     "G1",
+     "G10",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "5/11",
+    "controls_invalid": []
+   },
+   "reasons": [
+    "held_out_delta 0.0743 < 0.10"
+   ]
+  },
+  {
+   "id": "governance",
+   "order": 6,
+   "decision": "rejected",
+   "source": "ext/governance/state.py (H15)",
+   "base_score": 0.3839,
+   "score": 0.357,
+   "held_out_delta": 0.0702,
+   "by_target": {
+    "growth_multiple": 0.3281679132792753,
+    "investment_share": 0.42846685548391106,
+    "capital_output": 0.28266164335170907,
+    "population_growth": 0.19166195628275268,
+    "human_capital_growth": 0.0577611653437558,
+    "death_rate": 0.3037576813600572,
+    "employment_rate": 0.18008934717998637,
+    "implied_depreciation": 0.9935568017563241,
+    "tfp_growth": 0.44661189716377137
+   },
+   "n_held_out": 40,
+   "parameters_added": 0,
+   "active_total": 30,
+   "gates_before": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "4/11",
+    "controls_invalid": []
+   },
+   "gates_after": {
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "stamp": "4/11",
+    "controls_invalid": []
+   },
+   "reasons": [
+    "held_out_delta 0.0702 < 0.10"
+   ]
+  }
+ ]
+}

@@ -724,3 +724,334 @@ Delhi's earlier +12…+35% did not survive the dividend fix: its levers are now 
 ### Open at iteration end
 - To use a surveyed-network or state-proxy value at all, `city_state.field` needs a `scope` attribute so calibration skips non-comparable rows. Not built.
 - Coverage gain now depends on new fields with city-level sources (water MLD, CPCB PM2.5), not on these three.
+
+## Iteration 18 — 2026-11-27 (W0 doc/contract cleanup)
+
+**Goal:** close the remaining W0 contract/freeze items before touching G1 blockers.
+**Outcome:** ✅ DBT-01/02/03/05 and STR-01 closed; no G1 blocker advanced (all still await provider/counsel/target).
+
+### Changes
+| ID | File + symbol | What changed |
+|---|---|---|
+| DBT-01 | `system_devpt_reports/debate_argu/README.md` | Already correct in the live doc (stale claim only in legacy backup); no code change |
+| DBT-02 | `argu_god/engine/storage.py:live_paths()`, `tests/test_debate_contract.py` | `DATA_ROOT` normalized; live paths asserted equal to `topic_store.BELIEF_PATH`/`TOPICS_DIR` |
+| DBT-03 | `argu_god/engine/relation_vocab.py`, `debate.py`, `topic_store.py`, `llm_compiler.py` | One `normalize_relation` maps `refutes → contradicts` at every write; compiler now asks for `contradicts` |
+| DBT-05 | `argu_god/engine/vector_store.py:_persist_dir()` | Absolute path from `CHROMA_DB_PATH` (default `data/chroma_db`); chromadb import made lazy |
+| STR-01 | `data/workflows/freeze.json`, `scripts/ops/check_freeze.py`, `.github/workflows/ci.yml` | Explicit freeze list + CI guard: fails when a frozen feature is registered or a frozen path exists |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| `tests.test_debate_contract` | 4/4 | aliases, compiler prompt, shared live paths, chroma path/env |
+| `tests.test_freeze_scope` | 3/3 | clean registries, synthetic frozen registration + directory, JSON parse |
+| `tests.test_frozen_files` | 3/3 | regression (unchanged frozen TWN/SIM files) |
+
+### Register changes
+- DBT-01, DBT-02, DBT-03, DBT-05, STR-01 → ✅ in `03`; debate README and `05` status rows updated.
+
+### Verification note
+- `scripts/kernel/smoke_kernel.py` could not run: `data/kernel.db` (mtime 2026-11-17, predates this iteration) fails `PRAGMA integrity_check` with malformed btrees/indexes. Not repaired — needs an operator decision on backup/restore before any DB write.
+
+### Open at iteration end
+- G1 blockers unchanged: REV-06, OPS-01, FIN-02, REV-01/02.
+- DBT-06 (`sys.path` hacks), DBT-04 (compiler pipeline), DBT-07/08 remain deferred.
+
+## Iteration 19 — 2026-11-27 (remaining debate items)
+
+**Goal:** close DBT-04/06/07/08.
+**Outcome:** ✅ all four closed; debate register section H now fully green.
+
+### Changes
+| ID | File + symbol | What changed |
+|---|---|---|
+| DBT-04 | `argu_god/llm_compiler.py:build_batch_spec, compile_topic_to_store` | LLM output → batch spec → `topic_store.add_node`/`add_edge` → `write_export`; gate runs in `add_node`; relations normalized; `dry_run=True` returns the spec |
+| DBT-06 | `argu_god/debate_agent.py`, `sub-agents/debate_agent.py` (shim), `debate.py`, `debate_ops.py`, `expand_ops.py`, `retriever.py`, `topic_store.py`, `debate_helpers.py`, `main.py` | Debate signal emitter moved into the package; internal imports made package-relative; no debate-specific `sys.path` mutation |
+| DBT-07 | `argu_god/engine/debate_user.py`, `storage.py`, `topic_store.py`, `debate.py`, `.env.example` | `PIE_DEBATE_USER` keyed mindmaps for both writers; `PIE_DEBATE_CONF_*` overrides choice confidences; defaults unchanged |
+| DBT-08 | `economy/challenge.py` docstring | Decision confirmed by user: keep challenge independent (pure adapter, no ArguGod imports/persistence) |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| `tests.test_debate_contract` | 9/9 | batch spec normalization, dry-run + engine wiring, no sys.path hacks, per-user/conf env, challenge independence |
+| `tests.test_freeze_scope` · `tests.test_frozen_files` | 6/6 | regression |
+
+### Verification note
+- Imports validated from `codebase/` cwd with only its root on `sys.path` (`debate_ops`, `expand_ops`, `topic_ops`); kernel smoke still blocked by the pre-existing malformed `data/kernel.db` (iteration 18 note).
+
+### Register changes
+- DBT-04, DBT-06, DBT-07, DBT-08 → ✅ in `03`; debate README, `02` §3.11 updated.
+
+## Iteration 20 — 2026-11-27 (INT-02)
+
+**Goal:** close the last G0-era identity gap: a dedicated, least-privilege agent principal on both sides of PIE↔FireFlow.
+**Outcome:** ✅ INT-02 closed actor_type/id stamped on every prospect write; FF enforces granular scopes.
+
+### Changes
+| Side | File + symbol | What changed |
+|---|---|---|
+| PIE | `modules/economy/revenue_job.py:main` | Loads `agent_identity`, requires `prospects:import` + `proposals:draft`, stamps `actor_type/actor_id` on every `record_prospect` |
+| FF | `backend/pie/agent_account.js` | Allowed scopes (`prospects:import`, `proposals:draft`, `jobs:import`, `receipts:write`), forbidden scopes rejected, legacy `read/write` maps to allowed only, `requireScope` middleware |
+| FF | `backend/scripts/provision_pie_agent.js` | Idempotent `pie_revenue_agent` user/key from `PIE_AGENT_KEY`, no expiry, spend cap from env |
+| FF | `backend/pie/gateway.js` | `/propose` needs `proposals:draft`; `/receipts` needs `receipts:write` |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| `tests.test_agent_governance` (PIE) | 4/4 | least privilege, forbidden scope refusal, actor columns, env-only key, stamping on every prospect |
+| FireFlow `bun test` | 67/67 (19 files) | 3 new: scope mapping/rejection, idempotent provisioning, receipts scope guard |
+
+### Register changes
+- INT-02 ⬜/🟡 → ✅ in `03`; `05` W1 row and `.env.example` provisioning note updated.
+
+## Iteration 21 — 2026-11-27 (INT-03)
+
+**Goal:** make the Node↔Python scoring boundary deterministic and time-bounded.
+**Outcome:** ✅ INT-03 closed: versioned JSON both ways, explicit `UNSCORED` on any engine/env failure, one configurable timeout.
+
+### Changes
+| Side | File + symbol | What changed |
+|---|---|---|
+| PIE | `modules/economy/cli_contract.py` | `CLI_VERSION`, `success()`, `unscored()`, `emit()` — one shape for score/fit CLIs |
+| PIE | `score_cli.py`, `jobs/fit_cli.py` | Any bad input/engine error emits `UNSCORED` JSON (no stack trace, no exit 1) |
+| FF | `backend/pie/pipeline_contract.js` | `CLI_TIMEOUT_MS` (env, default 10 s), `normalize()` rejects missing/mismatched version or non-numeric score, `unscored()` |
+| FF | `routes/opportunities.js:pieScore`, `routes/jobs.js:pieFit` | Timeout + normalize; failures resolve to `UNSCORED` instead of 500s |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| `tests.test_cli_contract` (PIE) | 3/3 | score/fit version+verdict, bad JSON → UNSCORED with null score |
+| FireFlow `bun test` | 70/70 (20 files) | 3 new: pass-through, malformed/mismatched → UNSCORED, timeout config |
+
+### Register changes
+- INT-03 → ✅ in `03`; `05` W1 row and `.env.example` (`PIE_CLI_TIMEOUT_MS`) updated.
+
+## Iteration 22 — 2026-11-27 (INT-04)
+
+**Goal:** declare which store owns each economic object and make the id mapping explicit.
+**Outcome:** ✅ INT-04 closed: FireFlow owns money/status/tasks; PIE owns only the initial seed; ids flow back on import, nothing else is synced.
+
+### Changes
+| Side | File + symbol | What changed |
+|---|---|---|
+| PIE | `modules/economy/store_ownership.py` | `OWNERSHIP` declarations + `direction()`; `ID_MAP` and `apply_import_mapping()` store only ids |
+| PIE | `modules/economy/ledger.py:set_fireflow_id` | Idempotent update of `prospects.fireflow_id` |
+| FF | `database/schema/prospects.js` | `pie_prospect_id` column + migration |
+| FF | `lib/prospects.js:normalizeImport` | Carries `prospect_id` as `pie_prospect_id` |
+| FF | `routes/prospects.js:POST /import` | Stores the PIE id and returns `ids:[{prospect_id,id}]` (also on dedup hits) |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| `tests.test_store_ownership` (PIE) | 2/2 | directions, id map updates only `fireflow_id` |
+| FireFlow `bun test` | 72/72 (20 files) | 2 new: import carries PIE id, schema holds column |
+
+### Register changes
+- INT-04 → ✅ in `03`; `05` W1 row updated.
+
+## Iteration 23 — 2026-11-27 (INT-05)
+
+**Goal:** give the LLM one small economic tool surface instead of raw endpoints.
+**Outcome:** ✅ INT-05 closed: 12 `economic_*` tools in a lazy `economic` category; all mutations go through scoped gateway/policy engines.
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `agent_core/tools/economic_ops.py` | 12 tools: discover, score, challenge, qc, capacity, approvals, funnel, ledger, prospect_import, proposal_draft, receipt_write, health |
+| `agent_core/tools/registry.py:CAT_ECONOMIC` | New tool category |
+| `agent_core/tools/__init__:_register_economic_tools` | Lazy registration of the compressed set (≤15) |
+
+### Safety
+- Gateway paths whitelisted (`/api/prospects/import`, `/api/pie/receipts`, `/api/pie/propose`, `/api/health`); key from env via `agent_identity.headers()`.
+- `prospects:import` / `proposals:draft` / `receipts:write` checked before any call; no tool can send outreach, set CRM status, move money or decide approvals.
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| `tests.test_economic_tools` | 4/4 | compressed scoped surface, local engines, whitelist + key header, scope denial before call |
+
+### Register changes
+- INT-05 → ✅ in `03`; `05` W1 row updated.
+
+## Iteration 24 — 2026-11-27 (INT-06)
+
+**Goal:** make economic findings honest about the fee/template regime they were learned under.
+**Outcome:** ✅ INT-06 closed: all findings carry the three version tags and drift to HISTORICAL on a policy bump.
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `modules/economy/provenance.py` | `app_commit` also read from the data file/env; `stamped()` tags `source=fireflow_app` + `validity=ACTIVE`; new `is_current()` and `invalidate_on_policy_change()` |
+| `modules/economy/revenue.py:ab_test` | Uses `stamped()` instead of a bare `stamp()`; finding keeps `claim_strength=HYPOTHESIS` |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| `tests.test_economic_provenance` | 3/3 | three version tags + app tag, fee bump → HISTORICAL with persistence, revenue finding stamped |
+
+### Register changes
+- INT-06 → ✅ in `03`; `05` W1 row updated.
+
+### Open at iteration end
+- G1 blockers unchanged: REV-06, OPS-01, FIN-02, REV-01/02.
+
+## Iteration 25 — 2026-11-27 (INT-07)
+
+**Goal:** replace two company-twin implementations with one versioned schema and truth-tier vocabulary.
+**Outcome:** ✅ INT-07 closed. Section A (Integration & plumbing) is now fully ✅.
+
+### Changes
+| Side | File + symbol | What changed |
+|---|---|---|
+| PIE | `modules/economy/company_twin_schema.py` | `company_twin.v1` shape, `company_<id>` Unit id, shared TRUTH enum (imported, not edited, from frozen `digital_twins`), `from_fireflow`, `from_company_twin`, `merge`/`prefer` |
+| FF | `backend/lib/company_twin_schema.js` | Mirrors version, TRUTH enum, `unitId`, `truthMap` |
+| FF | `routes/businesses.js:GET /:id/twin` | Response now carries `schema_version`, `unit_id` and per-field `truth` map |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| `tests.test_company_twin_schema` (PIE) | 4/4 | Unit id convention, FF tier tagging, merge precedence, cross-repo version match |
+| FireFlow `bun test` | 74/74 (21 files) | 2 new: schema constants, truth map |
+
+### Register changes
+- INT-07 → ✅ in `03`. All INT-01…07 closed.
+
+### Open at iteration end
+- G1 blockers unchanged: REV-06, OPS-01, FIN-02, REV-01/02.
+
+## Iteration 26 — 2026-11-27 (module README reconciliation, docs only)
+
+**Goal:** every module README must state which loophole IDs were implemented here, with file+symbol evidence.
+**Outcome:** ✅ nine READMEs updated; stale "open/unimplemented" lines reconciled with the register.
+
+### Changes
+| Doc | Loophole map added / reconciled |
+|---|---|
+| `agent_core/README.md` | INT-05 economic tool category + DBT-06 debate import hygiene |
+| `agent_runtime/README.md` | INT-02/04/05/06, OPS-01/02/03/06/07, STR-05, DBT-04, INT-01 proof |
+| `debate_argu/README.md` | DBT-01…08 closure table |
+| `digital_twins/README.md` | TWN-01 coverage/gaps, INT-07 shared schema, SIM-01 pointer resolved |
+| `economy/README.md` | INT-01…07 + REV-02/03/04/07 + STR-05 evidence table |
+| `fireflow_app/README.md` | FF-side INT-01/02/03/04/07, FIN-01/04/08, OPS-02/04, DOC-01; portal + approval UI rows |
+| `kernel/README.md` | KRN-02/04/05/06/07/08, DOC-03/07, DBT-01/02/03; KRN-01/03 kept open |
+| `populaDyn_simu/README.md` | SIM-01/02/03 closure rows and run-key resolution |
+| `sim_twn/README.md` | pointer to the register/log + STR-01 freeze guard |
+
+No code or tests changed in this iteration.
+
+## Iteration 27 — 2026-11-27 (FIN-02)
+
+**Goal:** make the no-escrow path the shipped default and gate escrow behind an explicit legal decision.
+**Outcome:** ✅ FIN-02 closed in code; counsel/CA sign-off remains a recorded human gate.
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `database/schema/money.js` | `money_policy.escrow_mode` (off/on) + `legal_signoff`, with migrations |
+| `database/schema/contracts.js` | `contracts.escrow_mode`, default `off` |
+| `lib/money.js:check/set/status` | `action="escrow"` requires `live` + `on` + sign-off; policy endpoint accepts the two fields and audits them |
+| `routes/contracts.js:POST /` | Contracts default to `draft`/`escrow_mode=off` unless the gate approves a lock |
+| `lib/settlement.js` | Settlement report records `escrow:"off"` + manual/stub payment recording |
+| `pie/money.js:/policy` | Human-only legal sign-off field |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| FireFlow `bun test` | 76/76 (21 files) | 2 new: escrow blocked without sign-off, default is no-escrow |
+
+### Register changes
+- FIN-02 → ✅ in `03`; fireflow README §3.9/§7 updated. Section B next: FIN-03.
+
+## Iteration 28 — 2026-11-27 (FIN-03)
+
+**Goal:** give the settlement `report` step a real invoice/tax record without inventing statutory rates.
+**Outcome:** ✅ FIN-03 closed: structured invoice persisted on the ledger row; rates operator-supplied and unverified by default.
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `backend/lib/tax.js` | `buildInvoice` (GSTIN/HSN-SAC, CGST/SGST lines, TDS flag), `caExport` CSV, `GSTIN_RE`; rates from `FF_GST_RATE_BPS`/`FF_TDS_RATE_BPS`, zero + `rates_verified=false` when unset |
+| `backend/lib/settlement.js` | `settlement_report.invoice` written to the head ledger row's evidence |
+| `pie/money.js` | unchanged; policy fields from FIN-02 carry the human gate |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| FireFlow `bun test` | 78/78 (22 files) | 2 new: honest zero/unverified default, configured split + TDS + CA CSV; settlement regression asserts invoice |
+
+### Register changes
+- FIN-03 → ✅ in `03`; fireflow README §3.9 and `.env.example` updated. Section B next: FIN-05.
+
+## Iteration 29 — 2026-11-27 (FIN-05)
+
+**Goal:** reconcile against provider statements, not internal estimates, and alert on stale items.
+**Outcome:** ✅ FIN-05 closed: statement match by id + amount, aging report, health alert, 7-check ledger audit.
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `database/schema/reconciliation.js` | `provider_statements` table (idempotent per provider tx id) |
+| `backend/lib/reconciliation.js` | `recordStatement`, `match`, `aging`, `alert` |
+| `lib/settlement.js` | Stub provider emits a statement at charge time; `reconciled` now requires statement match, recorded in the report |
+| `routes/health.js` | `reconciliation` block + `reconciliation_stale` alert; 503 when stale |
+| `scripts/ledger_audit.js` | 7th check `provider_statements_reconciled` |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| FireFlow `bun test` | 80/80 (23 files) | 2 new: idempotent statement/match/mismatch, stale aging alert |
+| `bun scripts/ledger_audit.js --json` | 7/7 | recorded the historical stub statement (`stub_settle:1`) for the G0 dev row |
+
+### Register changes
+- FIN-05 → ✅ in `03`; fireflow README §3.9 updated. Section B next: FIN-06.
+
+## Iteration 30 — 2026-11-27 (FIN-06)
+
+**Goal:** show workers their fee/welfare split per payout while keeping statutory claims unverified.
+**Outcome:** ✅ FIN-06 closed in code; statutory rate/threshold/registration remains a CA gate.
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `backend/lib/welfare.js` | `split()` returns engagement class, worker gross, platform fee, welfare head, net, `statutory_verified=false`, rate source |
+| `routes/gigs.js:GET /:id` | Adds `welfare_split` using stored `engagement_type` and fee policy |
+| `lib/settlement.js` | Settlement report carries `worker_statement` with the same split |
+| `.env.example` | `FF_WELFARE_RATE_SOURCE` for recorded CA verification |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| FireFlow `bun test` | 82/82 (24 files) | 2 new: split math + unverified flag, fallback class; settlement regression |
+
+### Register changes
+- FIN-06 → ✅ in `03`; fireflow README §3.9 updated. Section B next: FIN-07.
+
+## Iteration 31 — 2026-11-27 (FIN-07)
+
+**Goal:** make export-order money rows explicitly multi-currency with a declared FX source.
+**Outcome:** ✅ FIN-07 closed. Section B (Money, ledger, compliance) is now fully ✅.
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `database/schema/exports.js` | `fx_source`, `fx_as_of` columns + migrations |
+| `database/schema/ledger.js`, `lib/ledger.js:insert/recordPayment` | Ledger rows carry `currency`, `fx_source`, `fx_rate`, `foreign_amount_minor` |
+| `routes/exports.js:quote/deliver` | Non-INR quotes require `fx_source`; delivery blocks without rate + source; response and payout carry them |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| FireFlow `bun test` | 83/83 (25 files) | 1 new: currency/FX metadata on every leg of a foreign-currency payout |
+
+### Register changes
+- FIN-07 → ✅ in `03`; fireflow README §3.9 and export-order row updated. All FIN-01…08 closed.
+
+### Open at iteration end
+- G1 blockers unchanged: REV-06, OPS-01, FIN-02 legal sign-off, REV-01/02 revenue execution.
+
+## Iteration 32 — 2026-11-27 (handover pointer, docs only)
+
+`HANDOVER.md` now links all nine module READMEs and the loophole IDs each documents, with pointers to the register (`03`), log (`04`) and plan (`05`). No code or tests changed.
+
+## Iteration 33 — 2026-11-27 (citation fix, docs only)
+
+Commit hook rejected two stale file+symbol citations in `system_devpt_reports/agent_core/status.md`: `file_ops.py:read_file()` → `Read()` and `__init__.py:_register_file_tools()` → `_FILE_SPECS`. All status.md `module/path.py:symbol()` citations now resolve (checked across every `*/status.md`). No code or tests changed.

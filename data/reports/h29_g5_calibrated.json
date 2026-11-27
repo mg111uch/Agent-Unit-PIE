@@ -1,0 +1,38 @@
+{
+ "status": "pass",
+ "n": 2,
+ "engine_mape": 0.00178356272538617,
+ "baseline_mape": 0.12091295741549708,
+ "calibrated_mape": 0.00178356272538617,
+ "all_origins_mape": 0.002396656523360219,
+ "all_origins_n": 19,
+ "held_out_cutoffs": [
+  2001,
+  2024
+ ],
+ "cutoffs": [
+  {
+   "cutoff": 2001,
+   "population_start_year": 2001,
+   "horizon": 10,
+   "n": 1
+  },
+  {
+   "cutoff": 2024,
+   "population_start_year": 2024,
+   "horizon": 1,
+   "n": 1
+  }
+ ],
+ "parameters": {
+  "birth_rate": 0.02529354931786656,
+  "capital_learning_rate": 0.36413966380059715,
+  "capital_reinvest_rate": 0.8657552614621817,
+  "death_rate": 0.006111346851103008,
+  "density_stress_weight": 0.35404883734881876,
+  "labor_participation": 0.4889304863288998,
+  "need_labor": 0.7943123501027003,
+  "transition_urbanization": 0.668452144600451
+ },
+ "note": "score is the held-out-origin MAPE only; fitted origins are reported in all_origins_mape, never used for the entry-criteria comparison"
+}

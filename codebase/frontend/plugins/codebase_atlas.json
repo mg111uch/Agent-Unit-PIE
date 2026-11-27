@@ -5,7 +5,7 @@
   "url": "http://localhost:8080/view/interactive",
   "start": {
     "port": 8080,
-    "command": ["-m", "modules.codebase_atlas.main", "--load", "--serve", "--output-dir", "../atlas_output", "--port", "8080"],
+    "command": ["-m", "modules.codebase_atlas.main", "--load", "--output-dir", "../atlas_output", "--port", "8080"],
     "ready_timeout": 20
   }
 }

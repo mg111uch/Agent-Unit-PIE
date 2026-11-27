@@ -1,0 +1,12 @@
+{
+ "label": "MECHANISTIC_SCENARIO",
+ "source": "ext/packs.py futuristic (H04)",
+ "adoption": 0.5,
+ "baseline_multiple": 7.265,
+ "scenario_multiple": 8.1731,
+ "adoption_zero_equals_baseline": true,
+ "observed_comparator": [
+  "no observed futuristic adoption series; no fit claim is made"
+ ],
+ "note": "no fit claim; the equality guard runs in the fast test"
+}

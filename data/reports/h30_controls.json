@@ -1,0 +1,120 @@
+{
+ "version": "h30-v1",
+ "scope": "gate scoring helper on synthetic good/wrong-sign data; vault fetch and gate slices audited separately by the data-use ledger",
+ "gates": {
+  "G1": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  },
+  "G2": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  },
+  "G3": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  },
+  "G4": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  },
+  "G5": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  },
+  "G6": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  },
+  "G7": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  },
+  "G8": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  },
+  "G9": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  },
+  "G10": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  },
+  "G11": {
+   "valid": true,
+   "positive_ok": true,
+   "negative_ok": true,
+   "detail": "positive and negative controls behaved as expected"
+  }
+ },
+ "invalid": [],
+ "stamp_before": "3/11",
+ "controlled_stamp": {
+  "version": "h25-v1",
+  "gates_passed": "3/11",
+  "passed": 3,
+  "failed": 8,
+  "unavailable": 0,
+  "total": 11,
+  "failed_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G5",
+   "G6",
+   "G8",
+   "G10",
+   "G11"
+  ],
+  "unavailable_gates": [],
+  "gates_passed_valid": "3/11",
+  "n_valid": 11,
+  "invalid": [],
+  "invalid_gates": [],
+  "controls": {}
+ },
+ "raw_stamp": {
+  "version": "h25-v1",
+  "gates_passed": "3/11",
+  "passed": 3,
+  "failed": 8,
+  "unavailable": 0,
+  "total": 11,
+  "failed_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G5",
+   "G6",
+   "G8",
+   "G10",
+   "G11"
+  ],
+  "unavailable_gates": [],
+  "gates_passed_valid": "3/11",
+  "n_valid": 11,
+  "invalid_gates": []
+ }
+}

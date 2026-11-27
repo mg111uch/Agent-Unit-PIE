@@ -30,6 +30,9 @@ jobs:
             echo "::error::personal absolute path in runtime code"; exit 1
           fi
 
+      - name: Freeze check (STR-01)
+        run: python scripts/ops/check_freeze.py
+
       - name: Fast tier (core sim guard suite)
         run: |
           python -m pytest -q \

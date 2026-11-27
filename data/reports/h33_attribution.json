@@ -1,0 +1,79 @@
+{
+ "version": "h33-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "year": 2011,
+ "horizon_years": 50,
+ "field_swap": {
+  "field": "population",
+  "delhi_value": 22376000.0,
+  "kanpur_value": 2920496.0,
+  "maxdiff": 451810.04699074995,
+  "passes": true
+ },
+ "beyond_scale": {
+  "field": "params.labor_participation",
+  "maxdiff": 1.1641532182693481e-10,
+  "note": "participation is nearly normalised away at the anchored start; reported, not promoted as evidence of city structure"
+ },
+ "cities": [
+  {
+   "city": "delhi_ua",
+   "population": 22376000.0,
+   "labor_participation": 0.33299999999999996,
+   "core_consumed_fields": [
+    "params.labor_participation",
+    "population"
+   ],
+   "not_consumed_by_core": [
+    "area_km2",
+    "births",
+    "capital_stock_proxy",
+    "deaths",
+    "energy_reliability",
+    "fertility_rate",
+    "gdp_nsdp",
+    "industrial_units",
+    "material_intensity",
+    "migration",
+    "municipal_budget_cr",
+    "population",
+    "road_km",
+    "savings_rate",
+    "usable_land",
+    "workforce_participation_rate"
+   ],
+   "final_multiple": 6.083908869349706,
+   "final_population": 23292608.6647819
+  },
+  {
+   "city": "kanpur_ua",
+   "population": 2920496.0,
+   "labor_participation": 0.3357,
+   "core_consumed_fields": [
+    "params.labor_participation",
+    "population"
+   ],
+   "not_consumed_by_core": [
+    "area_km2",
+    "births",
+    "capital_stock_proxy",
+    "deaths",
+    "energy_reliability",
+    "fertility_rate",
+    "gdp_nsdp",
+    "industrial_units",
+    "material_intensity",
+    "migration",
+    "municipal_budget_cr",
+    "population",
+    "road_km",
+    "savings_rate",
+    "usable_land",
+    "workforce_participation_rate"
+   ],
+   "final_multiple": 6.083908869349705,
+   "final_population": 4052073.4755418114
+  }
+ ],
+ "note": "field-swap changes the result through the H17 mapped participation field; population scale is reported separately, not used as evidence of twin structure"
+}

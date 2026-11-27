@@ -1,0 +1,10 @@
+{
+ "city": "kanpur_ua",
+ "field": "population",
+ "start_year": 2011,
+ "start": 2920496.0,
+ "observed_points": 0,
+ "vault_rows": 1,
+ "status": "unavailable",
+ "reason": "no observed post-start value; the Kanpur vault has only the 2011 census population, so the transfer cannot be scored"
+}

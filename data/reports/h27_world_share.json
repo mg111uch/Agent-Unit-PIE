@@ -1,0 +1,232 @@
+{
+ "version": "h27-v1",
+ "anchor_year": 2011,
+ "world": {
+  "year": 2023,
+  "gdp_musd": 161701949.61645508,
+  "gdp_musd_countries": 182,
+  "energy_kgoe": 14603154987102.568,
+  "energy_kgoe_countries": 149,
+  "unit": {
+   "gdp_musd": "million 2017 US$ (PWT)",
+   "energy_kgoe": "kg oil equivalent"
+  }
+ },
+ "growth": {
+  "output": {
+   "status": "ok",
+   "indicator": "real_gdp_pwt",
+   "start_year": 1970,
+   "end_year": 2023,
+   "start_value": 24671518.382673264,
+   "end_value": 161701949.61645508,
+   "cagr": 0.03611038334808181
+  },
+  "energy": {
+   "status": "ok",
+   "indicator": "energy_use_total",
+   "start_year": 1990,
+   "end_year": 2023,
+   "start_value": 8411571412193.008,
+   "end_value": 14603154987102.568,
+   "cagr": 0.016856533924068273
+  }
+ },
+ "threshold": {
+  "value": 0.5,
+  "source": "unsourced"
+ },
+ "materials_source": "unep_mfa",
+ "cities": {
+  "delhi_ua": {
+   "city": "delhi_ua",
+   "year": 2011,
+   "horizon_years": 50,
+   "multiple": 33.752098756914606,
+   "anchored_multiple": 0.7629992492855712,
+   "multiple_basis": "headline urban pack; anchored multiple reported beside it",
+   "start": {
+    "output_musd": 89902.99629803233,
+    "energy_kgoe": 9180929401.070955,
+    "materials_tonnes": null
+   },
+   "world": {
+    "year": 2023,
+    "gdp_musd": 161701949.61645508,
+    "energy_kgoe": 14603154987102.568,
+    "materials_tonnes": 287229520176.0
+   },
+   "rest_of_world_growth": {
+    "output": 0.03611038334808181,
+    "energy": 0.016856533924068273,
+    "materials": 0.023416608105894854,
+    "basis": "observed world totals"
+   },
+   "output": {
+    "share_start": 0.0005559796682184445,
+    "share_end": 0.003184625684677757,
+    "exceeds_world_share_threshold": false
+   },
+   "energy": {
+    "share_start": 0.0006286949230614552,
+    "share_end": 0.010430006728623941,
+    "exceeds_world_share_threshold": false
+   },
+   "materials": {
+    "share_start": null,
+    "share_end": null,
+    "status": "missing",
+    "reason": "the city has no observed material series (init reports it missing); only the world total is known"
+   },
+   "target_modes": {
+    "total_multiple": 33.752098756914606,
+    "per_capita_multiple": 0.6491697925973471,
+    "world_share_normalised_multiple": 5.727953496721244
+   },
+   "threshold": {
+    "value": 0.5,
+    "source": "unsourced",
+    "note": "flag only; not a gate and not tuned"
+   },
+   "multiples": {
+    "100x": {
+     "focal_musd": 8990299.629803233,
+     "world_multiples": 0.05559796682184445,
+     "world_share": 0.05559796682184445
+    },
+    "1000x": {
+     "focal_musd": 89902996.29803233,
+     "world_multiples": 0.5559796682184446,
+     "world_share": 0.5559796682184446
+    }
+   }
+  },
+  "kanpur_ua": {
+   "city": "kanpur_ua",
+   "year": 2011,
+   "horizon_years": 50,
+   "multiple": 33.752098756914606,
+   "anchored_multiple": 0.762999220439244,
+   "multiple_basis": "headline urban pack; anchored multiple reported beside it",
+   "start": {
+    "output_musd": 15639.87752139576,
+    "energy_kgoe": 1597150454.1331255,
+    "materials_tonnes": null
+   },
+   "world": {
+    "year": 2023,
+    "gdp_musd": 161701949.61645508,
+    "energy_kgoe": 14603154987102.568,
+    "materials_tonnes": 287229520176.0
+   },
+   "rest_of_world_growth": {
+    "output": 0.03611038334808181,
+    "energy": 0.016856533924068273,
+    "materials": 0.023416608105894854,
+    "basis": "observed world totals"
+   },
+   "output": {
+    "share_start": 9.672040169269683e-05,
+    "share_end": 0.0005540099630799661,
+    "exceeds_world_share_threshold": false
+   },
+   "energy": {
+    "share_start": 0.0001093702323603167,
+    "share_end": 0.0018144448405506847,
+    "exceeds_world_share_threshold": false
+   },
+   "materials": {
+    "share_start": null,
+    "share_end": null,
+    "status": "missing",
+    "reason": "the city has no observed material series (init reports it missing); only the world total is known"
+   },
+   "target_modes": {
+    "total_multiple": 33.752098756914606,
+    "per_capita_multiple": 0.639377793279426,
+    "world_share_normalised_multiple": 5.727953496721244
+   },
+   "threshold": {
+    "value": 0.5,
+    "source": "unsourced",
+    "note": "flag only; not a gate and not tuned"
+   },
+   "multiples": {
+    "100x": {
+     "focal_musd": 1563987.752139576,
+     "world_multiples": 0.009672040169269683,
+     "world_share": 0.009672040169269683
+    },
+    "1000x": {
+     "focal_musd": 15639877.52139576,
+     "world_multiples": 0.09672040169269683,
+     "world_share": 0.09672040169269683
+    }
+   }
+  },
+  "model_city": {
+   "city": "model_city",
+   "year": 2011,
+   "horizon_years": 50,
+   "multiple": 33.752098756914606,
+   "anchored_multiple": 0.763000960119963,
+   "multiple_basis": "headline urban pack; anchored multiple reported beside it",
+   "start": {
+    "output_musd": 5355.212786251294,
+    "energy_kgoe": 546876439.5270959,
+    "materials_tonnes": null
+   },
+   "world": {
+    "year": 2023,
+    "gdp_musd": 161701949.61645508,
+    "energy_kgoe": 14603154987102.568,
+    "materials_tonnes": 287229520176.0
+   },
+   "rest_of_world_growth": {
+    "output": 0.03611038334808181,
+    "energy": 0.016856533924068273,
+    "materials": 0.023416608105894854,
+    "basis": "observed world totals"
+   },
+   "output": {
+    "share_start": 3.311779974795269e-05,
+    "share_end": 0.00018969721686999953,
+    "exceeds_world_share_threshold": false
+   },
+   "energy": {
+    "share_start": 3.744919779390785e-05,
+    "share_end": 0.0006212796869267017,
+    "exceeds_world_share_threshold": false
+   },
+   "materials": {
+    "share_start": null,
+    "share_end": null,
+    "status": "missing",
+    "reason": "the city has no observed material series (init reports it missing); only the world total is known"
+   },
+   "target_modes": {
+    "total_multiple": 33.752098756914606,
+    "per_capita_multiple": 0.6277070788067576,
+    "world_share_normalised_multiple": 5.727953496721244
+   },
+   "threshold": {
+    "value": 0.5,
+    "source": "unsourced",
+    "note": "flag only; not a gate and not tuned"
+   },
+   "multiples": {
+    "100x": {
+     "focal_musd": 535521.2786251295,
+     "world_multiples": 0.003311779974795269,
+     "world_share": 0.003311779974795269
+    },
+    "1000x": {
+     "focal_musd": 5355212.786251294,
+     "world_multiples": 0.03311779974795269,
+     "world_share": 0.03311779974795269
+    }
+   }
+  }
+ },
+ "note": "every multiple is a MECHANISTIC_SCENARIO; the world share is a flag, not a target"
+}

@@ -325,10 +325,12 @@ def write_coverage(conn: sqlite3.Connection,
 #: use check; no global extraction series is in the vault.
 MATERIALS_BALANCE_NOTE = (
     "Eurostat env_ac_mfa (fetched for H23) reports EU domestic material "
-    "consumption, not global extraction, so it cannot close a world balance; "
-    "no global extraction/use series is in the vault (UNEP IRP download page "
-    "returns 403, OECD and USGS fetchers deferred), so the world materials "
-    "balance stays blocked rather than approximated.")
+    "consumption, not global extraction, so it cannot close a world balance. "
+    "H27 registered the UNEP IRP Global Material Flows file from the manual "
+    "inbox, so the world balance is computed in "
+    "`ext/earth/materials_balance.py` (DE vs DMC with the residual reported). "
+    "A city-level material series and an MRIO table are still absent, so city "
+    "shares stay missing.")
 
 
 def _balance(scope: str, year: int, name: str, lhs: float, rhs: float,
@@ -456,8 +458,14 @@ def gap_rows(balances: Iterable[Mapping[str, Any]]) -> List[Dict[str, Any]]:
         name = bal["check_name"]
         share = bal.get("residual_share")
         if bal.get("status") == "missing":
-            status = "blocked"
-            finding = f"the world {name} balance cannot be checked: {bal['note']}"
+            if name == "materials":
+                status = "documented"
+                finding = ("the H19 accounts carry no material series; H27 "
+                           "computes the world extraction/use balance from the "
+                           "manual UNEP drop and reports the residual")
+            else:
+                status = "blocked"
+                finding = f"the world {name} balance cannot be checked: {bal['note']}"
         elif bal.get("status") == "closed":
             status = "documented"
             finding = (f"the world {name} balance closes within tolerance; "

@@ -113,7 +113,7 @@ def test_balance_residuals_are_reported_not_forced(tmp_path):
     assert rows["materials"]["status"] == "missing"
     gaps = {g["id"]: g for g in accounts.gap_rows(rows.values())}
     assert gaps["h19_balance_trade"]["status"] == "open"
-    assert gaps["h19_balance_materials"]["status"] == "blocked"
+    assert gaps["h19_balance_materials"]["status"] == "documented"
 
 
 def test_closed_earth_conservation_and_binding(tmp_path):

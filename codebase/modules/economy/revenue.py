@@ -9,7 +9,7 @@ Pure functions, no DB.
 from __future__ import annotations
 from typing import Any, Dict, List
 
-from modules.economy.provenance import stamp
+from modules.economy.provenance import stamped
 
 FUNNEL_STAGES = ("prospects", "researched", "contacted", "responses",
                  "proposals", "pilots", "won")
@@ -56,11 +56,12 @@ def ab_test(name: str, hypothesis: str, arm_a: Dict[str, float],
     return {"experiment": name, "hypothesis": hypothesis,
             "rate_a": round(ra, 3), "rate_b": round(rb, 3),
             "trials": n, "verdict": verdict,
-            "finding": {"hypothesis": hypothesis,
-                        "result": f"{verdict} wins ({round(ra,3)} vs {round(rb,3)}, n={n})",
-                        "confidence": conf,
-                        # KRN-06: nothing here can pass HYPOTHESIS; only
-                        # multi-seed + falsification may promote it.
-                        "claim_strength": "HYPOTHESIS",
-                        "provenance": stamp(),
-                        "evidence": {"experiment": name, "arm_a": arm_a, "arm_b": arm_b}}}
+            "finding": stamped({
+                "hypothesis": hypothesis,
+                "result": f"{verdict} wins ({round(ra,3)} vs {round(rb,3)}, n={n})",
+                "confidence": conf,
+                # KRN-06: nothing here can pass HYPOTHESIS; only
+                # multi-seed + falsification may promote it.
+                "claim_strength": "HYPOTHESIS",
+                "evidence": {"experiment": name, "arm_a": arm_a, "arm_b": arm_b},
+            })}

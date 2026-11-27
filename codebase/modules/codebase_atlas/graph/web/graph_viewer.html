@@ -416,6 +416,12 @@ select:hover {
     <div id="toolbar">
 
         <div class="toolbar-group">
+            <select id="graph-source" title="Graph source">
+                <option value="unified">Project (unified)</option>
+            </select>
+        </div>
+
+        <div class="toolbar-group">
             <button id="fit-btn">Fit</button>
             <button id="reset-btn">Reset</button>
         </div>
@@ -709,7 +715,9 @@ window.GRAPH_DATA = {{ graph_json | safe }};
 {% else %}
 window.GRAPH_DATA = null;
 {% endif %}
-window.GRAPH_CONFIG = {};
+window.GRAPH_CONFIG = {
+    source: {{ (graph_source | default('unified')) | tojson }}
+};
 
 (function() {
     var sidebar = document.getElementById('sidebar');

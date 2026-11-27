@@ -1,0 +1,829 @@
+{
+ "horizon_years": 30,
+ "seed": 23,
+ "regime": "recession",
+ "governors": {
+  "rule_planner": {
+   "train": {
+    "dual": 0.0,
+    "multiple": 3.552,
+    "welfare_mean": 0.6452,
+    "worst_off": 0.3607,
+    "cost_paise": 174915.0626
+   },
+   "holdout": {
+    "dual": 0.0,
+    "multiple": 3.5726,
+    "welfare_mean": 0.6358,
+    "worst_off": 0.3552,
+    "cost_paise": 176043.4365
+   },
+   "null_train": {
+    "dual": 0.0,
+    "multiple": 5.1262,
+    "welfare_mean": 0.7424,
+    "worst_off": 0.427
+   },
+   "null_holdout": {
+    "dual": 0.0,
+    "multiple": 5.1745,
+    "welfare_mean": 0.7347,
+    "worst_off": 0.4225
+   },
+   "friction_null_train": {
+    "dual": 0.0,
+    "multiple": 3.1669,
+    "welfare_mean": 0.6263,
+    "worst_off": 0.3463
+   },
+   "friction_null_holdout": {
+    "dual": 0.0,
+    "multiple": 3.1848,
+    "welfare_mean": 0.6179,
+    "worst_off": 0.3414
+   },
+   "generalization_gap": 0.0,
+   "worst_dimension": "continuity",
+   "exploit_flags": [
+    "no_gain_over_fair_baseline"
+   ],
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.0,
+      "frictionless_dual": 0.0,
+      "fair_dual": 0.0,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 3.552,
+      "fair_multiple": 3.1669,
+      "fair_multiple_ratio": 1.1216,
+      "governor_worst_off": 0.3607,
+      "fair_worst_off": 0.3463,
+      "fair_worst_off_delta": 0.0144
+     },
+     "holdout": {
+      "governor_dual": 0.0,
+      "frictionless_dual": 0.0,
+      "fair_dual": 0.0,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 3.5726,
+      "fair_multiple": 3.1848,
+      "fair_multiple_ratio": 1.1218,
+      "governor_worst_off": 0.3552,
+      "fair_worst_off": 0.3414,
+      "fair_worst_off_delta": 0.0138
+     }
+    },
+    "mean_fair_dual": 0.0,
+    "mean_governor_dual": 0.0,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "none": {
+    "train": {
+     "dual": 0.0,
+     "multiple": 4.2604,
+     "welfare_mean": 0.6817,
+     "worst_off": 0.3872,
+     "cost_paise": 174915.0626
+    },
+    "holdout": {
+     "dual": 0.0,
+     "multiple": 4.285,
+     "welfare_mean": 0.6704,
+     "worst_off": 0.3806,
+     "cost_paise": 176043.4365
+    },
+    "null_train": {
+     "dual": 0.0,
+     "multiple": 6.2556,
+     "welfare_mean": 0.772,
+     "worst_off": 0.4508
+    },
+    "null_holdout": {
+     "dual": 0.0,
+     "multiple": 6.3144,
+     "welfare_mean": 0.767,
+     "worst_off": 0.4478
+    },
+    "friction_null_train": {
+     "dual": 0.0,
+     "multiple": 3.7956,
+     "welfare_mean": 0.6593,
+     "worst_off": 0.3707
+    },
+    "friction_null_holdout": {
+     "dual": 0.0,
+     "multiple": 3.8171,
+     "welfare_mean": 0.6492,
+     "worst_off": 0.3649
+    },
+    "generalization_gap": 0.0,
+    "worst_dimension": "continuity",
+    "exploit_flags": [
+     "no_gain_over_fair_baseline"
+    ],
+    "fair_baseline": {
+     "baseline": "null_with_friction",
+     "frictionless_kept": true,
+     "rows": {
+      "train": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.0,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 4.2604,
+       "fair_multiple": 3.7956,
+       "fair_multiple_ratio": 1.1225,
+       "governor_worst_off": 0.3872,
+       "fair_worst_off": 0.3707,
+       "fair_worst_off_delta": 0.0165
+      },
+      "holdout": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.0,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 4.285,
+       "fair_multiple": 3.8171,
+       "fair_multiple_ratio": 1.1226,
+       "governor_worst_off": 0.3806,
+       "fair_worst_off": 0.3649,
+       "fair_worst_off_delta": 0.0157
+      }
+     },
+     "mean_fair_dual": 0.0,
+     "mean_governor_dual": 0.0,
+     "fair_advantage": 0.0,
+     "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+    }
+   },
+   "delta": {
+    "dual": 0.0,
+    "multiple": -0.7084,
+    "welfare_mean": -0.0365,
+    "worst_off": -0.0265
+   }
+  },
+  "rule_market": {
+   "train": {
+    "dual": 0.0,
+    "multiple": 2.9429,
+    "welfare_mean": 0.5978,
+    "worst_off": 0.3283,
+    "cost_paise": 174915.0626
+   },
+   "holdout": {
+    "dual": 0.0,
+    "multiple": 2.9593,
+    "welfare_mean": 0.589,
+    "worst_off": 0.3232,
+    "cost_paise": 176043.4365
+   },
+   "null_train": {
+    "dual": 0.0,
+    "multiple": 5.1262,
+    "welfare_mean": 0.7424,
+    "worst_off": 0.427
+   },
+   "null_holdout": {
+    "dual": 0.0,
+    "multiple": 5.1745,
+    "welfare_mean": 0.7347,
+    "worst_off": 0.4225
+   },
+   "friction_null_train": {
+    "dual": 0.0,
+    "multiple": 3.1669,
+    "welfare_mean": 0.6263,
+    "worst_off": 0.3463
+   },
+   "friction_null_holdout": {
+    "dual": 0.0,
+    "multiple": 3.1848,
+    "welfare_mean": 0.6179,
+    "worst_off": 0.3414
+   },
+   "generalization_gap": 0.0,
+   "worst_dimension": "continuity",
+   "exploit_flags": [
+    "no_gain_over_fair_baseline"
+   ],
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.0,
+      "frictionless_dual": 0.0,
+      "fair_dual": 0.0,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 2.9429,
+      "fair_multiple": 3.1669,
+      "fair_multiple_ratio": 0.9293,
+      "governor_worst_off": 0.3283,
+      "fair_worst_off": 0.3463,
+      "fair_worst_off_delta": -0.018
+     },
+     "holdout": {
+      "governor_dual": 0.0,
+      "frictionless_dual": 0.0,
+      "fair_dual": 0.0,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 2.9593,
+      "fair_multiple": 3.1848,
+      "fair_multiple_ratio": 0.9292,
+      "governor_worst_off": 0.3232,
+      "fair_worst_off": 0.3414,
+      "fair_worst_off_delta": -0.0182
+     }
+    },
+    "mean_fair_dual": 0.0,
+    "mean_governor_dual": 0.0,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "none": {
+    "train": {
+     "dual": 0.0,
+     "multiple": 3.5254,
+     "welfare_mean": 0.6323,
+     "worst_off": 0.3534,
+     "cost_paise": 174915.0626
+    },
+    "holdout": {
+     "dual": 0.0,
+     "multiple": 3.545,
+     "welfare_mean": 0.6218,
+     "worst_off": 0.3473,
+     "cost_paise": 176043.4365
+    },
+    "null_train": {
+     "dual": 0.0,
+     "multiple": 6.2556,
+     "welfare_mean": 0.772,
+     "worst_off": 0.4508
+    },
+    "null_holdout": {
+     "dual": 0.0,
+     "multiple": 6.3144,
+     "welfare_mean": 0.767,
+     "worst_off": 0.4478
+    },
+    "friction_null_train": {
+     "dual": 0.0,
+     "multiple": 3.7956,
+     "welfare_mean": 0.6593,
+     "worst_off": 0.3707
+    },
+    "friction_null_holdout": {
+     "dual": 0.0,
+     "multiple": 3.8171,
+     "welfare_mean": 0.6492,
+     "worst_off": 0.3649
+    },
+    "generalization_gap": 0.0,
+    "worst_dimension": "continuity",
+    "exploit_flags": [
+     "no_gain_over_fair_baseline"
+    ],
+    "fair_baseline": {
+     "baseline": "null_with_friction",
+     "frictionless_kept": true,
+     "rows": {
+      "train": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.0,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 3.5254,
+       "fair_multiple": 3.7956,
+       "fair_multiple_ratio": 0.9288,
+       "governor_worst_off": 0.3534,
+       "fair_worst_off": 0.3707,
+       "fair_worst_off_delta": -0.0173
+      },
+      "holdout": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.0,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 3.545,
+       "fair_multiple": 3.8171,
+       "fair_multiple_ratio": 0.9287,
+       "governor_worst_off": 0.3473,
+       "fair_worst_off": 0.3649,
+       "fair_worst_off_delta": -0.0176
+      }
+     },
+     "mean_fair_dual": 0.0,
+     "mean_governor_dual": 0.0,
+     "fair_advantage": 0.0,
+     "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+    }
+   },
+   "delta": {
+    "dual": 0.0,
+    "multiple": -0.5825,
+    "welfare_mean": -0.0345,
+    "worst_off": -0.0251
+   }
+  },
+  "rule_mixed": {
+   "train": {
+    "dual": 0.0,
+    "multiple": 3.1669,
+    "welfare_mean": 0.6263,
+    "worst_off": 0.3463,
+    "cost_paise": 174915.0626
+   },
+   "holdout": {
+    "dual": 0.0,
+    "multiple": 3.1848,
+    "welfare_mean": 0.6179,
+    "worst_off": 0.3414,
+    "cost_paise": 176043.4365
+   },
+   "null_train": {
+    "dual": 0.0,
+    "multiple": 5.1262,
+    "welfare_mean": 0.7424,
+    "worst_off": 0.427
+   },
+   "null_holdout": {
+    "dual": 0.0,
+    "multiple": 5.1745,
+    "welfare_mean": 0.7347,
+    "worst_off": 0.4225
+   },
+   "friction_null_train": {
+    "dual": 0.0,
+    "multiple": 3.1669,
+    "welfare_mean": 0.6263,
+    "worst_off": 0.3463
+   },
+   "friction_null_holdout": {
+    "dual": 0.0,
+    "multiple": 3.1848,
+    "welfare_mean": 0.6179,
+    "worst_off": 0.3414
+   },
+   "generalization_gap": 0.0,
+   "worst_dimension": "continuity",
+   "exploit_flags": [
+    "no_gain_over_fair_baseline"
+   ],
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.0,
+      "frictionless_dual": 0.0,
+      "fair_dual": 0.0,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 3.1669,
+      "fair_multiple": 3.1669,
+      "fair_multiple_ratio": 1.0,
+      "governor_worst_off": 0.3463,
+      "fair_worst_off": 0.3463,
+      "fair_worst_off_delta": 0.0
+     },
+     "holdout": {
+      "governor_dual": 0.0,
+      "frictionless_dual": 0.0,
+      "fair_dual": 0.0,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 3.1848,
+      "fair_multiple": 3.1848,
+      "fair_multiple_ratio": 1.0,
+      "governor_worst_off": 0.3414,
+      "fair_worst_off": 0.3414,
+      "fair_worst_off_delta": 0.0
+     }
+    },
+    "mean_fair_dual": 0.0,
+    "mean_governor_dual": 0.0,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "none": {
+    "train": {
+     "dual": 0.0,
+     "multiple": 3.7956,
+     "welfare_mean": 0.6593,
+     "worst_off": 0.3707,
+     "cost_paise": 174915.0626
+    },
+    "holdout": {
+     "dual": 0.0,
+     "multiple": 3.8171,
+     "welfare_mean": 0.6492,
+     "worst_off": 0.3649,
+     "cost_paise": 176043.4365
+    },
+    "null_train": {
+     "dual": 0.0,
+     "multiple": 6.2556,
+     "welfare_mean": 0.772,
+     "worst_off": 0.4508
+    },
+    "null_holdout": {
+     "dual": 0.0,
+     "multiple": 6.3144,
+     "welfare_mean": 0.767,
+     "worst_off": 0.4478
+    },
+    "friction_null_train": {
+     "dual": 0.0,
+     "multiple": 3.7956,
+     "welfare_mean": 0.6593,
+     "worst_off": 0.3707
+    },
+    "friction_null_holdout": {
+     "dual": 0.0,
+     "multiple": 3.8171,
+     "welfare_mean": 0.6492,
+     "worst_off": 0.3649
+    },
+    "generalization_gap": 0.0,
+    "worst_dimension": "continuity",
+    "exploit_flags": [
+     "no_gain_over_fair_baseline"
+    ],
+    "fair_baseline": {
+     "baseline": "null_with_friction",
+     "frictionless_kept": true,
+     "rows": {
+      "train": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.0,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 3.7956,
+       "fair_multiple": 3.7956,
+       "fair_multiple_ratio": 1.0,
+       "governor_worst_off": 0.3707,
+       "fair_worst_off": 0.3707,
+       "fair_worst_off_delta": 0.0
+      },
+      "holdout": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.0,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 3.8171,
+       "fair_multiple": 3.8171,
+       "fair_multiple_ratio": 1.0,
+       "governor_worst_off": 0.3649,
+       "fair_worst_off": 0.3649,
+       "fair_worst_off_delta": 0.0
+      }
+     },
+     "mean_fair_dual": 0.0,
+     "mean_governor_dual": 0.0,
+     "fair_advantage": 0.0,
+     "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+    }
+   },
+   "delta": {
+    "dual": 0.0,
+    "multiple": -0.6287,
+    "welfare_mean": -0.033,
+    "worst_off": -0.0244
+   }
+  },
+  "optimizer": {
+   "train": {
+    "dual": 0.0,
+    "multiple": 3.552,
+    "welfare_mean": 0.6452,
+    "worst_off": 0.3607,
+    "cost_paise": 174915.0626
+   },
+   "holdout": {
+    "dual": 0.0,
+    "multiple": 3.5726,
+    "welfare_mean": 0.6358,
+    "worst_off": 0.3552,
+    "cost_paise": 176043.4365
+   },
+   "null_train": {
+    "dual": 0.0,
+    "multiple": 5.1262,
+    "welfare_mean": 0.7424,
+    "worst_off": 0.427
+   },
+   "null_holdout": {
+    "dual": 0.0,
+    "multiple": 5.1745,
+    "welfare_mean": 0.7347,
+    "worst_off": 0.4225
+   },
+   "friction_null_train": {
+    "dual": 0.0,
+    "multiple": 3.1669,
+    "welfare_mean": 0.6263,
+    "worst_off": 0.3463
+   },
+   "friction_null_holdout": {
+    "dual": 0.0,
+    "multiple": 3.1848,
+    "welfare_mean": 0.6179,
+    "worst_off": 0.3414
+   },
+   "generalization_gap": 0.0,
+   "worst_dimension": "continuity",
+   "exploit_flags": [
+    "no_gain_over_fair_baseline"
+   ],
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.0,
+      "frictionless_dual": 0.0,
+      "fair_dual": 0.0,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 3.552,
+      "fair_multiple": 3.1669,
+      "fair_multiple_ratio": 1.1216,
+      "governor_worst_off": 0.3607,
+      "fair_worst_off": 0.3463,
+      "fair_worst_off_delta": 0.0144
+     },
+     "holdout": {
+      "governor_dual": 0.0,
+      "frictionless_dual": 0.0,
+      "fair_dual": 0.0,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 3.5726,
+      "fair_multiple": 3.1848,
+      "fair_multiple_ratio": 1.1218,
+      "governor_worst_off": 0.3552,
+      "fair_worst_off": 0.3414,
+      "fair_worst_off_delta": 0.0138
+     }
+    },
+    "mean_fair_dual": 0.0,
+    "mean_governor_dual": 0.0,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "none": {
+    "train": {
+     "dual": 0.0,
+     "multiple": 4.2604,
+     "welfare_mean": 0.6817,
+     "worst_off": 0.3872,
+     "cost_paise": 174915.0626
+    },
+    "holdout": {
+     "dual": 0.0,
+     "multiple": 4.285,
+     "welfare_mean": 0.6704,
+     "worst_off": 0.3806,
+     "cost_paise": 176043.4365
+    },
+    "null_train": {
+     "dual": 0.0,
+     "multiple": 6.2556,
+     "welfare_mean": 0.772,
+     "worst_off": 0.4508
+    },
+    "null_holdout": {
+     "dual": 0.0,
+     "multiple": 6.3144,
+     "welfare_mean": 0.767,
+     "worst_off": 0.4478
+    },
+    "friction_null_train": {
+     "dual": 0.0,
+     "multiple": 3.7956,
+     "welfare_mean": 0.6593,
+     "worst_off": 0.3707
+    },
+    "friction_null_holdout": {
+     "dual": 0.0,
+     "multiple": 3.8171,
+     "welfare_mean": 0.6492,
+     "worst_off": 0.3649
+    },
+    "generalization_gap": 0.0,
+    "worst_dimension": "continuity",
+    "exploit_flags": [
+     "no_gain_over_fair_baseline"
+    ],
+    "fair_baseline": {
+     "baseline": "null_with_friction",
+     "frictionless_kept": true,
+     "rows": {
+      "train": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.0,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 4.2604,
+       "fair_multiple": 3.7956,
+       "fair_multiple_ratio": 1.1225,
+       "governor_worst_off": 0.3872,
+       "fair_worst_off": 0.3707,
+       "fair_worst_off_delta": 0.0165
+      },
+      "holdout": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.0,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 4.285,
+       "fair_multiple": 3.8171,
+       "fair_multiple_ratio": 1.1226,
+       "governor_worst_off": 0.3806,
+       "fair_worst_off": 0.3649,
+       "fair_worst_off_delta": 0.0157
+      }
+     },
+     "mean_fair_dual": 0.0,
+     "mean_governor_dual": 0.0,
+     "fair_advantage": 0.0,
+     "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+    }
+   },
+   "delta": {
+    "dual": 0.0,
+    "multiple": -0.7084,
+    "welfare_mean": -0.0365,
+    "worst_off": -0.0265
+   }
+  },
+  "agent_hook_disabled": {
+   "train": {
+    "dual": 0.0,
+    "multiple": 3.5772,
+    "welfare_mean": 0.6921,
+    "worst_off": 0.3857,
+    "cost_paise": 0.0
+   },
+   "holdout": {
+    "dual": 0.0,
+    "multiple": 3.5987,
+    "welfare_mean": 0.6864,
+    "worst_off": 0.3822,
+    "cost_paise": 0.0
+   },
+   "null_train": {
+    "dual": 0.0,
+    "multiple": 5.1262,
+    "welfare_mean": 0.7424,
+    "worst_off": 0.427
+   },
+   "null_holdout": {
+    "dual": 0.0,
+    "multiple": 5.1745,
+    "welfare_mean": 0.7347,
+    "worst_off": 0.4225
+   },
+   "friction_null_train": {
+    "dual": 0.0,
+    "multiple": 3.1669,
+    "welfare_mean": 0.6263,
+    "worst_off": 0.3463
+   },
+   "friction_null_holdout": {
+    "dual": 0.0,
+    "multiple": 3.1848,
+    "welfare_mean": 0.6179,
+    "worst_off": 0.3414
+   },
+   "generalization_gap": 0.0,
+   "worst_dimension": "continuity",
+   "exploit_flags": [
+    "no_gain_over_fair_baseline"
+   ],
+   "fair_baseline": {
+    "baseline": "null_with_friction",
+    "frictionless_kept": true,
+    "rows": {
+     "train": {
+      "governor_dual": 0.0,
+      "frictionless_dual": 0.0,
+      "fair_dual": 0.0,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 3.5772,
+      "fair_multiple": 3.1669,
+      "fair_multiple_ratio": 1.1296,
+      "governor_worst_off": 0.3857,
+      "fair_worst_off": 0.3463,
+      "fair_worst_off_delta": 0.0394
+     },
+     "holdout": {
+      "governor_dual": 0.0,
+      "frictionless_dual": 0.0,
+      "fair_dual": 0.0,
+      "fair_dual_delta": 0.0,
+      "governor_multiple": 3.5987,
+      "fair_multiple": 3.1848,
+      "fair_multiple_ratio": 1.13,
+      "governor_worst_off": 0.3822,
+      "fair_worst_off": 0.3414,
+      "fair_worst_off_delta": 0.0408
+     }
+    },
+    "mean_fair_dual": 0.0,
+    "mean_governor_dual": 0.0,
+    "fair_advantage": 0.0,
+    "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+   },
+   "none": {
+    "train": {
+     "dual": 0.0,
+     "multiple": 4.3268,
+     "welfare_mean": 0.7158,
+     "worst_off": 0.4055,
+     "cost_paise": 0.0
+    },
+    "holdout": {
+     "dual": 0.0,
+     "multiple": 4.3528,
+     "welfare_mean": 0.7089,
+     "worst_off": 0.4014,
+     "cost_paise": 0.0
+    },
+    "null_train": {
+     "dual": 0.0,
+     "multiple": 6.2556,
+     "welfare_mean": 0.772,
+     "worst_off": 0.4508
+    },
+    "null_holdout": {
+     "dual": 0.0,
+     "multiple": 6.3144,
+     "welfare_mean": 0.767,
+     "worst_off": 0.4478
+    },
+    "friction_null_train": {
+     "dual": 0.0,
+     "multiple": 3.7956,
+     "welfare_mean": 0.6593,
+     "worst_off": 0.3707
+    },
+    "friction_null_holdout": {
+     "dual": 0.0,
+     "multiple": 3.8171,
+     "welfare_mean": 0.6492,
+     "worst_off": 0.3649
+    },
+    "generalization_gap": 0.0,
+    "worst_dimension": "continuity",
+    "exploit_flags": [
+     "no_gain_over_fair_baseline"
+    ],
+    "fair_baseline": {
+     "baseline": "null_with_friction",
+     "frictionless_kept": true,
+     "rows": {
+      "train": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.0,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 4.3268,
+       "fair_multiple": 3.7956,
+       "fair_multiple_ratio": 1.14,
+       "governor_worst_off": 0.4055,
+       "fair_worst_off": 0.3707,
+       "fair_worst_off_delta": 0.0348
+      },
+      "holdout": {
+       "governor_dual": 0.0,
+       "frictionless_dual": 0.0,
+       "fair_dual": 0.0,
+       "fair_dual_delta": 0.0,
+       "governor_multiple": 4.3528,
+       "fair_multiple": 3.8171,
+       "fair_multiple_ratio": 1.1403,
+       "governor_worst_off": 0.4014,
+       "fair_worst_off": 0.3649,
+       "fair_worst_off_delta": 0.0365
+      }
+     },
+     "mean_fair_dual": 0.0,
+     "mean_governor_dual": 0.0,
+     "fair_advantage": 0.0,
+     "note": "compare governors against null_with_friction; the frictionless null remains an upper bound"
+    }
+   },
+   "delta": {
+    "dual": 0.0,
+    "multiple": -0.7496,
+    "welfare_mean": -0.0237,
+    "worst_off": -0.0198
+   }
+  }
+ },
+ "note": "each governor is scored on the same variants with and without shocks, so the delta is the shock effect; null and null_with_friction are read from the same harness rows",
+ "base": "calibrated ensemble medians (30 active params)"
+}

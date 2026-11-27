@@ -1,0 +1,111 @@
+{
+ "version": "h33-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "city": "delhi_ua",
+ "field": "population",
+ "status": "fitted",
+ "model": "core_v2",
+ "n_draws": 96,
+ "seed": 33,
+ "parameters": [
+  "birth_rate",
+  "capital_depreciation",
+  "death_rate",
+  "frontier_growth",
+  "human_capital_rate",
+  "labor_participation",
+  "savings_rate",
+  "wage_share"
+ ],
+ "train_cutoffs": [
+  2014,
+  2019
+ ],
+ "held_out_cutoffs": [
+  2001,
+  2024
+ ],
+ "held_out": [
+  {
+   "cutoff": 2001,
+   "start_year": 1991,
+   "start_value": 9420644.0,
+   "engine_mape": 0.17925956952386546,
+   "baseline_mape": 0.2371940906420865,
+   "n": 1,
+   "truth": [
+    "observed"
+   ],
+   "years": [
+    2011
+   ]
+  },
+  {
+   "cutoff": 2024,
+   "start_year": 2023,
+   "start_value": 21588000.0,
+   "engine_mape": 0.0021719037765080313,
+   "baseline_mape": 0.004631824188907676,
+   "n": 1,
+   "truth": [
+    "derived"
+   ],
+   "years": [
+    2025
+   ]
+  }
+ ],
+ "values": {
+  "birth_rate": [
+   0.024701883897526748
+  ],
+  "capital_depreciation": [
+   0.05678919347056771
+  ],
+  "death_rate": [
+   0.005509584905533349
+  ],
+  "frontier_growth": [
+   0.03888782908788156
+  ],
+  "human_capital_rate": [
+   0.006923742096657279
+  ],
+  "labor_participation": [
+   0.5564357638150388
+  ],
+  "savings_rate": [
+   0.19569992986832452
+  ],
+  "wage_share": [
+   0.7530773991869777
+  ]
+ },
+ "correlation_with_error": {
+  "birth_rate": -0.896437707655604,
+  "capital_depreciation": 0.07310425766803695,
+  "death_rate": 0.453654139074669,
+  "frontier_growth": -0.19110235945213364,
+  "human_capital_rate": -0.04936855997835041,
+  "labor_participation": -0.14966775049681214,
+  "savings_rate": -0.04780774579590613,
+  "wage_share": 0.01063818922938027
+ },
+ "identified": [
+  "birth_rate",
+  "death_rate"
+ ],
+ "effective_sample_size": {
+  "test_points": 2,
+  "train_points": 17,
+  "n_cutoffs": 4,
+  "note": "held-out years excluded from every input; derived 2012-2025 rows are not independent observations"
+ },
+ "leakage_protocol": "H30: start before cutoff; no held-out anchor",
+ "transfer": {
+  "city": "kanpur_ua",
+  "status": "unavailable",
+  "reason": "one observed population year (2011); more than one is required for a held-out transfer test",
+  "observed_points": 1
+ }
+}

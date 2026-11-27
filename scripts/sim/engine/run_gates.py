@@ -120,7 +120,8 @@ def build() -> Dict[str, Any]:
          "metric": r["metric"], "source_ids": r["source_ids"],
          "tolerance": r["tolerance"], "split": r["split"],
          "detail": r["detail"], "units": r.get("units"),
-         "slices": r.get("slices")} for r in report["rows"]]
+         "slices": r.get("slices"), "valid": r.get("valid", True),
+         "control": r.get("control")} for r in report["rows"]]
     return report
 
 

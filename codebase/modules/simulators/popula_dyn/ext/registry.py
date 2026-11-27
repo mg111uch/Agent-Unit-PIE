@@ -16,7 +16,9 @@ REGISTRY_PATH = Path(__file__).with_name("params") / "registry.json"
 STRUCTURAL_KEYS = {"meta", "constraints", "params", "population", "scoring",
                    "sampling", "ranges", "horizon_years", "record_every_years",
                    "ces_weights", "scenarios", "seed", "method", "n",
-                   "mechanisms", "governance"}
+                   "mechanisms", "governance", "demography_mode",
+                   "cohort_initial_shares", "demography_bounds",
+                   "open_city_mode", "open_city", "core", "core_v2"}
 
 
 def load(path: Optional[str | Path] = None) -> Dict[str, Any]:
@@ -48,6 +50,43 @@ def widened_ranges(path: Optional[str | Path] = None) -> Dict[str, list]:
 def unsourced(path: Optional[str | Path] = None) -> list:
     return sorted(n for n, e in parameters(path).items()
                   if e.get("source") == "unsourced")
+
+
+STATUSES = ("active", "frozen")
+
+
+def active_parameters(path: Optional[str | Path] = None) -> list:
+    """Parameters a calibration may move. Unmarked rows count as active."""
+    return sorted(n for n, e in parameters(path).items()
+                  if e.get("status", "active") == "active")
+
+
+def frozen_parameters(path: Optional[str | Path] = None) -> list:
+    return sorted(n for n, e in parameters(path).items()
+                  if e.get("status") == "frozen")
+
+
+def set_status(statuses: Mapping[str, str],
+               path: Optional[str | Path] = None) -> Dict[str, Any]:
+    """Write per-parameter `status`; frozen rows record the value they hold."""
+    target = Path(path or REGISTRY_PATH)
+    doc = load(target)
+    params = doc.get("parameters") or {}
+    bad = {n: s for n, s in statuses.items() if s not in STATUSES}
+    if bad:
+        raise ValueError(f"unknown status(es) {bad}; choose {STATUSES}")
+    unknown = sorted(set(statuses) - set(params))
+    if unknown:
+        raise KeyError(f"parameter(s) missing from registry: {unknown}")
+    for name, status in statuses.items():
+        params[name]["status"] = status
+        if status == "frozen":
+            params[name]["frozen_at"] = params[name].get("default")
+        else:
+            params[name].pop("frozen_at", None)
+    target.write_text(json.dumps(doc, indent=1) + "\n")
+    return {"active": len(active_parameters(target)),
+            "frozen": len(frozen_parameters(target))}
 
 
 def validate_names(names: Iterable[str],
@@ -89,4 +128,6 @@ def report(path: Optional[str | Path] = None) -> Dict[str, Any]:
     return {"total": total, "unsourced": len(missing),
             "sourced": total - len(missing),
             "share_unsourced": round(len(missing) / total, 4) if total else None,
-            "unsourced_names": missing}
+            "unsourced_names": missing,
+            "active": len(active_parameters(path)),
+            "frozen": len(frozen_parameters(path))}

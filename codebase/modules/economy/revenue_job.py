@@ -53,6 +53,10 @@ def main(persist: bool = True, gem_path: str | None = None) -> dict:
         gem = collect("gem", gem_csv.parse(gem_path)["items"])
         bundle["items"] = list(bundle["items"]) + list(gem["items"])
     ranked = rank(bundle["items"], limit=20)
+    actor = agent_identity.load()
+    agent_identity.require(actor, "prospects:import")
+    agent_identity.require(actor, "proposals:draft")
+    fields = agent_identity.actor_fields(actor)
     offers = []
     for r in ranked:
         tpl_name = TEMPLATE_FOR.get(r["problem"])
@@ -66,10 +70,10 @@ def main(persist: bool = True, gem_path: str | None = None) -> dict:
     if persist:
         ledger.ensure_schema()
         for r in ranked:
-            ledger.record_prospect({k: r[k] for k in (
+            ledger.record_prospect({**{k: r[k] for k in (
                 "prospect_id", "company", "problem", "region", "industry",
                 "evidence", "triggers", "estimated_monthly_value",
-                "recommended_pilot", "contactability", "confidence")}, )
+                "recommended_pilot", "contactability", "confidence")}, **fields})
             persisted += 1
     report = {"prospects": len(ranked), "persisted": persisted,
               "gem_import": bool(gem_path),

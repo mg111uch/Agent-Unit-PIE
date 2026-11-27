@@ -23,6 +23,22 @@
   },
   {
    "source_id": "pwt_110",
+   "variable": "depreciation_rate",
+   "years": [
+    1970,
+    1989
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "capital_depreciation",
+   "source_range": [
+    0.03,
+    0.0635
+   ],
+   "quantiles": null
+  },
+  {
+   "source_id": "pwt_110",
    "variable": "csh_i",
    "years": [
     2015,
@@ -58,6 +74,22 @@
     0.1,
     0.9
    ]
+  },
+  {
+   "source_id": "wpp_2024",
+   "variable": "Population Density, as of 1 July (persons per square km)",
+   "years": [
+    1990,
+    2010
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "density_fertility_coef",
+   "source_range": [
+    -0.08,
+    -0.02
+   ],
+   "quantiles": null
   },
   {
    "source_id": "wdi_eg_use_pcap_kg_oe",
@@ -209,6 +241,22 @@
    ]
   },
   {
+   "source_id": "wpp_2024",
+   "variable": "Total Fertility Rate (live births per woman)",
+   "years": [
+    1990,
+    2010
+   ],
+   "countries": "all",
+   "use": "sourcing",
+   "parameter": "transition_income_coef",
+   "source_range": [
+    -0.3,
+    -0.15
+   ],
+   "quantiles": null
+  },
+  {
    "source_id": "wdi_sp_urb_totl_in_zs",
    "variable": "SP.URB.TOTL.IN.ZS",
    "years": [
@@ -245,6 +293,114 @@
     0.1,
     0.9
    ]
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "rgdpna",
+   "years": [
+    1970,
+    1990
+   ],
+   "countries": "all",
+   "use": "calibration",
+   "target": "growth_multiple",
+   "free_because": "G7 uses 1990-2014 and G9 2013-2023"
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "csh_i",
+   "years": [
+    1970,
+    1989
+   ],
+   "countries": "all",
+   "use": "calibration",
+   "target": "investment_share",
+   "free_because": "sourcing uses 2015-2023"
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "rnna",
+   "years": [
+    1970,
+    1989
+   ],
+   "countries": "all",
+   "use": "calibration",
+   "target": "capital_output",
+   "free_because": "G4 uses 2014 and G7 1990-2014"
+  },
+  {
+   "source_id": "wdi_sp_pop_totl",
+   "variable": "population",
+   "years": [
+    1970,
+    1990
+   ],
+   "countries": "all",
+   "use": "calibration",
+   "target": "population_growth",
+   "free_because": "G3 uses 2019"
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "hc",
+   "years": [
+    1970,
+    1989
+   ],
+   "countries": "all",
+   "use": "calibration",
+   "target": "human_capital_growth",
+   "free_because": "G7 uses 1990-2014; no prior uses hc"
+  },
+  {
+   "source_id": "wdi_sp_dyn_cdrt_in",
+   "variable": "death_rate",
+   "years": [
+    1970,
+    1989
+   ],
+   "countries": "all",
+   "use": "calibration",
+   "target": "death_rate",
+   "free_because": "sourcing uses 2020-2024; no gate uses 1970-1989"
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "emp",
+   "years": [
+    1970,
+    1989
+   ],
+   "countries": "all",
+   "use": "calibration",
+   "target": "employment_rate",
+   "free_because": "G7 uses 1990-2014; WDI population 1970-1990 is free"
+  },
+  {
+   "source_id": "derived:pwt_110",
+   "variable": "investment_share*rgdpna/rnna - capital growth",
+   "years": [
+    1970,
+    1989
+   ],
+   "countries": "all",
+   "use": "calibration",
+   "target": "implied_depreciation",
+   "free_because": "derived from the three free PWT slices above"
+  },
+  {
+   "source_id": "pwt_110",
+   "variable": "rtfpna",
+   "years": [
+    1970,
+    1989
+   ],
+   "countries": "all",
+   "use": "calibration",
+   "target": "tfp_growth",
+   "free_because": "G7 uses 1990-2014; no prior uses rtfpna"
   },
   {
    "source_id": "wdi_ny_gdp_mktp_kd",
@@ -395,6 +551,32 @@
   {
    "source_id": "wdi_sp_pop_totl",
    "variable": "population",
+   "years": [
+    2019,
+    2019
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G3",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(ISO3) mod 3 == 0 holds out",
+    "salt": "h21",
+    "test_fold": 0,
+    "year": 2019,
+    "held_out_years": [
+     [
+      2020,
+      2024
+     ]
+    ],
+    "train": 141,
+    "test": 65
+   }
+  },
+  {
+   "source_id": "wpp_2024",
+   "variable": "Population Density, as of 1 July (persons per square km)",
    "years": [
     2019,
     2019
@@ -908,12 +1090,102 @@
     "calibration": "train fold only",
     "scoring": "test fold only"
    }
+  },
+  {
+   "source_id": "wpp_2024",
+   "variable": "Median Age, as of 1 July (years)",
+   "years": [
+    1990,
+    2019
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G11",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(h21:ISO3) mod 3 == 0",
+    "salt": "h21",
+    "train": 166,
+    "test": 71
+   }
+  },
+  {
+   "source_id": "wpp_2024",
+   "variable": "Crude Birth Rate (births per 1,000 population)",
+   "years": [
+    1990,
+    2019
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G11",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(h21:ISO3) mod 3 == 0",
+    "salt": "h21",
+    "train": 166,
+    "test": 71
+   }
+  },
+  {
+   "source_id": "wpp_2024",
+   "variable": "Crude Death Rate (deaths per 1,000 population)",
+   "years": [
+    1990,
+    2019
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G11",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(h21:ISO3) mod 3 == 0",
+    "salt": "h21",
+    "train": 166,
+    "test": 71
+   }
+  },
+  {
+   "source_id": "wpp_2024",
+   "variable": "Life Expectancy at Birth, both sexes (years)",
+   "years": [
+    1990,
+    2019
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G11",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(h21:ISO3) mod 3 == 0",
+    "salt": "h21",
+    "train": 166,
+    "test": 71
+   }
+  },
+  {
+   "source_id": "wpp_2024",
+   "variable": "Net Number of Migrants (thousands)",
+   "years": [
+    1990,
+    2019
+   ],
+   "countries": "split:test",
+   "use": "gate",
+   "gate": "G11",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(h21:ISO3) mod 3 == 0",
+    "salt": "h21",
+    "train": 166,
+    "test": 71
+   }
   }
  ],
  "gates": [
   {
    "name": "G1",
-   "status": "fail",
+   "status": "pass",
    "split": {
     "by": "window end year",
     "train": "<= 2000",
@@ -1022,7 +1294,7 @@
   },
   {
    "name": "G6",
-   "status": "fail",
+   "status": "pass",
    "split": {
     "by": "country",
     "train": "all observed countries",
@@ -1032,7 +1304,7 @@
   },
   {
    "name": "G7",
-   "status": "pass",
+   "status": "fail",
    "split": {
     "by": "country_hash",
     "rule": "sha256(ISO3) mod 3 == 0 holds out",
@@ -1048,7 +1320,7 @@
   },
   {
    "name": "G8",
-   "status": "fail",
+   "status": "pass",
    "split": {
     "by": "country_hash",
     "rule": "sha256(ISO3) mod 3 == 0 holds out",
@@ -1064,7 +1336,7 @@
   },
   {
    "name": "G9",
-   "status": "pass",
+   "status": "unavailable",
    "split": {
     "by": "country_hash",
     "rule": "sha256(ISO3) mod 3 == 0 holds out",
@@ -1090,11 +1362,23 @@
     "calibration": "train fold only",
     "scoring": "test fold only"
    }
+  },
+  {
+   "name": "G11",
+   "status": "fail",
+   "split": {
+    "by": "country_hash",
+    "rule": "sha256(h21:ISO3) mod 3 == 0",
+    "salt": "h21",
+    "train": 166,
+    "test": 71
+   }
   }
  ],
  "undeclared_gates": [],
  "generated_from": [
   "params/registry.json provenance",
+  "ext/calibration/targets.py SLICES",
   "gate rows' slices"
  ],
  "overlaps": [],

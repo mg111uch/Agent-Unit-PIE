@@ -1,0 +1,60 @@
+{
+ "version": "h29-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "criteria": [
+  {
+   "id": "gate_count",
+   "criterion": "at least 6 gates pass or are unavailable with a reason",
+   "pass": false,
+   "observed": {
+    "stamp": "4/11",
+    "passed": [
+     "G1",
+     "G4",
+     "G6",
+     "G8"
+    ],
+    "unavailable_with_reason": [
+     "G9"
+    ],
+    "count": 5,
+    "required": 6
+   },
+   "source": "data/reports/gates.json"
+  },
+  {
+   "id": "g5_vs_trend",
+   "criterion": "G5 matches or beats the H12 trend baseline on engine backcast error",
+   "pass": true,
+   "observed": {
+    "engine_mape_weighted": 0.09071573665018674,
+    "baseline_mape_weighted": 0.12091295741549708,
+    "calibrated_engine_mape": 0.09071573665018674,
+    "n": 2
+   },
+   "source": "G5 model row / H29 calibrated backcast"
+  },
+  {
+   "id": "governor_dual",
+   "criterion": "at least one governor beats null_with_friction on the dual target under shocks",
+   "pass": false,
+   "observed": {
+    "friction_null_holdout_dual": 0.0,
+    "holdout_duals": {
+     "null_with_friction": 0.0,
+     "coordination_0.15": 0.0,
+     "coordination_0.25": 0.0,
+     "coordination_0.40": 0.0
+    },
+    "winners": [],
+    "regime": "recession",
+    "base": "core_v2 posterior median with H25 train-fold recession shocks"
+   },
+   "source": "governor comparison under shocks"
+  }
+ ],
+ "pass_count": 1,
+ "total": 3,
+ "start_allowed": false,
+ "recommendation": "do not start gated modules; fix or document the failed criteria first"
+}

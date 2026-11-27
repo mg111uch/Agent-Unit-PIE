@@ -12,7 +12,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "H03 widened sweep envelope; baseline 0.2 is Leontief-like and sits outside it, kept for continuity",
-   "kind": "model"
+   "kind": "model",
+   "status": "active"
   },
   "capital_reinvest_rate": {
    "unit": "share/yr",
@@ -55,7 +56,9 @@
    },
    "default": 0.229943,
    "legacy_default": 0.45,
-   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs"
+   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs",
+   "status": "frozen",
+   "frozen_at": 0.229943
   },
   "capital_learning_rate": {
    "unit": "elasticity",
@@ -67,7 +70,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "steep learning assumed; no observed city-level learning curve",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "capital_unit_cost": {
    "unit": "index",
@@ -79,7 +84,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "normalization constant; only ratios matter",
-   "kind": "model"
+   "kind": "model",
+   "status": "active"
   },
   "profit_leakage": {
    "unit": "share",
@@ -91,7 +97,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "bounded by accounting identity (0 = no leakage)",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "energy_capex_share": {
    "unit": "share/yr",
@@ -103,7 +111,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "same order as capital reinvestment",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "energy_learning_rate": {
    "unit": "elasticity",
@@ -167,7 +177,9 @@
      2024
     ],
     "note": "H22 technology curve; observed learning rate per doubling from the Wright fit (ext/technology.py)."
-   }
+   },
+   "status": "frozen",
+   "frozen_at": 0.6332375
   },
   "energy_unit_cost": {
    "unit": "index",
@@ -179,7 +191,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "normalization constant",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "materials_recycling": {
    "unit": "share",
@@ -222,7 +236,8 @@
    },
    "default": 0.094,
    "legacy_default": 0.6,
-   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs"
+   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs",
+   "status": "active"
   },
   "materials_extraction": {
    "unit": "index/yr",
@@ -234,7 +249,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "scales with throughput; no physical extraction data",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "wage_share": {
    "unit": "share",
@@ -289,7 +306,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "complement of wage share, not fitted",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "ownership_broadness": {
    "unit": "share",
@@ -301,7 +320,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "how widely profit claims are held",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "savings_rate": {
    "unit": "share",
@@ -344,7 +365,8 @@
    },
    "default": 0.216633,
    "legacy_default": 0.15,
-   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs"
+   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs",
+   "status": "active"
   },
   "subsistence_demand": {
    "unit": "output/person",
@@ -356,7 +378,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "subsistence floor; bounded near zero for a rich city",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "finance_collateral_fraction": {
    "unit": "share",
@@ -368,7 +392,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "credit against capital stock",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "finance_interest_rate": {
    "unit": "rate/yr",
@@ -411,7 +437,8 @@
    },
    "default": 0.089844,
    "legacy_default": 0.1,
-   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs"
+   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs",
+   "status": "active"
   },
   "credit_base": {
    "unit": "index",
@@ -423,7 +450,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "exogenous credit line; zero by default",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "coordination_growth": {
    "unit": "rate/yr",
@@ -435,7 +464,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "institutional capacity growth",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": 0.0
   },
   "coordination_depreciation": {
    "unit": "rate/yr",
@@ -447,7 +478,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "institutional decay",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "coordination_scale_reference": {
    "unit": "people",
@@ -459,7 +492,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "scale at which coordination starts to matter",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "coordination_scale_elast": {
    "unit": "elasticity",
@@ -471,7 +506,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "agglomeration benefit of scale",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "coordination_congestion": {
    "unit": "share",
@@ -483,7 +520,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "density penalty on coordination",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "coordination_congestion_half": {
    "unit": "ratio",
@@ -495,7 +534,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "half-saturation of the congestion form",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "land_density_effect": {
    "unit": "share",
@@ -507,7 +548,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "density penalty on effective land",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "density_reference": {
    "unit": "people/km2",
@@ -519,7 +562,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "reference density; Delhi UA is ~13k",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "full_util_threshold": {
    "unit": "share",
@@ -531,7 +576,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "a constraint counts as binder only when nearly fully used",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "state_cap": {
    "unit": "index",
@@ -540,7 +587,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "numerical guard against overflow, not a physical claim",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "capital_growth_cap": {
    "unit": "multiple/yr",
@@ -552,7 +601,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "numerical guard on annual capital growth",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "energy_growth_cap": {
    "unit": "multiple/yr",
@@ -564,7 +615,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "numerical guard on annual energy growth",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": 0.5
   },
   "initial_demand": {
    "unit": "index",
@@ -576,7 +629,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "transformation start demand; placeholder if not set",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "population": {
    "unit": "people",
@@ -588,7 +643,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "start population; vault value when observed, else model-city placeholder",
-   "kind": "start"
+   "kind": "start",
+   "status": "frozen",
+   "frozen_at": null
   },
   "area_km2": {
    "unit": "km2",
@@ -600,7 +657,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "start area; vault value when observed, else placeholder",
-   "kind": "start"
+   "kind": "start",
+   "status": "frozen",
+   "frozen_at": null
   },
   "birth_rate": {
    "unit": "rate/yr",
@@ -686,7 +745,8 @@
    },
    "default": 0.007539,
    "legacy_default": 0.007,
-   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs"
+   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs",
+   "status": "active"
   },
   "labor_participation": {
    "unit": "share",
@@ -741,7 +801,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "replacement level; textbook ~2.1, not fetched, marked unsourced",
-   "kind": "sustainability"
+   "kind": "sustainability",
+   "status": "frozen",
+   "frozen_at": null
   },
   "dependency_ratio_max": {
    "unit": "ratio",
@@ -753,7 +815,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "upper bound on dependants per worker used by the detector",
-   "kind": "sustainability"
+   "kind": "sustainability",
+   "status": "frozen",
+   "frozen_at": null
   },
   "density_stress_weight": {
    "unit": "share",
@@ -765,7 +829,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "H03/H10 lever range; no source",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "density_form": {
    "unit": "categorical",
@@ -774,7 +840,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "form choice: linear|power_law|saturating|threshold",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "density_half": {
    "unit": "ratio",
@@ -786,7 +854,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "half-saturation of the stress form",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "density_exponent": {
    "unit": "elasticity",
@@ -798,7 +868,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "power-law exponent",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "density_threshold": {
    "unit": "ratio",
@@ -810,7 +882,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "threshold location",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "density_sharpness": {
    "unit": "ratio",
@@ -822,7 +896,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "threshold sharpness",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "role_status_weight": {
    "unit": "share",
@@ -834,7 +910,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "Calhoun-style role scarcity; disputed, tagged",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "role_form": {
    "unit": "categorical",
@@ -843,7 +921,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "form choice",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "role_half": {
    "unit": "ratio",
@@ -855,7 +935,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "half-saturation",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "role_exponent": {
    "unit": "elasticity",
@@ -867,7 +949,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "power-law exponent",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "role_threshold": {
    "unit": "ratio",
@@ -879,7 +963,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "threshold location",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "role_sharpness": {
    "unit": "ratio",
@@ -891,7 +977,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "threshold sharpness",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "employment_target": {
    "unit": "share",
@@ -903,7 +991,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "job target used by the role-scarcity signal",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "demographic_transition_weight": {
    "unit": "share",
@@ -915,7 +1005,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "income/education/autonomy effect on fertility",
-   "kind": "model"
+   "kind": "model",
+   "status": "active"
   },
   "transition_form": {
    "unit": "categorical",
@@ -924,7 +1015,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "form choice",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "transition_half": {
    "unit": "ratio",
@@ -936,7 +1029,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "half-saturation",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "transition_exponent": {
    "unit": "elasticity",
@@ -948,7 +1043,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "power-law exponent",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "transition_threshold": {
    "unit": "ratio",
@@ -960,7 +1057,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "threshold location",
-   "kind": "model"
+   "kind": "model",
+   "status": "active"
   },
   "transition_sharpness": {
    "unit": "ratio",
@@ -972,7 +1070,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "threshold sharpness",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "income_reference": {
    "unit": "million 2017 US$ per person per year",
@@ -1014,7 +1114,9 @@
     },
     "note": "PWT real GDP per capita; the gate-side capital-output comparison uses PWT capital and real GDP only up to 2014, so the years are disjoint",
     "manifest_sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3"
-   }
+   },
+   "status": "frozen",
+   "frozen_at": 0.01599920865294503
   },
   "transition_urbanization": {
    "unit": "share",
@@ -1057,7 +1159,9 @@
    },
    "default": 0.634767,
    "legacy_default": 0.5,
-   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs"
+   "default_rule": "sourced median, H21 task 4; the pack value is kept as `legacy_default` and reproduces pre-H21 runs",
+   "status": "frozen",
+   "frozen_at": 0.634767
   },
   "transition_education": {
    "unit": "share",
@@ -1069,7 +1173,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "education component",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "transition_autonomy": {
    "unit": "share",
@@ -1081,7 +1187,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "autonomy component",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "social_withdrawal_weight": {
    "unit": "share",
@@ -1093,7 +1201,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "tie-loss effect on fertility",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "need_capital": {
    "unit": "output unit",
@@ -1105,7 +1215,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "capital need per output unit; structural coefficient set per pack; range spans agrarian to futuristic",
-   "kind": "structural"
+   "kind": "structural",
+   "status": "frozen",
+   "frozen_at": null
   },
   "need_labor": {
    "unit": "output unit",
@@ -1117,7 +1229,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "labor need per output unit; structural. NOTE: labor supply is in people while other supplies are index units, so a plausible labor need cannot bind (H14 units-gap finding)",
-   "kind": "structural"
+   "kind": "structural",
+   "status": "active"
   },
   "need_energy": {
    "unit": "output unit",
@@ -1129,7 +1242,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "energy need per output unit; structural coefficient set per pack; range spans agrarian to futuristic",
-   "kind": "structural"
+   "kind": "structural",
+   "status": "frozen",
+   "frozen_at": null
   },
   "need_materials": {
    "unit": "output unit",
@@ -1141,7 +1256,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "materials need per output unit; structural coefficient set per pack; range spans agrarian to futuristic",
-   "kind": "structural"
+   "kind": "structural",
+   "status": "frozen",
+   "frozen_at": null
   },
   "materials_service_rate": {
    "unit": "service/yr",
@@ -1153,7 +1270,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "efficiency of converting stock to service",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "energy_service_rate": {
    "unit": "service/yr",
@@ -1165,7 +1284,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "efficiency of converting stock to service",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "horizon_years": {
    "unit": "years",
@@ -1177,7 +1298,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "scenario horizon; 50 is the research question",
-   "kind": "scenario"
+   "kind": "scenario",
+   "status": "frozen",
+   "frozen_at": null
   },
   "record_every_years": {
    "unit": "years",
@@ -1189,7 +1312,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "recording cadence",
-   "kind": "scenario"
+   "kind": "scenario",
+   "status": "frozen",
+   "frozen_at": null
   },
   "capital_service_rate": {
    "unit": "service/yr",
@@ -1201,7 +1326,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "efficiency of converting stock to service",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "weight_capital": {
    "unit": "weight",
@@ -1213,7 +1340,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "CES weight; structural, defaults to 1 and shifts the binder",
-   "kind": "model"
+   "kind": "model",
+   "status": "active"
   },
   "weight_energy": {
    "unit": "weight",
@@ -1225,7 +1353,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "CES weight; structural, defaults to 1 and shifts the binder",
-   "kind": "model"
+   "kind": "model",
+   "status": "active"
   },
   "need_demand": {
    "unit": "output unit",
@@ -1237,7 +1366,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "demand need per output unit; structural coefficient set per pack; range spans agrarian to futuristic",
-   "kind": "structural"
+   "kind": "structural",
+   "status": "active"
   },
   "demand_service_rate": {
    "unit": "service/yr",
@@ -1249,7 +1379,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "efficiency of converting stock to service",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "weight_demand": {
    "unit": "weight",
@@ -1261,7 +1393,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "CES weight; structural, defaults to 1 and shifts the binder",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "labor_service_rate": {
    "unit": "service/yr",
@@ -1273,7 +1407,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "efficiency of converting stock to service",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "weight_labor": {
    "unit": "weight",
@@ -1285,7 +1421,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "CES weight; structural, defaults to 1 and shifts the binder",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "need_land": {
    "unit": "output unit",
@@ -1297,7 +1435,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "land need per output unit; structural coefficient set per pack; range spans agrarian to futuristic",
-   "kind": "structural"
+   "kind": "structural",
+   "status": "frozen",
+   "frozen_at": null
   },
   "land_service_rate": {
    "unit": "service/yr",
@@ -1309,7 +1449,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "efficiency of converting stock to service",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "weight_land": {
    "unit": "weight",
@@ -1321,7 +1463,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "CES weight; structural, defaults to 1 and shifts the binder",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "weight_materials": {
    "unit": "weight",
@@ -1333,7 +1477,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "CES weight; structural, defaults to 1 and shifts the binder",
-   "kind": "model"
+   "kind": "model",
+   "status": "active"
   },
   "need_finance": {
    "unit": "output unit",
@@ -1345,7 +1490,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "finance need per output unit; structural coefficient set per pack; range spans agrarian to futuristic",
-   "kind": "structural"
+   "kind": "structural",
+   "status": "frozen",
+   "frozen_at": null
   },
   "finance_service_rate": {
    "unit": "service/yr",
@@ -1357,7 +1504,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "efficiency of converting stock to service",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "weight_finance": {
    "unit": "weight",
@@ -1369,7 +1518,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "CES weight; structural, defaults to 1 and shifts the binder",
-   "kind": "model"
+   "kind": "model",
+   "status": "active"
   },
   "need_coordination": {
    "unit": "output unit",
@@ -1381,7 +1531,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "coordination need per output unit; structural coefficient set per pack; range spans agrarian to futuristic",
-   "kind": "structural"
+   "kind": "structural",
+   "status": "active"
   },
   "coordination_service_rate": {
    "unit": "service/yr",
@@ -1393,7 +1544,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "efficiency of converting stock to service",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "weight_coordination": {
    "unit": "weight",
@@ -1405,7 +1558,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "CES weight; structural, defaults to 1 and shifts the binder",
-   "kind": "model"
+   "kind": "model",
+   "status": "active"
   },
   "demand_closure": {
    "unit": "categorical",
@@ -1414,7 +1568,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "closure choice: identity (H03) or engel (satiating); no source selects it",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "engel_saturation": {
    "unit": "output/person",
@@ -1426,7 +1582,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "per-capita demand ceiling; arbitrary index, no observed Engel curve",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "engel_income_scale": {
    "unit": "output/person",
@@ -1438,7 +1596,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "income scale at which demand saturates; arbitrary index",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": 0.0005
   },
   "gov_tax_base_fraction": {
    "unit": "[0,1]",
@@ -1450,7 +1610,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "share of output that is taxable (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "active"
   },
   "gov_collection_rate": {
    "unit": "[0,1]",
@@ -1462,7 +1623,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "share of the tax base actually collected (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_borrow_limit": {
    "unit": "[0,1]",
@@ -1474,7 +1637,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "annual borrowing limit as a share of output (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_implementation_gap": {
    "unit": "[0,1]",
@@ -1486,7 +1651,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "share of intended action not executed (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_gap_institutional_weight": {
    "unit": "share",
@@ -1498,7 +1665,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "implementation gap from weak institutions (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_gap_fiscal_weight": {
    "unit": "share",
@@ -1510,7 +1679,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "implementation gap relieved by fiscal capacity (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_information_delay_years": {
    "unit": "years",
@@ -1522,7 +1693,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "delay before a governor observes state (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_observation_noise": {
    "unit": "share",
@@ -1534,7 +1707,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "noise added to observed signals (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": 0.0
   },
   "gov_legitimacy_inequality_weight": {
    "unit": "share",
@@ -1546,7 +1721,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "legitimacy penalty from inequality (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_institutional_growth": {
    "unit": "rate/yr",
@@ -1558,7 +1735,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "institutional capacity growth (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_institutional_decay": {
    "unit": "rate/yr",
@@ -1570,7 +1749,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "institutional capacity decay (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_coordination_floor": {
    "unit": "share",
@@ -1582,7 +1763,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "coordination stock retained at zero capacity (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_optimizer_mismatch": {
    "unit": "share",
@@ -1594,7 +1777,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "optimizer internal-model parameter error (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_approval_budget_share": {
    "unit": "share",
@@ -1606,7 +1791,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "budget share above which human approval is required (H15 governance prior; no fetched indicator)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_coordination_form": {
    "unit": "categorical",
@@ -1615,7 +1802,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "form used to turn institutional capacity into the coordination constraint: linear|power_law|saturating|threshold",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "gov_action_risk_threshold": {
    "unit": "categorical",
@@ -1624,7 +1813,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "risk level that triggers the human-approval stub (low|medium|high)",
-   "kind": "governance"
+   "kind": "governance",
+   "status": "frozen",
+   "frozen_at": null
   },
   "population_clamp": {
    "unit": "mode",
@@ -1633,7 +1824,9 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "on is the legacy H03 numerical floor at 1 person; off is the H17 default for new runs and is reported as a clamp contribution when it acts",
-   "kind": "model"
+   "kind": "model",
+   "status": "frozen",
+   "frozen_at": null
   },
   "implausible_growth_threshold": {
    "unit": "rate/yr",
@@ -1645,7 +1838,8 @@
    "source_range": null,
    "truth": "hypothesis",
    "rationale": "sustained-growth flag threshold; 100x/50y needs ~9.6%/yr and 1000x/50y ~14.8%/yr, so 15%/yr flags a result above the 1000x requirement",
-   "kind": "model"
+   "kind": "model",
+   "status": "active"
   },
   "learning_by_doing_rate": {
    "unit": "share/yr",
@@ -1663,7 +1857,8 @@
    "observed_comparator": {
     "status": "unavailable",
     "reason": "no robots/automation or cumulative-output TFP series is in the vault; the solar learning rate is the only observed technology comparator"
-   }
+   },
+   "status": "active"
   },
   "catch_up_absorption": {
    "unit": "share/yr",
@@ -1677,7 +1872,8 @@
    "default": 0.01,
    "legacy_default": 0.01,
    "default_rule": "H22 prior for the urban baseline; the form is selectable and a strength of 0 disables it. Futuristic adoption interpolates the target; legacy pin mode sets every mechanism off.",
-   "rationale": "per-year absorption of the log gap to the technology frontier"
+   "rationale": "per-year absorption of the log gap to the technology frontier",
+   "status": "active"
   },
   "frontier_growth": {
    "unit": "share/yr",
@@ -1691,7 +1887,8 @@
    "default": 0.015,
    "legacy_default": 0.015,
    "default_rule": "H22 prior for the urban baseline; the form is selectable and a strength of 0 disables it. Futuristic adoption interpolates the target; legacy pin mode sets every mechanism off.",
-   "rationale": "annual growth of the declared technology frontier"
+   "rationale": "annual growth of the declared technology frontier",
+   "status": "active"
   },
   "frontier_gap": {
    "unit": "ratio",
@@ -1705,7 +1902,8 @@
    "default": 3.0,
    "legacy_default": 3.0,
    "default_rule": "H22 prior for the urban baseline; the form is selectable and a strength of 0 disables it. Futuristic adoption interpolates the target; legacy pin mode sets every mechanism off.",
-   "rationale": "initial frontier-to-current TFP ratio for the catch-up form"
+   "rationale": "initial frontier-to-current TFP ratio for the catch-up form",
+   "status": "active"
   },
   "human_capital_rate": {
    "unit": "share/yr",
@@ -1733,7 +1931,9 @@
    "default": 2.5,
    "legacy_default": 2.5,
    "default_rule": "H22 prior for the urban baseline; the form is selectable and a strength of 0 disables it. Futuristic adoption interpolates the target; legacy pin mode sets every mechanism off.",
-   "rationale": "ceiling of the human-capital index (1 = no schooling effect)"
+   "rationale": "ceiling of the human-capital index (1 = no schooling effect)",
+   "status": "frozen",
+   "frozen_at": 2.5
   },
   "agglomeration_exponent": {
    "unit": "ratio",
@@ -1747,7 +1947,9 @@
    "default": 0.0,
    "legacy_default": 0.0,
    "default_rule": "H22 prior for the urban baseline; the form is selectable and a strength of 0 disables it. Futuristic adoption interpolates the target; legacy pin mode sets every mechanism off.",
-   "rationale": "output spillover elasticity to population; 0 in the urban baseline, positive in futuristic"
+   "rationale": "output spillover elasticity to population; 0 in the urban baseline, positive in futuristic",
+   "status": "frozen",
+   "frozen_at": 0.0
   },
   "automation_rate": {
    "unit": "share/yr",
@@ -1765,7 +1967,9 @@
    "observed_comparator": {
     "status": "unavailable",
     "reason": "no robots/automation or cumulative-output TFP series is in the vault; the solar learning rate is the only observed technology comparator"
-   }
+   },
+   "status": "frozen",
+   "frozen_at": 0.0
   },
   "automation_substitution": {
    "unit": "ratio",
@@ -1783,7 +1987,9 @@
    "observed_comparator": {
     "status": "unavailable",
     "reason": "no robots/automation or cumulative-output TFP series is in the vault; the solar learning rate is the only observed technology comparator"
-   }
+   },
+   "status": "frozen",
+   "frozen_at": 0.3
   },
   "energy_intensity_decline": {
    "unit": "share/yr",
@@ -1826,7 +2032,9 @@
     "manifest_sha256": "7454f2104d21ecca21de184f50ae83313dbd021d28684719de006fcb7808fc96",
     "raw_path": "raw/wdi_eg_use_pcap_kg_oe/2026-11-16/wdi_eg_use_pcap_kg_oe.zip",
     "license": "World Bank Open Data, CC BY 4.0"
-   }
+   },
+   "status": "frozen",
+   "frozen_at": 0.014631
   },
   "energy_capacity_margin": {
    "unit": "share",
@@ -1840,7 +2048,8 @@
    "default": 0.1,
    "legacy_default": 0.1,
    "default_rule": "H23 prior; the demand-driven resource rules are the default and the pre-H23 flows are the legacy mode. Values are replaced by the H23 sourcing script where an observed trend exists.",
-   "rationale": "spare energy capacity built on top of unmet demand"
+   "rationale": "spare energy capacity built on top of unmet demand",
+   "status": "active"
   },
   "energy_renewable_rate": {
    "unit": "share/yr",
@@ -1854,7 +2063,9 @@
    "default": 0.03,
    "legacy_default": 0.03,
    "default_rule": "H23 prior; the demand-driven resource rules are the default and the pre-H23 flows are the legacy mode. Values are replaced by the H23 sourcing script where an observed trend exists.",
-   "rationale": "per-year approach of the renewable share of energy capacity to its ceiling"
+   "rationale": "per-year approach of the renewable share of energy capacity to its ceiling",
+   "status": "frozen",
+   "frozen_at": 0.03
   },
   "energy_renewable_max": {
    "unit": "share",
@@ -1868,7 +2079,9 @@
    "default": 0.8,
    "legacy_default": 0.8,
    "default_rule": "H23 prior; the demand-driven resource rules are the default and the pre-H23 flows are the legacy mode. Values are replaced by the H23 sourcing script where an observed trend exists.",
-   "rationale": "ceiling of the renewable share of energy capacity"
+   "rationale": "ceiling of the renewable share of energy capacity",
+   "status": "frozen",
+   "frozen_at": 0.8
   },
   "energy_renewable_premium": {
    "unit": "ratio",
@@ -1882,7 +2095,9 @@
    "default": 1.5,
    "legacy_default": 1.5,
    "default_rule": "H23 prior; the demand-driven resource rules are the default and the pre-H23 flows are the legacy mode. Values are replaced by the H23 sourcing script where an observed trend exists.",
-   "rationale": "renewable unit cost relative to fossil at the start of the run"
+   "rationale": "renewable unit cost relative to fossil at the start of the run",
+   "status": "frozen",
+   "frozen_at": 1.5
   },
   "energy_renewable_learning": {
    "unit": "elasticity",
@@ -1896,7 +2111,9 @@
    "default": 0.2,
    "legacy_default": 0.2,
    "default_rule": "H23 prior; the demand-driven resource rules are the default and the pre-H23 flows are the legacy mode. Values are replaced by the H23 sourcing script where an observed trend exists.",
-   "rationale": "cost decline of renewable capacity per unit of cumulative output (learning curve)"
+   "rationale": "cost decline of renewable capacity per unit of cumulative output (learning curve)",
+   "status": "frozen",
+   "frozen_at": 0.2
   },
   "materials_intensity_decline": {
    "unit": "share/yr",
@@ -1939,7 +2156,9 @@
     "manifest_sha256": "5877529bb71c6823f1878b838e36c9cc414b343e13aa1265c42f8bbae3e4c143",
     "raw_path": "raw/eurostat_mfa/2026-11-19/eurostat_mfa.json",
     "license": "Eurostat, CC BY 4.0"
-   }
+   },
+   "status": "frozen",
+   "frozen_at": 0.015751
   },
   "materials_reserve": {
    "unit": "stock",
@@ -1953,7 +2172,8 @@
    "default": 1000000000.0,
    "legacy_default": 1000000000.0,
    "default_rule": "H23 prior; the demand-driven resource rules are the default and the pre-H23 flows are the legacy mode. Values are replaced by the H23 sourcing script where an observed trend exists.",
-   "rationale": "cumulative extraction the cost curve treats as the reserve base; the default does not bind inside 50 years, so scarcity is a scenario lever"
+   "rationale": "cumulative extraction the cost curve treats as the reserve base; the default does not bind inside 50 years, so scarcity is a scenario lever",
+   "status": "active"
   },
   "materials_scarcity_exponent": {
    "unit": "elasticity",
@@ -1967,7 +2187,9 @@
    "default": 1.0,
    "legacy_default": 1.0,
    "default_rule": "H23 prior; the demand-driven resource rules are the default and the pre-H23 flows are the legacy mode. Values are replaced by the H23 sourcing script where an observed trend exists.",
-   "rationale": "extraction cost rise as cumulative extraction approaches the reserve"
+   "rationale": "extraction cost rise as cumulative extraction approaches the reserve",
+   "status": "frozen",
+   "frozen_at": 1.0
   },
   "materials_extraction_budget": {
    "unit": "share",
@@ -1981,7 +2203,8 @@
    "default": 1.0,
    "legacy_default": 1.0,
    "default_rule": "H23 prior; the demand-driven resource rules are the default and the pre-H23 flows are the legacy mode. Values are replaced by the H23 sourcing script where an observed trend exists.",
-   "rationale": "share of primary material demand that the extraction budget can cover at the base cost; scarcity scales it down as the reserve is drawn"
+   "rationale": "share of primary material demand that the extraction budget can cover at the base cost; scarcity scales it down as the reserve is drawn",
+   "status": "active"
   },
   "energy_build_rate": {
    "unit": "share/yr",
@@ -1995,7 +2218,203 @@
    "default": 0.15,
    "legacy_default": 0.15,
    "default_rule": "H23 prior; maximum share of the energy stock that can be built in one year",
-   "rationale": "physical build-rate cap: capacity follows demand but cannot jump in a single year"
+   "rationale": "physical build-rate cap: capacity follows demand but cannot jump in a single year",
+   "status": "frozen",
+   "frozen_at": 0.15
+  },
+  "transition_income_coef": {
+   "unit": "log TFR per log income",
+   "range": [
+    -1.0,
+    0.0
+   ],
+   "source": "wpp_2024",
+   "source_range": [
+    -0.3,
+    -0.15
+   ],
+   "truth": "derived",
+   "kind": "demography",
+   "rationale": "H28 demographic-transition coefficient on log GDP per capita (fitted value about -0.22); fitted at runtime on the train country fold (1990-2010) and reported as derived. Not an engine default: the engine keeps its H03 mechanism switches.",
+   "provenance": {
+    "source_id": "wpp_2024",
+    "variable": "Total Fertility Rate (live births per woman)",
+    "window": [
+     1990,
+     2010
+    ],
+    "geography": "country",
+    "transform": "log regression with urban-share control",
+    "retrieval_date": "2026-11-24",
+    "manifest_sha256": "98e34d9b65b53858cd08a57a566e45050b08093ad85ba5714fe6fbd78055ae6d"
+   },
+   "status": "frozen",
+   "frozen_at": null
+  },
+  "density_fertility_coef": {
+   "unit": "log TFR per log persons per km2",
+   "range": [
+    -1.0,
+    0.0
+   ],
+   "source": "wpp_2024",
+   "source_range": [
+    -0.08,
+    -0.02
+   ],
+   "truth": "derived",
+   "kind": "demography",
+   "rationale": "H28 density-stress coefficient from a country panel controlling for income and urbanisation (fitted value about -0.048); fitted at runtime on the train fold (1990-2010) and reported as derived. Not an engine default.",
+   "provenance": {
+    "source_id": "wpp_2024",
+    "variable": "Population Density, as of 1 July (persons per square km)",
+    "window": [
+     1990,
+     2010
+    ],
+    "geography": "country",
+    "transform": "partial log regression",
+    "retrieval_date": "2026-11-24",
+    "manifest_sha256": "98e34d9b65b53858cd08a57a566e45050b08093ad85ba5714fe6fbd78055ae6d"
+   },
+   "status": "frozen",
+   "frozen_at": null
+  },
+  "capital_depreciation": {
+   "unit": "rate/yr",
+   "range": [
+    0.03,
+    0.0635
+   ],
+   "source": "pwt_110",
+   "source_range": [
+    0.03,
+    0.0635
+   ],
+   "truth": "derived",
+   "kind": "model",
+   "status": "active",
+   "default": 0.0394,
+   "default_rule": "H31 core_v2: median of PWT depreciation_rate 1970-1989",
+   "rationale": "capital depreciation from the PWT depreciation_rate series, 1970-1989 (calibration window, disjoint from G4/G7)",
+   "provenance": {
+    "source_id": "pwt_110",
+    "retrieval_date": "2026-11-16",
+    "variable": "depreciation_rate",
+    "transform": "identity",
+    "window": [
+     1970,
+     1989
+    ],
+    "geography": "country",
+    "observed": {
+     "n": 3060,
+     "p10": 0.03,
+     "median": 0.0394,
+     "p90": 0.0635
+    },
+    "manifest_sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3"
+   },
+   "legacy_default": 0.0394
+  }
+ },
+ "h32_extensions": {
+  "version": "h32-v1",
+  "status": {
+   "energy": "rejected",
+   "materials": "rejected",
+   "learning": "rejected",
+   "satiation": "rejected",
+   "shocks": "rejected",
+   "governance": "rejected"
+  },
+  "scenario": {
+   "ext/packs.py futuristic (H04)": "scenario"
+  },
+  "parameters": {
+   "engel_saturation": {
+    "status": "scenario",
+    "source": "unsourced",
+    "observed_comparator": null,
+    "note": "no fetched comparator; no fit claim"
+   },
+   "engel_income_scale": {
+    "status": "scenario",
+    "source": "unsourced",
+    "observed_comparator": null,
+    "note": "no fetched comparator; no fit claim"
+   },
+   "governance_coordination_weight": {
+    "status": "scenario",
+    "source": "unsourced",
+    "observed_comparator": null,
+    "note": "no fetched comparator; no fit claim"
+   },
+   "adoption": {
+    "status": "scenario",
+    "source": "unsourced",
+    "observed_comparator": null,
+    "note": "no fetched comparator; no fit claim"
+   },
+   "adoption_output_gain": {
+    "status": "scenario",
+    "source": "unsourced",
+    "observed_comparator": null,
+    "note": "no fetched comparator; no fit claim"
+   }
+  },
+  "unsourced_ledger": {
+   "energy": {
+    "source": "ext/resources/energy.py (H23)",
+    "params": [
+     "energy_build_rate",
+     "energy_intensity_decline"
+    ]
+   },
+   "materials": {
+    "source": "ext/resources/materials.py (H23)",
+    "params": [
+     "materials_reserve",
+     "materials_scarcity_exponent",
+     "materials_recycling"
+    ]
+   },
+   "learning": {
+    "source": "ext/productivity.py learning_by_doing (H22)",
+    "params": [
+     "learning_by_doing_rate"
+    ]
+   },
+   "satiation": {
+    "source": "ext/demand.py engel (H14)",
+    "params": [
+     "engel_saturation",
+     "engel_income_scale",
+     "subsistence_demand"
+    ]
+   },
+   "shocks": {
+    "source": "ext/shocks/library.py + schedule.py (H25)",
+    "params": [
+     "shock_transmission_productivity"
+    ]
+   },
+   "governance": {
+    "source": "ext/governance/state.py (H15)",
+    "params": [
+     "governance_coordination_weight"
+    ]
+   },
+   "adoption": {
+    "source": "ext/packs.py futuristic (H04)",
+    "params": [
+     "adoption",
+     "adoption_output_gain"
+    ],
+    "observed_comparator": [
+     "no observed futuristic adoption series; no fit claim is made"
+    ]
+   }
   }
  }
 }

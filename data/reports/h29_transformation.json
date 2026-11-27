@@ -1,0 +1,139 @@
+{
+ "label": "MECHANISTIC_SCENARIO",
+ "horizon_years": 50,
+ "gate_stamp": "4/11",
+ "supersedes": [
+  "h18",
+  "h22",
+  "h23",
+  "h25",
+  "h26",
+  "h27 city rows"
+ ],
+ "cities": {
+  "delhi_ua": {
+   "final_multiple": 0.42234014445525003,
+   "population_ratio": 9.621857346493908,
+   "dual_pass_100x": false,
+   "dual_pass_1000x": false,
+   "world_share": {
+    "start_output": 89902.99629803233,
+    "final_multiple": 0.42234014445525003,
+    "world_output_2023": 161701949.61645508,
+    "world_cagr": 0.0,
+    "share_start": 0.0005559796682184445,
+    "share_end": 0.00023481253338955983,
+    "truth": "derived"
+   },
+   "shocks": {
+    "mode": "none",
+    "seed": 0,
+    "regime": "recession",
+    "horizon": 50,
+    "events": 0,
+    "scenarios_shocked": 0,
+    "share_scenarios_shocked": 0.0,
+    "by_target": {},
+    "by_class": {},
+    "mean_events_per_scenario": 0.0,
+    "transmission": {
+     "capital": 1.0,
+     "productivity": 0.5,
+     "demand": 1.0,
+     "population": 0.1,
+     "supply": 0.5
+    },
+    "transmission_note": "target shares of the observed output-loss depth are hypotheses; frequency and depth are observed",
+    "last_hit": [
+     -1
+    ],
+    "first_hit": [
+     -1
+    ]
+   },
+   "open_city": {
+    "mode": "open",
+    "enabled": true,
+    "city": "delhi_ua",
+    "migration_rate": [
+     0.027139367170626386
+    ],
+    "capital_inflow_share": [
+     0.05
+    ],
+    "trade_share": [
+     0.0
+    ],
+    "context": {
+     "city": "delhi_ua",
+     "migration_observations": 17,
+     "national_source": "pwt_110"
+    },
+    "truth": "MECHANISTIC_SCENARIO"
+   },
+   "identity": null
+  },
+  "kanpur_ua": {
+   "final_multiple": 0.42235599099375504,
+   "population_ratio": 2.585779917286904,
+   "dual_pass_100x": false,
+   "dual_pass_1000x": false,
+   "world_share": {
+    "start_output": 15639.87752139576,
+    "final_multiple": 0.42235599099375504,
+    "world_output_2023": 161701949.61645508,
+    "world_cagr": 0.0,
+    "share_start": 9.672040169269683e-05,
+    "share_end": 4.085044110623303e-05,
+    "truth": "derived"
+   },
+   "shocks": {
+    "mode": "none",
+    "seed": 0,
+    "regime": "recession",
+    "horizon": 50,
+    "events": 0,
+    "scenarios_shocked": 0,
+    "share_scenarios_shocked": 0.0,
+    "by_target": {},
+    "by_class": {},
+    "mean_events_per_scenario": 0.0,
+    "transmission": {
+     "capital": 1.0,
+     "productivity": 0.5,
+     "demand": 1.0,
+     "population": 0.1,
+     "supply": 0.5
+    },
+    "transmission_note": "target shares of the observed output-loss depth are hypotheses; frequency and depth are observed",
+    "last_hit": [
+     -1
+    ],
+    "first_hit": [
+     -1
+    ]
+   },
+   "open_city": {
+    "mode": "open",
+    "enabled": true,
+    "city": "kanpur_ua",
+    "migration_rate": [
+     0.0
+    ],
+    "capital_inflow_share": [
+     0.05
+    ],
+    "trade_share": [
+     0.0
+    ],
+    "context": {
+     "city": "kanpur_ua",
+     "migration_observations": 0,
+     "national_source": "pwt_110"
+    },
+    "truth": "MECHANISTIC_SCENARIO"
+   },
+   "identity": null
+  }
+ }
+}

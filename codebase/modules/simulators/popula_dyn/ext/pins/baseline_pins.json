@@ -1,0 +1,99 @@
+{
+  "version": "h26-v1",
+  "note": "One row per baseline. `pinned` rows are recomputed by tests/test_baseline_stability.py; a move needs a new value here plus a `## <id>` entry in engine_changes.md. `historical` rows are kept for the record and are not recomputed.",
+  "gates": {
+    "version": "h25-v1",
+    "stamp": "3/11",
+    "passed": [
+      "G4",
+      "G7",
+      "G9"
+    ],
+    "failed": [
+      "G1",
+      "G2",
+      "G3",
+      "G5",
+      "G6",
+      "G8",
+      "G10",
+      "G11"
+    ]
+  },
+  "pins": [
+    {
+      "id": "legacy_h21",
+      "status": "pinned",
+      "pack": "urban",
+      "defaults": "legacy",
+      "horizon": 50,
+      "value": 2.5516,
+      "tolerance": 0.0005,
+      "since": "H21",
+      "stamp": "n/a",
+      "note": "pre-H21 pack values, index units, no TFP mechanisms, legacy resource flows; the reproducibility anchor"
+    },
+    {
+      "id": "sourced_h22",
+      "status": "historical",
+      "pack": "urban",
+      "defaults": "sourced",
+      "horizon": 50,
+      "value": 1.73,
+      "tolerance": null,
+      "since": "H22",
+      "stamp": "1/8",
+      "note": "sourced medians with the H22 demand rule; superseded at H23 and not reproducible by the current code"
+    },
+    {
+      "id": "sourced_h23",
+      "status": "historical",
+      "pack": "urban",
+      "defaults": "sourced",
+      "horizon": 50,
+      "value": 5.6468,
+      "tolerance": null,
+      "since": "H23",
+      "stamp": "3/9",
+      "note": "after the energy/materials demand rules; superseded when the sourced defaults moved at H24/H25"
+    },
+    {
+      "id": "sourced_h25",
+      "status": "pinned",
+      "pack": "urban",
+      "defaults": "sourced",
+      "horizon": 50,
+      "value": 33.752,
+      "tolerance": 0.005,
+      "since": "H25",
+      "stamp": "3/11",
+      "note": "current sourced baseline; every headline carries this id, the 3/11 stamp and this value; H30's G11 accuracy redesign removed its pass without moving the multiple"
+    },
+    {
+      "id": "core_v2_h31",
+      "status": "pinned",
+      "core": "core_v2",
+      "region": "IND",
+      "start_year": 1970,
+      "pack": "urban",
+      "defaults": "sourced",
+      "horizon": 50,
+      "value": 7.265,
+      "tolerance": 0.0005,
+      "since": "2026-11-25",
+      "stamp": "4/11",
+      "core_v2_params": {
+        "birth_rate": 0.027689690246730878,
+        "capital_depreciation": 0.05782117466903503,
+        "catch_up_absorption": 0.0122793076820048,
+        "death_rate": 0.009042313633998416,
+        "frontier_growth": 0.0066169827422759685,
+        "human_capital_rate": 0.008016145073099834,
+        "labor_participation": 0.5174895412926704,
+        "savings_rate": 0.1505951893211474,
+        "wage_share": 0.7671885231265705
+      },
+      "note": "H31 core_v2 posterior-median 50-year multiple; MECHANISTIC_SCENARIO, not a forecast"
+    }
+  ]
+}

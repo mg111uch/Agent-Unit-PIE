@@ -1,0 +1,59 @@
+{
+ "version": "h29-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "criteria": [
+  {
+   "id": "gate_count",
+   "criterion": "at least 6 gates pass or are unavailable with a reason",
+   "pass": false,
+   "observed": {
+    "stamp": "4/11",
+    "passed": [
+     "G4",
+     "G7",
+     "G9",
+     "G11"
+    ],
+    "unavailable_with_reason": [],
+    "count": 4,
+    "required": 6
+   },
+   "source": "data/reports/gates.json"
+  },
+  {
+   "id": "g5_vs_trend",
+   "criterion": "G5 matches or beats the H12 trend baseline on engine backcast error",
+   "pass": true,
+   "observed": {
+    "engine_mape_weighted": 0.00178356272538617,
+    "baseline_mape_weighted": 0.12091295741549708,
+    "calibrated_engine_mape": 0.00178356272538617,
+    "n": 2
+   },
+   "source": "G5 model row / H29 calibrated backcast"
+  },
+  {
+   "id": "governor_dual",
+   "criterion": "at least one governor beats null_with_friction on the dual target under shocks",
+   "pass": false,
+   "observed": {
+    "friction_null_holdout_dual": 0.0,
+    "holdout_duals": {
+     "rule_planner": 0.0,
+     "rule_market": 0.0,
+     "rule_mixed": 0.0,
+     "optimizer": 0.0,
+     "agent_hook_disabled": 0.0
+    },
+    "winners": [],
+    "regime": "recession",
+    "base": "calibrated ensemble medians (30 active params)"
+   },
+   "source": "governor comparison under shocks"
+  }
+ ],
+ "pass_count": 1,
+ "total": 3,
+ "start_allowed": false,
+ "recommendation": "do not start gated modules; fix or document the failed criteria first"
+}

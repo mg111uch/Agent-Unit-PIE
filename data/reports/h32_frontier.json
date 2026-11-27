@@ -1,0 +1,152 @@
+{
+ "version": "h31-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "region": "IND",
+ "start_year": 1970,
+ "horizon_years": 50,
+ "method": "bisection on one knob at a time, all other parameters at posterior draws; target reached when the median draw clears the multiple",
+ "gate_stamp": {
+  "gates_passed_valid": "4/11",
+  "gates_passed": "4/11",
+  "version": "h32-v1"
+ },
+ "observed_source": "PWT/WDI free panel 1970-1989; descriptive, not a gate or a tuning target",
+ "rows": [
+  {
+   "target_multiple": 100.0,
+   "target_years": 50,
+   "required": {
+    "frontier_growth": 0.0517888218164444,
+    "savings_rate": 1.0,
+    "human_capital_rate": 0.06711426973342897
+   },
+   "required_at_posterior_median": {
+    "frontier_growth": 0.052096858620643616,
+    "savings_rate": 1.0,
+    "human_capital_rate": 0.07087279260158538
+   },
+   "posterior_intervals": {
+    "frontier_growth": {
+     "p10": 0.0020455798063136283,
+     "p50": 0.0076014857099255175,
+     "p90": 0.02060021457415821,
+     "posterior_range": [
+      0.0,
+      0.027422339678313538
+     ]
+    },
+    "savings_rate": {
+     "p10": 0.12871993855791974,
+     "p50": 0.1494558971343392,
+     "p90": 0.22055169110086148,
+     "posterior_range": [
+      0.12183397113027587,
+      0.22984458554754883
+     ]
+    },
+    "human_capital_rate": {
+     "p10": 0.00447421031129369,
+     "p50": 0.008296094203979814,
+     "p90": 0.011385044748161408,
+     "posterior_range": [
+      0.004173606150079079,
+      0.015156907548153953
+     ]
+    }
+   },
+   "observed_p90": {
+    "frontier_growth": 0.015279427920635857,
+    "savings_rate": 0.37899432480335266,
+    "human_capital_rate": 0.017658564881463824
+   },
+   "ratio_to_observed_p90": {
+    "frontier_growth": 3.389,
+    "savings_rate": 2.639,
+    "human_capital_rate": 3.801
+   },
+   "ratio_at_posterior_median": {
+    "frontier_growth": 3.41,
+    "savings_rate": 2.639,
+    "human_capital_rate": 4.014
+   },
+   "world_share": {
+    "required_share_of_1970_world_gdp": 3.4132,
+    "plausible": false,
+    "note": "one region's target GDP as a share of the world GDP observed in the start year; no world projection is used"
+   },
+   "draws": 16
+  },
+  {
+   "target_multiple": 1000.0,
+   "target_years": 50,
+   "required": {
+    "frontier_growth": 0.08556154370307922,
+    "savings_rate": 1.0,
+    "human_capital_rate": 0.11960964798927307
+   },
+   "required_at_posterior_median": {
+    "frontier_growth": 0.0861775390803814,
+    "savings_rate": 1.0,
+    "human_capital_rate": 0.12423834204673767
+   },
+   "posterior_intervals": {
+    "frontier_growth": {
+     "p10": 0.0020455798063136283,
+     "p50": 0.0076014857099255175,
+     "p90": 0.02060021457415821,
+     "posterior_range": [
+      0.0,
+      0.027422339678313538
+     ]
+    },
+    "savings_rate": {
+     "p10": 0.12871993855791974,
+     "p50": 0.1494558971343392,
+     "p90": 0.22055169110086148,
+     "posterior_range": [
+      0.12183397113027587,
+      0.22984458554754883
+     ]
+    },
+    "human_capital_rate": {
+     "p10": 0.00447421031129369,
+     "p50": 0.008296094203979814,
+     "p90": 0.011385044748161408,
+     "posterior_range": [
+      0.004173606150079079,
+      0.015156907548153953
+     ]
+    }
+   },
+   "observed_p90": {
+    "frontier_growth": 0.015279427920635857,
+    "savings_rate": 0.37899432480335266,
+    "human_capital_rate": 0.017658564881463824
+   },
+   "ratio_to_observed_p90": {
+    "frontier_growth": 5.6,
+    "savings_rate": 2.639,
+    "human_capital_rate": 6.773
+   },
+   "ratio_at_posterior_median": {
+    "frontier_growth": 5.64,
+    "savings_rate": 2.639,
+    "human_capital_rate": 7.036
+   },
+   "world_share": {
+    "required_share_of_1970_world_gdp": 34.132,
+    "plausible": false,
+    "note": "one region's target GDP as a share of the world GDP observed in the start year; no world projection is used"
+   },
+   "draws": 16
+  }
+ ],
+ "caveats": [
+  "binder analysis is not applicable: core_v2 has no constraints; no resource or land bottleneck can bind",
+  "no shocks, technology curves, cities or governance are active in the baseline frontier; H32 rejected adapters remain behind flags",
+  "the futuristic adoption layer is a separate scenario and is not part of the frontier",
+  "required values are scenario thresholds, not sourced targets",
+  "human capital and TFP are modelled as exponential trends; no observed age/sex or education table is used to project them",
+  "no clamp is applied; extreme draws may be physically implausible"
+ ]
+}

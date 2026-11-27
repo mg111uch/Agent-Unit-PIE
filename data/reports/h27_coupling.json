@@ -1,0 +1,796 @@
+{
+ "version": "h27-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "anchor_year": 2011,
+ "horizon_years": 50,
+ "regions": [
+  {
+   "name": "focal",
+   "countries": 1
+  },
+  {
+   "name": "rest_of_world",
+   "countries": 216
+  }
+ ],
+ "world_energy_start": {
+  "year": 2011,
+  "use_kgoe": 12411526323848.12,
+  "supply_kgoe": 12485106310308.8,
+  "spare_kgoe": 73579986460.68164,
+  "spare_share": 0.005893420899422181
+ },
+ "scenarios": {
+  "rest_of_world_static": {
+   "row_growth_before": 0.0,
+   "row_growth_after": 0.0,
+   "supply_growth": 0.0,
+   "lag_years": 0,
+   "label": "rest of world and supply frozen"
+  },
+  "observed_growth": {
+   "row_growth_before": 0.016856533924068273,
+   "row_growth_after": 0.016856533924068273,
+   "supply_growth": 0.016838149597167895,
+   "lag_years": 0,
+   "label": "rest of world and supply at the observed rate"
+  },
+  "all_adopt_futuristic": {
+   "row_growth_before": 0.016856533924068273,
+   "row_growth_after": 0.7981705229818884,
+   "supply_growth": 0.016838149597167895,
+   "lag_years": 10,
+   "label": "rest of world adopts the focal pack after a lag; supply cannot outgrow the observed rate"
+  }
+ },
+ "observed_growth": {
+  "energy_use": 0.016856533924068273,
+  "energy_production": 0.016838149597167895
+ },
+ "run_energy_elasticity": 0.7981705229818884,
+ "conservation": [
+  {
+   "check_name": "trade",
+   "lhs": 21441132137167.52,
+   "rhs": 20992742222145.133,
+   "residual": 448389915022.3867,
+   "residual_share": 0.02091260443496438,
+   "status": "residual",
+   "note": "world exports equal imports when definitions match"
+  },
+  {
+   "check_name": "capital",
+   "lhs": 208713152626.80826,
+   "rhs": 0.0,
+   "residual": 208713152626.80826,
+   "residual_share": 0.0028247280175283302,
+   "status": "closed",
+   "note": "net capital flows sum to zero at world level"
+  },
+  {
+   "check_name": "energy",
+   "lhs": 12485106310308.8,
+   "rhs": 12411526323848.12,
+   "residual": 73579986460.68164,
+   "residual_share": 0.005928359215522222,
+   "status": "closed",
+   "note": "derived energy production must cover energy use"
+  },
+  {
+   "check_name": "materials",
+   "lhs": null,
+   "rhs": null,
+   "residual": null,
+   "residual_share": null,
+   "status": "missing",
+   "note": "no material supply series; UNEP/OECD and MRIO blocked"
+  },
+  {
+   "check_name": "energy_pool",
+   "lhs": 12411526323848.12,
+   "rhs": 12485106310308.8,
+   "residual": 73579986460.68164,
+   "residual_share": 0.005893420899422181,
+   "status": "closed",
+   "note": "world energy use against production at the anchor year; a small spare means any growth makes the world pool bind"
+  }
+ ],
+ "materials_world": {
+  "version": "h27-v1",
+  "source": "unep_mfa",
+  "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/unep_mfa/2026-11-24/global-material-flows-database.csv",
+  "status": "ok",
+  "years": [
+   1970,
+   2019
+  ],
+  "countries": 227,
+  "unit": "tonnes",
+  "dmc_tonnes": 287229520176.0,
+  "de_tonnes": 288566223276.0,
+  "balance_year": 2019,
+  "balance": {
+   "year": 2019,
+   "extraction_tonnes": 288566223276.0,
+   "use_tonnes": 287229520176.0,
+   "residual_tonnes": 1336703100.0,
+   "residual_share": 0.004632223012190538
+  },
+  "by_category": {
+   "Biomass": {
+    "extraction_tonnes": 77259150105.0,
+    "use_tonnes": 77254190745.0
+   },
+   "Metal ores": {
+    "extraction_tonnes": 29129758092.0,
+    "use_tonnes": 29205742764.0
+   },
+   "Non-metallic minerals": {
+    "extraction_tonnes": 134530624272.0,
+    "use_tonnes": 134274120585.0
+   },
+   "Fossil fuels": {
+    "extraction_tonnes": 47646690807.0,
+    "use_tonnes": 46495466082.0
+   }
+  },
+  "growth": 0.023416608105894854,
+  "dmc_growth": 0.02378273187192459,
+  "note": "world extraction vs use; the residual is net trade and stock change, reported rather than forced to zero",
+  "series": [
+   {
+    "year": 1970,
+    "extraction_tonnes": 92827131993.0,
+    "use_tonnes": 90791851128.0,
+    "residual_tonnes": 2035280865.0,
+    "residual_share": 0.021925495502257662
+   },
+   {
+    "year": 1971,
+    "extraction_tonnes": 95860377876.0,
+    "use_tonnes": 93739407606.0,
+    "residual_tonnes": 2120970270.0,
+    "residual_share": 0.022125619750253612
+   },
+   {
+    "year": 1972,
+    "extraction_tonnes": 98106791313.0,
+    "use_tonnes": 95819592270.0,
+    "residual_tonnes": 2287199043.0,
+    "residual_share": 0.02331336100579335
+   },
+   {
+    "year": 1973,
+    "extraction_tonnes": 103611103902.0,
+    "use_tonnes": 101944093704.0,
+    "residual_tonnes": 1667010198.0,
+    "residual_share": 0.01608910758808952
+   },
+   {
+    "year": 1974,
+    "extraction_tonnes": 103837954944.0,
+    "use_tonnes": 102115385409.0,
+    "residual_tonnes": 1722569535.0,
+    "residual_share": 0.016589016375842387
+   },
+   {
+    "year": 1975,
+    "extraction_tonnes": 103142851464.0,
+    "use_tonnes": 101732650077.0,
+    "residual_tonnes": 1410201387.0,
+    "residual_share": 0.013672313369116068
+   },
+   {
+    "year": 1976,
+    "extraction_tonnes": 107180682063.0,
+    "use_tonnes": 105533874075.0,
+    "residual_tonnes": 1646807988.0,
+    "residual_share": 0.01536478361867504
+   },
+   {
+    "year": 1977,
+    "extraction_tonnes": 109844734275.0,
+    "use_tonnes": 108273469281.0,
+    "residual_tonnes": 1571264994.0,
+    "residual_share": 0.014304417998465772
+   },
+   {
+    "year": 1978,
+    "extraction_tonnes": 114155577153.0,
+    "use_tonnes": 112804177539.0,
+    "residual_tonnes": 1351399614.0,
+    "residual_share": 0.011838226810318266
+   },
+   {
+    "year": 1979,
+    "extraction_tonnes": 116009289111.0,
+    "use_tonnes": 114230215836.0,
+    "residual_tonnes": 1779073275.0,
+    "residual_share": 0.015335610524237825
+   },
+   {
+    "year": 1980,
+    "extraction_tonnes": 115362101619.0,
+    "use_tonnes": 113899915758.0,
+    "residual_tonnes": 1462185861.0,
+    "residual_share": 0.012674750550480434
+   },
+   {
+    "year": 1981,
+    "extraction_tonnes": 115255668801.0,
+    "use_tonnes": 113981587035.0,
+    "residual_tonnes": 1274081766.0,
+    "residual_share": 0.011054395668813694
+   },
+   {
+    "year": 1982,
+    "extraction_tonnes": 115794467187.0,
+    "use_tonnes": 114839589786.0,
+    "residual_tonnes": 954877401.0,
+    "residual_share": 0.008246312835119656
+   },
+   {
+    "year": 1983,
+    "extraction_tonnes": 117775643757.0,
+    "use_tonnes": 116894022210.0,
+    "residual_tonnes": 881621547.0,
+    "residual_share": 0.007485601597041585
+   },
+   {
+    "year": 1984,
+    "extraction_tonnes": 122579171547.0,
+    "use_tonnes": 121787801895.0,
+    "residual_tonnes": 791369652.0,
+    "residual_share": 0.006455987930189009
+   },
+   {
+    "year": 1985,
+    "extraction_tonnes": 126092375703.0,
+    "use_tonnes": 125310895209.0,
+    "residual_tonnes": 781480494.0,
+    "residual_share": 0.006197682370904897
+   },
+   {
+    "year": 1986,
+    "extraction_tonnes": 129868401312.0,
+    "use_tonnes": 129124429227.0,
+    "residual_tonnes": 743972085.0,
+    "residual_share": 0.00572866130239532
+   },
+   {
+    "year": 1987,
+    "extraction_tonnes": 134047141056.0,
+    "use_tonnes": 133605231705.0,
+    "residual_tonnes": 441909351.0,
+    "residual_share": 0.003296671212222172
+   },
+   {
+    "year": 1988,
+    "extraction_tonnes": 138237150804.0,
+    "use_tonnes": 137654749095.0,
+    "residual_tonnes": 582401709.0,
+    "residual_share": 0.004213062158853087
+   },
+   {
+    "year": 1989,
+    "extraction_tonnes": 140885621724.0,
+    "use_tonnes": 140475934434.0,
+    "residual_tonnes": 409687290.0,
+    "residual_share": 0.0029079425209379574
+   },
+   {
+    "year": 1990,
+    "extraction_tonnes": 142314379959.0,
+    "use_tonnes": 141745950993.0,
+    "residual_tonnes": 568428966.0,
+    "residual_share": 0.003994178003401774
+   },
+   {
+    "year": 1991,
+    "extraction_tonnes": 140935849068.0,
+    "use_tonnes": 140714791365.0,
+    "residual_tonnes": 221057703.0,
+    "residual_share": 0.0015684987493376655
+   },
+   {
+    "year": 1992,
+    "extraction_tonnes": 145417307586.0,
+    "use_tonnes": 145132328517.0,
+    "residual_tonnes": 284979069.0,
+    "residual_share": 0.001959732811250566
+   },
+   {
+    "year": 1993,
+    "extraction_tonnes": 147725241546.0,
+    "use_tonnes": 147566581116.0,
+    "residual_tonnes": 158660430.0,
+    "residual_share": 0.001074023831943405
+   },
+   {
+    "year": 1994,
+    "extraction_tonnes": 152065704663.0,
+    "use_tonnes": 151879850931.0,
+    "residual_tonnes": 185853732.0,
+    "residual_share": 0.0012221936064537315
+   },
+   {
+    "year": 1995,
+    "extraction_tonnes": 156349271931.0,
+    "use_tonnes": 155946145206.0,
+    "residual_tonnes": 403126725.0,
+    "residual_share": 0.002578372895640395
+   },
+   {
+    "year": 1996,
+    "extraction_tonnes": 159962932833.0,
+    "use_tonnes": 159783142173.0,
+    "residual_tonnes": 179790660.0,
+    "residual_share": 0.0011239520107305108
+   },
+   {
+    "year": 1997,
+    "extraction_tonnes": 163133109846.0,
+    "use_tonnes": 162757277883.0,
+    "residual_tonnes": 375831963.0,
+    "residual_share": 0.002303836194594652
+   },
+   {
+    "year": 1998,
+    "extraction_tonnes": 166703902071.0,
+    "use_tonnes": 166135549128.0,
+    "residual_tonnes": 568352943.0,
+    "residual_share": 0.0034093559655126475
+   },
+   {
+    "year": 1999,
+    "extraction_tonnes": 169832999436.0,
+    "use_tonnes": 169677317982.0,
+    "residual_tonnes": 155681454.0,
+    "residual_share": 0.0009166737590280098
+   },
+   {
+    "year": 2000,
+    "extraction_tonnes": 173526126546.0,
+    "use_tonnes": 173647595562.0,
+    "residual_tonnes": -121469016.0,
+    "residual_share": -0.000700004191978548
+   },
+   {
+    "year": 2001,
+    "extraction_tonnes": 176338428540.0,
+    "use_tonnes": 176000823543.0,
+    "residual_tonnes": 337604997.0,
+    "residual_share": 0.0019145287830634084
+   },
+   {
+    "year": 2002,
+    "extraction_tonnes": 180030516528.0,
+    "use_tonnes": 179785973460.0,
+    "residual_tonnes": 244543068.0,
+    "residual_share": 0.0013583423117156164
+   },
+   {
+    "year": 2003,
+    "extraction_tonnes": 187300031649.0,
+    "use_tonnes": 186953074170.0,
+    "residual_tonnes": 346957479.0,
+    "residual_share": 0.0018524154851729969
+   },
+   {
+    "year": 2004,
+    "extraction_tonnes": 197371641324.0,
+    "use_tonnes": 197049093957.0,
+    "residual_tonnes": 322547367.0,
+    "residual_share": 0.0016342133289073424
+   },
+   {
+    "year": 2005,
+    "extraction_tonnes": 204919532334.0,
+    "use_tonnes": 204073851768.0,
+    "residual_tonnes": 845680566.0,
+    "residual_share": 0.004126890962358915
+   },
+   {
+    "year": 2006,
+    "extraction_tonnes": 214271566677.0,
+    "use_tonnes": 213876218757.0,
+    "residual_tonnes": 395347920.0,
+    "residual_share": 0.0018450787761120002
+   },
+   {
+    "year": 2007,
+    "extraction_tonnes": 222765202089.0,
+    "use_tonnes": 222550007769.0,
+    "residual_tonnes": 215194320.0,
+    "residual_share": 0.0009660140721351297
+   },
+   {
+    "year": 2008,
+    "extraction_tonnes": 226115407671.0,
+    "use_tonnes": 225817671936.0,
+    "residual_tonnes": 297735735.0,
+    "residual_share": 0.0013167423576601566
+   },
+   {
+    "year": 2009,
+    "extraction_tonnes": 227236904172.0,
+    "use_tonnes": 227129708250.0,
+    "residual_tonnes": 107195922.0,
+    "residual_share": 0.0004717364126685221
+   },
+   {
+    "year": 2010,
+    "extraction_tonnes": 239786188839.0,
+    "use_tonnes": 239122284282.0,
+    "residual_tonnes": 663904557.0,
+    "residual_share": 0.0027687355982198227
+   },
+   {
+    "year": 2011,
+    "extraction_tonnes": 254990262648.0,
+    "use_tonnes": 254608299945.0,
+    "residual_tonnes": 381962703.0,
+    "residual_share": 0.0014979501532075303
+   },
+   {
+    "year": 2012,
+    "extraction_tonnes": 263227702437.0,
+    "use_tonnes": 262820669322.0,
+    "residual_tonnes": 407033115.0,
+    "residual_share": 0.0015463156469916683
+   },
+   {
+    "year": 2013,
+    "extraction_tonnes": 272657064141.0,
+    "use_tonnes": 271621352901.0,
+    "residual_tonnes": 1035711240.0,
+    "residual_share": 0.0037985857555643578
+   },
+   {
+    "year": 2014,
+    "extraction_tonnes": 277024718499.0,
+    "use_tonnes": 276224871291.0,
+    "residual_tonnes": 799847208.0,
+    "residual_share": 0.0028872773965218823
+   },
+   {
+    "year": 2015,
+    "extraction_tonnes": 276574616643.0,
+    "use_tonnes": 275794051575.0,
+    "residual_tonnes": 780565068.0,
+    "residual_share": 0.0028222585191451112
+   },
+   {
+    "year": 2016,
+    "extraction_tonnes": 277381570323.0,
+    "use_tonnes": 276210645891.0,
+    "residual_tonnes": 1170924432.0,
+    "residual_share": 0.004221349063084848
+   },
+   {
+    "year": 2017,
+    "extraction_tonnes": 280795674534.0,
+    "use_tonnes": 279644686206.0,
+    "residual_tonnes": 1150988328.0,
+    "residual_share": 0.004099024423756333
+   },
+   {
+    "year": 2018,
+    "extraction_tonnes": 281953802682.0,
+    "use_tonnes": 281256413625.0,
+    "residual_tonnes": 697389057.0,
+    "residual_share": 0.002473416036124706
+   },
+   {
+    "year": 2019,
+    "extraction_tonnes": 288566223276.0,
+    "use_tonnes": 287229520176.0,
+    "residual_tonnes": 1336703100.0,
+    "residual_share": 0.004632223012190538
+   }
+  ]
+ },
+ "cities": {
+  "delhi_ua": {
+   "city": "delhi_ua",
+   "year": 2011,
+   "horizon_years": 50,
+   "city_energy_start_kgoe": 9180929401.070955,
+   "energy_output_elasticity": 0.7981705229818884,
+   "world_energy_start": {
+    "year": 2011,
+    "use_kgoe": 12411526323848.12,
+    "supply_kgoe": 12485106310308.8,
+    "spare_kgoe": 73579986460.68164,
+    "spare_share": 0.005893420899422181
+   },
+   "targets": {
+    "100x": {
+     "status": "ok",
+     "city_energy_start_kgoe": 9180929401.070955,
+     "energy_output_elasticity": 0.7981705229818884,
+     "scenarios": {
+      "rest_of_world_static": {
+       "status": "ok",
+       "label": "rest of world and supply frozen",
+       "city_energy_kgoe": 362432966510.98285,
+       "rest_of_world_energy_kgoe": 12402345394447.049,
+       "world_supply_kgoe": 12485106310308.8,
+       "shortfall_kgoe": 279672050649.23047,
+       "city_share_of_supply": 0.02902922550300804,
+       "binding_level": "world"
+      },
+      "observed_growth": {
+       "status": "ok",
+       "label": "rest of world and supply at the observed rate",
+       "city_energy_kgoe": 362432966510.98285,
+       "rest_of_world_energy_kgoe": 28608033189723.145,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": 197553497782.59375,
+       "city_share_of_supply": 0.01259632525956751,
+       "binding_level": "world"
+      },
+      "all_adopt_futuristic": {
+       "status": "ok",
+       "label": "rest of world adopts the focal pack after a lag; supply cannot outgrow the observed rate",
+       "city_energy_kgoe": 362432966510.98285,
+       "rest_of_world_energy_kgoe": 2.2873657896734823e+23,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": 2.2873657893893773e+23,
+       "city_share_of_supply": 0.01259632525956751,
+       "binding_level": "world"
+      }
+     }
+    },
+    "1000x": {
+     "status": "ok",
+     "city_energy_start_kgoe": 9180929401.070955,
+     "energy_output_elasticity": 0.7981705229818884,
+     "scenarios": {
+      "rest_of_world_static": {
+       "status": "ok",
+       "label": "rest of world and supply frozen",
+       "city_energy_kgoe": 2277184487843.067,
+       "rest_of_world_energy_kgoe": 12402345394447.049,
+       "world_supply_kgoe": 12485106310308.8,
+       "shortfall_kgoe": 2194423571981.3145,
+       "city_share_of_supply": 0.18239207830876245,
+       "binding_level": "world"
+      },
+      "observed_growth": {
+       "status": "ok",
+       "label": "rest of world and supply at the observed rate",
+       "city_energy_kgoe": 2277184487843.067,
+       "rest_of_world_energy_kgoe": 28608033189723.145,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": 2112305019114.6758,
+       "city_share_of_supply": 0.07914334272912701,
+       "binding_level": "world"
+      },
+      "all_adopt_futuristic": {
+       "status": "ok",
+       "label": "rest of world adopts the focal pack after a lag; supply cannot outgrow the observed rate",
+       "city_energy_kgoe": 2277184487843.067,
+       "rest_of_world_energy_kgoe": 2.2873657896734823e+23,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": 2.2873657894085248e+23,
+       "city_share_of_supply": 0.07914334272912701,
+       "binding_level": "world"
+      }
+     }
+    }
+   },
+   "materials": {
+    "status": "missing",
+    "reason": "the city has no observed material series; the world balance is reported but never split across a city",
+    "world": {
+     "extraction_tonnes": 288566223276.0,
+     "use_tonnes": 287229520176.0,
+     "spare_tonnes": 1336703100.0,
+     "growth": 0.023416608105894854
+    }
+   }
+  },
+  "kanpur_ua": {
+   "city": "kanpur_ua",
+   "year": 2011,
+   "horizon_years": 50,
+   "city_energy_start_kgoe": 1597150454.1331255,
+   "energy_output_elasticity": 0.7981705229818884,
+   "world_energy_start": {
+    "year": 2011,
+    "use_kgoe": 12411526323848.12,
+    "supply_kgoe": 12485106310308.8,
+    "spare_kgoe": 73579986460.68164,
+    "spare_share": 0.005893420899422181
+   },
+   "targets": {
+    "100x": {
+     "status": "ok",
+     "city_energy_start_kgoe": 1597150454.1331255,
+     "energy_output_elasticity": 0.7981705229818884,
+     "scenarios": {
+      "rest_of_world_static": {
+       "status": "ok",
+       "label": "rest of world and supply frozen",
+       "city_energy_kgoe": 63050259049.84174,
+       "rest_of_world_energy_kgoe": 12409929173393.986,
+       "world_supply_kgoe": 12485106310308.8,
+       "shortfall_kgoe": -12126877864.972656,
+       "city_share_of_supply": 0.005050037819684556,
+       "binding_level": "city"
+      },
+      "observed_growth": {
+       "status": "ok",
+       "label": "rest of world and supply at the observed rate",
+       "city_energy_kgoe": 63050259049.84174,
+       "rest_of_world_energy_kgoe": 28625526413215.746,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": -84335986185.94922,
+       "city_share_of_supply": 0.002191306100924817,
+       "binding_level": "city"
+      },
+      "all_adopt_futuristic": {
+       "status": "ok",
+       "label": "rest of world adopts the focal pack after a lag; supply cannot outgrow the observed rate",
+       "city_energy_kgoe": 63050259049.84174,
+       "rest_of_world_energy_kgoe": 2.2887644667759148e+23,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": 2.288764466488816e+23,
+       "city_share_of_supply": 0.002191306100924817,
+       "binding_level": "world"
+      }
+     }
+    },
+    "1000x": {
+     "status": "ok",
+     "city_energy_start_kgoe": 1597150454.1331255,
+     "energy_output_elasticity": 0.7981705229818884,
+     "scenarios": {
+      "rest_of_world_static": {
+       "status": "ok",
+       "label": "rest of world and supply frozen",
+       "city_energy_kgoe": 396147936665.2363,
+       "rest_of_world_energy_kgoe": 12409929173393.986,
+       "world_supply_kgoe": 12485106310308.8,
+       "shortfall_kgoe": 320970799750.4219,
+       "city_share_of_supply": 0.03172964064696364,
+       "binding_level": "world"
+      },
+      "observed_growth": {
+       "status": "ok",
+       "label": "rest of world and supply at the observed rate",
+       "city_energy_kgoe": 396147936665.2363,
+       "rest_of_world_energy_kgoe": 28625526413215.746,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": 248761691429.44922,
+       "city_share_of_supply": 0.01376808602478675,
+       "binding_level": "world"
+      },
+      "all_adopt_futuristic": {
+       "status": "ok",
+       "label": "rest of world adopts the focal pack after a lag; supply cannot outgrow the observed rate",
+       "city_energy_kgoe": 396147936665.2363,
+       "rest_of_world_energy_kgoe": 2.2887644667759148e+23,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": 2.288764466492147e+23,
+       "city_share_of_supply": 0.01376808602478675,
+       "binding_level": "world"
+      }
+     }
+    }
+   },
+   "materials": {
+    "status": "missing",
+    "reason": "the city has no observed material series; the world balance is reported but never split across a city",
+    "world": {
+     "extraction_tonnes": 288566223276.0,
+     "use_tonnes": 287229520176.0,
+     "spare_tonnes": 1336703100.0,
+     "growth": 0.023416608105894854
+    }
+   }
+  },
+  "model_city": {
+   "city": "model_city",
+   "year": 2011,
+   "horizon_years": 50,
+   "city_energy_start_kgoe": 546876439.5270959,
+   "energy_output_elasticity": 0.7981705229818884,
+   "world_energy_start": {
+    "year": 2011,
+    "use_kgoe": 12411526323848.12,
+    "supply_kgoe": 12485106310308.8,
+    "spare_kgoe": 73579986460.68164,
+    "spare_share": 0.005893420899422181
+   },
+   "targets": {
+    "100x": {
+     "status": "ok",
+     "city_energy_start_kgoe": 546876439.5270959,
+     "energy_output_elasticity": 0.7981705229818884,
+     "scenarios": {
+      "rest_of_world_static": {
+       "status": "ok",
+       "label": "rest of world and supply frozen",
+       "city_energy_kgoe": 21588887315.66205,
+       "rest_of_world_energy_kgoe": 12410979447408.592,
+       "world_supply_kgoe": 12485106310308.8,
+       "shortfall_kgoe": -52537975584.546875,
+       "city_share_of_supply": 0.0017291712844957007,
+       "binding_level": "city"
+      },
+      "observed_growth": {
+       "status": "ok",
+       "label": "rest of world and supply at the observed rate",
+       "city_energy_kgoe": 21588887315.66205,
+       "rest_of_world_energy_kgoe": 28627949041590.664,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": -123374729545.21094,
+       "city_share_of_supply": 0.0007503198432474542,
+       "binding_level": "city"
+      },
+      "all_adopt_futuristic": {
+       "status": "ok",
+       "label": "rest of world adopts the focal pack after a lag; supply cannot outgrow the observed rate",
+       "city_energy_kgoe": 21588887315.66205,
+       "rest_of_world_energy_kgoe": 2.2889581689164686e+23,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": 2.288958168628955e+23,
+       "city_share_of_supply": 0.0007503198432474542,
+       "binding_level": "world"
+      }
+     }
+    },
+    "1000x": {
+     "status": "ok",
+     "city_energy_start_kgoe": 546876439.5270959,
+     "energy_output_elasticity": 0.7981705229818884,
+     "scenarios": {
+      "rest_of_world_static": {
+       "status": "ok",
+       "label": "rest of world and supply frozen",
+       "city_energy_kgoe": 135644060688.74477,
+       "rest_of_world_energy_kgoe": 12410979447408.592,
+       "world_supply_kgoe": 12485106310308.8,
+       "shortfall_kgoe": 61517197788.53516,
+       "city_share_of_supply": 0.010864469818470437,
+       "binding_level": "world"
+      },
+      "observed_growth": {
+       "status": "ok",
+       "label": "rest of world and supply at the observed rate",
+       "city_energy_kgoe": 135644060688.74477,
+       "rest_of_world_energy_kgoe": 28627949041590.664,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": -9319556172.125,
+       "city_share_of_supply": 0.0047142971689695,
+       "binding_level": "city"
+      },
+      "all_adopt_futuristic": {
+       "status": "ok",
+       "label": "rest of world adopts the focal pack after a lag; supply cannot outgrow the observed rate",
+       "city_energy_kgoe": 135644060688.74477,
+       "rest_of_world_energy_kgoe": 2.2889581689164686e+23,
+       "world_supply_kgoe": 28772912658451.535,
+       "shortfall_kgoe": 2.288958168630096e+23,
+       "city_share_of_supply": 0.0047142971689695,
+       "binding_level": "world"
+      }
+     }
+    }
+   },
+   "materials": {
+    "status": "missing",
+    "reason": "the city has no observed material series; the world balance is reported but never split across a city",
+    "world": {
+     "extraction_tonnes": 288566223276.0,
+     "use_tonnes": 287229520176.0,
+     "spare_tonnes": 1336703100.0,
+     "growth": 0.023416608105894854
+    }
+   }
+  }
+ },
+ "note": "closed-Earth scenario arithmetic on the H19 nodes; demand growth is a scenario and materials stay missing for a city"
+}

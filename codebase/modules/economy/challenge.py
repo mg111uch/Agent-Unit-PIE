@@ -1,7 +1,11 @@
 """Phase 2 debate hook: opportunity -> argu_god-ready claim + attacks.
 
-Read-only against argu_god: imports nothing from it, returns plain dicts
-shaped like argu_god nodes ({name, side, premise, confidence}).
+DBT-08 decision: keep independent. This module imports nothing from argu_god
+and returns plain dicts shaped like argu_god nodes ({name, side, premise,
+confidence}). It deliberately does not persist to a topic graph or run the
+contradiction gate: challenge rounds need no beliefs, stances or DB writes,
+and coupling would make the opportunity engine depend on kernel state.
+Callers that want a debate can feed these dicts to `topic_ops batch` explicitly.
 """
 from __future__ import annotations
 from typing import Any, Dict, List, Optional

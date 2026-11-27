@@ -2,51 +2,52 @@ import json
 import os
 from datetime import datetime
 
-DATA_ROOT = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)),
-    "..", "..", "..", "..", "data",
-)
+from .debate_user import DATA_ROOT, belief_path, state_path, user_id
 
-STATE_PATH = os.path.join(
-    DATA_ROOT,
-    "mindmaps",
-    "local_user",
-    "interaction_log.json"
-)
+# Back-compat aliases for callers that import the constants. I/O below uses
+# the per-user helpers so PIE_DEBATE_USER is honoured (DBT-07).
+STATE_PATH = str(state_path("local_user"))
+BELIEF_PATH = str(belief_path("local_user"))
+
+
+def live_paths():
+    """Resolve the live debate paths (DBT-02) for docs/tests to assert."""
+    return {
+        "belief_state": str(belief_path()),
+        "interaction_log": str(state_path()),
+        "topics_dir": os.path.join(str(DATA_ROOT), "topics"),
+        "kernel_db": os.path.join(str(DATA_ROOT), "kernel.db"),
+        "user": user_id(),
+    }
+
 
 def load_state():
-    if not os.path.exists(STATE_PATH):
-        return {
-            "current_topic": "",
-            "seen_arguments": [],
-            "responses": []
-        }
-
-    with open(STATE_PATH, "r") as f:
+    path = state_path()
+    if not os.path.exists(path):
+        return {"current_topic": "", "seen_arguments": [], "responses": []}
+    with open(path, "r") as f:
         return json.load(f)
+
 
 def save_state(state):
-    os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
-    with open(STATE_PATH, "w") as f:
+    path = state_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
         json.dump(state, f, indent=2)
 
-BELIEF_PATH = os.path.join(
-    DATA_ROOT,
-    "mindmaps",
-    "local_user",
-    "belief_state.json"
-)
 
 def load_beliefs():
-    if not os.path.exists(BELIEF_PATH):
+    path = belief_path()
+    if not os.path.exists(path):
         return {"arguments": {}}
-
-    with open(BELIEF_PATH, "r") as f:
+    with open(path, "r") as f:
         return json.load(f)
 
+
 def save_beliefs(data):
-    os.makedirs(os.path.dirname(BELIEF_PATH), exist_ok=True)
-    with open(BELIEF_PATH, "w") as f:
+    path = belief_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
         json.dump(data, f, indent=2)
 
 def add_response(state, argument_name, choice, custom_text):

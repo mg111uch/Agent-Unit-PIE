@@ -176,10 +176,14 @@ AgentComponents.FileTree = {
     }
 
     async function newFile() {
-      const path = window.prompt('New file path (relative to workspace):')
-      if (!path || !path.trim()) return
+      const base = selectedDir.value || ''
+      const name = window.prompt(base ? `New file inside ${base}:` : 'New file in workspace root:')
+      if (!name || !name.trim()) return
+      const clean = name.trim().replace(/^\/+|\/+$/g, '')
+      if (!clean) return
+      const path = base ? base + '/' + clean : clean
       try {
-        const data = await postJson('/api/files/write', { path: path.trim(), content: '' })
+        const data = await postJson('/api/files/write', { path, content: '' })
         error.value = null
         const pid = activePid.value
         if (pid) {
@@ -333,32 +337,15 @@ AgentComponents.FileTree = {
       }
     }
 
-    async function reveal(row) {
-      filter.value = ''
-      const pid = row.pid
-      if (!(await ensureActive(pid))) return
-      const parts = row.path.split('/')
-      if (row.type !== 'dir') parts.pop()
-      let prefix = ''
-      const rootKey = keyOf(pid, '')
-      if (!children[rootKey]) children[rootKey] = await loadDir(pid, '')
-      expanded[rootKey] = true
-      for (const part of parts) {
-        prefix = prefix ? prefix + '/' + part : part
-        const k = keyOf(pid, prefix)
-        expanded[k] = true
-        if (!children[k]) children[k] = await loadDir(pid, prefix)
-      }
-      await Vue.nextTick()
-      const el = Array.from(listRef.value?.querySelectorAll('[data-key]') || [])
-        .find(n => n.dataset.key === keyOf(pid, row.path))
-      if (el) el.scrollIntoView({ block: 'nearest' })
-    }
-
-    function menuReveal() {
+    async function menuReveal() {
       const row = menu.row
       closeMenu()
-      if (row) reveal(row)
+      if (!row || !(await ensureActive(row.pid))) return
+      const path = row.type === 'dir' ? row.path : parentOf(row.path)
+      try {
+        await postJson('/api/files/open-location', { path })
+        error.value = null
+      } catch (e) { error.value = String(e.message || e) }
     }
 
     function dismiss(e) {

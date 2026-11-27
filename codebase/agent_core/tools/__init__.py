@@ -80,7 +80,7 @@ from agent_core.tools.chain.chain_admin import chain_admin
 from agent_core.tools.chain.workflow_status import workflow_status_tool
 from agent_core.tools.registry import (
     ToolRegistry, CAT_FILE, CAT_KERNEL, CAT_SIM, CAT_META, CAT_SEARCH, CAT_GIT, CAT_OBSERVER, CAT_CODE_RAG, CAT_DEBATE,
-    CAT_CHAIN, CAT_DEVELOP, str_p, int_p, float_p, bool_p, arr_p, obj_p, derive_schema,
+    CAT_CHAIN, CAT_DEVELOP, CAT_ECONOMIC, str_p, int_p, float_p, bool_p, arr_p, obj_p, derive_schema,
 )
 from agent_core.tools.observer_ops import tool_stats, file_stats, user_reading_budget
 from agent_core.config import SUBAGENT_TASK_ENABLED
@@ -542,7 +542,7 @@ def _register_debate_tools():
                         "items": {"type": "object", "properties": {
                             "source": {"type": "string", "description": "Source argument name"},
                             "target": {"type": "string", "description": "Target argument name"},
-                            "relation": {"type": "string", "description": "Edge relation (e.g. refutes, supports)"}},
+                            "relation": {"type": "string", "description": "Edge relation (contradicts|requires|supports|supersedes; legacy refutes is normalized)"}},
                             "additionalProperties": False}}}, False),
     ])
 
@@ -567,6 +567,55 @@ def _register_sim_tools():
         ("simulation_get_signals", simulation_get_signals, CAT_SIM,
          "Get signals emitted during a simulation run",
          {"run_id": str_p("The run ID to retrieve signals from", req=True)}),
+    ])
+
+
+def _register_economic_tools():
+    """One compressed `economic_*` surface (INT-05); ≤15 tools, no money/status writes."""
+    from agent_core.tools import economic_ops as eo
+    _register([
+        ("economic_discover", eo.economic_discover, CAT_ECONOMIC,
+         "Collect and rank prospects from public evidence (no outreach).",
+         {"source": str_p("Source id, e.g. manual|gem"),
+          "items": arr_p("object", "Raw prospect rows to normalize and rank")}),
+        ("economic_score", eo.economic_score, CAT_ECONOMIC,
+         "Score an opportunity with the deterministic engine plus a challenge pack.",
+         {"opportunity": obj_p("Opportunity object", additionalProperties=True, req=True),
+          "unit": obj_p("Capability unit", additionalProperties=True)}),
+        ("economic_challenge", eo.economic_challenge, CAT_ECONOMIC,
+         "Generate pro claim, counters and questions for an opportunity (no writes).",
+         {"opportunity": obj_p("Opportunity object", additionalProperties=True, req=True)}),
+        ("economic_qc", eo.economic_qc, CAT_ECONOMIC,
+         "Evaluate a delivery batch against QC policy; unknown accuracy fails closed.",
+         {"accuracy": {"t": "number", "desc": "Measured accuracy"},
+          "gold": obj_p("Gold record results", additionalProperties=True)}),
+        ("economic_capacity", eo.economic_capacity, CAT_ECONOMIC,
+         "Compute agent-days, QC load and cost per verified record.",
+         {"records": int_p("Number of records", req=True),
+          "agents": int_p("Available agents")}),
+        ("economic_approvals", eo.economic_approvals, CAT_ECONOMIC,
+         "Read the approval inbox. Decisions are human-only via /approvals.",
+         {"items": arr_p("object", "Items to classify for the inbox preview")}),
+        ("economic_funnel", eo.economic_funnel, CAT_ECONOMIC,
+         "Read the canonical revenue funnel with provenance per stage.", {}),
+        ("economic_ledger", eo.economic_ledger, CAT_ECONOMIC,
+         "Read a PIE advisory ledger table (no FireFlow money writes).",
+         {"table": str_p("prospects|transactions|opportunities|tasks|units")}),
+        ("economic_prospect_import", eo.economic_prospect_import, CAT_ECONOMIC,
+         "Push evidence-backed prospects to FireFlow via the scoped gateway key.",
+         {"items": arr_p("object", "Prospect rows", req=True)}),
+        ("economic_proposal_draft", eo.economic_proposal_draft, CAT_ECONOMIC,
+         "Draft a message from evidence and template facts only (never sent).",
+         {"prospect": obj_p("Prospect", additionalProperties=True, req=True),
+          "context": obj_p("Template facts", additionalProperties=True),
+          "price": {"t": "number", "desc": "Quoted price"}}),
+        ("economic_receipt_write", eo.economic_receipt_write, CAT_ECONOMIC,
+         "Write an idempotent execution receipt to the FireFlow gateway.",
+         {"execution_id": str_p("Idempotent execution id", req=True),
+          "proposal_id": str_p("Proposal id"),
+          "status": str_p("Execution status")}),
+        ("economic_health", eo.economic_health, CAT_ECONOMIC,
+         "Read FireFlow gateway health (read-only).", {}),
     ])
 
 
@@ -596,6 +645,7 @@ def _register_all():
     _register_stored_chains()
     registry.register_lazy(CAT_DEBATE, _register_debate_tools)
     registry.register_lazy(CAT_SIM, _register_sim_tools)
+    registry.register_lazy(CAT_ECONOMIC, _register_economic_tools)
 
 
 _register_all()

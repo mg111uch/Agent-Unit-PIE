@@ -1,6 +1,5 @@
 import json
 import os
-import sys
 import threading
 from datetime import datetime
 from typing import Any, Optional
@@ -9,6 +8,7 @@ from agent_core.tools.question_ops import _pending
 
 from .loop import load_graph, get_next_argument
 from .storage import load_state, save_state, add_response, load_beliefs, save_beliefs
+from .relation_vocab import normalize_relation
 from .debate_helpers import (
     _build_knowledge_context,
     _check_novelty,
@@ -17,19 +17,27 @@ from .debate_helpers import (
     _get_untouched_knowledge,
 )
 
-_DEBATE_AGENT_DIR = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))),
-    "sub-agents",
-)
-if _DEBATE_AGENT_DIR not in sys.path:
-    sys.path.insert(0, _DEBATE_AGENT_DIR)
-from debate_agent import (
+from ..debate_agent import (
     emit_belief_signal,
     emit_confidence_signal,
     emit_contradiction_signal,
 )
 
-CHOICE_MAP = {1: ("agree", 0.7), 2: ("disagree", 0.7), 3: ("neutral", 0.5), 4: ("custom", 0.6)}
+def _confidence(key: str, default: float) -> float:
+    """Configurable choice confidence; env overrides, bad values ignored (DBT-07)."""
+    try:
+        return float(os.environ.get("PIE_DEBATE_CONF_" + key, default))
+    except (TypeError, ValueError):
+        return default
+
+
+CHOICE_MAP = {
+    1: ("agree", _confidence("AGREE", 0.7)),
+    2: ("disagree", _confidence("COUNTER", 0.7)),
+    3: ("neutral", _confidence("EXPLORE", 0.5)),
+    4: ("custom", _confidence("CUSTOM", 0.6)),
+}
+DEFAULT_CONFIDENCE = _confidence("DEFAULT", 0.5)
 CHOICE_LABELS = {1: "Agree", 2: "Counter", 3: "Explore", 4: "Custom"}
 
 
@@ -164,7 +172,7 @@ def _debate_wait_and_process(session_id: str) -> str:
     elif len(answers) > 1:
         custom_text = answers[1]
 
-    stance, confidence = CHOICE_MAP.get(choice_value, ("neutral", 0.5))
+    stance, confidence = CHOICE_MAP.get(choice_value, ("neutral", DEFAULT_CONFIDENCE))
     arg_name = argument.get("name", "unknown")
 
     if arg_name not in beliefs["arguments"]:
@@ -271,7 +279,7 @@ def debate_expand(topic: str, llm_output: dict) -> dict:
             edge_id=edge_id,
             source_node_id=node_id,
             target_node_id=target_id,
-            relation_type="contradicts" if rel_type == "refutes" else rel_type,
+            relation_type=normalize_relation(rel_type),
             weight=rel.get("weight", 1.0),
             confidence=rel.get("confidence", 0.8),
             metadata={"topic": topic, "source": "llm_generated"},
@@ -365,7 +373,7 @@ def import_topic(data_dict: dict, topic_id: str = "") -> str:
         if not src_id or not tgt_id:
             continue
         rel = edge.get("relation", "related")
-        rel_type = "contradicts" if rel == "refutes" else rel
+        rel_type = normalize_relation(rel)
         edge_id = f"edge_{rel_type}_{src_name}_{tgt_name}".replace(" ", "_")
         semantic_memory.create_edge(
             edge_id=edge_id,

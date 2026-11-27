@@ -1,0 +1,110 @@
+{
+ "windows": {
+  "fit": [
+   1990,
+   2010
+  ],
+  "gate": 2019
+ },
+ "split": {
+  "by": "country_hash",
+  "salt": "h21",
+  "train": 2885,
+  "test": 1305
+ },
+ "fit": {
+  "null": {
+   "n": 2885,
+   "coef": [
+    1.0318152791159951
+   ],
+   "r2": -2.220446049250313e-16
+  },
+  "null_test_r2": -0.013738967833571758,
+  "mechanisms": {
+   "demographic_transition": {
+    "status": "tested",
+    "train": {
+     "n": 2885,
+     "coef": [
+      2.9846115878249244,
+      -0.22213050662803321,
+      -0.10808357976070464
+     ],
+     "r2": 0.4628706794183757
+    },
+    "test_r2": 0.6016484160974163,
+    "incremental_test_r2": 0.615387383930988,
+    "own_coefficient": -0.22213050662803321,
+    "expected_sign": -1.0,
+    "sign_ok": true,
+    "tag": "empirical_regularity",
+    "note": "TFR falls with income and urbanisation on held-out countries"
+   },
+   "density_stress": {
+    "status": "tested",
+    "train": {
+     "n": 2885,
+     "coef": [
+      3.0836553475035924,
+      -0.2073709290625555,
+      -0.15005313121130437,
+      -0.04845071838778868
+     ],
+     "r2": 0.48614016093303447
+    },
+    "test_r2": 0.6398744148862436,
+    "incremental_test_r2": 0.6536133827198154,
+    "own_coefficient": -0.04845071838778868,
+    "expected_sign": -1.0,
+    "sign_ok": true,
+    "tag": "hypothesis",
+    "note": "high density lowers fertility controlling for income"
+   },
+   "role_status": {
+    "status": "tested",
+    "train": {
+     "n": 2885,
+     "coef": [
+      3.262827038286275,
+      -0.2301842619532134,
+      -0.1099897962903833,
+      0.015789866299208286
+     ],
+     "r2": 0.4821501518819683
+    },
+    "test_r2": 0.6065320314996374,
+    "incremental_test_r2": 0.6202709993332092,
+    "own_coefficient": 0.015789866299208286,
+    "expected_sign": -1.0,
+    "sign_ok": false,
+    "tag": "disputed",
+    "note": "Calhoun role/status scarcity; no clean country counterpart"
+   },
+   "social_withdrawal": {
+    "status": "unavailable",
+    "incremental_test_r2": null,
+    "reason": "tie loss has no country series; hypothesis only",
+    "tag": "hypothesis",
+    "note": "tie loss lowers fertility; no observed country variable"
+   }
+  }
+ },
+ "selection": {
+  "active": [
+   "demographic_transition",
+   "density_stress"
+  ],
+  "inactive": [
+   {
+    "name": "role_status",
+    "reason": "own coefficient has the opposite sign to the hypothesis (+0.0158); kept as a disputed hypothesis"
+   },
+   {
+    "name": "social_withdrawal",
+    "reason": "tie loss has no country series; hypothesis only"
+   }
+  ],
+  "city_level": "not modelled: no city fertility series in the vault"
+ }
+}

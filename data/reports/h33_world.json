@@ -1,0 +1,838 @@
+{
+ "version": "h33-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "core": "core_v2",
+ "anchor_year": 2011,
+ "world_share": {
+  "version": "h27-v1",
+  "anchor_year": 2011,
+  "world": {
+   "year": 2023,
+   "gdp_musd": 161701949.61645508,
+   "gdp_musd_countries": 182,
+   "energy_kgoe": 14603154987102.568,
+   "energy_kgoe_countries": 149,
+   "unit": {
+    "gdp_musd": "million 2017 US$ (PWT)",
+    "energy_kgoe": "kg oil equivalent"
+   }
+  },
+  "growth": {
+   "output": {
+    "status": "ok",
+    "indicator": "real_gdp_pwt",
+    "start_year": 1970,
+    "end_year": 2023,
+    "start_value": 24671518.382673264,
+    "end_value": 161701949.61645508,
+    "cagr": 0.03611038334808181
+   },
+   "energy": {
+    "status": "ok",
+    "indicator": "energy_use_total",
+    "start_year": 1990,
+    "end_year": 2023,
+    "start_value": 8411571412193.008,
+    "end_value": 14603154987102.568,
+    "cagr": 0.016856533924068273
+   }
+  },
+  "threshold": {
+   "value": 0.5,
+   "source": "unsourced"
+  },
+  "materials_source": "unep_mfa",
+  "cities": {
+   "delhi_ua": {
+    "city": "delhi_ua",
+    "year": 2011,
+    "horizon_years": 50,
+    "multiple": 7.264997309691378,
+    "anchored_multiple": 6.083908869349706,
+    "multiple_basis": "headline urban pack; anchored multiple reported beside it",
+    "start": {
+     "output_musd": 89902.99629803233,
+     "energy_kgoe": 9180929401.070955,
+     "materials_tonnes": null
+    },
+    "world": {
+     "year": 2023,
+     "gdp_musd": 161701949.61645508,
+     "energy_kgoe": 14603154987102.568,
+     "materials_tonnes": 287229520176.0
+    },
+    "rest_of_world_growth": {
+     "output": 0.03611038334808181,
+     "energy": 0.016856533924068273,
+     "materials": 0.023416608105894854,
+     "basis": "observed world totals"
+    },
+    "output": {
+     "share_start": 0.0005559796682184445,
+     "share_end": 0.000685477285373792,
+     "exceeds_world_share_threshold": false
+    },
+    "energy": {
+     "share_start": 0.0006286949230614552,
+     "share_end": null,
+     "exceeds_world_share_threshold": null
+    },
+    "materials": {
+     "share_start": null,
+     "share_end": null,
+     "status": "missing",
+     "reason": "the city has no observed material series (init reports it missing); only the world total is known"
+    },
+    "target_modes": {
+     "total_multiple": 7.264997309691378,
+     "per_capita_multiple": 4.384923329882249,
+     "world_share_normalised_multiple": 1.232917900703642
+    },
+    "threshold": {
+     "value": 0.5,
+     "source": "unsourced",
+     "note": "flag only; not a gate and not tuned"
+    },
+    "multiples": {
+     "100x": {
+      "focal_musd": 8990299.629803233,
+      "world_multiples": 0.05559796682184445,
+      "world_share": 0.05559796682184445
+     },
+     "1000x": {
+      "focal_musd": 89902996.29803233,
+      "world_multiples": 0.5559796682184446,
+      "world_share": 0.5559796682184446
+     }
+    }
+   },
+   "kanpur_ua": {
+    "city": "kanpur_ua",
+    "year": 2011,
+    "horizon_years": 50,
+    "multiple": 7.264997309691378,
+    "anchored_multiple": 6.083908869349705,
+    "multiple_basis": "headline urban pack; anchored multiple reported beside it",
+    "start": {
+     "output_musd": 15639.87752139576,
+     "energy_kgoe": 1597150454.1331255,
+     "materials_tonnes": null
+    },
+    "world": {
+     "year": 2023,
+     "gdp_musd": 161701949.61645508,
+     "energy_kgoe": 14603154987102.568,
+     "materials_tonnes": 287229520176.0
+    },
+    "rest_of_world_growth": {
+     "output": 0.03611038334808181,
+     "energy": 0.016856533924068273,
+     "materials": 0.023416608105894854,
+     "basis": "observed world totals"
+    },
+    "output": {
+     "share_start": 9.672040169269683e-05,
+     "share_end": 0.00011924831461017276,
+     "exceeds_world_share_threshold": false
+    },
+    "energy": {
+     "share_start": 0.0001093702323603167,
+     "share_end": null,
+     "exceeds_world_share_threshold": null
+    },
+    "materials": {
+     "share_start": null,
+     "share_end": null,
+     "status": "missing",
+     "reason": "the city has no observed material series (init reports it missing); only the world total is known"
+    },
+    "target_modes": {
+     "total_multiple": 7.264997309691378,
+     "per_capita_multiple": 4.384923329882249,
+     "world_share_normalised_multiple": 1.232917900703642
+    },
+    "threshold": {
+     "value": 0.5,
+     "source": "unsourced",
+     "note": "flag only; not a gate and not tuned"
+    },
+    "multiples": {
+     "100x": {
+      "focal_musd": 1563987.752139576,
+      "world_multiples": 0.009672040169269683,
+      "world_share": 0.009672040169269683
+     },
+     "1000x": {
+      "focal_musd": 15639877.52139576,
+      "world_multiples": 0.09672040169269683,
+      "world_share": 0.09672040169269683
+     }
+    }
+   },
+   "model_city": {
+    "city": "model_city",
+    "year": 2011,
+    "horizon_years": 50,
+    "multiple": 7.264997309691378,
+    "anchored_multiple": 6.083908869349704,
+    "multiple_basis": "headline urban pack; anchored multiple reported beside it",
+    "start": {
+     "output_musd": 5355.212786251294,
+     "energy_kgoe": 546876439.5270959,
+     "materials_tonnes": null
+    },
+    "world": {
+     "year": 2023,
+     "gdp_musd": 161701949.61645508,
+     "energy_kgoe": 14603154987102.568,
+     "materials_tonnes": 287229520176.0
+    },
+    "rest_of_world_growth": {
+     "output": 0.03611038334808181,
+     "energy": 0.016856533924068273,
+     "materials": 0.023416608105894854,
+     "basis": "observed world totals"
+    },
+    "output": {
+     "share_start": 3.311779974795269e-05,
+     "share_end": 4.083152814116943e-05,
+     "exceeds_world_share_threshold": false
+    },
+    "energy": {
+     "share_start": 3.744919779390785e-05,
+     "share_end": null,
+     "exceeds_world_share_threshold": null
+    },
+    "materials": {
+     "share_start": null,
+     "share_end": null,
+     "status": "missing",
+     "reason": "the city has no observed material series (init reports it missing); only the world total is known"
+    },
+    "target_modes": {
+     "total_multiple": 7.264997309691378,
+     "per_capita_multiple": 4.384923329882247,
+     "world_share_normalised_multiple": 1.232917900703642
+    },
+    "threshold": {
+     "value": 0.5,
+     "source": "unsourced",
+     "note": "flag only; not a gate and not tuned"
+    },
+    "multiples": {
+     "100x": {
+      "focal_musd": 535521.2786251295,
+      "world_multiples": 0.003311779974795269,
+      "world_share": 0.003311779974795269
+     },
+     "1000x": {
+      "focal_musd": 5355212.786251294,
+      "world_multiples": 0.03311779974795269,
+      "world_share": 0.03311779974795269
+     }
+    }
+   }
+  },
+  "note": "every multiple is a MECHANISTIC_SCENARIO; the world share is a flag, not a target"
+ },
+ "coupling": {
+  "version": "h27-v1",
+  "label": "MECHANISTIC_SCENARIO",
+  "anchor_year": 2011,
+  "horizon_years": 50,
+  "regions": [
+   {
+    "name": "focal",
+    "countries": 1
+   },
+   {
+    "name": "rest_of_world",
+    "countries": 216
+   }
+  ],
+  "world_energy_start": {
+   "year": 2011,
+   "use_kgoe": 12411526323848.12,
+   "supply_kgoe": 12485106310308.8,
+   "spare_kgoe": 73579986460.68164,
+   "spare_share": 0.005893420899422181
+  },
+  "scenarios": {
+   "rest_of_world_static": {
+    "row_growth_before": 0.0,
+    "row_growth_after": 0.0,
+    "supply_growth": 0.0,
+    "lag_years": 0,
+    "label": "rest of world and supply frozen"
+   },
+   "observed_growth": {
+    "row_growth_before": 0.016856533924068273,
+    "row_growth_after": 0.016856533924068273,
+    "supply_growth": 0.016838149597167895,
+    "lag_years": 0,
+    "label": "rest of world and supply at the observed rate"
+   },
+   "all_adopt_futuristic": {
+    "row_growth_before": 0.016856533924068273,
+    "row_growth_after": 0.016856533924068273,
+    "supply_growth": 0.016838149597167895,
+    "lag_years": 10,
+    "label": "rest of world adopts the focal pack after a lag; supply cannot outgrow the observed rate"
+   }
+  },
+  "observed_growth": {
+   "energy_use": 0.016856533924068273,
+   "energy_production": 0.016838149597167895
+  },
+  "run_energy_elasticity": null,
+  "conservation": [
+   {
+    "check_name": "trade",
+    "lhs": 21441132137167.52,
+    "rhs": 20992742222145.133,
+    "residual": 448389915022.3867,
+    "residual_share": 0.02091260443496438,
+    "status": "residual",
+    "note": "world exports equal imports when definitions match"
+   },
+   {
+    "check_name": "capital",
+    "lhs": 208713152626.80826,
+    "rhs": 0.0,
+    "residual": 208713152626.80826,
+    "residual_share": 0.0028247280175283302,
+    "status": "closed",
+    "note": "net capital flows sum to zero at world level"
+   },
+   {
+    "check_name": "energy",
+    "lhs": 12485106310308.8,
+    "rhs": 12411526323848.12,
+    "residual": 73579986460.68164,
+    "residual_share": 0.005928359215522222,
+    "status": "closed",
+    "note": "derived energy production must cover energy use"
+   },
+   {
+    "check_name": "materials",
+    "lhs": null,
+    "rhs": null,
+    "residual": null,
+    "residual_share": null,
+    "status": "missing",
+    "note": "no material supply series; UNEP/OECD and MRIO blocked"
+   },
+   {
+    "check_name": "energy_pool",
+    "lhs": 12411526323848.12,
+    "rhs": 12485106310308.8,
+    "residual": 73579986460.68164,
+    "residual_share": 0.005893420899422181,
+    "status": "closed",
+    "note": "world energy use against production at the anchor year; a small spare means any growth makes the world pool bind"
+   }
+  ],
+  "materials_world": {
+   "version": "h27-v1",
+   "source": "unep_mfa",
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/unep_mfa/2026-11-24/global-material-flows-database.csv",
+   "status": "ok",
+   "years": [
+    1970,
+    2019
+   ],
+   "countries": 227,
+   "unit": "tonnes",
+   "dmc_tonnes": 287229520176.0,
+   "de_tonnes": 288566223276.0,
+   "balance_year": 2019,
+   "balance": {
+    "year": 2019,
+    "extraction_tonnes": 288566223276.0,
+    "use_tonnes": 287229520176.0,
+    "residual_tonnes": 1336703100.0,
+    "residual_share": 0.004632223012190538
+   },
+   "by_category": {
+    "Biomass": {
+     "extraction_tonnes": 77259150105.0,
+     "use_tonnes": 77254190745.0
+    },
+    "Metal ores": {
+     "extraction_tonnes": 29129758092.0,
+     "use_tonnes": 29205742764.0
+    },
+    "Non-metallic minerals": {
+     "extraction_tonnes": 134530624272.0,
+     "use_tonnes": 134274120585.0
+    },
+    "Fossil fuels": {
+     "extraction_tonnes": 47646690807.0,
+     "use_tonnes": 46495466082.0
+    }
+   },
+   "growth": 0.023416608105894854,
+   "dmc_growth": 0.02378273187192459,
+   "note": "world extraction vs use; the residual is net trade and stock change, reported rather than forced to zero",
+   "series": [
+    {
+     "year": 1970,
+     "extraction_tonnes": 92827131993.0,
+     "use_tonnes": 90791851128.0,
+     "residual_tonnes": 2035280865.0,
+     "residual_share": 0.021925495502257662
+    },
+    {
+     "year": 1971,
+     "extraction_tonnes": 95860377876.0,
+     "use_tonnes": 93739407606.0,
+     "residual_tonnes": 2120970270.0,
+     "residual_share": 0.022125619750253612
+    },
+    {
+     "year": 1972,
+     "extraction_tonnes": 98106791313.0,
+     "use_tonnes": 95819592270.0,
+     "residual_tonnes": 2287199043.0,
+     "residual_share": 0.02331336100579335
+    },
+    {
+     "year": 1973,
+     "extraction_tonnes": 103611103902.0,
+     "use_tonnes": 101944093704.0,
+     "residual_tonnes": 1667010198.0,
+     "residual_share": 0.01608910758808952
+    },
+    {
+     "year": 1974,
+     "extraction_tonnes": 103837954944.0,
+     "use_tonnes": 102115385409.0,
+     "residual_tonnes": 1722569535.0,
+     "residual_share": 0.016589016375842387
+    },
+    {
+     "year": 1975,
+     "extraction_tonnes": 103142851464.0,
+     "use_tonnes": 101732650077.0,
+     "residual_tonnes": 1410201387.0,
+     "residual_share": 0.013672313369116068
+    },
+    {
+     "year": 1976,
+     "extraction_tonnes": 107180682063.0,
+     "use_tonnes": 105533874075.0,
+     "residual_tonnes": 1646807988.0,
+     "residual_share": 0.01536478361867504
+    },
+    {
+     "year": 1977,
+     "extraction_tonnes": 109844734275.0,
+     "use_tonnes": 108273469281.0,
+     "residual_tonnes": 1571264994.0,
+     "residual_share": 0.014304417998465772
+    },
+    {
+     "year": 1978,
+     "extraction_tonnes": 114155577153.0,
+     "use_tonnes": 112804177539.0,
+     "residual_tonnes": 1351399614.0,
+     "residual_share": 0.011838226810318266
+    },
+    {
+     "year": 1979,
+     "extraction_tonnes": 116009289111.0,
+     "use_tonnes": 114230215836.0,
+     "residual_tonnes": 1779073275.0,
+     "residual_share": 0.015335610524237825
+    },
+    {
+     "year": 1980,
+     "extraction_tonnes": 115362101619.0,
+     "use_tonnes": 113899915758.0,
+     "residual_tonnes": 1462185861.0,
+     "residual_share": 0.012674750550480434
+    },
+    {
+     "year": 1981,
+     "extraction_tonnes": 115255668801.0,
+     "use_tonnes": 113981587035.0,
+     "residual_tonnes": 1274081766.0,
+     "residual_share": 0.011054395668813694
+    },
+    {
+     "year": 1982,
+     "extraction_tonnes": 115794467187.0,
+     "use_tonnes": 114839589786.0,
+     "residual_tonnes": 954877401.0,
+     "residual_share": 0.008246312835119656
+    },
+    {
+     "year": 1983,
+     "extraction_tonnes": 117775643757.0,
+     "use_tonnes": 116894022210.0,
+     "residual_tonnes": 881621547.0,
+     "residual_share": 0.007485601597041585
+    },
+    {
+     "year": 1984,
+     "extraction_tonnes": 122579171547.0,
+     "use_tonnes": 121787801895.0,
+     "residual_tonnes": 791369652.0,
+     "residual_share": 0.006455987930189009
+    },
+    {
+     "year": 1985,
+     "extraction_tonnes": 126092375703.0,
+     "use_tonnes": 125310895209.0,
+     "residual_tonnes": 781480494.0,
+     "residual_share": 0.006197682370904897
+    },
+    {
+     "year": 1986,
+     "extraction_tonnes": 129868401312.0,
+     "use_tonnes": 129124429227.0,
+     "residual_tonnes": 743972085.0,
+     "residual_share": 0.00572866130239532
+    },
+    {
+     "year": 1987,
+     "extraction_tonnes": 134047141056.0,
+     "use_tonnes": 133605231705.0,
+     "residual_tonnes": 441909351.0,
+     "residual_share": 0.003296671212222172
+    },
+    {
+     "year": 1988,
+     "extraction_tonnes": 138237150804.0,
+     "use_tonnes": 137654749095.0,
+     "residual_tonnes": 582401709.0,
+     "residual_share": 0.004213062158853087
+    },
+    {
+     "year": 1989,
+     "extraction_tonnes": 140885621724.0,
+     "use_tonnes": 140475934434.0,
+     "residual_tonnes": 409687290.0,
+     "residual_share": 0.0029079425209379574
+    },
+    {
+     "year": 1990,
+     "extraction_tonnes": 142314379959.0,
+     "use_tonnes": 141745950993.0,
+     "residual_tonnes": 568428966.0,
+     "residual_share": 0.003994178003401774
+    },
+    {
+     "year": 1991,
+     "extraction_tonnes": 140935849068.0,
+     "use_tonnes": 140714791365.0,
+     "residual_tonnes": 221057703.0,
+     "residual_share": 0.0015684987493376655
+    },
+    {
+     "year": 1992,
+     "extraction_tonnes": 145417307586.0,
+     "use_tonnes": 145132328517.0,
+     "residual_tonnes": 284979069.0,
+     "residual_share": 0.001959732811250566
+    },
+    {
+     "year": 1993,
+     "extraction_tonnes": 147725241546.0,
+     "use_tonnes": 147566581116.0,
+     "residual_tonnes": 158660430.0,
+     "residual_share": 0.001074023831943405
+    },
+    {
+     "year": 1994,
+     "extraction_tonnes": 152065704663.0,
+     "use_tonnes": 151879850931.0,
+     "residual_tonnes": 185853732.0,
+     "residual_share": 0.0012221936064537315
+    },
+    {
+     "year": 1995,
+     "extraction_tonnes": 156349271931.0,
+     "use_tonnes": 155946145206.0,
+     "residual_tonnes": 403126725.0,
+     "residual_share": 0.002578372895640395
+    },
+    {
+     "year": 1996,
+     "extraction_tonnes": 159962932833.0,
+     "use_tonnes": 159783142173.0,
+     "residual_tonnes": 179790660.0,
+     "residual_share": 0.0011239520107305108
+    },
+    {
+     "year": 1997,
+     "extraction_tonnes": 163133109846.0,
+     "use_tonnes": 162757277883.0,
+     "residual_tonnes": 375831963.0,
+     "residual_share": 0.002303836194594652
+    },
+    {
+     "year": 1998,
+     "extraction_tonnes": 166703902071.0,
+     "use_tonnes": 166135549128.0,
+     "residual_tonnes": 568352943.0,
+     "residual_share": 0.0034093559655126475
+    },
+    {
+     "year": 1999,
+     "extraction_tonnes": 169832999436.0,
+     "use_tonnes": 169677317982.0,
+     "residual_tonnes": 155681454.0,
+     "residual_share": 0.0009166737590280098
+    },
+    {
+     "year": 2000,
+     "extraction_tonnes": 173526126546.0,
+     "use_tonnes": 173647595562.0,
+     "residual_tonnes": -121469016.0,
+     "residual_share": -0.000700004191978548
+    },
+    {
+     "year": 2001,
+     "extraction_tonnes": 176338428540.0,
+     "use_tonnes": 176000823543.0,
+     "residual_tonnes": 337604997.0,
+     "residual_share": 0.0019145287830634084
+    },
+    {
+     "year": 2002,
+     "extraction_tonnes": 180030516528.0,
+     "use_tonnes": 179785973460.0,
+     "residual_tonnes": 244543068.0,
+     "residual_share": 0.0013583423117156164
+    },
+    {
+     "year": 2003,
+     "extraction_tonnes": 187300031649.0,
+     "use_tonnes": 186953074170.0,
+     "residual_tonnes": 346957479.0,
+     "residual_share": 0.0018524154851729969
+    },
+    {
+     "year": 2004,
+     "extraction_tonnes": 197371641324.0,
+     "use_tonnes": 197049093957.0,
+     "residual_tonnes": 322547367.0,
+     "residual_share": 0.0016342133289073424
+    },
+    {
+     "year": 2005,
+     "extraction_tonnes": 204919532334.0,
+     "use_tonnes": 204073851768.0,
+     "residual_tonnes": 845680566.0,
+     "residual_share": 0.004126890962358915
+    },
+    {
+     "year": 2006,
+     "extraction_tonnes": 214271566677.0,
+     "use_tonnes": 213876218757.0,
+     "residual_tonnes": 395347920.0,
+     "residual_share": 0.0018450787761120002
+    },
+    {
+     "year": 2007,
+     "extraction_tonnes": 222765202089.0,
+     "use_tonnes": 222550007769.0,
+     "residual_tonnes": 215194320.0,
+     "residual_share": 0.0009660140721351297
+    },
+    {
+     "year": 2008,
+     "extraction_tonnes": 226115407671.0,
+     "use_tonnes": 225817671936.0,
+     "residual_tonnes": 297735735.0,
+     "residual_share": 0.0013167423576601566
+    },
+    {
+     "year": 2009,
+     "extraction_tonnes": 227236904172.0,
+     "use_tonnes": 227129708250.0,
+     "residual_tonnes": 107195922.0,
+     "residual_share": 0.0004717364126685221
+    },
+    {
+     "year": 2010,
+     "extraction_tonnes": 239786188839.0,
+     "use_tonnes": 239122284282.0,
+     "residual_tonnes": 663904557.0,
+     "residual_share": 0.0027687355982198227
+    },
+    {
+     "year": 2011,
+     "extraction_tonnes": 254990262648.0,
+     "use_tonnes": 254608299945.0,
+     "residual_tonnes": 381962703.0,
+     "residual_share": 0.0014979501532075303
+    },
+    {
+     "year": 2012,
+     "extraction_tonnes": 263227702437.0,
+     "use_tonnes": 262820669322.0,
+     "residual_tonnes": 407033115.0,
+     "residual_share": 0.0015463156469916683
+    },
+    {
+     "year": 2013,
+     "extraction_tonnes": 272657064141.0,
+     "use_tonnes": 271621352901.0,
+     "residual_tonnes": 1035711240.0,
+     "residual_share": 0.0037985857555643578
+    },
+    {
+     "year": 2014,
+     "extraction_tonnes": 277024718499.0,
+     "use_tonnes": 276224871291.0,
+     "residual_tonnes": 799847208.0,
+     "residual_share": 0.0028872773965218823
+    },
+    {
+     "year": 2015,
+     "extraction_tonnes": 276574616643.0,
+     "use_tonnes": 275794051575.0,
+     "residual_tonnes": 780565068.0,
+     "residual_share": 0.0028222585191451112
+    },
+    {
+     "year": 2016,
+     "extraction_tonnes": 277381570323.0,
+     "use_tonnes": 276210645891.0,
+     "residual_tonnes": 1170924432.0,
+     "residual_share": 0.004221349063084848
+    },
+    {
+     "year": 2017,
+     "extraction_tonnes": 280795674534.0,
+     "use_tonnes": 279644686206.0,
+     "residual_tonnes": 1150988328.0,
+     "residual_share": 0.004099024423756333
+    },
+    {
+     "year": 2018,
+     "extraction_tonnes": 281953802682.0,
+     "use_tonnes": 281256413625.0,
+     "residual_tonnes": 697389057.0,
+     "residual_share": 0.002473416036124706
+    },
+    {
+     "year": 2019,
+     "extraction_tonnes": 288566223276.0,
+     "use_tonnes": 287229520176.0,
+     "residual_tonnes": 1336703100.0,
+     "residual_share": 0.004632223012190538
+    }
+   ]
+  },
+  "cities": {
+   "delhi_ua": {
+    "city": "delhi_ua",
+    "year": 2011,
+    "horizon_years": 50,
+    "city_energy_start_kgoe": 9180929401.070955,
+    "energy_output_elasticity": null,
+    "world_energy_start": {
+     "year": 2011,
+     "use_kgoe": 12411526323848.12,
+     "supply_kgoe": 12485106310308.8,
+     "spare_kgoe": 73579986460.68164,
+     "spare_share": 0.005893420899422181
+    },
+    "targets": {
+     "100x": {
+      "status": "missing",
+      "detail": "energy start, elasticity or supply absent"
+     },
+     "1000x": {
+      "status": "missing",
+      "detail": "energy start, elasticity or supply absent"
+     }
+    },
+    "materials": {
+     "status": "missing",
+     "reason": "the city has no observed material series; the world balance is reported but never split across a city",
+     "world": {
+      "extraction_tonnes": 288566223276.0,
+      "use_tonnes": 287229520176.0,
+      "spare_tonnes": 1336703100.0,
+      "growth": 0.023416608105894854
+     }
+    }
+   },
+   "kanpur_ua": {
+    "city": "kanpur_ua",
+    "year": 2011,
+    "horizon_years": 50,
+    "city_energy_start_kgoe": 1597150454.1331255,
+    "energy_output_elasticity": null,
+    "world_energy_start": {
+     "year": 2011,
+     "use_kgoe": 12411526323848.12,
+     "supply_kgoe": 12485106310308.8,
+     "spare_kgoe": 73579986460.68164,
+     "spare_share": 0.005893420899422181
+    },
+    "targets": {
+     "100x": {
+      "status": "missing",
+      "detail": "energy start, elasticity or supply absent"
+     },
+     "1000x": {
+      "status": "missing",
+      "detail": "energy start, elasticity or supply absent"
+     }
+    },
+    "materials": {
+     "status": "missing",
+     "reason": "the city has no observed material series; the world balance is reported but never split across a city",
+     "world": {
+      "extraction_tonnes": 288566223276.0,
+      "use_tonnes": 287229520176.0,
+      "spare_tonnes": 1336703100.0,
+      "growth": 0.023416608105894854
+     }
+    }
+   },
+   "model_city": {
+    "city": "model_city",
+    "year": 2011,
+    "horizon_years": 50,
+    "city_energy_start_kgoe": 546876439.5270959,
+    "energy_output_elasticity": null,
+    "world_energy_start": {
+     "year": 2011,
+     "use_kgoe": 12411526323848.12,
+     "supply_kgoe": 12485106310308.8,
+     "spare_kgoe": 73579986460.68164,
+     "spare_share": 0.005893420899422181
+    },
+    "targets": {
+     "100x": {
+      "status": "missing",
+      "detail": "energy start, elasticity or supply absent"
+     },
+     "1000x": {
+      "status": "missing",
+      "detail": "energy start, elasticity or supply absent"
+     }
+    },
+    "materials": {
+     "status": "missing",
+     "reason": "the city has no observed material series; the world balance is reported but never split across a city",
+     "world": {
+      "extraction_tonnes": 288566223276.0,
+      "use_tonnes": 287229520176.0,
+      "spare_tonnes": 1336703100.0,
+      "growth": 0.023416608105894854
+     }
+    }
+   }
+  },
+  "note": "closed-Earth scenario arithmetic on the H19 nodes; demand growth is a scenario and materials stay missing for a city"
+ },
+ "headline_multiple": 7.264997309691378,
+ "note": "anchored city runs are distinct; the 2011 material stock is missing and never zero-filled"
+}

@@ -1,0 +1,31 @@
+{
+ "version": "h27-v1",
+ "source_id": "oecd_fua_economy",
+ "url": "https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_FUA_ECO@DF_ECONOMY,1.1/all?startPeriod=2000&endPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfilewithlabels",
+ "license": "OECD Data Explorer, CC BY 4.0",
+ "fetch": {
+  "status": "ok",
+  "sha256": "8a459af2e6aed00ef0bb97869022d8fc27299ac0d7b64151b5c134421c756484",
+  "bytes": null,
+  "retrieved_at": "2026-11-24",
+  "http_status": null
+ },
+ "coverage": {
+  "n": 57331,
+  "n_areas": 553,
+  "years": [
+   2000,
+   2023
+  ],
+  "measures": {
+   "GDP": 35487,
+   "EMPW": 10879,
+   "LAB_PROD": 10965
+  },
+  "gdp_ppp_rows": 12494,
+  "gdp_ppp_areas": 545
+ },
+ "unit": "PPP US dollars (UNIT_MULT=6 -> millions); persons",
+ "note": "`level` applies UNIT_MULT; `value` is the raw OBS_VALUE. Percent-of-national rows are kept but are not levels.",
+ "supersedes": "the H24 `oecd_metro_areas` blocked row for city output; city_layer.json is unchanged by this script"
+}

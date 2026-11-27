@@ -37,8 +37,12 @@ def _start_year(pop: Dict[int, float], cutoff: int) -> Optional[int]:
 
 
 def _engine_path(population: float, area: float, horizon: int, *,
-                 year: Optional[int] = None) -> Dict[str, np.ndarray]:
+                 year: Optional[int] = None,
+                 demography_mode: str = "scalar",
+                 overrides: Optional[Dict[str, Any]] = None
+                 ) -> Dict[str, np.ndarray]:
     cfg, params = packs.build("urban")
+    params = {**params, **dict(overrides or {})}
     cfg = copy.deepcopy(cfg)
     cfg["horizon_years"] = int(horizon)
     cfg["record_every_years"] = 1
@@ -46,6 +50,7 @@ def _engine_path(population: float, area: float, horizon: int, *,
     cfg.setdefault("population", {})["population"] = float(population)
     cfg["population"]["area_km2"] = float(area)
     cfg["population"]["mechanisms"] = list(MECHANISMS)
+    cfg["population"]["demography_mode"] = demography_mode
     init = None
     if year is not None:
         init = initialize.init_from_vault(initialize.CITY, int(year))
@@ -55,6 +60,8 @@ def _engine_path(population: float, area: float, horizon: int, *,
     out = AggregateModel(cfg, params).run()
     return {"output": np.asarray(out["multiple_trajectory"][0], float),
             "population": np.asarray(out["population_trajectory"][0], float),
+            "dependency_ratio": np.asarray(
+                out["dependency_ratio_trajectory"][0], float),
             "initialized": bool(init and not init["refused"]),
             "init_year": year}
 
@@ -68,8 +75,9 @@ def _mape(observed: List[float], predicted: List[float]) -> Optional[float]:
 
 
 def _score_field(field: str, rows: List[Dict[str, Any]], pop: Dict[int, float],
-                 area: float, origins: List[Dict[str, Any]]
-                 ) -> Dict[str, Any]:
+                 area: float, origins: List[Dict[str, Any]], *,
+                 demography_mode: str = "scalar",
+                 overrides: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     by_year = {int(r["year"]): float(r["value"]) for r in rows
                if r.get("value") is not None}
     points, cutoffs, skipped = [], [], []
@@ -85,7 +93,9 @@ def _score_field(field: str, rows: List[Dict[str, Any]], pop: Dict[int, float],
                 continue
             horizon = max(int(p["year"]) - cutoff
                           for p in origin.get("points") or [])
-            path = _engine_path(pop[start], area, horizon, year=start)
+            path = _engine_path(pop[start], area, horizon, year=start,
+                                demography_mode=demography_mode,
+                                overrides=overrides)
             base_output, base_pop = float(path["output"][0]), float(path["population"][0])
             if base_output <= 0 or base_pop <= 0:
                 skipped.append({"cutoff": cutoff, "reason": "empty engine path"})
@@ -144,6 +154,10 @@ def run(conn: Any = None, *, city: str = "delhi_ua") -> Dict[str, Any]:
         body = (report.get("fields") or {}).get(field) or {}
         fields[field] = _score_field(field, data.delhi(field), pop, float(area),
                                      body.get("segments") or [])
+    pop_body = (report.get("fields") or {}).get("population") or {}
+    population_cohort = _score_field(
+        "population", data.delhi("population"), pop, float(area),
+        pop_body.get("segments") or [], demography_mode="cohort")
     statuses = [body["status"] for body in fields.values()]
     status = "fail" if "fail" in statuses else (
         "pass" if statuses and all(s == "pass" for s in statuses)
@@ -171,6 +185,7 @@ def run(conn: Any = None, *, city: str = "delhi_ua") -> Dict[str, Any]:
                   "population_years": [min(pop), max(pop)],
                   "level_anchor": "observed value at each cutoff"},
         model={"pack": "urban", "mechanisms": MECHANISMS,
+               "population_cohort_backcast": population_cohort,
                "engine_mape_weighted": (total_engine / max(
                    sum(b["n"] for b in fields.values()), 1)),
                "baseline_mape_weighted": (total_base / max(

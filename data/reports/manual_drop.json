@@ -1,0 +1,76 @@
+{
+ "version": "h27-v1",
+ "inbox": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/inbox",
+ "dry_run": false,
+ "files": [
+  {
+   "name": "WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx",
+   "bytes": 26142942,
+   "source_id": "wpp_2024",
+   "status": "valid",
+   "reason": null,
+   "detail": {
+    "format": "xlsx",
+    "sheets": [
+     "Estimates",
+     "Medium variant",
+     "NOTES"
+    ],
+    "header_row": 17,
+    "columns": 65,
+    "rows": 21983,
+    "age_structure": false
+   },
+   "metadata": {},
+   "label": "UN World Population Prospects 2024",
+   "manifest": {
+    "source_id": "wpp_2024",
+    "sha256": "98e34d9b65b53858cd08a57a566e45050b08093ad85ba5714fe6fbd78055ae6d",
+    "retrieval_date": "2026-11-24",
+    "manual": true,
+    "license": null
+   }
+  },
+  {
+   "name": "global-material-flows-database.csv",
+   "bytes": 7484216,
+   "source_id": "unep_mfa",
+   "status": "valid",
+   "reason": null,
+   "detail": {
+    "format": "csv",
+    "rows": 17094,
+    "columns": 55,
+    "years": [
+     1970,
+     2019
+    ],
+    "countries": 231,
+    "flows": [
+     "DE",
+     "DMC",
+     "DMI",
+     "EXP",
+     "IMP",
+     "PTB",
+     "RMC",
+     "RME_EXP",
+     "RME_IMP"
+    ]
+   },
+   "metadata": {},
+   "label": "UNEP IRP Global Material Flows",
+   "manifest": {
+    "source_id": "unep_mfa",
+    "sha256": "9af6874bf249a32b7ea2b4074f7a1c56bce7b67d8784529d927820e4e2a08a78",
+    "retrieval_date": "2026-11-24",
+    "manual": true,
+    "license": null
+   }
+  }
+ ],
+ "counts": {
+  "valid": 2
+ },
+ "note": "validated + registered only; content is never executed and no observation is appended"
+}

@@ -1,0 +1,105 @@
+{
+ "version": "h31-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "core": "core_v2",
+ "core_v2_stamp": {
+  "version": "h25-v1",
+  "gates_passed": "4/11",
+  "passed": 4,
+  "failed": 6,
+  "unavailable": 1,
+  "total": 11,
+  "failed_gates": [
+   "G2",
+   "G3",
+   "G5",
+   "G7",
+   "G10",
+   "G11"
+  ],
+  "unavailable_gates": [
+   "G9"
+  ],
+  "gates_passed_valid": "4/11",
+  "n_valid": 11,
+  "invalid_gates": []
+ },
+ "extended_v1_stamp": {
+  "gates_passed": "3/11",
+  "gates_passed_valid": "3/11",
+  "passed": 3,
+  "failed": 8,
+  "unavailable": 0
+ },
+ "rows": [
+  {
+   "name": "G1",
+   "status": "pass",
+   "metric": "sustained 20/30/50-year GDP multiples",
+   "detail": "urban adoption 0 is inside the observed test band for every horizon"
+  },
+  {
+   "name": "G2",
+   "status": "fail",
+   "metric": "output elasticity beta in Y = a * population^beta (GHSL urban centres, held-out city fold)",
+   "detail": "held-out output beta 1.149 [1.115, 1.185] (n=3877); engine agglomeration beta 1.000-1.050 (urban 1.000, futuristic 1.050). engine outside the CI; reported, not tuned. India beta 1.049 [0.991, 1.099] (n=663), engine inside. Road beta 1.065 [1.034, 1.094] has no engine counterpart and is not scored. City output is a GHSL downscaled PPP estimate, truth tier derived."
+  },
+  {
+   "name": "G3",
+   "status": "fail",
+   "metric": "held-out country elasticity of log birth rate to log GDP pc",
+   "detail": "density_stress: matches sign and slope within the held-out 95% CI; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model point is initialised from vault data and declares output/population units; density comes from WPP 2024 on the same held-out fold. Magnitudes are model scenarios, not fits."
+  },
+  {
+   "name": "G4",
+   "status": "pass",
+   "metric": "engine investment and savings shares vs held-out observed p10-p90",
+   "detail": "investment_share: pass (engine value is inside the held-out p10-p90 band); savings_rate: pass (engine value is inside the held-out p10-p90 band). Capital-output is 3.519 against an observed median of 3.857730141532604; it is not scored because the run starts from the same observed K/Y, so the comparison would be an identity. Sourcing and gate slices are disjoint by year and country fold."
+  },
+  {
+   "name": "G5",
+   "status": "fail",
+   "metric": "rolling-origin MAPE of engine growth path vs H12 trend",
+   "detail": "population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 26.2% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 20.9% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away."
+  },
+  {
+   "name": "G6",
+   "status": "pass",
+   "metric": "engine energy stock CAGR vs observed country energy-use CAGR",
+   "detail": "energy: pass (engine energy CAGR is inside the observed country p10-p90 band); closed_earth: descriptive (H19 closed Earth fixes supply; the engine grows an energy stock, so the two are compared descriptively and this row does not decide the gate); materials: unavailable (no manifest source for global material extraction or use; the H19 materials balance is missing, so no gate can be scored). The energy start stock is the observed value (H21 task 3), so the comparison tests the growth path, not the level; materials stay unavailable."
+  },
+  {
+   "name": "G7",
+   "status": "fail",
+   "metric": "engine capital and TFP shares of growth vs held-out countries",
+   "detail": "capital_share: pass; tfp_share: fail. Engine run: urban pack calibration (shares only), 20 years, alpha=0.490 from the train fold; observed 1990-2014, n_test=38, n_train=82."
+  },
+  {
+   "name": "G8",
+   "status": "pass",
+   "metric": "convergence speed: growth difference per log income point",
+   "detail": "observed beta=-0.0030/yr per log income (95% CI -0.0066..0.0006, n=53); engine beta=-0.0000 over a 3.0x TFP gap. engine speed is inside the held-out interval"
+  },
+  {
+   "name": "G9",
+   "status": "unavailable",
+   "metric": "engine dematerialization vs held-out country DMC per GDP trend",
+   "detail": "observed DMC-per-GDP decline p10/median/p90 0.24%/1.13%/3.34% per year (n=11); engine nan%/yr. engine trend is outside the held-out band; reported, not tuned"
+  },
+  {
+   "name": "G10",
+   "status": "fail",
+   "metric": "engine annual-growth SD under the H25 shock library vs the held-out country SD distribution",
+   "detail": "held-out annual growth SD p10/median/p90 2.76%/4.73%/9.48% per year (n=63); engine median SD 0.04% from 0 drawn shocks over 24 paths. engine volatility is outside the held-out band; reported, not tuned. Inside by income: none"
+  },
+  {
+   "name": "G11",
+   "status": "fail",
+   "metric": "held-out median-age error (years), 1990-2019 cohort projection",
+   "detail": "held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored"
+  }
+ ],
+ "controls_invalid": [],
+ "reruns": 1,
+ "note": "one rerun only; parameters are never iterated to pass a gate"
+}

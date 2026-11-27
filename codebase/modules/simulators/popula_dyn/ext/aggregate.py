@@ -16,10 +16,11 @@ from typing import Any, Dict, Mapping, Optional
 import numpy as np
 
 from modules.simulators.popula_dyn.ext import (constraints as constraint_mod,
-                                               engine, forms, population,
-                                               productivity, registry,
-                                               resources, sustainability,
-                                               units)
+                                               demography, engine, forms,
+                                               open_city as open_city_mod,
+                                               population, productivity,
+                                               registry, resources,
+                                               sustainability, units)
 from modules.simulators.popula_dyn.ext.shocks import schedule as shock_schedule
 EPS = 1e-12
 
@@ -96,6 +97,17 @@ class AggregateModel:
         self.mechanisms = population.validate(chosen)
         self.population_clamp = engine.validate_clamp(
             self.pop_cfg.get("population_clamp", "off"))
+        self.demography_system = demography.DemographySystem(
+            self.config, self.n, self._p)
+        self.demography_system.initialize(self.population)
+        self.open_city = open_city_mod.OpenCitySystem(
+            self.config, self.n, self._p)
+        self.open_city.initialize(
+            str((self.config.get("meta") or {}).get("city", "delhi_ua")))
+        if self.open_city.enabled and self.demography_system.enabled:
+            self.demography_system.migration_rate = \
+                self.open_city.migration_rate_for()
+        self._year = 0
         self.indices = units.validate_index(self.config.get("indices", "legacy"))
         self.units_mode = str((self.config.get("meta") or {}).get(
             "units", "declared"))
@@ -103,8 +115,10 @@ class AggregateModel:
         self.state: Dict[str, np.ndarray] = {
             name: np.maximum(self._p(f"stock_{name}", c.stock), 0.0)
             for name, c in self.constraints.items()}
-        self.labor_baseline = float(np.mean(
-            self.population * self.participation)) or EPS
+        labor_base = (self.demography_system.labor_supply(self.participation)
+                      if self.demography_system.enabled
+                      else self.population * self.participation)
+        self.labor_baseline = float(np.mean(labor_base)) or EPS
         self.capital_baseline = float(np.mean(
             self.state.get("capital", np.ones(self.n)))) or EPS
         demand_stock = self.constraints["demand"].stock \
@@ -164,11 +178,15 @@ class AggregateModel:
                               c.params.get("service_rate", 1.0))
             base = self.state[name] * service + c.supply_flow
             if name == "labor":
+                labor_pop = pop
+                if self.demography_system.enabled:
+                    labor_pop = self.demography_system.last_flows.get(
+                        "working_age", self.demography_system.state[:, 1])
                 if self.indices == "normalized":
-                    base = units.labor_index(pop, self.participation,
+                    base = units.labor_index(labor_pop, self.participation,
                                              self.labor_baseline)
                 else:
-                    base = pop * self.participation
+                    base = labor_pop * self.participation
             elif name == "demand":
                 base = self.demand
             elif name == "finance":
@@ -251,6 +269,10 @@ class AggregateModel:
 
     # --- run -------------------------------------------------------------
     def run(self) -> Dict[str, Any]:
+        # H31: the core is selected by config, not by changing call sites.
+        if str(self.config.get("core") or "extended_v1") != "extended_v1":
+            from modules.simulators.popula_dyn.ext.core_v2 import model as _core
+            return _core.run(self.config, self.params)
         n, H = self.n, self.horizon
         record_rows = {y: i for i, y in enumerate(self.years)}
         mult = np.zeros((n, len(self.years)))
@@ -259,6 +281,9 @@ class AggregateModel:
                   for name in ("capital", "energy", "materials")
                   if name in self.state}
         human = np.zeros((n, len(self.years)))
+        dep_ratio = np.zeros((n, len(self.years)))
+        median_age = np.zeros((n, len(self.years)))
+        labor = np.zeros((n, len(self.years)))
         tfp = np.zeros((n, len(self.years)))
         energy_demand = np.zeros((n, len(self.years)))
         renewable = np.zeros((n, len(self.years)))
@@ -272,6 +297,7 @@ class AggregateModel:
         self.materials_system.preview(y0)
 
         for t in range(H + 1):
+            self._year = t
             self.shocks.apply(self, t)
             supply = self._supply()
             output = self._output(supply)
@@ -285,6 +311,13 @@ class AggregateModel:
                 for name, series in states.items():
                     series[:, j] = self.state[name]
                 human[:, j] = self.productivity.human
+                if self.demography_system.enabled:
+                    dep_ratio[:, j] = demography.cohort.dependency_ratio(
+                        self.demography_system.state)
+                    median_age[:, j] = demography.cohort.median_age(
+                        self.demography_system.state)
+                    labor[:, j] = self.demography_system.labor_supply(
+                        self.participation)
                 tfp[:, j] = np.exp(np.clip(self.productivity.log_tfp,
                                            -50.0, 50.0))
                 energy_demand[:, j] = self.energy_system.last["demand"]
@@ -341,6 +374,19 @@ class AggregateModel:
         sustainable_v2 = ~np.asarray(sustain_off["triggered"], dtype=bool)
         sustain["population_used"] = "clamp_off"
         sustain["clamp_setting"] = self.population_clamp
+        sustain_v3 = None
+        if self.demography_system.enabled:
+            demo = self.demography_system
+            bounds = dict(self.config.get("demography_bounds") or {})
+            sustain_v3 = demography.sustainability.assess_v3(
+                state=demo.state, birth_rate=self.birth_rate,
+                fertility_multiplier=fert, death_rate=self.death_rate,
+                replacement_tfr=bounds.get("replacement_tfr", 2.1),
+                dependency_max=bounds.get("dependency_max", 0.35),
+                peak_population=self.peak_population,
+                years_below_replacement=demo.years_below,
+                below_replacement_max_years=bounds.get(
+                    "below_replacement_max_years"))
         growth = engine.growth_assessment(
             mult, self.years,
             threshold=float(self.config.get("implausible_growth_threshold",
@@ -357,7 +403,8 @@ class AggregateModel:
             "multiple_trajectory": mult, "population_trajectory": pops,
             "output_trajectory": mult * y0[:, None],
             "state_trajectory": states,
-            "labor_trajectory": pops * self.participation[:, None],
+            "labor_trajectory": (labor if self.demography_system.enabled
+                                 else pops * self.participation[:, None]),
             "human_trajectory": human, "tfp_trajectory": tfp,
             "energy_demand_trajectory": energy_demand,
             "renewable_share_trajectory": renewable,
@@ -372,6 +419,14 @@ class AggregateModel:
             "population_growth_share": pop_share,
             "population_driven": pop_share > 0.5,
             "sustainability": sustain,
+            "sustainability_v3": sustain_v3,
+            "dependency_ratio_trajectory": dep_ratio,
+            "median_age_trajectory": median_age,
+            "demography": self.demography_system.describe(),
+            "open_city": self.open_city.describe(),
+            "open_city_flows": ({k: v.copy() for k, v in
+                                 self.open_city.cumulative.items()}
+                                if self.open_city.enabled else None),
             "sustainable_v2": sustainable_v2,
             "sustainable_v2_clamped": ~np.asarray(sustain["triggered"],
                                                   dtype=bool),
@@ -409,7 +464,12 @@ class AggregateModel:
                   / np.maximum(price, EPS))
         invest = np.minimum(invest, self._p("capital_growth_cap", 1.0)
                             * self.state["capital"] + 1.0)
-        self._grow("capital", invest)
+        capital_inflow = np.zeros(self.n)
+        if self.open_city.enabled:
+            flows = self.open_city.step(
+                self._year, self.population, output, self.state["capital"])
+            capital_inflow = np.asarray(flows["capital_inflow"], dtype=float)
+        self._grow("capital", invest + capital_inflow)
 
         if self.energy_system.mode == "legacy":
             energy_cost = self._p("energy_unit_cost", 1.0) * np.power(

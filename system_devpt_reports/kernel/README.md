@@ -80,8 +80,8 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | Capability regression signal | `validate_capabilities` detects regressions (previously-`supported` caps now FAIL, via `citation_cache`) and emits a `capability_regression` kernel signal. |
 | Tool-bypass detection | `scripts/ops/detect_tool_bypass.py` surfaces repeated raw Reads on atlas-indexed files via `pattern_engine.detect_repeated_events`. |
 
-[SUGGESTION KRN-01 · P1] Report DORMANT count each iteration; DEPRECATE and archive capabilities with no planned consumer. [/SUGGESTION]
-[SUGGESTION KRN-02 · P1] Activate relation/hierarchy retrievers via the city graph first. [/SUGGESTION]
+[SUGGESTION KRN-01 · P1] Open: report DORMANT count each iteration; registry still carries dormant capabilities. [/SUGGESTION]
+[SUGGESTION KRN-02 · P1] ~~Dormant retrievers~~ — **closed**: `retrieval/relation_retriever.py` + `retrieval_engine.retrieve_relations()`. [/SUGGESTION]
 
 ### 3.5 Dev loop & autonomy (details in `agent_runtime/README.md`)
 
@@ -105,6 +105,18 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | Project health index | `scripts/dev/render_index.py` writes a `generated_reports/INDEX.md` health badge from report inventory + schema check + capability validation. |
 | Agent onboarding | `onboarding.md` fragment (in `FRAGMENT_ORDER`) points agents at `project_history` + `list_capabilities`/`report_inventory` instead of full-report reads. |
 
+### 3.7 Loopholes closed in the kernel
+| ID | Evidence |
+|---|---|
+| KRN-02 | `retrieval/relation_retriever.py` over typed city relations |
+| KRN-04 | `persistence/db.py` busy timeout on RO/RW + `topic_ops.py doctor` lock probe |
+| KRN-05 | `usage.md` restamped with the real smoke result |
+| KRN-06 | `hypothesis/claim_strength.py` enforced by `kernel_bus.publish_observation` |
+| KRN-07 | `compression_engine.py:min_support` + `n` in search metadata |
+| KRN-08 | `retrieval/retrieval_engine._persisted_episodic` survives process restarts |
+| DOC-03/DOC-07 | stale rows reconciled; `04_iteration_log.md` adopted as append-only log |
+| DBT-01/02 | topic edits via `topic_ops.py`; live debate paths asserted in tests |
+
 ## 4. Architecture (writers → canonical store → readers)
 
 ```
@@ -121,9 +133,9 @@ topic_ops.py / record_removal.py / engine/expand.py ──► kernel semantic_me
 - **Not vector embeddings:** `argu_god/engine/vector_store.py` provides ChromaDB + `all-MiniLM-L6-v2` (`embed()`/`search_similar()`) for semantic retrieval/dedup (`dedup.py`), but the autonomous gate deliberately does not call it (model load/latency).
 - Exit codes: `0` success (contradictions are advisory flags), `1` error (`Topic not found`, unknown endpoint), `2` argument error. Relation vocabulary for new edges: `{contradicts, requires, supports, supersedes}` (legacy relations survive only inside backfilled data).
 
-[LOOPHOLE DBT-03 · S2] The debate analyzer expects `refutes`; the kernel vocabulary has no `refutes`. [/LOOPHOLE]
-[SUGGESTION KRN-03 · P2] Measure the gate's false-negative rate (paraphrases) with the adversarial eval; optional embedding *candidate* retrieval in a sidecar. [/SUGGESTION]
-[SUGGESTION KRN-06 · P1] Encode `claim_strength ∈ {HYPOTHESIS, REPLICATED, FALSIFICATION_PASSED, VALIDATED_OOS}` in the gate so “no finding above HYPOTHESIS without multi-seed + falsify” can't be bypassed. [/SUGGESTION]
+[LOOPHOLE DBT-03 · S2] ~~Vocabulary mismatch~~ — **closed**: `argu_god/engine/relation_vocab.normalize_relation` maps legacy `refutes` to `contradicts`. [/LOOPHOLE]
+[SUGGESTION KRN-03 · P2] Open: false-negative rate still needs the adversarial eval corpus. [/SUGGESTION]
+[SUGGESTION KRN-06 · P1] ~~Convention only~~ — **closed**: `hypothesis/claim_strength.py` enforced in `kernel_bus.publish_observation`; overstated claims downgrade. [/SUGGESTION]
 
 ## 6. CLI reference (`conda run -n myenv python scripts/kernel/topic_ops.py …`)
 
@@ -150,10 +162,10 @@ Global: `--dry-run` (no writes), `--json`, `--quiet/-q` — position before or a
 
 ## 8. Open questions & suggestions
 
-[LOOPHOLE KRN-05 · S2] `usage.md` says “Last verified 2026-08-29”, before the bus/registry/adapters. Re-run smoke (9/9) and re-stamp. [/LOOPHOLE]
-[LOOPHOLE KRN-04 · S2] One SQLite file serves server, CLI scripts, hot-reload and loops — add WAL + busy-timeout + single-writer queue. [/LOOPHOLE]
-[SUGGESTION INT-06 · P1] Treat FireFlow as a domain source with `app@commit` + `fee_policy_version`; policy change → concept-level HISTORICAL. [/SUGGESTION]
-[SUGGESTION KRN-07 · P2] Make compression min-support configurable and expose `n` to the LLM with each consolidated node. [/SUGGESTION]
+[LOOPHOLE KRN-05 · S2] ~~Stale manual~~ — **closed**: `usage.md` restamped 2026-11-02 with the honest 14/15 result. [/LOOPHOLE]
+[LOOPHOLE KRN-04 · S2] ~~Lock visibility~~ — **closed**: `busy_timeout` on RO/RW connections + `topic_ops.py doctor` write probe; single-writer queue remains a convention. [/LOOPHOLE]
+[SUGGESTION INT-06 · P1] ~~Unversioned FireFlow findings~~ — **closed**: `economy/provenance.py` stamps `app_commit` + `fee_policy_version` + `offer_template_version`; policy change flips findings to `HISTORICAL`. [/SUGGESTION]
+[SUGGESTION KRN-07 · P2] ~~Thin support~~ — **closed**: `min_support` config + `n`/`min_support` in consolidated nodes and search metadata. [/SUGGESTION]
 [VERIFY KRN-01] Current registry counts by status? [/VERIFY]
-[VERIFY KRN-06] Is the above-HYPOTHESIS rule enforced in code or only by convention? [/VERIFY]
+[VERIFY KRN-06] Enforced in `hypothesis/claim_strength.py` via `kernel_bus.publish_observation`; overstated claims are downgraded with reasons. [/VERIFY]
 Planning-chat items not yet built: hierarchy/relation retrievers; `promote --keep` (parallel ACTIVE trees); full 14-step city loop as a formal workflow (only one slice exists).

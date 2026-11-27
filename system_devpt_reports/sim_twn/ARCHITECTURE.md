@@ -10,7 +10,7 @@ claims. The repo stands on these modules and the handouts under
 |---|---|---|
 | TWN | `codebase/modules/digital_twins/` | frozen city-state adapter; source of truth tiers and series |
 | common | `codebase/modules/common/` | provenance, anchor rule, run store, adapters |
-| data vault | `codebase/modules/data_vault/` | append-only observations, manifest, fetchers, imputation, coverage |
+| data vault | `codebase/modules/data_vault/` | append-only observations, manifest, fetchers, manual drops (`manual.py`), imputation, coverage |
 | SMDE core | `codebase/modules/model_discovery/` | graph, hypotheses, registry, promotion gate, discovery loop |
 | model generator | `codebase/modules/model_discovery/{mechanisms,fit,validation_lab,codegen}` | fit forms, LOCO, synthetic recovery, emitted code |
 | H12 validation | `codebase/modules/model_discovery/{backcast,holdout,cycle,reproducibility}` | rolling backcast, LOCO by tier, one stored discovery cycle |
@@ -282,12 +282,19 @@ vault raw ─► WDI/PWT parsers ─► data/country_accounts.db
              ext/earth/closed.py ──────┘ focal + rest-of-world, conservation
                                       │
                          data/reports/h19_accounts.json
+                         data/reports/h27_{world_share,coupling}.json
 ```
 
 - `data_vault/ids.py` resolves `country:<ISO3>` and returns `unmapped` for an
   unknown code or a WDI aggregate. `data/vault/id_map.json` carries 217 country
   entries with region, income, `boundary_type` and a data-derived
   `historical_boundaries` flag.
+- `ext/earth/world_share.py` (H27) reports the focal output/energy share of the
+  world at start and end, using `country_year` sums and an observed rest-of-world
+  growth path. `ext/earth/coupling.py` runs the same starts against the H19
+  `rest_of_world` node under three growth scenarios and reports whether the
+  world pool or the city constraint binds. World totals are never rescaled: the
+  reporting-country count is carried beside every share.
 - The vault keeps the raw PWT/WDI files and checksums. The database keeps only
   aggregated country-year tables, so no per-observation vault rows and no
   rasters are added. A rebuild is about 4.5 s offline and the SQLite file is
@@ -366,6 +373,7 @@ conda run -n myenv python scripts/sim/earth/h19_country_accounts.py --year 2023
 conda run -n myenv python scripts/sim/earth/h19_country_accounts.py --offline  # manifest only
 conda run -n myenv python scripts/sim/earth/h25_shocks.py --n 320 --seed 23  # H25 reports
 conda run -n myenv python scripts/sim/engine/growth_sources.py               # G1 attribution
+conda run -n myenv python scripts/sim/engine/h26_calibration.py              # H26 calibration
 conda run -n myenv python scripts/sim/engine/run_gates.py                    # H20, offline
 conda run -n myenv python scripts/vault/ff_ingest.py --kind sensor --export FILE
 conda run -n myenv python scripts/ops/run_tests.py
@@ -480,7 +488,10 @@ ext/resources/energy.py       demand = output * intensity / service_rate
         │                     fossil curve + renewable premium (learning)
 ext/resources/materials.py    in-use stock, extraction scarcity curve,
         │                     recycled = circularity * demand (Eurostat CMUR)
-ext/analysis/dematerialization.py  100x/1000x required circularity
+ext/analysis/dematerialization.py  100x/1000x required circularity, curve vs gX
+ext/earth/materials_balance.py     UNEP world extraction vs use (H27)
+ext/earth/world_share.py           world share, target modes (H27)
+ext/earth/coupling.py              closed-Earth scenarios (H27)
         │
 ext/gates/g6_world.py (rewritten, 2013-2024) ─┐
 ext/gates/g9_material_intensity.py ───────────┴─► data/reports/gates.json
@@ -516,6 +527,7 @@ scripts/sim/earth/h23_resource_sourcing.py ─► registry provenance
 ```
 data_vault/fetchers/ghsl.py         4 UCDB zips -> one row per urban centre
 data_vault/fetchers/urban_audit.py  urb_cpop1 / urb_lpop1 population (EU)
+data_vault/fetchers/oecd_fua.py     FUA GDP / employment / productivity (H27)
         │
 ext/cities/table.py                 data/city_layer.db  (the only city store)
         │                           city:<id> resolver, boundary_type,
@@ -559,8 +571,16 @@ scripts/vault/fetch_city_layer.py ─► city_layer.json, city_consistency.json,
   drifts back to ~1.21-1.25 by 5,000 as small dispersed cities enter. Interval
   coverage stays at 0.955. Per-tier curves are in `city_imputation.json`.
 - Disk: 129.8 MB of zips, parsed in place (no extracted duplicate), 0 duplicate
-  files, full build + reports in ~10 s. UN WUP 2018 (404) and OECD metro areas
-  (403 / no SDMX dataflow) are `blocked` rows, not omissions.
+  files, full build + reports in ~10 s. UN WUP 2018 (404) is a `blocked` row, not
+  an omission.
+- **H27 update (2026-11-24):** the OECD metropolitan dataflow does exist at
+  `sdmx.oecd.org`; the H24 note above is stale. `fetchers/oecd_fua.py` fetches
+  `OECD.CFE.EDS:DSD_FUA_ECO@DF_ECONOMY(1.1)` as SDMX CSV (2000-2023, 57,331
+  rows, 553 FUAs; GDP/employment/labour productivity in PPP dollars, 545 FUAs
+  with PPP GDP) and `scripts/vault/fetch_oecd_fua.py` registers it
+  (`data/reports/oecd_fua.json`). The city layer is **not** rebuilt: H27 does
+  not touch it, so `city_layer.json` keeps the old blocked row until a later
+  handout decides whether to use this table for G2's output side.
 
 ## Shock library and stressed attainability (H25)
 
@@ -621,6 +641,108 @@ scripts/sim/earth/h25_shocks.py ─► h25_episodes.json, h25_shocks.json
   50-year multiple from 0.25x to 31.4x. Open gap `growth_structure_ak` is H26's
   input; no default changed.
 
+## Calibration, identifiability and parsimony (H26)
+
+```
+ext/pins/baseline_pins.json   pinned baseline multiples + gate stamp per version
+ext/pins/__init__.py          load / pinned() / compute()
+ext/calibration/targets.py    four free-slice targets, one instance per country
+ext/calibration/simulate.py   projections from the anchored H19 start states
+ext/calibration/emulator.py   ridge + polynomial features, 5-fold held-out error
+ext/calibration/history_matching.py  Sobol screen -> implausibility -> ABC
+ext/calibration/identifiability.py   shrinkage + sensitivity + budget + freeze
+ext/calibration/ensemble.py   gates on posterior draws, headline, H22 re-run
+scripts/sim/engine/h26_calibration.py ─► h26_{targets,calibration,headline}.json
+```
+
+- Targets use only slices the ledger marks free: PWT `rgdpna`/`csh_i`/`rnna`
+  1970–1989/90 and WDI population 1970–1990, with 12 country instances (three
+  per income group) and each country's own start state. Energy intensity,
+  material intensity and factor shares are **blocked**, not substituted (see
+  `validation_ledger.md`). The ledger is now 41 slices and checks sourcing vs
+  gate, calibration vs gate and sourcing vs calibration.
+- History matching found **no parameter draw that matches the training targets
+  jointly**: `investment_share` (min implausibility 3.34) and
+  `population_growth` (11.70) are structural misfits, and no draw in the
+  widened prior satisfies growth and capital-output together. The ensemble is
+  therefore the least-implausible 10% of the screen (39 of 384 draws), labelled
+  `mode = "least_implausible"`; ABC accepted 0 of 3000 because the region is
+  empty. The emulator's held-out R² is 0.40 (growth), 0.53 (capital-output),
+  0.15 (investment share) and −0.97 (population growth).
+- Identifiability: **0 identified, 64 weakly identified, 57 unidentified**;
+  shrinkage is prior-to-posterior sd ratio and sensitivity is the emulator's
+  linear-term share (not a Sobol index). The budget is 30: 13 sourced parameters
+  plus the 17 best-ranked weakly identified ones stay active; the other 99 are
+  `frozen` at their documented default in `params/registry.json`. No default
+  changed, so `legacy_h21` (2.5516) and `sourced_h25` (33.752) both reproduce.
+- Gates once on the ensemble: the median draw scores **1/10** (only G10 passes;
+  G6 is unavailable on that draw), against the baseline 3/10. Across draws the
+  pass share is G10 0.67, G9 0.33, everything else 0. The calibrated parameter
+  set trades away G4/G7/G9 to fit growth and capital-output; that is reported,
+  not hidden.
+- Headline (50 years, median multiple, 100x/1000x reach, dual-1000):
+  baseline 33.75 / 0% / 0% / 0%; widened prior 829 / 100% / 45.3% / 40.6%;
+  hybrid sourced 556 / 100% / 27.3% / 21.1%; calibrated ensemble 52.3 / 26.6% /
+  0% / 0%. Every row carries the ensemble stamp; older H18/H22/H23/H25 headline
+  tables are superseded.
+
+## Manual data drops (H27)
+
+```
+data_vault/manual.py          Drop registry, content classifier, validators
+data_vault/store.py           register_raw(..., manual=True, metadata=...)
+scripts/vault_ingest_manual.py ─► data/reports/manual_drop.json
+docs/manual_drop.md           what to drop, naming, sidecar, refusal rules
+```
+
+- Three expected drops are recognised by **content**, never by filename:
+  `unep_mfa` (UNEP IRP material flows, wide CSV), `wpp_2024` (WPP demographic
+  indicators, XLSX or CSV) and `oecd_fua_economy` (normally fetched, accepted
+  as a manual export so the two paths cannot diverge).
+- Validators refuse HTML/XML pages, PDFs, non-XLSX zips, files under 1 KB, a
+  missing required column and exports under the drop's minimum row count. An
+  unrecognised file is reported `unclassified` and left out of the manifest.
+  One bad file does not stop the others; the CLI exits 0 and records counts.
+- Registered entries carry `manual = true`, `manual_meta.validation` (rows,
+  columns, years, sheets, flows) and `license_status`. A `<file>.meta.json`
+  sidecar supplies `url`/`license`; without it the provider page is recorded
+  and the licence stays `unconfirmed`. Nothing is invented; content is never
+  executed and no observation is appended.
+- Inbox state: `unep_mfa` (17,094 rows, 231 countries, 9 flows `DE`/`DMC`/
+  `DMI`/`EXP`/`IMP`/`PTB`/`RMC`/`RME_EXP`/`RME_IMP`, 1970–2019) and `wpp_2024`
+  (21,983 rows, 65 columns, no age structure) are registered. MRIO is absent,
+  so MRIO-dependent work stays `blocked`; both licences are unconfirmed until
+  the user supplies the notes.
+
+## World share, materials balance and coupling (H27)
+
+```
+ext/earth/world_share.py       world totals, starts, share record, target modes
+ext/earth/materials_balance.py UNEP world extraction vs use
+ext/earth/coupling.py          closed-Earth scenarios and binding level
+ext/analysis/dematerialization.py  required c / gI vs allowed extraction growth
+scripts/sim/earth/h27_world_share.py ─► h27_{world_share,materials_curve,
+                                            materials_balance,coupling}.json
+```
+
+- World totals at 2023 are sums over reporting `country_year` rows: 182
+  countries for PWT output (161.7 T 2017 US$) and 149 for WDI energy (14.60 P
+  kgoe). `world_total` has only 2023, so earlier years are summed; the covered
+  count is always reported and never rescaled to a complete world.
+- A focal record carries the start level (observed/derived), the headline
+  multiple (33.752 at 50y), the anchored run's own multiple (0.763, reported as
+  a finding), start/end output and energy shares, and the three target modes
+  (total, per-capita, world-share-normalised 5.728). The materials share stays
+  `missing` because no city material series exists.
+- `materials_balance.py` reads the wide UNEP CSV and sums only the four primary
+  categories. 2019: DE 288.57 Gt vs DMC 287.23 Gt, residual 0.46% (net trade and
+  stock change), extraction growth 2.34%/yr (1970–2019).
+- Coupling uses the H19 `rest_of_world` node. At 2011 world energy use is
+  0.59% below derived production, so any city growth makes the world pool bind
+  under static and observed growth; the city's own binder (energy 43%,
+  materials 57% of years in the headline run) is the other layer. Materials are
+  never split from the world total across a city.
+
 ## Open items
 
 | Item | Status |
@@ -630,7 +752,7 @@ scripts/sim/earth/h25_shocks.py ─► h25_episodes.json, h25_shocks.json
 | H18: 1000x needs recycling ≥0.998; Eurostat CMUR is 1.3–32.7% and the hybrid run reaches 1000x in 0%. The materials loop is not empirically supported | open (`materials loop unsupported`) |
 | H18: 99 of 109 parameters remain `unsourced` (90.8%); top blockers are `substitution_sigma`, `materials_extraction`, `capital_learning_rate` and the governance block | open, source blocked |
 | H19: world trade leaves a +$775B (2.55%) residual; FOB/CIF valuation and reporting differences are the likely cause, not a model choice | open (`h19_balance_trade`) |
-| H19: no global material extraction/use series; UNEP/OECD and MRIO need a size and license decision, so the material balance is `blocked` | open, source blocked |
+| H19/H27: the UNEP manual drop now gives a global extraction/use series (DE 288.57 Gt vs DMC 287.23 Gt in 2019, 0.46% residual), so the old blocked note is superseded; a city-level material series and MRIO still do not exist, so city shares and city binding stay `missing` | open, city source blocked |
 | H19: observed world GDP growth 3.45%/yr (1960–2023) versus the urban engine's 1.89%/yr; a descriptive gap, not tuned | open |
 | H20: stamp is `1/6`; G3 (fertility units), G4 (investment share), G5 (engine backcast) and G6 (energy CAGR) fail and are in the `model_gap` ledger | open (`gate_g3`–`gate_g6`) |
 | H20: G2 had no city output or infrastructure series; a global city layer was needed before scaling could be tested | resolved at H24 (layer built, G2 scored and fails) |
@@ -648,7 +770,7 @@ scripts/sim/earth/h25_shocks.py ─► h25_episodes.json, h25_shocks.json
 | H24: stamp stays `3/9`. G2 is scored and fails: the held-out urban-centre output elasticity is 1.149 [1.115, 1.185] against the engine's agglomeration range 1.000-1.050; India alone (1.049) would be inside | open (`gate_g2`) |
 | H24: city output is a GHSL downscaled PPP raster sum (truth tier `derived`), not a city account; no city has observed output, so the output elasticity inherits the downscaling method | open, source limitation |
 | H24: the city-vs-country output test is `documented`, not scored: city GDP is PPP and the national account is MER (median ratio 0.67, 40 countries above 1); a national PPP series would make the test strict | open, data blocked |
-| H24: UN WUP 2018 city populations return 404 from this host and the OECD metropolitan database answers 403 with no SDMX dataflow; both are `blocked` rows in the fetch log | open, source blocked |
+| H24: UN WUP 2018 city populations return 404 from this host and the OECD metropolitan database answers 403 with no SDMX dataflow; both are `blocked` rows in the fetch log (OECD part superseded in H27: the FUA dataflow answers 200 and is fetched) | open, source blocked |
 | H24: 1,218 Eurostat/H05 rows are outside the tier clustering pool (different boundaries), so their tier is NULL; 32 rows have no country because the territory is not in the WDI 217 | documented limitation |
 | H25: stamp is `3/10`. G10 is scored and fails: engine annual-growth SD under train-fold shocks is 9.57% against the held-out p10-p90 band 2.76-9.48% (n=63 test, 139 train). Per-income bands show the mismatch is structural, not a tuning miss | open (`gate_g10`) |
 | H25: shock transmission to capital, productivity, demand, population and supply is a hypothesis (1.0/0.5/1.0/0.10/0.50); only frequency, depth and duration are observed | documented hypothesis |
@@ -656,6 +778,10 @@ scripts/sim/earth/h25_shocks.py ─► h25_episodes.json, h25_shocks.json
 | H25: the pandemic class is set by 2020-21 output co-movement and confirmed by the crude death rate added to the accounts (+6.5% in 2020, +15.9% in 2021 vs the 2015-19 mean) | resolved 2026-11-22 |
 | H25: G1 fails high because the production function has no diminishing returns to the reproducible factor (energy/materials demand follow output; capital elasticity −0.15). With all TFP mechanisms off the pack reaches 10.28x at 20 years | open (`growth_structure_ak`), H26 input |
 | H25: per-governor shock runs are on the H15 urban harness, whose calm dual pass is 0 for every governor except `agent_hook_disabled` (0.50); the shock comparison is valid as a delta but does not show a governor that survives | documented limit |
+| H26: no draw in the widened prior matches the four training targets jointly; investment share (min implausibility 3.34) and population growth (11.70) are structural misfits, and growth/capital-output cannot be satisfied together | open (`h26_structural_misfit`) |
+| H26: 0 of 121 sampled parameters are identified at the stated thresholds (64 weakly identified, 57 unidentified); the 30-parameter budget is met but not with identified parameters | open (`h26_unidentified`) |
+| H26: gates on the calibrated ensemble median score 1/10 against the 3/10 baseline; fitting growth and capital-output costs G4/G7/G9 | open (`h26_ensemble_gates`) |
+| H26: energy intensity, material intensity and factor shares have no free data slice, so they are absent targets rather than approximate ones | open, data blocked (`h26_no_free_slice`) |
 | H14: `labor` and `finance` binders need needs outside the registry envelope (units mismatch). H17 normalized indices make both reachable (share 1.0) but are opt-in; the default stays `legacy` | resolved at H17 (opt-in) |
 | H14: baseline scenarios flag `sustainable_v2 = False` (fertility ~0.33 replacement while population grows). H17 finds no clamp contribution; births/deaths recorded, no migration mechanism; `sustainable_v2` read clamp-off | documented finding |
 | H15: governance priors have no vault fetcher; 16 governance entries are `unsourced` (`fetch_blocked`) | open, source blocked |
@@ -676,3 +802,21 @@ scripts/sim/earth/h25_shocks.py ─► h25_episodes.json, h25_shocks.json
 | FF `future_industry_engine` named in its README does not exist; signals refresh via 7-day freshness + manual scan | documented, no action |
 | FF gateway receipt dedupe is in-memory | open, FF-side |
 | Brain mapping / agent brain map | planned only |
+
+## Validated core and final closure (H31–H33)
+
+- `ext/core_v2/` is selected by `config["core"]="core_v2"`; `extended_v1`
+  remains the default with its pins and 3/11 stamp. `core_v2` has nine
+  production/capital parameters, its own pin (7.265x) and a 4/11 gate stamp.
+- `ext/core_v2/extensions.py` (H32) adapts H14/H22/H23/H25/H15 mechanisms
+  behind config flags. All six admission candidates were rejected under the
+  frozen protocol; the futuristic adoption layer is a scenario only. No
+  constraint in the admitted (empty) set can bind. The frontier lives in
+  `docs/feasibility_frontier.md`.
+- `ext/h33/` ports leakage-safe city calibration, twin-field attribution,
+  focal-city world share, closed-Earth scenarios and stressed governor
+  comparison onto `core_v2`. It writes `docs/RESEARCH_REPORT.md` through
+  `scripts/final_report.py` and stores one reproducible run. Entry criteria
+  stay 1/3; gated agent/governance work remains closed.
+- The final research report is `MECHANISTIC_SCENARIO`; it states required
+  conditions, not forecasts, and records failed gates as `model_gap` rows.

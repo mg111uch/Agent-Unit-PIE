@@ -13,6 +13,8 @@ each pass.
 | `integration/AUDIT.md` | Read-only economy/FireFlow audit with verified/inferred marks |
 | `integration/CONTRACT.md` | Proposed system of record, flows, tier mapping (awaiting approval) |
 | `H01_base.md` … `H19_country_closed_accounts.md` | Working handouts with completion reports appended |
+| `../03_loopholes_and_suggestions.md` · `../04_iteration_log.md` | Register with ✅ DONE markers and the iteration that closed each loophole |
+| `../agent_core/README.md` · `../agent_runtime/README.md` · `../economy/README.md` · `../fireflow_app/README.md` · `../kernel/README.md` · `../debate_argu/README.md` · `../digital_twins/README.md` · `../populaDyn_simu/README.md` | Module-level maps of implemented loophole IDs with file+symbol evidence |
 | `../populaDyn_simu/ext/README.md` | H03 SIM extension contract, mechanisms, scoring |
 | `../populaDyn_simu/ext/H03_5000_run_report.md` | Detailed 5,000-scenario result |
 
@@ -23,7 +25,7 @@ Module contracts live next to the code:
 - `codebase/modules/model_discovery/README.md` — SMDE core + `generated/`
 - `system_devpt_reports/populaDyn_simu/ext/README.md` — new SIM code contract
 
-Master doc set remains `system_devpt_reports/00_README_master.md`.
+Master doc set remains `system_devpt_reports/00_README_master.md`. The H01 frozen-file guard (`scripts/ops/freeze_manifest.py`) is complemented by the STR-01 freeze guard (`data/workflows/freeze.json` + `scripts/ops/check_freeze.py`) in CI.
 
 ## Standing rules
 

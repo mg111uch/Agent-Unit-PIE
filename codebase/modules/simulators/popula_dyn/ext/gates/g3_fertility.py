@@ -21,6 +21,7 @@ import numpy as np
 
 from modules.simulators.popula_dyn.ext import initialize, packs, population
 from modules.simulators.popula_dyn.ext.aggregate import AggregateModel
+from modules.simulators.popula_dyn.ext.demography import data as demo_data
 from modules.simulators.popula_dyn.ext.earth import accounts
 from modules.simulators.popula_dyn.ext.gates import data, framework, splits
 
@@ -32,11 +33,11 @@ INCOME_STEP = 1.25
 MECHANISMS = ("density_stress", "role_status", "demographic_transition",
               "social_withdrawal")
 UNAVAILABLE = {
-    "density_stress": "no country land-area or density series in the vault, so "
-                      "the observed density elasticity cannot be estimated",
     "social_withdrawal": "tie loss has no observed country counterpart; the "
                          "mechanism cannot be scored against data",
 }
+DENSITY_MIN_COUNTRIES = 60
+DENSITY_STEP = 1.25
 
 
 def _ols(x: np.ndarray, y: np.ndarray) -> Optional[Dict[str, float]]:
@@ -52,6 +53,34 @@ def _ols(x: np.ndarray, y: np.ndarray) -> Optional[Dict[str, float]]:
     r2 = 1.0 - float(np.sum(resid ** 2)) / ss_tot if ss_tot > 0 else None
     return {"n": len(x), "slope": float(slope), "intercept": float(intercept),
             "se": se, "r2": r2}
+
+
+def _partial_slope(rows: List[Dict[str, Any]], key: str
+                   ) -> Optional[Dict[str, float]]:
+    """Coefficient of `key` in log birth rate ~ log GDP pc + key."""
+    keep = [r for r in rows if all(r.get(k) is not None and r[k] > 0
+                                   for k in ("gdp_per_capita", key))]
+    if len(keep) < 10:
+        return None
+    y = np.log([r["birth_rate"] for r in keep])
+    x = np.column_stack([np.ones(len(keep)),
+                         np.log([r["gdp_per_capita"] for r in keep]),
+                         np.log([r[key] for r in keep])])
+    coef, *_ = np.linalg.lstsq(x, y, rcond=None)
+    resid = y - x @ coef
+    sxx = float(np.sum((x[:, 2] - x[:, 2].mean()) ** 2))
+    if sxx <= 0:
+        return None
+    se = math.sqrt(float(np.sum(resid ** 2)) / (len(keep) - 3) / sxx)
+    return {"slope": float(coef[2]), "se": se, "n": len(keep)}
+
+
+def _density(year: int) -> Dict[str, float]:
+    """WPP population density (persons/km2), the H28 density series."""
+    return {r["country"]: float(r["density"])
+            for r in demo_data.panel()
+            if r["year"] == year and r.get("density") is not None
+            and r["density"] > 0}
 
 
 def _cross_section(conn) -> Dict[str, Any]:
@@ -79,12 +108,16 @@ def _cross_section(conn) -> Dict[str, Any]:
     if year is None:
         return {}
     rows = sorted(usable[year], key=lambda r: r["country"])
+    dens = _density(year)
+    for row in rows:
+        row["density"] = dens.get(row["country"])
     split = splits.country_split([r["country"] for r in rows])
     test_codes = set(split["test"])
     test = [r for r in rows if r["country"] in test_codes]
     train = [r for r in rows if r["country"] not in test_codes]
     return {"year": year, "rows": rows, "train": train, "test": test,
-            "split": split, "held_out": pick}
+            "split": split, "held_out": pick,
+            "density_rows": sum(r["density"] is not None for r in rows)}
 
 
 def _model_point() -> Dict[str, Any]:
@@ -126,11 +159,38 @@ def _elasticity(mech: str, point: Dict[str, Any], step: float) -> float:
     return math.log(bumped / base) / math.log(step)
 
 
+def _density_elasticity(mech: str, point: Dict[str, Any],
+                        step: float) -> float:
+    """Fertility elasticity to density, varying area at fixed output."""
+    cfg = point["config"]
+    params = dict(cfg.get("params") or {})
+
+    def p(name: str, default: Any) -> Any:
+        return params.get(name, default)
+
+    def mult(area: float) -> float:
+        value, _ = population.fertility_multiplier(
+            np.array([point["population"]]), np.array([point["output"]]),
+            np.array([area]), point["labor_need"], p, [mech])
+        return float(value[0])
+
+    base = mult(point["area"])
+    bumped = mult(point["area"] / step)
+    if base <= 0 or bumped <= 0:
+        return float("nan")
+    return math.log(bumped / base) / math.log(step)
+
+
 def run(conn=None) -> Dict[str, Any]:
     if conn is None:
         conn = data.accounts_conn()
     panel = _cross_section(conn)
-    source_ids = [data.BIRTH, data.WDI_GDP_CONST, data.WDI_POP]
+    source_ids = [data.BIRTH, data.WDI_GDP_CONST, data.WDI_POP,
+                  demo_data.SOURCE_ID]
+    dens_train = _partial_slope(panel["train"], "density") \
+        if panel.get("density_rows", 0) >= DENSITY_MIN_COUNTRIES else None
+    dens_test = _partial_slope(panel["test"], "density") \
+        if panel.get("density_rows", 0) >= DENSITY_MIN_COUNTRIES else None
     if not panel:
         return framework.unavailable(
             "G3", "demographic transition", source_ids=source_ids,
@@ -154,17 +214,31 @@ def run(conn=None) -> Dict[str, Any]:
             components.append({"mechanism": mech, "status": "unavailable",
                                "detail": UNAVAILABLE[mech]})
             continue
-        elastic = _elasticity(mech, point, INCOME_STEP)
-        tolerance = float(1.96 * test_fit["se"])
-        sign_match = bool(np.sign(elastic) == np.sign(test_fit["slope"]))
-        slope_gap = abs(float(elastic) - float(test_fit["slope"]))
+        if mech == "density_stress":
+            if dens_train is None or dens_test is None:
+                components.append({
+                    "mechanism": mech, "status": "unavailable",
+                    "detail": "WPP density series has too few countries"})
+                continue
+            elastic = _density_elasticity(mech, point, DENSITY_STEP)
+            observed = dens_test
+            tolerance = float(1.96 * dens_test["se"])
+            sign_match = bool(np.sign(elastic) == np.sign(observed["slope"]))
+            slope_gap = abs(float(elastic) - float(observed["slope"]))
+        else:
+            elastic = _elasticity(mech, point, INCOME_STEP)
+            observed = test_fit
+            tolerance = float(1.96 * test_fit["se"])
+            sign_match = bool(np.sign(elastic) == np.sign(observed["slope"]))
+            slope_gap = abs(float(elastic) - float(observed["slope"]))
         inside = bool(sign_match and slope_gap <= tolerance)
         components.append({
             "mechanism": mech,
             "status": "pass" if inside else "fail",
             "model_elasticity": elastic,
-            "observed_test_slope": test_fit["slope"],
-            "observed_train_slope": train_fit["slope"],
+            "observed_test_slope": observed["slope"],
+            "observed_train_slope": (dens_train["slope"] if mech ==
+                                     "density_stress" else train_fit["slope"]),
             "sign_match": sign_match,
             "tolerance_95ci": tolerance,
             "slope_gap": slope_gap,
@@ -178,9 +252,9 @@ def run(conn=None) -> Dict[str, Any]:
     status = "fail" if any(c["status"] == "fail" for c in tested) else (
         "pass" if tested else "unavailable")
     detail = ("; ".join(f"{c['mechanism']}: {c['detail']}" for c in components)
-              + ". The model-side elasticity is measured in model units; "
-              "there is no output-unit conversion to GDP per capita, so the "
-              "magnitude gap is a unit-normalisation gap, not a tuned effect.")
+              + ". The model point is initialised from vault data and declares "
+              "output/population units; density comes from WPP 2024 on the "
+              "same held-out fold. Magnitudes are model scenarios, not fits.")
     return framework.result(
         "G3", "demographic transition", status, source_ids=source_ids,
         metric="held-out country elasticity of log birth rate to log GDP pc",
@@ -189,6 +263,7 @@ def run(conn=None) -> Dict[str, Any]:
                    "income_step": INCOME_STEP},
         observed={"year": panel["year"], "train": train_fit,
                   "test": test_fit,
+                  "density_train": dens_train, "density_test": dens_test,
                   "n_train": len(panel["train"]),
                   "n_test": len(panel["test"])},
         model={"operating_output_per_capita": point["output_per_capita"],
@@ -206,11 +281,15 @@ def run(conn=None) -> Dict[str, Any]:
              "years": [panel["year"], panel["year"]], "countries": "split:test"},
             {"source_id": data.WDI_POP, "variable": "population",
              "years": [panel["year"], panel["year"]], "countries": "split:test"},
+            {"source_id": demo_data.SOURCE_ID,
+             "variable": "Population Density, as of 1 July (persons per square km)",
+             "years": [panel["year"], panel["year"]], "countries": "split:test"},
         ],
+        units=("output", "population"),
         detail=detail, suspected=(
-            "income_reference=1.0 while model output per capita is ~1e-3, so "
-            "the saturating income signal is nearly flat; no output-unit to "
-            "GDP-per-capita conversion is declared"),
+            "income_reference and transition weights remain scenario values; "
+            "a unit-declared start state does not by itself close the "
+            "magnitude gap between model output and GDP per capita"),
         components=components)
 
 

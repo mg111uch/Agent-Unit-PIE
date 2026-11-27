@@ -59,6 +59,14 @@ live use.
 | `scripts/h19_country_accounts.py` | `scripts/sim/earth/h19_country_accounts.py` |
 | `scripts/h25_shocks.py` | `scripts/sim/earth/h25_shocks.py` |
 | `scripts/growth_sources.py` | `scripts/sim/engine/growth_sources.py` |
+| `scripts/h26_calibration.py` | `scripts/sim/engine/h26_calibration.py` |
+| — (new, H28) | `scripts/sim/engine/h28_demography.py` |
+| — (new, H29) | `scripts/sim/engine/h29_city.py` |
+| — (new, H30) | `scripts/sim/engine/h30_audit.py` |
+| — (new, H31) | `scripts/sim/engine/h31_core_v2.py` |
+| — (new, H32) | `scripts/sim/engine/h32_extensions.py` |
+| — (new, H33) | `scripts/sim/engine/h33_final.py` |
+| — (new, H33) | `scripts/final_report.py` |
 | `scripts/h18_sourcing_report.py` | `scripts/sim/sourcing/h18_sourcing_report.py` |
 | `scripts/benchmark_agents.py` | `scripts/sim/humans/benchmark_agents.py` |
 | `scripts/vault_ingest.py` | `scripts/vault/vault_ingest.py` |
@@ -69,6 +77,9 @@ live use.
 | `scripts/impute_report.py` | `scripts/vault/impute_report.py` |
 | `scripts/fetch_city_layer.py` | `scripts/vault/fetch_city_layer.py` |
 | `scripts/ff_ingest.py` | `scripts/vault/ff_ingest.py` |
+| `scripts/fetch_oecd_fua.py` | `scripts/vault/fetch_oecd_fua.py` |
+| — (new, H27) | `scripts/vault_ingest_manual.py` |
+| `scripts/h27_world_share.py` | `scripts/sim/earth/h27_world_share.py` |
 | `scripts/topic_ops.py` | `scripts/kernel/topic_ops.py` |
 | `scripts/backfill_topics.py` | `scripts/kernel/backfill_topics.py` |
 | `scripts/prune_kernel_logs.py` | `scripts/kernel/prune_kernel_logs.py` |

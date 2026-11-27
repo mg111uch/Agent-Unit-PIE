@@ -1,0 +1,249 @@
+{
+ "version": "h26-v1",
+ "window": [
+  1970,
+  1990
+ ],
+ "instances": [
+  {
+   "code": "ABW",
+   "income": "High income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "DEU",
+   "income": "High income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "MAC",
+   "income": "High income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "BDI",
+   "income": "Low income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "GNB",
+   "income": "Low income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "NER",
+   "income": "Low income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "AGO",
+   "income": "Lower middle income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "GIN",
+   "income": "Lower middle income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "NAM",
+   "income": "Lower middle income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "ALB",
+   "income": "Upper middle income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "FJI",
+   "income": "Upper middle income",
+   "start": 1970,
+   "end": 1990
+  },
+  {
+   "code": "MEX",
+   "income": "Upper middle income",
+   "start": 1970,
+   "end": 1990
+  }
+ ],
+ "observed": {
+  "ABW": {
+   "income": "High income",
+   "growth_multiple": 6.457580713303221,
+   "investment_share": 0.3828759968280793,
+   "capital_output": 2.2161411774623954,
+   "population_growth": 1.0645122985581001
+  },
+  "DEU": {
+   "income": "High income",
+   "growth_multiple": 1.6744105910699507,
+   "investment_share": 0.2977655440568924,
+   "capital_output": 3.6790775832291045,
+   "population_growth": 1.0161667071066747
+  },
+  "MAC": {
+   "income": "High income",
+   "growth_multiple": 4.389609754330198,
+   "investment_share": 0.3034654214978218,
+   "capital_output": 2.504714095193042,
+   "population_growth": 1.3013022735396043
+  },
+  "BDI": {
+   "income": "Low income",
+   "growth_multiple": 1.9672971515068882,
+   "investment_share": 0.12448319885879744,
+   "capital_output": 1.7865185413387632,
+   "population_growth": 1.5825406069285572
+  },
+  "GNB": {
+   "income": "Low income",
+   "growth_multiple": 1.464377462222695,
+   "investment_share": 0.18863933309912687,
+   "capital_output": 2.1348789544440425,
+   "population_growth": 1.6660917209528356
+  },
+  "NER": {
+   "income": "Low income",
+   "growth_multiple": 1.0008866434427253,
+   "investment_share": 0.17037892974913119,
+   "capital_output": 6.954322434453415,
+   "population_growth": 1.7818427942433512
+  },
+  "AGO": {
+   "income": "Lower middle income",
+   "growth_multiple": 1.3305594949804493,
+   "investment_share": 0.3321932084858418,
+   "capital_output": 2.896539054921908,
+   "population_growth": 1.9864652538243313
+  },
+  "GIN": {
+   "income": "Lower middle income",
+   "growth_multiple": 1.816815480773103,
+   "investment_share": 0.052964918129146096,
+   "capital_output": 0.7711024033635395,
+   "population_growth": 1.5042247462615737
+  },
+  "NAM": {
+   "income": "Lower middle income",
+   "growth_multiple": 1.5968730213528741,
+   "investment_share": 0.2201534118503333,
+   "capital_output": 3.0165160508072715,
+   "population_growth": 1.80678297539941
+  },
+  "ALB": {
+   "income": "Upper middle income",
+   "growth_multiple": 1.6627865754794036,
+   "investment_share": 0.19260626509785655,
+   "capital_output": 3.553175129767408,
+   "population_growth": 1.5390186464020483
+  },
+  "FJI": {
+   "income": "Upper middle income",
+   "growth_multiple": 1.9951436124507957,
+   "investment_share": 0.20707063861191272,
+   "capital_output": 1.9301294173586694,
+   "population_growth": 1.4558235502308035
+  },
+  "MEX": {
+   "income": "Upper middle income",
+   "growth_multiple": 2.2664864601778265,
+   "investment_share": 0.1838494889438152,
+   "capital_output": 3.2001935833536437,
+   "population_growth": 1.62983856346379
+  }
+ },
+ "summary": {
+  "growth_multiple": {
+   "n": 12,
+   "median": 1.7456,
+   "log_mad": 0.1546
+  },
+  "investment_share": {
+   "n": 12,
+   "median": 0.1998,
+   "log_mad": 0.2791
+  },
+  "capital_output": {
+   "n": 12,
+   "median": 2.7006,
+   "log_mad": 0.2547
+  },
+  "population_growth": {
+   "n": 12,
+   "median": 1.5608,
+   "log_mad": 0.101
+  }
+ },
+ "slices": [
+  {
+   "target": "growth_multiple",
+   "source_id": "pwt_110",
+   "variable": "rgdpna",
+   "years": [
+    1970,
+    1990
+   ],
+   "free_because": "G7 uses 1990-2014 and G9 2013-2023"
+  },
+  {
+   "target": "investment_share",
+   "source_id": "pwt_110",
+   "variable": "csh_i",
+   "years": [
+    1970,
+    1989
+   ],
+   "free_because": "sourcing uses 2015-2023"
+  },
+  {
+   "target": "capital_output",
+   "source_id": "pwt_110",
+   "variable": "rnna",
+   "years": [
+    1970,
+    1989
+   ],
+   "free_because": "G4 uses 2014 and G7 1990-2014"
+  },
+  {
+   "target": "population_growth",
+   "source_id": "wdi_sp_pop_totl",
+   "variable": "population",
+   "years": [
+    1970,
+    1990
+   ],
+   "free_because": "G3 uses 2019"
+  }
+ ],
+ "blocked": [
+  {
+   "target": "energy_intensity",
+   "source_id": "wdi_eg_use_pcap_kg_oe",
+   "reason": "WDI energy use per capita starts in 1990, inside the sourcing window; G6 then covers 2013-2024, leaving no free year"
+  },
+  {
+   "target": "material_intensity",
+   "source_id": "eurostat_mfa",
+   "reason": "the DMC 1990-2012 window is sourcing and 2013-2023 is G9; no free year exists"
+  },
+  {
+   "target": "factor_shares",
+   "source_id": "pwt_110",
+   "reason": "labsh 2015-2023 already set the `wage_share` prior; re-using it as a target would score the prior against itself"
+  }
+ ],
+ "rule": "a free slice is one no sourced prior and no gate uses; the sourcing windows end in 2012/2015-2024 and gates start in 2013"
+}

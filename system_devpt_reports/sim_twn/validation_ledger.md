@@ -11,8 +11,8 @@ ledger from the registry provenance (sourcing) and each gate row's declared
 `slices` (gate use); `tests/test_h21_foundation.py` fails on any overlap, any
 gate that declares no slices, and re-checks the live gate run.
 
-Current state: **37 slices (13 sourcing, 24 gate), 0 overlaps, clean** (H25
-rerun, ten gates).
+Current state: **41 slices (13 sourcing, 24 gate, 4 calibration), 0 overlaps,
+clean** (H26 rerun, ten gates).
 
 ## Sourcing slices (13)
 
@@ -122,9 +122,9 @@ G10 reads the same WDI `gdp_constant` series the H19 accounts store, split into
 train and test country folds. The shock-library calibration (frequency, depth,
 duration, class mix) is estimated on the **train** fold only; the SD band is the
 **test** fold p10–p90. The same years are therefore used by a gate and by the
-calibration, which is not a sourcing slice, so the ledger rule is unaffected;
-the split is what keeps the scored band clean. Total: 24 gate slices, 13
-sourcing slices, 0 overlaps.
+shock calibration, which is not a sourcing slice, so the ledger rule is
+unaffected; the split is what keeps the scored band clean. Total: 24 gate slices,
+13 sourcing slices, 4 calibration slices, 0 overlaps.
 
 The stress report (`h25_shocks.json`) is a downstream consumer of
 `h25_episodes.json`; it reads no vault source directly and writes no gate
@@ -134,6 +134,27 @@ slices.
 is **not** used to set a parameter and **not** used by any gate: it only
 confirms the pandemic label (2020–21 weighted rate vs the 2015–19 mean). It
 therefore adds no gate slice; the gate total stays 24.
+
+## Calibration slices (4, H26)
+
+`ext/calibration/targets.py` fits four targets on windows that no sourced prior
+and no gate uses. The windows end before 1990; gates start in 2013 and the
+sourcing windows are 2015–2024 (rates) or 1990–2012 (intensities).
+
+| Target | Source | Variable | Years | Why it is free |
+|---|---|---|---|---|
+| `growth_multiple` | `pwt_110` | rgdpna | 1970–1990 | G7 uses 1990–2014, G9 2013–2023 |
+| `investment_share` | `pwt_110` | csh_i | 1970–1989 | sourcing uses 2015–2023 |
+| `capital_output` | `pwt_110` | rnna | 1970–1989 | G4 uses 2014, G7 1990–2014 |
+| `population_growth` | `wdi_sp_pop_totl` | population | 1970–1990 | G3 uses 2019 |
+
+Blocked targets, not substituted: energy intensity (WDI energy use per capita
+starts in 1990, inside the sourcing window, then G6 covers 2013–2024), material
+intensity (sourcing 1990–2012, G9 2013–2023), and factor shares (labsh
+2015–2023 already set the `wage_share` prior, so it cannot also be a target).
+
+The ledger now checks three kinds of overlap: sourcing vs gate, calibration vs
+gate, and sourcing vs calibration.
 
 - Country fold: `sha256("h21:" + ISO3) mod 3`, fold 0 held out. Deterministic,
   no seed, same map everywhere (`ext/gates/splits.py`).
@@ -180,3 +201,71 @@ therefore adds no gate slice; the gate total stays 24.
 - H25 recovery and scar are measured against a same-draw no-shock
   counterfactual, so they are a statement about the engine's own calm path, not
   about an observed recovery.
+
+## H28 additions
+
+Two derived parameters add sourcing slices from the WPP 2024 manual drop;
+their coefficients are recomputed at runtime on the train fold, not injected as
+engine defaults:
+
+| Parameter | Source | Variable | Years |
+|---|---|---|---|
+| `transition_income_coef` | `wpp_2024` | Total Fertility Rate (live births per woman) | 1990–2010 |
+| `density_fertility_coef` | `wpp_2024` | Population Density, as of 1 July (persons per square km) | 1990–2010 |
+
+G3's density series is the same WPP source and variable as
+`density_fertility_coef`, but scores only **2019** on the held-out country
+fold — disjoint from the 1990–2010 fit window. G11 (new, passes) declares five
+WPP gate slices on 1990–2019: Median Age, Crude Birth Rate, Crude Death Rate,
+Life Expectancy at Birth and Net Number of Migrants. None of those variables is
+a sourcing slice, so the ledger is clean by variable as well as by year.
+
+Totals after H28: **49 slices (15 sourcing, 30 gate, 4 calibration), 0
+overlaps**. Country fold stays `sha256("h21:" + ISO3) mod 3`, fold 0 held out;
+G11 uses 1990 as its start and 2019 as its target year, both outside every
+rate-sourcing window (2020–2024). Age shares, female labour participation and
+education WDI series are absent from the vault and stay `blocked`; the WPP
+compact workbook has no age/sex table, so G11's dependency ratio is a derived
+proxy and is reported, never scored against measured shares.
+
+## H29 note
+
+City calibration fits eight existing engine parameters on Delhi population
+rolling origins. Cutoffs 2014 and 2019 are used for fitting; 2001 and 2024 are
+held out. The **held-out** cutoffs alone enter the calibrated-G5 score (0.18%
+vs the H12 trend's 12.1%); the fitted cutoffs are reported as an all-origin
+number (0.24%) and never used for the entry-criteria comparison. The eight
+fitted medians are stored as `derived` in `data/reports/h29_city_calibration.json`
+and are not injected into `registry.json`, so no new sourcing slice is created
+and the machine ledger stays at 49 slices with 0 overlaps. Kanpur has no
+post-2011 observed point, so its transfer test is `unavailable`, not a score.
+
+## H30 note
+
+The machine ledger is unchanged: 49 slices, 0 overlaps. H30 found that the
+H29 calibration started each held-out origin at the cutoff year itself, so the
+held-out population entered the start state/anchor — a method leak, not a
+ledger violation. The leak-free rerun removes 2001 and 2024 from every input
+and starts from 1991 and 2023. G11's new accuracy baseline (naive constant
+median age from the train fold) is a gate tolerance, not a sourcing slice, so
+no new slice is declared. All 11 gates now declare positive and negative
+controls over their scoring helpers; controls pass and no gate is excluded.
+
+## H31 note
+
+`core_v2` adds five calibration slices (PWT `hc`, `emp`, `rtfpna`, WDI
+`death_rate` and a derived depreciation proxy) over 1970-1989. They are declared
+in `targets.CORE_V2_SLICES`, separate from H26's four slices, and the ledger now
+holds 55 slices with **zero overlaps**. H26's four-target contract is unchanged.
+The gate selector patches `packs.build` for one rerun only; gate slices and
+splits are not altered. `core_v2` reads the same anchored start state as the
+old engine and adds no free scale constant; no new gate tolerance is introduced.
+
+## H32 note
+
+The admission protocol reuses the H31 nine free slices and the H31 held-out
+country fold; it adds **no new data slice**. Adapters are flags on `core_v2`
+trajectories, and the shock adapter draws only from the H25 **train-fold**
+library calibration. The futuristic adoption layer has no observed comparator,
+so its parameters are recorded `scenario` (not sourced) and no fit claim is
+made. The machine ledger stays at 55 slices with zero overlaps.

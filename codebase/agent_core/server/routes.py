@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import subprocess
+import sys
 
 from fastapi import Depends, HTTPException
 
@@ -285,6 +287,37 @@ async def make_dir(data: dict, user: dict = Depends(require_auth)):
     except OSError as e:
         raise HTTPException(status_code=400, detail=str(e))
     return {"status": "ok", "path": _rel(full)}
+
+
+@app.post("/api/files/open-location")
+async def open_file_location(data: dict, user: dict = Depends(require_auth)):
+    """Open a workspace directory in the user's system file manager."""
+    path = data.get("path")
+    if not isinstance(path, str):
+        raise HTTPException(status_code=400, detail="path is required")
+    _srv.set_user_workspace(str(user.get("id")))
+    try:
+        full = _srv.ws_resolve(path or ".")
+    except _srv.PathEscapeError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    if not os.path.isdir(full):
+        raise HTTPException(status_code=400, detail=f"Not a directory: {path}")
+    if sys.platform == "win32":
+        commands = [["explorer.exe", full]]
+    elif sys.platform == "darwin":
+        commands = [["open", full]]
+    else:
+        commands = [["xdg-open", full], ["gio", "open", full]]
+    for cmd in commands:
+        try:
+            subprocess.Popen(
+                cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL, start_new_session=True,
+            )
+            return {"status": "ok", "path": _rel(full)}
+        except OSError:
+            continue
+    raise HTTPException(status_code=500, detail="Could not open folder in system file manager")
 
 
 @app.post("/api/files/rename")

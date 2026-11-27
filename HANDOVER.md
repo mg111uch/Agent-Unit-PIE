@@ -53,6 +53,24 @@ conda run -n myenv python -c "import sys;sys.path.insert(0,'codebase');from deve
 1. `data/workflows/research_development.json` + `research_development.md` — **Top-level 12-node loop** `start→orient→version_sync→hypothesis→decide_branch→{experiment,modify_code}→update_knowledge→evaluate→validate→loop→stop` (subgraphs: `kernel_ops.json`, `popu_sim_dev.json`, `stock_analyser_dev.json`). Contracts: `{id,goal,inputs,preconditions,actions,outputs,success,failure,next,mdRef}` via `development/contracts.py`.
 2. `system_devpt_reports/kernel/README.md` + `usage.md` — Kernel capabilities & per-sim lineage/validity/retrieval docs (lazy-load only when task touches `kernel/**`, topics, signals, logs).
 
+## Module READMEs & loophole closure map
+
+Fresh agents: read the module README before editing that module. Each one carries a **loopholes closed** table with file+symbol evidence; the register itself is `system_devpt_reports/03_loopholes_and_suggestions.md` (✅ DONE markers) and history is `04_iteration_log.md`.
+
+| README | Loophole IDs documented there |
+|---|---|
+| `system_devpt_reports/agent_core/README.md` | INT-05 (`economic_*` tools), DBT-06 (import hygiene) |
+| `system_devpt_reports/agent_runtime/README.md` | INT-01/02/04/05/06, OPS-01/02/03/06/07, STR-05, DBT-04 |
+| `system_devpt_reports/debate_argu/README.md` | DBT-01…08 |
+| `system_devpt_reports/digital_twins/README.md` | TWN-01, INT-07, SIM-01 pointer |
+| `system_devpt_reports/economy/README.md` | INT-01…07, REV-02/03/04/07, STR-05 |
+| `system_devpt_reports/fireflow_app/README.md` | INT-01/02/03/04/07, FIN-01…08, OPS-02/04, DOC-01 |
+| `system_devpt_reports/kernel/README.md` | KRN-02/04/05/06/07/08, DOC-03/07, DBT-01/02/03 |
+| `system_devpt_reports/populaDyn_simu/README.md` | SIM-01/02/03 |
+| `system_devpt_reports/sim_twn/README.md` | Pointer to register/log + STR-01 freeze guard |
+
+Plan bridges: `system_devpt_reports/05_implementation_plan.md` (work items), `02_roadmap_master.md` (what is unbuilt).
+
 Plan-mode rule: do NOT re-verify checklist steps 1-5 by reading 10+ implementation files (`development/*`, `kernel/*`). Trust `workflow_engine.enforces transitions`; read extra files only when hypothesis gated to that path.
 
 ## Core Invariants (do not reinvent)

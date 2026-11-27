@@ -23,6 +23,12 @@ The observed top decile comes from the fetched Eurostat DMC-per-GDP trend
 requirement is from the observed value; nothing is tuned to make a target look
 reachable.
 
+H27 task 4 supersedes the single `flat primary extraction` point (which equals
+GDP growth by arithmetic) with a curve over allowed extraction growth `gX`,
+from zero up to the observed world extraction growth when the UNEP manual drop
+is registered: `c = 1 - (1-c0)(1+gX)^H / (M(1+gI)^H)`. The zero-growth row is
+exactly the old single point, so older reports stay comparable.
+
     from ...analysis import dematerialization as dm
     doc = dm.report(stamp)
 """
@@ -34,9 +40,10 @@ import numpy as np
 
 from modules.simulators.popula_dyn.ext.gates import g9_material_intensity as g9
 
-VERSION = "h23-v1"
+VERSION = "h27-v1"
 HORIZON = 50
 TARGETS = {"100x": 100.0, "1000x": 1000.0}
+CURVE_POINTS = 5
 
 
 def _circularity() -> Dict[str, Any]:
@@ -74,13 +81,88 @@ def observed_frontier() -> Dict[str, Any]:
     return out
 
 
+def observed_extraction_growth() -> Dict[str, Any]:
+    """World primary extraction growth from the UNEP manual drop.
+
+    Before H27 the only material evidence was EU consumption; the global series
+    did not exist. When the drop is unregistered the curve falls back to the
+    zero-growth single point and says so.
+    """
+    try:
+        from modules.simulators.popula_dyn.ext.earth import materials_balance as mb
+        doc = mb.report()
+    except Exception as exc:  # noqa: BLE001 - absent vault must not crash a gate
+        return {"status": "unavailable", "detail": str(exc)[:200],
+                "basis": "none"}
+    if doc.get("status") != "ok" or doc.get("growth") is None:
+        return {"status": "unavailable", "detail": doc.get("status"),
+                "basis": "none"}
+    return {"status": "global", "cagr": float(doc["growth"]),
+            "source": doc.get("source"), "window": doc.get("years"),
+            "basis": "UNEP world extraction, all primary categories"}
+
+
 def required_circularity(target: float, intensity_change: float,
-                         c0: float, horizon: int = HORIZON) -> float:
+                         c0: float, horizon: int = HORIZON,
+                         extraction_growth: float = 0.0) -> float:
+    """Circularity that keeps primary extraction on a path growing `gX`/yr.
+
+    `c = 1 - (1 - c0)(1 + gX)^H / (M (1 + gI)^H)`. With `gX = 0` this is the
+    H23 flat-extraction requirement; the extra factor is the only change.
+    """
     demand_growth = target * (1.0 + intensity_change) ** horizon
-    return float(1.0 - (1.0 - c0) / max(demand_growth, 1e-12))
+    allowed = (1.0 - c0) * (1.0 + extraction_growth) ** horizon
+    return float(1.0 - allowed / max(demand_growth, 1e-12))
 
 
-def requirement(target: float, observed: Mapping[str, Any]) -> Dict[str, Any]:
+def required_dematerialization(target: float, extraction_growth: float,
+                               horizon: int = HORIZON) -> float:
+    """Intensity change that keeps primary extraction at `gX`/yr.
+
+    `(1 + gI)^H = (1 + gX)^H / M`, so `gI = (1 + gX) / M^(1/H) - 1`. It does
+    not depend on the circularity level because the same `(1-c0)` cancels.
+    """
+    g_y = float(target ** (1.0 / horizon) - 1.0)
+    return float((1.0 + extraction_growth) / (1.0 + g_y) - 1.0)
+
+
+def curve(target: float, observed: Mapping[str, Any], *,
+          extraction_growth: Optional[Mapping[str, Any]] = None,
+          points: int = CURVE_POINTS,
+          horizon: int = HORIZON) -> Dict[str, Any]:
+    """Required circularity and dematerialization vs allowed extraction growth."""
+    top = observed.get("dematerialization_top_decile")
+    c0 = (observed.get("circularity") or {}).get("median")
+    growth = extraction_growth if extraction_growth is not None \
+        else observed_extraction_growth()
+    g_max = growth.get("cagr") if growth.get("status") == "global" else 0.0
+    g_max = max(float(g_max or 0.0), 0.0)
+    grid = (np.linspace(0.0, g_max, points) if g_max > 0 else np.asarray([0.0]))
+    rows = []
+    for gx in grid:
+        row = {"extraction_growth": float(gx)}
+        if c0 is not None:
+            c0c = float(np.clip(c0, 0.0, 0.99))
+            row["required_circularity_no_dematerialization"] = (
+                required_circularity(target, 0.0, c0c, horizon, gx))
+            if top is not None:
+                row["required_circularity_at_observed_dematerialization"] = (
+                    required_circularity(target, -float(top), c0c, horizon, gx))
+            row["required_dematerialization_at_observed_circularity"] = (
+                required_dematerialization(target, gx, horizon))
+        rows.append(row)
+    return {"target": target, "status": "ok" if c0 is not None else "unavailable",
+            "observed_extraction_growth": growth,
+            "allowed_extraction_growth_range": [0.0, g_max],
+            "rows": rows,
+            "note": ("the zero-growth row is the H23 single point; at the "
+                     "observed world extraction growth the circularity and "
+                     "dematerialization requirements fall by construction")}
+
+
+def requirement(target: float, observed: Mapping[str, Any],
+                extraction_growth: Optional[Mapping[str, Any]] = None
+                ) -> Dict[str, Any]:
     g_y = float(target ** (1.0 / HORIZON) - 1.0)
     c0 = (observed.get("circularity") or {}).get("median")
     top = observed.get("dematerialization_top_decile")
@@ -88,6 +170,7 @@ def requirement(target: float, observed: Mapping[str, Any]) -> Dict[str, Any]:
         return {"target": target, "status": "unavailable",
                 "detail": "observed frontier is incomplete"}
     c0 = float(np.clip(c0, 0.0, 0.99))
+    curve_doc = curve(target, observed, extraction_growth=extraction_growth)
     at_zero = required_circularity(target, 0.0, c0)
     at_top = required_circularity(target, -float(top), c0)
     at_growth = required_circularity(target, -g_y, c0)
@@ -101,6 +184,7 @@ def requirement(target: float, observed: Mapping[str, Any]) -> Dict[str, Any]:
         "required_dematerialization_flat_primary": g_y,
         "observed_dematerialization_top_decile": float(top),
         "dematerialization_ratio": float(g_y / top) if top > 0 else None,
+        "materials_curve": curve_doc,
         "note": ("primary extraction is (1 - c) * demand; the circularity "
                  "requirement is arithmetic and falls sharply once observed "
                  "dematerialization is included"),
@@ -108,17 +192,24 @@ def requirement(target: float, observed: Mapping[str, Any]) -> Dict[str, Any]:
 
 
 def report(stamp: Optional[Mapping[str, Any]] = None,
-           engine: Optional[Mapping[str, Any]] = None) -> Dict[str, Any]:
+           engine: Optional[Mapping[str, Any]] = None,
+           extraction_growth: Optional[Mapping[str, Any]] = None
+           ) -> Dict[str, Any]:
     observed = observed_frontier()
-    rows = [requirement(t, observed) for t in TARGETS.values()]
+    growth = (extraction_growth if extraction_growth is not None
+              else observed_extraction_growth())
+    rows = [requirement(t, observed, growth) for t in TARGETS.values()]
     return {
         "version": VERSION, "label": "MECHANISTIC_SCENARIO",
         "not_data": True, "horizon_years": HORIZON, "targets": dict(TARGETS),
-        "observed": observed, "requirements": rows,
+        "observed": observed,
+        "observed_extraction_growth": growth,
+        "requirements": rows,
         "engine": dict(engine or {}), "gate_stamp": dict(stamp or {}),
         "note": ("scenario arithmetic on the material balance; the observed "
                  "dematerialization is the held-out DMC-per-GDP trend and the "
-                 "observed circularity is the CMUR median"),
+                 "observed circularity is the CMUR median; the extraction "
+                 "growth range is the UNEP world series when registered"),
     }
 
 
@@ -149,6 +240,19 @@ def render(doc: Optional[Mapping[str, Any]] = None) -> str:
             f"intensity falls with output; required dematerialization to keep "
             f"primary extraction flat {row['required_dematerialization_flat_primary']:.2%}/yr "
             f"= {row['dematerialization_ratio']:.2f}x observed")
+        curve_doc = row.get("materials_curve") or {}
+        rows = curve_doc.get("rows") or []
+        if len(rows) >= 2:
+            first, last = rows[0], rows[-1]
+            lines.append(
+                f"    curve: allowed extraction growth 0 → "
+                f"{curve_doc['allowed_extraction_growth_range'][1]:.2%}/yr "
+                f"lowers required circularity "
+                f"{first.get('required_circularity_no_dematerialization', float('nan')):.4f} → "
+                f"{last.get('required_circularity_no_dematerialization', float('nan')):.4f} "
+                f"and required dematerialization "
+                f"{first.get('required_dematerialization_at_observed_circularity', float('nan')):.2%} → "
+                f"{last.get('required_dematerialization_at_observed_circularity', float('nan')):.2%}/yr")
     engine = rep.get("engine") or {}
     if engine:
         lines.append(f"engine: materials binds {engine.get('binding_share', 0):.0%} "
@@ -156,5 +260,7 @@ def render(doc: Optional[Mapping[str, Any]] = None) -> str:
     return "\n".join(lines)
 
 
-__all__ = ["HORIZON", "TARGETS", "VERSION", "observed_frontier", "render",
-           "report", "required_circularity", "requirement"]
+__all__ = ["CURVE_POINTS", "HORIZON", "TARGETS", "VERSION", "curve",
+           "observed_extraction_growth", "observed_frontier", "render",
+           "report", "required_circularity", "required_dematerialization",
+           "requirement"]

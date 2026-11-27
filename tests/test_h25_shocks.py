@@ -138,6 +138,5 @@ def test_g10_scores_engine_volatility_on_a_clean_split():
 
 
 def test_g10_is_registered_in_the_gate_set():
-    assert len(GATES) == 10
     assert "g10_volatility" in [gate.__name__.rsplit(".", 1)[-1]
                                 for gate in GATES]

@@ -1,0 +1,125 @@
+{
+ "version": "h26-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "gate_stamp": {
+  "version": "h25-v1",
+  "gates_passed": "1/10",
+  "passed": 1,
+  "failed": 8,
+  "unavailable": 1,
+  "total": 10,
+  "failed_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G7",
+   "G8",
+   "G9"
+  ],
+  "unavailable_gates": [
+   "G6"
+  ]
+ },
+ "observed": {
+  "period": [
+   1990,
+   2014
+  ],
+  "tfp_growth_top_decile": 0.015320499279740671,
+  "tfp_growth_median": 0.005797912937649785,
+  "investment_share_top_decile": 0.30855600190162663,
+  "investment_share_median": 0.21150223314762112,
+  "capital_output_median": 3.7509842603165002,
+  "depreciation_median": 0.0436637457460165,
+  "population_growth_median": 0.014457796787226848,
+  "alpha_median": 0.48485494911670673,
+  "learning_rate_top_decile": null,
+  "learning_rate_note": "filled from the H22 Wright fit; kept separate so the observed panel stays raw",
+  "n_countries": 120
+ },
+ "requirements": [
+  {
+   "target": 100.0,
+   "status": "ok",
+   "required_output_growth": 0.09647819614318509,
+   "required_tfp_growth": 0.042252402799693146,
+   "required_investment_share": 0.5256702182365848,
+   "required_learning_rate": 0.43794768651131877,
+   "observed_tfp_growth": 0.015320499279740671,
+   "observed_investment_share": 0.30855600190162663,
+   "observed_learning_rate": null,
+   "tfp_ratio": 2.7578998587576287,
+   "investment_ratio": 1.7036460642375648,
+   "learning_ratio": null,
+   "automation": {
+    "status": "unavailable",
+    "detail": "no robots/automation series is in the vault, so no observed substitution comparator"
+   },
+   "formulas": {
+    "growth": "gY = target**(1/50) - 1",
+    "tfp": "gA = gY - alpha*gY - (1-alpha)*gL",
+    "investment": "s = (K/Y) * (gY + delta)",
+    "learning": "rate = gA / gY"
+   }
+  },
+  {
+   "target": 1000.0,
+   "status": "ok",
+   "required_output_growth": 0.14815362149688283,
+   "required_tfp_growth": 0.06887274242293959,
+   "required_investment_share": 0.7195039253834652,
+   "required_learning_rate": 0.46487383654262326,
+   "observed_tfp_growth": 0.015320499279740671,
+   "observed_investment_share": 0.30855600190162663,
+   "observed_learning_rate": null,
+   "tfp_ratio": 4.495463311304395,
+   "investment_ratio": 2.3318422618557793,
+   "learning_ratio": null,
+   "automation": {
+    "status": "unavailable",
+    "detail": "no robots/automation series is in the vault, so no observed substitution comparator"
+   },
+   "formulas": {
+    "growth": "gY = target**(1/50) - 1",
+    "tfp": "gA = gY - alpha*gY - (1-alpha)*gL",
+    "investment": "s = (K/Y) * (gY + delta)",
+    "learning": "rate = gA / gY"
+   }
+  }
+ ],
+ "active_parameters": [
+  "automation_rate",
+  "capital_unit_cost",
+  "catch_up_absorption",
+  "coordination_growth",
+  "death_rate",
+  "demographic_transition_weight",
+  "energy_capacity_margin",
+  "energy_growth_cap",
+  "engel_income_scale",
+  "finance_interest_rate",
+  "frontier_gap",
+  "frontier_growth",
+  "gov_observation_noise",
+  "gov_tax_base_fraction",
+  "implausible_growth_threshold",
+  "learning_by_doing_rate",
+  "materials_extraction_budget",
+  "materials_recycling",
+  "materials_reserve",
+  "need_coordination",
+  "need_demand",
+  "need_labor",
+  "savings_rate",
+  "substitution_sigma",
+  "transition_threshold",
+  "weight_capital",
+  "weight_coordination",
+  "weight_energy",
+  "weight_finance",
+  "weight_materials"
+ ],
+ "note": "H22 arithmetic re-run with the calibrated ensemble's labor share and learning rate"
+}

@@ -1,3 +1,9 @@
+# Agent Sessions
+grok --resume 01a06170-e581-7360-b166-0688bfda701e
+hermes --resume 20260913_124456_cc385a
+opencode -s ses_e46371a38ffeIi6If3ILK3D39R
+opencode -s ses_df3402d26ffekOhmnzrbZwAVeT
+
 # Session end ask
 - In this session did you feel the need of any other `tool` or any post chat, mid chat or pre chat task `hook` which would have been useful to implement plan or fixes faster and more efficiently using lesser number of tokens. Also suggest methods or tools so that if an agent next time tries to access the same files, it could do it much faster or with accuracy and precision, so they not keep repeating same patterns.In which step the most tokens are spend and how can it be saved by making a tool or some other trick. Also which are the tool call patterns which gets repeated and we hardcode in the harness itself  to chain those tools ao that llms have to work lesser and smaller llms could work efiiciently with lesser drift. Compare your recommendations with already existing tools in `Agentic_Unit_PIE/system_devpt_reports/agent_core/README.md`, dont suggest duplicates doing same functionality with different name, only suggest novel helpful tools.
 
@@ -28,11 +34,6 @@ Also give suggestions for this workflow optimization, patterns which could be av
 - I want to make self development loop so that kernel and the simulation can be co developed together. The problem I am facing is that when an agent run simulation registered the outcomes in semantic memory the results which we registered as graph could not be contradicted because they look similar in structure for jaccard token and embedding similarity comparisions.
 
 -  You are not allowed to read complete project or module code. You have a budget of 75k total tokens including thinking and ip/op context under which you should complete the task, so you must read code files judiciously so that your context window does not fill with unrelated code which does not relate to the task.
-
-# Agent Sessions
-grok --resume 01a06170-e581-7360-b166-0688bfda701e
-hermes --resume 20260913_124456_cc385a
-opencode -s ses_e46371a38ffeIi6If3ILK3D39R
 
 # Questions
 

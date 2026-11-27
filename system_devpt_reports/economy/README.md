@@ -30,8 +30,8 @@ The economy module turns PIE cognition into **earning**: score demand with evide
 | Fiscal ledger | `fiscal.py` `record_fiscal`/`query_fiscal`; `fiscal_runs` in `economy.db` — runs → queryable cost-vs-benefit |
 | Barter kernel | `scoring.barter_price` wraps popula_dyn `core/scarcity.py`; used by sim `trade_ag`/`produce`; no currency, no ledger writes |
 | Economic event adapter | `event_adapter.py`: FireFlow-shaped `PaymentSettled` → kernel event + `capital_flow` signal via `kernel_bus` (score_cli proxy pattern, **no external calls**) |
-[LOOPHOLE INT-01 · S1] The event adapter is shape-only; no documented live FireFlow→kernel transport. [/LOOPHOLE]
-[LOOPHOLE INT-04 · S2] `economy.db` ledger/prospects overlap FireFlow's authoritative store — declare ownership. `market.db` is stock-only and no longer used by economy/FF code. [/LOOPHOLE]
+[LOOPHOLE INT-01 · S1] ~~Shape-only adapter~~ — **closed**: FireFlow outbox → `GET /api/pie/events` → `inbox.py` → kernel event/`capital_flow`; live test-mode proof and replay no-op. [/LOOPHOLE]
+[LOOPHOLE INT-04 · S2] ~~Overlapping stores~~ — **closed**: `store_ownership.py` declares FireFlow system-of-record for money/status/tasks; PIE keeps an advisory working set and only stores the returned FireFlow id. [/LOOPHOLE]
 
 ### 2.2 Revenue acquisition (prospect → offer → outreach → delivery)
 | Feature | Notes |
@@ -55,6 +55,20 @@ The economy module turns PIE cognition into **earning**: score demand with evide
 | Job learning + economics | `jobs/learning.py`: funnel/source rates, min-N hypotheses, EV per application (pending-comp honest) |
 
 Never build a LinkedIn scraper/automation bot; use official APIs, public ATS feeds, RSS, company career pages, email; hand off when terms forbid automation.
+
+### 2.4 Loopholes closed in this module
+| ID | Evidence |
+|---|---|
+| INT-01 | outbox/feed/`inbox.py` live transport; `tests/test_loop_proof.py` |
+| INT-02 | `agent_identity.py`, actor stamping in `revenue_job.py`, FF scoped agent account |
+| INT-03 | `cli_contract.py`: versioned JSON, `UNSCORED` on failure; FF `pipeline_contract.js` timeout |
+| INT-04 | `store_ownership.py`, `ledger.set_fireflow_id`, FF import `ids[]` |
+| INT-05 | `agent_core/tools/economic_ops.py` — 12 scoped `economic_*` tools |
+| INT-06 | `provenance.py` stamps three versions; policy bump → `HISTORICAL` |
+| INT-07 | `company_twin_schema.py` — one `company_twin.v1` with shared truth tiers |
+| REV-02/03/04 | GeM CSV import; `delivery.assign_executors`/`capacity_plan`; `qc.py` primitives |
+| REV-07 | `portal.py` magic-link accept → invoice → download → one ledger tx |
+| STR-05 | `approvals.py` + `/approvals` page; human-only decisions |
 
 ## 3. Runbook (next-agent)
 
@@ -80,7 +94,7 @@ curl -s localhost:5000/api/metrics/funnel -H "Authorization: Bearer $TOKEN"
 ```
 
 **Rules:** seeds live in `revenue_job.py:SEEDS` (real 2026 evidence, source-tagged) — **never invent companies**. PILOT/OUTREACH = cleared for contact lookup + human approval; drafts via `outreach.draft_message`; sends only through `/api/outreach` approve→send. Signature auto-appends from `backend/.sender_identity` (local-only, never in docs). Live Udyam/GeM/ONDC connectors deferred — `discovery.collect` says so.
-[LOOPHOLE INT-02 · S1] This runbook uses a shared human-style operator login; move to a scoped agent account. [/LOOPHOLE]
+[LOOPHOLE INT-02 · S1] ~~Shared operator login~~ — **closed**: `agent_identity.py` + FireFlow `pie/agent_account.js`; provisioning via `provision_pie_agent.js` with `PIE_AGENT_KEY`. [/LOOPHOLE]
 
 ## 4. Intended end-to-end flows
 
@@ -103,9 +117,9 @@ Status: discovery ✅ (seeded), outreach ✅ (API, human-gated), delivery bridge
 ## 6. Suggestions & loopholes (inline index)
 
 [SUGGESTION REV-01 · P0] Run a time-boxed Revenue Sprint; no new modules until the first paid pilot. [/SUGGESTION]
-[SUGGESTION REV-02 · P0] Add **GeM-bid CSV import** and public trigger-event collectors before any scraper; Udyam stays human-assisted. [/SUGGESTION]
-[SUGGESTION REV-03 · P0] Agent-first delivery with human QC; measure cost per verified record. [/SUGGESTION]
-[SUGGESTION REV-04 · P1] QC primitives (duplicate blind assignment, gold records, spot-check, SLA/refund). [/SUGGESTION]
+[SUGGESTION REV-02 · P0] ~~GeM CSV import~~ — **closed**: `sources/gem_csv.py` + `revenue_job --gem`; Udyam/ONDC stay human-assisted. [/SUGGESTION]
+[SUGGESTION REV-03 · P0] ~~Undefined delivery capacity~~ — **closed**: `delivery.py` executor assignment, capacity plan and cost per verified record. [/SUGGESTION]
+[SUGGESTION REV-04 · P1] ~~No QC primitives~~ — **closed**: `qc.py` blind twins, gold isolation, sampling, confidence, refund ladder. [/SUGGESTION]
 [SUGGESTION REV-05 · P1] Label small-N findings `HYPOTHESIS`; use sequential stopping. [/SUGGESTION]
 [SUGGESTION REV-06 · P0] Resolve outreach transport + compliance (DPDP, deliverability, opt-out) before first send. [/SUGGESTION]
 [SUGGESTION REV-08 · P1] Calibrate the pain score against outcomes. [/SUGGESTION]

@@ -1,24 +1,32 @@
-import chromadb
+import os
 from functools import lru_cache
+from pathlib import Path
 
 _client = None
 _collection = None
 _indexed_topics = set()
 
+ROOT = Path(__file__).resolve().parents[4]
+
+
+def _persist_dir() -> Path:
+    """Chroma path from config/env, always absolute and CWD-independent (DBT-05)."""
+    raw = os.environ.get("CHROMA_DB_PATH") or os.path.join(str(ROOT), "data", "chroma_db")
+    path = Path(raw).expanduser()
+    return path if path.is_absolute() else (ROOT / path).resolve()
+
 
 def _get_client():
     global _client
     if _client is None:
+        import chromadb
+        persist = _persist_dir()
         try:
-            from pathlib import Path
-            persist = Path(__file__).resolve().parents[4] / "data" / "chroma_db"
             persist.mkdir(parents=True, exist_ok=True)
             _client = chromadb.PersistentClient(path=str(persist))
         except Exception:
             _client = chromadb.Client(
-                settings=chromadb.config.Settings(
-                    persist_directory=str(Path(__file__).resolve().parents[4] / "data" / "chroma_db")
-                )
+                settings=chromadb.config.Settings(persist_directory=str(persist))
             )
     return _client
 

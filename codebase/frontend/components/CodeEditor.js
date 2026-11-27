@@ -35,6 +35,9 @@ function cmModeOption(path) {
   return mode
 }
 
+// Keyed by path so a view survives closing/reopening a tab.
+const viewMemory = new Map()
+
 AgentComponents.CodeEditor = {
   template: '#code-editor-tmpl',
   setup() {
@@ -42,10 +45,19 @@ AgentComponents.CodeEditor = {
     const hostRef = Vue.ref(null)
     let cm = null
     let applying = false
+    let suppressCapture = false
     let currentPath = null
+    let restoreToken = 0
     let ro = null
 
     function activeTab() { return store.tabFor(store.activeFile) }
+
+    // CodeMirror cannot scroll a hidden editor (clientHeight is zero), so
+    // deferring the restore avoids clamping it to the top.
+    function editorVisible() {
+      return store.extensionView === 'editor' && !isDb.value && !showPreview.value &&
+        !!hostRef.value && hostRef.value.clientHeight > 0
+    }
 
     const isDb = Vue.computed(() => {
       const tab = activeTab()
@@ -71,24 +83,46 @@ AgentComponents.CodeEditor = {
       captureView(currentPath)
     }
 
-    // Scroll/cursor memory lives on the open tab, so retiring or closing the
-    // tab also forgets it; a freshly opened file still starts at the top.
-    function captureView(path) {
-      if (!cm || !path) return
-      const tab = store.tabFor(path)
-      if (!tab || tab.kind === 'db') return
-      const cur = cm.getCursor()
+    function captureView(path, withCursor = true) {
+      if (!cm || !path || !editorVisible()) return
+      const prev = viewMemory.get(path) || {}
+      const cur = withCursor ? cm.getCursor() : null
       const info = cm.getScrollInfo()
-      tab.view = { line: cur.line, ch: cur.ch, left: info.left, top: info.top }
+      viewMemory.set(path, {
+        line: cur ? cur.line : (prev.line || 0),
+        ch: cur ? cur.ch : (prev.ch || 0),
+        left: info.left,
+        top: info.top,
+      })
     }
 
-    function restoreView(tab) {
-      if (!cm || !tab || !tab.view) return
+    function restoreView(path) {
+      if (!cm || !path) return false
+      const view = viewMemory.get(path)
+      if (!view || !editorVisible()) return false
       const lastLine = Math.max(0, cm.lineCount() - 1)
-      const line = Math.max(0, Math.min(tab.view.line || 0, lastLine))
-      const ch = Math.max(0, Math.min(tab.view.ch || 0, cm.getLine(line).length))
-      cm.setCursor({ line, ch })
-      cm.scrollTo(tab.view.left || 0, tab.view.top || 0)
+      const line = Math.max(0, Math.min(view.line || 0, lastLine))
+      const ch = Math.max(0, Math.min(view.ch || 0, cm.getLine(line).length))
+      suppressCapture = true
+      try {
+        // Keep the cursor from scrolling itself into view over saved scroll.
+        cm.setCursor({ line, ch }, { scroll: false })
+        cm.scrollTo(view.left || 0, view.top || 0)
+      } finally {
+        suppressCapture = false
+      }
+      return true
+    }
+
+    function scheduleRestore(path) {
+      if (!path) return
+      const token = ++restoreToken
+      let tries = 0
+      const attempt = () => {
+        if (token !== restoreToken || store.activeFile !== path) return
+        if (!restoreView(path) && ++tries < 120) requestAnimationFrame(attempt)
+      }
+      requestAnimationFrame(attempt)
     }
 
     function create() {
@@ -115,6 +149,9 @@ AgentComponents.CodeEditor = {
         tab.content = cm.getValue()
         tab.dirty = tab.content !== tab.saved
       })
+      cm.on('scroll', () => {
+        if (!suppressCapture && currentPath) captureView(currentPath, false)
+      })
       cm.setSize('100%', '100%')
     }
 
@@ -135,9 +172,14 @@ AgentComponents.CodeEditor = {
       currentPath = nextPath
       if (!sameDoc) {
         applying = true
-        cm.setValue(tab ? tab.content : '')
-        cm.clearHistory()
-        applying = false
+        suppressCapture = true
+        try {
+          cm.setValue(tab ? tab.content : '')
+          cm.clearHistory()
+        } finally {
+          suppressCapture = false
+          applying = false
+        }
       }
       cm.setOption('mode', cmModeOption(currentPath))
       cm.refresh()
@@ -149,15 +191,23 @@ AgentComponents.CodeEditor = {
         cm.setCursor({ line, ch: 0 })
         cm.scrollIntoView({ line, ch: 0 }, 80)
         cm.focus()
-      } else if (!sameDoc) {
-        restoreView(tab)
+        captureView(currentPath)
+      } else if (!sameDoc && !restoreView(currentPath)) {
+        scheduleRestore(currentPath)
       }
     }
 
     Vue.watch(() => store.activeFile, () => Vue.nextTick(loadActive))
     Vue.watch(() => store.editorVersion, () => Vue.nextTick(loadActive))
     Vue.watch(() => store.wordWrap, (v) => { if (cm) cm.setOption('lineWrapping', !!v) })
-    Vue.watch(() => store.mdPreview, () => Vue.nextTick(() => { if (cm) cm.refresh() }))
+    Vue.watch(() => store.mdPreview, () => Vue.nextTick(() => {
+      if (cm) cm.refresh()
+      if (store.mdPreview) restoreToken++
+      else scheduleRestore(store.activeFile)
+    }))
+    Vue.watch(() => store.extensionView, (v) => Vue.nextTick(() => {
+      if (v === 'editor') scheduleRestore(store.activeFile)
+    }))
     Vue.onMounted(() => {
       Vue.nextTick(() => {
         if (store.activeFile) loadActive()
@@ -169,6 +219,7 @@ AgentComponents.CodeEditor = {
       window.addEventListener('keydown', onKeydown)
     })
     Vue.onBeforeUnmount(() => {
+      restoreToken++
       stashCurrent()
       window.removeEventListener('keydown', onKeydown)
       if (ro) { ro.disconnect(); ro = null }

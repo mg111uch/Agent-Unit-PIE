@@ -31,7 +31,7 @@ FireFlow owns: identity, markets, contracts, payments, workforce, compute, data,
 | Tests | backend `npm test [-- file] [-t name]` (e.g. `npm test -- forms.test.js -t "should submit form successfully"`); frontend `npm test`, `npm run test:watch` (e.g. `npm test -- payment-modal.test.tsx`); E2E `npx playwright install chromium` first, then `npm run test:e2e`, `npm run test:e2e:ui`, or `npm run test:e2e -- payment-flow.spec.ts` (app must be running); Cypress `npm run test:cypress:open` |
 | Integration suites (counts at last gate) | drift+contract 8 · gateway 12 · ledger 18 · settlement 23 · sensors 26 (cumulative-looking numbers [INFERRED]) |
 | Local secrets | `backend/.pie_operator` (shared operator password, chmod 600), `backend/.sender_identity` (outreach signature) — never in docs |
-| Frontend surface | social shell, forms, generative UI, services ✅; **economic modules (CRM, outreach, ledger approvals, funnel) have no documented UI** — operated by API/curl [INFERRED] (STR-05) |
+| Frontend surface | social shell, forms, generative UI, services ✅; approval inbox `/approvals` and customer portal `/portal/{token}` shipped (STR-05, REV-07); other economic modules remain API/curl |
 
 ## 3. Feature inventory (shipped)
 
@@ -77,9 +77,9 @@ FireFlow owns: identity, markets, contracts, payments, workforce, compute, data,
 | Revenue rails | marketplace rake recorded per payout (runtime-changeable); platform revenue view |
 | Fee policy rails | runtime-changeable task/gig/contract rake, data/compute fees, welfare head; splits computed at settle time, no redeploy |
 | Data & compute settlement | dataset grants book flat access fee with license issue; compute completions book node-rate fee; double grants/jobs pay once |
-[LOOPHOLE FIN-01 · S1] Provider/payout rail and a global kill switch are undocumented. [/LOOPHOLE]
-[LOOPHOLE FIN-02 · S1] Escrow-holding may be regulated; start customers on a no-escrow invoice path. [/LOOPHOLE]
-[SUGGESTION INT-06 · P1] Stamp `fee_policy_version` on every economic event so findings expire when rake changes. [/SUGGESTION]
+[LOOPHOLE FIN-01 · S1] ~~No money control plane~~ — **closed**: `lib/money.js` (`MONEY_MODE`, global kill switch, aggregate daily cap) and single gate in `ledger._recordPayment`. [/LOOPHOLE]
+[LOOPHOLE FIN-02 · S1] ~~Escrow legality~~ — **closed in code**: no-escrow invoice path is the default; `money.check(action="escrow")` requires live mode + `escrow_mode=on` + recorded `legal_signoff`, and contracts default to `escrow_mode=off`. Counsel/CA sign-off remains a human gate recorded in `money_policy.legal_signoff`. [/LOOPHOLE]
+[SUGGESTION INT-06 · P1] ~~Unversioned findings~~ — **closed**: PIE `provenance.py` stamps `app_commit`, `fee_policy_version`, `offer_template_version`; policy bumps flip findings to `HISTORICAL`. [/SUGGESTION]
 
 ### 3.4 Businesses & intelligence
 | Capability | Description |
@@ -95,7 +95,7 @@ FireFlow owns: identity, markets, contracts, payments, workforce, compute, data,
 | Capability ladder | rung-by-rung path from a business's capabilities to a target industry with local supplier counts per rung |
 | Industry scanner | market signals auto-drafted into scored opportunities; drafts accepted with edited economics |
 | Ventures | research commercialization in gated rungs (lab, pilot, product, graduated, killed); evidence per gate; kill reasons |
-| Export orders | quote → compliance-gated confirm → ship → deliver; forex estimates; policy incentive on delivery |
+| Export orders | quote → compliance-gated confirm → ship → deliver; currency + `fx_source`/`fx_as_of` required before delivery, carried onto every ledger leg (FIN-07) |
 
 ### 3.5 Data, compute, sensors
 | Capability | Description |
@@ -133,6 +133,18 @@ FireFlow owns: identity, markets, contracts, payments, workforce, compute, data,
 | Application tracker | packs per job; status follows hiring pipeline; **illegal jumps rejected server-side** |
 | Job outreach | network-first notes: draft → approve → capped send (5/day) → classified response |
 | Jobs funnel | `GET /api/metrics/jobs`: verdict mix, application pipeline, outreach counts, responses by class |
+
+### 3.9 Loopholes closed on the FireFlow side
+| ID | Evidence |
+|---|---|
+| INT-01 | `database/schema/outbox.js`, `backend/pie/events.js`, PIE `scripts/pie_poller.py`; live test-mode loop proof |
+| INT-02 | `pie/agent_account.js` granular scopes, `scripts/provision_pie_agent.js`, scope guards in `pie/gateway.js` |
+| INT-03 | `pie/pipeline_contract.js` version/verdict check + `PIE_CLI_TIMEOUT_MS`; `UNSCORED` instead of 500 |
+| INT-04 | `prospects.pie_prospect_id` + import response `ids[]` |
+| INT-07 | `lib/company_twin_schema.js`; `/api/businesses/:id/twin` emits `schema_version`, `unit_id`, `truth` |
+| FIN-01/02/03/04/05/06/07/08 | `lib/money.js` (mode/kill/cap + escrow legal-signoff gate), `lib/tax.js` invoice/TDS/CA export, `lib/reconciliation.js` + `provider_statements`, `lib/welfare.js` worker fee/welfare split, FX columns on `ledger`/`export_orders`, `scripts/ledger_audit.js`, `scripts/backup.js`, DB triggers + hash-chained audit |
+| OPS-02/04 | CI workflow, tamper-evident audit chain |
+| DOC-01 | backend port unified on 5000 |
 
 ## 4. State machines (the invariants a direction session should rely on)
 
@@ -181,11 +193,11 @@ FireFlow owns: identity, markets, contracts, payments, workforce, compute, data,
 
 ## 7. Known gaps (see register)
 
-[LOOPHOLE INT-04 · S2] PIE `market.db` and FireFlow both hold prospect/ledger-like data — declare FireFlow system-of-record. [/LOOPHOLE]
-[SUGGESTION REV-07 · P1] Add a magic-link customer portal (view → accept → pay/invoice → download deliverable) and a `deliverable_assembly` step. [/SUGGESTION]
+[LOOPHOLE INT-04 · S2] ~~Ownership undeclared~~ — **closed**: FireFlow is system-of-record; `prospects.pie_prospect_id` + import `ids[]` map PIE ids without copying status/money. [/LOOPHOLE]
+[SUGGESTION REV-07 · P1] ~~No customer portal~~ — **closed**: `frontend/portal.html|js` + `modules/economy/portal.py` on the PIE side. [/SUGGESTION]
 [SUGGESTION FIN-04 · P1] Treat SQLite durability (WAL, backups, restore drill, Postgres path) as a precondition for `MONEY_MODE=live`. [/SUGGESTION]
 [VERIFY FIN-01] Which payment/payout providers are wired and in what mode? [/VERIFY]
-[VERIFY REV-07] How does an external customer accept a proposal and receive a deliverable today? [/VERIFY]
+[VERIFY REV-07] ~~How does a customer accept?~~ — **closed**: `/portal/{token}` accepts the proposal, issues one idempotent invoice, serves the deliverable from the allowed roots; operator payment confirmation writes one ledger tx. [/VERIFY]
 
 **Carried from `roadmap.md` (same dir) — still open unless marked shipped.** `roadmap.md` remains the single plan of record for FireFlow; this table is the direction-session summary. Unbuilt detail (e.g. the current job-agent slice, funnel snapshot) stays there.
 

@@ -1,0 +1,181 @@
+{
+ "version": "h27-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "not_data": true,
+ "horizon_years": 50,
+ "targets": {
+  "100x": 100.0,
+  "1000x": 1000.0
+ },
+ "observed": {
+  "n_countries": 35,
+  "dematerialization_top_decile": 0.0411510936484399,
+  "dematerialization_median": 0.012002981855308301,
+  "circularity": {
+   "status": "ok",
+   "n": 405,
+   "median": 0.075,
+   "p90": 0.18660000000000004,
+   "source_id": "eurostat_cmur",
+   "window": [
+    2024,
+    2024
+   ]
+  },
+  "period": [
+   2013,
+   2023
+  ]
+ },
+ "observed_extraction_growth": {
+  "status": "global",
+  "cagr": 0.023416608105894854,
+  "source": "unep_mfa",
+  "window": [
+   1970,
+   2019
+  ],
+  "basis": "UNEP world extraction, all primary categories"
+ },
+ "requirements": [
+  {
+   "target": 100.0,
+   "status": "ok",
+   "required_output_growth": 0.09647819614318509,
+   "observed_circularity": 0.075,
+   "circularity_if_no_dematerialization": 0.99075,
+   "circularity_at_observed_dematerialization": 0.9243806620201708,
+   "circularity_if_intensity_falls_with_output": -0.47641979792343925,
+   "required_dematerialization_flat_primary": 0.09647819614318509,
+   "observed_dematerialization_top_decile": 0.0411510936484399,
+   "dematerialization_ratio": 2.3444868067763425,
+   "materials_curve": {
+    "target": 100.0,
+    "status": "ok",
+    "observed_extraction_growth": {
+     "status": "global",
+     "cagr": 0.023416608105894854,
+     "source": "unep_mfa",
+     "window": [
+      1970,
+      2019
+     ],
+     "basis": "UNEP world extraction, all primary categories"
+    },
+    "allowed_extraction_growth_range": [
+     0.0,
+     0.023416608105894854
+    ],
+    "rows": [
+     {
+      "extraction_growth": 0.0,
+      "required_circularity_no_dematerialization": 0.99075,
+      "required_circularity_at_observed_dematerialization": 0.9243806620201708,
+      "required_dematerialization_at_observed_circularity": -0.08798916064409035
+     },
+     {
+      "extraction_growth": 0.0058541520264737135,
+      "required_circularity_no_dematerialization": 0.9876151035171318,
+      "required_circularity_at_observed_dematerialization": 0.8987526840018154,
+      "required_dematerialization_at_observed_circularity": -0.08265011054070903
+     },
+     {
+      "extraction_growth": 0.011708304052947427,
+      "required_circularity_no_dematerialization": 0.9834458278736191,
+      "required_circularity_at_observed_dematerialization": 0.8646685905944799,
+      "required_dematerialization_at_observed_circularity": -0.0773110604373276
+     },
+     {
+      "extraction_growth": 0.01756245607942114,
+      "required_circularity_no_dematerialization": 0.9779100121175714,
+      "required_circularity_at_observed_dematerialization": 0.819412944902519,
+      "required_dematerialization_at_observed_circularity": -0.07197201033394607
+     },
+     {
+      "extraction_growth": 0.023416608105894854,
+      "required_circularity_no_dematerialization": 0.9705717283658272,
+      "required_circularity_at_observed_dematerialization": 0.7594220087711633,
+      "required_dematerialization_at_observed_circularity": -0.06663296023056475
+     }
+    ],
+    "note": "the zero-growth row is the H23 single point; at the observed world extraction growth the circularity and dematerialization requirements fall by construction"
+   },
+   "note": "primary extraction is (1 - c) * demand; the circularity requirement is arithmetic and falls sharply once observed dematerialization is included"
+  },
+  {
+   "target": 1000.0,
+   "status": "ok",
+   "required_output_growth": 0.14815362149688283,
+   "observed_circularity": 0.075,
+   "circularity_if_no_dematerialization": 0.999075,
+   "circularity_at_observed_dematerialization": 0.992438066202017,
+   "circularity_if_intensity_falls_with_output": -1.8059353629420842,
+   "required_dematerialization_flat_primary": 0.14815362149688283,
+   "observed_dematerialization_top_decile": 0.0411510936484399,
+   "dematerialization_ratio": 3.6002353366980215,
+   "materials_curve": {
+    "target": 1000.0,
+    "status": "ok",
+    "observed_extraction_growth": {
+     "status": "global",
+     "cagr": 0.023416608105894854,
+     "source": "unep_mfa",
+     "window": [
+      1970,
+      2019
+     ],
+     "basis": "UNEP world extraction, all primary categories"
+    },
+    "allowed_extraction_growth_range": [
+     0.0,
+     0.023416608105894854
+    ],
+    "rows": [
+     {
+      "extraction_growth": 0.0,
+      "required_circularity_no_dematerialization": 0.999075,
+      "required_circularity_at_observed_dematerialization": 0.992438066202017,
+      "required_dematerialization_at_observed_circularity": -0.12903641004391941
+     },
+     {
+      "extraction_growth": 0.0058541520264737135,
+      "required_circularity_no_dematerialization": 0.9987615103517132,
+      "required_circularity_at_observed_dematerialization": 0.9898752684001816,
+      "required_dematerialization_at_observed_circularity": -0.1239376567787932
+     },
+     {
+      "extraction_growth": 0.011708304052947427,
+      "required_circularity_no_dematerialization": 0.9983445827873619,
+      "required_circularity_at_observed_dematerialization": 0.986466859059448,
+      "required_dematerialization_at_observed_circularity": -0.1188389035136671
+     },
+     {
+      "extraction_growth": 0.01756245607942114,
+      "required_circularity_no_dematerialization": 0.9977910012117571,
+      "required_circularity_at_observed_dematerialization": 0.9819412944902519,
+      "required_dematerialization_at_observed_circularity": -0.11374015024854078
+     },
+     {
+      "extraction_growth": 0.023416608105894854,
+      "required_circularity_no_dematerialization": 0.9970571728365827,
+      "required_circularity_at_observed_dematerialization": 0.9759422008771164,
+      "required_dematerialization_at_observed_circularity": -0.10864139698341457
+     }
+    ],
+    "note": "the zero-growth row is the H23 single point; at the observed world extraction growth the circularity and dematerialization requirements fall by construction"
+   },
+   "note": "primary extraction is (1 - c) * demand; the circularity requirement is arithmetic and falls sharply once observed dematerialization is included"
+  }
+ ],
+ "engine": {},
+ "gate_stamp": {
+  "version": "h25-v1",
+  "gates_passed": "3/10",
+  "passed_gates": [
+   "G4",
+   "G7",
+   "G9"
+  ]
+ },
+ "note": "scenario arithmetic on the material balance; the observed dematerialization is the held-out DMC-per-GDP trend and the observed circularity is the CMUR median; the extraction growth range is the UNEP world series when registered"
+}

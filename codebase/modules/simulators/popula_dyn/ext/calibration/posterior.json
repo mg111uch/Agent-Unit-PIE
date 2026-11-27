@@ -1,0 +1,216 @@
+{
+ "version": "h26-v1",
+ "tier": "derived",
+ "method": "history matching + ABC, seed 11",
+ "n_draws": 39,
+ "active": [
+  "birth_rate",
+  "capital_depreciation",
+  "capital_unit_cost",
+  "catch_up_absorption",
+  "death_rate",
+  "demographic_transition_weight",
+  "energy_capacity_margin",
+  "finance_interest_rate",
+  "frontier_gap",
+  "frontier_growth",
+  "gov_tax_base_fraction",
+  "human_capital_rate",
+  "implausible_growth_threshold",
+  "labor_participation",
+  "learning_by_doing_rate",
+  "materials_extraction_budget",
+  "materials_recycling",
+  "materials_reserve",
+  "need_coordination",
+  "need_demand",
+  "need_labor",
+  "savings_rate",
+  "substitution_sigma",
+  "transition_threshold",
+  "wage_share",
+  "weight_capital",
+  "weight_coordination",
+  "weight_energy",
+  "weight_finance",
+  "weight_materials"
+ ],
+ "values": {
+  "automation_rate": {
+   "median": 0.056897,
+   "p10": 0.021042,
+   "p90": 0.090118
+  },
+  "capital_unit_cost": {
+   "median": 1.682185,
+   "p10": 1.296064,
+   "p90": 1.916094
+  },
+  "catch_up_absorption": {
+   "median": 0.017473,
+   "p10": 0.004921,
+   "p90": 0.035775
+  },
+  "coordination_growth": {
+   "median": 0.022314,
+   "p10": 0.004116,
+   "p90": 0.04053
+  },
+  "death_rate": {
+   "median": 0.011645,
+   "p10": 0.00638,
+   "p90": 0.014106
+  },
+  "demographic_transition_weight": {
+   "median": 0.292811,
+   "p10": 0.079372,
+   "p90": 0.500963
+  },
+  "energy_capacity_margin": {
+   "median": 0.210035,
+   "p10": 0.068571,
+   "p90": 0.415735
+  },
+  "energy_growth_cap": {
+   "median": 1.438818,
+   "p10": 0.704867,
+   "p90": 1.833961
+  },
+  "engel_income_scale": {
+   "median": 0.002745,
+   "p10": 0.001267,
+   "p90": 0.004622
+  },
+  "finance_interest_rate": {
+   "median": 0.131205,
+   "p10": 0.07069,
+   "p90": 0.182056
+  },
+  "frontier_gap": {
+   "median": 4.955207,
+   "p10": 1.87924,
+   "p90": 7.699545
+  },
+  "frontier_growth": {
+   "median": 0.024216,
+   "p10": 0.004236,
+   "p90": 0.035732
+  },
+  "gov_observation_noise": {
+   "median": 0.123327,
+   "p10": 0.025322,
+   "p90": 0.175353
+  },
+  "gov_tax_base_fraction": {
+   "median": 0.354116,
+   "p10": 0.209781,
+   "p90": 0.527424
+  },
+  "implausible_growth_threshold": {
+   "median": 0.178712,
+   "p10": 0.072372,
+   "p90": 0.252458
+  },
+  "learning_by_doing_rate": {
+   "median": 0.200532,
+   "p10": 0.027758,
+   "p90": 0.436499
+  },
+  "materials_extraction_budget": {
+   "median": 0.938361,
+   "p10": 0.617969,
+   "p90": 1.392265
+  },
+  "materials_recycling": {
+   "median": 0.976779,
+   "p10": 0.954666,
+   "p90": 0.990959
+  },
+  "materials_reserve": {
+   "median": 501244627437.59064,
+   "p10": 133782567730.93324,
+   "p90": 834112593830.0269
+  },
+  "need_coordination": {
+   "median": 0.010634,
+   "p10": 0.003351,
+   "p90": 0.018235
+  },
+  "need_demand": {
+   "median": 1.275887,
+   "p10": 0.63715,
+   "p90": 1.769454
+  },
+  "need_labor": {
+   "median": 0.542367,
+   "p10": 0.243393,
+   "p90": 0.920035
+  },
+  "savings_rate": {
+   "median": 0.125734,
+   "p10": 0.040492,
+   "p90": 0.209091
+  },
+  "substitution_sigma": {
+   "median": 0.878762,
+   "p10": 0.814978,
+   "p90": 0.945238
+  },
+  "transition_threshold": {
+   "median": 0.443816,
+   "p10": 0.228414,
+   "p90": 0.676632
+  },
+  "weight_capital": {
+   "median": 0.365301,
+   "p10": 0.088956,
+   "p90": 0.750609
+  },
+  "weight_coordination": {
+   "median": 0.54198,
+   "p10": 0.15868,
+   "p90": 0.877747
+  },
+  "weight_energy": {
+   "median": 0.408858,
+   "p10": 0.083037,
+   "p90": 0.816457
+  },
+  "weight_finance": {
+   "median": 0.301764,
+   "p10": 0.043864,
+   "p90": 0.749654
+  },
+  "weight_materials": {
+   "median": 0.637985,
+   "p10": 0.234294,
+   "p90": 0.960504
+  },
+  "wage_share": {
+   "median": 0.520339,
+   "p10": 0.6,
+   "p90": 0.95
+  },
+  "human_capital_rate": {
+   "median": 0.005,
+   "p10": 0.0,
+   "p90": 0.02
+  },
+  "labor_participation": {
+   "median": 0.61185,
+   "p10": 0.3,
+   "p90": 0.7
+  },
+  "birth_rate": {
+   "median": 0.01411,
+   "p10": 0.01,
+   "p90": 0.03
+  },
+  "capital_depreciation": {
+   "median": 0.0394,
+   "p10": 0.03,
+   "p90": 0.0635
+  }
+ },
+ "note": "H31: 5 H30 no-effect parameters frozen; 4 frozen core_v2 parameters and capital_depreciation activated. H26 posterior values unchanged."
+}

@@ -28,6 +28,8 @@ agent_core/
 | Capability | Description |
 |------------|-------------|
 | Pluggable Tools | File Ops, Meta, Code RAG, Kernel, Debate, Simulation, Git, Observer, Chain (composite multi-tool calls) |
+| Economic Tool Category (INT-05) | `tools/economic_ops.py`: 12 `economic_*` tools, lazily registered as `CAT_ECONOMIC`; gateway paths whitelisted, scoped key from env, no tool can send outreach or move money |
+| Debate import hygiene (DBT-06) | No debate-specific `sys.path` mutation; `debate_agent` lives in the package, internal imports are package-relative |
 | Auto-Research | Goal-autonomous research using shared agent loop (`/auto`) |
 | Debate Mode | Structured topic exploration with belief tracking (`/argu`) |
 | Provider Switching | Swap LLM provider/model at runtime via API (`/api/switch-provider`); `GET /api/providers` lists available providers |
@@ -112,6 +114,15 @@ Tool schemas from `code_rag` (~3.8k), `kernel` (~1.4k), `sim`/`debate`/`git`/
   either `mcp_always_expose` mode (`meta` = CAT_META + CAT_SEARCH, `search` =
   CAT_SEARCH only); in the loop they are force-included by name
   (`SEARCH_TOOL_NAMES`) independent of pack config.
+
+### Economic Tools (INT-05)
+| Tool | Purpose |
+|------|---------|
+| `economic_discover` / `economic_score` / `economic_challenge` | deterministic prospect collection, 7-factor scoring, challenge pack |
+| `economic_qc` / `economic_capacity` / `economic_approvals` | blind/gold QC, agent-day + QC plan, human-only approval inbox |
+| `economic_funnel` / `economic_ledger` | read-only funnel and advisory ledger tables |
+| `economic_prospect_import` / `economic_proposal_draft` / `economic_receipt_write` | scoped gateway/draft calls; status and money never LLM-decided |
+| `economic_health` | read-only FireFlow gateway health |
 
 ### File Operations
 | Tool | Purpose |

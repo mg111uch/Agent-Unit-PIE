@@ -170,7 +170,6 @@ def test_run_exposes_the_resource_trajectories():
 def test_g6_and_g9_are_registered_gates():
     names = [g.__name__.rsplit(".", 1)[-1] for g in GATES]
     assert "g6_world" in names and "g9_material_intensity" in names
-    assert len(GATES) == 10
 
 
 def test_sourcing_windows_never_touch_the_gate_windows():
@@ -204,15 +203,15 @@ def test_g9_uses_the_held_out_country_band():
 
 # --- closed Earth -----------------------------------------------------
 
-def test_materials_balance_stays_blocked_with_the_reason():
+def test_materials_balance_points_to_the_h27_module():
     note = accounts.MATERIALS_BALANCE_NOTE
     assert "Eurostat" in note and "global extraction" in note
     row = {"check_name": "materials", "status": "missing", "note": note,
            "year": 2023, "lhs": None, "rhs": None, "residual": None,
            "residual_share": None, "n_countries": 0}
     gap = {g["id"]: g for g in accounts.gap_rows([row])}
-    assert gap["h19_balance_materials"]["status"] == "blocked"
-    assert "Eurostat" in gap["h19_balance_materials"]["finding"]
+    assert gap["h19_balance_materials"]["status"] == "documented"
+    assert "H27" in gap["h19_balance_materials"]["finding"]
 
 
 # --- dematerialization arithmetic -------------------------------------

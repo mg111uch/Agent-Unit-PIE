@@ -1,0 +1,81 @@
+{
+ "version": "h32-v1",
+ "core": "core_v2",
+ "admitted": [],
+ "baseline": {
+  "passed": [
+   "G1",
+   "G4",
+   "G6",
+   "G8"
+  ],
+  "stamp": "4/11",
+  "controls_invalid": []
+ },
+ "gates": [
+  {
+   "passed": [
+    "G1",
+    "G4",
+    "G6",
+    "G8"
+   ],
+   "stamp": "4/11",
+   "controls_invalid": []
+  },
+  {
+   "passed": [
+    "G1",
+    "G4",
+    "G6",
+    "G8"
+   ],
+   "stamp": "4/11",
+   "controls_invalid": []
+  },
+  {
+   "passed": [
+    "G1",
+    "G4",
+    "G6",
+    "G8"
+   ],
+   "stamp": "4/11",
+   "controls_invalid": []
+  },
+  {
+   "passed": [
+    "G1",
+    "G4",
+    "G6",
+    "G7",
+    "G8"
+   ],
+   "stamp": "5/11",
+   "controls_invalid": []
+  },
+  {
+   "passed": [
+    "G1",
+    "G10",
+    "G4",
+    "G6",
+    "G8"
+   ],
+   "stamp": "5/11",
+   "controls_invalid": []
+  },
+  {
+   "passed": [
+    "G1",
+    "G4",
+    "G6",
+    "G8"
+   ],
+   "stamp": "4/11",
+   "controls_invalid": []
+  }
+ ],
+ "reruns": 6,
+ "note": "one rerun per candidate; never iterated to pass"
+}

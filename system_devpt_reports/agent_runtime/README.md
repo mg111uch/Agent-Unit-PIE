@@ -25,7 +25,8 @@ A tool-driven LLM agent loop (`Observe → Execute → Learn → Store → Evolv
 | Development (`CAT_DEVELOP`) | `develop_state`, `develop_orient`, `develop_hypothesis`, `develop_experiment`, `develop_analyze`, `develop_modify_simulator`, `develop_modify_workflow`, `develop_modify_kernel`, `develop_validate`, `develop_commit`; `develop_propose_architecture` (paradigm-search gate) |
 | Files/shell | read/write/edit with size limits; shell [INFERRED] |
 | Simulation | `SimulationConnector` (`run_and_extract`, `compare_runs`, `inject_policy`, `get_signals`, `list_runs`) |
-| Economy / FireFlow | scoring/outreach/revenue job CLIs and HTTP pushes — **no single compressed `economic_*` toolset documented** (INT-05) |
+| Economy / FireFlow | compressed `economic_*` surface (INT-05, 12 tools) over deterministic engines + a path-whitelisted gateway; scoped agent identity (INT-02), declared store ownership (INT-04), versioned provenance (INT-06) |
+| Operations (OPS-01/02/03/06/07) | systemd unit + healthcheck + backup/restore drill, CI workflow, secret scan, `paths.py` env roots, per-task LLM budget/cost log |
 
 ## 4. Workflows (engine-enforced)
 
@@ -42,7 +43,7 @@ A tool-driven LLM agent loop (`Observe → Execute → Learn → Store → Evolv
 - **Graduated Autonomy Gate** (`validation_gate`): L0 suggest · L1 edit+test · L2 edit+test+commit · L3 sim_modify · L4 workflow_modify · L5 kernel_propose · L6 kernel_modify. `DEFAULT_CEILING=3` (simulators autonomous); L4+ gated; L5–L6 human approval. `required_level(path)`: `simulators/*→3`, `data/workflows→4`, `kernel→6`. `gate(level, path, human_approved)` runs `contracts, sim_smoke, lineage, retrieval, workflow_conformance, human_approval`; blocks `L3 kernel`, `L1 workflow`, `L6 without approval`.
 - **Eval harness** (`run_all()`): workflow_conformance, recovery (missing params → Error), adversarial_lineage (5 invariants: V1 stale/partial/unrelated/no-contradiction/same-version), workflow_evolution (added node still validates), research_loop (`_bytes<2000`).
 - **DevelopmentState** (`generate_state(sim)`, <1.9 KB) is what the agent sees each turn: sim, git, sim_commit, sim_version, affected concepts, workflow version/node/allowed edges, hypotheses, gaps, recent runs.
-[SUGGESTION STR-05 · P1] Write one **Autonomy Charter** unifying the dev gate (L0–L6) and economic authorization (authorize/deny/needs-approval, spend caps, ledger approval): one vocabulary, one table of "who may do what without a human". [/SUGGESTION]
+[SUGGESTION STR-05 · P1] ~~No approval UI~~ — **closed**: risk-tiered approval inbox (`economy/approvals.py`, `/approvals` page) shares rules with the CLI. An explicit written charter remains optional. [/SUGGESTION]
 
 ## 6. Prompt assembly & orientation
 
@@ -55,12 +56,12 @@ Server-assembled prompts inject fragments in `FRAGMENT_ORDER`: `kernel_playbook.
 ## 8. Known limitations
 
 - Original limits listed "No parallel execution, basic contradiction logic, limited reasoning depth" — partially outdated (contradiction gate is now symbolic + version-aware; debate blocks on a per-session `threading.Event`).
-- One SQLite kernel file for all writers (KRN-04). Hot-reload convenient in dev; disable in prod (OPS-02).
+- One SQLite kernel file for all writers; `busy_timeout` + `doctor` lock probe mitigate contention (KRN-04). Hot-reload convenient in dev; disable in prod (OPS-02).
 - No documented scheduler for unattended economic jobs (discovery → outreach drafting → delivery) ❓.
-- LLM provider/model, token budgets and cost logging are not documented (OPS-07). The broken legacy `llm_compiler` shows an earlier Gemini file-based pipeline.
+- LLM cost is budgeted and logged per task (`llm_cost`, OPS-07). The topic compiler now routes LLM proposals through `topic_store` and the contradiction gate (DBT-04).
 
-[SUGGESTION OPS-07 · P1] Per-loop token/₹ budget; log model cost per task so unit economics include AI cost. [/SUGGESTION]
-[SUGGESTION OPS-02 · P1] CI for all suites (kernel smoke, popula smoke, eval harness, backend jest incl. drift/contract); disable hot-reload outside dev. [/SUGGESTION]
-[SUGGESTION INT-05 · P1] Add a ≤15-tool `economic_*` surface mapped to the gateway. [/SUGGESTION]
+[SUGGESTION OPS-07 · P1] ~~Uncapped LLM spend~~ — **closed**: `llm_cost.py` per-task token/₹ budgets + cost rows hooked into the loop. [/SUGGESTION]
+[SUGGESTION OPS-02 · P1] ~~No CI~~ — **closed**: `.github/workflows/ci.yml` runs secret scan, path check, fast tier, kernel smoke and the STR-01 freeze guard. [/SUGGESTION]
+[SUGGESTION INT-05 · P1] ~~No compressed economic toolset~~ — **closed**: 12 `economic_*` tools in `economic_ops.py`; see `agent_core/README.md`. [/SUGGESTION]
 [VERIFY OPS-07] Which LLM(s) does the loop use and what is the average cost of an `/auto` run? [/VERIFY]
-[VERIFY INT-01] Is there a scheduler/daemon that runs discovery/outreach/delivery jobs unattended? [/VERIFY]
+[VERIFY INT-01] ~~No live transport~~ — **closed**: live test-mode settlement → outbox → poller → kernel event/`capital_flow`; replay no-op. An unattended revenue scheduler is still not documented. [/VERIFY]

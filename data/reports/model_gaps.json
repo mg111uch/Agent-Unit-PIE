@@ -1,10 +1,10 @@
 {
  "version": "h17-v1",
- "count": 23,
+ "count": 59,
  "status_counts": {
-  "open": 14,
-  "documented": 6,
-  "blocked": 3
+  "open": 27,
+  "documented": 22,
+  "blocked": 10
  },
  "gaps": [
   {
@@ -246,6 +246,51 @@
    "not_tuned": true
   },
   {
+   "id": "gate_g11",
+   "area": "gates",
+   "finding": "G11 fail: held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored",
+   "evidence": {
+    "metric": "held-out median-age error (years), 1990-2019 cohort projection",
+    "tolerance": {
+     "basis": "naive constant-median-age predictor and train-fold MAE plus fixed years",
+     "naive_mae": 8.814549295774645,
+     "naive_margin": 0.95,
+     "years": 2.0,
+     "train_mae": 7.961178591942464
+    },
+    "observed": {
+     "year": 2019,
+     "median_age_p50": 28.88,
+     "n_train": 166,
+     "n_test": 71
+    },
+    "model": {
+     "test_mae": 8.507129772283573,
+     "train_mae": 7.961178591942464,
+     "accuracy_beats_naive": false,
+     "generalisation_ok": true,
+     "dependency_proxy_rows": 71,
+     "dependency_model_p50": 0.8946426168201597,
+     "dependency_observed_p50": 0.21986334797462176
+    },
+    "suspected": "initial age shares are derived from median age, not measured; a real age/sex table is needed to score dependency directly",
+    "source_ids": [
+     "wpp_2024"
+    ],
+    "split": {
+     "by": "country_hash",
+     "rule": "sha256(h21:ISO3) mod 3 == 0",
+     "salt": "h21",
+     "train": 166,
+     "test": 71
+    }
+   },
+   "status": "open",
+   "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
+   "source": "H20 task 3",
+   "not_tuned": true
+  },
+  {
    "id": "gate_g2",
    "area": "gates",
    "finding": "G2 fail: held-out output beta 1.149 [1.115, 1.185] (n=3877); engine agglomeration beta 1.000-1.050 (urban 1.000, futuristic 1.050). engine outside the CI; reported, not tuned. India beta 1.049 [0.991, 1.099] (n=663), engine inside. Road beta 1.065 [1.034, 1.094] has no engine counterpart and is not scored. City output is a GHSL downscaled PPP estimate, truth tier derived.",
@@ -336,7 +381,7 @@
   {
    "id": "gate_g3",
    "area": "gates",
-   "finding": "G3 fail: density_stress: no country land-area or density series in the vault, so the observed density elasticity cannot be estimated; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model-side elasticity is measured in model units; there is no output-unit conversion to GDP per capita, so the magnitude gap is a unit-normalisation gap, not a tuned effect.",
+   "finding": "G3 fail: density_stress: matches sign and slope within the held-out 95% CI; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model point is initialised from vault data and declares output/population units; density comes from WPP 2024 on the same held-out fold. Magnitudes are model scenarios, not fits.",
    "evidence": {
     "metric": "held-out country elasticity of log birth rate to log GDP pc",
     "tolerance": {
@@ -360,6 +405,16 @@
       "se": 0.024043382844425115,
       "r2": 0.726110736993554
      },
+     "density_train": {
+      "slope": -0.03850537650927186,
+      "se": 0.015420508287007521,
+      "n": 141
+     },
+     "density_test": {
+      "slope": -0.04964966675344378,
+      "se": 0.025239569482878765,
+      "n": 65
+     },
      "n_train": 141,
      "n_test": 65
     },
@@ -368,8 +423,14 @@
      "components": [
       {
        "mechanism": "density_stress",
-       "status": "unavailable",
-       "detail": "no country land-area or density series in the vault, so the observed density elasticity cannot be estimated"
+       "status": "pass",
+       "model_elasticity": -0.005313895465831644,
+       "observed_test_slope": -0.04964966675344378,
+       "observed_train_slope": -0.03850537650927186,
+       "sign_match": true,
+       "tolerance_95ci": 0.04946955618644238,
+       "slope_gap": 0.04433577128761214,
+       "detail": "matches sign and slope within the held-out 95% CI"
       },
       {
        "mechanism": "role_status",
@@ -400,11 +461,12 @@
       }
      ]
     },
-    "suspected": "income_reference=1.0 while model output per capita is ~1e-3, so the saturating income signal is nearly flat; no output-unit to GDP-per-capita conversion is declared",
+    "suspected": "income_reference and transition weights remain scenario values; a unit-declared start state does not by itself close the magnitude gap between model output and GDP per capita",
     "source_ids": [
      "owid_crude_birth_rate",
      "wdi_ny_gdp_mktp_kd",
-     "wdi_sp_pop_totl"
+     "wdi_sp_pop_totl",
+     "wpp_2024"
     ],
     "split": {
      "by": "country_hash",
@@ -448,6 +510,41 @@
     "model": {
      "pack": "urban",
      "mechanisms": [],
+     "population_cohort_backcast": {
+      "field": "population",
+      "n": 19,
+      "engine_mape": 0.06370769771079347,
+      "baseline_mape": 0.021258441181951537,
+      "tolerance": 0.02,
+      "status": "fail",
+      "cutoffs": [
+       {
+        "cutoff": 2001,
+        "population_start_year": 2001,
+        "horizon": 10,
+        "n": 1
+       },
+       {
+        "cutoff": 2014,
+        "population_start_year": 2014,
+        "horizon": 11,
+        "n": 11
+       },
+       {
+        "cutoff": 2019,
+        "population_start_year": 2019,
+        "horizon": 6,
+        "n": 6
+       },
+       {
+        "cutoff": 2024,
+        "population_start_year": 2024,
+        "horizon": 1,
+        "n": 1
+       }
+      ],
+      "skipped": []
+     },
      "engine_mape_weighted": 0.2765878490275728,
      "baseline_mape_weighted": 0.13184193770778835
     },
@@ -701,19 +798,15 @@
   {
    "id": "h19_balance_materials",
    "area": "earth",
-   "finding": "the world materials balance cannot be checked: Eurostat env_ac_mfa (fetched for H23) reports EU domestic material consumption, not global extraction, so it cannot close a world balance; no global extraction/use series is in the vault (UNEP IRP download page returns 403, OECD and USGS fetchers deferred), so the world materials balance stays blocked rather than approximated.",
+   "finding": "the H19 accounts carry no material series; H27 computes the world extraction/use balance from the manual UNEP drop and reports the residual",
    "evidence": {
-    "year": 2023,
-    "lhs": null,
-    "rhs": null,
-    "residual": null,
-    "residual_share": null,
-    "n_countries": 0,
-    "status": "missing"
+    "de_tonnes": 288566223276.0,
+    "dmc_tonnes": 287229520176.0,
+    "residual_share": 0.004632223012190538
    },
-   "status": "blocked",
-   "action": "residual visible in data/reports/h19_accounts.json",
-   "source": "H19 task 3",
+   "status": "documented",
+   "action": "see h27_world_materials_residual",
+   "source": "H19 task 3; H27 task 5",
    "not_tuned": true
   },
   {
@@ -768,6 +861,1514 @@
    "status": "open",
    "action": "residual visible in data/reports/h19_accounts.json",
    "source": "H19 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h26_ensemble_gates",
+   "area": "gates",
+   "finding": "the calibrated ensemble median scores 1/10 against the baseline 3/10; fitting growth and capital-output costs G4/G7/G9",
+   "evidence": {
+    "median_stamp": {
+     "version": "h25-v1",
+     "gates_passed": "1/10",
+     "passed": 1,
+     "failed": 8,
+     "unavailable": 1,
+     "total": 10,
+     "failed_gates": [
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G7",
+      "G8",
+      "G9"
+     ],
+     "unavailable_gates": [
+      "G6"
+     ]
+    },
+    "pass_share": {
+     "G1": 0.0,
+     "G10": 0.6667,
+     "G2": 0.0,
+     "G3": 0.0,
+     "G4": 0.0,
+     "G5": 0.0,
+     "G6": 0.0,
+     "G7": 0.0,
+     "G8": 0.0,
+     "G9": 0.3333
+    }
+   },
+   "status": "open",
+   "action": "treat the calibrated set as a trade-off study, not a replacement baseline",
+   "source": "H26 task 5",
+   "not_tuned": true
+  },
+  {
+   "id": "h26_no_free_slice",
+   "area": "calibration",
+   "finding": "energy intensity, material intensity and factor shares have no free data slice, so they are absent targets rather than approximate ones",
+   "evidence": {
+    "blocked": [
+     {
+      "target": "energy_intensity",
+      "source_id": "wdi_eg_use_pcap_kg_oe",
+      "reason": "WDI energy use per capita starts in 1990, inside the sourcing window; G6 then covers 2013-2024, leaving no free year"
+     },
+     {
+      "target": "material_intensity",
+      "source_id": "eurostat_mfa",
+      "reason": "the DMC 1990-2012 window is sourcing and 2013-2023 is G9; no free year exists"
+     },
+     {
+      "target": "factor_shares",
+      "source_id": "pwt_110",
+      "reason": "labsh 2015-2023 already set the `wage_share` prior; re-using it as a target would score the prior against itself"
+     }
+    ]
+   },
+   "status": "blocked",
+   "action": "fetch an earlier or independent series before adding them",
+   "source": "H26 task 2",
+   "not_tuned": true
+  },
+  {
+   "id": "h26_structural_misfit",
+   "area": "calibration",
+   "finding": "no draw in the widened prior matches the four training targets jointly; the ensemble is the least-implausible decile",
+   "evidence": {
+    "mode": "least_implausible",
+    "misfit": [
+     {
+      "target": "investment_share",
+      "min_implausibility": 3.342,
+      "detail": "no draw in the widened prior reaches this target within the implausibility threshold"
+     },
+     {
+      "target": "population_growth",
+      "min_implausibility": 11.702,
+      "detail": "no draw in the widened prior reaches this target within the implausibility threshold"
+     }
+    ],
+    "used_targets": [
+     "growth_multiple",
+     "capital_output"
+    ],
+    "screen": {
+     "n": 384,
+     "non_implausible": 39,
+     "share": 0.1016,
+     "folder": "median absolute log ratio across instances"
+    },
+    "abc": {
+     "region": {
+      "agglomeration_exponent": [
+       0.0,
+       0.2
+      ],
+      "area_km2": [
+       20.0,
+       1000.0
+      ],
+      "automation_rate": [
+       0.0,
+       0.1
+      ],
+      "automation_substitution": [
+       0.0,
+       0.8
+      ],
+      "birth_rate": [
+       0.01,
+       0.03
+      ],
+      "capital_growth_cap": [
+       0.5,
+       2.0
+      ],
+      "capital_learning_rate": [
+       0.2,
+       0.5
+      ],
+      "capital_reinvest_rate": [
+       0.7,
+       0.98
+      ],
+      "capital_service_rate": [
+       0.5,
+       2.0
+      ],
+      "capital_unit_cost": [
+       0.790944,
+       2.0
+      ],
+      "catch_up_absorption": [
+       0.0,
+       0.049177
+      ],
+      "coordination_congestion": [
+       0.0,
+       0.3
+      ],
+      "coordination_congestion_half": [
+       0.5,
+       2.0
+      ],
+      "coordination_depreciation": [
+       0.0,
+       0.05
+      ],
+      "coordination_growth": [
+       0.0,
+       0.05
+      ],
+      "coordination_scale_elast": [
+       0.0,
+       0.3
+      ],
+      "coordination_scale_reference": [
+       100000.0,
+       10000000.0
+      ],
+      "coordination_service_rate": [
+       0.5,
+       2.0
+      ],
+      "credit_base": [
+       0.0,
+       100.0
+      ],
+      "death_rate": [
+       0.005,
+       0.015
+      ],
+      "demand_service_rate": [
+       0.5,
+       2.0
+      ],
+      "demographic_transition_weight": [
+       0.0,
+       0.6
+      ],
+      "density_exponent": [
+       0.5,
+       2.0
+      ],
+      "density_half": [
+       0.5,
+       2.0
+      ],
+      "density_reference": [
+       5000.0,
+       20000.0
+      ],
+      "density_sharpness": [
+       4.0,
+       12.0
+      ],
+      "density_stress_weight": [
+       0.0,
+       0.6
+      ],
+      "density_threshold": [
+       0.2,
+       0.8
+      ],
+      "dependency_ratio_max": [
+       0.5,
+       1.5
+      ],
+      "employment_target": [
+       0.4,
+       0.9
+      ],
+      "energy_build_rate": [
+       0.02,
+       0.5
+      ],
+      "energy_capacity_margin": [
+       0.0,
+       0.5
+      ],
+      "energy_capex_share": [
+       0.3,
+       0.7
+      ],
+      "energy_growth_cap": [
+       0.5,
+       2.0
+      ],
+      "energy_intensity_decline": [
+       0.0,
+       0.05
+      ],
+      "energy_learning_rate": [
+       0.15,
+       0.4
+      ],
+      "energy_renewable_learning": [
+       0.0,
+       0.5
+      ],
+      "energy_renewable_max": [
+       0.0,
+       1.0
+      ],
+      "energy_renewable_premium": [
+       1.0,
+       5.0
+      ],
+      "energy_renewable_rate": [
+       0.0,
+       0.15
+      ],
+      "energy_service_rate": [
+       0.5,
+       2.0
+      ],
+      "energy_unit_cost": [
+       0.5,
+       2.0
+      ],
+      "engel_income_scale": [
+       0.0005,
+       0.005
+      ],
+      "engel_saturation": [
+       0.001,
+       0.02
+      ],
+      "finance_collateral_fraction": [
+       0.6,
+       1.0
+      ],
+      "finance_interest_rate": [
+       0.05,
+       0.2
+      ],
+      "finance_service_rate": [
+       0.5,
+       2.0
+      ],
+      "frontier_gap": [
+       1.0,
+       10.0
+      ],
+      "frontier_growth": [
+       0.0,
+       0.04
+      ],
+      "full_util_threshold": [
+       0.9,
+       1.0
+      ],
+      "gov_approval_budget_share": [
+       0.0,
+       1.0
+      ],
+      "gov_borrow_limit": [
+       0.0,
+       0.4
+      ],
+      "gov_collection_rate": [
+       0.3,
+       0.9
+      ],
+      "gov_coordination_floor": [
+       0.0,
+       0.5
+      ],
+      "gov_gap_fiscal_weight": [
+       0.0,
+       0.5
+      ],
+      "gov_gap_institutional_weight": [
+       0.1,
+       0.7
+      ],
+      "gov_implementation_gap": [
+       0.0,
+       0.6
+      ],
+      "gov_information_delay_years": [
+       0.0,
+       5.0
+      ],
+      "gov_institutional_decay": [
+       0.0,
+       0.05
+      ],
+      "gov_institutional_growth": [
+       0.0,
+       0.05
+      ],
+      "gov_legitimacy_inequality_weight": [
+       0.0,
+       0.6
+      ],
+      "gov_observation_noise": [
+       0.0,
+       0.2
+      ],
+      "gov_optimizer_mismatch": [
+       0.0,
+       0.4
+      ],
+      "gov_tax_base_fraction": [
+       0.1,
+       0.6
+      ],
+      "horizon_years": [
+       10.0,
+       100.0
+      ],
+      "human_capital_max": [
+       1.0,
+       5.0
+      ],
+      "human_capital_rate": [
+       0.0,
+       0.02
+      ],
+      "implausible_growth_threshold": [
+       0.05,
+       0.3
+      ],
+      "income_reference": [
+       0.5,
+       2.0
+      ],
+      "initial_demand": [
+       100000.0,
+       1000000.0
+      ],
+      "labor_participation": [
+       0.3,
+       0.7
+      ],
+      "labor_service_rate": [
+       0.5,
+       2.0
+      ],
+      "land_density_effect": [
+       0.0,
+       0.3
+      ],
+      "land_service_rate": [
+       0.5,
+       2.0
+      ],
+      "learning_by_doing_rate": [
+       0.0,
+       0.593012
+      ],
+      "materials_extraction": [
+       50.0,
+       500.0
+      ],
+      "materials_extraction_budget": [
+       0.5,
+       1.5
+      ],
+      "materials_intensity_decline": [
+       0.0,
+       0.05
+      ],
+      "materials_recycling": [
+       0.95,
+       1.0
+      ],
+      "materials_reserve": [
+       1000000.0,
+       1000000000000.0
+      ],
+      "materials_scarcity_exponent": [
+       0.0,
+       3.0
+      ],
+      "materials_service_rate": [
+       0.5,
+       2.0
+      ],
+      "need_capital": [
+       0.2,
+       1.0
+      ],
+      "need_coordination": [
+       0.001,
+       0.02
+      ],
+      "need_demand": [
+       0.5,
+       2.0
+      ],
+      "need_energy": [
+       0.1,
+       0.5
+      ],
+      "need_finance": [
+       0.2,
+       1.0
+      ],
+      "need_labor": [
+       0.05,
+       1.0
+      ],
+      "need_land": [
+       0.001,
+       0.1
+      ],
+      "need_materials": [
+       0.01,
+       0.2
+      ],
+      "ownership_broadness": [
+       0.3,
+       1.0
+      ],
+      "population": [
+       100000.0,
+       20000000.0
+      ],
+      "profit_leakage": [
+       0.0,
+       0.2
+      ],
+      "profit_share": [
+       0.3,
+       0.6
+      ],
+      "record_every_years": [
+       1.0,
+       10.0
+      ],
+      "replacement_fertility": [
+       1.5,
+       2.5
+      ],
+      "role_exponent": [
+       0.5,
+       2.0
+      ],
+      "role_half": [
+       0.25,
+       1.0
+      ],
+      "role_sharpness": [
+       4.0,
+       12.0
+      ],
+      "role_status_weight": [
+       0.0,
+       0.6
+      ],
+      "role_threshold": [
+       0.2,
+       0.8
+      ],
+      "savings_rate": [
+       0.0,
+       0.25
+      ],
+      "social_withdrawal_weight": [
+       0.0,
+       0.6
+      ],
+      "subsistence_demand": [
+       0.0,
+       0.02
+      ],
+      "substitution_sigma": [
+       0.8,
+       1.0
+      ],
+      "transition_autonomy": [
+       0.0,
+       1.0
+      ],
+      "transition_education": [
+       0.0,
+       1.0
+      ],
+      "transition_exponent": [
+       0.5,
+       2.0
+      ],
+      "transition_half": [
+       0.5,
+       2.0
+      ],
+      "transition_sharpness": [
+       4.0,
+       12.0
+      ],
+      "transition_threshold": [
+       0.2,
+       0.8
+      ],
+      "transition_urbanization": [
+       0.0,
+       1.0
+      ],
+      "wage_share": [
+       0.6,
+       0.95
+      ],
+      "weight_capital": [
+       0.0,
+       1.0
+      ],
+      "weight_coordination": [
+       0.0,
+       1.0
+      ],
+      "weight_demand": [
+       0.0,
+       1.0
+      ],
+      "weight_energy": [
+       0.0,
+       0.978888
+      ],
+      "weight_finance": [
+       0.0,
+       1.0
+      ],
+      "weight_labor": [
+       0.0,
+       1.0
+      ],
+      "weight_land": [
+       0.0,
+       1.0
+      ],
+      "weight_materials": [
+       0.0,
+       1.0
+      ]
+     },
+     "proposed": 3000,
+     "accepted": 0,
+     "share": 0.0
+    }
+   },
+   "status": "open",
+   "action": "change the production structure or add a mechanism that can move population growth and investment share; do not widen priors until the targets pass",
+   "source": "H26 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h26_unidentified",
+   "area": "calibration",
+   "finding": "0 of the sampled parameters are identified at the stated shrinkage/sensitivity thresholds; 64 are weakly identified and 57 unidentified",
+   "evidence": {
+    "counts": {
+     "identified": 0,
+     "weakly identified": 64,
+     "unidentified": 57
+    },
+    "active": 30,
+    "frozen": 91,
+    "budget": 30,
+    "emulator_cv": {
+     "folds": 5,
+     "degree": 1,
+     "n": 384,
+     "rmse": [
+      2.965629,
+      0.536434,
+      0.525851,
+      0.404899
+     ],
+     "normalised_rmse": [
+      0.772988,
+      0.922329,
+      0.683815,
+      1.402474
+     ],
+     "r2": [
+      0.4025,
+      0.1493,
+      0.5324,
+      -0.9669
+     ]
+    }
+   },
+   "status": "open",
+   "action": "more free targets are needed before the budget can be met with identified parameters",
+   "source": "H26 task 4",
+   "not_tuned": true
+  },
+  {
+   "id": "h27_manual_license",
+   "area": "data",
+   "finding": "one or more manual drops are registered without a confirmed licence",
+   "evidence": {
+    "unconfirmed": [
+     "unep_mfa",
+     "wpp_2024"
+    ]
+   },
+   "status": "open",
+   "action": "add <file>.meta.json with url and license, then re-run",
+   "source": "H27 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "h27_mrio",
+   "area": "data",
+   "finding": "no MRIO drop was supplied, so MRIO-dependent world-share work stays blocked",
+   "evidence": {
+    "expected": "country x sector flows or a material-footprint table"
+   },
+   "status": "blocked",
+   "action": "supply an MRIO table and add a Drop plus parser",
+   "source": "H27 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "h27_world_anchored_multiple",
+   "area": "growth",
+   "finding": "anchored city runs decline (multiple below 1) while the unanchored headline pack grows ~33.75x; the likely cause is the land/density constraint binding after the observed start state",
+   "evidence": {
+    "headline": {
+     "delhi_ua": 33.752098756914606,
+     "kanpur_ua": 33.752098756914606,
+     "model_city": 33.752098756914606
+    },
+    "anchored": {
+     "delhi_ua": 0.7629992492855712,
+     "kanpur_ua": 0.762999220439244,
+     "model_city": 0.763000960119963
+    }
+   },
+   "status": "open",
+   "action": "diagnose the anchored land/density constraint; do not average the two multiples together",
+   "source": "H27 task 2",
+   "not_tuned": true
+  },
+  {
+   "id": "h27_world_city_materials",
+   "area": "data",
+   "finding": "no city has an observed material series, so the city share and city-level binding of materials stay missing; only the world balance is computable",
+   "evidence": {
+    "cities": [
+     "delhi_ua",
+     "kanpur_ua",
+     "model_city"
+    ]
+   },
+   "status": "blocked",
+   "action": "supply a city material-flow series or an MRIO table",
+   "source": "H27 tasks 3/5",
+   "not_tuned": true
+  },
+  {
+   "id": "h27_world_coverage",
+   "area": "data",
+   "finding": "world output and energy totals are sums over reporting countries, not a complete world; the covered count differs per indicator",
+   "evidence": {
+    "gdp_countries": 182,
+    "energy_countries": 149,
+    "year": 2023
+   },
+   "status": "documented",
+   "action": "report coverage beside every share; never rescale to a world",
+   "source": "H27 task 2",
+   "not_tuned": true
+  },
+  {
+   "id": "h27_world_energy_spare",
+   "area": "growth",
+   "finding": "world energy use is within a few percent of derived production at the anchor year, so any city growth makes the world pool bind under every coupling scenario",
+   "evidence": {
+    "spare_share": 0.005893420899422181,
+    "use_kgoe": 12411526323848.12,
+    "supply_kgoe": 12485106310308.8
+   },
+   "status": "documented",
+   "action": "treat world-level binding as a pool-accounting result, not a scarcity forecast",
+   "source": "H27 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h27_world_materials_residual",
+   "area": "data",
+   "finding": "world extraction exceeds domestic material consumption by a small residual (net trade and stock change); it is reported, not forced to zero",
+   "evidence": {
+    "residual_share": 0.004632223012190538,
+    "residual_tonnes": 1336703100.0
+   },
+   "status": "documented",
+   "action": "keep the residual visible in the balance",
+   "source": "H27 task 5",
+   "not_tuned": true
+  },
+  {
+   "id": "h27_wpp_age_structure",
+   "area": "data",
+   "finding": "the WPP compact indicators file has no age structure, so only totals, fertility, mortality and migration are available",
+   "evidence": {
+    "detail": {
+     "format": "xlsx",
+     "sheets": [
+      "Estimates",
+      "Medium variant",
+      "NOTES"
+     ],
+     "header_row": 17,
+     "columns": 65,
+     "rows": 21983,
+     "age_structure": false
+    }
+   },
+   "status": "blocked",
+   "action": "supply the WPP age-sex table",
+   "source": "H27 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "h28_age_shares",
+   "area": "demography",
+   "finding": "WPP compact drop has no age/sex table; G11 scores median age and reports dependency as a derived proxy",
+   "evidence": {
+    "coverage": {
+     "source_id": "wpp_2024",
+     "rows": 17538,
+     "countries": 237,
+     "years": [
+      1950,
+      2023
+     ],
+     "variables": [
+      "birth_rate",
+      "births",
+      "death_rate",
+      "deaths",
+      "density",
+      "le",
+      "le65",
+      "median_age",
+      "migrants",
+      "nrr",
+      "population",
+      "tfr"
+     ],
+     "age_structure": false,
+     "note": "compact demographic indicators; no 0-14/15-64/65+ shares"
+    },
+    "gap": "h27_wpp_age_structure"
+   },
+   "status": "blocked",
+   "action": "supply a WPP age/sex table through the manual drop",
+   "source": "H28 task 2",
+   "not_tuned": true
+  },
+  {
+   "id": "h28_fertility_sources",
+   "area": "demography",
+   "finding": "female labour participation, education and age-share WDI series are not in the vault; transition mechanisms use income, urban share and density only",
+   "evidence": {
+    "blocked": [
+     {
+      "source_id": "wdi_se_adt_lrvs_zs",
+      "status": "blocked",
+      "reason": "education series not fetched"
+     },
+     {
+      "source_id": "wdi_sl_tlf_cact_fm_zs",
+      "status": "blocked",
+      "reason": "female labour participation not fetched"
+     },
+     {
+      "source_id": "wdi_sp_pop_0014_to_zs",
+      "status": "blocked",
+      "reason": "age shares absent from the vault; WPP compact workbook has no age/sex table"
+     }
+    ]
+   },
+   "status": "blocked",
+   "action": "fetch and checksum the missing WDI indicators before widening the transition model",
+   "source": "H28 task 2",
+   "not_tuned": true
+  },
+  {
+   "id": "h28_population_growth",
+   "area": "demography",
+   "finding": "population backcast and G3 remain failed; cohort mode is a scenario, not a re-fit of the scalar birth/death parameters",
+   "evidence": {
+    "decline_scenarios": []
+   },
+   "status": "open",
+   "action": "a real age-structure source is needed before re-aiming the population gate",
+   "source": "H28 task 6",
+   "not_tuned": true
+  },
+  {
+   "id": "h28_social_withdrawal",
+   "area": "demography",
+   "finding": "social withdrawal has no observed country counterpart and stays inactive; Calhoun role scarcity is disputed",
+   "evidence": {
+    "selection": {
+     "active": [
+      "demographic_transition",
+      "density_stress"
+     ],
+     "inactive": [
+      {
+       "name": "role_status",
+       "reason": "own coefficient has the opposite sign to the hypothesis (+0.0158); kept as a disputed hypothesis"
+      },
+      {
+       "name": "social_withdrawal",
+       "reason": "tie loss has no country series; hypothesis only"
+      }
+     ],
+     "city_level": "not modelled: no city fertility series in the vault"
+    }
+   },
+   "status": "documented",
+   "action": "keep as a hypothesis; do not promote to a fitted effect",
+   "source": "H28 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h29_city_sample_size",
+   "area": "city",
+   "finding": "city calibration has only two held-out population points in total; decennial census rows are coarse and 2012-2025 rows are derived, not independent",
+   "evidence": {
+    "effective_sample_size": {
+     "test_points": 2,
+     "train_points": 17,
+     "n_cutoffs": 4,
+     "note": "decennial census population is coarse; derived 2012-2025 rows are not independent observations"
+    }
+   },
+   "status": "documented",
+   "action": "do not treat the fitted city parameters as identified without more observed city years",
+   "source": "H29 task 2",
+   "not_tuned": true
+  },
+  {
+   "id": "h29_entry_criteria",
+   "area": "governance",
+   "finding": "entry criteria for agents and governance fail: gate_count, governor_dual",
+   "evidence": {
+    "criteria": [
+     {
+      "id": "gate_count",
+      "criterion": "at least 6 gates pass or are unavailable with a reason",
+      "pass": false,
+      "observed": {
+       "stamp": "4/11",
+       "passed": [
+        "G4",
+        "G7",
+        "G9",
+        "G11"
+       ],
+       "unavailable_with_reason": [],
+       "count": 4,
+       "required": 6
+      },
+      "source": "data/reports/gates.json"
+     },
+     {
+      "id": "g5_vs_trend",
+      "criterion": "G5 matches or beats the H12 trend baseline on engine backcast error",
+      "pass": true,
+      "observed": {
+       "engine_mape_weighted": 0.00178356272538617,
+       "baseline_mape_weighted": 0.12091295741549708,
+       "calibrated_engine_mape": 0.00178356272538617,
+       "n": 2
+      },
+      "source": "G5 model row / H29 calibrated backcast"
+     },
+     {
+      "id": "governor_dual",
+      "criterion": "at least one governor beats null_with_friction on the dual target under shocks",
+      "pass": false,
+      "observed": {
+       "friction_null_holdout_dual": 0.0,
+       "holdout_duals": {
+        "rule_planner": 0.0,
+        "rule_market": 0.0,
+        "rule_mixed": 0.0,
+        "optimizer": 0.0,
+        "agent_hook_disabled": 0.0
+       },
+       "winners": [],
+       "regime": "recession",
+       "base": "calibrated ensemble medians (30 active params)"
+      },
+      "source": "governor comparison under shocks"
+     }
+    ]
+   },
+   "status": "open",
+   "action": "do not start gated modules; resolve the failed criteria",
+   "source": "H29 task 6",
+   "not_tuned": true
+  },
+  {
+   "id": "h29_transfer_unscorable",
+   "area": "city",
+   "finding": "Kanpur has one observed population point (2011), so the Delhi-to-Kanpur transfer cannot be scored on held-out data",
+   "evidence": {
+    "transfer": {
+     "city": "kanpur_ua",
+     "field": "population",
+     "start_year": 2011,
+     "start": 2920496.0,
+     "observed_points": 0,
+     "vault_rows": 1,
+     "status": "unavailable",
+     "reason": "no observed post-start value; the Kanpur vault has only the 2011 census population, so the transfer cannot be scored"
+    }
+   },
+   "status": "blocked",
+   "action": "supply post-2011 Kanpur observations before claiming a transfer result",
+   "source": "H29 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h30_calibration_leak",
+   "area": "audit",
+   "finding": "Delhi calibration held-out cutoffs entered their own start state and anchor; 2012-2025 rows are derived projections, not independent observations",
+   "evidence": {
+    "leakage": {
+     "status": "audited",
+     "held_out_years": [
+      2001,
+      2024
+     ],
+     "years_removed_from_all_inputs": [
+      2001,
+      2024
+     ],
+     "rows": [
+      {
+       "held_out_cutoff": 2001,
+       "start_year": 1991,
+       "start_value": 9420644.0,
+       "test_years": [
+        2011
+       ],
+       "test_truth": [
+        "observed"
+       ],
+       "engine_mape": 0.36030723834945344,
+       "baseline_mape": 0.2371940906420865,
+       "n": 1
+      },
+      {
+       "held_out_cutoff": 2024,
+       "start_year": 2023,
+       "start_value": 21588000.0,
+       "test_years": [
+        2025
+       ],
+       "test_truth": [
+        "derived"
+       ],
+       "engine_mape": 0.022495458368380968,
+       "baseline_mape": 0.004631824188907676,
+       "n": 1
+      }
+     ],
+     "cause": "the original calibration started each held-out origin at the held-out year itself, so its observed value entered the start state/anchor; 2024 and 2025 rows are `derived` projections of the same series, not independent data",
+     "note": "the score here uses only years strictly before the cutoff"
+    }
+   },
+   "status": "documented",
+   "action": "mark the 0.01-0.02% held-out errors superseded; use the leak-free error in all later reports",
+   "source": "H30 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "h30_city_wiring",
+   "area": "audit",
+   "finding": "Delhi and Kanpur received the same pack and calibrated medians; Kanpur's mapped twin fields were never applied and its output multiple is city-invariant",
+   "evidence": {
+    "paths": {
+     "status": "audited",
+     "cities": {
+      "delhi_ua": {
+       "final_multiple": 0.42234014445525003,
+       "population_ratio": 9.621857346493908,
+       "births": 79035967.84160581,
+       "deaths": 19096418.898058284,
+       "migration": 0.0,
+       "capital_start": 316329.87710852415,
+       "capital_end": 59144.54187286146,
+       "initial_output": 3696.6487952705575,
+       "start_source": "initialize.init_from_vault",
+       "identical_inputs": "pack + calibrated params are city-invariant; only population and the start-state patch differ"
+      },
+      "kanpur_ua": {
+       "final_multiple": 0.42235599099375504,
+       "population_ratio": 2.585779917286904,
+       "births": 6106759.752752636,
+       "deaths": 1475495.847435906,
+       "migration": 0.0,
+       "capital_start": 55029.984962178285,
+       "capital_end": 11173.837366872238,
+       "initial_output": 3696.648386306209,
+       "start_source": "initialize.init_from_vault",
+       "identical_inputs": "pack + calibrated params are city-invariant; only population and the start-state patch differ"
+      }
+     },
+     "cause": "the H29 transformation paths applied the same pack and the same calibrated medians to both cities. Kanpur's `init_from_vault` was refused, so its fallback patched population only; output/capital stocks stayed at urban pack defaults, making the output multiple identical. Mapped twin fields were never applied because the transformation model was built without `city_state`."
+    }
+   },
+   "status": "open",
+   "action": "fix start-state wiring inside ext/ before H33; do not average the two city runs",
+   "source": "H30 task 2",
+   "not_tuned": true
+  },
+  {
+   "id": "h30_dependency_estimand",
+   "area": "audit",
+   "finding": "engine dependency ratio (~0.95) and the WPP-derived proxy (p90 0.245) are different estimands; both are reported, not compared",
+   "evidence": {
+    "dependency": {
+     "status": "audited",
+     "engine_ratio": 0.9512025255601195,
+     "engine_formula": "(0-14 + 65+) / 15-64 on the three-band state",
+     "observed_proxy_p90": 0.24478503085263187,
+     "observed_formula": "(le65 / (le + le65)) / (1 - that share); derived from life expectancy, not age shares",
+     "cause": "the engine ages 15-64 into 65+ at 1/50 per year and never removes anyone from 65+, so after 50 years nearly the whole working cohort is in 65+; the observed proxy is a stationary life-expectancy ratio, not a projected stock. They are not the same estimand, and the WPP drop has no age shares.",
+     "aligned_report": {
+      "engine_bands": [
+       "0-14",
+       "15-64",
+       "65+"
+      ],
+      "observed_available": false,
+      "comparable": false
+     }
+    }
+   },
+   "status": "documented",
+   "action": "do not tune dependency_max to the engine value; obtain an observed age/sex table before claiming alignment",
+   "source": "H30 task 4",
+   "not_tuned": true
+  },
+  {
+   "id": "h30_gate_controls",
+   "area": "gates",
+   "finding": "gate controls now run on every gate; invalid: []",
+   "evidence": {
+    "controls": {
+     "G1": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     },
+     "G2": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     },
+     "G3": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     },
+     "G4": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     },
+     "G5": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     },
+     "G6": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     },
+     "G7": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     },
+     "G8": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     },
+     "G9": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     },
+     "G10": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     },
+     "G11": {
+      "valid": true,
+      "positive_ok": true,
+      "negative_ok": true,
+      "detail": "positive and negative controls behaved as expected"
+     }
+    }
+   },
+   "status": "documented",
+   "action": "exclude invalid gates from the controlled stamp",
+   "source": "H30 task 5",
+   "not_tuned": true
+  },
+  {
+   "id": "h30_no_effect",
+   "area": "audit",
+   "finding": "11 of 30 active parameters have zero effect on the 50-year output multiple in the urban pack",
+   "evidence": {
+    "no_effect": [
+     "automation_rate",
+     "coordination_growth",
+     "energy_growth_cap",
+     "engel_income_scale",
+     "gov_observation_noise",
+     "gov_tax_base_fraction",
+     "implausible_growth_threshold",
+     "materials_recycling",
+     "materials_reserve",
+     "need_labor",
+     "transition_threshold"
+    ]
+   },
+   "status": "open",
+   "action": "fix wiring where a parameter is consumed but has no path, or document it as reporting-only",
+   "source": "H30 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h31_gate_misfit",
+   "area": "gates",
+   "finding": "core_v2 gates failed on the single allowed rerun: ['G2', 'G3', 'G5', 'G7', 'G10', 'G11']",
+   "evidence": {
+    "stamp": {
+     "version": "h25-v1",
+     "gates_passed": "4/11",
+     "passed": 4,
+     "failed": 6,
+     "unavailable": 1,
+     "total": 11,
+     "failed_gates": [
+      "G2",
+      "G3",
+      "G5",
+      "G7",
+      "G10",
+      "G11"
+     ],
+     "unavailable_gates": [
+      "G9"
+     ],
+     "gates_passed_valid": "4/11",
+     "n_valid": 11,
+     "invalid_gates": []
+    }
+   },
+   "status": "open",
+   "action": "record as structural misfit; do not tune to pass",
+   "source": "H31 task 4",
+   "not_tuned": true
+  },
+  {
+   "id": "h31_world_share",
+   "area": "scenario",
+   "finding": "the required target output exceeds the observed world GDP of the start year; the frontier is a scenario, not a forecast",
+   "evidence": {
+    "rows": [
+     {
+      "target_multiple": 100.0,
+      "target_years": 50,
+      "required": {
+       "frontier_growth": 0.05252229422330856,
+       "savings_rate": 1.0,
+       "human_capital_rate": 0.06390140652656556
+      },
+      "required_at_posterior_median": {
+       "frontier_growth": 0.05329005792737007,
+       "savings_rate": 1.0,
+       "human_capital_rate": 0.0650311678647995
+      },
+      "posterior_intervals": {
+       "frontier_growth": {
+        "p10": 0.002303456858288603,
+        "p50": 0.007613930367540747,
+        "p90": 0.016622645974366357,
+        "posterior_range": [
+         0.0,
+         0.027653819977715797
+        ]
+       },
+       "savings_rate": {
+        "p10": 0.1303478994435693,
+        "p50": 0.15454113529349311,
+        "p90": 0.21810301526040934,
+        "posterior_range": [
+         0.12038951374059881,
+         0.23341274043066354
+        ]
+       },
+       "human_capital_rate": {
+        "p10": 0.0041839943136525596,
+        "p50": 0.007994973120860316,
+        "p90": 0.012221466936660999,
+        "posterior_range": [
+         0.00313605133942246,
+         0.015156907548153953
+        ]
+       }
+      },
+      "observed_p90": {
+       "frontier_growth": 0.015279427920635857,
+       "savings_rate": 0.37899432480335266,
+       "human_capital_rate": 0.017658564881463824
+      },
+      "ratio_to_observed_p90": {
+       "frontier_growth": 3.437,
+       "savings_rate": 2.639,
+       "human_capital_rate": 3.619
+      },
+      "ratio_at_posterior_median": {
+       "frontier_growth": 3.488,
+       "savings_rate": 2.639,
+       "human_capital_rate": 3.683
+      },
+      "world_share": {
+       "required_share_of_1970_world_gdp": 3.4132,
+       "plausible": false,
+       "note": "one region's target GDP as a share of the world GDP observed in the start year; no world projection is used"
+      },
+      "draws": 64
+     },
+     {
+      "target_multiple": 1000.0,
+      "target_years": 50,
+      "required": {
+       "frontier_growth": 0.0890241302549839,
+       "savings_rate": 1.0,
+       "human_capital_rate": 0.11569159030914306
+      },
+      "required_at_posterior_median": {
+       "frontier_growth": 0.08997847512364388,
+       "savings_rate": 1.0,
+       "human_capital_rate": 0.11739977598190307
+      },
+      "posterior_intervals": {
+       "frontier_growth": {
+        "p10": 0.002303456858288603,
+        "p50": 0.007613930367540747,
+        "p90": 0.016622645974366357,
+        "posterior_range": [
+         0.0,
+         0.027653819977715797
+        ]
+       },
+       "savings_rate": {
+        "p10": 0.1303478994435693,
+        "p50": 0.15454113529349311,
+        "p90": 0.21810301526040934,
+        "posterior_range": [
+         0.12038951374059881,
+         0.23341274043066354
+        ]
+       },
+       "human_capital_rate": {
+        "p10": 0.0041839943136525596,
+        "p50": 0.007994973120860316,
+        "p90": 0.012221466936660999,
+        "posterior_range": [
+         0.00313605133942246,
+         0.015156907548153953
+        ]
+       }
+      },
+      "observed_p90": {
+       "frontier_growth": 0.015279427920635857,
+       "savings_rate": 0.37899432480335266,
+       "human_capital_rate": 0.017658564881463824
+      },
+      "ratio_to_observed_p90": {
+       "frontier_growth": 5.826,
+       "savings_rate": 2.639,
+       "human_capital_rate": 6.552
+      },
+      "ratio_at_posterior_median": {
+       "frontier_growth": 5.889,
+       "savings_rate": 2.639,
+       "human_capital_rate": 6.648
+      },
+      "world_share": {
+       "required_share_of_1970_world_gdp": 34.132,
+       "plausible": false,
+       "note": "one region's target GDP as a share of the world GDP observed in the start year; no world projection is used"
+      },
+      "draws": 64
+     }
+    ]
+   },
+   "status": "documented",
+   "action": "do not quote the frontier as a predicted path",
+   "source": "H31 task 6",
+   "not_tuned": true
+  },
+  {
+   "id": "h32_rejected_energy",
+   "area": "extension",
+   "finding": "candidate energy did not meet the fixed admission margin",
+   "evidence": {
+    "held_out_delta": 0.0,
+    "reasons": [
+     "held_out_delta 0.0000 < 0.10",
+     "active-parameter budget exceeded"
+    ]
+   },
+   "status": "documented",
+   "action": null,
+   "source": "H32 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "h32_rejected_governance",
+   "area": "extension",
+   "finding": "candidate governance did not meet the fixed admission margin",
+   "evidence": {
+    "held_out_delta": 0.0702,
+    "reasons": [
+     "held_out_delta 0.0702 < 0.10"
+    ]
+   },
+   "status": "documented",
+   "action": null,
+   "source": "H32 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "h32_rejected_learning",
+   "area": "extension",
+   "finding": "candidate learning did not meet the fixed admission margin",
+   "evidence": {
+    "held_out_delta": -0.08,
+    "reasons": [
+     "held_out_delta -0.0800 < 0.10",
+     "a target worsened by more than 5%"
+    ]
+   },
+   "status": "documented",
+   "action": null,
+   "source": "H32 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "h32_rejected_materials",
+   "area": "extension",
+   "finding": "candidate materials did not meet the fixed admission margin",
+   "evidence": {
+    "held_out_delta": 0.0,
+    "reasons": [
+     "held_out_delta 0.0000 < 0.10",
+     "active-parameter budget exceeded"
+    ]
+   },
+   "status": "documented",
+   "action": null,
+   "source": "H32 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "h32_rejected_satiation",
+   "area": "extension",
+   "finding": "candidate satiation did not meet the fixed admission margin",
+   "evidence": {
+    "held_out_delta": 0.0371,
+    "reasons": [
+     "held_out_delta 0.0371 < 0.10",
+     "a target worsened by more than 5%"
+    ]
+   },
+   "status": "documented",
+   "action": null,
+   "source": "H32 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "h32_rejected_shocks",
+   "area": "extension",
+   "finding": "candidate shocks did not meet the fixed admission margin",
+   "evidence": {
+    "held_out_delta": 0.0743,
+    "reasons": [
+     "held_out_delta 0.0743 < 0.10"
+    ]
+   },
+   "status": "documented",
+   "action": null,
+   "source": "H32 task 1",
+   "not_tuned": true
+  },
+  {
+   "id": "h33_city_invariant_paths",
+   "area": "scenario",
+   "finding": "anchored Delhi/Kanpur paths stay city-invariant: the core consumes only population scale and one twin field after anchoring",
+   "evidence": {
+    "delhi_ua": 6.083908869349706,
+    "kanpur_ua": 6.083908869349705,
+    "model_city": 6.083908869349704
+   },
+   "status": "open",
+   "action": "report the artifact; never average the city paths",
+   "source": "H33 task 3",
+   "not_tuned": true
+  },
+  {
+   "id": "h33_governor_no_gain",
+   "area": "governance",
+   "finding": "no governance weight beats null_with_friction on the 100x dual under recession shocks",
+   "evidence": {
+    "null": 0.0,
+    "winners": []
+   },
+   "status": "open",
+   "action": null,
+   "source": "H33 task 4",
+   "not_tuned": true
+  },
+  {
+   "id": "h33_transfer_unavailable",
+   "area": "calibration",
+   "finding": "Kanpur transfer remains unavailable: one observed population year",
+   "evidence": {
+    "city": "kanpur_ua",
+    "status": "unavailable",
+    "reason": "one observed population year (2011); more than one is required for a held-out transfer test",
+    "observed_points": 1
+   },
+   "status": "blocked",
+   "action": null,
+   "source": "H33 task 1",
    "not_tuned": true
   },
   {

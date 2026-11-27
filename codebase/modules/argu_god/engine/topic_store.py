@@ -23,9 +23,12 @@ from kernel.memory.memory_engine import memory_engine  # noqa: E402
 
 DATA_ROOT = Path(_CODEBASE).parent / "data"
 TOPICS_DIR = DATA_ROOT / "topics"
-BELIEF_PATH = DATA_ROOT / "mindmaps" / "local_user" / "belief_state.json"
 
-RELATIONS = {"contradicts", "requires", "supports", "supersedes"}
+from .relation_vocab import RELATIONS, normalize_relation  # noqa: E402
+from .debate_user import belief_path  # noqa: E402
+
+RELATIONS = set(RELATIONS)
+BELIEF_PATH = belief_path("local_user")  # back-compat constant; I/O is per-user
 
 
 class TopicStoreError(Exception):
@@ -56,7 +59,7 @@ def _persist_embedding(node_id: str, text: str):
         kernel_db.save_semantic_embedding(node_id, blob)
         # sync to Chroma
         try:
-            from argu_god.engine.vector_store import _get_collection
+            from .vector_store import _get_collection
             coll = _get_collection()
             coll.upsert(ids=[node_id], embeddings=[vec], documents=[text], metadatas=[{"node_id": node_id}])
         except Exception:
@@ -117,7 +120,7 @@ def hydrate(force: bool = False, use_ro: bool = False):
     _hydrated = True
     # sync Chroma from SQLite BLOB on cold start if empty
     try:
-        from argu_god.engine.vector_store import sync_from_sqlite
+        from .vector_store import sync_from_sqlite
         sync_from_sqlite()
     except Exception:
         pass
@@ -283,9 +286,10 @@ def write_export(topic: str) -> dict:
 
 
 def load_beliefs() -> dict:
-    if not BELIEF_PATH.exists():
+    path = belief_path()
+    if not path.exists():
         return {}
-    return json.loads(BELIEF_PATH.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def set_stance(topic: str, name: str, stance: str,
@@ -311,8 +315,9 @@ def set_stance(topic: str, name: str, stance: str,
 
     beliefs_all = load_beliefs()
     beliefs_all.setdefault("arguments", {})[name] = entry
-    BELIEF_PATH.parent.mkdir(parents=True, exist_ok=True)
-    BELIEF_PATH.write_text(json.dumps(beliefs_all, indent=2), encoding="utf-8")
+    path = belief_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(beliefs_all, indent=2), encoding="utf-8")
     return {"kind": "stance_set", "name": name, "stance": stance}
 
 
@@ -674,8 +679,7 @@ def backfill(topic: str) -> dict:
         if node.get("name"):
             add_node(topic, node, write=False, force=True)
     for edge in source.get("edges", []):
-        rel = "contradicts" if edge.get("relation") == "refutes" \
-            else edge.get("relation", "related")
+        rel = normalize_relation(edge.get("relation")) or "related"
         try:
             # allow_legacy_relation: preserve historical vocab ("related").
             result = add_edge(topic, edge.get("source", ""),

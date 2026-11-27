@@ -1,0 +1,544 @@
+{
+ "version": "h30-v1",
+ "label": "MECHANISTIC_SCENARIO",
+ "leakage": {
+  "status": "audited",
+  "held_out_years": [
+   2001,
+   2024
+  ],
+  "years_removed_from_all_inputs": [
+   2001,
+   2024
+  ],
+  "rows": [
+   {
+    "held_out_cutoff": 2001,
+    "start_year": 1991,
+    "start_value": 9420644.0,
+    "test_years": [
+     2011
+    ],
+    "test_truth": [
+     "observed"
+    ],
+    "engine_mape": 0.36030723834945344,
+    "baseline_mape": 0.2371940906420865,
+    "n": 1
+   },
+   {
+    "held_out_cutoff": 2024,
+    "start_year": 2023,
+    "start_value": 21588000.0,
+    "test_years": [
+     2025
+    ],
+    "test_truth": [
+     "derived"
+    ],
+    "engine_mape": 0.022495458368380968,
+    "baseline_mape": 0.004631824188907676,
+    "n": 1
+   }
+  ],
+  "cause": "the original calibration started each held-out origin at the held-out year itself, so its observed value entered the start state/anchor; 2024 and 2025 rows are `derived` projections of the same series, not independent data",
+  "note": "the score here uses only years strictly before the cutoff"
+ },
+ "paths": {
+  "status": "audited",
+  "cities": {
+   "delhi_ua": {
+    "final_multiple": 0.42234014445525003,
+    "population_ratio": 9.621857346493908,
+    "births": 79035967.84160581,
+    "deaths": 19096418.898058284,
+    "migration": 0.0,
+    "capital_start": 316329.87710852415,
+    "capital_end": 59144.54187286146,
+    "initial_output": 3696.6487952705575,
+    "start_source": "initialize.init_from_vault",
+    "identical_inputs": "pack + calibrated params are city-invariant; only population and the start-state patch differ"
+   },
+   "kanpur_ua": {
+    "final_multiple": 0.42235599099375504,
+    "population_ratio": 2.585779917286904,
+    "births": 6106759.752752636,
+    "deaths": 1475495.847435906,
+    "migration": 0.0,
+    "capital_start": 55029.984962178285,
+    "capital_end": 11173.837366872238,
+    "initial_output": 3696.648386306209,
+    "start_source": "initialize.init_from_vault",
+    "identical_inputs": "pack + calibrated params are city-invariant; only population and the start-state patch differ"
+   }
+  },
+  "cause": "the H29 transformation paths applied the same pack and the same calibrated medians to both cities. Kanpur's `init_from_vault` was refused, so its fallback patched population only; output/capital stocks stayed at urban pack defaults, making the output multiple identical. Mapped twin fields were never applied because the transformation model was built without `city_state`."
+ },
+ "knobs": {
+  "status": "audited",
+  "base_multiple": 33.752098756914606,
+  "rows": [
+   {
+    "parameter": "automation_rate",
+    "range": [
+     0.0,
+     0.1
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.752098756914606,
+     "high": 33.752098756914606
+    },
+    "delta": 0.0,
+    "no_effect": true
+   },
+   {
+    "parameter": "capital_unit_cost",
+    "range": [
+     0.5,
+     2.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.739786578770044,
+     "high": 33.79023509185543
+    },
+    "delta": 0.050448513085385116,
+    "no_effect": false
+   },
+   {
+    "parameter": "catch_up_absorption",
+    "range": [
+     0.0,
+     0.05
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 26.3721055167767,
+     "high": 45.07667586212161
+    },
+    "delta": 18.704570345344912,
+    "no_effect": false
+   },
+   {
+    "parameter": "coordination_growth",
+    "range": [
+     0.0,
+     0.05
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.75209857492773,
+     "high": 33.75209877426032
+    },
+    "delta": 1.9933258954552002e-07,
+    "no_effect": true
+   },
+   {
+    "parameter": "death_rate",
+    "range": [
+     0.005,
+     0.015
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.75213945380902,
+     "high": 33.75202416489754
+    },
+    "delta": 0.00011528891148060438,
+    "no_effect": false
+   },
+   {
+    "parameter": "demographic_transition_weight",
+    "range": [
+     0.0,
+     0.6
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.75211832902775,
+     "high": 33.752051762576
+    },
+    "delta": 6.656645174984988e-05,
+    "no_effect": false
+   },
+   {
+    "parameter": "energy_capacity_margin",
+    "range": [
+     0.0,
+     0.5
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.75176976379681,
+     "high": 33.75297397981607
+    },
+    "delta": 0.0012042160192606843,
+    "no_effect": false
+   },
+   {
+    "parameter": "energy_growth_cap",
+    "range": [
+     0.5,
+     2.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.752098756914606,
+     "high": 33.752098756914606
+    },
+    "delta": 0.0,
+    "no_effect": true
+   },
+   {
+    "parameter": "engel_income_scale",
+    "range": [
+     0.0005,
+     0.005
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.752098756914606,
+     "high": 33.752098756914606
+    },
+    "delta": 0.0,
+    "no_effect": true
+   },
+   {
+    "parameter": "finance_interest_rate",
+    "range": [
+     0.05,
+     0.2
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.50633499571713,
+     "high": 34.562311125753396
+    },
+    "delta": 1.0559761300362638,
+    "no_effect": false
+   },
+   {
+    "parameter": "frontier_gap",
+    "range": [
+     1.0,
+     10.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 26.3721055167767,
+     "high": 59.93839015298901
+    },
+    "delta": 33.56628463621231,
+    "no_effect": false
+   },
+   {
+    "parameter": "frontier_growth",
+    "range": [
+     0.0,
+     0.04
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 30.296533453525925,
+     "high": 45.09089967205596
+    },
+    "delta": 14.794366218530037,
+    "no_effect": false
+   },
+   {
+    "parameter": "gov_observation_noise",
+    "range": [
+     0.0,
+     0.2
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.752098756914606,
+     "high": 33.752098756914606
+    },
+    "delta": 0.0,
+    "no_effect": true
+   },
+   {
+    "parameter": "gov_tax_base_fraction",
+    "range": [
+     0.1,
+     0.6
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.752098756914606,
+     "high": 33.752098756914606
+    },
+    "delta": 0.0,
+    "no_effect": true
+   },
+   {
+    "parameter": "implausible_growth_threshold",
+    "range": [
+     0.05,
+     0.3
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.752098756914606,
+     "high": 33.752098756914606
+    },
+    "delta": 0.0,
+    "no_effect": true
+   },
+   {
+    "parameter": "learning_by_doing_rate",
+    "range": [
+     0.0,
+     0.6
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 13.54036571450466,
+     "high": 10316.02982154374
+    },
+    "delta": 10302.489455829234,
+    "no_effect": false
+   },
+   {
+    "parameter": "materials_extraction_budget",
+    "range": [
+     0.5,
+     1.5
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 4.812478201487515,
+     "high": 33.752098756914606
+    },
+    "delta": 28.93962055542709,
+    "no_effect": false
+   },
+   {
+    "parameter": "materials_recycling",
+    "range": [
+     0.95,
+     1.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.75209875691447,
+     "high": 33.75209875691457
+    },
+    "delta": 9.947598300641403e-14,
+    "no_effect": true
+   },
+   {
+    "parameter": "materials_reserve",
+    "range": [
+     1000000.0,
+     1000000000000.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.752098756914606,
+     "high": 33.752098756914606
+    },
+    "delta": 0.0,
+    "no_effect": true
+   },
+   {
+    "parameter": "need_coordination",
+    "range": [
+     0.001,
+     0.02
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.752098756914606,
+     "high": 33.749183065018094
+    },
+    "delta": 0.0029156918965114187,
+    "no_effect": false
+   },
+   {
+    "parameter": "need_demand",
+    "range": [
+     0.5,
+     2.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.75228119829722,
+     "high": 33.749179768473134
+    },
+    "delta": 0.0031014298240847893,
+    "no_effect": false
+   },
+   {
+    "parameter": "need_labor",
+    "range": [
+     0.05,
+     1.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.75209875273101,
+     "high": 33.75209876865716
+    },
+    "delta": 1.592615461731839e-08,
+    "no_effect": true
+   },
+   {
+    "parameter": "savings_rate",
+    "range": [
+     0.0,
+     0.25
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.752116458004735,
+     "high": 33.7520958342381
+    },
+    "delta": 2.062376663758414e-05,
+    "no_effect": false
+   },
+   {
+    "parameter": "substitution_sigma",
+    "range": [
+     0.8,
+     1.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 175.63566405330397,
+     "high": 383.66380658714
+    },
+    "delta": 208.02814253383605,
+    "no_effect": false
+   },
+   {
+    "parameter": "transition_threshold",
+    "range": [
+     0.2,
+     0.8
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.752098756914606,
+     "high": 33.752098756914606
+    },
+    "delta": 0.0,
+    "no_effect": true
+   },
+   {
+    "parameter": "weight_capital",
+    "range": [
+     0.0,
+     1.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 32.44665002844619,
+     "high": 33.752098756914606
+    },
+    "delta": 1.3054487284684129,
+    "no_effect": false
+   },
+   {
+    "parameter": "weight_coordination",
+    "range": [
+     0.0,
+     1.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 33.743511617204234,
+     "high": 33.752098756914606
+    },
+    "delta": 0.008587139710371616,
+    "no_effect": false
+   },
+   {
+    "parameter": "weight_energy",
+    "range": [
+     0.0,
+     1.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 23.779241586394107,
+     "high": 33.752098756914606
+    },
+    "delta": 9.972857170520498,
+    "no_effect": false
+   },
+   {
+    "parameter": "weight_finance",
+    "range": [
+     0.0,
+     1.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 31.884336601276058,
+     "high": 33.752098756914606
+    },
+    "delta": 1.8677621556385482,
+    "no_effect": false
+   },
+   {
+    "parameter": "weight_materials",
+    "range": [
+     0.0,
+     1.0
+    ],
+    "base": 33.752098756914606,
+    "effects": {
+     "low": 754.7560125577817,
+     "high": 33.752098756914606
+    },
+    "delta": 721.003913800867,
+    "no_effect": false
+   }
+  ],
+  "no_effect": [
+   "automation_rate",
+   "coordination_growth",
+   "energy_growth_cap",
+   "engel_income_scale",
+   "gov_observation_noise",
+   "gov_tax_base_fraction",
+   "implausible_growth_threshold",
+   "materials_recycling",
+   "materials_reserve",
+   "need_labor",
+   "transition_threshold"
+  ],
+  "n_no_effect": 11,
+  "note": "knob effects are measured on the uncalibrated urban pack; a zero effect is a wiring finding, never a tuning target"
+ },
+ "dependency": {
+  "status": "audited",
+  "engine_ratio": 0.9512025255601195,
+  "engine_formula": "(0-14 + 65+) / 15-64 on the three-band state",
+  "observed_proxy_p90": 0.24478503085263187,
+  "observed_formula": "(le65 / (le + le65)) / (1 - that share); derived from life expectancy, not age shares",
+  "cause": "the engine ages 15-64 into 65+ at 1/50 per year and never removes anyone from 65+, so after 50 years nearly the whole working cohort is in 65+; the observed proxy is a stationary life-expectancy ratio, not a projected stock. They are not the same estimand, and the WPP drop has no age shares.",
+  "aligned_report": {
+   "engine_bands": [
+    "0-14",
+    "15-64",
+    "65+"
+   ],
+   "observed_available": false,
+   "comparable": false
+  }
+ },
+ "pins": {
+  "status": "audited",
+  "high_density": 33.752105369337535,
+  "high_isolation": 5.646838982692808,
+  "legacy_pin": 2.5516,
+  "sourced_pin": 33.752,
+  "historical_h23_pin": 5.6468,
+  "cause": "high_density changes only area and a fertility weight; output is set by the resource constraints, so it keeps the sourced 33.752 pin. high_isolation switches both resource modes to legacy, which is exactly the H23 pack that produced 5.6468. Neither is a coincidence: both are the same configuration under a new label."
+ }
+}

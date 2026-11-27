@@ -83,6 +83,8 @@
 | Deterministic hiring | `_nearest_firm` picks the true nearest eligible firm with `(distance, unit_id)` tie-break (was `local[0]`, i.e. grid order) — the Kanpur transport inversion was mid-step dividends, not hiring noise |
 | Urban levers | `core/calibration.py` (`stability(seeds=…)`, `regrade`, `claim_evidence`) + `core/falsify.py` (`falsify_policy`) + `scripts/calibrate_urban.py --seeds --falsify --regrade`: Kanpur power capex `FALSIFICATION_PASSED`; Delhi levers ~1% (noise); Kanpur transport fails seed shift |
 | Per-sim isolation & lineage | kernel scopes findings/versions/topics per simulator (`sim@commit`, sharded runs, ACTIVE→HISTORICAL validity) |
+| Scale + regime identity (SIM-01/02) | `core/scale.py`: land/agent held constant, 400/2k/10k baselines 1.774/1.773/1.776, effect +1.5%; `simulation_version.run_key=(sim@commit,param_hash,seed_set)` |
+| Urban domain + promotion gate (SIM-03) | `core/domain.py`/`core/urban.py`/`core/calibration.py`/`core/falsify.py`: Kanpur power capex `FALSIFICATION_PASSED` (3 seeds, n=37,200); other levers stay `HYPOTHESIS` |
 
 ## 4. Layout
 
@@ -128,13 +130,13 @@ resources:
 | Historical data persistence / real population-history calibration | 🟡 | via twins only |
 | Pharma-style modules (`event_bridge`/`world_engine`/`resource_engine` redesign) | deferred | unread, do not redesign yet |
 
-**Problem restatement (two mutation axes):** the agent has a *parameter sweep* axis (e.g. birth 0.04→0.08) and a *codebase mutation* axis (change `reproduction`/`starvation`). Both write to the same `popu_sim` graph, so old V1 runs accumulate and falsely contradict V2 runs — see SIM-02.
+**Problem restatement (two mutation axes):** the agent has a *parameter sweep* axis (e.g. birth 0.04→0.08) and a *codebase mutation* axis (change `reproduction`/`starvation`). Both write to the same `popu_sim` graph, so old V1 runs accumulate and falsely contradict V2 runs — closed by `simulation_version.run_key=(sim@commit,param_hash,seed_set)` (SIM-02).
 
 ## 6. Suggestions & loopholes
 
-[LOOPHOLE SIM-01 · S1] Calibration caps (pop 400, skill 1.0) vs real cities with millions of people; add weighted representative agents and a scale-invariance test (400/2k/10k). [/LOOPHOLE]
-[LOOPHOLE SIM-02 · S2] `sim@commit` lineage doesn't change on parameter sweeps; the "Problem restatement" above is only partly solved. Use run key `(sim@commit, param_hash, seed_set)`. [/LOOPHOLE]
-[LOOPHOLE SIM-03 · S2] An agricultural ABM is being asked manufacturing/transport/water/energy questions; list the mechanisms it can represent and extend (sector firms, labor market, logistics cost) before claiming insight; evaluate `eco_sim`. [/LOOPHOLE]
+[LOOPHOLE SIM-01 · S1] ~~No scale test~~ — **closed**: `core/scale.py:scale_invariance` with constant land/agent; baseline drift ratio 1.001, effect +1.52/+1.58/+1.52%. [/LOOPHOLE]
+[LOOPHOLE SIM-02 · S2] ~~Parameter sweeps share lineage~~ — **closed**: `simulation_version.run_key` persisted, contradiction gate compares only within one regime. [/LOOPHOLE]
+[LOOPHOLE SIM-03 · S2] ~~Domain mismatch~~ — **closed** for the packaged urban domain: workers, firms, utilities, municipal budget and profit share on one run-key; `eco_sim` rejected. Remaining work is promotion discipline for the other levers. [/LOOPHOLE]
 [SUGGESTION SIM-04 · P2] Implement the City Productive Capability Vector (19 dims) and mark each dim fed vs placeholder; a *null* Pareto verdict on placeholder data is expected. [/SUGGESTION]
 [SUGGESTION SIM-06 · P2] Hybrid path: epoch-engine macro layer for city scale, ABM for local validation; vectorize hot behaviors. [/SUGGESTION]
 [SUGGESTION SIM-07 · P3] Report seeds, CI width, effect size and falsify pass-rate on every policy finding; nothing above HYPOTHESIS without multi-seed + falsify (KRN-06). [/SUGGESTION]

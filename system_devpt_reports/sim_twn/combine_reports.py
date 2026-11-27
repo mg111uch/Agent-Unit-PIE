@@ -8,7 +8,7 @@ OUTPUT = Path("combined_completion_reports.md")
 # Match H13 through H20 filenames
 files = sorted(
     file for file in Path(".").glob("H*.md")
-    if re.match(r"^H(?:2[1-5])_", file.name)
+    if re.match(r"^H(?:2[6-9])_", file.name)
 )
 
 # Match completion report headings with variable dates

@@ -37,7 +37,7 @@ def _versions() -> Dict[str, str]:
             data = json.loads(p.read_text() or "{}")
         except ValueError:
             data = {}
-    return {
+    versions = {
         "fee_policy_version": str(os.environ.get(
             "PIE_FEE_POLICY_VERSION",
             data.get("fee_policy_version", _UNKNOWN))),
@@ -45,12 +45,18 @@ def _versions() -> Dict[str, str]:
             "PIE_OFFER_TEMPLATE_VERSION",
             data.get("offer_template_version", _UNKNOWN))),
     }
+    if data.get("app_commit"):
+        versions["app_commit"] = str(data["app_commit"])
+    return versions
 
 
 def _app_commit() -> str:
     env = os.environ.get("PIE_APP_COMMIT")
     if env:
         return env
+    from_file = _versions().get("app_commit")
+    if from_file:
+        return from_file
     try:
         from kernel.git_version import current_commit
         return str(current_commit() or _UNKNOWN)
@@ -68,9 +74,18 @@ def stamp() -> Dict[str, str]:
 def stamped(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Return `payload` with a `provenance` block (never mutates the input)."""
     out = dict(payload or {})
-    out["provenance"] = {**stamp(), **(out.get("provenance") or {})}
+    out["provenance"] = {"source": "fireflow_app", **stamp(),
+                         **(out.get("provenance") or {})}
     out.setdefault("validity", {"status": "ACTIVE"})
     return out
+
+
+def is_current(finding: Dict[str, Any],
+               current: Optional[Dict[str, str]] = None) -> bool:
+    """True only when the finding was learned under today's regime."""
+    f = finding or {}
+    return (f.get("validity", {}).get("status") != "HISTORICAL"
+            and not needs_invalidation(f, current))
 
 
 def needs_invalidation(finding: Dict[str, Any],
@@ -103,3 +118,12 @@ def apply_invalidation(findings, current: Optional[Dict[str, str]] = None):
         else:
             kept.append(f)
     return changed, kept
+
+
+def invalidate_on_policy_change(findings, current: Optional[Dict[str, str]] = None):
+    """Hook for a fee-policy/template bump: drifted findings become HISTORICAL.
+
+    `mark_historical` persists via the kernel memory engine when the finding
+    has an id; no second store is introduced.
+    """
+    return apply_invalidation(findings, current)

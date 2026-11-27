@@ -1,0 +1,101 @@
+{
+ "city": "delhi_ua",
+ "field": "population",
+ "status": "fitted",
+ "n_draws": 96,
+ "seed": 29,
+ "parameters": [
+  "birth_rate",
+  "death_rate",
+  "labor_participation",
+  "capital_reinvest_rate",
+  "capital_learning_rate",
+  "density_stress_weight",
+  "transition_urbanization",
+  "need_labor"
+ ],
+ "origins": [
+  {
+   "cutoff": 2001,
+   "n": 1,
+   "held_out": true,
+   "best_mape": 0.00021015807373428856,
+   "baseline_mape": 0.2371940906420865
+  },
+  {
+   "cutoff": 2014,
+   "n": 11,
+   "held_out": false,
+   "best_mape": 0.0017778930007039716,
+   "baseline_mape": 0.010810853832180488
+  },
+  {
+   "cutoff": 2019,
+   "n": 6,
+   "held_out": false,
+   "best_mape": 0.0004176398518526472,
+   "baseline_mape": 0.007194179245349927
+  },
+  {
+   "cutoff": 2024,
+   "n": 1,
+   "held_out": true,
+   "best_mape": 6.74552624228733e-05,
+   "baseline_mape": 0.004631824188907676
+  }
+ ],
+ "train_cutoffs": [
+  2014,
+  2019
+ ],
+ "held_out_cutoffs": [
+  2001,
+  2024
+ ],
+ "values": {
+  "birth_rate": [
+   0.02529354931786656
+  ],
+  "capital_learning_rate": [
+   0.36413966380059715
+  ],
+  "capital_reinvest_rate": [
+   0.8657552614621817
+  ],
+  "death_rate": [
+   0.006111346851103008
+  ],
+  "density_stress_weight": [
+   0.35404883734881876
+  ],
+  "labor_participation": [
+   0.4889304863288998
+  ],
+  "need_labor": [
+   0.7943123501027003
+  ],
+  "transition_urbanization": [
+   0.668452144600451
+  ]
+ },
+ "correlation_with_error": {
+  "birth_rate": -0.8842861117976174,
+  "capital_learning_rate": -0.0043175324397929735,
+  "capital_reinvest_rate": 0.026058534098656425,
+  "death_rate": 0.4203246873462431,
+  "density_stress_weight": -0.0315490644374416,
+  "labor_participation": 0.013884942271463993,
+  "need_labor": 0.023843307253714405,
+  "transition_urbanization": -0.004477637351082829
+ },
+ "identified": [
+  "birth_rate",
+  "death_rate"
+ ],
+ "effective_sample_size": {
+  "test_points": 2,
+  "train_points": 17,
+  "n_cutoffs": 4,
+  "note": "decennial census population is coarse; derived 2012-2025 rows are not independent observations"
+ }
+}

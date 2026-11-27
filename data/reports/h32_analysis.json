@@ -1,0 +1,184 @@
+{
+ "n": 16,
+ "reachability": {
+  "n": 16,
+  "targets": {
+   "100": {
+    "target": "dual_pass_100x",
+    "n": 16,
+    "n_pass": 0,
+    "share_pass": 0.0,
+    "reachable": false,
+    "reason": "no sampled scenario reaches dual_pass_100x within the sampled envelope",
+    "conditions": [],
+    "sufficient": false,
+    "remaining_failures": 16
+   },
+   "1000": {
+    "target": "dual_pass_1000x",
+    "n": 16,
+    "n_pass": 0,
+    "share_pass": 0.0,
+    "reachable": false,
+    "reason": "no sampled scenario reaches dual_pass_1000x within the sampled envelope",
+    "conditions": [],
+    "sufficient": false,
+    "remaining_failures": 16
+   }
+  }
+ },
+ "sobol": {
+  "design": "saltelli",
+  "n_base": 16,
+  "dimensions": 9,
+  "evaluations": 176,
+  "variance": 126.18339183745942,
+  "indices": {
+   "birth_rate": {
+    "first": 0.126519,
+    "total": 0.178231,
+    "never_matters": false
+   },
+   "capital_depreciation": {
+    "first": 3.4e-05,
+    "total": 0.001613,
+    "never_matters": true
+   },
+   "catch_up_absorption": {
+    "first": 0.077451,
+    "total": 0.098141,
+    "never_matters": false
+   },
+   "death_rate": {
+    "first": -0.019875,
+    "total": 0.020281,
+    "never_matters": false
+   },
+   "frontier_growth": {
+    "first": 0.194105,
+    "total": 0.306675,
+    "never_matters": false
+   },
+   "human_capital_rate": {
+    "first": -0.145489,
+    "total": 0.179067,
+    "never_matters": false
+   },
+   "labor_participation": {
+    "first": -0.040104,
+    "total": 0.02091,
+    "never_matters": false
+   },
+   "savings_rate": {
+    "first": 0.115927,
+    "total": 0.076807,
+    "never_matters": false
+   },
+   "wage_share": {
+    "first": 0.137646,
+    "total": 0.089897,
+    "never_matters": false
+   }
+  },
+  "ranking": [
+   "frontier_growth",
+   "human_capital_rate",
+   "birth_rate",
+   "catch_up_absorption",
+   "wage_share",
+   "savings_rate",
+   "labor_participation",
+   "death_rate",
+   "capital_depreciation"
+  ],
+  "dropped": [
+   "capital_depreciation"
+  ],
+  "threshold": 0.01,
+  "degenerate": false,
+  "seed": 7
+ },
+ "regimes": {
+  "n": 16,
+  "k": 1,
+  "seed": 0,
+  "features": [
+   "birth_rate",
+   "capital_depreciation",
+   "catch_up_absorption",
+   "death_rate",
+   "frontier_growth",
+   "human_capital_rate",
+   "labor_participation",
+   "savings_rate",
+   "wage_share"
+  ],
+  "regimes": [
+   {
+    "id": 0,
+    "label": "none-bound",
+    "n": 16,
+    "share": 1.0,
+    "medoid": "none",
+    "codes": [
+     "none"
+    ],
+    "median_final_multiple": 6.4624,
+    "dual_pass_100x": 0.0,
+    "dual_pass_1000x": 0.0
+   }
+  ],
+  "assignments": [
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound",
+   "none-bound"
+  ],
+  "codes": [
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none",
+   "none"
+  ],
+  "rules": [
+   "if always -> 0 (n=16, purity=1.0)"
+  ],
+  "tree": {
+   "leaf": "0",
+   "n": 16,
+   "purity": 1.0
+  },
+  "targets": [
+   100,
+   1000
+  ]
+ },
+ "flags": {
+  "implausible_growth": "measured, never clipped",
+  "world_share": "H31 flag on 1970 world GDP"
+ }
+}

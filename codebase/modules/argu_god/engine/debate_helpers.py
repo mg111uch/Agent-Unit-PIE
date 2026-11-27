@@ -99,7 +99,7 @@ def _store_user_knowledge(
                 )
 
     try:
-        from modules.argu_god.engine.vector_store import _get_collection, embed
+        from .vector_store import _get_collection, embed
         collection = _get_collection()
         try:
             collection.add(

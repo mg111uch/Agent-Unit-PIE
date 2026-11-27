@@ -509,8 +509,91 @@
    "source_id": "ghsl_ucdb_socioeconomic",
    "units": "PPP USD",
    "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_UCDB_GLOBE_R2024A/GHS_UCDB_THEME_GLOBE_R2024A/GHS_UCDB_THEME_SOCIOECONOMIC_GLOBE_R2024A/V1-2/GHS_UCDB_THEME_SOCIOECONOMIC_GLOBE_R2024A_V1_2.zip"
+  },
+  {
+   "geography_level": "city",
+   "kind": "dataset",
+   "license": "OECD Data Explorer, CC BY 4.0",
+   "notes": "Economy of functional urban areas (DSD_FUA_ECO@DF_ECONOMY v1.1): GDP, employment and labour productivity in PPP dollars, per FUA, 2000-2023. Values with UNIT_MULT=6 are millions.",
+   "raw_path": "raw/oecd_fua_economy/2026-11-24/oecd_fua_economy.csv",
+   "retrieval_date": "2026-11-24",
+   "sha256": "8a459af2e6aed00ef0bb97869022d8fc27299ac0d7b64151b5c134421c756484",
+   "source_id": "oecd_fua_economy",
+   "units": "PPP US dollars; persons",
+   "url": "https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_FUA_ECO@DF_ECONOMY,1.1/all?startPeriod=2000&endPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfilewithlabels"
+  },
+  {
+   "geography_level": "country",
+   "kind": "dataset",
+   "license": null,
+   "manual": true,
+   "manual_meta": {
+    "label": "UN World Population Prospects 2024",
+    "license_status": "unconfirmed",
+    "sidecar": false,
+    "user_retrieved": null,
+    "validation": {
+     "age_structure": false,
+     "columns": 65,
+     "format": "xlsx",
+     "header_row": 17,
+     "rows": 21983,
+     "sheets": [
+      "Estimates",
+      "Medium variant",
+      "NOTES"
+     ]
+    }
+   },
+   "notes": "Demographic indicators: population, fertility, mortality and net migration by country and year. Age structure is a separate WPP table and is not in this workbook.",
+   "raw_path": "raw/wpp_2024/2026-11-24/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx",
+   "retrieval_date": "2026-11-24",
+   "sha256": "98e34d9b65b53858cd08a57a566e45050b08093ad85ba5714fe6fbd78055ae6d",
+   "source_id": "wpp_2024",
+   "units": "thousands; rates",
+   "url": "https://population.un.org/wpp/downloads"
+  },
+  {
+   "geography_level": "country",
+   "kind": "dataset",
+   "license": null,
+   "manual": true,
+   "manual_meta": {
+    "label": "UNEP IRP Global Material Flows",
+    "license_status": "unconfirmed",
+    "sidecar": false,
+    "user_retrieved": null,
+    "validation": {
+     "columns": 55,
+     "countries": 231,
+     "flows": [
+      "DE",
+      "DMC",
+      "DMI",
+      "EXP",
+      "IMP",
+      "PTB",
+      "RMC",
+      "RME_EXP",
+      "RME_IMP"
+     ],
+     "format": "csv",
+     "rows": 17094,
+     "years": [
+      1970,
+      2019
+     ]
+    }
+   },
+   "notes": "Domestic extraction and domestic material consumption by country, material category and year (wide CSV, 1970-2019).",
+   "raw_path": "raw/unep_mfa/2026-11-24/global-material-flows-database.csv",
+   "retrieval_date": "2026-11-24",
+   "sha256": "9af6874bf249a32b7ea2b4074f7a1c56bce7b67d8784529d927820e4e2a08a78",
+   "source_id": "unep_mfa",
+   "units": "tonnes",
+   "url": "https://www.materialflows.net/global-material-flows-database/"
   }
  ],
- "updated_at": "2026-11-19T07:18:57.582216+00:00",
+ "updated_at": "2026-11-24T08:10:33.340845+00:00",
  "version": "v0.1.0"
 }

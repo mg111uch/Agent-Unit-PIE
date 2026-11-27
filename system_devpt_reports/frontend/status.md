@@ -1,6 +1,6 @@
 # Frontend — status
 
-**As of 2026-11-06.**
+**As of 2026-11-24.**
 
 ## Shipped
 
@@ -13,6 +13,7 @@
 | File tree trash delete | `codebase/frontend/components/FileTree.js`, `agent_core/tools/trash_ops.py` | Context menu moves files/folders to `<workspace>/.trash/<timestamp>/` instead of hard delete |
 | Multi-file text export | `codebase/frontend/store.js`, `components/AgentHeader.js`, `components/FileTree.js` | Settings toggle enables tree checkboxes; Export downloads selected file contents, path before each section |
 | Extension activity bar | `codebase/frontend/components/ExtensionBar.js`, `index.html`, `sim_twin/twin.html` | Icon-only rail switches Editor/Twin/Approvals/Paper plus discovered plugins; plugins register via `frontend/plugins/*.json` |
+| Chat panel visibility | `codebase/frontend/index.html`, `store.js` | Settings → Layout → "Show chat panel"; persisted as `agent_chat_visible` in `localStorage` |
 
 ## Verification (smoke)
 

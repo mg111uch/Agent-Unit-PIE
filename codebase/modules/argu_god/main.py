@@ -39,10 +39,7 @@ async def list_topics():
 
 @app.get("/api/graph")
 async def get_graph(topic: str = "theism_atheism"):
-    try:
-        from engine.topic_store import export_graph, hydrate
-    except ImportError:
-        from argu_god.engine.topic_store import export_graph, hydrate
+    from .engine.topic_store import export_graph, hydrate
     try:
         hydrate()
         return export_graph(topic)

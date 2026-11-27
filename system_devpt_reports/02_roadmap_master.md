@@ -81,7 +81,7 @@ Backups, supervisor, health, alerting (OPS-01) · CI (OPS-02) · secrets (OPS-03
 DOC-01…07, DBT-01/02/03; supply the missing docs (AGENTS.md, roadmaps, status files, prompt fragments, stock/eco_sim docs) or digests.
 
 ### 3.11 Debate (Later)
-Fix paths/vocab/chroma (DBT-02/03/05) · rewrite compiler on top of `topic_ops batch` (DBT-04) · reuse for opportunity challenge (DBT-08) · multi-user belief stores · behavior/soft-science layers stay sandboxed hypotheses (STR-07).
+Done: paths/vocab/chroma (DBT-02/03/05), compiler-to-store batch pipeline (DBT-04), per-user belief stores + configurable confidences (DBT-07), and sys.path cleanup (DBT-06). Decision: opportunity challenge stays independent (DBT-08). Remaining: behavior/soft-science layers stay sandboxed hypotheses (STR-07).
 
 ## 4. Frozen / locked, with unlock criteria
 

@@ -1,0 +1,22 @@
+{
+  "note": "STR-01 freeze list: do not build these surfaces; see 00_README_master.md §14. A CI guard fails when a frozen feature is registered or a frozen code path appears.",
+  "forbidden_tokens": [
+    "social", "communities", "prediction_market", "ride_hailing",
+    "ecommerce", "e_commerce", "moon_simulator", "compute_marketplace",
+    "marketplace"
+  ],
+  "registries": [
+    "codebase/kernel/capability_registry.yaml",
+    "codebase/modules/codebase_atlas/module_registry.json"
+  ],
+  "forbidden_paths": [
+    "codebase/modules/social",
+    "codebase/modules/communities",
+    "codebase/modules/prediction_markets",
+    "codebase/modules/ride_hailing",
+    "codebase/modules/ecommerce",
+    "codebase/modules/moon_simulator",
+    "codebase/modules/compute_marketplace",
+    "codebase/modules/marketplace"
+  ]
+}

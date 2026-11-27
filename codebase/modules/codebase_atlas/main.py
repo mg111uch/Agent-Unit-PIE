@@ -28,14 +28,20 @@ from .analyzers import (
 from .generators import BaseGenerator, DetailGenerator
 from .graph.backend.graph_builder import GraphBuilder
 from .graph.backend.graph_serializer import GraphSerializer
+from .graph.backend.l0_stages import (
+    L0_FILENAME, L0_STAGE1_DIR, build_module_l0, compose_project_l0,
+    run_staleness_check,
+)
+
 from .rag.db import DB_FILENAME, init_schema, insert_file_symbols, update_from_graph
 from .utils import clean_directory, ensure_directory
-
 
 def generate_atlas(
     project_dir: str,
     output_dir: str,
-    config: Optional[AtlasConfig] = None
+    config: Optional[AtlasConfig] = None,
+    rag_db_path: Optional[str] = None,
+    init_db: bool = True,
 ) -> Tuple[AtlasData, Optional[GraphData]]:
     """
     Generate complete codebase atlas.
@@ -104,9 +110,13 @@ def generate_atlas(
         parse_count = 0
         error_count = 0
         name_to_id: Dict[Tuple[str, str], int] = {}
-        code_rag_path = Path(output_dir) / DB_FILENAME
+        code_rag_path = (
+            Path(rag_db_path) if rag_db_path
+            else Path(output_dir) / DB_FILENAME
+        )
         rag_conn = sqlite3.connect(str(code_rag_path))
-        init_schema(rag_conn)
+        if init_db:
+            init_schema(rag_conn)
         
         for file_info in files:
             # Find appropriate parser
@@ -179,8 +189,10 @@ def generate_atlas(
             output_dir,
             keep_files=[
                 "node_pos.json",
+                "node_positions.json",  # viewer-saved root positions
                 "mini_atlas.md",
                 DB_FILENAME,
+                L0_STAGE1_DIR,
             ],
         )
         
@@ -249,12 +261,10 @@ def generate_atlas(
         traceback.print_exc()
         raise
 
-
 def _run_app(app, args):
     print(f"  Graph explorer")
     print(f"    Interactive:  http://{args.host}:{args.port}/view/interactive")
     app.run(host=args.host, port=args.port, debug=False)
-
 
 def main():
     """CLI entry point."""
@@ -327,10 +337,76 @@ Examples:
         action='store_true',
         help='Load previously generated atlas from output-dir and serve it (skips generation)'
     )
-    
+
+    parser.add_argument(
+        '--module-name',
+        type=str,
+        default=None,
+        help='Stage 1: also write atlas_l0_stage1/<module>/graphdata.json'
+    )
+
+    parser.add_argument(
+        '--compose-l0',
+        nargs='+',
+        metavar='JSON',
+        help='Stage 2: merge saved module L0 graphs (no source rescanning)'
+    )
+
+    parser.add_argument(
+        '--project-id',
+        type=str,
+        default='composed',
+        help='project_id written into a composed L0 graph (default: composed)'
+    )
+
+    parser.add_argument(
+        '--keep-external',
+        action='store_true',
+        help='Keep unresolved external import nodes when composing L0 graphs'
+    )
+
+    parser.add_argument(
+        '--l0-root',
+        type=str,
+        default=None,
+        help='Directory of module L0 graphs (default: <output-dir>/atlas_l0_stage1)'
+    )
+
+    parser.add_argument(
+        '--check-l0',
+        metavar='JSON',
+        help='Check a composed L0 graph against its source hashes'
+    )
+
     args = parser.parse_args()
-    
+    l0_root = (
+        Path(args.l0_root) if args.l0_root
+        else Path(args.output_dir) / L0_STAGE1_DIR
+    )
+
     try:
+        if args.check_l0:
+            return run_staleness_check(args.check_l0)
+
+        if args.compose_l0:
+            output_path = Path(args.output_dir)
+            composed_path = output_path / L0_FILENAME
+            if any(
+                Path(source).resolve() == composed_path.resolve()
+                for source in args.compose_l0
+            ):
+                print("❌ Compose output must differ from every input graph")
+                return 1
+            graph = compose_project_l0(
+                args.compose_l0,
+                project_id=args.project_id,
+                keep_external=args.keep_external,
+            )
+            GraphSerializer.save_json(graph, composed_path)
+            print(f"✓ Composed L0 graph: {composed_path} "
+                  f"({graph.node_count} nodes, {graph.edge_count} edges)")
+            return 0
+
         if args.load:
             from .graph.backend.serve import create_app
 
@@ -362,6 +438,7 @@ Examples:
                 unified_graph=unified_graph,
                 output_dir=output_path,
                 project_id=project_id,
+                l0_root=l0_root,
             )
             _run_app(app, args)
             return 0
@@ -377,7 +454,23 @@ Examples:
             output_dir=args.output_dir,
             config=config
         )
-        
+
+        if args.module_name:
+            module_graph = build_module_l0(atlas_data, args.module_name)
+            module_graph.metadata["project_id"] = str(
+                Path(args.project_dir).resolve()
+            )
+            module_path = (
+                Path(args.output_dir) /
+                L0_STAGE1_DIR /
+                args.module_name /
+                "graphdata.json"
+            )
+            GraphSerializer.save_json(module_graph, module_path)
+            print(f"✓ Module L0 graph: {module_path} "
+                  f"({module_graph.node_count} nodes, "
+                  f"{module_graph.edge_count} edges)")
+
         # Start graph explorer if requested
         if args.serve and unified_graph is not None:
             from .graph.backend.serve import create_app
@@ -387,6 +480,7 @@ Examples:
                 unified_graph=unified_graph,
                 output_dir=output_dir,
                 project_id=unified_graph.metadata.get("project_id"),
+                l0_root=l0_root,
             )
             _run_app(app, args)
         
@@ -399,7 +493,6 @@ Examples:
     except Exception as e:
         print(f"\n❌ Fatal error: {str(e)}")
         return 1
-
 
 if __name__ == "__main__":
     sys.exit(main())

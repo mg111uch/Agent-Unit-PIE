@@ -6,9 +6,9 @@
 
 | Wave | State | Evidence |
 |---|---|---|
-| W0 docs | ✅ DOC-01, DBT-01 fixed; KRN-05 pending | `04_iteration_log.md` |
-| W1 loop proof | ✅ G0 proven live (settlement → outbox → poller → kernel event + `capital_flow`, replay no-op) | it. 1–3; `tests/test_loop_proof.py`; `backend/pie/events.test.js` |
-| W1 identity/provenance | ✅ INT-02 PIE, INT-06 | it. 2; `agent_identity.py`, `provenance.py` |
+| W0 docs | ✅ DOC-01, DBT-01/02/03/05, KRN-05 fixed; STR-01 freeze guard in CI | it. 7, 18; `04_iteration_log.md` |
+| W1 loop proof | ✅ G0 proven live (settlement → outbox → poller → kernel event + `capital_flow`, replay no-op); INT-03 CLI boundary versioned/time-bounded | it. 1–3, 21; `tests/test_loop_proof.py`; `backend/pie/events.test.js` |
+| W1 identity/provenance | ✅ INT-02 (PIE + FF scoped agent), INT-04 store ownership/id map, INT-05 `economic_*` surface, INT-06 provenance versions/invalidation, INT-07 one company-twin schema | it. 2, 20, 22–25; `agent_identity.py`, `store_ownership.py`, `economic_ops.py`, `provenance.py`, `company_twin_schema.py` |
 | KRN-08 | ✅ fixed (episodic retrieval was process-local) | `retrieval_engine._persisted_episodic` |
 | W2 money safety | ✅ FIN-01/04/08 FF, OPS-04; 🟡 OPS-01, FIN-05 | it. 4; `lib/money.js`, `scripts/ledger_audit.js` |
 | W3 revenue | 🟡 funnel ✅, GeM import ✅, QC ✅, assembly ✅, approvals ✅; send transport ✝ | it. 5 |

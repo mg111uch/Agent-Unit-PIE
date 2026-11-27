@@ -39,6 +39,8 @@ sources (KMC / UP · DDA / Delhi · census · GIS)  → city_adapters (shaped/st
 | Urban pack calibration (SIM-03 C) | `calibrate(domain="urban")` → `popula_dyn/core/calibration.py`: real rows → firms per 1000, budget-per-capita index, road km per 1000; fit report keeps `missing`/`unmapped` null; `scripts/calibrate_urban.py` writes `data/twins/calibration/urban_fit.{json,md}` |
 | Policy experiments + contrast lab + flywheel | `policy_experiments.py` (lineage registry), `contrast_lab.py` (same policy × both cities, Pareto verdict — **null** at last gate), `flywheel.py` (sensor→twin→scenario→opportunity finding) |
 | Latent seam fixes (verified) | `create_pattern` source_ids preserved via `metadata.extra`; `signal_to_event` uses valid schema kwargs; an earlier bypass removed so the cascade runs the real path |
+| Twin coverage + cited series (TWN-01) | `city_series.py` validation and `scripts/twin_coverage.py`: Kanpur 3/10, Delhi 4/10 observed; 5 cited rows; the 3 remaining gaps are named with rejected sources in `data/twins/series/manifest.json` |
+| One company-twin schema (INT-07) | `economy/company_twin_schema.py` (`company_twin.v1`) + FireFlow `lib/company_twin_schema.js`: shared TRUTH tiers and `company_<id>` Unit ids; FF data plane, PIE model plane |
 
 ## 4. Candidate real data sources (from the planning chats — all **[verify availability/licensing]**)
 
@@ -58,14 +60,14 @@ Each policy: intervention, target, cost, timing, affected units, mechanism, inte
 ## 7. Open items & suggestions
 
 Project-recorded: real city feeds for conf ≤ 0.35 placeholders; twin water/energy/air scoring dims once fed; split `city_twin.py` (741 lines) when next touched; multi-seed + falsify before any finding above HYPOTHESIS.
-[LOOPHOLE TWN-01 · S1] The twin is mostly placeholder/static; policy findings built on it cannot exceed HYPOTHESIS. Feed ~10 real series per city first (population by ward, employment by sector, industrial units by district, power hours, water MLD, air quality, transport counts, municipal budget, land-use). [/LOOPHOLE]
-[LOOPHOLE SIM-01 · S1] Representative-agent cap (400) vs real populations — see simulator doc. [/LOOPHOLE]
+[LOOPHOLE TWN-01 · S1] ~~No coverage measurement/cited rows~~ — **closed** for coverage and 5 cited rows; the 3 remaining city-level gaps have dated rejection lists in `data/twins/series/manifest.json`. [/LOOPHOLE]
+[LOOPHOLE SIM-01 · S1] ~~No scale test~~ — **closed**: `popula_dyn/core/scale.py` holds land per agent constant; 400/2k/10k direction and baseline level hold. [/LOOPHOLE]
 [SUGGESTION TWN-02 · P1] Rank missing fields by their effect in the sensitivity grid (value of information) and collect those first. [/SUGGESTION]
 [SUGGESTION TWN-03 · P2] Prove "no per-city modules" by adding a third small city with config + adapter only. [/SUGGESTION]
 [SUGGESTION TWN-04 · P2] When a twin version retires, list `invalidated_simulations` and queue reruns (retain unrelated experiments, e.g., water change invalidates water-dependent policies only). [/SUGGESTION]
-[SUGGESTION INT-07 · P2] Reconcile PIE `CompanyTwin` with FireFlow's enterprise twin under one versioned schema + truth tiers. [/SUGGESTION]
+[SUGGESTION INT-07 · P2] ~~Two company twins~~ — **closed**: one `company_twin.v1` schema with shared truth tiers (`economy/company_twin_schema.py`); FF emits it from `/api/businesses/:id/twin`. [/SUGGESTION]
 [SUGGESTION STR-02 · P1] Moonshot ladder stays LOCKED (city twin → industrial capability → India twin → industry/technology graph → space industry → cislunar → lunar); unlock only after STR-02 criteria. [/SUGGESTION]
-[VERIFY TWN-01] Placeholder vs observed/verified field counts per city? [/VERIFY]
+[VERIFY TWN-01] Kanpur 3 observed / 5 placeholder / 2 missing; Delhi 4 / 5 / 1 of 10 fields (`scripts/twin_coverage.py`). [/VERIFY]
 
 ## 8. Roadmap hand-off (detail lives in `roadmap.md` / `status.md`)
 

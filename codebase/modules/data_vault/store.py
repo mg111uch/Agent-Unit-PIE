@@ -121,8 +121,15 @@ class VaultStore:
                      url: Optional[str] = None, license: str = "",
                      units: str = "mixed",
                      geography_level: str = "city", notes: str = "",
-                     kind: str = "file") -> Dict[str, Any]:
-        """Copy a source once and record its checksum; refuse silent changes."""
+                     kind: str = "file", manual: bool = False,
+                     metadata: Optional[Mapping[str, Any]] = None
+                     ) -> Dict[str, Any]:
+        """Copy a source once and record its checksum; refuse silent changes.
+
+        `manual=True` marks a user-supplied drop (H27, `data/vault/inbox/`);
+        `metadata` is stored as `manual_meta` so the unconfirmed licence/URL
+        fields travel with the entry instead of being typed into code.
+        """
         self.ensure()
         src = Path(source_path)
         if not src.is_file():
@@ -153,6 +160,9 @@ class VaultStore:
             "notes": notes,
             "raw_path": dest.relative_to(self.root).as_posix(),
         }
+        if manual:
+            entry["manual"] = True
+            entry["manual_meta"] = dict(metadata or {})
         meta = self.manifest()
         sources = list(meta.get("sources") or [])
         if existing is not None:

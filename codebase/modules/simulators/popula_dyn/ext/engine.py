@@ -35,6 +35,7 @@ def init_population_log(model: Any) -> None:
     model.population_log = {
         "births": np.zeros(model.n),
         "deaths": np.zeros(model.n),
+        "migration": np.zeros(model.n),
         "clamp_contribution": np.zeros(model.n),
         "steps": 0,
     }
@@ -80,15 +81,32 @@ def update_demand(model: Any) -> None:
 
 
 def update_population(model: Any, output: np.ndarray) -> Dict[str, np.ndarray]:
-    """Advance population and record every term that moved it."""
+    """Advance population and record every term that moved it.
+
+    The scalar path is unchanged (H03); a selectable cohort system replaces it
+    only when ``population.demography_mode = "cohort"`` (H28).
+    """
     labor_need = (float(np.mean(model._need("labor")))
                   if "labor" in model.constraints else 0.0)
-    fert, _ = population.fertility_multiplier(
-        model.population, output, model.area, labor_need, model._p,
-        model.mechanisms, units_mode=getattr(model, "units_mode", "declared"))
-    births = model.population * model.birth_rate * fert
-    deaths = model.population * model.death_rate
-    raw = model.population + births - deaths
+    demo = getattr(model, "demography_system", None)
+    if demo is not None and demo.enabled:
+        flows = demo.step(model, output, labor_need)
+        births = np.asarray(flows["births"], dtype=float)
+        deaths = np.asarray(flows["deaths"], dtype=float)
+        migration = np.asarray(flows["migration"], dtype=float)
+        raw = np.asarray(flows["population"], dtype=float)
+    else:
+        fert, _ = population.fertility_multiplier(
+            model.population, output, model.area, labor_need, model._p,
+            model.mechanisms, units_mode=getattr(model, "units_mode",
+                                                 "declared"))
+        births = model.population * model.birth_rate * fert
+        deaths = model.population * model.death_rate
+        city = getattr(model, "open_city", None)
+        migration = (city.migration(model.population)
+                     if city is not None and city.enabled
+                     else np.zeros(model.n))
+        raw = model.population + births - deaths + migration
     if model.population_clamp == "on":
         clipped = np.clip(np.nan_to_num(raw, nan=EPS,
                                         posinf=model.state_cap),
@@ -101,6 +119,7 @@ def update_population(model: Any, output: np.ndarray) -> Dict[str, np.ndarray]:
     log = model.population_log
     log["births"] = log["births"] + births
     log["deaths"] = log["deaths"] + deaths
+    log["migration"] = log["migration"] + migration
     log["clamp_contribution"] = log["clamp_contribution"] + contribution
     log["steps"] += 1
     model.population = clipped
@@ -110,8 +129,8 @@ def update_population(model: Any, output: np.ndarray) -> Dict[str, np.ndarray]:
     model.peak_population = np.maximum(model.peak_population, model.population)
     model.peak_unclamped = np.maximum(model.peak_unclamped,
                                       model.population_unclamped)
-    return {"births": births, "deaths": deaths, "clamp_contribution":
-            contribution}
+    return {"births": births, "deaths": deaths, "migration": migration,
+            "clamp_contribution": contribution}
 
 
 def advance_common(model: Any, output: np.ndarray) -> Dict[str, np.ndarray]:
@@ -130,13 +149,18 @@ def advance_common(model: Any, output: np.ndarray) -> Dict[str, np.ndarray]:
 def population_report(model: Any) -> Dict[str, Any]:
     log = model.population_log
     contribution = np.asarray(log["clamp_contribution"], dtype=float)
-    return {
+    demo = getattr(model, "demography_system", None)
+    cohort_mode = bool(demo is not None and demo.enabled)
+    migration = np.asarray(log.get("migration", np.zeros(model.n)), dtype=float)
+    report = {
         "initial": model.initial_pop.copy(),
         "final": model.population.copy(),
         "births": np.asarray(log["births"], dtype=float).copy(),
         "deaths": np.asarray(log["deaths"], dtype=float).copy(),
-        "net_migration": None,
-        "net_migration_note": "no migration mechanism in the aggregate engine",
+        "net_migration": migration.copy() if cohort_mode else None,
+        "net_migration_note": (
+            "cohort migration flow from demography params" if cohort_mode
+            else "no migration mechanism in the aggregate engine"),
         "clamp_contribution": contribution.copy(),
         "clamp_setting": model.population_clamp,
         "clamped": bool(contribution.size and np.any(
@@ -144,6 +168,12 @@ def population_report(model: Any) -> Dict[str, Any]:
         "unclamped_final": model.population_unclamped.copy(),
         "steps": int(log["steps"]),
     }
+    if cohort_mode:
+        from modules.simulators.popula_dyn.ext.demography import cohort
+        report["cohort"] = cohort.summary(demo.state)
+        report["cohort_identity_residual"] = cohort.identity_residual(
+            demo.initial_state, demo.cumulative_flows, demo.state)
+    return report
 
 
 def required_growth(target: float, years: int) -> float:

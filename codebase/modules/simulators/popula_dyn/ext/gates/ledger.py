@@ -71,10 +71,22 @@ def gate_slices(rows: Iterable[Mapping[str, Any]]) -> List[Dict[str, Any]]:
     return out
 
 
+def calibration_slices() -> List[Dict[str, Any]]:
+    """Targets H26 fits on free windows (never a gate and never a prior)."""
+    from modules.simulators.popula_dyn.ext.calibration import targets
+    return [{"source_id": row["source_id"], "variable": row["variable"],
+             "years": [int(row["years"][0]), int(row["years"][1])],
+             "countries": "all", "use": "calibration",
+             "target": row["target"],
+             "free_because": row.get("free_because")}
+            for row in (list(targets.SLICES)
+                        + list(getattr(targets, "CORE_V2_SLICES", ())))]
+
+
 def build(rows: Iterable[Mapping[str, Any]],
           path: Optional[str | Path] = None) -> Dict[str, Any]:
     rows = list(rows)
-    slices = sourcing_slices(path) + gate_slices(rows)
+    slices = sourcing_slices(path) + calibration_slices() + gate_slices(rows)
     missing = [r["name"] for r in rows
                if r.get("status") != "unavailable" and not r.get("slices")]
     doc = {"version": VERSION, "rule": RULE, "slices": slices,
@@ -82,6 +94,7 @@ def build(rows: Iterable[Mapping[str, Any]],
                       "split": r.get("split")} for r in rows],
            "undeclared_gates": missing,
            "generated_from": ["params/registry.json provenance",
+                              "ext/calibration/targets.py SLICES",
                               "gate rows' slices"]}
     doc["overlaps"] = overlaps(slices)
     doc["clean"] = not doc["overlaps"] and not missing
@@ -89,11 +102,17 @@ def build(rows: Iterable[Mapping[str, Any]],
 
 
 def overlaps(slices: Iterable[Mapping[str, Any]]) -> List[Dict[str, Any]]:
-    """Sourcing slice vs gate slice on the same variable and overlapping years."""
-    sourcing = [s for s in slices if s["use"] == "sourcing"]
+    """A non-gate slice and a gate slice on the same variable, overlapping years.
+
+    Two non-gate uses of the same slice are also an overlap: re-using a
+    sourcing slice as a calibration target would score the prior against
+    itself.
+    """
+    slices = list(slices)
+    setting = [s for s in slices if s["use"] != "gate"]
     gates = [s for s in slices if s["use"] == "gate"]
     out: List[Dict[str, Any]] = []
-    for s in sourcing:
+    for s in setting:
         for g in gates:
             if s["source_id"] != g["source_id"]:
                 continue
@@ -101,21 +120,45 @@ def overlaps(slices: Iterable[Mapping[str, Any]]) -> List[Dict[str, Any]]:
                 continue
             if not _overlap(s["years"], g["years"]):
                 continue
-            out.append({"parameter": s["parameter"], "gate": g["gate"],
+            out.append({"parameter": s.get("parameter"),
+                        "target": s.get("target"), "use": s["use"],
+                        "gate": g["gate"],
                         "source_id": s["source_id"],
                         "variable": s["variable"],
                         "sourcing_years": s["years"], "gate_years": g["years"],
                         "reason": RULE})
+    for i, a in enumerate(setting):
+        for b in setting[i + 1:]:
+            if a["source_id"] != b["source_id"]:
+                continue
+            if a["variable"] != b["variable"]:
+                continue
+            if not _overlap(a["years"], b["years"]):
+                continue
+            out.append({"parameter": a.get("parameter"),
+                        "target": b.get("target"), "use": a["use"],
+                        "gate": None, "source_id": a["source_id"],
+                        "variable": a["variable"],
+                        "sourcing_years": a["years"],
+                        "gate_years": b["years"],
+                        "reason": "two non-gate uses of the same slice"})
     return out
 
 
 def check(doc: Mapping[str, Any]) -> List[str]:
     problems: List[str] = []
     for row in doc.get("overlaps") or []:
-        problems.append(
-            f"{row['parameter']} set from {row['source_id']}:{row['variable']} "
-            f"{row['sourcing_years']} but {row['gate']} uses "
-            f"{row['gate_years']}")
+        owner = row.get("parameter") or row.get("target") or "?"
+        if row.get("gate"):
+            problems.append(
+                f"{owner} set from {row['source_id']}:{row['variable']} "
+                f"{row['sourcing_years']} but {row['gate']} uses "
+                f"{row['gate_years']}")
+        else:
+            problems.append(
+                f"{owner} and another non-gate use share "
+                f"{row['source_id']}:{row['variable']} "
+                f"{row['sourcing_years']} vs {row['gate_years']}")
     for name in doc.get("undeclared_gates") or []:
         problems.append(f"gate {name} declares no slices in the ledger")
     return problems
@@ -155,14 +198,20 @@ def render(doc: Mapping[str, Any]) -> str:
 
 
 def summary(doc: Mapping[str, Any]) -> Dict[str, Any]:
-    sourcing = [s for s in doc.get("slices") or [] if s["use"] == "sourcing"]
-    gates = [s for s in doc.get("slices") or [] if s["use"] == "gate"]
+    rows = doc.get("slices") or []
+    sourcing = [s for s in rows if s["use"] == "sourcing"]
+    gates = [s for s in rows if s["use"] == "gate"]
+    calibration = [s for s in rows if s["use"] == "calibration"]
     return {"version": doc.get("version"), "clean": doc.get("clean"),
             "sourcing_slices": len(sourcing), "gate_slices": len(gates),
+            "calibration_slices": len(calibration),
             "sourcing_sources": sorted({s["source_id"] for s in sourcing}),
             "gate_sources": sorted({s["source_id"] for s in gates}),
+            "calibration_sources": sorted({s["source_id"]
+                                           for s in calibration}),
             "overlaps": len(doc.get("overlaps") or [])}
 
 
-__all__ = ["LEDGER_PATH", "RULE", "VERSION", "build", "check", "gate_slices",
+__all__ = ["LEDGER_PATH", "RULE", "VERSION", "build", "calibration_slices",
+           "check", "gate_slices",
            "load", "overlaps", "render", "sourcing_slices", "summary", "write"]

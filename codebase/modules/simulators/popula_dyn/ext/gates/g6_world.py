@@ -107,8 +107,9 @@ def run(conn: Any = None) -> Dict[str, Any]:
         "detail": "no manifest source for global material extraction or use; "
                   "the H19 materials balance is missing, so no gate can be "
                   "scored"})
-    status = "fail" if any(c["status"] == "fail" for c in components) else (
-        "unavailable")
+    scored = [c for c in components if c["status"] in ("pass", "fail")]
+    status = "fail" if any(c["status"] == "fail" for c in scored) else (
+        "pass" if scored else "unavailable")
     detail = ("; ".join(f"{c['name']}: {c['status']} "
                         f"({c['detail']})" for c in components))
     return framework.result(

@@ -1,4 +1,4 @@
-from argu_god.engine.vector_store import search_similar
+from .vector_store import search_similar
 
 
 def get_best_counter(argument):

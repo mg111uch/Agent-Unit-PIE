@@ -1,0 +1,111 @@
+{
+ "version": "h26-v1",
+ "gate_stamp": {
+  "version": "h25-v1",
+  "gates_passed": "1/10",
+  "passed": 1,
+  "failed": 8,
+  "unavailable": 1,
+  "total": 10,
+  "failed_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G7",
+   "G8",
+   "G9"
+  ],
+  "unavailable_gates": [
+   "G6"
+  ]
+ },
+ "baseline_id": "sourced_h25",
+ "configurations": {
+  "baseline": {
+   "label": "current baseline (sourced_h25)",
+   "n": 1,
+   "reach_100x": 0.0,
+   "reach_1000x": 0.0,
+   "dual_pass_100x": 0.0,
+   "dual_pass_1000x": 0.0,
+   "median_multiple": 33.7521,
+   "implausible_growth": 0.0
+  },
+  "widened_prior": {
+   "label": "widened H03/H10 envelope",
+   "n": 128,
+   "sampled_parameters": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "wage_share"
+   ],
+   "reach_100x": 1.0,
+   "reach_1000x": 0.4531,
+   "dual_pass_100x": 0.8203,
+   "dual_pass_1000x": 0.4062,
+   "median_multiple": 829.1847
+  },
+  "hybrid_sourced": {
+   "n": 128,
+   "reach_100x": 1.0,
+   "reach_1000x": 0.2734,
+   "dual_pass_100x": 0.6484,
+   "dual_pass_1000x": 0.2109,
+   "median_multiple": 556.4712,
+   "implausible_growth": 1.0
+  },
+  "calibrated_ensemble": {
+   "label": "calibrated ensemble (posterior p10-p90)",
+   "n": 128,
+   "reach_100x": 0.2656,
+   "reach_1000x": 0.0,
+   "dual_pass_100x": 0.2266,
+   "dual_pass_1000x": 0.0,
+   "median_multiple": 52.342,
+   "implausible_growth": 0.5078
+  }
+ },
+ "supersedes": [
+  "H18 headline",
+  "H22 required-vs-observed headline",
+  "H23 resources headline",
+  "H25 shock headline"
+ ],
+ "note": "every row carries the gate stamp; the calibrated row is a posterior p10-p90 band, not a single tuned point",
+ "baseline_gate_stamp": {
+  "version": "h25-v1",
+  "gates_passed": "3/10",
+  "passed": 3,
+  "failed": 7,
+  "unavailable": 0,
+  "total": 10,
+  "failed_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G5",
+   "G6",
+   "G8",
+   "G10"
+  ],
+  "unavailable_gates": []
+ }
+}

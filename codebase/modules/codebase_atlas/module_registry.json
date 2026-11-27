@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "description": "Atlas regeneration scope. 'id' is the L0 namespace and the --module-name value. source_path is relative to the workspace root.",
+  "modules": [
+    { "id": "argu_god", "source_path": "codebase/modules/argu_god", "kind": "module", "enabled": true },
+    { "id": "codebase_atlas", "source_path": "codebase/modules/codebase_atlas", "kind": "module", "enabled": true },
+    { "id": "common", "source_path": "codebase/modules/common", "kind": "module", "enabled": true },
+    { "id": "data_vault", "source_path": "codebase/modules/data_vault", "kind": "module", "enabled": true },
+    { "id": "digital_twins", "source_path": "codebase/modules/digital_twins", "kind": "module", "enabled": true },
+    { "id": "economy", "source_path": "codebase/modules/economy", "kind": "module", "enabled": true },
+    { "id": "graph_editor", "source_path": "codebase/modules/graph_editor", "kind": "module", "enabled": true },
+    { "id": "model_discovery", "source_path": "codebase/modules/model_discovery", "kind": "module", "enabled": true },
+    { "id": "simulators", "source_path": "codebase/modules/simulators", "kind": "module", "enabled": true },
+    { "id": "stock_analyser", "source_path": "codebase/modules/stock_analyser", "kind": "module", "enabled": true },
+    { "id": "agent_core", "source_path": "codebase/agent_core", "kind": "support", "enabled": true },
+    { "id": "agent_tools", "source_path": "codebase/agent_tools", "kind": "support", "enabled": true },
+    { "id": "frontend", "source_path": "codebase/frontend", "kind": "support", "enabled": true },
+    { "id": "kernel", "source_path": "codebase/kernel", "kind": "support", "enabled": true },
+    { "id": "development", "source_path": "codebase/development", "kind": "support", "enabled": true }
+  ],
+  "excluded": [
+    "codebase/utils_files",
+    "codebase/rag_pipeline",
+    "codebase/ralph_loop",
+    "codebase/skills",
+    "codebase/sloperator",
+    "codebase/prompt_fragments"
+  ]
+}
