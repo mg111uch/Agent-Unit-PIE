@@ -59,6 +59,18 @@ CRUDE_BIRTH = base.SourceSpec(
     validator=_csv_check("Birth rate"),
 )
 
+CO2_PER_CAPITA = base.SourceSpec(
+    source_id="owid_co2_per_capita",
+    url="https://ourworldindata.org/grapher/co-emissions-per-capita.csv",
+    format="csv",
+    license="Our World in Data, CC BY 4.0",
+    notes="CO2 emissions per capita (Global Carbon Budget via OWID).",
+    units="tonnes CO2 per person",
+    geography_level="country",
+    filename="owid_co2_per_capita.csv",
+    validator=_csv_check("CO₂ emissions per capita"),
+)
+
 SPECS = (LCOE, SOLAR_CAPACITY, CRUDE_BIRTH)
 
 

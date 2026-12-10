@@ -8,7 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterable, List, Optional
 
 from sqlite3 import Row
 
@@ -43,6 +43,7 @@ def _row(r) -> Dict[str, Any]:
     d["approvals"] = json.loads(d.pop("approvals_json", "[]") or "[]")
     d["payload"] = d.pop("payload_json", {})
     d["item_id"] = d.get("item_id")
+    d["batchable"] = approvals.batchable(d)
     return d
 
 
@@ -135,4 +136,25 @@ def decide(item_id: str, actor: str, decision: str = "approve",
         out["remaining"] = max(0, int(out.get("approvers_required") or
                                        approvals.TIERS[int(out.get("tier") or 2)]["approvers"])
                                - len(out.get("approvals") or []))
+    return out
+
+
+def decide_batch(item_ids: Iterable[str], actor: str, decision: str = "approve",
+                 reason: str = "") -> Dict[str, Any]:
+    """Batch-approve low-risk items; refuse all others before writing any."""
+    items = [(iid, get(iid)) for iid in item_ids]
+    allowed, refused = [], []
+    for iid, item in items:
+        why = ("unknown approval" if not item else
+               "not batchable" if not item.get("batchable") else
+               "requester cannot approve their own action"
+               if actor == (item.get("requested_by") or "agent") else "")
+        (refused if why else allowed).append(
+            {"item_id": iid, "action": (item or {}).get("action", ""),
+             "reason": why} if why else (iid, item))
+    out: Dict[str, Any] = {"approved": [], "refused": refused, "actor": actor}
+    for iid, item in allowed:
+        result = decide(iid, actor, decision, reason)
+        key = "refused" if result.get("error") else "approved"
+        out[key].append({"item_id": iid, **result} if key == "refused" else result)
     return out

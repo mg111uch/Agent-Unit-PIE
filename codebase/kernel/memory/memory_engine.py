@@ -132,19 +132,24 @@ class MemoryEngine:
     ) -> bool:
         deleted = self.db.delete_generic_memory(object_id)
         if memory_type == "semantic":
+            # SF-08: a partial delete used to report success from the generic
+            # store while semantic rows/vectors survived.
             try:
                 self.db.delete_semantic_node(object_id)
-            except Exception:
-                pass
+            except Exception as e:
+                from kernel.utils.fallbacks import bump
+                bump("memory.delete_node", f"{object_id}: {type(e).__name__}: {e}")
             try:
                 self.db.delete_semantic_edge(object_id)
-            except Exception:
-                pass
+            except Exception as e:
+                from kernel.utils.fallbacks import bump
+                bump("memory.delete_edge", f"{object_id}: {type(e).__name__}: {e}")
             try:
                 from argu_god.engine.vector_store import _get_collection
                 _get_collection().delete(ids=[object_id])
-            except Exception:
-                pass
+            except Exception as e:
+                from kernel.utils.fallbacks import bump
+                bump("memory.delete_vector", f"{object_id}: {type(e).__name__}: {e}")
         return deleted
 
     def list_objects(

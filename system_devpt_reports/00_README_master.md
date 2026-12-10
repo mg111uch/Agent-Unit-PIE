@@ -30,10 +30,11 @@ All files now live flat in `system_devpt_reports/`; module docs keep their own d
 | `01_session_playbook.md` | 1 | How to run a *direction session* with no code; iteration-report template; question bank | Starting/ending any session |
 | `02_roadmap_master.md` | 1 | Cross-module unimplemented work, gates, horizons, **recommendation ledger** (every idea from the planning chats with status) | Choosing next work |
 | `03_loopholes_and_suggestions.md` | 1 | Register of loopholes/suggestions with IDs, severity, fix, and a *verify question* for the coding agent | Prioritising, auditing |
-| `04_iteration_log.md` | 1 | Append-only log of iterations & gates | After each iteration |
+| `04_iteration_log.md` | 1 | **Generated view** of the active kernel log (`project_history` topic) — do not hand-edit | After each iteration (auto-regenerated) |
 | `05_implementation_plan.md` | 1 | ID → file/symbol → acceptance test, sequenced in waves; verified code state | Starting an iteration |
 | `agent_runtime/README.md` | 1 | Agent loop, tools, commands, workflows, autonomy gate, scripts | Questions about *how the agent works* |
 | `kernel/README.md` | 1 | Memory, lineage, validity, contradiction gate, bus, registry | Cognition questions |
+| `kernel_graph/README.md` | 1 | Read-only extension-bar knowledge graph over `project_history` nodes/edges | Kernel-graph UI questions |
 | `populaDyn_simu/README.md` | 1 | General civilization simulator, policy stack, epoch engine | Simulation/policy questions |
 | `digital_twins/README.md` | 1 | City twins (Kanpur, Delhi), provenance, calibration, contrast lab | City/twin questions |
 | `economy/README.md` | 1 | Opportunity engine, revenue loop, job module, PIE-side economic code | Revenue/jobs questions |
@@ -104,7 +105,7 @@ PIE:              observation → signal extraction → pattern formation → wo
                          │  agent runtime (LLM loop, tools, slash commands, workflows, autonomy gate)  │
                          │  KERNEL: ontology · unit registry · memory · retrieval · signals · events   │
                          │          patterns · hypotheses · validity · lineage · bus · registry        │
-                         │  SIMULATORS: popula_dyn (general civilizatn ABM) · eco_sim · virtual_silicon│
+                         │  SIMULATORS: popula_dyn (general civilizatn ABM) · eco_sim (no code) · virtual_silicon│
                          │  DIGITAL TWINS: city (Kanpur, Delhi) · company · (human/country: vision)    │
                          │  DEBATE (ArguGod): belief tracking · contradiction detection                │
                          │  ECONOMY (PIE side): opportunity scoring · revenue loop · job module        │
@@ -200,8 +201,8 @@ Compilation pipeline: `raw observations → signals → events → relations →
 
 ### 5.2 Retrieval philosophy — and reality
 
-Intended order: **unit → relation → temporal → pattern → semantic (vector is secondary)**. *Reality today:* the retrieval cascade is **unit / timeline / pattern**; **hierarchy and relation retrievers are DORMANT**; per-simulator, version-aware retrieval is ✅. Vector (ChromaDB, `all-MiniLM-L6-v2`) is used only by the debate engine and dedup, **not** by the autonomous contradiction gate.
-[SUGGESTION KRN-02 · P1] Activate relation/hierarchy retrievers first for the *city graph* (factory requires electricity, road serves cluster, …) — it is the one place the principle has an immediate consumer. [/SUGGESTION]
+Intended order: **unit → relation → temporal → pattern → semantic (vector is secondary)**. *Reality today:* the retrieval cascade is **unit / timeline / pattern**; the **relation retriever is ACTIVE** over typed city edges (KRN-02 ✅), the **hierarchy retriever remains DORMANT**; per-simulator, version-aware retrieval is ✅. Vector (ChromaDB, `all-MiniLM-L6-v2`) is used only by the debate engine and dedup, **not** by the autonomous contradiction gate.
+[SUGGESTION KRN-02 · P1] ~~Activate relation retriever~~ — **closed**: `retrieval/relation_retriever.py` + `retrieval_engine.retrieve_relations()` serve the city graph. Hierarchy stays dormant until a consumer exists. [/SUGGESTION]
 
 ### 5.3 Signal & pattern formats
 
@@ -216,8 +217,8 @@ Universal signal: `{signal_id, unit_id, signal_type, category, location, intensi
 | Kernel: schema/ontology/unit registry/versioned unit schema | identity substrate | ✅ | `kernel/` |
 | Kernel: semantic + episodic memory, retrieval (per-sim, version-aware), compression, validity, lineage | persistence & knowledge | ✅ | `kernel/` |
 | Kernel: hypothesis engine + symbolic contradiction gate | autonomous research discipline | ✅ | `kernel/` |
-| Kernel: bus, signal router, event extractor, activation registry | nervous system | 🟡 (revived; thin; registry = 66 entries at creation, **16/8/42** = ACTIVE/PARTIAL/DORMANT [INFERRED order]) | `kernel/` |
-| Kernel: relation/hierarchy retrievers | graph reasoning | ⬜ DORMANT | KRN-02 |
+| Kernel: bus, signal router, event extractor, activation registry | nervous system | 🟡 (revived; thin; current registry = **67** entries: 17 ACTIVE / 20 PARTIAL / 21 DORMANT / 9 DEPRECATED per KRN-01; 66/16/8/42 was creation-time) | `kernel/` |
+| Kernel: relation retriever / hierarchy retriever | graph reasoning | 🟡 relation ACTIVE · hierarchy ⬜ DORMANT | KRN-01/02 |
 | Ingestion engine (document/pdf/web/news/transcript/observation extractors) | raw → observations | ❓ vision; city adapters take **shaped/static inputs only, no network** | TWN-01 |
 | Behavioral Intelligence + Soft-Sciences-as-hypotheses | human behavior maps | ❓ vision-only in supplied docs | STR-07 |
 | Spatial Intelligence | GIS, infra graphs | ❓ vision-only; no GIS ingestion documented | TWN-01 |
@@ -229,8 +230,8 @@ Universal signal: `{signal_id, unit_id, signal_type, category, location, intensi
 | Human / Country twins | — | ❓ vision | — |
 | Economy (PIE side): opportunity, revenue loop, jobs | earn | ✅ code · ❓ traction | `economy/` |
 | Economic Intelligence: capital_flow ✅(signal), opportunity ✅, corruption/gdp/investment engines ❓ | — | mixed | `economy/` |
-| Stock intelligence (separate module; OOS discipline; "hole closed at 51/0") | research precedent | ✅ exists | `stock_analyser/` |
-| Debate (ArguGod) | belief tracking | ✅ with path/vocab issues | `debate_argu/` |
+| Stock intelligence (separate module; sealed OOS discipline) | research precedent | ✅ exists; long-book search CLOSED per `stock_analyser/closure_memo.md` (no new sweep without a new idea or its reopen conditions) | `stock_analyser/` |
+| Debate (ArguGod) | belief tracking | ✅ path/vocab issues closed (DBT-01/02/03/05) | `debate_argu/` |
 | Dev loop (12-node workflow, autonomy gate, eval harness) | self-development | ✅ | `agent_runtime/` |
 | FireFlow backend | execution + sensors | ✅ | `fireflow_app/` |
 | FireFlow frontend | UI | ✅ social/forms/services · ⬜ economic modules appear **API-only** [INFERRED] | `fireflow_app/` |
@@ -289,7 +290,7 @@ Universal signal: `{signal_id, unit_id, signal_type, category, location, intensi
 
 ## 10. Autonomy, safety & human gates
 
-**Two autonomy systems exist and should be unified under one charter (SUGGESTION STR-05):**
+**Two autonomy systems are now mapped onto one charter (STR-05/F-03 closed):**
 
 | System | Scope | Levels |
 |---|---|---|
@@ -298,7 +299,7 @@ Universal signal: `{signal_id, unit_id, signal_type, category, location, intensi
 
 **What always needs a human (documented):** real-money movement (ledger approval) · outreach send (approve → capped send) · proposal over price/confidence gate · every job-outreach send · kernel L5–L6 changes · contradiction-gate `--force` · agent proposals over cap · external-contact policy changes. Planned but unconfirmed: `require_human_for = salary_negotiation, legal_attestation, demographic_questions, employment_contract` (jobs) ❓.
 
-[SUGGESTION STR-05 · P1] The human gate is a **bottleneck and currently curl-grade UX** (economic modules appear to have no UI). Build one *approval inbox* screen (the only frontend work worth doing now), and tier approvals by risk (batch-approve low-risk internal actions; keep money and external contact manual). [/SUGGESTION]
+[SUGGESTION STR-05 · P1] ~~No approval inbox / no shared risk language~~ — **closed (F-03, 2026-12-03)**: `/approvals` page + `economy/approvals.py` share one three-tier ladder with `validation_gate` L0–L6 (`DEV_LADDER`); low-risk internal actions batch via `decide_batch()`, money/outreach/kernel L5–L6 stay manual. [/SUGGESTION]
 
 ---
 
@@ -338,11 +339,11 @@ Universal signal: `{signal_id, unit_id, signal_type, category, location, intensi
 
 **Gates passed 2026-09-15:** registry (66 entries) · identity (unit schema artifact; 0 live actor refs) · bus + adapter (shaped `PaymentSettled` → event → signal → memory read-back) · capacity slice (Kanpur question answered from cascade) · two versioned twins · calibration (baseline pop error **0.036**; one twin→popula→scenario→finding run, lineage `sim@2cac23d`) · contrast lab (null Pareto verdict) · truth tiers on 14 fields · evidence-gated opportunity scoring · drift/contract jest (8/8) · gateway + RBAC (12/12) · authoritative ledger (18/18) · settlement + dataset licenses (23/23) · sensors anti-fraud (26/26).
 
-**Open items recorded by the project itself:** hierarchy/relation retrievers dormant · `city_twin.py` oversized (741 lines) · `promote --keep` for parallel ACTIVE trees · real city feeds for conf ≤ 0.35 placeholders + water/energy/air dims · multi-seed + falsify for policy experiments before any finding above HYPOTHESIS; calibration caps (pop 400, skill 1.0) on every record · stock: no new sweep without a new idea.
+**Open items recorded by the project itself:** hierarchy retriever dormant (relation retriever closed KRN-02) · `city_twin.py` oversized (741 lines) · `promote --keep` for parallel ACTIVE trees · real city feeds for conf ≤ 0.35 placeholders + water/energy/air dims · multi-seed + falsify for policy experiments before any finding above HYPOTHESIS; calibration caps (pop 400, skill 1.0) on every record · stock: no new sweep without a new idea.
 
 ### Known unknowns (still genuinely missing)
 
-FireFlow DB path/schema ❓ · candidate `resume.md` location ❓ · `eco_sim` has **no code** at all (a scope gap, not a doc gap) · the stock "hole closed at 51/0" claim conflicts with the stock closure memo — needs one authoritative statement.
+FireFlow DB path/schema ❓ · candidate `resume.md` location ❓ · `eco_sim` has **no code** at all (a scope gap, not a doc gap — resolved in §3/§6) · stock search is CLOSED per `stock_analyser/closure_memo.md`; the old "51/0" claim was withdrawn (F12-09).
 Everything the old doc set called "not supplied" now exists in this directory or the repo: `AGENTS.md`, per-module `roadmap.md`/`status.md`, `kernel_playbook.md`/`onboarding.md` (`codebase/prompt_fragments/`), the `project_history` topic (`data/topics/`), stock + `virtual_silicon` docs, and FireFlow `roadmap.md`.
 [SUGGESTION DOC-04 · P1] ~~Digest each missing doc~~ — **mostly resolved 2026-10-25**: every module doc now sits beside its README. Remaining: FireFlow DB schema, resume path, one stock-number reconciliation. [/SUGGESTION]
 

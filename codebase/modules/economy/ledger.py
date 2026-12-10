@@ -9,8 +9,12 @@ import json
 import os
 import sqlite3
 from dataclasses import asdict
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+# H47: portal magic-link lifetime (days). Set 0 to disable expiry (not advised).
+PROPOSAL_TTL_DAYS = int(os.environ.get("PORTAL_TOKEN_TTL_DAYS", "14"))
 
 try:
     from modules.economy.agent_identity import actor_fields
@@ -51,6 +55,11 @@ CREATE TABLE IF NOT EXISTS approvals(
   approvals_json TEXT DEFAULT '[]', amount_paise INTEGER DEFAULT 0,
   created_at TEXT DEFAULT '', due_at TEXT DEFAULT '',
   decided_by TEXT DEFAULT '', reason TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS runner_runs(
+  run_id TEXT PRIMARY KEY, run_date TEXT UNIQUE, started_at TEXT DEFAULT '',
+  finished_at TEXT DEFAULT '', status TEXT DEFAULT '',
+  dry_run INTEGER DEFAULT 0, steps_json TEXT DEFAULT '{}',
+  digest_json TEXT DEFAULT '{}');
 CREATE TABLE IF NOT EXISTS proposals(
   proposal_id TEXT PRIMARY KEY, token_hash TEXT UNIQUE, customer TEXT,
   title TEXT DEFAULT '', price REAL DEFAULT 0.0,
@@ -58,7 +67,8 @@ CREATE TABLE IF NOT EXISTS proposals(
   deliverable_path TEXT DEFAULT '', request_json TEXT DEFAULT '{}',
   created_at TEXT DEFAULT '', accepted_at TEXT DEFAULT '',
   accepted_by TEXT DEFAULT '', invoice_id TEXT DEFAULT '',
-  paid_at TEXT DEFAULT '', payment_ref TEXT DEFAULT '');
+  paid_at TEXT DEFAULT '', payment_ref TEXT DEFAULT '',
+  expires_at TEXT DEFAULT '', revoked_at TEXT DEFAULT '');
 """
 
 
@@ -94,6 +104,7 @@ def ensure_schema(db_path: Optional[str] = None) -> str:
         _migrate_units(con)
         _migrate_opportunities(con)
         _migrate_actor(con)
+        migrate_proposals(con)
         con.commit()
     finally:
         con.close()
@@ -142,6 +153,34 @@ def _migrate_units(con: sqlite3.Connection) -> None:
             con.execute("INSERT OR IGNORE INTO units SELECT * FROM actors")
     except Exception:
         pass  # fresh DBs have no actors table; nothing to carry over
+
+
+def migrate_proposals(con: sqlite3.Connection) -> None:
+    """H47: add token expiry/revocation; backfill legacy rows from created_at."""
+    tables = {r[0] for r in con.execute(
+        "SELECT name FROM sqlite_master WHERE type='table'").fetchall()}
+    if "proposals" not in tables:
+        return  # no portal store in this database; nothing to migrate
+    have = {r[1] for r in con.execute("PRAGMA table_info(proposals)").fetchall()}
+    if "expires_at" not in have:
+        con.execute("ALTER TABLE proposals ADD COLUMN expires_at TEXT DEFAULT ''")
+    if "revoked_at" not in have:
+        con.execute("ALTER TABLE proposals ADD COLUMN revoked_at TEXT DEFAULT ''")
+    if PROPOSAL_TTL_DAYS <= 0:
+        return  # expiry explicitly disabled; never backfill to the past
+    rows = con.execute(
+        "SELECT proposal_id, created_at FROM proposals "
+        "WHERE COALESCE(expires_at,'')=''").fetchall()
+    for pid, created in rows:
+        try:
+            base = datetime.fromisoformat(str(created))
+        except (TypeError, ValueError):
+            continue  # unparseable legacy timestamp stays fail-open (documented)
+        if base.tzinfo is None:
+            base = base.replace(tzinfo=timezone.utc)
+        exp = (base + timedelta(days=PROPOSAL_TTL_DAYS)).isoformat()
+        con.execute("UPDATE proposals SET expires_at=? WHERE proposal_id=?",
+                    (exp, pid))
 
 
 def _row(con: sqlite3.Connection, q: str, args: tuple) -> Optional[Dict[str, Any]]:
@@ -319,6 +358,7 @@ def set_fireflow_id(pid: str, fireflow_id: str,
 
 def list_table(table: str, db_path: Optional[str] = None) -> List[Dict[str, Any]]:
     assert table in ("units", "opportunities", "tasks", "transactions", "prospects")
+    ensure_schema(db_path)  # a report on a fresh store is empty, not an error
     con = connect(db_path)
     try:
         con.row_factory = sqlite3.Row

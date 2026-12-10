@@ -74,9 +74,11 @@
   <nav class="shrink-0 w-12 border-r border-zinc-800 bg-zinc-950 flex flex-col items-center gap-1 py-2"
     aria-label="Extensions">
     <button v-for="ext in items" :key="ext.id" type="button" @click="store.setExtensionView(ext.id)"
-      :title="ext.label" :aria-label="ext.label" :aria-pressed="store.extensionView === ext.id"
+      @contextmenu.prevent="toggleEnabled(ext)"
+      :title="ext.plugin ? ext.label + (store.pluginIsEnabled(ext.id) ? ' — enabled (right-click to disable)' : ' — disabled (right-click to enable)') : ext.label"
+      :aria-label="ext.label" :aria-pressed="store.extensionView === ext.id"
       class="relative w-10 h-10 flex items-center justify-center rounded-lg transition-colors"
-      :class="store.extensionView === ext.id ? 'text-sky-400 bg-sky-500/10' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60'">
+      :class="[store.extensionView === ext.id ? 'text-sky-400 bg-sky-500/10' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60', ext.plugin && !store.pluginIsEnabled(ext.id) ? 'opacity-40' : '']">
       <span v-if="store.extensionView === ext.id"
         class="absolute left-0 top-1/2 -translate-y-1/2 h-5 w-0.5 rounded-full bg-sky-400"></span>
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -87,6 +89,13 @@
       <span v-else-if="ext.plugin && store.pluginStatus[ext.id] === 'error'"
         class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-red-400"
         :title="store.pluginError[ext.id]"></span>
+    </button>
+    <button type="button" @click="store.stopAllPlugins()" title="Stop all plugins (Alt+Shift+P)"
+      aria-label="Stop all plugins"
+      class="mt-auto w-10 h-10 flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/60">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10 14l-2-2 2-2m6 4l2-2-2-2M4 6h16M4 18h16"></path>
+      </svg>
     </button>
   </nav>
 </template>

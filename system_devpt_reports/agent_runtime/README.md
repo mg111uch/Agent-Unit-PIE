@@ -42,8 +42,8 @@ A tool-driven LLM agent loop (`Observe → Execute → Learn → Store → Evolv
 
 - **Graduated Autonomy Gate** (`validation_gate`): L0 suggest · L1 edit+test · L2 edit+test+commit · L3 sim_modify · L4 workflow_modify · L5 kernel_propose · L6 kernel_modify. `DEFAULT_CEILING=3` (simulators autonomous); L4+ gated; L5–L6 human approval. `required_level(path)`: `simulators/*→3`, `data/workflows→4`, `kernel→6`. `gate(level, path, human_approved)` runs `contracts, sim_smoke, lineage, retrieval, workflow_conformance, human_approval`; blocks `L3 kernel`, `L1 workflow`, `L6 without approval`.
 - **Eval harness** (`run_all()`): workflow_conformance, recovery (missing params → Error), adversarial_lineage (5 invariants: V1 stale/partial/unrelated/no-contradiction/same-version), workflow_evolution (added node still validates), research_loop (`_bytes<2000`).
-- **DevelopmentState** (`generate_state(sim)`, <1.9 KB) is what the agent sees each turn: sim, git, sim_commit, sim_version, affected concepts, workflow version/node/allowed edges, hypotheses, gaps, recent runs.
-[SUGGESTION STR-05 · P1] ~~No approval UI~~ — **closed**: risk-tiered approval inbox (`economy/approvals.py`, `/approvals` page) shares rules with the CLI. An explicit written charter remains optional. [/SUGGESTION]
+- **DevelopmentState** (`generate_state(sim)`, <1.9 KB) is what the agent sees each turn: sim, git, sim_commit, sim_version, affected concepts, workflow version/node/allowed edges, hypotheses, gaps, recent runs. Measured 785 bytes / 275 tokens for `popula_dyn` in `generated_reports/context_economy.json` (F-06).
+[SUGGESTION STR-05 · P1] ~~No approval UI / two risk languages~~ — **closed**: tiered approval inbox (`economy/approvals.py`, `/approvals` page) shares rules with the CLI; `DEV_LADDER`/`dev_tier()` map `validation_gate` L0–L6 onto the same tiers, low-risk internal actions batch through `approval_store.decide_batch()`, and money/outreach/kernel L5–L6 stay manual (F-03). [/SUGGESTION]
 
 ## 6. Prompt assembly & orientation
 

@@ -257,7 +257,7 @@ routing instead of fine-tuning a slow local model.
 | # | Issue | Status | Resolution |
 |---|-------|--------|------------|
 | 1 | First-call token accounting inconsistent (899 vs 1,288) | ✅ done | `context_budget.provider_prompt_tokens` (est vs measured labels); `system_prompt_report.py` (deployed = 5,223 ch / 1,288 tok) |
-| 2 | System prompt too large (~1,288 → target 700–900) | ⏳ open | Core-only variant is 831 tokens but is **not enabled** (`system_prompt_core_only: false`) |
+| 2 | System prompt too large (~1,288 → target 700–900) | 🟡 gated | `context_economy.py` measured 1,792 deployed / 1,102 core-only tokens under active packs; A/B arm `PIE_PROMPT_AB=core|full`; verdict HOLD until ≤1,024 |
 | 3 | Routing makes model walk dirs; needs deterministic preprocess | ✅ done | Deterministic factory → 0 LLM calls for find/read/list/check |
 | 4 | mkdir path awkward; `create_directory` tool | ✅ done | Dedicated tool **dropped by decision**; factory routes create-dir → allowlisted `execute_command("mkdir -p …")` |
 | 5 | Failed-tool recovery wasting an LLM call | ⏸ closed | Deterministic recovery map **dropped by decision**; factory failure falls back to the LLM honestly |
@@ -289,6 +289,6 @@ routing instead of fine-tuning a slow local model.
 | 4 | Deterministic factory (`try_factory`) — 0-LLM fast paths | ✅ done |
 | 6 | Tier-2 model router — fixed 9-action vocabulary, policy gate, pluggable backend | ✅ done (evolved: cloud backend default, 60s timeout) |
 | — | LocalPlanner (legacy local execution loop) removed — superseded by the factory + router | ✅ done |
-| 5 | System prompt reduction (enable core-only) | ⏳ open |
+| 5 | System prompt reduction (enable core-only) | 🟡 A/B gated | `PIE_PROMPT_AB` selects the arm; `context_economy.py` reports the verdict (HOLD at 1,102 tokens) |
 | 7 | Irrelevant-history classification (FixesIssues.md) | ✅ done | `filter_irrelevant_history` drops zero-overlap completed turns; conservative defaults keep the current turn + newest `keep_recent` |
 

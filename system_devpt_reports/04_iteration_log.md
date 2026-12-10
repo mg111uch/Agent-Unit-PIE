@@ -1,14 +1,24 @@
-# Iteration Log (Level 1) — append-only
+# Iteration Log (Level 1) — generated view
 
-> Newest at the bottom. One entry per iteration, copied from the coding agent's Iteration Report (`01_session_playbook.md` §2). Never rewrite history; add a correction entry instead. No code in this file.
+> **GENERATED** from the kernel `project_history` topic by `scripts/dev/render_iteration_log.py` — do not hand-edit.
+> Active source: `data/kernel.db` (`project_history` nodes, `kind=iteration_log`) + `dev_change` timeline events.
+> Add an entry with `scripts/dev/record_iteration.py --spec <file.json>`.
 
-## Seed entries (reconstructed from supplied docs; dates as stated there)
+## Seed entries (migrated from the pre-kernel log)
 
-### 2026-08-29 — Kernel manual verified
+### Seed — (undated in sources) — Revenue acquisition + job agent shipped
+
+- PIE: prospects/pain score, discovery (stubs for Udyam/GeM/ONDC), service templates (2), outreach, delivery bridge + margin gate, revenue metrics/experiments, `revenue_job.py`; jobs: candidate twin, 6 source adapters, fit engine, application packs, job outreach, learning.
+- FireFlow: prospect CRM + import, proposals, outreach pipeline, proposal launch, funnel; job store, fit scoring, tracker, job outreach, jobs funnel.
+- Revenue recorded: **none documented**.
+
+### Seed — 2026-08-29 — Kernel manual verified
+
 - Kernel `usage.md` stamped "Last verified 2026-08-29"; smoke harness 9/9.
 - Note: predates bus, registry, adapters (KRN-05).
 
-### 2026-09-15 — Integration gates (all PASS per PhasePlan)
+### Seed — 2026-09-15 — Integration gates (all PASS per PhasePlan)
+
 | Gate | Result |
 |---|---|
 | Capability registry | 66 entries (16/8/42 ACTIVE/PARTIAL/DORMANT, order inferred) |
@@ -25,20 +35,13 @@
 | Sensors anti-fraud | jest 26/26 |
 - Open at that point: hierarchy/relation retrievers dormant; oversized `city_twin.py`; real city feeds; multi-seed + falsify before promoting findings.
 
-### (undated in sources) — Revenue acquisition + job agent shipped
-- PIE: prospects/pain score, discovery (stubs for Udyam/GeM/ONDC), service templates (2), outreach, delivery bridge + margin gate, revenue metrics/experiments, `revenue_job.py`; jobs: candidate twin, 6 source adapters, fit engine, application packs, job outreach, learning.
-- FireFlow: prospect CRM + import, proposals, outreach pipeline, proposal launch, funnel; job store, fit scoring, tracker, job outreach, jobs funnel.
-- Revenue recorded: **none documented**.
+### Seed — 2026-10-19 — Doc set v2.0 (this refresh)
 
-### 2026-10-19 — Doc set v2.0 (this refresh)
 - Created two-level hierarchy (master + 11 files); inline markers; register of ~85 IDs; recommendation ledger; session playbook.
 - Contradictions found and recorded: DBT-01/02/03, DOC-01/02/03. No code changed.
 - Next-iteration recommendation: master §14.
 
 ---
-
-## Template for new entries
-(copy the Iteration Report from `01_session_playbook.md` §2)
 
 ## Iteration 1 — 2026-11-01
 
@@ -137,7 +140,6 @@
 ### Notes / hygiene
 - The live run wrote one settlement into the local `reddit_clone.db` and one event into `data/kernel.db`; both are labelled "G0 loop proof" and can be deleted.
 - `bun test` binds the in-memory DB (`NODE_ENV=test`), so it never touches the dev database.
-
 
 ## Iteration 4 — 2026-11-01
 
@@ -1055,3 +1057,1250 @@ No code or tests changed in this iteration.
 ## Iteration 33 — 2026-11-27 (citation fix, docs only)
 
 Commit hook rejected two stale file+symbol citations in `system_devpt_reports/agent_core/status.md`: `file_ops.py:read_file()` → `Read()` and `__init__.py:_register_file_tools()` → `_FILE_SPECS`. All status.md `module/path.py:symbol()` citations now resolve (checked across every `*/status.md`). No code or tests changed.
+
+## Iteration 34 — 2026-11-28 (KRN-01, KRN-03)
+
+**Goal:** close the two remaining Section E (Kernel & cognition) loopholes.
+**Outcome:** ✅ KRN-01 + KRN-03 closed. Section E is now fully ✅.
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `kernel/capability_registry.py:report/counts/dormant/deprecation_candidates` | Read-only exact status counts + deterministic deprecation rule (single source stays the YAML) |
+| `kernel/capability_registry.yaml` | 9 empty stubs → `DEPRECATED`; 4 stale statuses corrected (relation retriever, validity, unit schema, export_json) |
+| `kernel/doctor.py:build_report`, `scripts/kernel/topic_ops.py:run_doctor` | Registry counts + deprecate-candidate count surfaced in doctor text and `--json` each iteration |
+| `kernel/hypothesis/contradiction_eval.py:measure/flag/candidate_score` | 10-pair labeled corpus; FN/FP rates; embedding cosine sidecar-only (never a decider) |
+| `development/eval_harness.py:_contradiction_eval_check` | New suite entry reporting `fn_rate`/`fp_rate` on every run |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| `tests/test_kernel_closure.py` | 6/6 | counts match YAML, deprecation rule, stubs archived, FN/FP honest, sidecar non-deciding, harness exposure |
+
+### Register changes
+- KRN-01 → ✅ (67 entries: 17 ACTIVE / 20 PARTIAL / 21 DORMANT / 9 DEPRECATED; 21 no-consumer review candidates remain visible).
+- KRN-03 → ✅ (offline host FN 4/7 = 0.571, FP 0/3; MiniLM cache absent, sidecar unavailable).
+- Kernel README §3.3/§3.4/§3.7/§5/§8 and usage.md stamp updated.
+
+### Open at iteration end
+- `topic_ops.py doctor` could not be run live: `data/kernel.db` has a pre-existing `database disk image is malformed` (mtime 2026-11-17); registry report verified directly instead. No DB was rewritten.
+- The 21 no-consumer DORMANT capabilities still need a human decision before archiving; hierarchy retriever remains dormant.
+
+## Iteration 35 — 2026-11-28 (iteration log → kernel)
+
+**Goal:** mirror project development iteration-log entries into the kernel `project_history` topic.
+**Outcome:** ✅ Importer shipped; dry-run verified on all 34 existing entries. Live backfill blocked by the malformed `data/kernel.db` (pre-existing).
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `scripts/dev/import_iteration_log.py:parse_iterations/main` | Parse `## Iteration N` headings → batch spec → `topic_ops.py batch --topic project_history`; idempotent by node name; dry-run default; `--write/--since/--last/--json` |
+| `HANDOVER.md` §Core Invariants | Iteration close step added |
+| `kernel/README.md` §2/§3.1, `kernel/usage.md` | Importer docs + CLI examples |
+
+### Tests
+| Suite | Result | New tests |
+|---|---|---|
+| `tests/test_iteration_log_import.py` | 3/3 | parse uniqueness/order, node shape + source pointer, JSON dry-run filters |
+
+### Register changes
+- No loophole ID; extension of the existing `project_history` rationale log.
+
+### Open at iteration end
+- Backfill iterations 1–35 needs the kernel DB repaired/restored first; no DB was written.
+
+## Iteration 36 — 2026-11-28 (kernel.db recovery)
+
+**Goal:** restore a usable kernel DB after the pre-existing 2026-11-17 structural corruption, keeping the original.
+**Outcome:** ✅ `data/kernel.db` is healthy (`integrity_check=ok`, doctor `overall: OK`). No readable row was lost.
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `scripts/kernel/rebuild_db.py:rebuild` | Logical rebuild: schema from sqlite_master, point-lookup copy by rowid (phantom rowids skipped), indexes last, integrity verified; never swaps |
+| `data/backups/kernel_corrupt_20261128T041303Z.db`, `kernel_original_preswap_20261128T041357Z.db`, `kernel_rebuilt_20261128T041400Z.db` | Original kept twice; verified candidate copied to `data/kernel.db` |
+| `data/topics/sim_stock/graph.json`, `_smoke_k` | Derived export regenerated from canonical store; throwaway smoke topic deleted; logs pruned to 200 |
+
+### Verification
+| Check | Result |
+|---|---|
+| `PRAGMA integrity_check` | ok (876 generic_memory rows, 356 semantic_nodes; all readable rows preserved) |
+| `scripts/kernel/topic_ops.py doctor` | `overall: OK` — 8 topics, all exports match, 0 dangling edges |
+| `scripts/kernel/smoke_kernel.py` | 14/15 (pre-existing offline MiniLM cache failure); DB restored by smoke harness |
+
+### Register changes
+- No loophole ID. Kernel README §2 and usage.md troubleshooting list the new rebuild tool.
+
+### Open at iteration end
+- Off-machine encrypted backup still unset (OPS-01). Iteration-log backfill (importer `--write`) not yet run.
+
+## Iteration 37 — 2026-11-28 (iteration history → timeline)
+
+**Goal:** give the kernel chronological access to development history without duplicating compressed knowledge into episodic memory.
+**Outcome:** ✅ Each newly added `project_history` node now gets one thin `dev_change` timeline event pointing at it; backfill of iterations 1–36 succeeded (36 nodes + 36 events, 0 blocked).
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `kernel/events/event_engine.py:create_event` | New `create_episode` flag (default `True`, back-compatible) |
+| `scripts/dev/import_iteration_log.py:emit_timeline_events` | One `dev_change` event per `node_added`, subtype `iteration_close`, metadata `{project_history_node, iteration, date, loopholes, paths}`, `create_episode=False` |
+
+### Verification
+| Check | Result |
+|---|---|
+| `topic_ops.py doctor` | `project_history` 48n/7e, export match, 0 dangling; logs pruned 308 → 200 |
+| Persisted events | 36 `iteration_close` events in `generic_memory`; no duplicate Episodes |
+
+### Register changes
+- No loophole ID; implements the kernel-cognition decision recorded in handover.
+
+### Open at iteration end
+- Off-machine encrypted backup still unset (OPS-01).
+
+## Iteration 38 — 2026-11-28 (event hydration, DOC-02/03)
+
+**Goal:** make persisted dev_change events retrievable after a restart, then close the remaining doc-hygiene loopholes.
+**Outcome:** ✅ `TimelineRetriever` now sees persisted events in a fresh process; DOC-02 and DOC-03 closed. OPS-01 and paid pilot deferred by user decision.
+
+### Changes
+| File + symbol | What changed |
+|---|---|
+| `kernel/events/event_engine.py:_event_from_dict/hydrate_events` | Recreate nested EventSchema from persisted dicts; lazy, idempotent hydration in `query_events`/`get_recent_events`; `clear_recent_events` keeps the hydrated flag |
+| `stock_analyser/README.md`, `fireflow_app/README.md`, `virtual_silicon/README.md` | DOC-02: phase/stage labels replaced with capability names |
+| `kernel/README.md`, `kernel/usage.md`, `kernel/status.md` | DOC-03: stale vendoring parenthetical removed; stamps refreshed to 2026-11-28 |
+
+### Verification
+| Check | Result |
+|---|---|
+| Fresh-process `TimelineRetriever.retrieve_events(event_types=['dev_change'])` | 39 events, 37 `iteration_close`, each pointing at its `project_history` node |
+| `tests/test_event_hydration.py` | 3/3 (round-trip, idempotent hydration, fresh-engine query) |
+| Combined fast tests | 12/12 |
+
+### Register changes
+- DOC-02 → ✅, DOC-03 → ✅. Section K now only DOC-04/05 open.
+
+### Open at iteration end
+- OPS-01 off-machine encrypted backup deferred. Paid pilot (REV-01/REV-06) deferred.
+
+## Iteration 39 — 2026-11-28 (kernel history inversion, PLAN_STATE handouts)
+
+**Goal:** make the kernel project_history topic the active development-history source, generate 04_iteration_log.md from it, and register PLAN_STATE.md handouts in kernel memory
+**Outcome:** ✅ Kernel is authoritative: 38 iterations, 4 seeds and 35 handouts registered; markdown log is now a generated view. OPS-01 and paid pilot stay deferred.
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/kernel_history.py | shared parse/write/read/render helpers for iterations, seeds and handouts |
+| scripts/dev/record_iteration.py | active entry point: structured spec -> node + thin timeline event + regenerate view |
+| scripts/dev/render_iteration_log.py | derived markdown view with --write/--check |
+| scripts/dev/import_plan_state.py | H01..H33 sections -> project_history handout_log nodes |
+| codebase/modules/argu_god/engine/topic_store.py:update_node | single-writer in-place metadata update used by migration |
+| HANDOVER.md · 00_README_master.md · kernel README/usage.md | pointers inverted: kernel active, markdown generated |
+
+### Tests
+| Item | Detail |
+|---|---|
+| migration dry-run/write | enriched=38 seeds=4 handouts=35 events=35 |
+| render_iteration_log.py --check | on-disk view matches kernel |
+| topic_ops.py doctor | overall OK, project_history 89 nodes, 7 edges, export match |
+
+### Register changes
+- DOC-07 updated: 04_iteration_log.md is now a generated view of the kernel log
+
+### Open at iteration end
+- OPS-01 off-machine encrypted backup deferred
+- REV-01/REV-06 paid pilot deferred
+
+## Iteration 40 — 2026-11-28 (kernel graph extension)
+
+**Goal:** expose the kernel project_history knowledge graph as an interactive extension-bar view
+**Outcome:** ✅ Read-only kernel graph API + plugin manifest added; 3 API guards pass. No second store or writes.
+
+### Changes
+| Item | Detail |
+|---|---|
+| modules/graph_rag/kernel_graph_api.py | FastAPI read-only /graph, /nodes/search, /nodes/{id}/neighbors, /stats over kernel.db semantic nodes/edges |
+| frontend/plugins/kernel_graph.json | kernel_graph plugin: port 8011, localhost URL, auto-start command |
+| graph_rag/Graph_Features_README.md | updated for both graph views; documents Pixi.js CDN caveat |
+| tests/test_kernel_graph_api.py | 3 guards: graph shape, kind filter/stats, search + page |
+
+### Tests
+| Item | Detail |
+|---|---|
+| tests/test_kernel_graph_api.py | 3/3 |
+| kernel graph /graph | 90 nodes / 7 edges from project_history; node_types include 39 iteration_log, 35 handout_log, 4 iteration_seed |
+
+### Register changes
+- No loophole ID; kernel README doc map lists the new plugin
+
+### Open at iteration end
+- Pixi.js is CDN-loaded — vendor locally for offline use
+- distill_history.py still to be built
+
+## Iteration 41 — 2026-11-28 (distill_history, module knowledge)
+
+**Goal:** distill handout and iteration bodies into typed, module-scoped kernel facts for a per-module change graph
+**Outcome:** ✅ Deterministic distillation shipped; 198 facts + 198 supports edges backfilled into project_history. No LLM, no invented claims.
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/distill_history.py | bullet-aware paragraph extraction, module inference, 6 fact kinds, deterministic content-hash names, supports edges |
+| scripts/dev/kernel_history.py:write_nodes | optional edges in the same batch; edge_added reporting |
+| modules/graph_rag/kernel_graph_api.py | module filter on /graph; fact_kind used as display type |
+| tests/test_distill_history.py | 3/3 guards: paragraphs, classification/inference, deterministic evidence-linked output |
+
+### Tests
+| Item | Detail |
+|---|---|
+| tests/test_distill_history.py | 3/3 |
+| full fast suite | 18/18 |
+| kernel graph /stats | 289 nodes / 205 edges; fact types gap 72, mechanism 47, metric 26, gate_result 24, decision 15, artifact 14 |
+
+### Register changes
+- No loophole ID; kernel README documents module_knowledge and the new tool
+
+### Open at iteration end
+- Fact extraction is heuristic v1 — review low-confidence kinds and refine rules against real handouts
+- Pixi.js still CDN-loaded for the graph extension
+
+## Iteration 42 — 2026-11-28 (kernel graph docs move)
+
+**Goal:** move the kernel graph README out of the code tree into the report hierarchy as a module doc
+**Outcome:** ✅ New system_devpt_reports/kernel_graph/README.md; old graph_rag/Graph_Features_README.md removed; pointers updated.
+
+### Changes
+| Item | Detail |
+|---|---|
+| system_devpt_reports/kernel_graph/README.md | new Level-1 module doc: role, shipped features, data mapping, run/verify, open items |
+| codebase/modules/graph_rag/Graph_Features_README.md | removed (moved upstream) |
+| 00_README_master.md · HANDOVER.md · kernel/README.md | pointers to the new module doc |
+
+### Tests
+| Item | Detail |
+|---|---|
+| docs-only | no tests run |
+
+### Register changes
+- No loophole ID; doc-hierarchy hygiene
+
+## Iteration 43 — 2026-11-28 (remove legacy code graph)
+
+**Goal:** remove the stale code-graph artefacts now that the kernel graph and codebase_atlas cover their use cases
+**Outcome:** ✅ Deleted code_graph.db, graph_db.py, graph_visualizer.py and their __pycache__; kernel graph plugin unaffected.
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/graph_rag/code_graph.db | removed: 2025-10-29 snapshot, 133 nodes over 7 obsolete files |
+| codebase/modules/graph_rag/graph_db.py · graph_visualizer.py | removed: no consumers after kernel graph plugin; codebase_atlas is the code view |
+| graph_rag/static/index.html | page title renamed to Kernel Graph Visualizer |
+| system_devpt_reports/kernel_graph/README.md | documents removal and points to codebase_atlas for code structure |
+
+### Tests
+| Item | Detail |
+|---|---|
+| fast suite | 18/18 after removal |
+
+### Register changes
+- No loophole ID; dead-code cleanup
+
+## Iteration 44 — 2026-11-28 (harden distillation)
+
+**Goal:** replace hardcoded confidence in distilled facts with evidence-derived strength, honest claim strength, deduplication and a review flag
+**Outcome:** ✅ v2 applied to all 202 facts: claim_strength HYPOTHESIS, confidence from visible evidence, content/subject hashing with supersedes dedupe, 101 facts flagged for review.
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/distill_history.py | evidence_confidence, subject_key, content-hash dedupe, supersedes edges, claim_strength.enforce, review_required, --upgrade backfill |
+| codebase/modules/argu_god/engine/topic_store.py:update_node | optional confidence parameter for metadata backfill |
+| tests/test_distill_history.py | 3 new guards: confidence bounds, dedupe/supersede, stable subject key |
+| kernel/README.md · kernel_graph/README.md | document v2 fact metadata |
+
+### Tests
+| Item | Detail |
+|---|---|
+| tests/test_distill_history.py | 6/6 |
+| fast suite | 21/21 |
+| kernel graph /stats | 296 nodes / 209 edges in project_history |
+
+### Register changes
+- No loophole ID; KRN-06 claim ladder now applied to distilled facts
+
+### Open at iteration end
+- 101 review_required facts need human triage before being treated as reliable knowledge
+- Heuristic fact kinds still need refinement against real handouts
+
+## Iteration 45 — 2026-11-28 (doc parity pilot kernel)
+
+**Goal:** add kernel as the third doc-parity pilot module
+**Outcome:** ✅ kernel added to pilot list; frozen README hash recorded; procedure and L0 composition updated.
+
+### Changes
+| Item | Detail |
+|---|---|
+| system_devpt_reports/doc_parity.md | pilot modules: argugod, codebase_atlas, kernel; all three READMEs frozen; kernel L0 compose path and --module-name kernel noted |
+| system_devpt_reports/kernel/README.md | frozen baseline hash recorded (no code change) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| docs-only | no tests run |
+
+### Register changes
+- No loophole ID; doc-parity scope change
+
+## Iteration 46 — 2026-11-28 (kernel doc parity audit)
+
+**Goal:** run the doc-parity checks available for kernel docs before the staged atlas generation
+**Outcome:** ✅ Frozen README hash matches; 16/16 path:symbol citations resolve; 2 historical paths explicitly marked; doctor OK. Remaining: 42 shorthand file citations are unanchored, and full staged L2 parity is not yet run.
+
+### Changes
+| Item | Detail |
+|---|---|
+| system_devpt_reports/kernel/status.md | marked analyzer.py removal and the historical tests/kernel/test_integration.py path as historical / VERIFY |
+
+### Tests
+| Item | Detail |
+|---|---|
+| citation audit | 16/16 function citations resolve; 88 bare .py paths inspected |
+| topic_ops.py doctor | overall OK; README hash matches doc_parity.md baseline |
+
+### Register changes
+- No loophole ID; doc-parity pilot audit
+
+### Open at iteration end
+- 42 shorthand .py citations lack full path:symbol anchors
+- [VERIFY KRN-01] in kernel/README.md line 12 (registered event types) still open
+- Staged scoped kernel atlas generation + L2 symbol/context-budget check not yet run
+
+## Iteration 47 — 2026-11-28 (staged kernel atlas generation)
+
+**Goal:** run the staged doc-parity atlas generation for the kernel pilot module
+**Outcome:** ✅ Stage-1 kernel L0 (100 nodes/277 edges), L2 (795 symbols, 367 call edges), composed L0 FRESH across all three pilots. Partial parity only: shorthand anchors and budget check remain.
+
+### Changes
+| Item | Detail |
+|---|---|
+| /tmp/opencode/doc_parity_pilot | staged copy of 71 kernel .py files; scoped atlas + composed project L0 (not in repo) |
+| system_devpt_reports/doc_parity.md | section 12 records generation results and remaining parity gaps |
+
+### Tests
+| Item | Detail |
+|---|---|
+| codebase_atlas --module-name kernel | 74 files parsed; 679 functions; 14 children files; 367 call edges |
+| --compose-l0 + --check-l0 | 136 nodes / 99 edges; FRESH for all three sources |
+
+### Register changes
+- No loophole ID; doc-parity pilot evidence
+
+### Open at iteration end
+- 42 shorthand .py citations lack full path:symbol anchors
+- L2 public-symbol coverage and L0+L1+L2 context budget not formally measured
+
+## Iteration 48 — 2026-11-28 (HANDOVER operations pointer map)
+
+**Goal:** make HANDOVER.md a complete starting index for all project operations, including kernel logging, atlas/doc-parity and graph tooling
+**Outcome:** ✅ Added a whole-project operations pointer map; HANDOVER stays an index (177 lines), details remain in linked docs.
+
+### Changes
+| Item | Detail |
+|---|---|
+| HANDOVER.md | new Operations pointer map table: kernel cognition, iteration close, handout facts, debate, atlas/doc parity, kernel graph, plugins, docs freshness, tests, ops/safety, master maps, externals |
+
+### Tests
+| Item | Detail |
+|---|---|
+| docs-only | no tests run |
+
+### Register changes
+- No loophole ID; onboarding/index completeness
+
+### Open at iteration end
+- OPS-01 off-machine encrypted backup still deferred (pointer recorded)
+
+## Iteration 49 — 2026-11-28 (kernel_ops workflow refresh)
+
+**Goal:** bring kernel_ops.json and kernel_ops.md in line with current kernel tooling
+**Outcome:** ✅ Both updated: doctor, active history, batch/set-stance/supersedes, min_support compression, recovery pointer; workflow contract validates.
+
+### Changes
+| Item | Detail |
+|---|---|
+| data/workflows/kernel_ops.md | updated CLI section; added Doctor, Active History sections; removed stale line-number citation/phase label; doctor-first log hygiene |
+| data/workflows/kernel_ops.json | topics node lists batch/set-stance/doctor; new doctor node; hygiene uses doctor; new iteration-close history node; edges rewired |
+
+### Tests
+| Item | Detail |
+|---|---|
+| contracts.validate_workflow | ok (19 nodes / 22 edges) |
+| mdRef anchor check | 11/11 anchors resolve |
+
+### Register changes
+- No loophole ID; workflow documentation refresh
+
+## Iteration 50 — 2026-11-28 (iteration spec schema in handover)
+
+**Goal:** make the kernel iteration-log spec discoverable from HANDOVER.md alone
+**Outcome:** ✅ Added the --spec JSON schema block to Core Invariants; no new tooling.
+
+### Changes
+| Item | Detail |
+|---|---|
+| HANDOVER.md | iteration spec JSON schema added under Core Invariants with field meanings |
+
+### Tests
+| Item | Detail |
+|---|---|
+| docs-only | no tests run |
+
+## Iteration 51 — 2026-12-02 (graph_editor docs)
+
+**Goal:** Document codebase/modules/graph_editor and catalogue the data/workflows JSON and Markdown artifacts it reads and writes
+**Outcome:** PASS — new Level-1 README mirrors the kernel_graph doc style, and the workflow catalogue separates editor graphs from engine definitions; docs-only, no code changed
+
+### Changes
+| Item | Detail |
+|---|---|
+| system_devpt_reports/graph_editor/README.md | Created: role, shipped features with file+symbol evidence, tuple-array data mapping, path resolution, run and smoke commands, open items |
+| system_devpt_reports/graph_editor/README.md:3 | Workflow catalogue: 8 editor graphs with node/edge counts, 4 engine-definition JSONs plus freeze guard, and the Markdown doc layer |
+| system_devpt_reports/graph_editor/README.md:6 | Recorded loopholes: localStorage autosave cache, basename path resolution, unguarded save path, mixed JSON schemas in /api/graphs |
+
+### Tests
+| Item | Detail |
+|---|---|
+| docs-only | No pytest; facts taken from main.py, index.html, script/*.js, the plugin manifest and workflow files |
+| record_iteration.py dry-run | Node preview verified before --write |
+
+### Register changes
+- No loophole ID owned; documentation only
+- Local note in graph_editor README: engine-definition JSONs listed by /api/graphs cannot be opened by the editor
+
+### Open at iteration end
+- graph_editor has no automated tests; add a small API smoke test if the module changes
+- Optional: filter /api/graphs by schema so non-editor JSON is not offered in the subgraph dropdown
+
+## Iteration 52 — 2026-12-02 (sm graph authoring)
+
+**Goal:** Build a meta state machine an agent can follow to author state-machine graphs
+**Outcome:** PASS — contract-valid meta-workflow, per-node fragments and CLI wrapper; smoke covered invalid-graph recovery and editor-format export
+
+### Changes
+| Item | Detail |
+|---|---|
+| data/workflows/sm_graph_authoring.json | New 8-node meta-FSM with validate to transitions recovery edge; passes development.contracts.validate_workflow |
+| data/workflows/sm_graph_authoring.md | Per-node advisory prompt fragments and the exact CLI authoring sequence |
+| codebase/development/sm_graph.py | SMGraphAuthor wrapper over WorkflowEngine: artifact validation, graph_editor tuple export, CLI status/advance/validate/revise/export/reset |
+| system_devpt_reports/graph_editor/README.md | Catalogue row added for sm_graph_authoring.json as an engine-definition workflow |
+
+### Tests
+| Item | Detail |
+|---|---|
+| contracts.validate_workflow | ok, no errors; all 8 mdRef anchors resolve |
+| end-to-end smoke | bad event detected, revise recovery worked, exported 3 nodes / 2 edges in graph_editor tuple format, terminal stop reached, state reset |
+
+### Register changes
+- No loophole ID owned; new development tool
+
+### Open at iteration end
+- 04_iteration_log.md intentionally not regenerated for this iteration (per request)
+- No automated pytest suite for sm_graph; smoke driver only
+
+## Iteration 53 — 2026-12-02 (F-12 contradiction sweep)
+
+**Goal:** Resolve documented project contradictions into one authoritative statement each, without editing frozen READMEs or source code
+**Outcome:** PASS — 14 authoritative statements registered as F12-01 to F12-14; stale claims corrected in four docs; F-12 closed in FeatureIdeas
+
+### Changes
+| Item | Detail |
+|---|---|
+| system_devpt_reports/03_loopholes_and_suggestions.md | New section K1 with F12-01 to F12-14: each conflict, authoritative statement and verify question; index updated |
+| system_devpt_reports/00_README_master.md | Corrected stale claims: registry 67 not 66, relation retriever ACTIVE, debate path/vocab closed, stock result withdrawn, eco_sim marked no-code |
+| system_devpt_reports/doc_parity.md | Section 11 aliasing note corrected to DBT-03 closed with pinned test |
+| system_devpt_reports/debate_argu/status.md | Stale hardcoded chroma path line restamped to absolute CHROMA_DB_PATH default data/chroma_db |
+| system_devpt_reports/FeatureIdeas.md | F-12 marked CLOSED in sections E and I; next actions promoted to F-05, F-02, F-06, F-13 |
+
+### Tests
+| Item | Detail |
+|---|---|
+| docs-only | No pytest; grep confirmed stale claims removed and 14 F12 entries present |
+| register integrity | F12-01 to F12-14 each carry an authoritative statement; code-dependent items carry a verify question |
+
+### Register changes
+- F-12 closed in FeatureIdeas; F12-01 to F12-14 added to loophole register section K1
+
+### Open at iteration end
+- Slash-auto model, FireFlow DB path/schema and question_ops._pending blocker remain VERIFY questions
+- 04_iteration_log.md intentionally not regenerated, per prior instruction; generated view still ends at iteration 51
+
+## Iteration 54 — 2026-12-02 (parity and commit guards)
+
+**Goal:** Add scoped iteration-log regeneration, a doc-parity gate and a configurable pre-commit size/LOC guard
+**Outcome:** PASS — tail-only log rendering, 16-card parity gate with CI check, and staged-file guard merged into the local hook; smoke-tested
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/render_iteration_log.py | Added --last N: regenerate only the final N iteration sections, preserving earlier file content verbatim; shared section renderer in kernel_history.py |
+| scripts/dev/doc_parity_gate.py | Read-only parity verdict over all 16 L1 module READMEs; unresolved anchors FAIL, VERIFY markers and shorthand cards VERIFY; --json/--check/--write |
+| scripts/dev/render_index.py | PARITY badge and doc-parity section in generated_reports/INDEX.md |
+| .github/workflows/ci.yml | Doc parity --check step beside freeze and secret checks |
+| scripts/ops/commit_guard.py | Staged-file size/LOC guard with configurable limits, allow/exclude globs and env overrides |
+| scripts/ops/commit_guard.json | User-adjustable limits: 262144 bytes, 500 LOC |
+| scripts/ops/pre-commit + install_commit_guard.py | Tracked hook template and file-write installer that refuses to overwrite a foreign hook |
+| .git/hooks/pre-commit | Guard merged after the existing citation check (local, not versioned) |
+| system_devpt_reports/doc_parity.md, HANDOVER.md, scripts/README.md, FeatureIdeas.md | Pointers and closure records; F-01, F-05, F-12 closed |
+
+### Tests
+| Item | Detail |
+|---|---|
+| scoped render smoke | --last 2 preserved prefix and early sections, regenerated stale tail; --check flagged a stale tail |
+| doc_parity_gate --check | exit 0; 16 cards VERIFY, 0 FAIL, 8/8 anchors resolved; INDEX.md badge regenerated |
+| commit guard smoke | 600-line and 300 KB files blocked, small file passed, allowlist and env bypass verified, installer foreign-hook guard verified, bash -n hook clean |
+| real-file check | atlas_output/code_rag.db (17 MB) correctly blocked |
+
+### Register changes
+- F-05 closed in FeatureIdeas; no loophole ID owned
+
+### Open at iteration end
+- 04_iteration_log.md tail refreshed to 54; earlier sections preserved
+- F-02 live FireFlow-to-kernel bridge is the next strategic item
+- L2 public/internal coverage and L0+L1+L2 context budget remain unmeasured (doc_parity.md section 12)
+
+## Iteration 55 — 2026-12-03 (F-02 closure)
+
+**Goal:** Verify the FireFlow-to-kernel bridge end to end and close F-02 in the strategy docs
+**Outcome:** PASS — F-02 CLOSED: live G0 proof (iterations 4/20), INT-01/02 confirmed closed, 12 targeted tests pass; decision ledger and G0 status updated
+
+### Changes
+| Item | Detail |
+|---|---|
+| system_devpt_reports/FeatureIdeas.md | F-02 marked CLOSED with delivered bridge/identity evidence and verification; executive assessment, capability inventory, gap analysis, roadmap, question bank, decision ledger and next actions restamped |
+| system_devpt_reports/02_roadmap_master.md | G0 Loop Proof set to PASS with iteration evidence; outbox-poller and agent-account track items marked closed |
+| system_devpt_reports/04_iteration_log.md | Derived view regenerated from the kernel log (no hand edits) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| unittest tests.test_loop_proof tests.test_inbox tests.test_agent_governance | 12/12 OK — settlement to kernel event + capital_flow, dedup, replay no-op, DLQ retry, least-privilege scopes |
+| verification method | Docs-only closure, no source edits; inspected poller/inbox/agent_identity/event_adapter and both-side FF gateway/outbox code |
+
+### Register changes
+- F-02 -> CLOSED (verified end to end)
+- INT-01/INT-02 -> confirmed closed in register section A (no ID change)
+- G0 -> PASS in 02_roadmap_master.md
+
+### Open at iteration end
+- F-03 is now the unblocked next strategic item
+- 00_README_master.md remains a dated snapshot (section 7 L2 live unknown, section 14 Loop Proof listed as recommended) — intentionally not restamped here
+
+## Iteration 56 — 2026-12-03 (F-03 closure)
+
+**Goal:** Unify dev and economic autonomy onto one risk ladder and add low-risk batch approval on the existing inbox
+**Outcome:** PASS — F-03 CLOSED: DEV_LADDER/dev_tier in the charter, kernel.write no longer agent-alone, low-risk batch via store/API/UI; 16 targeted tests pass
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/economy/approvals.py | DEV_LADDER + dev_tier map validation_gate L0-L3 to tier 1, L4-L6 to manual tier 2; kernel.write needs one human; BATCH_PREFIXES/batchable/batch restrict one-click sign-off; charter() exposes both |
+| codebase/modules/economy/approval_store.py | Rows carry batchable; decide_batch pre-checks all items and refuses money/outreach/kernel/workflow and self-approvals before any write |
+| codebase/agent_core/server/economy_routes.py | POST /api/economy/approvals/batch, human-JWT only |
+| codebase/frontend/approvals.html + approvals.js | Reused existing inbox: low-risk badge and Approve low-risk button; no new UI module |
+| tests/test_f03_unified_ladder.py | New fast suite: ladder mapping, charter, kernel.write, batch eligibility, pure and store batch with refusal paths |
+| system_devpt_reports/FeatureIdeas.md + 00_README_master.md + 03/agent_runtime/economy/frontend READMEs | F-03 marked CLOSED; STR-05 restamped from optional charter to closed; decision ledger and roadmap updated |
+
+### Tests
+| Item | Detail |
+|---|---|
+| unittest tests.test_f03_unified_ladder tests.test_agent_governance tests.test_economic_tools | 16/16 OK |
+| FastAPI route registration | batch endpoint present alongside list/queue/decide; single-decide and 3-tier rules unchanged |
+
+### Register changes
+- F-03 -> CLOSED (verified, 8 new tests)
+- STR-05 -> closed with explicit machine-readable charter (was: written charter optional)
+
+### Open at iteration end
+- F-04 capability graph and F-06 context measurement are the remaining near/immediate items
+- No Node runtime in shell: JS syntax not checked; no frontend tests per project rule
+
+## Iteration 57 — 2026-12-03 (F-06 closure)
+
+**Goal:** Measure context economy across core, atlas and dev loop and gate the core-only prompt behind an A/B switch
+**Outcome:** PASS — F-06 CLOSED: one harness records tool calls/tokens/bytes on three surfaces; A/B gate implemented (HOLD at 1,102 core-only tokens); estimates replaced with measured numbers in module READMEs
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/agent_tools/context_economy.py | New harness: measure() probes core (prompt + catalog + mock loop), atlas (get_index_info) and dev (generate_state); ab_gate() thresholds; derived JSON report |
+| codebase/agent_core/config.py | PIE_PROMPT_AB=core|full selects the core-only arm at startup; SYSTEM_PROMPT_AB_ARM exported; default config value unchanged |
+| generated_reports/context_economy.json | Derived measured report: core 3 calls/14,083 tok/14,409 B; atlas 1/122/404; dev 1/275/785; A/B 1,792 -> 1,102 (HOLD) |
+| tests/test_context_economy.py | New 4-test fast suite for gate thresholds and three-surface totals |
+| system_devpt_reports/FeatureIdeas.md + agent_core/agent_tools/agent_runtime/codebase_atlas docs + config.md | F-06 CLOSED; 831-token estimate corrected to measured 1,102; 60-70% atlas claim flagged still estimate; A/B gating documented |
+
+### Tests
+| Item | Detail |
+|---|---|
+| unittest tests.test_context_economy tests.test_f03_unified_ladder tests.test_agent_governance | 16/16 OK |
+| doc_parity_gate --check | exit 0; 16 VERIFY, 0 FAIL, 8/8 anchors |
+
+### Register changes
+- F-06 -> CLOSED (measured, 4 new tests)
+- Core-only prompt -> A/B gated; verdict HOLD, no prompt fragment changed
+
+### Open at iteration end
+- Prompt A/B stays HOLD until the core-only variant is <=1,024 tokens; no prompt change shipped
+- Atlas 60-70% reduction claim and provider-billed token counts remain unmeasured (mock estimates only)
+
+## Iteration 60 — 2026-12-04 (H40 data durability)
+
+**Goal:** H40: remove the live-DB copy corruption vector, add verified backups + restore drill + integrity/backup/embedding health signals, register silent fallbacks
+**Outcome:** PARTIAL — A1-A3, A6-A10 pass; A4 partial (no doctor/ledger audit on restored copy); A5 UNSATISFIED (D1 off-machine deferred)
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/kernel/durability.py | New probe: per-store quick_check, backup/drill age, verified off-machine status, embedding + fallback counters, issues list |
+| scripts/ops/backup.py | Online-API snapshot of all 12 stores, sha256 + table sentinels, retention, verified remote copy, non-interactive gpg/age encryption, drill writes *-drill.json and never crashes on a missing snapshot |
+| scripts/kernel/smoke_kernel.py | Sandbox data root seeded via sqlite3.backup; removed live-DB copy-back, live -wal/-shm deletion and live topic writes |
+| codebase/modules/argu_god/engine/topic_store.py + debate_user.py | Honour PIE_DATA_ROOT so sandboxes/CI never write derived exports or belief state into live data |
+| codebase/kernel/doctor.py | Integrity failures no longer reported as ok; durability block added to the report |
+| scripts/ops/healthcheck.py | Durability alerts (integrity, stale backup, stale drill, OFF_MACHINE, embedding) |
+| scripts/ops/check_db_copy.py | CI guard: fails on live *.db file copies and -wal/-shm sidecar handling |
+| codebase/kernel/hypothesis/contradiction_gate.py | FALLBACK_STATS counter + PIE_EMBED_CACHE override so Jaccard degradation is measurable |
+| tests/test_h40_durability.py | 8 tests: corruption detection, backup+drill roundtrip, prune keeps current, off-machine honesty, encryption, stale signals, copy guard |
+| deploy/pie-backup.service + .timer | Disabled-by-default nightly backup + drill + healthcheck |
+| system_devpt_reports/silent_fallbacks.md | 15-entry fallback register; 4 now loud |
+| docs/durability_postmortem.md | Corruption post-mortem: C1 confirmed, C2 ruled out, hardware unknown |
+| HANDOVER.md + kernel/README.md + kernel/usage.md + 03_loopholes_and_suggestions.md | Restore runbook (<=10 steps), OPS-01 durability closure, DUR-01 closed, DUR-02 opened, registry 68 (18/20/21/9) |
+| system_devpt_reports/sim_twn/pie_batch1_handouts/H40_data_durability_pack.md + master_handout.md | H40 completion report, status PARTIAL, D1 marked deferred |
+
+### Tests
+| Item | Detail |
+|---|---|
+| pytest tests/test_h40_durability.py | 8/8 pass (new) |
+| scripts/kernel/smoke_kernel.py | 15/15 pass; WARN embedding cold start (host model import, counted) |
+| backup.py + --restore-drill (live stores) | 12/12 stores, sha256 ok, drill ok in 0.98-1.31s |
+| doc_parity_gate --check | exit 0, 0 FAIL |
+| check_freeze.py / check_db_copy.py --check | 0 findings |
+
+### Register changes
+- OPS-01 -> closed for durability (off-machine explicitly UNSATISFIED, D1 deferred)
+- DUR-01 -> closed (live-DB copy + WAL sidecar deletion removed)
+- DUR-02 -> new (DB blobs tracked in a public git remote)
+- SF-01..SF-05 -> surfaced by doctor/healthcheck/CI
+
+### Open at iteration end
+- DUR-02: untrack DB blobs / private remote / history decision (human)
+- D1 off-machine target + key custody still deferred
+- Restore drill does not yet run kernel doctor + FireFlow ledger audit on the restored copy
+- Embedding model unavailable on this host (degrades to Jaccard, now counted)
+- test_frozen_files fails on digital_twins calibration/policy edits made 2026-12-03 (pre-existing)
+- SF-06/07/08/09/12/14/15 remain silent fallbacks
+
+## Iteration 61 — 2026-12-04 (H41 FireFlow hardening)
+
+**Goal:** H41: fail-fast JWT secrets + rotation, role-based auth replacing user id 1, structured/redacted logging, rate limits, health audit-chain/version, updated_at triggers, test-runner doc fix
+**Outcome:** PARTIAL — B1-B6 (portal excepted), B8, B10 pass; B7 (npm audit/Next 15.3.6) and B9 (jest suite) unverifiable on a host without Node/npm, recorded as accepted risks
+
+### Changes
+| Item | Detail |
+|---|---|
+| backend/lib/secrets.js | New: fail-fast secret resolution (production refuses missing/default/<32 chars), ephemeral dev key + warning, kid-based rotation via JWT_SECRET_PREVIOUS |
+| backend/lib/roles.js | New: owner/admin/operator/agent/customer/worker/user roles, isAdmin/hasRole, requireRole/requireAdmin Express guards |
+| backend/database/roles_migration.js | New: adds users.role and promotes legacy id 1 exactly once behind a schema_migrations marker, so demotion is permanent |
+| backend/middleware/requestLog.js | New: one JSON line per request (id, route, status, latency, actor), recursive redaction, JSON-lines sink, terminal error handler |
+| backend/lib/rate_limit.js | New: dependency-free fixed-window limiter with injectable clock, headers and Retry-After |
+| backend/database/updated_at.js | New: adds updated_at to every mutable table, backfills from created_at, installs insert/update touch triggers, excludes ledger/audit/outbox/password_resets/schema_migrations |
+| backend/middleware/auth.js | Uses secrets.verifyToken/signToken; startup fail-fast; legacy JWT_SECRET export retained |
+| backend/middleware/agentAuth.js | Removed default-secret fallback; agent principal carries the owning user's role |
+| backend/routes/auth.js | signToken with role; rate limits on register/login/forgot/reset |
+| backend/routes/ledger.js + routes/units.js + routes/forms/formRetrieval.js | Hardcoded id===1 admin checks replaced by requireAdmin / isAdmin role checks |
+| backend/routes/prospects.js | Rate limit on bulk import (per user/IP) |
+| backend/routes/health.js | Adds version, request_id and audit-chain verification; chain failure returns 503 |
+| backend/app.js + server.js + utils/socketHandlers.js | Request logger wired globally; terminal error handler; sockets verify via rotation-aware secrets |
+| backend/routes/businesses.js | B0: fixed pre-existing malformed truthMap call that prevented the server from starting |
+| backend/database/schema/users.js + database/index.js | role column in schema; updated_at + role migrations run after table creation (ordering bug avoided) |
+| backend/tests/ | 28 bun tests across secrets, roles, role migration, request log, rate limit, updated_at (fake + real SQLite); jest ignores tests/ |
+| FireFlow README.md + roadmap.md + backend/SECURITY_CHECKLIST.md | Run/test/version/env docs, Now marker, B1-B10 checklist with accepted risks |
+| PIE fireflow_app/README.md + roadmap.md + HANDOVER.md | Test runner corrected to jest; hardening section; H41 slice recorded |
+
+### Tests
+| Item | Detail |
+|---|---|
+| bun test backend/tests/ | 28/28 pass (new), 131 assertions |
+| live bun boot with real reddit_clone.db | updated_at on 63/67 tables, 128 triggers, PRAGMA integrity_check=ok, row counts unchanged |
+| bun scripts/backup.js + --restore-drill | snapshot sha256 379de55f..., checksum ok, 5 ledger rows preserved |
+| live auth/role smoke | register 201; token role=user; 11th login 429; admin fee 200; user fee 403; /api/health 200 with audit_chain.ok |
+| npm audit / jest suite / Next 15.3.6 build | NOT RUN — no node/npm on host (B7/B9 accepted risk) |
+
+### Register changes
+- D7 resolved: FireFlow runner is jest; execution is bun-only on this host
+- FireFlow hardening documented in backend/SECURITY_CHECKLIST.md (8 pass / 1 partial / 2 accepted-risk)
+- B0 opened and fixed: routes/businesses.js syntax error blocked every server start
+
+### Open at iteration end
+- B7: install Node/npm, run npm audit, upgrade Next 15.3.3 -> 15.3.6, rotate JWT/provider secrets
+- B9: run full jest suite on a Node host and compare counts
+- B6 portal token rules: portal endpoints do not exist in this backend
+- Add a JS lint/parse gate: the businesses.js syntax error shipped unnoticed
+- H41 bun tests are excluded from jest via testPathIgnorePatterns; keep that split documented
+
+## Iteration 62 — 2026-12-05 (H42 outreach sink compliance)
+
+**Goal:** H42: sink-first outreach transport + compliance gate — OUTREACH_MODE, sink/SMTP adapters, preflight, atomic caps/warm-up, suppression + bounce/complaint ingest, provenance/lawful-basis, audit binding, policy docs/tests; live blocked on D2
+**Outcome:** PARTIAL by design: sink path complete and tested; LIVE_MODE BLOCKED (D2) until sender domain/mailbox + counsel sign-off; no real address contacted
+
+### Changes
+| Item | Detail |
+|---|---|
+| backend/lib/audit.js | Adds createAudit(db) so the real hash chain can run against an in-memory DB in tests; default export unchanged |
+| backend/lib/outreach_policy.js | New: disabled|sink|live mode (env authority), warm-up ramp, sign-off and preflight freshness helpers |
+| backend/lib/outreach_provenance.js | New: allowed source enum, source URL/date, lawful basis, role/named contact gate |
+| backend/lib/outreach_suppression.js | New: global suppression list, email/domain normalization, DSN bounce/complaint parser |
+| backend/lib/outreach_preflight.js | New: report-only SPF/DKIM/DMARC, unsubscribe, reply mailbox, signature, suppression, caps, warm-up checks with evidence |
+| backend/lib/outreach_transport.js | New: sink JSON outbox, minimal standards-based SMTP client for local capture, stable message ids, rendered signature/footer |
+| backend/lib/outreach_service.js | New: draft/approve/send/respond/ingest pipeline; mode + sign-off + preflight gates; serialised atomic caps; delivery idempotency; audit binding |
+| backend/middleware/humanOnly.js | New: reject agent principals / X-Agent-Api-Key on approve/send |
+| backend/routes/outreach.js | Thin async routes for draft/approve/send/respond/ingest/preflight/policy/suppression; human-only gates |
+| backend/database/schema/outreach.js | Extends outreach with hash/approver/message/preflight fields; adds outreach_policy, outreach_suppression, outreach_delivery |
+| backend/database/schema/prospects.js + routes/prospects.js + lib/prospects.js | Adds contact_email/name/type, source_type/url/date, lawful_basis, named_contact_ok to create/import |
+| backend/routes/health.js | Reports outreach mode, policy mode, LIVE_MODE BLOCKED (D2), sign-off and warm-up |
+| .gitignore | Ignores generated backend/sink_outbox/ |
+| backend/tests/outreach_h42.test.js + outreach_transport.test.js | 14 new tests: full sink cycle, replay, suppression, provenance, live refusal/success, atomic caps, human-only, preflight, local SMTP capture |
+| backend/outreach_policy.md + .json | Human/machine policy: channels, provenance, caps, retention, DSAR and open counsel questions; no legal conclusions |
+| FireFlow README.md + roadmap.md | H42 mode/env/runbook, test row, Now marker |
+| PIE economy/README.md + fireflow_app/README.md + roadmap.md + 03_loopholes | Outreach transport/policy row; H42 PARTIAL; REV-06 marked partly closed |
+| backend/lib/outreach.js + PIE modules/economy/outreach.py | Opt-out regex catches 'stop emailing'; classifiers stay in sync |
+
+### Tests
+| Item | Detail |
+|---|---|
+| bun test backend/tests/ | 42/42 pass, 188 assertions (was 28/131; 14 new H42 tests) |
+| bun test lib/outreach.test.js lib/prospect_import.test.js lib/metrics.test.js | 10/10 pass after schema/prospect changes |
+| real DB migration | backup 2026-12-05T08-08-27-333Z; new outreach tables/columns; row counts unchanged; PRAGMA integrity_check=ok |
+| HTTP smoke (NODE_ENV=test, OUTREACH_MODE=sink) | register→prospect→draft→approve→sink send→replay dedup→STOP suppressed→draft blocked→agent key 401 |
+| health + freeze guard | GET /api/health 200 with outreach.mode=disabled, live_mode=BLOCKED (D2); check_freeze.py OK |
+| full jest suite | NOT RUN — no Node/npm on host (H41 B9 accepted risk) |
+
+### Register changes
+- REV-06 partly closed: send was a DB state flip only; H42 adds sink transport + compliance gate; live blocked on D2
+- H42 completion report appended; master_handout status updated to IMPLEMENTED PARTIAL (sink-only)
+- New open: D2 sender domain/mailbox + counsel; retention/DSAR procedure; frontend preflight header if approvals UI lands
+
+### Open at iteration end
+- D2: sender domain/mailbox + counsel/CA review before any live send
+- Prospect retention job and DSAR workflow not implemented (counsel questions)
+- Frontend approvals UI/preflight header absent in this backend
+- Full jest suite still unverified on a Node host
+- Open register items: REV-01/05/08/09/10, SEN-01..04, SIM-04..07, TWN-02..05, JOB-01..06, STR-06/07
+
+## Iteration 63 — 2026-12-05 (H43 revenue runner digest dry run)
+
+**Goal:** H43 dry run (FireFlow undeployed): drafting-only daily revenue runner + honest daily digest, same-day idempotency, file lock, LLM ₹ cap, dry-run no-writes, disabled timer; no deployment, no external contact, no money
+**Outcome:** PARTIAL: runner + digest + disabled timer shipped and tested; pilot rehearsal D6-D8 deferred until FireFlow is deployed; D3 (host/schedule/₹ cap) still open
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/economy/revenue_runner.py | New: one deterministic drafting-only daily cycle (refresh drop folder -> rank -> draft -> queue tier-1 approvals -> poller skip -> funnel -> digest); file lock, runner_runs same-day idempotency, crash resume, dry run with no DB writes, LLM ₹ cap; never sends/approves/moves money |
+| codebase/modules/economy/daily_digest.py | New: honest Markdown/JSON digest (unknown != zero, 'No outreach sent yet', queue age, backup/off-machine, LLM spend, next 3 actions, runner steps); public llm_spend_today |
+| codebase/modules/economy/ledger.py | Adds runner_runs table (run_date UNIQUE) and makes list_table ensure schema so a report on a fresh store is empty, not an error |
+| codebase/modules/economy/funnel_report.py + approval_store.py | Reused as-is; digest composes them rather than adding a parallel mechanism |
+| deploy/pie-revenue-runner.service + .timer | New systemd units shipped disabled (08:05, jittered); enabling needs D3 and is a recorded human action |
+| tests/test_h43_runner_digest.py | New 8 tests: empty/data digest, dry-run no writes, same-day idempotency, lock contention, disabled modes, LLM cap, serialisable report |
+| economy/README.md + roadmap.md + status.md | Runner/digest feature row; deferred rehearsal/FF endpoint/timer enablement; recent entry |
+| fireflow_app/roadmap.md | Notes FF read-only digest endpoint + pilot rehearsal land after deployment (D3); no FF endpoints added |
+| 03_loopholes_and_suggestions.md | REV-01 annotation: digest renders funnel + time_to_first_revenue daily; still no paid customer |
+| H43 handout + master_handout.md | PARTIAL dry-run completion report with evidence per criterion, sample digest, measured runtime; status updated |
+
+### Tests
+| Item | Detail |
+|---|---|
+| python -m unittest tests.test_h43_runner_digest | 8/8 pass |
+| pytest tests/test_h43_runner_digest.py tests/test_economic_tools.py tests/test_economic_provenance.py tests/test_context_economy.py | 19/19 pass |
+| manual scratch run (PIE_DATA_ROOT=/tmp) | dry run 4 ms, real drafting-only cycle 4 ms, replay already_ran 1 ms; 3 approvals, no duplicates, one runner_runs row |
+| real data/economy.db | additive runner_runs table only; prospects 20, approvals 0, runs 0; PRAGMA integrity_check=ok; no runner executed against real DB |
+| scripts/ops/check_freeze.py | freeze guard OK |
+| HTTP / FF suites | NOT RUN — no FireFlow deployment on this host |
+
+### Register changes
+- REV-01 re-instrumented: daily digest surfaces funnel + time_to_first_revenue; still open until a paid pilot
+- REV-03/04/07 unchanged: pilot rehearsal (which would exercise them) deferred until FireFlow is deployed
+- H43 marked PARTIAL (dry run) in master_handout; D6-D8 explicitly deferred, D3 open
+
+### Open at iteration end
+- H43 pilot rehearsal + 6 negative cases (D6-D8) need a deployed FireFlow scratch harness
+- H43 FireFlow read-only digest endpoint + approvals header need deployment
+- D3: runner host, schedule, daily LLM INR budget; timer remains disabled
+- D2: sender domain/mailbox + counsel before H42 live
+- Remaining register: REV-01/05/06(partial)/08-10, SEN-01..04, SIM-04..07, TWN-02..05, JOB-01..06, DUR-02, OPS-05, DOC-04..06, STR-02..04/06..07
+
+## Iteration 64 — 2026-12-05 (H44 capability index v0)
+
+**Goal:** Implement H44 Civilizational Capability Index v0 as a measurement framework over the held country accounts: registry, IND/WLD baseline, coverage-gated composite, guardrails, sensitivity, reality check, deterministic report.
+**Outcome:** Shipped ext/earth/capability_{spec,index,report}.py + CLI + 7 tests. IND composite 2.446, WLD 1.692 over 1990-2023 with 33.3% coverage (3/9 pillars). Registry validation OK (15 rows). Guardrails PARTIAL (mortality PASS; Gini/CO2 UNAVAILABLE). Report regenerates byte-identically (--check OK). No fetch, no imputation, no frozen-core change.
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_spec.py | pillar/indicator vocabulary, guardrails, licences, coverage rule |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_index.py | data access, world aggregation, registry validator, composite, sensitivity, reality check |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_report.py | deterministic JSON/Markdown rendering, sha256 sidecars, byte check |
+| scripts/sim/earth/h44_capability_index.py | write/check CLI; validates registry before writing |
+| tests/test_h44_capability_index.py | 7 guards: provenance, coverage gate, no imputation, guardrail breach, arithmetic, determinism, claim bridge |
+| data/reports/capability_index.json | generated measurement report |
+| data/reports/capability_index.md | generated measurement report |
+| system_devpt_reports/sim_twn/capability_index.md | L2 doc |
+| system_devpt_reports/sim_twn/README.md | doc index pointer |
+| system_devpt_reports/populaDyn_simu/README.md | capability measurement pointer |
+| system_devpt_reports/populaDyn_simu/ext/README.md | H44 implementation section |
+| system_devpt_reports/sim_twn/PLAN_STATE.md | H44 row |
+| system_devpt_reports/03_loopholes_and_suggestions.md | CCI-01 entry |
+| codebase/kernel/capability_registry.yaml | sim.capability_index entry |
+
+### Tests
+| Item | Detail |
+|---|---|
+| pytest tests/test_h44_capability_index.py -q: 7 passed |  |
+
+### Register changes
+- CCI-01 opened: capability index covers 3 of 9 pillars; missing inputs, not code
+
+### Open at iteration end
+- D4 equal weights pending human confirmation
+- Scientific/technological/industrial/space pillars UNAVAILABLE
+- Gini and CO2 guardrails UNAVAILABLE (admissibility PARTIAL)
+- Infrastructure has one indicator and ends 2012
+- fetch_log licence fields null; licences asserted from source terms (CCI-02)
+
+## Iteration 65 — 2026-12-06 (D4 confirmed)
+
+**Goal:** Record the human confirmation of D4 (equal weights across covered pillars) in the H44 report and docs.
+**Outcome:** D4 is confirmed. capability_index.json now carries weighting.status = 'CONFIRMED (D4, 2026-12-06)'; Markdown renders it; docs and PLAN_STATE no longer list D4 as pending. No methodology change: equal weights were already the v0 computation. Report regenerated byte-identically.
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_index.py | add weighting metadata block |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_report.py | render confirmed weighting line |
+| tests/test_h44_capability_index.py | assert weighting status is CONFIRMED |
+| data/reports/capability_index.json | regenerated with D4 status |
+| data/reports/capability_index.md | regenerated with D4 status |
+| system_devpt_reports/sim_twn/capability_index.md | D4 confirmed |
+| system_devpt_reports/sim_twn/PLAN_STATE.md | H44 note updated |
+| system_devpt_reports/sim_twn/pie_batch1_handouts/master_handout.md | D4 row confirmed |
+| system_devpt_reports/sim_twn/pie_batch1_handouts/H44_capability_index_v0.md | status and decision updated |
+| system_devpt_reports/sim_twn/pie_batch1_handouts/H40_H44_batch1_completion_report.md | D4 row confirmed |
+| system_devpt_reports/03_loopholes_and_suggestions.md | CCI-01 ask updated |
+
+### Tests
+| Item | Detail |
+|---|---|
+| pytest tests/test_h44_capability_index.py -q: 7 passed |  |
+| h44_capability_index.py --check: OK |  |
+
+### Open at iteration end
+- Scientific/technological/industrial/space pillars UNAVAILABLE
+- Gini and CO2 guardrails UNAVAILABLE (admissibility PARTIAL)
+- Infrastructure has one indicator and ends 2012
+- fetch_log licence fields null (CCI-02)
+
+## Iteration 66 — 2026-12-06 (Batch 1 strict-count correction)
+
+**Goal:** Reconcile Batch 1 completion claims with the strategist review and template v2 (PARTIAL never counts as MET).
+**Outcome:** H43 corrected from 7/10 to 4/10 strict MET (D1,D2,D4,D10 met; D3,D5,D9 partial; D6-D8 not met) in the handout and combined report. H44 E1 note clarifies that 5/9 pillars have >=1 indicator while only 3/9 are composite-eligible (33.3%). No code change.
+
+### Changes
+| Item | Detail |
+|---|---|
+| system_devpt_reports/sim_twn/pie_batch1_handouts/H43_revenue_ops_runner_digest_rehearsal.md | completion heading corrected to 4/10 strict |
+| system_devpt_reports/sim_twn/pie_batch1_handouts/H40_H44_batch1_completion_report.md | H43 summary row and block corrected to 4/10 MET |
+| system_devpt_reports/sim_twn/pie_batch1_handouts/H44_capability_index_v0.md | E1 note distinguishes registry breadth (5/9) from composite eligibility (3/9) |
+
+### Open at iteration end
+- Batch 2 H45-H49 remain PROPOSED; no approval recorded
+- HA1 remote visibility not verified (no git commands by project rule)
+- Strategist master row H40 carry-over maps 8 silent fallbacks to H45+H46; fallbacks belong to H46
+
+## Iteration 67 — 2026-12-06 (H45 exposure containment)
+
+**Goal:** Contain the public-remote DB exposure (DUR-02) without rewriting history: inventory/classify, ship guards, rotation table, lineage impact, options memo and backup policy.
+**Outcome:** Containment shipped but index-only untracking (F5) is gated on write git. 24 candidates and 9 DBs inventoried; 26 exposure artefacts classified; 0 live secrets in tree, full history (823,928 diff lines) or DB blobs; 9 non-example emails and 20 prospects remain. commit_guard now denies DB/WAL/SHM/archive/key/credential paths and secret patterns, supports --tracked with an exact-path baseline, and is wired into CI and the local hook (12/12 tests). JWT literal default removed. Options memo recommends keep-public-now with a fresh private repo as exit; three D1 backup options documented. No rewrite, force-push or deletion.
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/ops/commit_guard.py | deny/secret/baseline/tracked containment checks |
+| scripts/ops/commit_guard.json | DB/archive/key/credential deny rules and allow list |
+| scripts/ops/commit_guard_baseline.json | temporary 8-path tracked-DB baseline |
+| tests/test_h45_commit_guard.py | 12 guard/hook/JWT tests |
+| .github/workflows/ci.yml | tracked-tree containment guard step |
+| .gitignore | ignore DB/SQLite/WAL/SHM store paths |
+| codebase/agent_core/config.py | remove weak JWT literal default; production refuses missing |
+| docs/git_is_not_backup.md | backup-vs-git policy + three D1 options |
+| docs/durability_postmortem.md | DUR-02/C5 H45 update |
+| system_devpt_reports/sim_twn/h45_exposure_containment.md | H45 report |
+| system_devpt_reports/sim_twn/h45_exposure_inventory.json | machine-readable counts |
+| system_devpt_reports/sim_twn/pie_batch2_handouts/H45_public_remote_exposure_containment.md | status + completion block |
+| system_devpt_reports/sim_twn/pie_batch2_handouts/master_handout.md | H45 status/approval/HA1 |
+| system_devpt_reports/03_loopholes_and_suggestions.md | DUR-02 partial containment |
+| system_devpt_reports/silent_fallbacks.md | DUR-02 containment note |
+| HANDOVER.md | guard + git-is-not-backup pointer |
+| system_devpt_reports/sim_twn/PLAN_STATE.md | H45 row |
+
+### Tests
+| Item | Detail |
+|---|---|
+| pytest tests/test_h45_commit_guard.py -q: 12 passed |  |
+| python scripts/ops/secret_scan.py: 0 hits / 1278 files |  |
+| python scripts/ops/commit_guard.py --tracked --baseline scripts/ops/commit_guard_baseline.json: 0 blocked |  |
+| python scripts/ops/check_db_copy.py --check: 0 findings |  |
+| python scripts/dev/doc_parity_gate.py --check: rc=0 |  |
+| python scripts/ops/check_freeze.py: rc=0 |  |
+
+### Open at iteration end
+- F5 index-only untracking needs develop_commit or explicit write-git approval
+- Remote stays public by human decision (HA1 2026-12-06)
+- D1 off-machine backup choice
+- History option (a/b/c) and any rewrite needs a separate handout + mirror
+- Human rotations: FireFlow/provider/SMTP credentials
+- Host-side mirror/fork/visibility audit
+
+## Iteration 68 — 2026-12-06 (H45 F5 untracking)
+
+**Goal:** Complete F5: remove the 9 tracked database blobs from the index without deleting them from disk, then empty the containment baseline.
+**Outcome:** Commit 504b6e6 removes all 9 DB/SQLite paths from the index; the commit contains only those deletions. HEAD tracks 0 databases, every store remains on disk, baseline is empty, and the tracked-tree guard reports 0 blocked. H45 is now PARTIAL only on F1 (public remote/mirror audit), F7 (human rotations) and F10 (GitHub CI run). D1 and the history option remain deferred by the human.
+
+### Changes
+| Item | Detail |
+|---|---|
+| data/kernel.db | untracked index-only |
+| data/chroma_db/chroma.sqlite3 | untracked index-only |
+| data/logs/agent_sessions.db | untracked index-only |
+| data/planner.db | untracked index-only |
+| data/economy.db | untracked index-only |
+| data/logs/agent_audit.db | untracked index-only |
+| data/test_viewer.db | untracked index-only |
+| codebase/.adk/session.db | untracked index-only |
+| codebase/rag_pipeline/graph_rag/code_graph.db | untracked index-only |
+| scripts/ops/commit_guard_baseline.json | emptied after untracking |
+| system_devpt_reports/sim_twn/h45_exposure_containment.md | F5 MET + commit evidence |
+| system_devpt_reports/sim_twn/h45_exposure_inventory.json | HEAD DB count 0 |
+| system_devpt_reports/sim_twn/pie_batch2_handouts/H45_public_remote_exposure_containment.md | status/completion updated |
+| system_devpt_reports/sim_twn/pie_batch2_handouts/master_handout.md | H45 approval/status updated |
+| system_devpt_reports/sim_twn/PLAN_STATE.md | H45 row updated |
+| system_devpt_reports/03_loopholes_and_suggestions.md | DUR-02 untracking noted |
+| system_devpt_reports/silent_fallbacks.md | DUR-02 note updated |
+| docs/durability_postmortem.md | H45 update updated |
+| HANDOVER.md | untracking noted |
+
+### Tests
+| Item | Detail |
+|---|---|
+| git ls-files DB sweep: none |  |
+| commit_guard.py --tracked --baseline ...: 0 blocked, 4 skipped |  |
+| secret_scan.py: 0 hits / 1278 files |  |
+| pytest tests/test_h45_commit_guard.py -q: 12 passed |  |
+| check_db_copy.py --check: 0 findings |  |
+| doc_parity_gate.py --check: rc=0 |  |
+| check_freeze.py: rc=0 |  |
+
+### Open at iteration end
+- F1: host-side mirror/fork/visibility audit; remote public by decision
+- F7: human rotations (FireFlow/provider/SMTP)
+- F10: GitHub CI run not available from this host
+- D1 off-machine backup choice
+- History option (a/b/c); any rewrite needs a separate handout + mirror
+
+## Iteration 69 — 2026-12-06 (H46)
+
+**Goal:** Ship H46 measured state brief + baseline restoration (CI record, freeze re-baseline, drill A4, silent-fallback triage)
+**Outcome:** PASS — G1-G10 MET. Brief regenerates identically ignoring timestamps; freeze guard green with audited re-baseline; restore drill runs kernel doctor + FireFlow ledger audit (skipped with reason, no checkout); SF-06/07/08/09 now loud; pre-existing OPS-06 path-check red documented.
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/state_brief.py | new brief generator -> generated_reports/state_brief.{json,md}; every value has measured_at+source; failed probe renders unknown with reason |
+| system_devpt_reports/sim_twn/decisions.json | new D1-D10 + HA1-HA8 source of truth rendered by the brief |
+| scripts/ops/ci_local.py | local CI runner mirrors .github/workflows/ci.yml; records per-step pass/fail + skipped reasons |
+| scripts/ops/backup.py | restore_drill now runs kernel doctor + FireFlow ledger audit on the restored scratch copy (A4) |
+| scripts/ops/freeze_manifest.py | rewrite requires --approver and appends a freeze_audit.json entry |
+| codebase/kernel/utils/fallbacks.py | new shared loud-fallback counter |
+| codebase/kernel/persistence/db.py | SF-06 schema/migration fallback counted |
+| codebase/kernel/kernel_bus.py | SF-07 subscriber failure counted |
+| codebase/kernel/memory/memory_engine.py | SF-08 partial semantic delete counted |
+| codebase/kernel/hypothesis/hypothesis_engine.py | SF-09 persist/export/hydrate counted |
+| codebase/kernel/durability.py | fallback counters merged into report + issues |
+| system_devpt_reports/sim_twn/frozen_manifest.json | re-baselined 2 documented digital_twins files + 2 new; guard green |
+| system_devpt_reports/sim_twn/freeze_audit.json | human-approved re-baseline audit entry |
+| system_devpt_reports/silent_fallbacks.md | SF-06/07/08/09 FIXED; SF-12/14/15 accepted with reasons |
+| tests/test_h46_state_brief.py | G1 determinism, G2 unknown, G3 sections, G5 freeze audit, G9 decisions |
+| tests/test_h46_fallbacks.py | counter visibility + instrumentation regression guard |
+| tests/test_h46_ci_drill.py | CI record honesty + drill doctor/ledger outcomes |
+| system_devpt_reports/sim_twn/PLAN_STATE.md | H46 row |
+| system_devpt_reports/sim_twn/pie_batch2_handouts/H46_measured_state_brief_baseline.md | completion report |
+| system_devpt_reports/sim_twn/pie_batch2_handouts/master_handout.md | H46 status |
+| system_devpt_reports/03_loopholes_and_suggestions.md | H46 baseline restoration note |
+
+### Tests
+| Item | Detail |
+|---|---|
+| pytest tests/test_h46_state_brief.py tests/test_h46_fallbacks.py tests/test_h46_ci_drill.py | 16 passed |
+| pytest tests/test_h46_ci_drill.py tests/test_h40_durability.py tests/test_h46_fallbacks.py | 17 passed |
+| scripts/ops/ci_local.py | 9/10 pass; OPS-06 path check red (pre-existing personal paths, documented) |
+| scripts/ops/backup.py --restore-drill | 12 stores restored; doctor degraded with 2 durability warnings but integrity ok; ledger skipped (no FireFlow checkout) |
+
+### Register changes
+- SF-06 FIXED (H46)
+- SF-07 FIXED (H46)
+- SF-08 FIXED (H46)
+- SF-09 FIXED (H46)
+- SF-12/14/15 ACCEPT with reason
+- D4 CONFIRMED 2026-12-06
+
+### Open at iteration end
+- OPS-06 path check red: personal paths in codebase/modules/stock_analyser/paper/cli.py and codebase/development/test_module_registry.py (pre-existing, not H46 work)
+- D1/D2/D3/D5/D6/D8/D9/D10 still open or deferred
+- FireFlow ledger audit skipped because no FireFlow checkout/deployment on this host
+
+## Iteration 70 — 2026-12-07 (H47)
+
+**Goal:** Close the deployment-readiness gate: harden the PIE portal surface, provide a scratch start recipe, and confirm the FireFlow Node/Jest baseline.
+**Outcome:** PARTIAL — PIE + scratch recipe + Node baseline READY; FireFlow scratch start and the pre-existing OPS-06 path check remain open.
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/agent_core/security/hardening.py | headers, 1 MiB cap, per-IP limits, sanitised token logs |
+| codebase/agent_core | portal token expiry/revocation + POST revoke; role gates; stdlib HS256 verifier |
+| scripts/ops/pie_scratch.py | scratch start recipe |
+| system_devpt_reports/sim_twn/deployment_checklist.md | criterion-by-criterion gate |
+| tests/test_h47_deployment_gate.py | 17 H47 tests |
+| /home/manigupt/Hello/reddit-clone | test-only schema-ready fix; Next 15.5.29 patch |
+
+### Tests
+| Item | Detail |
+|---|---|
+| 17 H47 tests passed |  |
+| FireFlow jest 26/26 suites (84/84 tests) after test-only schema-ready fix |  |
+| npm audit backend 50 (3C/20H) / frontend 50 (3C/18H) |  |
+| npm run build passes (26 routes) |  |
+
+### Open at iteration end
+- FireFlow scratch FF_START_CMD + OPS-06 path check.
+- D10 plus D1/D2/D3 human decisions.
+
+## Iteration 71 — 2026-12-08 (H48)
+
+**Goal:** Complete the pilot rehearsal and compute the G1 readiness verdict from measured state.
+**Outcome:** PARTIAL — I1–I9 MET; I10 partial because local CI stays red only on the pre-existing OPS-06 path check.
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/ops/pilot_rehearsal.py | platform + manual variants on scratch data; replay zero-duplicate; 9/9 negatives |
+| scripts/ops/rehearsal_support.py | rehearsal fixtures/support |
+| codebase/.../readiness.py | computed G1: 2 MET / 5 NOT MET / 6 UNKNOWN; unknown renders as such |
+| /home/manigupt/Hello/reddit-clone backend routes | GET /api/metrics/digest + /approvals header with nulls rendered unknown |
+| scripts/ops/pie_scratch.py | --ff starts PIE + FireFlow |
+| system_devpt_reports/sim_twn/first_pilot_runbook.md | pilot runbook |
+| tests/test_h48_pilot_rehearsal.py | 10 H48 tests |
+
+### Tests
+| Item | Detail |
+|---|---|
+| 10 H48 tests passed |  |
+| rehearsal 0.35 s; replay zero-duplicate; 9/9 negatives |  |
+| FireFlow jest 26/26 (84 tests); build 27 routes |  |
+
+### Open at iteration end
+- I10 partial: OPS-06 pre-existing path check.
+- Pilot #1 human choices (HA4/HA5, SD-018); D1/D2/D3/D5/D10.
+
+## Iteration 72 — 2026-12-08 (H49)
+
+**Goal:** Expand the capability index from 3 to ≥6 pillars, activate the inequality/emissions guardrails, and capture licences — data fetches only.
+**Outcome:** PARTIAL — J1–J8 and J10 MET; J9 partial only because local CI stays red on the pre-existing OPS-06 path check. Coverage rose 33.3% → 77.8%.
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/data_vault/fetchers/world_bank.py | EXT_INDICATORS (10 WDI codes) added to ALL_INDICATORS; H18/H19 fetch sets unchanged |
+| codebase/modules/data_vault/fetchers/owid.py | CO2_PER_CAPITA source spec (co-emissions-per-capita) |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_spec.py | v1 pillars/indicators, Gini+CO₂ guardrails, explicit licence blocks, 2000 baseline |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_registry.py | new: registry build + provenance/licence validator |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_robustness.py | new: leave-one-out, vintages, append-only vintage log, gap ranking |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_index.py | per-indicator vintage windows, guardrail tolerance, world aggregates; fixed a per-country cache defect |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_report.py | licence table, leave-one-out, vintages, 200-year horizon, gaps, vintage log |
+| scripts/sim/earth/h49_capability_expansion.py | new: fetch + write 11 sources, regenerate report |
+| scripts/ops/ci_local.py | new step: CCI report + licence validation (--check) |
+| tests/test_h49_capability_expansion.py | 9 tests |
+| system_devpt_reports/sim_twn/capability_index.md | v1 results and method |
+
+### Tests
+| Item | Detail |
+|---|---|
+| Coverage 77.8% (7/9 pillars); IND 2.439, WLD 1.546 (2000→2020) |  |
+| Guardrails: mortality PASS; inequality +3.97% and emissions +90.09% BREACHED → admissible=false |  |
+| Registry validation OK (23 rows); licence block on every stored row |  |
+| h44_capability_index.py --check OK; vintage log append-only |  |
+| H44 7 + H49 9 = 16 passed; freeze OK; doc-parity OK |  |
+
+### Open at iteration end
+- D9 (definition/horizon of "1000×") remains human; H49 supplies the table.
+- Space (0 indicators) and resilience (1) are the ranked data gaps.
+- Local CI still fail only on pre-existing OPS-06.
+
+## Iteration 73 — 2026-12-08 (H50)
+
+**Goal:** Contain the external FireFlow repo and deliver a commit baseline: classify exposure, harden ignore/guards/CI, provide a human-run commit plan, and extend backup coverage to FireFlow source/config.
+**Outcome:** PARTIAL — K1–K4, K6, K9, K10 MET; K5/K7/K8 pending the human running scripts/h50_contain_and_commit.sh. No history rewrite, push, deployment or data deletion.
+
+### Changes
+| Item | Detail |
+|---|---|
+| /home/manigupt/Hello/reddit-clone/.gitignore | DB/WAL/SHM, identity, env, deps, builds, coverage and archives ignored |
+| /home/manigupt/Hello/reddit-clone/scripts/commit_guard.js | new: deny suffixes/names/paths + credential literals; --self-test |
+| /home/manigupt/Hello/reddit-clone/.github/workflows/ci.yml | new: backend jest + bun + tracked guard |
+| /home/manigupt/Hello/reddit-clone/scripts/h50_contain_and_commit.sh | new: human-run dry-run/commit plan, index-only untrack, 8 groups |
+| /home/manigupt/Hello/reddit-clone/H50_REPO_BASELINE.md | new: repo facts, classification, commit plan, rotation table, memo |
+| /home/manigupt/Hello/reddit-clone/README.md | H47 version correction + H50 containment section |
+| /home/manigupt/Hello/reddit-clone/agentic_ui/agent_skill.md | two doc credential examples sanitised |
+| scripts/ops/backup.py | FireFlow source/config archive + restore check + manifest entry |
+| tests/test_h50_fireflow_backup.py | new: 5 backup/restore honesty tests |
+| system_devpt_reports/sim_twn/pie_batch3_handouts/H50_fireflow_repo_containment_baseline.md | status APPROVED/PARTIAL + §10 evidence |
+
+### Tests
+| Item | Detail |
+|---|---|
+| tests/test_h50_fireflow_backup.py 5 passed + test_h40_durability.py 8 passed = 13 |  |
+| FireFlow baseline: jest 26 suites / 84 tests; bun 42 pass |  |
+| commit_guard.js --self-test ok; tracked scan flags only the 8 pending-untrack paths |  |
+
+### Open at iteration end
+- Human runs scripts/h50_contain_and_commit.sh --execute; paste commit ids + after-suite counts to close K5/K7/K8.
+- Rotate 5 credential classes (JWT, sender/operator identity, provider keys, GitHub token/SSH) — human-owned.
+- Backup encryption unconfigured (PIE_AGE_RECIPIENT / PIE_BACKUP_PASSPHRASE_FILE); legacy FF DB deliberately unbacked.
+- H51 audit severity premise is stale (severity split exists); correct before approval.
+- OPS-06 remains the sole local CI red step; H47/H48/H49 partials unchanged.
+
+## Iteration 74 — 2026-12-09 (H51)
+
+**Goal:** CI-green and operational hygiene: remove personal paths, align remote CI with the local runner, split backup/drill units (disabled), prune logs, add Brief probes, triage every dependency advisory, and prove FireFlow readiness + loopback smoke.
+**Outcome:** PASS — L1–L10 MET. Nothing installed, no timer enabled, no major upgrade, no live mode.
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/.../paper/cli.py, codebase/development/test_module_registry.py | OPS-06 personal paths removed |
+| deploy/pie-backup.service + .timer, pie-drill.service + .timer | daily backup / monthly drill, disabled by default, FIREFLOW_DIR wired |
+| codebase/kernel/durability.py | configured-but-missing FireFlow is reported as an issue |
+| scripts/dev/state_brief.py | revenue-preflight probe + stale-doc scanner, `unknown` with reason |
+| scripts/ops/scratch_smoke.py + pie_scratch.py --smoke | 10 loopback checks, honest FAIL, non-zero exit |
+| tests/test_h51_ops_hygiene.py, _brief_probes.py, _scratch_smoke.py, _ci_parity.py | 17 tests |
+| .github/workflows/ci.yml + scripts/ops/ci_local.py | CCI step, no kernel retry, FF install+jest+bun, held-data guards, grep-parity path check |
+| system_devpt_reports/sim_twn/ci_parity.md, dependency_triage.md | parity contract + 100/100 adversarial triage |
+| reddit-clone/backend: database/index.js, middleware/readiness.js, routes/health.js, app.js, tests | schemaReady gate; jest 27/87 |
+| 5 pre-existing tests | env-leak isolation fixes (f03, inbox, loop proof, H48 fixture, stale mock) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| PIE full not-slow | 378 passed, 3 skipped (0 failed) |
+| H51 | 17 new; H40/H50 13 pass |
+| FireFlow | jest 27 suites / 87 tests; bun 42 |
+
+### Open at iteration end
+- Human: rotations, backup encryption key, enable timers, approve 30 dependency fixes, add CI token/vars and run the workflow remotely.
+- Engine: CCI seed fixture, loop-proof process isolation, frontend/browser coverage (by design absent).
+
+## Iteration 75 — 2026-12-09 (H52)
+
+**Goal:** Human-led pilot ledger: warm-lead intake, manual event recorder, funnel/time-to-first-revenue from manual events, evidence-only drafts, opt-out suppression, n=1 learning capture, approvals-page + CLI surfaces.
+**Outcome:** PASS — M1–M10 MET. Record-only: nothing installed, sent, contacted, paid, or enabled.
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/economy/pilot_ledger.py | Warm leads (provenance enum, erase), idempotent event recorder, order/role/key-reuse/opt-out guards, actor+time audit |
+| codebase/modules/economy/pilot_funnel.py | System+manual union with per-stage origins and `time_to_first_revenue` |
+| codebase/modules/economy/pilot_draft.py, pilot_learning.py | Evidence-only draft + opt-out line; n=1 HYPOTHESIS kernel finding |
+| codebase/modules/economy/pilot_cli.py, pilot_manual_rehearsal.py | Operator CLI; recorder-driven rehearsal (replay +0, 4 negatives) |
+| codebase/modules/economy/daily_digest.py, scripts/dev/state_brief.py | System/Manual digest split, small-N learnings, recording nudge, `funnel_origin` |
+| codebase/agent_core/server/economy_routes.py, codebase/frontend/approvals.* | Pilot API (role-gated, 403/400) + record-only page section |
+| tests/test_h52_pilot_ledger.py | 14 tests |
+
+### Tests
+| Item | Detail |
+|---|---|
+| PIE full not-slow | 392 passed, 3 skipped (0 failed) |
+| H52 | 14 new; affected H43/H46/H51 suites green |
+
+### Open at iteration end
+- Human: run the first warm-lead pilot; D2 counsel shapes use.
+- Engine: manual-path smoke in H54; learnings compaction if pilots accumulate.
+
+## Iteration 76 — 2026-12-10 (H54)
+
+**Goal:** Audit rehearsal fidelity; upgrade to a real cross-process loopback if the in-process map stubs ledger/outbox/poller links.
+**Outcome:** PASS — O1–O10 MET. Audit showed **0/32 steps cross-process**; upgrade built and passing **26/26** in ~2.2 s. No deploy, install, send or live mode.
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/economy/rehearsal_map.py | 16 steps × 2 variants → process/store/boundary/stub + what each stub does not prove |
+| scripts/ops/rehearsal_boundary.py | Real PIE + FF loopback: scoped auth, outbox→poller→inbox→kernel, replay, negatives, teardown |
+| scripts/kernel/pie_poller.py, codebase/modules/economy/inbox.py | Ack ignored events too (fixes permanent pending rows / outbox starvation) |
+| codebase/modules/economy/readiness.py | Split `rehearsal_inprocess` / `rehearsal_cross_process` (UNKNOWN when not run) |
+| scripts/dev/state_brief.py | New `rehearsal` section: fidelity, stubs, cross-process status |
+| system_devpt_reports/sim_twn/boundary_map.json, cross_process_result.json | Published machine-readable evidence |
+| FF backend: database/index.js, server.js, pie/events.js | `FLOW_TEST_DB` file test DB; test-only agent bootstrap and test-emit/kill-switch/money-check (404 outside test) |
+| tests/test_h54_rehearsal_boundary.py | 9 tests (one `slow` runs the services) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| H54 | 9 pass; slow cross-process 26/26 checks, 2.2 s |
+| Affected | H43/H46/H48/H51/H52 suites green |
+
+### Open at iteration end
+- Platform provider webhooks / public network delivery remain unproven (by design).
+- FF test-only endpoints must never be exposed in production.
+- D10 (platform vs manual) still open.
+
+## Iteration 77 — 2026-12-10 (H53)
+
+**Goal:** Correct the Capability Index methodology: separate a target-bearing Scale Index from bounded access/quality and guardrails; add honest pace/guardrail uncertainty.
+**Outcome:** PASS — N1–N10 MET. Scale Index covers **3/9 pillars** (IND 2.410 / WLD 1.489); v1 all-pillar reference (7/9, 2.439 / 1.546) retained but not target-bearing. Data/report only; no source, fetch, install, deploy or training.
+
+### Changes
+| Item | Detail |
+|---|---|
+| `capability_spec.py` | Four classes + per-indicator floor/ceiling/direction/ambiguous; noise, pace, next-batch constants |
+| `capability_registry.py` | Class/density/observation fields; `class_rows` covers every indicator incl. helpers |
+| `capability_contrib.py` | Exact pillar/indicator log-contributions |
+| `capability_guardrails.py` | Three emissions variants; inequality observation count + OLS noise flag; explicit effective-breach rule |
+| `capability_pace.py` | Rolling ≥15 y windows, median/range/bootstrap band, years-to-target |
+| `capability_versions.py` | v0/v1/v1.1 registry; v0 WLD retracted; change log |
+| `capability_index.py` | Scale Index only; access floors/quality diagnostics; versions; gaps ranked |
+| `capability_report.py` | Class table, Scale Index, floors, contributions, guardrail variants, pace, versions, D9 pointer |
+| `scripts/sim/earth/h53_capability_v11.py` | Write/check CLI; `h44` compatibility updated; `ci_local` step |
+| `scripts/dev/state_brief.py` | `index` now exposes Scale Index, v1 reference, pace, versions, class count |
+| `tests/test_h53_capability_v11.py` | 11 tests; H44/H49 updated to Scale Index coverage |
+
+### Result
+| Item | Value |
+|---|---|
+| Scale Index | IND **2.410**, WLD **1.489**; coverage **33.3%** (3/9) |
+| v1 reference | IND 2.439, WLD 1.546; coverage 77.8% |
+| Infrastructure | v1 log-share **39.1%**; v1.1 multiplicative share **0** (floor) |
+| Guardrails | mortality PASS; inequality +3.97% within noise (3 obs); emissions per capita +90.09% BREACHED, intensity −20.38% PASS, absolute +152.03% BREACHED; **admissible=false** |
+| Pace | IND 5.16%/yr (4.50–5.55); WLD 2.19% (1.96–2.31); 21 windows |
+| Versions | v0 WLD retracted; v1/v1.1 side by side; change log |
+| D9 | Memo delivered; recommendation **C** as `PRO`; decision still human |
+
+### Open at iteration end
+- D9 (A/B/C) human decision.
+- Space/resilience/materials data gaps (ranked; no source added).
+- Migrate consumers that expected v1 coverage 7/9 to the Scale Index + v1 reference distinction.

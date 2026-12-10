@@ -403,7 +403,10 @@ Maximum tool write operations allowed per minute.
 
 Send only the immutable core system prompt (identity + workspace rules +
 response contract). `false` also includes capability playbooks and AGENTS.md
-(~1,288 tokens); core-only is ~831 tokens.
+(~1,288 tokens); core-only is ~831 tokens. A/B gate (F-06): set environment
+`PIE_PROMPT_AB=core` or `=full` to select the arm at startup; otherwise the
+config value applies. `agent_tools/context_economy.py` measures both arms and
+writes the derived report to `generated_reports/context_economy.json`.
 
 ### system_prompt_devpt_fragments = false
 

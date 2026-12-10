@@ -243,8 +243,10 @@ class KernelDB:
             if stripped:
                 try:
                     self.conn.execute(stripped)
-                except sqlite3.OperationalError:
-                    pass
+                except sqlite3.OperationalError as e:
+                    # SF-06: schema DDL that fails leaves the store stale.
+                    from kernel.utils.fallbacks import bump
+                    bump("db.schema", f"schema DDL failed: {e}")
         for col_sql in [
             "ALTER TABLE semantic_nodes ADD COLUMN topic_id TEXT DEFAULT ''",
             "ALTER TABLE semantic_edges ADD COLUMN topic_id TEXT DEFAULT ''",
@@ -260,8 +262,12 @@ class KernelDB:
         ]:
             try:
                 self.conn.execute(col_sql)
-            except sqlite3.OperationalError:
-                pass
+            except sqlite3.OperationalError as e:
+                # SF-06: a duplicate column is the expected re-run; anything
+                # else means the migration silently left the schema old.
+                if "duplicate column" not in str(e).lower():
+                    from kernel.utils.fallbacks import bump
+                    bump("db.migrate", f"{col_sql.split(' ADD ')[-1]}: {e}")
         self.conn.commit()
 
     def close(self):

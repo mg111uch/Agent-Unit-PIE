@@ -16,7 +16,7 @@ MAX_PER_7D = 1
 APPROVAL_ABOVE_PRICE = 10000.0
 
 _CLASS_PATTERNS = {
-    "unsubscribe": r"unsub|opt.?out|stop (mail|contact)|remove me|do not contact",
+    "unsubscribe": r"unsub|opt.?out|stop (mail|contact|email|emailing)|remove me|do not contact",
     "wrong_person": r"wrong (person|department|team)|not (me|my area)|forwarded to|contact .* instead",
     "not_relevant": r"not (relevant|interested|needed)|no (need|budget|fit)|pass",
     "later": r"later|next (quarter|month|year)|busy now|follow up|revisit|ping me",

@@ -1,0 +1,14 @@
+[Unit]
+# H43: daily revenue-runner window (08:05 local, jittered). Shipped DISABLED.
+# Do not enable until D3 (host, schedule, daily LLM ₹ budget) is answered and a
+# dry run has been reviewed; enabling is a human action recorded in the audit log.
+Description=Daily PIE revenue runner window (disabled by default)
+
+[Timer]
+OnCalendar=*-*-* 08:05:00
+Persistent=true
+RandomizedDelaySec=900
+Unit=pie-revenue-runner.service
+
+[Install]
+WantedBy=timers.target

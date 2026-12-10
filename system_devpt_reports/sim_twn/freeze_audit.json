@@ -1,0 +1,19 @@
+{
+ "schema": "freeze_audit/1",
+ "entries": [
+  {
+   "at": "2026-12-06T08:23:50.180361+00:00",
+   "action": "rebaseline",
+   "approver": "human (H46 approval, 2026-12-06)",
+   "reason": "Re-baseline documented SIM-03 urban calibration delegation (calibration_engine.py) and F-07 relation paths (policy_experiments.py); changes pre-existed 2026-12-03 and are required by flywheel/urban calibration, so reverting would break imports.",
+   "changed": [
+    "codebase/modules/digital_twins/calibration_engine.py",
+    "codebase/modules/digital_twins/policy_experiments.py"
+   ],
+   "added": [
+    "codebase/modules/digital_twins/VAULT_EXPORT_NOTE.md",
+    "codebase/modules/digital_twins/city_relations.py"
+   ]
+  }
+ ]
+}

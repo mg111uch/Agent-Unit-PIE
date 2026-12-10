@@ -1,0 +1,86 @@
+# D9 — Capability target orientation: options memo
+
+| | |
+|---|---|
+| **Status** | PROPOSAL — human decision pending (D9) |
+| **Produced by** | H53 (Capability Index v1.1 methodology correction) |
+| **Evidence** | `data/reports/capability_index.json` (v1.1), `system_devpt_reports/sim_twn/capability_index.md` |
+
+This memo does **not** decide D9. It sets out three options, what each measures,
+what each hides, the data each needs, and the engineering consequence. The
+recommendation is marked `PRO` (proposal), not a ratified decision.
+
+## What v1.1 changed
+
+Only **scale** indicators enter the target-bearing **Scale Index**; bounded
+access/adoption is a non-compensatory floor and rate/quality is a diagnostic.
+That drops Scale Index coverage from v1's 7/9 pillars to **3/9** (economic
+capacity, human productivity, energy & resources). v1's all-pillar composite is
+retained as a reference only. Infrastructure's 39.1% v1 log-contribution came
+from bounded access shares; in v1.1 its multiplicative share is zero by design.
+
+## Options
+
+### A — Scale-composite target with a ≥100-year horizon, guardrails as admissibility
+- **Measures:** one multiplicative capability number over 3 scale pillars; a
+  1000× target at 100 years needs a 7.15%/yr composite pace (IND rolling observed
+  4.50–5.55%/yr; WLD 1.96–2.31%/yr).
+- **Hides:** the six pillars outside the Scale Index (science, technology,
+  industry, infrastructure, resilience, space); composition and access floors;
+  the fact that a 3-pillar aggregate is a narrow proxy.
+- **Data needed:** at least two scale indicators in each pillar intended to carry
+  the target; otherwise the target is not measurable across the stated scope.
+- **Engineering consequence:** prioritise GDP/capital/productivity and energy
+  supply; do not claim the target covers access, resilience, science or industry.
+- **Assessment:** honest only if the target is explicitly labelled "scale
+  subset", not "civilization".
+
+### B — Pillar-specific targets
+- **Measures:** one target per pillar (e.g. scale ratios for economic/human/energy;
+  floors for access; guardrails for emissions/inequality).
+- **Hides:** cross-pillar trade-offs; no single headline number; harder to compare
+  across pillars with different units.
+- **Data needed:** two scale indicators for each targeted pillar; floor
+  definitions for access; denser Gini and emissions series.
+- **Engineering consequence:** portfolio management by pillar; explicit
+  non-compensatory floors prevent one pillar buying another.
+- **Assessment:** most faithful to the evidence, but operationally heavier.
+
+### C — Aspirational orientation + decade milestones
+- **Measures:** a direction of travel and non-compensatory milestones (access
+  floors, guardrail ceilings) every decade; the Scale Index is a dashboard, not
+  the target.
+- **Hides:** no single multiplicative promise; milestone thresholds are
+  conventions, not natural constants.
+- **Data needed:** same as B, plus milestone definitions; no new source required
+  for the first decade.
+- **Engineering consequence:** fund the binding floor and the scale bottleneck
+  each decade; avoid optimizing a 3-pillar composite while access or emissions
+  breach.
+- **Assessment:** lowest risk of misleading precision, given 33.3% Scale Index
+  coverage and two effective emissions breaches.
+
+## Recommendation (`PRO`)
+
+**Option C** — aspirational orientation with decade milestones, reporting the
+Scale Index as one dashboard and keeping access floors and guardrails
+non-compensatory. Rationale: a target-bearing index covering 3/9 pillars cannot
+carry a civilization-wide 1000× claim; v1's apparent breadth came from bounded
+shares; emissions breach on per-capita and absolute variants even though
+intensity improves; inequality is within noise (3 observations). Option C keeps
+the long-horizon ambition while refusing to hide the uncovered pillars.
+
+If a single multiplicative target is politically required, choose **A** only with
+the explicit label "Scale Index target (3 pillars)" and a parallel floor/
+guardrail dashboard; do not present it as a civilization-wide measure.
+
+## Open evidence gaps (ranked)
+
+1. **Space capability** — no held series; high value of information.
+2. **Civilizational resilience** — one health series; high value of information.
+3. **Materials intensity** — no material-flow series; medium value of information.
+
+## Decision requested
+
+D9: choose A, B or C (or amend). Until then, no new indicators are added without
+a class, ceiling/floor and density under the H53 hold rule.

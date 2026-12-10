@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -35,6 +36,17 @@ def _stale_db(path: Path, max_age_hours: float = 26.0) -> dict:
     age_h = (time.time() - path.stat().st_mtime) / 3600.0
     return {"path": str(path), "exists": True,
             "age_hours": round(age_h, 1), "stale": age_h > max_age_hours}
+
+
+def _durability() -> dict:
+    """H40: integrity/backup/drill/off-machine/embedding as first-class alerts."""
+    if os.environ.get("PIE_HEALTH_SKIP_DURABILITY") == "1":
+        return {"skipped": True}
+    try:
+        from kernel.durability import report as durability_report
+        return durability_report()
+    except Exception as e:  # a broken probe is degraded, not healthy
+        return {"error": f"{type(e).__name__}: {e}"}
 
 
 def check(pie: str, ff: str) -> dict:
@@ -64,6 +76,13 @@ def check(pie: str, ff: str) -> dict:
     for key in ("kernel_db", "market_db"):
         if out[key].get("stale"):
             out["alerts"].append(f"{key}_stale")
+
+    dur = _durability()
+    out["durability"] = dur
+    if dur.get("error"):
+        out["alerts"].append("durability_probe_error")
+    for issue in dur.get("issues") or []:
+        out["alerts"].append("durability:" + issue.split(" — ")[0][:80])
     out["ok"] = not out["alerts"]
     return out
 

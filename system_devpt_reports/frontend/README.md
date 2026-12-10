@@ -11,7 +11,7 @@ server-side; the page renders what the runners already wrote.
 |---|---|---|
 | Agent workspace | `codebase/frontend/index.html`, `app.js`, `components/ExtensionBar.js` | Chat + editor console; left extension bar switches built-in views (editor, twin, approvals, paper) and discovered plugins |
 | City twin | `codebase/frontend/sim_twin/` (`twin.html`, `twin.css`, `twin_*.js`) | Calibrated anchors, per-lever gate verdicts, active findings with claim badges |
-| Approval inbox | `codebase/frontend/approvals.html` | Economy approval queue |
+| Approval inbox | `codebase/frontend/approvals.html`, `approvals.js` | Economy approval queue; "Approve low-risk" batches internal items only |
 | Customer portal | `codebase/frontend/portal.html` | Magic-link deliverable portal |
 | Paper league | `codebase/frontend/stock_paper/` (`paper.html/.css/.js`, `paper_data.js`) | Paper-trading sidepanel; calls the main app's `/api/paper/*` routes |
 
@@ -88,8 +88,10 @@ Rules the routes enforce:
 The workspace shell has four built-in views plus three lazy plugin views
 (planner, graph editor, codebase atlas); the twin and paper views remain
 read-only. Economy panels (revenue, budget, jobs) and run-to-run compare are
-roadmap items, not shipped. There is no plugin stop-all hotkey or persisted
-plugin-enable setting yet. `frontend` reports to `system_devpt_reports/frontend/`;
+roadmap items, not shipped. Plugin lifecycle is hardened (F-09): a guarded
+startup reap kills only PIDs launched by a prior server, `POST /api/plugins/stop-all`
+and Alt+Shift+P stop everything, and per-plugin enable flags persist in localStorage.
+`frontend` reports to `system_devpt_reports/frontend/`;
 model findings stay in `popu_sim`, `digital_twins` and `economy` reports.
 
 Related: `system_devpt_reports/digital_twins/README.md`,

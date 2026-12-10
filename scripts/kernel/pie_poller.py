@@ -67,8 +67,9 @@ def tick(since: Optional[str] = None, limit: int = 100) -> Dict[str, Any]:
         result = inbox.pull(http_fetcher, since=since, limit=limit)
     except Exception as e:  # noqa: BLE001 - offline is normal
         return {"ok": False, "error": str(e)}
-    # Ack only events the kernel actually absorbed; dead rows stay queued.
-    ack(result.get("applied_ids", []))
+    # Ack absorbed events and intentionally-ignored unknown types; dead rows
+    # stay queued. Not acking ignored rows starves the outbox forever (H54).
+    ack([*(result.get("applied_ids") or []), *(result.get("ignored_ids") or [])])
     result["ok"] = True
     return result
 

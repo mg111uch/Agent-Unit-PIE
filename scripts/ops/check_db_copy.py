@@ -1,0 +1,59 @@
+"""CI guard (H40 A7): no file-level copy of a live SQLite database.
+
+Raw `shutil.copy`/`os.replace` of a `*.db` file, or deleting `-wal`/`-shm`
+sidecars of a live database, can corrupt SQLite. Use the online backup API
+(`scripts/ops/backup.py`, `sqlite3.Connection.backup`) or a sandbox copy.
+
+    python scripts/ops/check_db_copy.py [--check]
+"""
+from __future__ import annotations
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCAN = ("codebase", "scripts")
+# Restore drills may copy a *snapshot*; tests and sandboxes are allowed.
+ALLOW_FILES = {
+    "scripts/ops/backup.py",
+    "scripts/kernel/smoke_kernel.py",  # seeds via sqlite3.backup into a temp root
+}
+COPY_RE = re.compile(r"(shutil\.copy(file|2)?|os\.replace|os\.rename)\s*\([^)\n]*\.db\b")
+# Touching SQLite sidecars at all is the hazard: deleting/moving them corrupts
+# the database. Allowlisted file above is the only legitimate use (sandbox seed).
+WAL_RE = re.compile(r"[\"']-(wal|shm)[\"']")
+SKIP_RE = re.compile(r"(tempfile|mkdtemp|scratch|/tmp/|tmp /|dest\b)")
+
+
+def findings() -> list[dict]:
+    out = []
+    for base in SCAN:
+        for path in (ROOT / base).rglob("*.py"):
+            rel = path.relative_to(ROOT).as_posix()
+            if rel in ALLOW_FILES:
+                continue
+            for i, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if line.lstrip().startswith("#"):
+                    continue
+                if COPY_RE.search(line) and not SKIP_RE.search(line):
+                    out.append({"file": rel, "line": i, "rule": "live-db-copy", "text": line.strip()[:120]})
+                elif WAL_RE.search(line):
+                    out.append({"file": rel, "line": i, "rule": "wal-sidecar-delete", "text": line.strip()[:120]})
+    return out
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    a = ap.parse_args(argv)
+    bad = findings()
+    for f in bad:
+        print(f"{f['file']}:{f['line']}  [{f['rule']}]  {f['text']}")
+    print(f"{len(bad)} finding(s)")
+    return 1 if (a.check and bad) else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

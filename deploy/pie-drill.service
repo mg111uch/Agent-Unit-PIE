@@ -1,0 +1,20 @@
+[Unit]
+# H51: monthly restore drill over the newest snapshot, then healthcheck.
+# Disabled by default: `systemctl enable --now pie-drill.timer` once D1 is answered.
+# The drill reads snapshot files only; it never copies a live WAL database.
+Description=PIE monthly restore drill
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=pie
+WorkingDirectory=/srv/pie
+EnvironmentFile=/etc/pie/pie.env
+ExecStart=/opt/conda/envs/myenv/bin/python scripts/ops/backup.py --restore-drill
+ExecStartPost=/opt/conda/envs/myenv/bin/python scripts/ops/healthcheck.py --json
+TimeoutStartSec=1800
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

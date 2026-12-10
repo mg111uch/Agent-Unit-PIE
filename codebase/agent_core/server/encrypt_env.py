@@ -120,6 +120,13 @@ def setup_or_unlock_env(
     env_file: str = ENV_FILE, encrypted_file: str = ENCRYPTED_FILE
 ) -> None:
     """Unlock existing .env.enc, or guide a first-time user through setup."""
+    interactive = getattr(sys.stdin, "isatty", lambda: False)()
+    if os.environ.get("PIE_ENV_NO_PROMPT", "").lower() in ("1", "true", "yes") \
+            or not interactive:
+        # H47: automated/scratch starts must not hang on getpass; the plain
+        # .env (if any) is still loaded by the caller's dotenv import.
+        print("[env] non-interactive start: skipping .env.enc unlock")
+        return
     if os.path.exists(encrypted_file):
         password = getpass.getpass("Enter password to unlock API keys: ")
         raw = _decrypt_env(encrypted_file, password)

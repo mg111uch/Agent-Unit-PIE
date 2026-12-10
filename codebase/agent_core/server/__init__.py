@@ -140,6 +140,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# H47: security headers, body cap and per-IP rate limits on the public surface.
+from agent_core.server.hardening import install as _install_public_surface  # noqa: E402
+_install_public_surface(app)
+from agent_core.server.auth import auth_mode as _auth_mode  # noqa: E402
+if _auth_mode() == "dev_bypass":
+    log_output("[Server] WARNING: AGENT_SKIP_AUTH is on — local bypass only; "
+               "never enable it on a deployed host")
+
 from agent_core.server.routes import (
     get_status,
     list_providers,

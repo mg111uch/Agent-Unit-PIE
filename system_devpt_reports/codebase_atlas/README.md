@@ -16,7 +16,7 @@ Generate compact, hierarchical documentation that helps LLM agents understand yo
 
 **The Solution:**
 - **3-Layer Navigation**: code_atlas.md (100 LOC) → children/*.md (300 LOC) → source code
-- **60–70% Context Reduction**: ultra-compact notation (estimate; no benchmark data checked in)
+- **Measured atlas probe**: `get_index_info` = 404 bytes / 122 tokens (tiktoken est) in `generated_reports/context_economy.json`; the 60–70% reduction claim remains an estimate
 - **Impact Analysis**: call-chain/risk data in `graphdata.json`; inline "what breaks if" matrix is partial, not every function
 - **Docstrings Inline**: included when the parser extracts them; coverage varies by file
 - **Multi-Language**: Python, JavaScript/TypeScript, React, HTML
@@ -172,7 +172,7 @@ S:  = Summary / docstring
 
 ## 📊 Performance
 
-> Illustrative estimates — no benchmark data is checked into the repo.
+> One measured probe is checked in (`generated_reports/context_economy.json`); the project-size table below remains illustrative estimates.
 
 | Project Size | Atlas Generation | Context Saved | Agent Speed |
 |--------------|------------------|---------------|-------------|

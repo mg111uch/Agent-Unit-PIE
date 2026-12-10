@@ -19,6 +19,7 @@
 | I. Job module | JOB-01 … JOB-06 |
 | J. Security & operations | OPS-01 … OPS-07 |
 | K. Documentation hygiene | DOC-01 … DOC-07 |
+| K1. F-12 contradiction sweep | F12-01 … F12-14 |
 | L. Strategy & product | STR-01 … STR-07 |
 
 **Next-iteration P0 set:** INT-01, INT-02, FIN-01, FIN-02, REV-01, REV-02, REV-03, REV-06, OPS-01, DBT-01, DOC-01, STR-01.
@@ -128,7 +129,7 @@
 
 ## C. Revenue & go-to-market
 
-**REV-01 · S1 · P0 — No documented paid customer.** *(Instrumented 2026-11-02: funnel exposes every stage with its source. Closes on the first paid pilot.)*
+**REV-01 · S1 · P0 — No documented paid customer.** *(Instrumented 2026-11-02: funnel exposes every stage with its source. Closes on the first paid pilot. 2026-12-05: H43 daily digest renders the same funnel + `time_to_first_revenue` daily; still no paid customer.)*
 *Evidence:* funnel, pain score, templates, outreach, delivery bridge are all built; no doc records a send, reply, pilot or rupee. The stated benchmark is "10 independently acquired paying customers, positive contribution margin, without manual service".
 *Fix:* run a **Revenue Sprint** with fixed targets: 20 qualified prospects/day → 5 personalized offers/day (human-approved) → 1 paid pilot; track `time_to_first_revenue` as *the* metric; no new modules until first rupee.
 *Ask:* "Give the current funnel numbers from `GET /api/metrics/funnel` (stage counts, responses by class, revenue/cost/margin)."
@@ -156,10 +157,11 @@
 *Fix:* confirm the min-N value; label any kernel finding from small N as `HYPOTHESIS`; use sequential/Bayesian stopping; don't tune offers on noise.
 *Ask:* "What is the min-N and does the kernel store sample size with each revenue finding?"
 
-**REV-06 · S2 · P0 — Outreach transport and compliance before the first send.**
+**REV-06 · S2 · P0 — Outreach transport and compliance before the first send.** *(Partly closed 2026-12-05: H42 sink-first transport/compliance gate; `LIVE_MODE: BLOCKED (D2)` until sender domain + counsel sign-off.)*
+  > ✅ **PARTIAL** — `send` was a DB state flip only; H42 adds `OUTREACH_MODE=disabled|sink|live` (default disabled), sink outbox, loopback/capture SMTP adapter, preflight report, atomic caps/warm-up, global suppression + bounce/complaint ingest, provenance/lawful-basis gates, audit-bound idempotent sends, and `backend/outreach_policy.md` + JSON. Live is refused without recorded sign-off **and** a passing preflight; no real address was contacted.
 *Evidence:* "draft → human approve → capped send (1/7d) → classified response; unsubscribe auto-opts out"; sender signature from `.sender_identity`; unknown whether `send` is a real transport.
 *Fix:* **[verify with counsel]** DPDP applicability to named contacts, TRAI/WhatsApp rules; email only to role/public business addresses; warmed dedicated domain with SPF/DKIM/DMARC; physical postal identity + STOP footer; bounce/complaint handling; no purchased lists.
-*Ask:* "Is `send` an actual SMTP/API transport or a state change? Which provider, domain and caps?"
+*Ask:* "Is `send` an actual SMTP/API transport or a state change? Which provider, domain and caps?" **Answered:** state change only. H42 is sink-only; D2 (sender domain/mailbox + counsel) still blocks live.
 
 **REV-07 · S2 · P1 — Customer last mile: acceptance and deliverable.** *(Closed 2026-11-03: magic-link `/portal/{token}` accepts a proposal, issues one idempotent invoice, serves the deliverable from the deliverables roots, and an operator payment confirmation writes one ledger tx.)*
   > ✅ **DONE** — iteration 9: magic-link portal, idempotent invoice, download and operator payment tx.
@@ -193,12 +195,14 @@
 
 ## E. Kernel & cognition
 
-**KRN-01 · S2 · P1 — Activation debt.** Registry at creation: 66 entries, 16/8/42 [INFERRED ACTIVE/PARTIAL/DORMANT]. *Fix:* report the DORMANT count each iteration; mark DEPRECATED any capability with no planned consumer; delete or archive it — dead code misleads agents. *Ask:* "Current registry counts by status?"
+**KRN-01 · S2 · P1 — Activation debt.** *(Closed 2026-11-28: exact counts + deprecation rule in `topic_ops.py doctor`; 9 stubs archived.)* Registry at creation: 66 entries, 16/8/42 [INFERRED ACTIVE/PARTIAL/DORMANT]. *Fix:* report the DORMANT count each iteration; mark DEPRECATED any capability with no planned consumer; delete or archive it — dead code misleads agents. *Ask:* "Current registry counts by status?"
+  > ✅ **DONE** — iteration 34: `kernel/capability_registry.py:report()` gives exact counts (67 entries: 17 ACTIVE / 20 PARTIAL / 21 DORMANT / 9 DEPRECATED) and a deterministic rule (DORMANT + no consumer + no planned-consumer note → DEPRECATED); wired into `topic_ops.py doctor` (text + JSON) so the count is reported every iteration. Nine empty stubs archived DEPRECATED, 4 stale statuses corrected; the remaining 21 no-consumer entries stay visible as review candidates.
 
 **KRN-02 · S2 · P1 — Relation/hierarchy retrievers dormant** *(Closed 2026-11-02: `relation_retriever.py` over typed city-graph edges + `retrieval_engine.retrieve_relations`.)* while the master principle and the city graph need them. *Fix:* activate via the city graph first (factory `requires` electricity, road `serves` cluster, worker `employed_by` firm, ward `contains` neighborhood, policy `affects` industry), then extend the cascade unit → relation.
   > ✅ **DONE** — iteration 7: relation_retriever.py over typed city relations + retrieval_engine.retrieve_relations().
 
-**KRN-03 · S2 · P2 — Contradiction-gate error rates are unmeasured.** Symbolic Jaccard+negation gate misses paraphrases. *Fix:* measure false-negative rate with the adversarial eval; optional embedding *candidate retrieval* in a sidecar (never the decider).
+**KRN-03 · S2 · P2 — Contradiction-gate error rates are unmeasured.** *(Closed 2026-11-28: labeled FN/FP eval in `eval_harness`; sidecar embeddings never decide.)* Symbolic Jaccard+negation gate misses paraphrases. *Fix:* measure false-negative rate with the adversarial eval; optional embedding *candidate retrieval* in a sidecar (never the decider).
+  > ✅ **DONE** — iteration 34: `kernel/hypothesis/contradiction_eval.py` (10 labeled pairs) measures FN/FP rates; `development/eval_harness.py:_contradiction_eval_check` reports them in every suite run. Embeddings only produce a sidecar cosine — never a verdict. On this host (MiniLM cache absent) FN = 4/7 (0.571), FP = 0/3; paraphrase misses are now quantified, not guessed.
 
 **KRN-04 · S2 · P1 — `kernel.db` write concurrency.** *(Closed 2026-11-02: `busy_timeout` on RO/RW connections; `doctor` prints journal mode, timeout and a write probe.)* Server, CLI scripts, hot-reload and loops share one SQLite file. *Fix:* WAL + busy timeout + one writer queue; surface "database is locked" in `doctor`.
   > ✅ **DONE** — iteration 7: busy_timeout on RO/RW connections + doctor lock probe.
@@ -237,6 +241,8 @@
 *Fix:* the Delhi levers need a real channel (check whether profit share reaches Delhi workers) before they can be claimed; Kanpur transport needs seed-level spread reported.
 
 **SIM-04 · S2 · P2 — Capability vector not built.** Contrast lab returns a *null* Pareto verdict (expected with placeholder data — don't over-read). *Fix:* define the City Productive Capability Vector (economic_output, productivity, real_income, employment, industrial_capacity, entrepreneurship, infrastructure_utilization, human_capital, health, education, mobility, housing, water, energy, environment, inequality, fiscal_sustainability, resilience, innovation) and mark which dims are *fed* vs *placeholder*.
+
+**CCI-01 · S2 · P2 — Capability index covers only 3 of 9 pillars.** *(Instrumented 2026-12-05 (H44): `ext/earth/capability_*.py`, `scripts/sim/earth/h44_capability_index.py`, `data/reports/capability_index.{json,md}`; IND 2.446 / WLD 1.692, coverage 33.3%. Scientific, technological, industrial and space pillars are `UNAVAILABLE`; Gini and CO₂ guardrails are `UNAVAILABLE`, so admissibility is `PARTIAL`.)* The measurement framework, registry validation, coverage gate, equal-weight sensitivity and reality check are in place; the missing **inputs**, not missing code, cap it. *Fix:* ingest R&D share/researchers/articles, patents/high-tech exports/internet, manufacturing value added, launches/payload mass, Gini and CO₂ per capita; refresh infrastructure (electricity ends 2012). *Ask:* approve the Batch-2 source list (D4 weights confirmed 2026-12-06).
 
 **SIM-05 · S3 · P2 — Playable game server may have drifted** from the generic UnitAgent core (the game README still describes farmers/healers/toolmakers/traders and fixed endpoints). *Ask:* "Does `/game` run on the current core? Which behaviors does the UI still assume?"
 
@@ -309,18 +315,22 @@
 
 ## J. Security & operations
 
-**OPS-01 · S1 · P0 — No production/monitoring/backup story.** *(Partly closed 2026-11-02: systemd unit, `healthcheck.py`, `backup.py` + restore drill. Off-machine encrypted copy still unset.)* Everything is local conda + localhost + SQLite. *Fix:* runbook — process supervisor, health endpoint, alerting on failed jobs, nightly encrypted backups of `kernel.db`, `market.db`, FireFlow DB and secrets, restore drill, off-machine copy.
+**OPS-01 · S1 · P0 — No production/monitoring/backup story.** *(Closed for durability 2026-12-04 (H40). Earlier partial 2026-11-02: systemd unit, `healthcheck.py`, `backup.py` + restore drill.)* Every SQLite store now gets an online-API snapshot with sha256 + table sentinels + retention (`scripts/ops/backup.py`), a scratch restore drill that records duration, per-store `quick_check` and backup/drill age surfaced in `doctor` + `healthcheck` (`kernel/durability.py`), a DB-copy CI guard (`scripts/ops/check_db_copy.py`) and a nightly disabled-by-default systemd timer (`deploy/pie-backup.*`). Post-mortem `docs/durability_postmortem.md`; fallback register `system_devpt_reports/silent_fallbacks.md`. **Off-machine copy still UNSATISFIED — D1 deferred 2026-12-04** (operator waived it on the premise of git copies; verified false: public remote, stale blobs, largest stores untracked → `DUR-02`). *Fix remaining:* answer D1 (second location + key custody) and close `DUR-02`.
+
+**DUR-01 · S2 · P1 — Live-database copies as a backup mechanism.** *(Closed 2026-12-04, H40.)* `smoke_kernel.py` copied the live WAL `kernel.db` to tmp, deleted the live `-wal`/`-shm` and copied the stale file back — the documented SQLite corruption vector, and the only candidate with code evidence for the 2026-11-28 rebuild. Fix: sandbox data root seeded via `sqlite3.backup`, `check_db_copy.py` CI guard, `topic_store`/`debate_user` honour `PIE_DATA_ROOT`. Evidence: `docs/durability_postmortem.md`, `tests/test_h40_durability.py`.
+
+**DUR-02 · S1 · P1 — Database blobs committed to a PUBLIC git remote.** *(H45 containment + index-only untracking 2026-12-06; remote public by decision.)* Remote `github.com/mg111uch/Agent-Unit-PIE` is **public and retained for now** by human decision (HA1, 2026-12-06). Historical exposure: 9 tracked DBs, largest `data/kernel.db` 5.29 MB working / 3.32 MB at HEAD (stale); `chroma.sqlite3` 2.67 MB; `agent_sessions.db` 1.11 MB; plus `economy`, `planner`, `test_viewer`, `agent_audit`, ADK and code-graph stores. Contents: 20 prospects + 1 inbox row, 9 non-example emails (agent sessions 8 / planner 1), 4 synthetic test emails; **0 live credentials** in tree, full history (823,928 diff lines) or DB blobs. *H45 shipped:* commit/CI guard for DB/WAL/SHM/archive/key/credential files + secret patterns (`--tracked` baseline, 12 tests), `.gitignore` rules, CI step, strong-JWT-default removal, **index-only untracking commit `504b6e6` (HEAD tracks 0 DBs; files remain on disk)**, `docs/git_is_not_backup.md`, options memo and 3 D1 options. *Remaining:* D1 choice; history option (a/b/c); human credential rotations; host mirror audit. **Not** an H40 code change.
 
 **OPS-02 · S2 · P1 — No CI described.** *(Closed 2026-11-02: `.github/workflows/ci.yml` runs secret scan, path check, fast tier and kernel smoke.)* Suites exist (backend jest, kernel smoke 9/9, popula smoke, eval harness, drift tests). *Fix:* run all on every commit; block merges on drift/contract failures; disable hot-reload in prod.
   > ✅ **DONE** — iteration 6: .github/workflows/ci.yml — secret scan, path check, fast tier, kernel smoke.
 
-**OPS-03 · S2 · P1 — Secrets handling.** *(Closed 2026-11-02: `scripts/secret_scan.py` + `.env.example`; rotation documented there.)* `.pie_operator`, `.sender_identity`, API keys, JWT secret. *Fix:* env separation dev/prod, secret scanning, rotation policy, no secrets in repo history.
+**OPS-03 · S2 · P1 — Secrets handling.** *(2026-11-02: `scripts/secret_scan.py` + `.env.example`; **H41 2026-12-04: JWT secret handling hardened**.)* `backend/lib/secrets.js` makes production refuse a missing/default/short (`<32`) `JWT_SECRET`, generates an ephemeral dev key with a warning, and supports `JWT_SECRET_PREVIOUS` rotation with a `kid` header. Agent keys no longer carry a default-secret fallback. Rotation runbook: FireFlow `README.md`. *Remaining:* rotate provider/operator keys and run `secret_scan` over the FireFlow history when a Node host exists.
   > ✅ **DONE** — iteration 6: secret_scan.py + .env.example + documented 90-day rotation.
 
 **OPS-04 · S2 · P1 — Tamper-evident audit log.** Approvals, authorizations, `--force` overrides and kill-switch use must be append-only and hash-chained, with approver identity.
   > ✅ **DONE** — iteration 4: SHA-256 hash-chained audit of approvals, overrides and kill-switch flips.
 
-**OPS-05 · S2 · P1 — Framework currency.** *(Open: no Node runtime here, so the upgrade cannot be executed or audited.)* README pins Next.js 15.3.3; later security advisories exist for 15.x (including a React Server Components RCE-class issue in late 2025). **[verify]** upgrade to the latest patched release and run `npm audit`; add rate limiting/CORS/input validation review since the app began as a social product.
+**OPS-05 · S2 · P1 — Framework currency.** *(Open; H41 2026-12-04 recorded router type + accepted risk.)* README pins Next.js **15.3.3 App Router** → inside CVE-2025-66478 (patched 15.3.6). This host has no Node/npm, so `npm audit` and the upgrade cannot run. Mitigations shipped instead: per-IP/user rate limits, CORS allowlist already present, role-based auth, redacted structured logs. Accepted risk with owner/date in FireFlow `backend/SECURITY_CHECKLIST.md`. **[verify]** install Node, upgrade to ≥15.3.6, run `npm audit`, move the risk row to *closed*, rotate JWT/provider secrets afterwards.
 
 **OPS-06 · S3 · P2 — Absolute personal paths** *(Runtime code closed 2026-11-02: `codebase/paths.py`; legacy `agent_tools` and old docs still cite paths.)* in runbooks. *Fix:* `$PIE_ROOT`, `$FIREFLOW_ROOT`.
   > ✅ **DONE** — iterations 2/6: PIE_ROOT/PIE_DATA_ROOT/FIREFLOW_ROOT in paths.py; kernel data root env-driven.
@@ -332,15 +342,40 @@
 
 ## K. Documentation hygiene
 
-**DOC-01 · S3 · P0 —** FireFlow README: `npm run app` says backend **3001**; elsewhere API at **:5000**; economy runbook uses **:5000**. Pick one.
+**DOC-01 · S3 · P0 —** FireFlow README: `npm run app` says backend **3001**; elsewhere API at **:5000**; economy runbook uses **:5000**. Pick one. *(Closed 2026-12-04, H41: backend is **:5000** everywhere; test runner corrected to **jest**; H41 `README.md`/`roadmap.md` are the single source.)*
   > ✅ **DONE** — iteration 2: backend port unified on 5000.
 **DOC-02 · S3 · P1 —** Phase/stage labels violate the project's own rule: FireFlow README "Stage A–E" blocks; popula README "Phase0/Phase3/PhaseA/PhaseB/PhaseC/Adds"; twins README "Phase-3 bypass removed"; old master README "Phase 3". Rename by capability (done in this doc set).
+  > ✅ **DONE** — iteration 38: remaining feature-row labels renamed by capability in `stock_analyser/README.md` (Phase0/1/2, Adds, R2), `fireflow_app/README.md` ("Stage F — Moon" → "Moon + cislunar"), `virtual_silicon/README.md`; popula/twins/master were already clean.
 **DOC-03 · S2 · P1 —** Stale rows: kernel README "FireFlow vendoring deferred" vs shipped drift suite; usage.md date (KRN-05).
+  > ✅ **DONE** — iteration 38: kernel README unit-schema row states the shipped vendoring + drift suite; `kernel/usage.md` restamped 2026-11-28 (doctor OK, smoke 14/15); `kernel/status.md` stamp refreshed.
 **DOC-04 · S2 · P1 —** Referenced-but-unsupplied docs (see master §13) — a direction session cannot see them.
 **DOC-05 · S3 · P1 —** Line-number citations (`file.py:255`) rot immediately; use file + symbol.
 **DOC-06 · S3 · P2 —** `SimDvptPhases.md` is the original game README + an old plan; split into `game UI` notes and roadmap items (done in `populaDyn_simu/README.md` and `02_roadmap_master.md`).
 **DOC-07 · S3 · P1 —** No append-only iteration log across docs (only PhasePlan's gate log). Adopt `04_iteration_log.md`.
-  > ✅ **DONE** — 04_iteration_log.md adopted as the append-only iteration log.
+  > ✅ **DONE** — `04_iteration_log.md` adopted as the iteration log; since iteration 39 it is a **generated view** of the active kernel `project_history` log (do not hand-edit).
+
+---
+
+## K1. F-12 contradiction sweep — authoritative resolutions (2026-12-02)
+
+> Docs-only sweep; code remains the ultimate source of truth. Where the register already closed an item, the entry confirms it; where docs disagree, the statement below is authoritative. Frozen READMEs (`debate_argu`, `codebase_atlas`, `kernel`) were not edited.
+
+| ID | Conflict | Authoritative statement | Verify question (coding agent) |
+|---|---|---|---|
+| F12-01 | Debate README once said hand-edit `graph.json`; kernel manual says derived | `graph.json` is a derived view; add topics with `topic_ops.py add-node/batch` (DBT-01 ✅) | none — docs-only |
+| F12-02 | `belief_state.json` / topic paths: old debate README vs kernel manual | live paths are `data/mindmaps/local_user/*` + `data/topics/*`, asserted by `storage.live_paths()` and `test_debate_contract.py` (DBT-02 ✅) | "Print `live_paths()` and the topic-store paths" |
+| F12-03 | `debate_argu/status.md` still says `./chroma_db`; DBT-05 says absolute | absolute path from `CHROMA_DB_PATH`, default `data/chroma_db` (DBT-05 ✅); the status line is stale | "Print the resolved persist directory" |
+| F12-04 | `doc_parity.md` §11 calls the `refutes→contradicts` test missing; DBT-03 says pinned | `relation_vocab.normalize_relation` performs the alias and is pinned by a test (DBT-03 ✅); §11 corrected | "Name the aliasing regression test" |
+| F12-05 | FireFlow backend port 3001 vs 5000 | 5000 (DOC-01 ✅, `fireflow_app/README.md` §Ops) | none — docs-only |
+| F12-06 | 66 entries / 16-8-42 vs 67 / 17-20-21-9 | current registry = **67** (17 ACTIVE / 20 PARTIAL / 21 DORMANT / 9 DEPRECATED) per `kernel/README.md` §3.4 and KRN-01; 66/16/8/42 is creation-time. Master §6 corrected | "Print `capability_registry.report()`" |
+| F12-07 | Master §5.2 says relation and hierarchy retrievers are dormant | relation retriever is **ACTIVE** (KRN-02 ✅); hierarchy remains dormant. Master §5.2 corrected | none — docs-only |
+| F12-08 | Master §6 says debate still has path/vocab issues | DBT-01/02/03/05 are closed; no live path/vocab defect is documented. Master §6 corrected | none — docs-only |
+| F12-09 | Master §6 "hole closed at 51/0" vs `stock_analyser/closure_memo.md` | long-book OHLCV/delivery/OI search is **CLOSED** (<5% success probability, explicit reopen conditions in the memo); "51/0" withdrawn as unverified. Master §6 corrected | none — docs-only |
+| F12-10 | Master §3 lists `eco_sim`; kernel docs mention `sim_eco_sim`; master §6 / SIM-03 say no code | `eco_sim` is a withdrawn planning name with **no code and no registered simulator**; references are historical/vision. Master §3 marked accordingly | "Confirm no `simulators/eco_sim` package exists" |
+| F12-11 | Which LLM/provider runs `/auto` | UNKNOWN from docs; per-task token/₹ budget + cost rows shipped (OPS-07 ✅). `[VERIFY OPS-07]` remains open | "Print the configured model/provider and one `/auto` cost row" |
+| F12-12 | FireFlow DB path/schema | UNKNOWN from docs; do not invent it | "Print the FireFlow DB path and schema" |
+| F12-13 | `question_ops._pending` circular dependency | open **integration-test blocker only**, not a doc-parity gap (`doc_parity.md` §11) | "Does the integration test still fail on `_pending`?" |
+| F12-14 | `ARCHITECTURE.md` cited ten deleted diagrams | diagrams were intentionally deleted; the combined graph in `ARCHITECTURE.md` is canonical and maintained in place (F-01 closed) | none — docs-only |
 
 ---
 
@@ -352,6 +387,15 @@
 **STR-03 · S2 · P1 — One ICP, three SKUs.** Pick a single customer profile (e.g., engineering/export MSMEs in a reachable cluster near Kanpur for relationship leverage) and three outcome SKUs: *100 verified suppliers*, *competitor/price intelligence*, *catalogue/data cleaning*. Price by experiment (₹2–10k pilots).
 **STR-04 · S3 · P2 — Add competitor evidence** (existing supplier directories, data-annotation vendors, freelance platforms) to the opportunity evidence types; differentiation = fixed price + verified + fast.
 **STR-05 · S2 · P1 — Approval inbox + risk-tiered approvals + one autonomy charter** (master §10). Founder bandwidth is the real throughput limit.
-  > ✅ **DONE** — iterations 5/9: 3-tier approval rules + SQLite queue + /approvals UI.
+  > ✅ **DONE** — iterations 5/9: 3-tier approval rules + SQLite queue + /approvals UI. F-03 (2026-12-03) unified `validation_gate` L0–L6 with the economic tiers via `approvals.DEV_LADDER` and added low-risk batch sign-off; money/outreach/kernel stay manual.
 **STR-06 · S2 · P2 — Marketplace unlock criteria:** ≥ 3 recurring workflows, ≥ 20 workers earning monthly, ≥ 10 customers; data/compute remain demand-first internal capabilities until then.
 **STR-07 · S3 · P2 — Vision-engine guardrails.** Behavioral maps are sensitive personal data; astrology/soft-science layers must stay *labeled hypotheses* and out of customer-facing claims; corruption/public-flow analysis must output *anomalies with evidence*, never accusations naming individuals.
+
+## H46 baseline restoration — 2026-12-06
+
+- **Drill A4 complete:** `scripts/ops/backup.py:restore_drill()` now runs kernel `doctor` against the restored scratch copy and a FireFlow ledger audit when `FIREFLOW_DIR` points at a checkout; without one the audit is `skipped` with the reason, never a green claim.
+- **Freeze drift resolved:** the two documented `digital_twins` files (`calibration_engine.py` urban delegation, `policy_experiments.py` F-07 relations) were re-baselined with human approval. Audit: `system_devpt_reports/sim_twn/freeze_audit.json`; `freeze_manifest.py --check` is green and now refuses to rewrite without `--approver`.
+- **Silent fallbacks loud:** SF-06/07/08/09 now count via `codebase/kernel/utils/fallbacks.py:bump()` and surface in `doctor`, `durability.report()["issues"]` and the state brief; SF-12/14/15 are accepted with reasons in `silent_fallbacks.md`.
+- **Measured state brief:** `scripts/dev/state_brief.py` → `generated_reports/state_brief.{json,md}`, plus `decisions.json` as the D1–D10 source of truth and `ci_local_run.json` as the local CI record.
+- **Pre-existing red (documented, not hidden):** OPS-06 path check flags personal absolute paths in `codebase/modules/stock_analyser/paper/cli.py` and `codebase/development/test_module_registry.py`. Not H46 work; left untouched.
+

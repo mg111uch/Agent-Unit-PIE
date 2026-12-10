@@ -1,0 +1,2356 @@
+{
+  "nodes": [
+    {
+      "name": "cap:core.package_init",
+      "side": "neutral",
+      "premise": "core.package_init: DORMANT; owner=kernel; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel",
+      "side": "neutral",
+      "premise": "Provider module for kernel",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.compression_engine",
+      "side": "neutral",
+      "premise": "core.compression_engine: ACTIVE; owner=kernel; consumers=research_loop",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "consumer:research_loop",
+      "side": "neutral",
+      "premise": "Consumer of capability inventory: research_loop",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.context_builder",
+      "side": "neutral",
+      "premise": "core.context_builder: DORMANT; owner=kernel; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.git_version",
+      "side": "neutral",
+      "premise": "core.git_version: ACTIVE; owner=kernel; consumers=research_loop,stock_analyser,digital_twins",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "consumer:stock_analyser",
+      "side": "neutral",
+      "premise": "Consumer of capability inventory: stock_analyser",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "consumer:digital_twins",
+      "side": "neutral",
+      "premise": "Consumer of capability inventory: digital_twins",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.observation_pipeline",
+      "side": "neutral",
+      "premise": "core.observation_pipeline: PARTIALLY_ACTIVE; owner=kernel; consumers=kernel_bus",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "consumer:kernel_bus",
+      "side": "neutral",
+      "premise": "Consumer of capability inventory: kernel_bus",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.ontology_registry",
+      "side": "neutral",
+      "premise": "core.ontology_registry: PARTIALLY_ACTIVE; owner=kernel; consumers=agent_loop",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "consumer:agent_loop",
+      "side": "neutral",
+      "premise": "Consumer of capability inventory: agent_loop",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.simulation_version",
+      "side": "neutral",
+      "premise": "core.simulation_version: ACTIVE; owner=kernel; consumers=research_loop,simulators",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "consumer:simulators",
+      "side": "neutral",
+      "premise": "Consumer of capability inventory: simulators",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.simulator_registry",
+      "side": "neutral",
+      "premise": "core.simulator_registry: ACTIVE; owner=kernel; consumers=research_loop,simulators",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.unit_registry",
+      "side": "neutral",
+      "premise": "core.unit_registry: PARTIALLY_ACTIVE; owner=kernel; consumers=digital_twins",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.validity",
+      "side": "neutral",
+      "premise": "core.validity: PARTIALLY_ACTIVE; owner=kernel; consumers=digital_twins,simulators",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:config.kernel_config",
+      "side": "neutral",
+      "premise": "config.kernel_config: DORMANT; owner=kernel.config; consumers=none",
+      "evidence": [
+        "cap_agent_core_11",
+        "cap_agent_core_3"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.config",
+      "side": "neutral",
+      "premise": "Provider module for kernel.config",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_agent_core_11",
+      "side": "neutral",
+      "premise": "Capability-aware prompt fragments assembled by pack config",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_agent_core_3",
+      "side": "neutral",
+      "premise": "Config-driven local model on/off via `local_model.enabled` in config.json",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:config.ontology_config",
+      "side": "neutral",
+      "premise": "config.ontology_config: DEPRECATED; owner=kernel.config; consumers=none",
+      "evidence": [
+        "cap_agent_core_11",
+        "cap_agent_core_3"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:events.event_engine",
+      "side": "neutral",
+      "premise": "events.event_engine: ACTIVE; owner=kernel.events; consumers=agent_loop,ops_tooling,digital_twins",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.events",
+      "side": "neutral",
+      "premise": "Provider module for kernel.events",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "consumer:ops_tooling",
+      "side": "neutral",
+      "premise": "Consumer of capability inventory: ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.kernel_bus",
+      "side": "neutral",
+      "premise": "core.kernel_bus: PARTIALLY_ACTIVE; owner=kernel; consumers=economy,digital_twins",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "consumer:economy",
+      "side": "neutral",
+      "premise": "Consumer of capability inventory: economy",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:events.event_extractor",
+      "side": "neutral",
+      "premise": "events.event_extractor: PARTIALLY_ACTIVE; owner=kernel.events; consumers=economy",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:events.timeline_engine",
+      "side": "neutral",
+      "premise": "events.timeline_engine: PARTIALLY_ACTIVE; owner=kernel.events; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:extractors.signal_extractor",
+      "side": "neutral",
+      "premise": "extractors.signal_extractor: PARTIALLY_ACTIVE; owner=kernel.extractors; consumers=argu_god",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.extractors",
+      "side": "neutral",
+      "premise": "Provider module for kernel.extractors",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "consumer:argu_god",
+      "side": "neutral",
+      "premise": "Consumer of capability inventory: argu_god",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:extractors.pattern_extractor",
+      "side": "neutral",
+      "premise": "extractors.pattern_extractor: DEPRECATED; owner=kernel.extractors; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:extractors.hypothesis_extractor",
+      "side": "neutral",
+      "premise": "extractors.hypothesis_extractor: DEPRECATED; owner=kernel.extractors; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:hypothesis.hypothesis_engine",
+      "side": "neutral",
+      "premise": "hypothesis.hypothesis_engine: ACTIVE; owner=kernel.hypothesis; consumers=research_loop,agent_loop,ops_tooling",
+      "evidence": [
+        "cap_kernel_5",
+        "cap_kernel_8"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.hypothesis",
+      "side": "neutral",
+      "premise": "Provider module for kernel.hypothesis",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_kernel_5",
+      "side": "neutral",
+      "premise": "Hypothesis engine for capability/gap tracking with validation",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_kernel_8",
+      "side": "neutral",
+      "premise": "Config constants used by hypothesis engine for TTL/confidence defaults",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:hypothesis.contradiction_gate",
+      "side": "neutral",
+      "premise": "hypothesis.contradiction_gate: ACTIVE; owner=kernel.hypothesis; consumers=research_loop,argu_god,simulators",
+      "evidence": [
+        "cap_kernel_5",
+        "cap_kernel_8"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:hypothesis.confidence_engine",
+      "side": "neutral",
+      "premise": "hypothesis.confidence_engine: DORMANT; owner=kernel.hypothesis; consumers=none",
+      "evidence": [
+        "cap_kernel_5",
+        "cap_kernel_8"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:hypothesis.validation_engine",
+      "side": "neutral",
+      "premise": "hypothesis.validation_engine: DEPRECATED; owner=kernel.hypothesis; consumers=none",
+      "evidence": [
+        "cap_kernel_5",
+        "cap_kernel_8"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:memory.episodic_memory",
+      "side": "neutral",
+      "premise": "memory.episodic_memory: ACTIVE; owner=kernel.memory; consumers=research_loop,simulators",
+      "evidence": [
+        "cap_debate_argu_3",
+        "cap_kernel_3"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.memory",
+      "side": "neutral",
+      "premise": "Provider module for kernel.memory",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_debate_argu_3",
+      "side": "neutral",
+      "premise": "Semantic memory populated from topic graph.json for cross-session knowledge",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_kernel_3",
+      "side": "neutral",
+      "premise": "Belief signal handlers for pattern detection and working memory",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:memory.memory_engine",
+      "side": "neutral",
+      "premise": "memory.memory_engine: ACTIVE; owner=kernel.memory; consumers=research_loop,argu_god,ops_tooling,digital_twins",
+      "evidence": [
+        "cap_debate_argu_3",
+        "cap_kernel_3"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:memory.semantic_memory",
+      "side": "neutral",
+      "premise": "memory.semantic_memory: ACTIVE; owner=kernel.memory; consumers=research_loop,argu_god,ops_tooling",
+      "evidence": [
+        "cap_debate_argu_3",
+        "cap_kernel_3"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:memory.working_memory",
+      "side": "neutral",
+      "premise": "memory.working_memory: ACTIVE; owner=kernel.memory; consumers=agent_loop,research_loop",
+      "evidence": [
+        "cap_debate_argu_3",
+        "cap_kernel_3"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:memory.pattern_memory",
+      "side": "neutral",
+      "premise": "memory.pattern_memory: DEPRECATED; owner=kernel.memory; consumers=none",
+      "evidence": [
+        "cap_debate_argu_3",
+        "cap_kernel_3"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ontology.event_types",
+      "side": "neutral",
+      "premise": "ontology.event_types: DORMANT; owner=kernel.ontology; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.ontology",
+      "side": "neutral",
+      "premise": "Provider module for kernel.ontology",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ontology.unit_types",
+      "side": "neutral",
+      "premise": "ontology.unit_types: DORMANT; owner=kernel.ontology; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ontology.behavior_types",
+      "side": "neutral",
+      "premise": "ontology.behavior_types: DORMANT; owner=kernel.ontology; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ontology.pattern_types",
+      "side": "neutral",
+      "premise": "ontology.pattern_types: DORMANT; owner=kernel.ontology; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ontology.relation_types",
+      "side": "neutral",
+      "premise": "ontology.relation_types: DORMANT; owner=kernel.ontology; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ontology.signal_types",
+      "side": "neutral",
+      "premise": "ontology.signal_types: DORMANT; owner=kernel.ontology; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ontology.resource_types",
+      "side": "neutral",
+      "premise": "ontology.resource_types: DORMANT; owner=kernel.ontology; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ontology.hypothesis_types",
+      "side": "neutral",
+      "premise": "ontology.hypothesis_types: DEPRECATED; owner=kernel.ontology; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:patterns.pattern_engine",
+      "side": "neutral",
+      "premise": "patterns.pattern_engine: PARTIALLY_ACTIVE; owner=kernel.patterns; consumers=ops_tooling,digital_twins",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.patterns",
+      "side": "neutral",
+      "premise": "Provider module for kernel.patterns",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:patterns.anomaly_detector",
+      "side": "neutral",
+      "premise": "patterns.anomaly_detector: DORMANT; owner=kernel.patterns; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:patterns.trend_detector",
+      "side": "neutral",
+      "premise": "patterns.trend_detector: PARTIALLY_ACTIVE; owner=kernel.patterns; consumers=digital_twins",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:patterns.contradiction_detector",
+      "side": "neutral",
+      "premise": "patterns.contradiction_detector: PARTIALLY_ACTIVE; owner=kernel.patterns; consumers=argu_god",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:patterns.causal_engine",
+      "side": "neutral",
+      "premise": "patterns.causal_engine: DEPRECATED; owner=kernel.patterns; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:persistence.db",
+      "side": "neutral",
+      "premise": "persistence.db: ACTIVE; owner=kernel.persistence; consumers=research_loop,agent_loop,argu_god,stock_analyser,simulators,ops_tooling",
+      "evidence": [
+        "cap_codebase_atlas_6",
+        "cap_kernel_6"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.persistence",
+      "side": "neutral",
+      "premise": "Provider module for kernel.persistence",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_codebase_atlas_6",
+      "side": "neutral",
+      "premise": "Position save/load with per-cluster layout persistence",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_kernel_6",
+      "side": "neutral",
+      "premise": "SQLite persistence as sole backend",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:persistence.package_init",
+      "side": "neutral",
+      "premise": "persistence.package_init: DEPRECATED; owner=kernel.persistence; consumers=none",
+      "evidence": [
+        "cap_codebase_atlas_6",
+        "cap_kernel_6"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:retrieval.retrieval_engine",
+      "side": "neutral",
+      "premise": "retrieval.retrieval_engine: ACTIVE; owner=kernel.retrieval; consumers=research_loop,agent_loop",
+      "evidence": [
+        "cap_kernel_7"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.retrieval",
+      "side": "neutral",
+      "premise": "Provider module for kernel.retrieval",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_kernel_7",
+      "side": "neutral",
+      "premise": "Cross-session retrieval via ChromaDB embedding",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:retrieval.semantic_retriever",
+      "side": "neutral",
+      "premise": "retrieval.semantic_retriever: ACTIVE; owner=kernel.retrieval; consumers=argu_god",
+      "evidence": [
+        "cap_kernel_7"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:retrieval.unit_retriever",
+      "side": "neutral",
+      "premise": "retrieval.unit_retriever: PARTIALLY_ACTIVE; owner=kernel.retrieval; consumers=digital_twins",
+      "evidence": [
+        "cap_kernel_7"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:retrieval.pattern_retriever",
+      "side": "neutral",
+      "premise": "retrieval.pattern_retriever: PARTIALLY_ACTIVE; owner=kernel.retrieval; consumers=digital_twins",
+      "evidence": [
+        "cap_kernel_7"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:retrieval.hierarchy_retriever",
+      "side": "neutral",
+      "premise": "retrieval.hierarchy_retriever: DORMANT; owner=kernel.retrieval; consumers=none",
+      "evidence": [
+        "cap_kernel_7"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:retrieval.relation_retriever",
+      "side": "neutral",
+      "premise": "retrieval.relation_retriever: ACTIVE; owner=kernel.retrieval; consumers=research_loop,agent_loop",
+      "evidence": [
+        "cap_kernel_7"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:retrieval.timeline_retriever",
+      "side": "neutral",
+      "premise": "retrieval.timeline_retriever: PARTIALLY_ACTIVE; owner=kernel.retrieval; consumers=digital_twins",
+      "evidence": [
+        "cap_kernel_7"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:schemas.event_schema",
+      "side": "neutral",
+      "premise": "schemas.event_schema: PARTIALLY_ACTIVE; owner=kernel.schemas; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.schemas",
+      "side": "neutral",
+      "premise": "Provider module for kernel.schemas",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:schemas.unit_schema",
+      "side": "neutral",
+      "premise": "schemas.unit_schema: PARTIALLY_ACTIVE; owner=kernel.schemas; consumers=digital_twins,ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:schemas.signal_schema",
+      "side": "neutral",
+      "premise": "schemas.signal_schema: DORMANT; owner=kernel.schemas; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:schemas.pattern_schema",
+      "side": "neutral",
+      "premise": "schemas.pattern_schema: DORMANT; owner=kernel.schemas; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:schemas.relation_schema",
+      "side": "neutral",
+      "premise": "schemas.relation_schema: DORMANT; owner=kernel.schemas; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:schemas.hypothesis_schema",
+      "side": "neutral",
+      "premise": "schemas.hypothesis_schema: DORMANT; owner=kernel.schemas; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:schemas.simulation_schema",
+      "side": "neutral",
+      "premise": "schemas.simulation_schema: ACTIVE; owner=kernel.schemas; consumers=research_loop",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:schemas.memory_schema",
+      "side": "neutral",
+      "premise": "schemas.memory_schema: DEPRECATED; owner=kernel.schemas; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:schemas.export_json",
+      "side": "neutral",
+      "premise": "schemas.export_json: PARTIALLY_ACTIVE; owner=kernel.schemas; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:signals.signal_engine",
+      "side": "neutral",
+      "premise": "signals.signal_engine: ACTIVE; owner=kernel.signals; consumers=agent_loop,stock_analyser,simulators,digital_twins",
+      "evidence": [
+        "cap_debate_argu_2",
+        "cap_kernel_1"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.signals",
+      "side": "neutral",
+      "premise": "Provider module for kernel.signals",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_debate_argu_2",
+      "side": "neutral",
+      "premise": "Signal bridge emits belief shift, confidence change, and contradiction signals to kernel",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "evidence:cap_kernel_1",
+      "side": "neutral",
+      "premise": "Debate signal bridge emits belief/confidence/contradiction signals to kernel",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:signals.signal_router",
+      "side": "neutral",
+      "premise": "signals.signal_router: PARTIALLY_ACTIVE; owner=kernel.signals; consumers=economy",
+      "evidence": [
+        "cap_debate_argu_2",
+        "cap_kernel_1"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:signals.signal_validator",
+      "side": "neutral",
+      "premise": "signals.signal_validator: DORMANT; owner=kernel.signals; consumers=none",
+      "evidence": [
+        "cap_debate_argu_2",
+        "cap_kernel_1"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:signals.belief_signal_handler",
+      "side": "neutral",
+      "premise": "signals.belief_signal_handler: PARTIALLY_ACTIVE; owner=kernel.signals; consumers=agent_loop",
+      "evidence": [
+        "cap_debate_argu_2",
+        "cap_kernel_1"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:utils.ids",
+      "side": "neutral",
+      "premise": "utils.ids: PARTIALLY_ACTIVE; owner=kernel.utils; consumers=agent_loop",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:kernel.utils",
+      "side": "neutral",
+      "premise": "Provider module for kernel.utils",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:utils.logger",
+      "side": "neutral",
+      "premise": "utils.logger: DORMANT; owner=kernel.utils; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:utils.paths",
+      "side": "neutral",
+      "premise": "utils.paths: DORMANT; owner=kernel.utils; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:utils.timestamps",
+      "side": "neutral",
+      "premise": "utils.timestamps: DORMANT; owner=kernel.utils; consumers=none",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:graph_meta",
+      "side": "neutral",
+      "premise": "Capability projection f072ae74838b",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:core.durability",
+      "side": "neutral",
+      "premise": "core.durability: ACTIVE; owner=kernel; consumers=ops_tooling,agent_loop",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:sim.capability_index",
+      "side": "neutral",
+      "premise": "sim.capability_index: PARTIALLY_ACTIVE; owner=simulators.popula_dyn.ext.earth; consumers=simulators",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:simulators.popula_dyn.ext.earth",
+      "side": "neutral",
+      "premise": "Provider module for simulators.popula_dyn.ext.earth",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    }
+  ],
+  "edges": [
+    {
+      "source": "cap:core.compression_engine",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.git_version",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.git_version",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.git_version",
+      "target": "consumer:stock_analyser",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.kernel_bus",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.kernel_bus",
+      "target": "consumer:economy",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.observation_pipeline",
+      "target": "cap:core.kernel_bus",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:core.observation_pipeline",
+      "target": "cap:extractors.signal_extractor",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:core.observation_pipeline",
+      "target": "consumer:kernel_bus",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.ontology_registry",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.simulation_version",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.simulation_version",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.simulator_registry",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.simulator_registry",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.unit_registry",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.validity",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.validity",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:events.event_engine",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:events.event_engine",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:events.event_engine",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:events.event_extractor",
+      "target": "consumer:economy",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:events.timeline_engine",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:extractors.signal_extractor",
+      "target": "cap:core.kernel_bus",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:extractors.signal_extractor",
+      "target": "cap:patterns.pattern_engine",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:extractors.signal_extractor",
+      "target": "cap:signals.signal_engine",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:extractors.signal_extractor",
+      "target": "cap:signals.signal_router",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:extractors.signal_extractor",
+      "target": "cap:signals.signal_validator",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:extractors.signal_extractor",
+      "target": "consumer:argu_god",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:hypothesis.contradiction_gate",
+      "target": "consumer:argu_god",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:hypothesis.contradiction_gate",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:hypothesis.contradiction_gate",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:hypothesis.hypothesis_engine",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:hypothesis.hypothesis_engine",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:hypothesis.hypothesis_engine",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.episodic_memory",
+      "target": "cap:core.validity",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:memory.episodic_memory",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.episodic_memory",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.memory_engine",
+      "target": "consumer:argu_god",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.memory_engine",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.memory_engine",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.memory_engine",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.semantic_memory",
+      "target": "consumer:argu_god",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.semantic_memory",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.semantic_memory",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.working_memory",
+      "target": "cap:hypothesis.hypothesis_engine",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:memory.working_memory",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:memory.working_memory",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:patterns.contradiction_detector",
+      "target": "consumer:argu_god",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:patterns.pattern_engine",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:patterns.pattern_engine",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:patterns.trend_detector",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:persistence.db",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:persistence.db",
+      "target": "consumer:argu_god",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:persistence.db",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:persistence.db",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:persistence.db",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:persistence.db",
+      "target": "consumer:stock_analyser",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:retrieval.pattern_retriever",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:retrieval.relation_retriever",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:retrieval.relation_retriever",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:retrieval.retrieval_engine",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:retrieval.retrieval_engine",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:retrieval.semantic_retriever",
+      "target": "consumer:argu_god",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:retrieval.timeline_retriever",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:retrieval.unit_retriever",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:schemas.event_schema",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:schemas.export_json",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:schemas.simulation_schema",
+      "target": "cap:core.validity",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:schemas.simulation_schema",
+      "target": "consumer:research_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:schemas.unit_schema",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:schemas.unit_schema",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:signals.belief_signal_handler",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:signals.signal_engine",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:signals.signal_engine",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:signals.signal_engine",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:signals.signal_engine",
+      "target": "consumer:stock_analyser",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:signals.signal_router",
+      "target": "consumer:economy",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:utils.ids",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_agent_core_11",
+      "target": "cap:config.kernel_config",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_agent_core_11",
+      "target": "cap:config.ontology_config",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_agent_core_3",
+      "target": "cap:config.kernel_config",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_agent_core_3",
+      "target": "cap:config.ontology_config",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_codebase_atlas_6",
+      "target": "cap:persistence.db",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_codebase_atlas_6",
+      "target": "cap:persistence.package_init",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_debate_argu_2",
+      "target": "cap:signals.belief_signal_handler",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_debate_argu_2",
+      "target": "cap:signals.signal_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_debate_argu_2",
+      "target": "cap:signals.signal_router",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_debate_argu_2",
+      "target": "cap:signals.signal_validator",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_debate_argu_3",
+      "target": "cap:memory.episodic_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_debate_argu_3",
+      "target": "cap:memory.memory_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_debate_argu_3",
+      "target": "cap:memory.pattern_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_debate_argu_3",
+      "target": "cap:memory.semantic_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_debate_argu_3",
+      "target": "cap:memory.working_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_1",
+      "target": "cap:signals.belief_signal_handler",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_1",
+      "target": "cap:signals.signal_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_1",
+      "target": "cap:signals.signal_router",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_1",
+      "target": "cap:signals.signal_validator",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_3",
+      "target": "cap:memory.episodic_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_3",
+      "target": "cap:memory.memory_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_3",
+      "target": "cap:memory.pattern_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_3",
+      "target": "cap:memory.semantic_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_3",
+      "target": "cap:memory.working_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_5",
+      "target": "cap:hypothesis.confidence_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_5",
+      "target": "cap:hypothesis.contradiction_gate",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_5",
+      "target": "cap:hypothesis.hypothesis_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_5",
+      "target": "cap:hypothesis.validation_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_6",
+      "target": "cap:persistence.db",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_6",
+      "target": "cap:persistence.package_init",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_7",
+      "target": "cap:retrieval.hierarchy_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_7",
+      "target": "cap:retrieval.pattern_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_7",
+      "target": "cap:retrieval.relation_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_7",
+      "target": "cap:retrieval.retrieval_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_7",
+      "target": "cap:retrieval.semantic_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_7",
+      "target": "cap:retrieval.timeline_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_7",
+      "target": "cap:retrieval.unit_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_8",
+      "target": "cap:hypothesis.confidence_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_8",
+      "target": "cap:hypothesis.contradiction_gate",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_8",
+      "target": "cap:hypothesis.hypothesis_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_8",
+      "target": "cap:hypothesis.validation_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.compression_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.context_builder",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.git_version",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.kernel_bus",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.observation_pipeline",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.ontology_registry",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.package_init",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.simulation_version",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.simulator_registry",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.unit_registry",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.validity",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.config",
+      "target": "cap:config.kernel_config",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.config",
+      "target": "cap:config.ontology_config",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.events",
+      "target": "cap:events.event_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.events",
+      "target": "cap:events.event_extractor",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.events",
+      "target": "cap:events.timeline_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.extractors",
+      "target": "cap:extractors.hypothesis_extractor",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.extractors",
+      "target": "cap:extractors.pattern_extractor",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.extractors",
+      "target": "cap:extractors.signal_extractor",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.hypothesis",
+      "target": "cap:hypothesis.confidence_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.hypothesis",
+      "target": "cap:hypothesis.contradiction_gate",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.hypothesis",
+      "target": "cap:hypothesis.hypothesis_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.hypothesis",
+      "target": "cap:hypothesis.validation_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.memory",
+      "target": "cap:memory.episodic_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.memory",
+      "target": "cap:memory.memory_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.memory",
+      "target": "cap:memory.pattern_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.memory",
+      "target": "cap:memory.semantic_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.memory",
+      "target": "cap:memory.working_memory",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.ontology",
+      "target": "cap:ontology.behavior_types",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.ontology",
+      "target": "cap:ontology.event_types",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.ontology",
+      "target": "cap:ontology.hypothesis_types",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.ontology",
+      "target": "cap:ontology.pattern_types",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.ontology",
+      "target": "cap:ontology.relation_types",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.ontology",
+      "target": "cap:ontology.resource_types",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.ontology",
+      "target": "cap:ontology.signal_types",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.ontology",
+      "target": "cap:ontology.unit_types",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.patterns",
+      "target": "cap:patterns.anomaly_detector",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.patterns",
+      "target": "cap:patterns.causal_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.patterns",
+      "target": "cap:patterns.contradiction_detector",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.patterns",
+      "target": "cap:patterns.pattern_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.patterns",
+      "target": "cap:patterns.trend_detector",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.persistence",
+      "target": "cap:persistence.db",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.persistence",
+      "target": "cap:persistence.package_init",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.retrieval",
+      "target": "cap:retrieval.hierarchy_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.retrieval",
+      "target": "cap:retrieval.pattern_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.retrieval",
+      "target": "cap:retrieval.relation_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.retrieval",
+      "target": "cap:retrieval.retrieval_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.retrieval",
+      "target": "cap:retrieval.semantic_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.retrieval",
+      "target": "cap:retrieval.timeline_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.retrieval",
+      "target": "cap:retrieval.unit_retriever",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.schemas",
+      "target": "cap:schemas.event_schema",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.schemas",
+      "target": "cap:schemas.export_json",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.schemas",
+      "target": "cap:schemas.hypothesis_schema",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.schemas",
+      "target": "cap:schemas.memory_schema",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.schemas",
+      "target": "cap:schemas.pattern_schema",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.schemas",
+      "target": "cap:schemas.relation_schema",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.schemas",
+      "target": "cap:schemas.signal_schema",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.schemas",
+      "target": "cap:schemas.simulation_schema",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.schemas",
+      "target": "cap:schemas.unit_schema",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.signals",
+      "target": "cap:signals.belief_signal_handler",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.signals",
+      "target": "cap:signals.signal_engine",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.signals",
+      "target": "cap:signals.signal_router",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.signals",
+      "target": "cap:signals.signal_validator",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.utils",
+      "target": "cap:utils.ids",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.utils",
+      "target": "cap:utils.logger",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.utils",
+      "target": "cap:utils.paths",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.utils",
+      "target": "cap:utils.timestamps",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.durability",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:core.durability",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel",
+      "target": "cap:core.durability",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:sim.capability_index",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:simulators.popula_dyn.ext.earth",
+      "target": "cap:sim.capability_index",
+      "relation": "supports"
+    }
+  ]
+}

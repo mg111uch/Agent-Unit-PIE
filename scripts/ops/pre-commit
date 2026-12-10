@@ -1,0 +1,4 @@
+#!/bin/sh
+# Commit guard template — installed by scripts/ops/install_commit_guard.py.
+# __PIE_COMMIT_GUARD_MARKER__
+exec __PYTHON__ __GUARD__ "$@"

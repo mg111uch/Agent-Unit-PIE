@@ -286,11 +286,12 @@ One guardrail I'd insist on: keep this a **soft hint, not a hard gate**. State i
 
 ## Remaining work
 
-### System prompt — enable & measure (originally #2)
-`system_prompt_core_only: false` today; the 831-token core-only variant is
-built but untested. Enable it and measure for behavioral regression before
-trimming further. Do not touch prompt fragments without re-running
-`system_prompt_report.py`.
+### System prompt — A/B gated (F-06)
+`system_prompt_core_only: false` remains the default; the variant is selectable
+via `PIE_PROMPT_AB=core|full`. Measured under active packs: 1,792 deployed vs
+1,102 core-only tokens; the A/B gate holds until the variant is ≤1,024 tokens.
+`agent_tools/context_economy.py` writes the derived report; re-run
+`system_prompt_report.py` before touching prompt fragments.
 
 ### Tier-2 model quality
 The fine-tune-FunctionGemma path (build a 50–100-example-per-action dataset,

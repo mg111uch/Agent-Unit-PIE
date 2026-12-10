@@ -1,0 +1,11 @@
+[Unit]
+# H51: monthly drill window (1st, 04:30 local). Disabled until D1 is answered.
+Description=Monthly PIE restore drill window
+
+[Timer]
+OnCalendar=*-*-01 04:30:00
+Persistent=true
+RandomizedDelaySec=1800
+
+[Install]
+WantedBy=timers.target

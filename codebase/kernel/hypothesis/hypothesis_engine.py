@@ -132,12 +132,15 @@ class HypothesisEngine:
                 created_at=hypothesis.created_at,
                 updated_at=hypothesis.updated_at,
             )
-        except Exception:
-            pass
+        except Exception as e:
+            # SF-09: a failed persist used to leave the hypothesis RAM-only.
+            from kernel.utils.fallbacks import bump
+            bump("hypothesis.persist", f"{hypothesis.hypothesis_id}: {type(e).__name__}: {e}")
         try:
             self.export_to_semantic_memory(hypothesis.hypothesis_id)
-        except Exception:
-            pass
+        except Exception as e:
+            from kernel.utils.fallbacks import bump
+            bump("hypothesis.export", f"{hypothesis.hypothesis_id}: {type(e).__name__}: {e}")
 
     def hydrate(self, force: bool = False):
         """Load persisted hypotheses from DB (cross-process resume)."""
@@ -168,8 +171,10 @@ class HypothesisEngine:
                 self.type_index[h.hypothesis_type].append(hid)
                 self.category_index[h.category].append(hid)
                 self.status_index[h.status].append(hid)
-        except Exception:
-            pass
+        except Exception as e:
+            # SF-09: hydrate failure would silently drop persisted hypotheses.
+            from kernel.utils.fallbacks import bump
+            bump("hypothesis.hydrate", f"{type(e).__name__}: {e}")
     # AUTO GENERATE FROM PATTERNS
     def generate_from_patterns(
         self,

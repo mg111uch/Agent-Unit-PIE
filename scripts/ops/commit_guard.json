@@ -1,0 +1,74 @@
+{
+  "max_bytes": 262144,
+  "max_loc": 500,
+  "exclude": [
+    ".git/",
+    "__pycache__/",
+    "*.pyc",
+    "node_modules/",
+    ".venv/",
+    "venv/"
+  ],
+  "deny_suffixes": [
+    ".db",
+    ".sqlite",
+    ".sqlite3",
+    ".db-wal",
+    ".db-shm",
+    ".sqlite-wal",
+    ".sqlite-shm",
+    ".zip",
+    ".tar",
+    ".gz",
+    ".tgz",
+    ".7z",
+    ".rar",
+    ".pem",
+    ".key",
+    ".p12",
+    ".pfx",
+    ".jks",
+    ".keystore",
+    ".kdbx"
+  ],
+  "deny_names": [
+    ".env",
+    ".env.*",
+    "id_rsa",
+    "id_rsa.*",
+    "id_ed25519",
+    "id_ed25519.*",
+    ".netrc",
+    ".npmrc",
+    ".pypirc",
+    ".pie_operator",
+    ".pie_operator.*",
+    ".sender_identity",
+    ".sender_identity.*",
+    "credentials",
+    "credentials.*"
+  ],
+  "deny_paths": [
+    "data/backups/**"
+  ],
+  "secret_scan": true,
+  "allow": [
+    {
+      "path": ".env.example",
+      "reason": "documented placeholders only"
+    },
+    {
+      "path": "data/vault/raw/census_a01/**/*.xlsx",
+      "reason": "public census source data (low)"
+    },
+    {
+      "path": "data/vault/raw/census_ua_pca/**/*.xlsx",
+      "reason": "public census source data (low)"
+    },
+    {
+      "path": "data/reports/h25_episodes.json",
+      "reason": "generated H25 episode library, tracked baseline artefact"
+    }
+  ],
+  "_help": "Deny rules block DB/WAL/SHM/archive/key/credential files. allow entries suppress deny/size/LOC only, never secrets. Baseline is temporary (H45). Env PIE_COMMIT_GUARD_MAX_BYTES / PIE_COMMIT_GUARD_MAX_LOC override for one commit; PIE_COMMIT_GUARD=0 disables the local hook."
+}

@@ -49,6 +49,7 @@ const AgentStore = Vue.reactive({
   pluginVisited: {},
   pluginStatus: {},
   pluginError: {},
+  pluginEnabled: {},
   textSize: 110,
 })
 
@@ -59,6 +60,32 @@ if (_savedChat >= 280) AgentStore.chatWidth = _savedChat
 AgentStore.chatVisible = localStorage.getItem('agent_chat_visible') !== '0'
 AgentStore.wordWrap = localStorage.getItem('agent_word_wrap') === '1'
 AgentStore.mdPreview = localStorage.getItem('agent_md_preview') === '1'
+try {
+  AgentStore.pluginEnabled = JSON.parse(localStorage.getItem('pie_plugin_enabled') || '{}') || {}
+} catch (e) {
+  AgentStore.pluginEnabled = {}
+}
+
+AgentStore.pluginIsEnabled = (id) => AgentStore.pluginEnabled[id] !== false
+AgentStore.setPluginEnabled = (id, on) => {
+  AgentStore.pluginEnabled[id] = !!on
+  localStorage.setItem('pie_plugin_enabled', JSON.stringify(AgentStore.pluginEnabled))
+}
+AgentStore.stopAllPlugins = async () => {
+  try {
+    const res = await fetch('/api/plugins/stop-all', { method: 'POST' })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok || data.ok === false) throw new Error(data.detail || 'Could not stop plugins')
+    AgentStore.plugins.forEach(p => {
+      AgentStore.pluginStatus[p.id] = 'stopped'
+      delete AgentStore.pluginVisited[p.id]
+    })
+    return data
+  } catch (e) {
+    AgentStore.pluginError['stop-all'] = String(e.message || e)
+    return null
+  }
+}
 
 const TEXT_SIZE_DEFAULT = 110
 const TEXT_SIZE_MIN = 80
@@ -180,7 +207,8 @@ AgentStore.restartPlugin = async (plugin) => {
 
 AgentStore.setExtensionView = async (view) => {
   const plugin = AgentStore.plugins.find(p => p.id === view)
-  if (plugin && plugin.autoStart && AgentStore.pluginStatus[view] !== 'ready') {
+  if (plugin && plugin.autoStart && AgentStore.pluginIsEnabled(view)
+      && AgentStore.pluginStatus[view] !== 'ready') {
     if (!(await AgentStore.startPlugin(plugin))) return
   }
   if (view === 'twin') AgentStore.twinVisited = true

@@ -1,0 +1,205 @@
+{
+  "handout": "H45",
+  "date": "2026-12-06",
+  "remote": {
+    "url": "github.com/mg111uch/Agent-Unit-PIE",
+    "protocol": "ssh",
+    "visibility": "public",
+    "human_decision": "retain public for now; switch to private later when needed",
+    "branches": [
+      "main"
+    ],
+    "tags": [],
+    "known_mirrors": "unknown (cannot enumerate host-side forks/caches)"
+  },
+  "tracked": {
+    "files_total": 1452,
+    "inventory_candidates": 24,
+    "database_files": 9,
+    "database_files_present_on_disk": 8,
+    "tracked_db_dirs": [
+      "data",
+      "data/logs",
+      "data/chroma_db",
+      "codebase/.adk",
+      "codebase/rag_pipeline/graph_rag"
+    ],
+    "database_files_at_head": 0,
+    "database_files_untracked": 9
+  },
+  "exposure_classes": {
+    "counted_artefacts": 26,
+    "primary": {
+      "credentials_secrets_critical": 2,
+      "personal_operator_high": 2,
+      "third_party_high": 1,
+      "project_internal_medium": 18,
+      "public_source_low": 3
+    },
+    "dual_class": 3,
+    "live_credentials_found": 0
+  },
+  "secret_scan": {
+    "working_tree": {
+      "files_scanned": 1273,
+      "hits": 0
+    },
+    "full_history_diff": {
+      "lines_scanned": 823928,
+      "hits": 0
+    },
+    "db_blobs": {
+      "databases_scanned": 9,
+      "hits": 0
+    },
+    "placeholder_defaults_in_history": 8
+  },
+  "pii": {
+    "emails_total": 13,
+    "example_or_test": 4,
+    "non_example": 9,
+    "locations": [
+      {
+        "table": "agent_sessions.messages.tool_results",
+        "emails": 8,
+        "domains": 3
+      },
+      {
+        "table": "planner.items.body",
+        "emails": 1,
+        "domains": 1
+      },
+      {
+        "table": "test_viewer.users.email",
+        "emails": 4,
+        "domains": 0,
+        "note": "example/test only"
+      }
+    ],
+    "third_party_business_rows": {
+      "economy.prospects": 20,
+      "economy.ff_inbox": 1
+    }
+  },
+  "database_inventory": [
+    {
+      "path": "data/kernel.db",
+      "head_bytes": 3317760,
+      "worktree_bytes": 5292032,
+      "tables": {
+        "simulation_versions": 18,
+        "simulation_runs": 78,
+        "semantic_nodes": 407,
+        "graph_notes": 2007,
+        "generic_memory": 936
+      },
+      "class": "project-internal"
+    },
+    {
+      "path": "data/chroma_db/chroma.sqlite3",
+      "head_bytes": 2670592,
+      "tables": {
+        "embedding_metadata": 744
+      },
+      "class": "project-internal"
+    },
+    {
+      "path": "data/logs/agent_sessions.db",
+      "head_bytes": 1105920,
+      "tables": {
+        "sessions": 192,
+        "messages": 1362
+      },
+      "class": "personal+third-party"
+    },
+    {
+      "path": "data/planner.db",
+      "head_bytes": 110592,
+      "tables": {
+        "items": 481,
+        "topics": 23
+      },
+      "class": "personal+third-party"
+    },
+    {
+      "path": "data/economy.db",
+      "head_bytes": 94208,
+      "tables": {
+        "prospects": 20,
+        "ff_inbox": 1
+      },
+      "class": "third-party"
+    },
+    {
+      "path": "data/logs/agent_audit.db",
+      "head_bytes": 49152,
+      "tables": {
+        "audit_log": 432
+      },
+      "class": "project-internal"
+    },
+    {
+      "path": "data/test_viewer.db",
+      "head_bytes": 24576,
+      "tables": {
+        "users": 4,
+        "orders": 5,
+        "notes": 3
+      },
+      "class": "project-internal (synthetic)"
+    },
+    {
+      "path": "codebase/.adk/session.db",
+      "head_bytes": 45056,
+      "tables": {
+        "events": 8,
+        "sessions": 1
+      },
+      "class": "project-internal"
+    },
+    {
+      "path": "codebase/rag_pipeline/graph_rag/code_graph.db",
+      "head_bytes": 147456,
+      "tables": {
+        "nodes": 133,
+        "edges": 132
+      },
+      "class": "project-internal",
+      "note": "tracked at HEAD, absent from disk"
+    }
+  ],
+  "lineage_impact": {
+    "versions": 18,
+    "runs": 78,
+    "rows_to_remap": 96,
+    "field_references": 210,
+    "version_ids_with_short_sha": 18,
+    "parent_ids_with_full_sha": 18,
+    "run_version_refs": 78,
+    "run_keys_embedding_version": 48,
+    "result_json_embedding_version": 48,
+    "code_hash_unaffected": 18,
+    "note": "code_hash is sha256(content)[:12], not a git SHA; only git-backed IDs need remap"
+  },
+  "containment": {
+    "guard_tests": 12,
+    "guard_tests_passed": 12,
+    "ci_step": "scripts/ops/commit_guard.py --tracked --baseline scripts/ops/commit_guard_baseline.json",
+    "baseline_paths": 0,
+    "untracked_at_head": true,
+    "reason_not_untracked": null,
+    "untracking_commit": "504b6e6"
+  },
+  "criteria": {
+    "F1": "PARTIAL",
+    "F2": "MET",
+    "F3": "MET",
+    "F4": "MET",
+    "F5": "MET",
+    "F6": "MET",
+    "F7": "PARTIAL",
+    "F8": "MET",
+    "F9": "MET",
+    "F10": "PARTIAL"
+  }
+}

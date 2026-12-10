@@ -73,8 +73,11 @@ def publish_signal(
     for handler in signal_router.route(emitted):
         try:
             handler(emitted)
-        except Exception:
-            pass
+        except Exception as e:
+            # SF-07: a dead subscriber used to look like a successful publish.
+            from kernel.utils.fallbacks import bump
+            name = getattr(handler, "__qualname__", repr(handler))
+            bump("bus.subscriber", f"{name}: {type(e).__name__}: {e}")
     return emitted
 
 

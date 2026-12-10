@@ -1,0 +1,16 @@
+{
+  "schema": "ff_suite_result/1",
+  "measured_at": "2026-12-08",
+  "runner": "npm test (jest) under Node v26.14.0 LTS",
+  "suites_total": 26,
+  "suites_pass": 26,
+  "suites_fail": 0,
+  "tests_total": 84,
+  "tests_pass": 84,
+  "tests_fail": 0,
+  "failing": [],
+  "classification": "green: 25 legacy suites plus the H48 digest suite (lib/digest.test.js). Earlier schema races fixed test-only (shared table-ready wait + resetModules=false).",
+  "bun_tests": "42 pass / 9 files (backend/tests/)",
+  "frontend_jest": "0 tests; exit 1 by design",
+  "e2e": "not run; Playwright browsers not installed"
+}

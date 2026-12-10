@@ -1,7 +1,7 @@
 # Doc Parity & Backward-Compatibility Spec
 
 **Status:** DRAFT — contract only; no module doc or code has been changed.
-**Pilot modules:** `argugod`, `codebase_atlas`.
+**Pilot modules:** `argugod`, `codebase_atlas`, `kernel`.
 **Goal:** make the generated atlas *additive* to the existing READMEs, define "parity" once, then reuse the same doc architecture for the other modules.
 
 ## 1. Assumption (confirmed)
@@ -21,11 +21,11 @@
 
 ## 3. L2 vs L3 decision
 
-**The codebase_atlas output for both pilots is L2.** `children/*.md` already contains signatures + docstrings + impact, exactly the FixesIssues.md L2 ("symbol signatures ... ranked by graph centrality") plus call edges. L3 stays raw source, fetched only when L2 cannot answer the question. Never pre-generate source text into docs.
+**The codebase_atlas output for all three pilots is L2.** `children/*.md` already contains signatures + docstrings + impact, exactly the FixesIssues.md L2 ("symbol signatures ... ranked by graph centrality") plus call edges. L3 stays raw source, fetched only when L2 cannot answer the question. Never pre-generate source text into docs.
 
 ## 4. Backward-compatibility rules
 
-1. Freeze both READMEs for the pilot; record hashes (§7).
+1. Freeze all three pilot READMEs; record hashes (§7).
 2. Every *structural* claim ("file X has function Y", "A calls B") gets a traceability anchor `path:symbol`. Non-structural claims (constraints, decisions, history) anchor to code or to the `project_history` topic.
 3. An unanchored claim is marked `VERIFY` — never silently dropped.
 4. A README claim contradicted by an atlas fact is a doc-vs-code drift contradiction (`capability_claim` vs observation, FixesIssues.md §2). Fix the code or the claim explicitly; generation must not overwrite it.
@@ -42,7 +42,7 @@
 ## 6. Pilot procedure (small scope)
 
 1. Confirm hashes in §7 unchanged.
-2. Stage **copies** of the two module trees under `/tmp/opencode/doc_parity_pilot/src/modules/` (`os.walk` in `scanner.py` does not follow symlinks, so copies are required).
+2. Stage **copies** of each pilot module tree (`argu_god`, `codebase_atlas`, `kernel`) under `/tmp/opencode/doc_parity_pilot/src/modules/` (`os.walk` in `scanner.py` does not follow symlinks, so copies are required).
 3. Generate scoped atlas:
 
 ```bash
@@ -52,7 +52,7 @@ conda run -n myenv python -m codebase_atlas.main \
   --output-dir /tmp/opencode/doc_parity_pilot/atlas
 ```
 
-4. Use canonical `atlas_output/graphdata.json` for L0 cross-module edges (staged copies omit external imports like `argu_god → kernel`). Use the staged atlas for per-module L2 only.
+4. Use canonical `atlas_output/graphdata.json` for L0 cross-module edges (staged copies omit external imports like `argu_god → kernel`; pass `--module-name kernel` for the kernel L0 so it is promoted instead of left EXTERNAL). Use the staged atlas for per-module L2 only.
 5. Run the parity test (§5); write the report. Apply only verified corrections to READMEs, then refresh hashes.
 
 ## 7. Frozen baseline hashes
@@ -61,12 +61,13 @@ conda run -n myenv python -m codebase_atlas.main \
 |---|---|
 | `system_devpt_reports/debate_argu/README.md` | `2674cbad87b05dda0b17504d7a2f4cd74ffba1b07b88dbc44df1a0a9c3562e39` |
 | `system_devpt_reports/codebase_atlas/README.md` | `e6ad4e9a641a6d08e505211243a7275b04b1ed72b8a6ccebdb2b32a082498e3d` |
+| `system_devpt_reports/kernel/README.md` | `dddce4a9484e62a8d54222b304bb8797dba3eabb7a82f7ebe004085e94fe34d9` |
 
-Original frozen baselines were `8a7340835e038e6c52030ef805b6a22d2b8a5bcc33616fe3728b74ae2b04e9a8` (argugod) and `a7e979d8918d0400e5b5ebeb41418280e548d282013bc31131eb77cd084e5b40` (codebase_atlas). The pilot audit and applied corrections are no longer retained in-repo.
+Original frozen baselines were `8a7340835e038e6c52030ef805b6a22d2b8a5bcc33616fe3728b74ae2b04e9a8` (argugod) and `a7e979d8918d0400e5b5ebeb41418280e548d282013bc31131eb77cd084e5b40` (codebase_atlas). The pilot audit and applied corrections are no longer retained in-repo. `kernel` joined the pilot set at iteration 45; its hash above is the new frozen baseline (no earlier baseline exists).
 
 ## 8. Rollout to other modules
 
-Once parity passes for both pilots, repeat per module: freeze README → scoped generation → claim-anchor check → update `status.md`. Keep the existing SQLite/`code_rag.db` as the single persistence path; do not add a second store.
+Once parity passes for all three pilots, repeat per module: freeze README → scoped generation → claim-anchor check → update `status.md`. Keep the existing SQLite/`code_rag.db` as the single persistence path; do not add a second store.
 
 ## 9. Staged L0 graph generation (implemented)
 
@@ -80,6 +81,7 @@ cd /home/manigupt/Hello/Agentic_Unit_PIE/codebase/modules
 conda run -n myenv python -m codebase_atlas.main \
   --compose-l0 /path/to/argu_god/graphdata.json \
                /path/to/codebase_atlas/graphdata.json \
+               /path/to/kernel/graphdata.json \
   --output-dir /tmp/opencode/doc_parity_pilot/project \
   --project-id pie
 ```
@@ -95,4 +97,43 @@ Smoke-verified: namespacing, promotion to module nodes, input hashes unchanged, 
 ## 11. Open items
 
 - `argugod`'s `question_ops._pending` circular-dependency blocker affects an integration test, not doc parity.
-- Missing regression test for `refutes → contradicts` aliasing remains a separate doc-vs-code gap.
+- `refutes → contradicts` aliasing is resolved by `relation_vocab.normalize_relation` with a pinned regression test (DBT-03 ✅, F12-04); this note was stale as of 2026-12-02.
+
+## 12. Kernel pilot — staged generation result (2026-11-28)
+
+Staged from a copy of `codebase/kernel/` (71 `.py` files) into
+`/tmp/opencode/doc_parity_pilot/`, then generated with
+`codebase_atlas.main --module-name kernel`. Results:
+
+| Check | Result |
+|---|---|
+| Stage 1 L0 | `atlas_l0_stage1/kernel/graphdata.json` — 100 nodes / 277 edges |
+| L2 | 14 children files, 795 symbols (94 classes, 203 functions, 484 methods), 367 call edges |
+| Stage 2 compose | `argu_god` + `codebase_atlas` + staged `kernel` → 136 nodes / 99 edges |
+| `--check-l0` | `FRESH` for all three sources |
+| Frozen README hash | matches §7 baseline |
+| `path:symbol()` citations | 16/16 resolve via `code_rag` |
+
+Still open for a full §5 parity verdict: 42 shorthand `.py` citations lack full
+`path:symbol()` anchors; L2 symbol coverage (`public` vs `internal`) and the
+L0+L1+L2 context-budget criterion have not been formally measured. No README
+was edited, so the §7 hash stays valid.
+
+## 13. Gate implemented (F-05, 2026-12-02)
+
+`scripts/dev/doc_parity_gate.py` applies a §5-style verdict to **all 16 L1 module
+READMEs**, read-only. Full `path:symbol()` citations in claim lines resolve
+against `code_rag.db` (grep fallback); unresolved anchors are FAIL, while
+`[VERIFY]` markers and shorthand-only cards stay VERIFY. It never edits a README.
+
+```bash
+conda run -n myenv python scripts/dev/doc_parity_gate.py --check   # CI gate: exit 1 on FAIL
+conda run -n myenv python scripts/dev/doc_parity_gate.py --write   # generated_reports/doc_parity.md
+conda run -n myenv python scripts/dev/render_index.py --write      # badge in generated_reports/INDEX.md
+```
+
+First run: `PARITY 0/16 PASS | VERIFY 16 | FAIL 0 | anchors 8/8`. The gate's
+shorthand count is broader than §12's 42 (all claim lines in all 16 cards), so
+VERIFY is the honest verdict until anchors are added — not a code failure.
+Frozen §7 READMEs were not changed; L2 coverage and context-budget criteria in
+§12 remain unmeasured.

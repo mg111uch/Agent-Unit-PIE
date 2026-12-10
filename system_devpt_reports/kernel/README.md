@@ -25,7 +25,10 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | `scripts/kernel/topic_ops.py` | CLI: `add-node` / `add-edge` / `neighbors` / `batch` / `set-stance` / `check` / `signals` / `list` / `topics` / `doctor`. |
 | `scripts/kernel/backfill_topics.py` | One-shot legacy `graph.json` → kernel migration + parity check. |
 | `scripts/kernel/prune_kernel_logs.py` | Trim logs table (`--keep N`, default 200). |
-| `scripts/kernel/smoke_kernel.py` | Regression harness for all of the above (9/9 at last smoke). |
+| `scripts/dev/record_iteration.py` · `render_iteration_log.py` · `import_iteration_log.py` · `import_plan_state.py` · `distill_history.py` | Write one iteration to kernel; regenerate the derived markdown; legacy backfill; register PLAN_STATE handouts; distill bodies into typed module facts. |
+| `codebase/modules/graph_rag/kernel_graph_api.py` + `frontend/plugins/kernel_graph.json` | Read-only extension-bar knowledge-graph view over `kernel.db` semantic nodes/edges (no second store); doc: `system_devpt_reports/kernel_graph/README.md`. |
+| `scripts/kernel/smoke_kernel.py` | Regression harness for all of the above (14/15 at last smoke; offline MiniLM cache absent). |
+| `scripts/kernel/rebuild_db.py` | Logical rebuild of a structurally corrupted DB: recreates schema, copies every point-readable row by rowid, recreates indexes, verifies `integrity_check`; never swaps the live file. |
 | `scripts/dev/link_gap_blockers.py` · `render_status.py` · `render_recent_changes.py` · `render_index.py` · `record_removal.py` · `emit_dev_change.py` · `detect_tool_bypass.py` | Gap linking · status regeneration · recent-changes from events · health index · removal rationale · `dev_change` emission · tool-bypass detection. |
 | Canonical store | `data/kernel.db` via `argu_god/engine/topic_store.py`; `data/topics/*/graph.json` is a **derived view** (one SQLite persistence path). |
 
@@ -40,6 +43,8 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | Sharded simulations & episodic | `modules/simulators/simulation_connector.py:SimulationConnector(simulator)` shards `data/units/simulations/{sim}/{run}` (+ legacy `codebase/units/simulations` fallback/migration), persists `simulation_runs` (per-sim) and `episodic_memory` + `data/memory/episodic/{sim}_{run}.json` (immutable raw). |
 | Citation cache | `citation_cache` table (path+symbol+mtime keyed); `validate_capabilities` re-resolves citations only when cited paths change, else marks “cached (mtime unchanged)”. |
 | Removal rationale log | `scripts/dev/record_removal.py` records `side=decision` nodes + `contradicts` edges for `project_history` via kernel semantic memory (idempotent, `--dry-run`/`--json`; `graph.json` is a regenerated view); a `contradicts` edge between agreed beliefs emits a kernel `contradiction_detected` signal; `validate_capabilities` FAIL detail suggests the exact `record_removal` command. |
+| Development-history log (kernel is source) | `project_history` nodes: `kind=iteration_log` (40), `iteration_seed` (4), `handout_log` (35 from `PLAN_STATE.md`), plus thin `dev_change` events — chronology via timeline, rationale via topic graph, no duplicate Episode. `scripts/dev/record_iteration.py` writes entries; `render_iteration_log.py` regenerates `04_iteration_log.md` as a derived view. |
+| Distilled module knowledge | `scripts/dev/distill_history.py` extracts typed facts (`decision`/`mechanism`/`gate_result`/`metric`/`gap`/`artifact`) from iteration/handout bodies into `module_knowledge` nodes, with `module` + evidence metadata and `supports` edges back to the source. v2: evidence-derived `confidence`, `claim_strength=HYPOTHESIS` (via `claim_strength.enforce`), `content_hash`/`subject_key` dedupe with `supersedes` edges, and `review_required` for low-confidence/mechanism facts. 202 facts, 101 flagged for review; `--upgrade` backfilled v1 nodes. |
 | Supersedes refinements | `topic_ops.py add-node --supersedes NAME` bypasses the similarity gate, marks the prior node `superseded` (exported status, gate-skipped, history kept); `--stance` (decisions default `agree`) lets `contradicts` detection fire. |
 | Cross-topic evidence | `--evidence TOPIC:NAME` pointers stored in node metadata, both directions via `topic_ops.py neighbors`; `batch --file spec.json` runs many mutations in one hydrate. |
 
@@ -64,6 +69,7 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 |---|---|
 | Symbolic contradiction gate | `kernel/hypothesis/contradiction_gate.py` — **opposition-required**: blocks only on negated shared content words (window-2, tri-state, generic-word stoplist) with `sim>0.6`, never on resemblance alone (returned as non-blocking `duplicate_hint`); disjoint gen/run referents never contradict (new measurements = progress); verdict-word inference scoped to pop-sim topics with a metric-noun guard; per-sim, version-aware; cross-sim never contradicts. |
 | Dry-run gate verdict | `topic_ops.py --dry-run add-node` runs the gate without writing and reports `would_block` + conflicts (text and `--json`), so agents can pre-check phrasing. |
+| Contradiction-gate error eval (KRN-03) | `kernel/hypothesis/contradiction_eval.py:measure()` — 10 labeled pairs (7 contradiction / 3 control) report FN/FP rates; reported by `development/eval_harness.py:_contradiction_eval_check`. Embedding cosine is a sidecar candidate hint, never a verdict. Offline host: FN 4/7, FP 0/3. |
 | Claim-strength ladder | `kernel/hypothesis/claim_strength.py`: `HYPOTHESIS → REPLICATED → FALSIFICATION_PASSED → VALIDATED_OOS`, thresholds from `PIE_MIN_SEEDS`/`PIE_MIN_N`; `check()` never raises, `enforce()` downgrades an overstated claim and keeps `claim_strength_requested`; `kernel_bus.publish_observation` runs it whenever metadata carries `claim_strength`. Under the ladder, one urban lever sits at `FALSIFICATION_PASSED` (Kanpur power capex, 3 seeds, n=37,200, `falsify_policy` attacks); the rest stay `HYPOTHESIS`.
 | Hypothesis primitive | `develop_hypothesis({id,title,type})` creates/attaches a `WORLD`/`MODEL`/`DEVELOPMENT` hypothesis and auto-advances `hypothesis→decide_branch` — code is source. |
 | Roadmap–gap linking | `scripts/dev/link_gap_blockers.py` links `known_gap` hypotheses to near-term roadmap bullets with `requires`/`required_by` edges (idempotent ids, `--dry-run`); queryable via `get_neighbors`. |
@@ -73,14 +79,17 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | Capability | Description |
 |---|---|
 | Kernel bus | `kernel/kernel_bus.py`: thin `publish_event`/`publish_signal`/`publish_observation` + `subscribe` over existing engines (no new engine logic, `kernel.db` only); revived `events/event_extractor.py` + `signals/signal_router.py` from empty stubs. |
-| Capability activation registry | `kernel/capability_registry.yaml`: machine-readable inventory of every kernel module (`ACTIVE`/`PARTIALLY_ACTIVE`/`DORMANT`/`EXPERIMENTAL`/`DEPRECATED`, inputs/outputs/consumers); **66 entries at creation, 16/8/42**; answers “which dormant capabilities fit X”. |
-| Versioned unit schema artifact | `schemas/unit_schema.py:UNIT_SCHEMA_VERSION` + `export_json.py` emits `unit_schema.v1.json` (single source; **vendored into FireFlow with drift jest** — the old “vendoring deferred” row is stale, DOC-03). |
+| Durability & silent degradation (H40) | `kernel/durability.py`: per-store `quick_check`, backup age, restore-drill age, verified off-machine status, embedding/degraded counters — surfaced in `doctor`, `healthcheck` and CI. Post-mortem: `docs/durability_postmortem.md`; fallback register: `system_devpt_reports/silent_fallbacks.md`. |
+| Capability activation registry | `kernel/capability_registry.yaml`: machine-readable inventory of every kernel module (`ACTIVE`/`PARTIALLY_ACTIVE`/`DORMANT`/`EXPERIMENTAL`/`DEPRECATED`, inputs/outputs/consumers); **68 entries: 18/20/21/9** (exact, via `kernel/capability_registry.py:report()`); answers “which dormant capabilities fit X”. |
+| Capability knowledge graph (F-04) | `kernel/capability_graph.py` + `scripts/kernel/capability_graph.py --write/--check`: projects the registry + `capability_claim` nodes into topic `capabilities` (provider/consumer/evidence/requires edges, maturity metadata) in `kernel.db` via `topic_store` — 68 capabilities, 102 nodes, 189 edges. Read-only via `kernel_graph?topic=capabilities`; hash parity in doctor and CI. |
+| Versioned unit schema artifact | `schemas/unit_schema.py:UNIT_SCHEMA_VERSION` + `export_json.py` emits `unit_schema.v1.json` (single source; **vendored into FireFlow with drift jest** — DOC-03 closed). |
 | `dev_change` events | `dev_change` event type (`development` category) emitted via `EventEngine.create_event` / `scripts/dev/emit_dev_change.py` / the `kernel_emit_dev_change` agent tool; `timeline_engine.add_event` records summary + paths in the timeline. |
 | Lock visibility | `kernel/persistence/db.py`: `PRAGMA busy_timeout` (env `PIE_DB_BUSY_TIMEOUT_MS`, default 5000) on read and write connections; `topic_ops.py doctor` prints journal mode, timeout and a `BEGIN IMMEDIATE` write probe, and fails the report when a writer is locked. |
 | Capability regression signal | `validate_capabilities` detects regressions (previously-`supported` caps now FAIL, via `citation_cache`) and emits a `capability_regression` kernel signal. |
+| Activation debt report (KRN-01) | `kernel/capability_registry.py:report()` — exact status counts, dormant ids and deterministic deprecation candidates (`DORMANT + consumers=[] + no planned-consumer note → DEPRECATED`); surfaced in `topic_ops.py doctor` text + JSON every iteration. Nine empty stubs archived `DEPRECATED`; 21 candidates await review. |
 | Tool-bypass detection | `scripts/ops/detect_tool_bypass.py` surfaces repeated raw Reads on atlas-indexed files via `pattern_engine.detect_repeated_events`. |
 
-[SUGGESTION KRN-01 · P1] Open: report DORMANT count each iteration; registry still carries dormant capabilities. [/SUGGESTION]
+[SUGGESTION KRN-01 · P1] ~~Activation debt~~ — **closed**: `capability_registry.py:report()` in `topic_ops.py doctor`; 9 stubs archived DEPRECATED, 21 candidates surfaced each iteration. [/SUGGESTION]
 [SUGGESTION KRN-02 · P1] ~~Dormant retrievers~~ — **closed**: `retrieval/relation_retriever.py` + `retrieval_engine.retrieve_relations()`. [/SUGGESTION]
 
 ### 3.5 Dev loop & autonomy (details in `agent_runtime/README.md`)
@@ -108,7 +117,9 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 ### 3.7 Loopholes closed in the kernel
 | ID | Evidence |
 |---|---|
+| KRN-01 | `capability_registry.py:report()` exact counts + deprecation rule in `topic_ops.py doctor`; empty stubs archived |
 | KRN-02 | `retrieval/relation_retriever.py` over typed city relations |
+| KRN-03 | `hypothesis/contradiction_eval.py` FN/FP corpus; embedding cosine sidecar-only |
 | KRN-04 | `persistence/db.py` busy timeout on RO/RW + `topic_ops.py doctor` lock probe |
 | KRN-05 | `usage.md` restamped with the real smoke result |
 | KRN-06 | `hypothesis/claim_strength.py` enforced by `kernel_bus.publish_observation` |
@@ -134,7 +145,7 @@ topic_ops.py / record_removal.py / engine/expand.py ──► kernel semantic_me
 - Exit codes: `0` success (contradictions are advisory flags), `1` error (`Topic not found`, unknown endpoint), `2` argument error. Relation vocabulary for new edges: `{contradicts, requires, supports, supersedes}` (legacy relations survive only inside backfilled data).
 
 [LOOPHOLE DBT-03 · S2] ~~Vocabulary mismatch~~ — **closed**: `argu_god/engine/relation_vocab.normalize_relation` maps legacy `refutes` to `contradicts`. [/LOOPHOLE]
-[SUGGESTION KRN-03 · P2] Open: false-negative rate still needs the adversarial eval corpus. [/SUGGESTION]
+[SUGGESTION KRN-03 · P2] ~~Unmeasured FN rate~~ — **closed**: `hypothesis/contradiction_eval.py` (10 labeled pairs) reported in `eval_harness.run_all`; sidecar embeddings never decide. [/SUGGESTION]
 [SUGGESTION KRN-06 · P1] ~~Convention only~~ — **closed**: `hypothesis/claim_strength.py` enforced in `kernel_bus.publish_observation`; overstated claims downgrade. [/SUGGESTION]
 
 ## 6. CLI reference (`conda run -n myenv python scripts/kernel/topic_ops.py …`)
@@ -166,6 +177,6 @@ Global: `--dry-run` (no writes), `--json`, `--quiet/-q` — position before or a
 [LOOPHOLE KRN-04 · S2] ~~Lock visibility~~ — **closed**: `busy_timeout` on RO/RW connections + `topic_ops.py doctor` write probe; single-writer queue remains a convention. [/LOOPHOLE]
 [SUGGESTION INT-06 · P1] ~~Unversioned FireFlow findings~~ — **closed**: `economy/provenance.py` stamps `app_commit` + `fee_policy_version` + `offer_template_version`; policy change flips findings to `HISTORICAL`. [/SUGGESTION]
 [SUGGESTION KRN-07 · P2] ~~Thin support~~ — **closed**: `min_support` config + `n`/`min_support` in consolidated nodes and search metadata. [/SUGGESTION]
-[VERIFY KRN-01] Current registry counts by status? [/VERIFY]
+[VERIFY KRN-01] 68 entries — 18 ACTIVE / 20 PARTIALLY_ACTIVE / 21 DORMANT / 9 DEPRECATED (exact via `capability_registry.py:report()`; 21 DORMANT entries are no-consumer review candidates). [/VERIFY]
 [VERIFY KRN-06] Enforced in `hypothesis/claim_strength.py` via `kernel_bus.publish_observation`; overstated claims are downgraded with reasons. [/VERIFY]
-Planning-chat items not yet built: hierarchy/relation retrievers; `promote --keep` (parallel ACTIVE trees); full 14-step city loop as a formal workflow (only one slice exists).
+Planning-chat items not yet built: hierarchy retriever (relation retriever closed KRN-02); `promote --keep` (parallel ACTIVE trees); full 14-step city loop as a formal workflow (only one slice exists).

@@ -53,9 +53,26 @@ conda run -n myenv python -c "import sys;sys.path.insert(0,'codebase');from deve
 1. `data/workflows/research_development.json` + `research_development.md` — **Top-level 12-node loop** `start→orient→version_sync→hypothesis→decide_branch→{experiment,modify_code}→update_knowledge→evaluate→validate→loop→stop` (subgraphs: `kernel_ops.json`, `popu_sim_dev.json`, `stock_analyser_dev.json`). Contracts: `{id,goal,inputs,preconditions,actions,outputs,success,failure,next,mdRef}` via `development/contracts.py`.
 2. `system_devpt_reports/kernel/README.md` + `usage.md` — Kernel capabilities & per-sim lineage/validity/retrieval docs (lazy-load only when task touches `kernel/**`, topics, signals, logs).
 
+## Operations pointer map (whole project — open the linked doc for details)
+
+| Operation | Read first | Tool / command |
+|---|---|---|
+| Kernel cognition (topics, signals, lineage, validity, retrieval) | `kernel/README.md`, `kernel/usage.md`, `data/workflows/kernel_ops.md` | `scripts/kernel/topic_ops.py` (`doctor`, `add-node`, `add-edge`, `check`, `signals`, `batch`); `smoke_kernel.py`; `rebuild_db.py` for corruption recovery |
+| Development history / iteration close | Core Invariants below + `kernel/README.md` §3.1 | `scripts/dev/record_iteration.py --spec <json> --write --render`; `render_iteration_log.py --write/--check [--last N (tail-only regeneration)]`; `04_iteration_log.md` is generated, never hand-edit |
+| Handouts → kernel facts | `sim_twn/PLAN_STATE.md` + `kernel/README.md` §3.1 | `scripts/dev/import_plan_state.py`; `distill_history.py` (`--upgrade` for older facts); `kernel_history.py` is the shared helper |
+| Debate / belief graph | `debate_argu/README.md`, `kernel/usage.md` | `topic_ops.py add-node/add-edge/set-stance/check`; `scripts/dev/record_removal.py` for rationale nodes |
+| Codebase atlas & doc parity | `codebase_atlas/README.md`, `doc_parity.md` | `codebase/modules/codebase_atlas/main.py` (`--module-name`, `--compose-l0`, `--check-l0`); `atlas_output/code_rag.db`; `scripts/verify_citations.py`, `scripts/lib/citations.py`, `scripts/dev/doc_parity_gate.py --check/--write` |
+| Kernel graph UI | `kernel_graph/README.md` | `modules/graph_rag/kernel_graph_api.py` (port 8011); `frontend/plugins/kernel_graph.json` |
+| Extension plugins | `frontend/plugins/*.json` | `agent_core/server/plugin_routes.py` (`/api/plugins` list/start/stop/stop-all; guarded startup reap of owned PIDs) |
+| Docs freshness / capability claims | each module `status.md`; `scripts/dev/render_status.py` | `validate_capabilities.py`; `report_freshness_tool` / `report_schema_check_tool` via `develop_validate` |
+| Tests & gates | `scripts/ops/run_tests.py`, `tests/` | pytest fast tier; `smoke_kernel.py`; FireFlow backend **jest** (`cd backend && npm test`) plus bun-only pure suites (`bun test tests/`); no frontend/Playwright tests |
+| Ops / safety | `scripts/ops/healthcheck.py`, `secret_scan.py`, `check_freeze.py` + `data/workflows/freeze.json`, `backup.py`, `check_db_copy.py`, `commit_guard.py` + `commit_guard.json` (`install_commit_guard.py` installs the local hook) | H40 close 2026-12-04: online-API backups + sha256 + restore drill + per-store integrity in doctor/healthcheck + CI copy guard. **Off-machine UNSATISFIED (D1 deferred 2026-12-04)** — git remote is public and its DB blobs are stale (DUR-02). Runbook: `kernel/usage.md` §Durability. **H45 2026-12-06:** tracked-DB containment guard + CI baseline shipped; git is not a backup (`docs/git_is_not_backup.md`); 9 DBs untracked index-only in `504b6e6` (remote still public by decision; DUR-02). **H50 2026-12-08:** FireFlow (external, private) containment baseline **complete** — hardened `.gitignore`, `commit_guard.js`, CI, and the executed `scripts/h50_contain_and_commit.sh`: 9 commits `a25c758`…`a162b9b`, index-only untrack, clean after the run, 0 sensitive tracked, no rewrite/push; FF source/config archive in `backup.py` (336 files, restore ok, encryption **none configured**); 0 live credentials in tree/history; jest 26/84 + bun 42 before and after. Rotations and key custody remain human-owned. |
+| Master maps | `00_README_master.md`, `02_roadmap_master.md`, `03_loopholes_and_suggestions.md`, `04_iteration_log.md`, `05_implementation_plan.md` | status/next-task lookup only |
+| External modules | §5–15 descriptors above | FireFlow / control-works use their in-repo `roadmap.md` `Now` marker and descriptor commands |
+
 ## Module READMEs & loophole closure map
 
-Fresh agents: read the module README before editing that module. Each one carries a **loopholes closed** table with file+symbol evidence; the register itself is `system_devpt_reports/03_loopholes_and_suggestions.md` (✅ DONE markers) and history is `04_iteration_log.md`.
+Fresh agents: read the module README before editing that module. Each one carries a **loopholes closed** table with file+symbol evidence; the register itself is `system_devpt_reports/03_loopholes_and_suggestions.md` (✅ DONE markers). Development history is **active in the kernel** (`project_history` topic + `dev_change` events); `04_iteration_log.md` is its generated, read-only view (regenerate with `scripts/dev/render_iteration_log.py --write`). `system_devpt_reports/sim_twn/PLAN_STATE.md` handouts are registered as `handout_log` nodes via `scripts/dev/import_plan_state.py`.
 
 | README | Loophole IDs documented there |
 |---|---|
@@ -66,6 +83,7 @@ Fresh agents: read the module README before editing that module. Each one carrie
 | `system_devpt_reports/economy/README.md` | INT-01…07, REV-02/03/04/07, STR-05 |
 | `system_devpt_reports/fireflow_app/README.md` | INT-01/02/03/04/07, FIN-01…08, OPS-02/04, DOC-01 |
 | `system_devpt_reports/kernel/README.md` | KRN-02/04/05/06/07/08, DOC-03/07, DBT-01/02/03 |
+| `system_devpt_reports/kernel_graph/README.md` | Kernel graph extension: read-only API, plugin wiring, module-scoped knowledge facts (no loophole IDs) |
 | `system_devpt_reports/populaDyn_simu/README.md` | SIM-01/02/03 |
 | `system_devpt_reports/sim_twn/README.md` | Pointer to register/log + STR-01 freeze guard |
 
@@ -75,6 +93,26 @@ Plan-mode rule: do NOT re-verify checklist steps 1-5 by reading 10+ implementati
 
 ## Core Invariants (do not reinvent)
 
+- **Iteration history in kernel:** the kernel is the *active* log. At iteration close write a structured spec with `scripts/dev/record_iteration.py --spec <file.json> --write --render` — it adds one `project_history` node (kind `iteration_log`, full body in metadata) + one thin `dev_change` event, then regenerates `04_iteration_log.md`. Never hand-edit that generated file. Legacy backfill: `scripts/dev/import_iteration_log.py`; plan handouts: `scripts/dev/import_plan_state.py`. `graph.json` is likewise derived.
+
+  Iteration spec JSON (`--spec` file):
+
+  ```json
+  {
+    "iteration": 50,
+    "date": "2026-11-28",
+    "tag": "short topic (optional)",
+    "goal": "one line",
+    "outcome": "PASS | PARTIAL | FAIL — one-line reason",
+    "changes": [["file.py:symbol", "what changed"]],
+    "tests": [["suite", "result / new tests"]],
+    "register_changes": ["ID -> closed/new/re-rated"],
+    "open": ["remaining item"]
+  }
+  ```
+
+  `changes`/`tests` accept `[name, detail]` pairs or plain strings (rendered as
+  markdown tables); `register_changes`/`open` become bullets.
 - **Git = syntactic lineage** `sim@commit` via `kernel/git_version.py:sim_commit(sim)` scoped per-sim patterns (`simulators/<sim>/**`, `modules/stock_analyser/**` via manifest); fallback hash.
 - **Kernel = semantic validity** `ACTIVE→HISTORICAL` per-sim concept-level (`kernel/validity.py:mark_stale_findings` + `affected_by` via ontology-aware `_load_ontology_concepts()` from `modules/simulators/<sim>/ontology.yaml`).
 - **Consolidated = materialized view** `kernel/compression_engine.py:recompute_consolidated` (`<2` remaining → `HISTORICAL`, else recomputed `avg_delta`).

@@ -7,10 +7,12 @@
   ".pyo"
  ],
  "files": {
-  "codebase/modules/digital_twins/calibration_engine.py": "72b1b07d8f889de10a791e1561640ef1e26775e502c85dce148998127dbd27c5",
+  "codebase/modules/digital_twins/VAULT_EXPORT_NOTE.md": "577e57cc477019295f9e9cdb4b774cdc552253c4abb13384236bc709dbe7a502",
+  "codebase/modules/digital_twins/calibration_engine.py": "ac6e11d3ef1165d9cbcc12eeaae76ac43beb527e394807ca8c8dfb9669f27ea2",
   "codebase/modules/digital_twins/capacity_slice.py": "0cdefcc950e8bcc64d0c81ee686256de7d8def5b858068ae0ce90bfc4e38e34a",
   "codebase/modules/digital_twins/city_adapters.py": "e3e2293f7d6c70ce282dc10a0a17c9e07d4e7e14f8b36a3245321edd08980c12",
   "codebase/modules/digital_twins/city_initializer.py": "e19cdd7e52897d4f40424b14bd444ccd6cdc3e20d7c50c6e786fc3e8087ed310",
+  "codebase/modules/digital_twins/city_relations.py": "5640526adcea1589c89a7be689746257b59b829d93933e3ee624c662d6974eab",
   "codebase/modules/digital_twins/city_series.py": "c81387a32f08b65ea9e41e16ad0f7d687480376491ff867d39de54a931a75d23",
   "codebase/modules/digital_twins/city_state.py": "3b63440b400f033a1c0eb8ae32beb23459ebe4dd264c163f45a193eefbb7c475",
   "codebase/modules/digital_twins/city_twin.py": "0fc12c151f7ec3c8f6a023b19419ee03b4016065846c7a0afc794d119ad70305",
@@ -19,7 +21,7 @@
   "codebase/modules/digital_twins/digital_twin_manager.py": "bd95c5e256f5edacabe507792dc2b1d2e77d1738342cdbf18bd8c265c7335dba",
   "codebase/modules/digital_twins/flywheel.py": "8cc87f95fa29783505c330dcd72d9572f9a1bf866675619d7cbaf1e189cb783b",
   "codebase/modules/digital_twins/human_twin.py": "3420f7b4b2992c347891616594e7adac8a28d03d22af0d7a42e2f45bda14822b",
-  "codebase/modules/digital_twins/policy_experiments.py": "b25e6db585944705136f651fb7a23c9b7ea25aa4fa11706f740d75486474b1d7",
+  "codebase/modules/digital_twins/policy_experiments.py": "251551bfc0bb11122e3bc994689ed44eeaa44c262bc5849b6f1d4f5f2f65f868",
   "codebase/modules/digital_twins/reporter_reliability.py": "12c2cabd43695c2a183a91be5cb6462aaa687a03d38385b17cea521675e00ea6",
   "codebase/modules/digital_twins/twin_versioning.py": "67b8f89ce77ecb75af7930cfaea8a0904623440761a7bafca511a05f1416de32",
   "codebase/modules/simulators/popula_dyn/behavior_registry.py": "f005b457ac84476694aca67639263908db75af79c77f06aadcea8ae9ac42bc2a",
@@ -70,7 +72,7 @@
   "codebase/modules/simulators/popula_dyn/simulations_config/startup_company.yaml": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "codebase/modules/simulators/popula_dyn/static/game.html": "b980fc1c85694a44794764d4146d84d94a4a8535e4610fcc138faf44d476ecbc"
  },
- "generated_at": "2026-11-08T06:19:07.757324+00:00",
+ "generated_at": "2026-12-06T08:23:50.180361+00:00",
  "note": "Frozen TWN/SIM code. Updating this file is manual; see H01.",
  "roots": [
   "codebase/modules/digital_twins",

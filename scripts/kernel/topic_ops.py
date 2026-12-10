@@ -466,6 +466,16 @@ def run_doctor(args) -> int:
         print(f"  signals      : {signals} contradiction_detected_*")
         print(f"  db           : journal={journal} busy_timeout={busy_ms}ms "
               f"write_probe={lock_probe}")
+        reg = report.get("capability_registry", {})
+        if reg:
+            rcounts = reg.get("counts", {})
+            print(f"  registry     : {reg.get('total')} entries "
+                  f"(ACTIVE {rcounts.get('ACTIVE', 0)} / PARTIAL "
+                  f"{rcounts.get('PARTIALLY_ACTIVE', 0)} / DORMANT "
+                  f"{rcounts.get('DORMANT', 0)} / DEPRECATED "
+                  f"{rcounts.get('DEPRECATED', 0)})")
+            print(f"  deprecate    : {len(reg.get('deprecation_candidates', []))} "
+                  f"DORMANT entries with no consumer")
         for t in topics_out:
             print(f"  topic {t['topic']}: {t['nodes']}n/{t['edges']}e | "
                   f"export={t['export']} | dangling={t['dangling']}")

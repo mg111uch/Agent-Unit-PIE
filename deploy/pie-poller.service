@@ -1,0 +1,21 @@
+[Unit]
+# F-02 / INT-01: unattended FireFlow outbox -> ff_inbox -> kernel_bus bridge.
+# Copy to /etc/systemd/system/ and enable --now alongside pie.service.
+# FIREFLOW_URL and PIE_AGENT_KEY come from /etc/pie/pie.env — no secrets here.
+Description=PIE FireFlow event poller
+After=network-online.target pie.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pie
+WorkingDirectory=/srv/pie
+EnvironmentFile=/etc/pie/pie.env
+ExecStart=/opt/conda/envs/myenv/bin/python scripts/kernel/pie_poller.py --loop --interval 60
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+KillSignal=SIGTERM
+
+[Install]
+WantedBy=multi-user.target

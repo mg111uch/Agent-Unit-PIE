@@ -40,9 +40,14 @@ The economy module turns PIE cognition into **earning**: score demand with evide
 | Prospect discovery + ranking | `discovery.py`: manual/signal collectors; **honest deferred stubs for live Udyam / GeM / ONDC**; `rank()` dedups and orders by pain with decision attached |
 | Service templates + quote | `service_templates.py`: 2 seeds (`supplier_discovery_100`, `price_collection_50`); cost-plus quote; `instantiate()` emits FireFlow tasks + PIE proposal envelope |
 | Outreach drafts + gates | `outreach.py`: evidence-only drafts (STOP footer), approval gate (price/confidence), keyword response classifier, 7-day frequency cap |
+| Outreach transport policy (H42) | FireFlow owns mode/preflight/suppression/audit: `OUTREACH_MODE=disabled|sink|live`, sink-first outbox, provenance gate, atomic caps; **live blocked on D2** (sender domain + counsel). PIE remains draft/queue-only — `economic_*` cannot send. Policy: FireFlow `backend/outreach_policy.md`; classifier/opt-out regex kept in sync with `outreach.py`. |
 | Delivery bridge + margin gate | `delivery.py`: template→project tree; `check_margin()` blocks negative-contribution payouts; `worker_brief()` earn-path instructions |
 | Revenue metrics + experiments | `revenue.py`: funnel conversions, time-to-first-revenue, min-N A/B with kernel-ready findings |
 | Live discovery job | `revenue_job.py`: real 2026 expansion seeds → rank → top-5 priced offers; persists to `economy.db`, **sends nothing** |
+| Revenue runner + daily digest (H43) | `revenue_runner.py`: one drafting-only daily cycle (refresh drop folder → rank → draft → queue tier-1 approvals → poller skip → funnel → digest), file lock + `runner_runs` same-day idempotency + dry run (no writes) + LLM ₹ cap; never sends/approves/moves money. `daily_digest.py`: honest Markdown/JSON digest (unknown ≠ 0, "No outreach recorded yet", backup/off-machine, LLM spend, next 3 actions). Local file only until FireFlow is deployed; timer `deploy/pie-revenue-runner.*` ships disabled (D3). |
+| Pilot rehearsal + readiness (H48) | `pilot_rehearsal.py`: platform (magic-link portal over HTTP) and manual-delivery variants on scratch data, replay with zero duplicates, 9 negative cases, scratch-only guard, machine-readable result. `readiness.py`: computed G1 checklist (MET / NOT MET / UNKNOWN + reason), shown in the digest and State Brief; never enables anything. Runbook: `system_devpt_reports/sim_twn/first_pilot_runbook.md`. |
+| Human-led pilot ledger (H52) | `pilot_ledger.py`: warm-lead intake (minimal PII, allowed provenance, erase), idempotent event recorder (`human_sent` → … → `payment_received`, illegal order and agent-recorded money rejected, opt-out suppresses contact events), actor/time audit. `pilot_funnel.py`: system+manual funnel with per-stage origin counts and `time_to_first_revenue` from either origin. `pilot_draft.py`: evidence-only draft with opt-out line. `pilot_learning.py`: n = 1 HYPOTHESIS kernel finding with provenance stamps. `pilot_manual_rehearsal.py`: recorder end-to-end, replay adds zero, four negatives rejected. `pilot_cli.py` + approvals page section. Record-only — never sends or moves money. |
+| Rehearsal boundary + cross-process proof (H54) | `rehearsal_map.py`: every H48 step → process/store/boundary/stub with what the stub does not prove (0/32 cross-process, 15 stubs). `scripts/ops/rehearsal_boundary.py`: starts real PIE + FireFlow on scratch (`FLOW_TEST_DB` file DB, `MONEY_MODE=test`, `OUTREACH_MODE=sink`, scoped keys), exercises outbox → poller → ff_inbox → kernel marker + `capital_flow`, replay (zero new rows), malformed/replayed event, scope violation, kill switch, FF down/restart (no loss, no duplicate), and teardown; 26 checks. Readiness splits in-process vs cross-process; State Brief `rehearsal` section. |
 
 ### 2.3 Job-search agent
 | Feature | Notes |
@@ -68,7 +73,7 @@ Never build a LinkedIn scraper/automation bot; use official APIs, public ATS fee
 | INT-07 | `company_twin_schema.py` — one `company_twin.v1` with shared truth tiers |
 | REV-02/03/04 | GeM CSV import; `delivery.assign_executors`/`capacity_plan`; `qc.py` primitives |
 | REV-07 | `portal.py` magic-link accept → invoice → download → one ledger tx |
-| STR-05 | `approvals.py` + `/approvals` page; human-only decisions |
+| STR-05 | `approvals.py` (`DEV_LADDER`, `batch()`) + `approval_store.decide_batch()` + `/approvals` page; human-only money/outreach/kernel |
 
 ## 3. Runbook (next-agent)
 

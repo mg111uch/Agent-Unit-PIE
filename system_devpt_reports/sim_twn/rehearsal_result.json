@@ -1,0 +1,419 @@
+{
+ "schema": "pilot_rehearsal/1",
+ "started_at": "2026-12-08T07:31:52.343341+00:00",
+ "scratch_root": "/tmp/pie_scratch_h48_run",
+ "variants": {
+  "platform": {
+   "variant": "platform",
+   "replay": 1,
+   "ok": true,
+   "steps": [
+    {
+     "name": "prospect",
+     "status": "ok",
+     "detail": "prospect reh_platform_p1"
+    },
+    {
+     "name": "rank",
+     "status": "ok",
+     "detail": "ranked PILOT score=0.788"
+    },
+    {
+     "name": "draft",
+     "status": "ok",
+     "detail": "draft price=5000.0"
+    },
+    {
+     "name": "approve",
+     "status": "ok",
+     "detail": "approved apv_reh_platform_1 by rehearsal_approver"
+    },
+    {
+     "name": "send",
+     "status": "ok",
+     "detail": "sink send recorded (no transport call)"
+    },
+    {
+     "name": "reply",
+     "status": "ok",
+     "detail": "reply classified interested"
+    },
+    {
+     "name": "proposal",
+     "status": "ok",
+     "detail": "proposal prop_8108579f925b"
+    },
+    {
+     "name": "accept_http",
+     "status": "ok",
+     "detail": "HTTP accept invoice=INV-20261208-8108579f925b"
+    },
+    {
+     "name": "capacity",
+     "status": "ok",
+     "detail": "executors={'rehearsal_agent_a': 1, 'rehearsal_agent_b': 1} margin=0.7"
+    },
+    {
+     "name": "deliver",
+     "status": "ok",
+     "detail": "deliverable reh_platform_p1.md"
+    },
+    {
+     "name": "qc",
+     "status": "ok",
+     "detail": "QC agreed=1 accuracy=1.0"
+    },
+    {
+     "name": "download",
+     "status": "ok",
+     "detail": "HTTP download 86 bytes"
+    },
+    {
+     "name": "payment",
+     "status": "ok",
+     "detail": "one ledger tx portal:prop_8108579f925b"
+    },
+    {
+     "name": "outbox",
+     "status": "ok",
+     "detail": "kernel event applied; replay duplicates=1"
+    },
+    {
+     "name": "funnel",
+     "status": "ok",
+     "detail": "won=1 margin=3500.0"
+    },
+    {
+     "name": "refund",
+     "status": "ok",
+     "detail": "refund 50% recorded once"
+    }
+   ]
+  },
+  "manual": {
+   "variant": "manual",
+   "replay": 1,
+   "ok": true,
+   "steps": [
+    {
+     "name": "prospect",
+     "status": "ok",
+     "detail": "prospect reh_manual_p1"
+    },
+    {
+     "name": "rank",
+     "status": "ok",
+     "detail": "ranked PILOT score=0.788"
+    },
+    {
+     "name": "draft",
+     "status": "ok",
+     "detail": "draft price=5000.0"
+    },
+    {
+     "name": "approve",
+     "status": "ok",
+     "detail": "approved apv_reh_manual_1 by rehearsal_approver"
+    },
+    {
+     "name": "send",
+     "status": "ok",
+     "detail": "sink send recorded (no transport call)"
+    },
+    {
+     "name": "reply",
+     "status": "ok",
+     "detail": "reply classified interested"
+    },
+    {
+     "name": "proposal",
+     "status": "ok",
+     "detail": "manual proposal prop_manual_1"
+    },
+    {
+     "name": "accept_http",
+     "status": "ok",
+     "detail": "accepted from recorded attestation (no portal)"
+    },
+    {
+     "name": "capacity",
+     "status": "ok",
+     "detail": "executors={'rehearsal_agent_a': 1, 'rehearsal_agent_b': 1} margin=0.7"
+    },
+    {
+     "name": "deliver",
+     "status": "ok",
+     "detail": "deliverable reh_manual_p1.md"
+    },
+    {
+     "name": "qc",
+     "status": "ok",
+     "detail": "QC agreed=1 accuracy=1.0"
+    },
+    {
+     "name": "download",
+     "status": "ok",
+     "detail": "deliverable attached manually"
+    },
+    {
+     "name": "payment",
+     "status": "ok",
+     "detail": "one ledger tx portal:prop_manual_1"
+    },
+    {
+     "name": "outbox",
+     "status": "ok",
+     "detail": "kernel event applied; replay duplicates=1"
+    },
+    {
+     "name": "funnel",
+     "status": "ok",
+     "detail": "won=1 margin=7000.0"
+    },
+    {
+     "name": "refund",
+     "status": "ok",
+     "detail": "refund 50% recorded once"
+    }
+   ]
+  }
+ },
+ "replay": {
+  "platform": {
+   "second_ok": false,
+   "before": {
+    "prospects": 1,
+    "proposals": 1,
+    "transactions": 3,
+    "approvals": 1,
+    "runner_runs": 0,
+    "ff_inbox": 1
+   },
+   "after": {
+    "prospects": 1,
+    "proposals": 1,
+    "transactions": 3,
+    "approvals": 1,
+    "runner_runs": 0,
+    "ff_inbox": 1
+   },
+   "added": {},
+   "zero_duplicates": true,
+   "steps": [
+    {
+     "name": "prospect",
+     "status": "ok",
+     "detail": "prospect reh_platform_p1"
+    },
+    {
+     "name": "rank",
+     "status": "ok",
+     "detail": "ranked PILOT score=0.788"
+    },
+    {
+     "name": "draft",
+     "status": "ok",
+     "detail": "draft price=5000.0"
+    },
+    {
+     "name": "approve",
+     "status": "ok",
+     "detail": "approved apv_reh_platform_1 by rehearsal_approver"
+    },
+    {
+     "name": "send",
+     "status": "ok",
+     "detail": "sink send recorded (no transport call)"
+    },
+    {
+     "name": "reply",
+     "status": "ok",
+     "detail": "reply classified interested"
+    },
+    {
+     "name": "proposal",
+     "status": "ok",
+     "detail": "proposal prop_8108579f925b"
+    },
+    {
+     "name": "accept_http",
+     "status": "ok",
+     "detail": "HTTP accept invoice=INV-20261208-8108579f925b"
+    },
+    {
+     "name": "capacity",
+     "status": "ok",
+     "detail": "executors={'rehearsal_agent_a': 1, 'rehearsal_agent_b': 1} margin=0.7"
+    },
+    {
+     "name": "deliver",
+     "status": "ok",
+     "detail": "deliverable reh_platform_p1.md"
+    },
+    {
+     "name": "qc",
+     "status": "ok",
+     "detail": "QC agreed=1 accuracy=1.0"
+    },
+    {
+     "name": "download",
+     "status": "ok",
+     "detail": "HTTP download 86 bytes"
+    },
+    {
+     "name": "payment",
+     "status": "fail",
+     "detail": "KeyError: 'tx_id'"
+    }
+   ]
+  },
+  "manual": {
+   "second_ok": false,
+   "before": {
+    "prospects": 2,
+    "proposals": 2,
+    "transactions": 6,
+    "approvals": 2,
+    "runner_runs": 0,
+    "ff_inbox": 2
+   },
+   "after": {
+    "prospects": 2,
+    "proposals": 2,
+    "transactions": 6,
+    "approvals": 2,
+    "runner_runs": 0,
+    "ff_inbox": 2
+   },
+   "added": {},
+   "zero_duplicates": true,
+   "steps": [
+    {
+     "name": "prospect",
+     "status": "ok",
+     "detail": "prospect reh_manual_p1"
+    },
+    {
+     "name": "rank",
+     "status": "ok",
+     "detail": "ranked PILOT score=0.788"
+    },
+    {
+     "name": "draft",
+     "status": "ok",
+     "detail": "draft price=5000.0"
+    },
+    {
+     "name": "approve",
+     "status": "ok",
+     "detail": "approved apv_reh_manual_1 by rehearsal_approver"
+    },
+    {
+     "name": "send",
+     "status": "ok",
+     "detail": "sink send recorded (no transport call)"
+    },
+    {
+     "name": "reply",
+     "status": "ok",
+     "detail": "reply classified interested"
+    },
+    {
+     "name": "proposal",
+     "status": "ok",
+     "detail": "manual proposal prop_manual_1"
+    },
+    {
+     "name": "accept_http",
+     "status": "ok",
+     "detail": "accepted from recorded attestation (no portal)"
+    },
+    {
+     "name": "capacity",
+     "status": "ok",
+     "detail": "executors={'rehearsal_agent_a': 1, 'rehearsal_agent_b': 1} margin=0.7"
+    },
+    {
+     "name": "deliver",
+     "status": "ok",
+     "detail": "deliverable reh_manual_p1.md"
+    },
+    {
+     "name": "qc",
+     "status": "ok",
+     "detail": "QC agreed=1 accuracy=1.0"
+    },
+    {
+     "name": "download",
+     "status": "ok",
+     "detail": "deliverable attached manually"
+    },
+    {
+     "name": "payment",
+     "status": "fail",
+     "detail": "KeyError: 'tx_id'"
+    }
+   ]
+  }
+ },
+ "negatives": [
+  {
+   "case": "expired_token",
+   "rejected": true,
+   "reason": "PermissionError: expired token rejected"
+  },
+  {
+   "case": "used_token",
+   "rejected": true,
+   "reason": "PermissionError: used token rejected; no second payment"
+  },
+  {
+   "case": "wrong_scope_token",
+   "rejected": true,
+   "reason": "PermissionError: customer token lacks approver scope"
+  },
+  {
+   "case": "approve_without_provenance",
+   "rejected": true,
+   "reason": "PermissionError: approval without a prospect"
+  },
+  {
+   "case": "send_to_suppressed",
+   "rejected": true,
+   "reason": "PermissionError: address is suppressed"
+  },
+  {
+   "case": "payout_above_margin",
+   "rejected": true,
+   "reason": "PermissionError: over-payout rejected by margin gate"
+  },
+  {
+   "case": "agent_key_approve",
+   "rejected": true,
+   "reason": "PermissionError: agent key cannot approve or send"
+  },
+  {
+   "case": "kill_switch_on",
+   "rejected": true,
+   "reason": "PermissionError: kill switch on"
+  },
+  {
+   "case": "mode_disabled",
+   "rejected": true,
+   "reason": "PermissionError: OUTREACH_MODE disabled"
+  }
+ ],
+ "runtime_s": 0.35,
+ "within_budget": true,
+ "negatives_passed": true,
+ "finished_at": "2026-12-08T07:31:52.688695+00:00",
+ "ok": true,
+ "readiness": {
+  "met": 2,
+  "not_met": 5,
+  "unknown": 6,
+  "total": 13,
+  "pilot_ready": false
+ },
+ "scratch_result": "/tmp/pie_scratch_h48_run/data/rehearsal/last_result.json"
+}

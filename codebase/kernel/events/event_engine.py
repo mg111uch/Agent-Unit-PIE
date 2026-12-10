@@ -17,6 +17,32 @@ from kernel.utils.ids import generate_id
 
 logger = get_child_logger("event_engine")
 
+
+def _event_from_dict(data: dict):
+    """Rebuild an EventSchema (nested dataclasses) from `EventSchema.to_dict()`."""
+    from kernel.schemas.event_schema import (
+        EventEvidence, EventLocation, EventMetadata, EventMetrics,
+        EventParticipant, EventRelation, EventSchema, EventSource,
+    )
+
+    def one(key, cls):
+        value = data.get(key)
+        return cls(**value) if isinstance(value, dict) else value
+
+    def many(key, cls):
+        return [cls(**x) if isinstance(x, dict) else x
+                for x in (data.get(key) or [])]
+
+    row = dict(data)
+    for key, cls in (("source", EventSource), ("location", EventLocation),
+                     ("metrics", EventMetrics), ("metadata", EventMetadata)):
+        row[key] = one(key, cls)
+    for key, cls in (("participants", EventParticipant),
+                     ("evidence", EventEvidence), ("relations", EventRelation)):
+        row[key] = many(key, cls)
+    return EventSchema(**row)
+
+
 # EVENT HANDLER
 
 EventHandler = Callable[[EventSchema], Optional[Any]]
@@ -35,6 +61,42 @@ class EventEngine:
             EventSchema
         ] = []
         self.max_recent_events = 1000
+        self._events_hydrated = False
+
+    # HYDRATION (persisted events survive a restart)
+    def hydrate_events(self) -> int:
+        """Load persisted events from kernel.db into recent_events (idempotent)."""
+        if self._events_hydrated:
+            return 0
+        try:
+            import json
+            import sqlite3
+            from kernel.persistence.db import DB_PATH
+            known = {e.event_id for e in self.recent_events}
+            loaded = 0
+            # Fresh per-thread connection: the shared RO connection is not
+            # safe when a TestClient/server thread used it first.
+            with sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True) as conn:
+                rows = conn.execute(
+                    "SELECT data_json FROM generic_memory WHERE memory_type='episodic'"
+                ).fetchall()
+            for (raw,) in rows:
+                data = json.loads(raw) if isinstance(raw, str) else raw
+                if not isinstance(data, dict) or not {"event_id", "event_type"} <= set(data):
+                    continue  # Episodes/signals share this memory type
+                if data["event_id"] in known:
+                    continue
+                self.recent_events.append(_event_from_dict(data))
+                self.event_history.append(data["event_id"])
+                known.add(data["event_id"])
+                loaded += 1
+                if len(self.recent_events) >= self.max_recent_events:
+                    break
+        except Exception as e:
+            logger.warning(f"event hydration failed: {e}")
+            return 0
+        self._events_hydrated = True
+        return loaded
 
     # EVENT EMISSION
     def emit_event(
@@ -131,6 +193,7 @@ class EventEngine:
         signal_references: Optional[List[str]] = None,
         persist: bool = True,
         trigger_handlers: bool = True,
+        create_episode: bool = True,
     ) -> EventSchema:
         event = EventSchema.create(
             event_type=event_type,
@@ -162,6 +225,7 @@ class EventEngine:
             event=event,
             persist=persist,
             trigger_handlers=trigger_handlers,
+            create_episode=create_episode,
         )
     # SIGNAL -> EVENT
     def create_event_from_signal(
@@ -263,6 +327,8 @@ class EventEngine:
         unit_id: Optional[str] = None,
         limit: int = 100,
     ) -> List[Dict[str, Any]]:
+        if not self._events_hydrated:
+            self.hydrate_events()
         events = self.recent_events
         if event_types:
             events = [
@@ -291,6 +357,8 @@ class EventEngine:
         limit: int = 10,
         event_type: Optional[str] = None
     ) -> List[EventSchema]:
+        if not self._events_hydrated:
+            self.hydrate_events()
         events = self.recent_events
         if event_type:
             events = [
@@ -354,6 +422,7 @@ class EventEngine:
     # CLEAR
     def clear_recent_events(self):
         self.recent_events.clear()
+        self._events_hydrated = True  # explicit clear must not immediately refill
         logger.warning(
             "Recent events cleared"
         )

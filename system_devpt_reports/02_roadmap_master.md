@@ -22,7 +22,7 @@ Horizons (not phases — these are priorities, re-rank every iteration):
 
 | Gate | Definition (all must hold) | Status |
 |---|---|---|
-| **G0 Loop Proof** | one real test-mode task + payment crosses transport → kernel event → signal → retrievable by PIE; replay is a no-op; actor = agent account | ❓/⬜ |
+| **G0 Loop Proof** | one real test-mode task + payment crosses transport → kernel event → signal → retrievable by PIE; replay is a no-op; actor = agent account | ✅ (iterations 4/20: live transport + replay no-op + agent actor; F-02 closed) |
 | **G1 First paid pilot** | PIE-found prospect → human-approved outreach → proposal accepted → delivered → payment recorded in ledger → PIE receives actual result | ❓ (no doc records one) |
 | **G2 One customer, ten tasks** | 10 successful deliveries, positive contribution margin | ⬜ |
 | **G3 Acquisition→delivery automated** | PIE discovers → FireFlow acquires → workers/agents execute → agent validates → automatic delivery | ⬜ |
@@ -38,8 +38,8 @@ Horizons (not phases — these are priorities, re-rank every iteration):
 ## 3. Work tracks
 
 ### 3.1 Loop & plumbing (Now)
-- FireFlow **outbox → PIE poller/webhook → `kernel_bus`**, idempotent, DLQ, replay (INT-01).
-- Dedicated **agent account/scoped key** for PIE; `actor_type` on every mutation (INT-02).
+- ✅ FireFlow **outbox → PIE poller → `kernel_bus`**, idempotent, DLQ, replay (INT-01; F-02).
+- ✅ Dedicated **agent account/scoped key** for PIE; `actor_type` on every mutation (INT-02; F-02).
 - Version stamps (`app@commit`, `fee_policy_version`, `offer_template_version`) on economic findings (INT-06).
 - CLI-proxy contract tests, timeouts, `UNSCORED` fallback (INT-03); ownership map `market.db` vs FireFlow (INT-04).
 - ≤15-verb **economic API** toolset for the agent (INT-05): discover_prospects, get_prospect, create_opportunity, score_opportunity, create_offer, create_outreach, record_response, create_proposal, create_contract, create_project, create_task, verify_result, get_settlement, get_unit_economics, record_learning.

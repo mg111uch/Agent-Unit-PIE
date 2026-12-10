@@ -17,6 +17,7 @@
  .tier2{border-left:3px solid #b38a3a} .tier1{border-left:3px solid #3a7ab3}
  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
  #msg{color:#c9a227;min-height:18px}
+ h2{font-size:14px;margin:22px 0 8px} pre{white-space:pre-wrap;word-break:break-word}
 </style>
 </head>
 <body>
@@ -27,11 +28,47 @@
   <input id="jwt" placeholder="human JWT (blank in dev)" size="28">
   <button id="save">Use token</button>
   <button id="refresh">Refresh</button>
+  <button id="batch">Approve low-risk</button>
 </header>
 <main>
-  <p class="meta">Tier 3 (money / first sends / legal) needs two distinct humans. A requester can never approve their own action.</p>
+  <p class="meta">Tier 3 (money / first sends / legal) needs two distinct humans. A requester can never approve their own action. "Approve low-risk" batches only internal tier 1–2 items — money, outreach sends and kernel/workflow changes stay individual.</p>
   <div id="msg"></div>
   <div id="list">Loading…</div>
+
+  <section id="pilot">
+    <h2>Human-led pilot</h2>
+    <p class="meta">Record-only: this page never sends, contacts or pays. Manual events feed the funnel with a system/manual split. Money and acceptance events need an operator role. Manual outreach still follows the H42 outreach policy and the D2 live-mode decision.</p>
+    <pre id="pilotFunnel" class="meta">Loading…</pre>
+    <div id="pilotLeads"></div>
+    <div class="card">
+      <strong>Add warm lead</strong>
+      <div class="row">
+        <input id="pCompany" placeholder="company">
+        <input id="pHow" placeholder="how you know them">
+        <select id="pProvenance"><option>referral</option><option>inbound</option><option>existing_relationship</option></select>
+        <input id="pRole" placeholder="role (optional)">
+        <button id="pAddLead">Save lead</button>
+      </div>
+    </div>
+    <div class="card">
+      <strong>Record manual event</strong>
+      <div class="row">
+        <input id="pLead" placeholder="lead_id">
+        <select id="pType"><option>human_sent</option><option>reply_received</option><option>meeting_held</option><option>proposal_sent</option><option>accepted</option><option>deliverable_sent</option><option>invoice_issued</option><option>payment_received</option><option>declined</option><option>opt_out</option></select>
+        <input id="pKey" placeholder="unique event key">
+        <input id="pAmount" type="number" placeholder="amount paise (payment)">
+        <button id="pAddEvent">Record</button>
+      </div>
+    </div>
+    <div class="card">
+      <strong>Evidence-only draft</strong>
+      <div class="row">
+        <input id="pOffer" placeholder="offer (optional)">
+        <button id="pDraft">Draft for lead</button>
+      </div>
+      <pre id="pDraftOut" class="meta"></pre>
+    </div>
+  </section>
 </main>
 <script src="approvals.js"></script>
 </body>

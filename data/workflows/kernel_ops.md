@@ -17,7 +17,7 @@ Only `ACTIVE` findings for that simulator are returned (HISTORICAL filtered). Us
 
 ## Version Sync
 
-Per-simulator Git lineage (Phase 0 refactor):
+Per-simulator Git lineage (initial kernel integration):
 
 ```bash
 conda run -n myenv python -c "from kernel.simulation_version import sync_from_git; print(sync_from_git('popula_dyn'))"
@@ -55,20 +55,61 @@ sessions find it via `kernel_retrieve`.
 ## Topic Graphs CLI
 
 All topic graph mutations go through kernel semantic memory; never hand-edit
-`data/topics/<topic>/graph.json` (it is a regenerated view):
+`data/topics/<topic>/graph.json` (it is a regenerated view). `project_history`
+also holds `iteration_log`, `iteration_seed`, `handout_log` and
+`module_knowledge` nodes, so it is the first stop for development history.
 
 ```bash
-conda run -n myenv python scripts/kernel/topic_ops.py topics                 # list topics
-conda run -n myenv python scripts/kernel/topic_ops.py add-node --topic T \
-  --name N --premise P [--side decision]                              # create/append node
-conda run -n myenv python scripts/kernel/topic_ops.py add-edge  --topic T \
-  --source A --target B --relation {contradicts,requires,supports}    # append edge
-conda run -n myenv python scripts/kernel/topic_ops.py list --topic T [--side S]
+# inspect
+conda run -n myenv python scripts/kernel/topic_ops.py topics
+conda run -n myenv python scripts/kernel/topic_ops.py list --topic T [--side S] [--json]
+conda run -n myenv python scripts/kernel/topic_ops.py neighbors --topic T --name N [--json]
+# mutate
+conda run -n myenv python scripts/kernel/topic_ops.py add-node --topic T --name N \
+  --premise P [--side decision|argument|pro|con|neutral] \
+  [--type observation|argument] [--metadata JSON] [--evidence TOPIC:NAME] \
+  [--supersedes NAME] [--stance agree|disagree|neutral] [--force]
+conda run -n myenv python scripts/kernel/topic_ops.py add-edge --topic T \
+  --source A --target B \
+  --relation {contradicts,requires,supports,supersedes} [--force]
+conda run -n myenv python scripts/kernel/topic_ops.py set-stance --topic T --name N \
+  --stance agree
+conda run -n myenv python scripts/kernel/topic_ops.py batch --file spec.json [--topic T]
+conda run -n myenv python scripts/kernel/topic_ops.py delete-node|delete-edge|delete-topic ...
 ```
 
 `add-node` bootstraps a new topic on first use; every other command errors
 with exit 1 if the topic does not exist. Global flags: `--dry-run`, `--json`,
-`--quiet/-q` (before or after the subcommand).
+`--quiet/-q` (before or after the subcommand). `batch` uses one hydrate and one
+export — prefer it for multi-node writes.
+
+## Doctor And Health Check
+
+```bash
+conda run -n myenv python scripts/kernel/topic_ops.py doctor [--json]
+```
+
+Reports DB integrity, log rows, contradiction signals, journal mode, busy
+timeout, write probe, activation-registry counts (KRN-01) and per-topic export
+parity. Exit 1 means an issue: stale export, dangling edge, locked writer, or
+>200 log rows. If integrity fails, **stop writing**: preserve the file and use
+`scripts/kernel/rebuild_db.py` (logical rebuild → verify → backup → swap), then
+re-run `doctor`. Deep recovery notes: `system_devpt_reports/kernel/usage.md`.
+
+## Active History And Kernel Logging
+
+The kernel is the active development log; `04_iteration_log.md` is a generated
+view. At iteration close:
+
+```bash
+conda run -n myenv python scripts/dev/record_iteration.py --spec iter.json --write --render
+conda run -n myenv python scripts/dev/render_iteration_log.py --check
+```
+
+Related: `scripts/dev/import_plan_state.py` (handouts → `handout_log` nodes),
+`scripts/dev/distill_history.py` (typed `module_knowledge` facts, `--upgrade`
+for older nodes), and `scripts/dev/import_iteration_log.py` (legacy backfill).
+Never hand-edit the generated markdown or `graph.json`.
 
 ## Contradiction Signals
 
@@ -88,7 +129,7 @@ Do not re-implement detection elsewhere — it is kernel-side by design.
 
 ## Compress Per-Sim
 
-Per-simulator strict isolation: `compression_engine.py:147` groups `ACTIVE` findings by `(outcome, horizon)` per `sim_topic`, creates `consolidated_{sim}_{outcome}` node (keeps `episodic` raw runs immutable at `data/memory/episodic/{sim}_*.json` and `units/simulations/{sim}/`). `virtual_silicon` change → `popula_dyn` not compressed.
+Per-simulator strict isolation: `kernel/compression_engine.py:CompressionEngine` groups `ACTIVE` findings by `(simulator, outcome, horizon//10)` into `consolidated_{sim}_{outcome}_{bucket}` nodes. `min_support` gates consolidation; consolidated nodes and search metadata carry `n`/`min_support`. `episodic` raw runs stay immutable at `data/memory/episodic/{sim}_*.json` and `data/units/simulations/{sim}/`. A `virtual_silicon` change does not compress `popula_dyn`.
 
 ```bash
 conda run -n myenv python -c "from kernel.compression_engine import CompressionEngine; print(CompressionEngine().compress_observations())"
@@ -111,6 +152,9 @@ it should persist this learning so future agents benefit.
    - Enables contradiction detection via kernel
 
 3. **Kernel memory** for cross-session learning:
+   use `scripts/dev/record_iteration.py` for iteration-level history (see
+   Active History And Kernel Logging); `record_removal.py` remains the path for
+   intentional-removal rationale:
    ```bash
    # Store workflow improvement as a decision
    conda run -n myenv python scripts/dev/record_removal.py \
@@ -129,8 +173,15 @@ it should persist this learning so future agents benefit.
 
 Kernel logging writes every INFO+ record to the `logs` table of
 `data/kernel.db`. Hot-path object logs are DEBUG already; only meaningful
-events accumulate now. When acting as maintenance agent (or after long
-sessions), check the count:
+events accumulate now. After long sessions, `doctor` reports the count along
+with integrity, lock probe and registry counts (see Doctor And Health Check):
+
+```bash
+conda run -n myenv python scripts/kernel/topic_ops.py doctor
+# log rows     : 200
+```
+
+Fallback read-only SQL if you only need the count:
 
 ```bash
 conda run -n myenv python -c "

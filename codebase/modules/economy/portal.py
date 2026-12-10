@@ -11,7 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import secrets
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -33,7 +33,13 @@ def _connect():
 _COLS = ("proposal_id", "token_hash", "customer", "title", "price",
          "currency", "status", "deliverable_path", "request_json",
          "created_at", "accepted_at", "accepted_by", "invoice_id",
-         "paid_at", "payment_ref")
+         "paid_at", "payment_ref", "expires_at", "revoked_at")
+
+
+def _ensure(con) -> None:
+    """Create/migrate the store before any portal read or write (H47)."""
+    con.executescript(ledger.SCHEMA)
+    ledger.migrate_proposals(con)
 
 
 def _now() -> str:
@@ -53,39 +59,65 @@ def _row(r) -> Dict[str, Any]:
 
 def create(customer: str, title: str, price: float,
            deliverable_path: str = "", request: Optional[Dict[str, Any]] = None,
-           currency: str = "INR") -> Dict[str, Any]:
+           currency: str = "INR", token: Optional[str] = None) -> Dict[str, Any]:
+    """Create a proposal; an explicit token makes a replay idempotent.
+
+    `token` is for deterministic callers (the H48 rehearsal). Product callers
+    omit it and get a fresh unguessable link.
+    """
     if not customer.strip() or not title.strip():
         return {"error": "customer and title are required"}
     if float(price) <= 0:
         return {"error": "price must be positive"}
-    token = secrets.token_urlsafe(24)
+    token = token or secrets.token_urlsafe(24)
     pid = "prop_" + _hash(token)[:12]
+    expires = ""
+    if ledger.PROPOSAL_TTL_DAYS > 0:
+        expires = (datetime.now(timezone.utc)
+                   + timedelta(days=ledger.PROPOSAL_TTL_DAYS)).isoformat()
     con = _connect()
     try:
-        con.executescript(ledger.SCHEMA)
+        _ensure(con)
         con.execute(
-            f"INSERT INTO proposals({','.join(_COLS)}) "
+            f"INSERT OR IGNORE INTO proposals({','.join(_COLS)}) "
             f"VALUES({','.join('?' for _ in _COLS)})",
             (pid, _hash(token), customer, title, float(price), currency,
              "sent", deliverable_path or "", json.dumps(request or {}),
-             _now(), "", "", "", "", ""))
+             _now(), "", "", "", "", "", expires, ""))
         con.commit()
     finally:
         con.close()
     proposal = get(token) or {}
-    return {"ok": True, "token": token,
+    return {"ok": True, "token": token, "proposal_id": pid,
             "accept_url": f"/portal/{token}", "proposal": proposal}
 
 
+def _token_alive(proposal: Dict[str, Any]) -> bool:
+    """A token is usable only while neither revoked nor expired."""
+    if proposal.get("revoked_at"):
+        return False
+    expires = proposal.get("expires_at")
+    if not expires:
+        return True  # legacy row that could not be backfilled
+    try:
+        return datetime.fromisoformat(str(expires)) > datetime.now(timezone.utc)
+    except ValueError:
+        return False  # malformed expiry must fail closed
+
+
 def get(token: str) -> Optional[Dict[str, Any]]:
+    """Token lookup; expired/revoked tokens are indistinguishable from unknown."""
     if not token:
         return None
     con = _connect()
     try:
-        con.executescript(ledger.SCHEMA)
+        _ensure(con)
         r = con.execute("SELECT * FROM proposals WHERE token_hash=?",
                         (_hash(token),)).fetchone()
-        return _row(r) if r else None
+        proposal = _row(r) if r else None
+        if not proposal or not _token_alive(proposal):
+            return None
+        return proposal
     finally:
         con.close()
 
@@ -93,7 +125,7 @@ def get(token: str) -> Optional[Dict[str, Any]]:
 def get_by_id(proposal_id: str) -> Optional[Dict[str, Any]]:
     con = _connect()
     try:
-        con.executescript(ledger.SCHEMA)
+        _ensure(con)
         r = con.execute("SELECT * FROM proposals WHERE proposal_id=?",
                         (proposal_id,)).fetchone()
         return _row(r) if r else None
@@ -104,7 +136,7 @@ def get_by_id(proposal_id: str) -> Optional[Dict[str, Any]]:
 def list_all(limit: int = 100) -> list:
     con = _connect()
     try:
-        con.executescript(ledger.SCHEMA)
+        _ensure(con)
         rows = con.execute("SELECT * FROM proposals ORDER BY created_at DESC "
                            "LIMIT ?", (int(limit),)).fetchall()
         return [_row(r) for r in rows]
@@ -128,7 +160,7 @@ def accept(token: str, actor: str = "customer",
         + proposal["proposal_id"].split("_")[-1])
     con = _connect()
     try:
-        con.executescript(ledger.SCHEMA)
+        _ensure(con)
         con.execute(
             "UPDATE proposals SET status='accepted', accepted_at=?, "
             "accepted_by=?, invoice_id=? WHERE proposal_id=?",
@@ -158,7 +190,7 @@ def mark_paid(proposal_id: str, reference: str, actor: str = "human") -> Dict[st
     }, actor=Actor(actor_id=actor, actor_type="human"))
     con = _connect()
     try:
-        con.executescript(ledger.SCHEMA)
+        _ensure(con)
         con.execute(
             "UPDATE proposals SET status='paid', paid_at=?, payment_ref=? "
             "WHERE proposal_id=?", (_now(), reference or tx_id, proposal_id))
@@ -169,8 +201,30 @@ def mark_paid(proposal_id: str, reference: str, actor: str = "human") -> Dict[st
             "proposal": get_by_id(proposal_id)}
 
 
+def revoke(proposal_id: str, actor: str = "human") -> Dict[str, Any]:
+    """Operator revokes a magic link; later token lookups fail closed."""
+    proposal = get_by_id(proposal_id)
+    if not proposal:
+        return {"error": "unknown proposal"}
+    if proposal["status"] in ("paid", "delivered"):
+        return {"error": f"proposal is {proposal['status']}; cannot revoke"}
+    con = _connect()
+    try:
+        _ensure(con)
+        con.execute(
+            "UPDATE proposals SET status='revoked', revoked_at=? "
+            "WHERE proposal_id=?", (_now(), proposal_id))
+        con.commit()
+    finally:
+        con.close()
+    return {"ok": True, "by": actor, "proposal": get_by_id(proposal_id)}
+
+
 def _allowed_roots() -> list:
-    return [(DATA_ROOT / "deliverables").resolve(),
+    # The scratch root is derived from the ledger path so a rehearsal never
+    # writes into (or reads from) the live repo's deliverables directory.
+    return [(ledger.get_db_path().parent / "deliverables").resolve(),
+            (DATA_ROOT / "deliverables").resolve(),
             (PIE_ROOT / "deliverables").resolve()]
 
 

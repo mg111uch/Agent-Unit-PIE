@@ -7,6 +7,7 @@ persistence and contradiction checking have exactly one implementation.
 """
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -21,7 +22,9 @@ from kernel.memory.semantic_memory import (  # noqa: E402
 )
 from kernel.memory.memory_engine import memory_engine  # noqa: E402
 
-DATA_ROOT = Path(_CODEBASE).parent / "data"
+# H40/OPS-06: honour PIE_DATA_ROOT so sandboxes (smoke, CI, tests) never write
+# derived topic exports into the live data tree.
+DATA_ROOT = Path(os.environ.get("PIE_DATA_ROOT", str(Path(_CODEBASE).parent / "data")))
 TOPICS_DIR = DATA_ROOT / "topics"
 
 from .relation_vocab import RELATIONS, normalize_relation  # noqa: E402
@@ -160,6 +163,29 @@ def node_status(node) -> str:
     """Lifecycle status: active (default) or superseded (excluded from gate)."""
     md = getattr(node, "metadata", {}) or {}
     return md.get("status", "active")
+
+
+def update_node(topic: str, name: str, metadata: dict | None = None,
+                content: str | None = None, sources: list | None = None,
+                confidence: float | None = None, write: bool = True) -> dict:
+    """Update an existing node in place (still the single SQLite writer)."""
+    node = find_node(topic, name)
+    if node is None:
+        raise TopicStoreError(f"Unknown node in topic {topic!r}: {name!r}")
+    if metadata:
+        md = node.metadata if isinstance(node.metadata, dict) else {}
+        md.update(metadata)
+        node.metadata = md
+    if content is not None:
+        node.content = content
+    if sources is not None:
+        node.source_refs = list(sources)
+    if confidence is not None:
+        node.confidence = float(confidence)
+    memory_engine.save_object("semantic", node.node_id, node.to_dict())
+    if write:
+        write_export(topic)
+    return {"kind": "node_updated", "name": name}
 
 
 def mark_superseded(topic: str, name: str, write: bool = True) -> dict:

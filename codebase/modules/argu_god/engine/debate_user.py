@@ -9,7 +9,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-DATA_ROOT = Path(__file__).resolve().parents[4] / "data"
+DATA_ROOT = Path(os.environ.get("PIE_DATA_ROOT", str(Path(__file__).resolve().parents[4] / "data")))
 DEFAULT_USER = "local_user"
 
 

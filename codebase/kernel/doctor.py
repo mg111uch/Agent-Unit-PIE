@@ -20,8 +20,9 @@ def build_report(topic_store) -> Dict[str, Any]:
 
     try:
         integrity = kernel_db_ro.ro_conn.execute("PRAGMA integrity_check").fetchone()[0]
-    except Exception:
-        integrity = "ok"
+    except Exception as e:
+        # H40: never report "ok" when the check itself failed.
+        integrity = f"unavailable: {type(e).__name__}: {e}"
     try:
         logs_n = kernel_db_ro.ro_conn.execute("SELECT COUNT(*) FROM logs").fetchone()[0]
     except Exception:
@@ -79,8 +80,29 @@ def build_report(topic_store) -> Dict[str, Any]:
     if lock_probe != "ok":
         issues.append(f"db write probe: {lock_probe} — another writer holds the "
                       f"file; raise PIE_DB_BUSY_TIMEOUT_MS or use one writer")
+    # KRN-01: report activation counts every iteration, not just at creation.
+    try:
+        from kernel.capability_registry import report as registry_report
+        registry = registry_report()
+    except Exception as e:
+        registry = {"error": str(e)}
+    # F-04: capability graph parity travels with the doctor report.
+    try:
+        from kernel.capability_graph import check as capability_graph_check
+        capability_graph = capability_graph_check()
+    except Exception as e:
+        capability_graph = {"error": str(e)}
+    # H40: durability + silent-degradation status travels with the doctor too.
+    try:
+        from kernel.durability import report as durability_report
+        durability = durability_report()
+        issues.extend(durability["issues"])
+    except Exception as e:
+        durability = {"error": f"{type(e).__name__}: {e}"}
+        issues.append(f"durability probe failed: {type(e).__name__}: {e}")
     return {"db_integrity": integrity, "log_rows": logs_n,
             "contradiction_signals": signals,
             "db_journal_mode": journal, "db_busy_timeout_ms": busy_ms,
-            "db_write_probe": lock_probe, "topics": topics_out,
-            "issues": issues, "docs": DOCS_HINT}
+            "db_write_probe": lock_probe, "capability_registry": registry,
+            "capability_graph": capability_graph, "durability": durability,
+            "topics": topics_out, "issues": issues, "docs": DOCS_HINT}

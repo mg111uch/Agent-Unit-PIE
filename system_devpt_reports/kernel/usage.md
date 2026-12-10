@@ -3,9 +3,9 @@
 How topic graphs are stored, how contradiction detection works through the
 kernel, and how to verify each piece from the command line.
 
-_Last verified: 2026-11-02 (`scripts/kernel/smoke_kernel.py` 14/15 — all topic/gate/bus/lineage checks pass; `embedding cold start` fails on this host because the local MiniLM cache is absent, so embedding scoring silently falls back to Jaccard)_
+_Last verified: 2026-12-04 (H40: `topic_ops.py doctor` integrity ok, durability block live, only `OFF_MACHINE: UNSATISFIED (D1 deferred)` open; `scripts/kernel/smoke_kernel.py` 15/15 with explicit `WARN embedding cold start` — sandboxed run, host MiniLM cache still unusable so embedding scoring degrades to Jaccard, now counted in doctor/healthcheck)_
 
-_Added since the last stamp: kernel bus (`publish_event/signal/observation`), capability registry (`capability_registry.yaml`), relation retriever over city-graph edges, `claim_strength` evidence ladder, configurable compression `min_support` with `n` on consolidated nodes, and `doctor` reporting of journal mode / busy timeout / write probe._
+_Added since the last stamp: kernel bus (`publish_event/signal/observation`), capability registry (`capability_registry.yaml`), relation retriever over city-graph edges, `claim_strength` evidence ladder, configurable compression `min_support` with `n` on consolidated nodes, `doctor` reporting of journal mode / busy timeout / write probe, and (KRN-01/03) exact activation counts in `doctor` + the adversarial contradiction-gate FN/FP eval in `eval_harness`._
 
 ## Architecture
 
@@ -145,6 +145,31 @@ Writes a `side=decision` node (+ optional `contradicts` edge) into
 `project_history` through the same kernel pipeline; idempotent, and a
 contradicts edge between two agreed beliefs emits the same signal.
 
+## Development history lives in `project_history` (kernel is source)
+
+The active log is the kernel topic; `04_iteration_log.md` is a **generated view**
+(like `data/topics/*/graph.json`) — never hand-edit it.
+
+```bash
+# write one iteration (structured spec) and regenerate the markdown view
+conda run -n myenv python scripts/dev/record_iteration.py --spec iter.json --write --render
+# regenerate the view alone / verify it is current
+conda run -n myenv python scripts/dev/render_iteration_log.py --write
+conda run -n myenv python scripts/dev/render_iteration_log.py --check
+# refresh only the last N iteration sections, preserving earlier file content verbatim
+conda run -n myenv python scripts/dev/render_iteration_log.py --last 3 --write
+# register PLAN_STATE.md handouts (H01…H33) as handout_log nodes
+conda run -n myenv python scripts/dev/import_plan_state.py --write
+# legacy one-way backfill from an old markdown log
+conda run -n myenv python scripts/dev/import_iteration_log.py --write
+```
+
+Node kinds: `iteration_log` (full body in `metadata.body`), `iteration_seed`,
+`handout_log`. Each write emits one thin `dev_change` event (`create_episode=False`)
+whose metadata points at the node — timeline gives chronology, the topic graph
+gives rationale. Writes go through `topic_ops.py batch` → `topic_store` →
+`kernel.db` (one hydrate, one export); no edges, so no contradiction signals.
+
 ## Autonomous contradiction gate (blocking on write)
 
 For agents working without a user (simulation hypothesis loop), `belief_state.json` stance check is not usable. A pre-write **version-aware symbolic gate** (`kernel/hypothesis/contradiction_gate.py:67`, per-sim) blocks contradicting claims before they enter `semantic_memory` (cross-sim and `HISTORICAL`/incompatible versions never block):
@@ -210,4 +235,49 @@ after the subcommand both work.
 | Detection didn't fire | Both endpoints must be exactly `"agree"` in belief_state; check titles match node names; edge must be `contradicts` and newly *added* (re-adding an existing triple is skipped). |
 | `blocked_contradiction` on add-node | Autonomous gate flagged similarity+negation (`contradiction_gate.py`); resolve prior node via `set-stance`/`record_removal` or re-run with `--force` after user approval. No write occurred. |
 | Heredoc prints nothing | `conda run` swallows stdin — use `-c` or a script file. |
-| `graph.json` looks stale/differs | It's derived; any mutation regenerates it. To force: re-run `backfill_topics.py <topic>` (idempotent). |
+| `graph.json` looks stale/differs | It's derived; any mutation regenerates it. To force: re-run `backfill_topics.py <topic>` (idempotent). Note `backfill` imports JSON→store; to regenerate store→JSON call `ts.write_export(topic)` after `hydrate()`. |
+| `database disk image is malformed` on ordered scans | Btree/index damage: point lookups (`WHERE rowid=?`) still work. Preserve the file, then run `scripts/kernel/rebuild_db.py --output data/backups/kernel_rebuilt_<stamp>.db`, verify `integrity_check=ok`, and swap in only after a backup exists. |
+
+## Durability & restore runbook (H40)
+
+**Never** copy/move a live `*.db`, and never delete `-wal`/`-shm` next to a running
+store — that is the documented corruption vector behind the 2026-11-28 rebuild
+(`docs/durability_postmortem.md`). Use the online backup API only.
+
+Backup / verify (safe while the server runs):
+
+```bash
+python scripts/ops/backup.py --encrypt            # all stores -> $BACKUP_DIR (default data/backups)
+BACKUP_REMOTE=/mnt/offsite python scripts/ops/backup.py   # verified off-machine copy
+python scripts/ops/backup.py --restore-drill      # scratch restore + sha256 + table sentinels
+python scripts/ops/healthcheck.py --json          # alerts: integrity, stale backup, stale drill, OFF_MACHINE
+python scripts/kernel/topic_ops.py doctor         # same probes inside the doctor report
+python scripts/kernel/prune_kernel_logs.py --keep 200   # log retention (>200 rows is the trigger)
+```
+
+Scheduling (H51; units ship **disabled**):
+
+```bash
+sudo systemctl enable --now pie-backup.timer   # daily 03:15 — backup + healthcheck
+sudo systemctl enable --now pie-drill.timer    # monthly (1st 04:30) — restore drill + healthcheck
+```
+
+Both read `/etc/pie/pie.env`; set `FIREFLOW_DIR` there so the backup set includes
+FireFlow source/config (it never includes DBs or identity files). The drill reads
+snapshot files only — never a live WAL database.
+
+Restore in ≤10 steps (server stopped):
+
+1. `systemctl stop pie` (and any plugin/poller unit).
+2. `python scripts/ops/healthcheck.py --json` — record the failing alert.
+3. Pick the newest `*-manifest.json` in `$BACKUP_DIR`; read `files[].sha256`.
+4. `python scripts/ops/backup.py --restore-drill` — must print `ok=True`.
+5. Copy the chosen snapshot next to the live file as `<store>.restore` (not over it).
+6. `sqlite3 <store>.restore "PRAGMA integrity_check"` → `ok`.
+7. Compare the table count with `files[].tables` from the manifest.
+8. Move the broken store to `data/backups/<store>.broken_<stamp>` (keep it).
+9. Rename `<store>.restore` into place; delete stale `-wal`/`-shm` **only while stopped**.
+10. `systemctl start pie`, then `python scripts/kernel/topic_ops.py doctor` → no issues.
+
+Off-machine is `UNSATISFIED (D1 deferred 2026-12-04)` until a second location is
+configured; the public git remote's DB blobs are stale copies, not backups (`DUR-02`).

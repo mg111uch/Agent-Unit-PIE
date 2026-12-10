@@ -1,12 +1,11 @@
 # Combined Project — Single Architecture Diagram
 
-**Status:** conceptual / target architecture, synthesized from the ten diagrams in
-`system_devpt_reports/FeatureIdeas.md` (lines 30–295). It is **not** a claim that
-every block is implemented; capability status stays in each module's `status.md`.
-Source diagrams: PIE split (30–65), economic loop (67–95), cognition↔FireFlow
-(96–128), gateway→settlement (131–169), industrial/space path (171–189),
-development orchestrator (190–205), universal research loop (207–227), city
-adapters (229–245), common city pipeline (247–265), observe→act loop (267–295).
+**Status:** conceptual / target architecture and **canonical combined graph** for
+PIE. It was synthesized in an earlier session from ten source diagrams that were
+intentionally deleted; do not attempt to restore them. This diagram is the single
+architecture map and is to be modified in place as the project progresses (F-01
+closed in `FeatureIdeas.md`). It is **not** a claim that every block is
+implemented; capability status stays in each module's `status.md`.
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐

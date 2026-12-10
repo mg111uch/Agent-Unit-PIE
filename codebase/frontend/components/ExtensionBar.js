@@ -37,9 +37,25 @@ AgentComponents.ExtensionBar = {
       const data = e.data || {}
       if (data.type === 'pie:extension' && data.view) store.setExtensionView(data.view)
     }
-    Vue.onMounted(() => window.addEventListener('message', onMessage))
-    Vue.onBeforeUnmount(() => window.removeEventListener('message', onMessage))
+    // Alt+Shift+P stops every plugin owned by this server (F-09).
+    function onKeydown(e) {
+      if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'p') {
+        e.preventDefault()
+        store.stopAllPlugins()
+      }
+    }
+    function toggleEnabled(ext) {
+      if (ext.plugin) store.setPluginEnabled(ext.id, !store.pluginIsEnabled(ext.id))
+    }
+    Vue.onMounted(() => {
+      window.addEventListener('message', onMessage)
+      window.addEventListener('keydown', onKeydown)
+    })
+    Vue.onBeforeUnmount(() => {
+      window.removeEventListener('message', onMessage)
+      window.removeEventListener('keydown', onKeydown)
+    })
 
-    return { store, items }
+    return { store, items, toggleEnabled }
   },
 }

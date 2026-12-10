@@ -540,6 +540,24 @@ urban engine gives 1.89%/yr over 50 years. This is reported as a gap, not tuned.
 `scripts/h19_country_accounts.py`, `tests/test_h19_accounts.py`,
 `data/country_accounts.db`, `data/reports/h19_accounts.json`.
 
+## H44 — Civilizational Capability Index v0 (2026-12-05)
+
+**Measurement only; not a forecast.** `ext/earth/capability_{spec,index,report}.py`
+builds a pillar/indicator registry, an IND/WLD baseline (1990→2023), a
+coverage-gated geometric composite, non-compensatory guardrails, weight/baseline
+sensitivity and a reality-check table from the held country accounts. Missing
+stays `UNAVAILABLE`; no value is imputed.
+
+**Measured.** IND composite **2.446**, WLD **1.692**, coverage **33.3%** (3 of 9
+pillars). Registry validation OK (15 rows; 6 AVAILABLE, 5 DERIVED, 4 UNAVAILABLE
+concepts). Guardrails `PARTIAL`: mortality PASS, inequality/emissions
+`UNAVAILABLE`. Observed composite CAGR IND 2.75%/yr, WLD 1.61%/yr. A 50-year
+1000× is 14.82%/yr — arithmetic only.
+
+**Artifacts.** `ext/earth/capability_*.py`, `scripts/sim/earth/h44_capability_index.py`,
+`tests/test_h44_capability_index.py`, `data/reports/capability_index.{json,md}`,
+L2 doc `sim_twn/capability_index.md`.
+
 ## H20 — stylized-fact gates (2026-11-17)
 
 **Framework.** `ext/gates/framework.py` records each gate as name, manifest

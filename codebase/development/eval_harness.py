@@ -101,11 +101,27 @@ def _research_loop_check() -> Tuple[bool,str]:
     except Exception as e:
         return False, str(e)
 
+def _contradiction_eval_check() -> Tuple[bool,str]:
+    """KRN-03: measure gate error rates; pass = measurement ran, not zero FN."""
+    try:
+        from kernel.hypothesis.contradiction_eval import measure
+        m = measure()
+        ok = (m["corpus"] >= 8 and m["positives"] >= 2 and m["negatives"] >= 2
+              and 0 <= m["fn_rate"] <= 1 and 0 <= m["fp_rate"] <= 1
+              and m["fp"] == 0)
+        return ok, (f"fn_rate={m['fn_rate']:.2f} fp_rate={m['fp_rate']:.2f} "
+                    f"({m['positives']} pos/{m['negatives']} neg, "
+                    f"sidecar={len(m['misses'])} misses)")
+    except Exception as e:
+        return False, f"contradiction eval error: {e}"
+
+
 def run_all() -> Dict[str,Any]:
     suite = [
         ("workflow_conformance", lambda: conformance_mini()),
         ("recovery", _recovery_check),
         ("adversarial_lineage", lambda: adversarial_mini()),
+        ("contradiction_eval", _contradiction_eval_check),
         ("workflow_evolution", _workflow_evolution_check),
         ("research_loop", _research_loop_check),
     ]

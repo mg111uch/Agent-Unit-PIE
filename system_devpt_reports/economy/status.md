@@ -10,9 +10,11 @@ _Last verified: 2026-09-15_
 _3 India READY packs (DealerGPT, RSG, VexarDrive-hybrid-caution). Next: your manual submits on hasjob links, then daily re-scan._
 
 ## Recent (newest first, max 5)
+- 2026-12-05: H43 revenue runner + daily digest dry run — drafting-only cycle with file lock, same-day idempotency, dry run and LLM cap; digest renders honest unknowns. Timer shipped disabled; pilot rehearsal + FireFlow digest endpoint deferred until FF deployment (D3).
 - 2026-11-14: Economy store separated from the stock module — `data/economy.db` is now the ledger/domain store; migrated rows dropped from `data/market.db` after a verified backup (`data/backups/market_pre_economy_drop_20261114T065238Z.db`).
 - 2026-11-06: Promotion corrected — only Kanpur power capex is `FALSIFICATION_PASSED`; Delhi levers fall to ~1% once dividends settle at step end (the earlier +12…35% was the mid-step payout artifact).
 - 2026-11-05: Urban profit-share shipped — firms distribute 10% of post-investment profit to employees; power-capex welfare effect now positive at 400/2k/10k in both cities (SIM-03 C2).
 - 2026-11-04: Urban municipal budget calibrated to real KMC/MCD budgets (SIM-03 C) — grant set from budget per capita; model revenue runs 2.2–4.5× the real budget index, logged as a fiscal gap, not a fit.
 - 2026-09-17: Hasjob wired (11 India roles) + relocate rule; 3 TAILOR packs logged READY, all India-eligible.
 (End of file)
+- 2026-12-08: H48 pilot rehearsal + computed G1 readiness — both variants pass on scratch data (portal accept/download over HTTP; manual attestation variant), replay adds zero records, 9/9 negative cases rejected, runtime 0.35 s. FireFlow digest endpoint + `/approvals` header added; `pie_scratch.py --ff` starts PIE+FF. Readiness is honest: 2 MET / 5 NOT MET / 6 UNKNOWN, `pilot_ready=false` until D1/D2/D3/D5/D10 and policy sign-offs land.

@@ -1,0 +1,25 @@
+[Unit]
+# H43: one drafting-only revenue cycle per day. NOT enabled: the unit ships
+# disabled and enabling it is a recorded human action (D3: host, schedule,
+# daily LLM ₹ cap). The runner never sends, approves or moves money; it only
+# queues `outreach.draft` items for a human and writes the daily digest.
+Description=PIE revenue runner (drafting only) + daily digest
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=pie
+WorkingDirectory=/srv/pie
+EnvironmentFile=/etc/pie/pie.env
+# Expected: OUTREACH_MODE=sink|disabled, MONEY_MODE=disabled|test,
+# PIE_REVENUE_DROP_DIR=<GeM csv folder>, PIE_REVENUE_DAILY_LLM_INR=<cap>,
+# PIE_REVENUE_DRAFTS_PER_DAY=<N>. No secrets belong in this unit.
+ExecStart=/opt/conda/envs/myenv/bin/python codebase/modules/economy/revenue_runner.py --print
+# A failed step makes the unit fail, so supervisors see it (H43 D5).
+TimeoutStartSec=900
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

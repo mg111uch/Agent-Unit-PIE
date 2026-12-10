@@ -17,11 +17,31 @@
           "stance": "disagree",
           "confidence": 0.9,
           "timestamp": "2026-08-27T14:03:12.993960"
+        },
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:00:43.539939"
+        },
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:00:56.746296"
+        },
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:01:31.165618"
+        },
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:01:53.015762"
         }
       ],
-      "stance": "disagree",
+      "stance": "agree",
       "confidence": 0.9,
-      "last_updated": "2026-08-27T14:03:12.993960"
+      "last_updated": "2026-12-04T14:01:53.015762"
     },
     "FeatA": {
       "history": [
@@ -286,6 +306,60 @@
       "stance": "agree",
       "confidence": 0.9,
       "last_updated": "2026-09-11T18:42:05.676790"
+    },
+    "ClaimB": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:00:43.540436"
+        },
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:00:56.746834"
+        },
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:01:31.166664"
+        },
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:01:53.016296"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-04T14:01:53.016296"
+    },
+    "RefineB": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:00:43.600609"
+        },
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:00:56.800201"
+        },
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:01:31.227894"
+        },
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-04T14:01:53.068390"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-04T14:01:53.068390"
     }
   }
 }

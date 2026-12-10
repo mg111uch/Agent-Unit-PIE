@@ -93,7 +93,7 @@ model → operation costs → compile-time plan → task graph → cycle schedul
 
 ## Current status
 
-All roadmap stages are complete and working together:
+All roadmap capabilities are complete and working together:
 
 - **End-to-end pipeline** — model → costs → task graph → cycle schedule → benchmark report.
 - **Cycle-level parallel engine** — concurrent execution with pipeline latency, trace, and peak concurrency.

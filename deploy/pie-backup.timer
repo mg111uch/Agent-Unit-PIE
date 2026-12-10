@@ -1,0 +1,11 @@
+[Unit]
+# H40: daily backup window (03:15 local) + drill. Disabled until D1 is answered.
+Description=Daily PIE backup window
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

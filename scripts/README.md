@@ -28,6 +28,22 @@ conda run -n myenv python scripts/<folder>/<script>.py --help
 | `ops/` | backup, health, secrets, frozen manifest, tests, checkpoints, fixtures |
 | `lib/` | shared helpers imported as `scripts.lib.*` |
 
+## Commit size / LOC guard
+
+Local pre-commit hook that blocks any staged file over `max_bytes` or `max_loc`.
+Limits and allow/exclude globs live in `scripts/ops/commit_guard.json` (defaults:
+256 KB / 500 LOC). Install once per clone — this writes `.git/hooks/pre-commit`
+and does not run git itself:
+
+```bash
+conda run -n myenv python scripts/ops/install_commit_guard.py
+conda run -n myenv python scripts/ops/commit_guard.py --help   # manual check
+```
+
+Per-commit overrides: `PIE_COMMIT_GUARD_MAX_BYTES`, `PIE_COMMIT_GUARD_MAX_LOC`,
+or `PIE_COMMIT_GUARD=0` to skip deliberately. The installer refuses to replace a
+foreign hook unless `--force` is given.
+
 ## Old → new paths
 
 Historical dev reports keep their original command lines; this table is for

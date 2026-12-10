@@ -1,6 +1,9 @@
 """Registry smoke: native + external descriptors load; version/skip/task work."""
+import os
 import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "codebase"))
@@ -10,7 +13,9 @@ from development.module_registry import (
     module_task_snippet, module_version,
 )
 
-EXT = "/home/manigupt/Hello/control-works/arcade_games/drift_racer"
+# External repo is host-specific; never hard-code a personal path.
+_CW = Path(os.environ.get("CONTROLWORKS_ROOT", ROOT.parent / "control-works"))
+EXT = str(_CW / "arcade_games" / "drift_racer")
 
 
 def test_native_descriptor():
@@ -21,6 +26,8 @@ def test_native_descriptor():
 
 
 def test_external_descriptor():
+    if not Path(EXT).is_dir():
+        pytest.skip(f"external repo absent: {EXT} (set CONTROLWORKS_ROOT)")
     spec = load_module(EXT)
     assert spec["kind"] == "external"
     assert spec["topic"] == "controlworks_arcade_games"

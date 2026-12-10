@@ -49,7 +49,22 @@ COUNTRY_INDICATORS = {
     "EG.ELC.PROD.KH": "Electricity production (kWh)",
 }
 
-ALL_INDICATORS = {**INDICATORS, **COUNTRY_INDICATORS}
+# H49 capability-index expansion. Additive: neither H18 nor H19 iterates this
+# table, so their fetch sets and reports are unchanged.
+EXT_INDICATORS = {
+    "GB.XPD.RSDV.GD.ZS": "Research and development expenditure (% of GDP)",
+    "SP.POP.SCIE.RD.P6": "Researchers in R&D (per million people)",
+    "TX.VAL.TECH.MF.ZS": "High-technology exports (% of manufactured exports)",
+    "IP.PAT.RESD": "Patent applications, residents",
+    "IT.NET.USER.ZS": "Individuals using the Internet (% of population)",
+    "NV.IND.MANF.KD": "Manufacturing, value added (constant 2015 US$)",
+    "NV.IND.MANF.ZS": "Manufacturing, value added (% of GDP)",
+    "EG.ELC.ACCS.ZS": "Access to electricity (% of population)",
+    "SI.POV.GINI": "Gini index (World Bank estimate)",
+    "EG.FEC.RNEW.ZS": "Renewable energy consumption (% of total final energy)",
+}
+
+ALL_INDICATORS = {**INDICATORS, **COUNTRY_INDICATORS, **EXT_INDICATORS}
 
 
 def source_id(code: str) -> str:

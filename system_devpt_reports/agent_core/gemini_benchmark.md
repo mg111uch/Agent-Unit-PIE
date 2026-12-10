@@ -152,7 +152,10 @@ The prompt report uses the exact runtime load path
 (`load_system_prompt(active_packs=resolve_active_tool_packs(),
 mode=resolve_active_tool_mode(), core_only=SYSTEM_PROMPT_CORE_ONLY)`) and prints
 chars, tiktoken(cl100k) estimate, and the core-only headroom variant. Current
-values: **5,223 chars / 1,288 tokens** deployed; core-only = **831 tokens**.
+values: **5,223 chars / 1,288 tokens** deployed; core-only = **831 tokens** in
+that minimal report path. Under the active packs/mode that the agent actually
+runs, `context_economy.py` measured **1,792 deployed / 1,102 core-only** — use
+those for the current A/B gate, not the 831 estimate.
 
 ## Run it
 

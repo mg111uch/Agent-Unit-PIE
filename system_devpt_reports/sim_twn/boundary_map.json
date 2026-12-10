@@ -1,0 +1,271 @@
+{
+ "schema": "rehearsal_boundary/1",
+ "variants": {
+  "platform": [
+   {
+    "step": "prospect",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "rank",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "draft",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "approve",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "send",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "sink transport",
+    "does_not_prove": "real provider delivery, bounce handling, legal send constraints"
+   },
+   {
+    "step": "reply",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "synthetic reply text",
+    "does_not_prove": "inbound webhook delivery and provider signature checks"
+   },
+   {
+    "step": "proposal",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "accept_http",
+    "process": "PIE in-process (ASGI TestClient)",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "ASGI TestClient (no socket)",
+    "does_not_prove": "real HTTP server, auth middleware over the wire, teardown"
+   },
+   {
+    "step": "capacity",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "deliver",
+    "process": "PIE in-process",
+    "store": "economy.db + scratch file",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "qc",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "download",
+    "process": "PIE in-process (ASGI TestClient)",
+    "store": "economy.db + scratch file",
+    "crosses_process": false,
+    "stub": "ASGI TestClient (no socket)",
+    "does_not_prove": "real HTTP range/stream behaviour"
+   },
+   {
+    "step": "payment",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "PIE-side ledger only",
+    "does_not_prove": "FireFlow authoritative ledger, money plane, kill switch, daily cap"
+   },
+   {
+    "step": "outbox",
+    "process": "PIE in-process",
+    "store": "economy.db + kernel.db",
+    "crosses_process": false,
+    "stub": "in-memory fetcher (no HTTP, no FireFlow outbox row)",
+    "does_not_prove": "real /api/pie/events pull+ack, outbox durability, cross-process dedup"
+   },
+   {
+    "step": "funnel",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "synthetic ff payload",
+    "does_not_prove": "FireFlow /api/metrics/funnel truth"
+   },
+   {
+    "step": "refund",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   }
+  ],
+  "manual": [
+   {
+    "step": "prospect",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "rank",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "draft",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "approve",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "send",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "sink transport",
+    "does_not_prove": "real provider delivery, bounce handling, legal send constraints"
+   },
+   {
+    "step": "reply",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "synthetic reply text",
+    "does_not_prove": "inbound webhook delivery and provider signature checks"
+   },
+   {
+    "step": "proposal",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "attestation insert",
+    "does_not_prove": "portal token lifecycle (manual path has no link by design)"
+   },
+   {
+    "step": "accept_http",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "recorded attestation",
+    "does_not_prove": "customer HTTP consent over the wire"
+   },
+   {
+    "step": "capacity",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "deliver",
+    "process": "PIE in-process",
+    "store": "economy.db + scratch file",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "qc",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   },
+   {
+    "step": "download",
+    "process": "PIE in-process",
+    "store": "scratch file",
+    "crosses_process": false,
+    "stub": "manual attach check",
+    "does_not_prove": "portal download authorisation"
+   },
+   {
+    "step": "payment",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "PIE-side ledger only",
+    "does_not_prove": "FireFlow authoritative ledger, money plane, kill switch, daily cap"
+   },
+   {
+    "step": "outbox",
+    "process": "PIE in-process",
+    "store": "economy.db + kernel.db",
+    "crosses_process": false,
+    "stub": "in-memory fetcher (no HTTP, no FireFlow outbox row)",
+    "does_not_prove": "real /api/pie/events pull+ack, outbox durability, cross-process dedup"
+   },
+   {
+    "step": "funnel",
+    "process": "PIE in-process",
+    "store": "none",
+    "crosses_process": false,
+    "stub": "synthetic ff payload",
+    "does_not_prove": "FireFlow /api/metrics/funnel truth"
+   },
+   {
+    "step": "refund",
+    "process": "PIE in-process",
+    "store": "economy.db",
+    "crosses_process": false,
+    "stub": "",
+    "does_not_prove": ""
+   }
+  ]
+ },
+ "summary": {
+  "steps": 32,
+  "cross_process": 0,
+  "stubbed": 15,
+  "in_process": 32
+ }
+}

@@ -98,6 +98,8 @@ popula_dyn/
 
 `event_bridge` connects simulation outputs into the kernel cognition pipeline; `resource_engine` handles resource creation, movement, allocation, consumption, scarcity, abundance and optimization.
 
+**Capability measurement (H44).** `ext/earth/capability_*.py` reads the held country accounts and reports a measurement-only Civilizational Capability Index v0 (registry, IND/WLD baseline, coverage-gated composite, guardrails, sensitivity). See `sim_twn/capability_index.md`. It is not a forecast and does not touch the frozen core.
+
 **Next up (unbuilt):** generic resource system (food, money, energy, knowledge, cpu, trust) and **externalized YAML simulation definitions**:
 
 ```yaml

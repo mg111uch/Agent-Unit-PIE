@@ -98,6 +98,7 @@ Named commands defined in `project_tools.md`: `Make Codebase_atlas`,
 | `gemini_mode_benchmark.py` | Gemini A/B/C modes and per-call token/failure benchmark (`run_p3_benchmark:265`, `main:311`) |
 | `tool_benchmark.py` | Bonsai few-shot/minimal/router tool-classification benchmark (`run_mode:225`, `main:264`) |
 | `token_benchmark.py` | MockProvider current-vs-target token budget report (`report:49`, `main:93`) |
+| `context_economy.py` | Measured tool calls / tokens / bytes for core, atlas and dev; prompt A/B gate + derived JSON report |
 | `system_prompt_report.py` | Measure the deployed system prompt size (`main:32`) |
 | `run_process.py` | Run a command with hard timeout; kills the whole process group (`run_script_with_timeout:25`, `main:177`) |
 | `run_and_record.py` | Run app + record screen concurrently from `project_tools.md` (`extract_command_from_tools:32`, `run_app_command:55`, `main:94`) |

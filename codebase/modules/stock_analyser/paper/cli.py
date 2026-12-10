@@ -1,4 +1,4 @@
-"""User CLI for the paper league. Run from workspace root (/home/manigupt/Hello/Agentic_Unit_PIE):
+"""User CLI for the paper league. Run from the workspace root (`$PIE_ROOT`):
 
   conda run -n myenv python codebase/modules/stock_analyser/paper/cli.py trees
   conda run -n myenv python codebase/modules/stock_analyser/paper/cli.py portfolio [--tree T1/batch3]

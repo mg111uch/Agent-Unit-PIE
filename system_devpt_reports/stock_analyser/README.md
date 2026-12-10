@@ -2,6 +2,7 @@
 
 > Agent rule: this file's features table lists SHIPPED features only.
 > Put every unimplemented idea in `roadmap.md` (Next up / Deferred), never here.
+> No phase/stage labels in feature rows — capabilities are named directly (DOC-02).
 
 | Feature | Notes |
 |---|---|
@@ -50,17 +51,17 @@
 | Paper league (full notional per subtree) | `paper/league.py:step_all/league_report`; manual live fills (`log_live_fill`, mode PAPER/LIVE); twin divergence (`live_vs_paper`) |
 | League CLI | `paper/cli.py trees` (list) / `portfolio [--tree ID] [--live]` (one tree, ASCII tables, cached CMP; --live backfills holdings bars + fresh CMP) / `backfill [--universe/--symbols]` (daily bars top-up, default MY_UNIVERSE_200) / `next` (non-DEAD step + DEAD sweep) / `promote --run --policy` / `migrate --from --to` |
 | Settlement-honest paper (T1_EPI) | NSE T+1 + Oct-24 EPI 100% same-day; `_settled_cash` caps fills (`SKIP funds in settlement`, PENDING retries); `settled cash` per tree in portfolio |
-| Avg hold metric | `avg_hold_days` in engine metrics → backtest/locked stages (sym + ML) |
+| Avg hold metric | `avg_hold_days` in engine metrics → backtest/locked runs (sym + ML) |
 | PIT universe + snapshots | `resolve_asof`; registry pins members + snapshot hash |
 | Kernel bridge (sim_stock) | signals + findings + run shards; every `run_job` auto-registers one episode finding (unique session node id) |
 | develop_experiment dispatch | no popula import for stock |
 | Overnight job | 1–100 exps, CPU-first |
 | Paper gate | human_approved required; live = NotImplemented |
-| Paradigm search (Phase0) | `ARCHITECTURE` hypothesis + `develop_propose_architecture` gate for family jumps rules→factors→ML→deep |
-| Regime datasets + baseline ladder (Phase1) | `ensure_regime_datasets` 4 windows; `baseline_ladder` L0-L2; ML +4 features (mom_vol_20/dd_high_60/rev_5_20/range_vol) |
-| Ladder gating + info scoring (Phase2) | `gate_families` (ML needs L2 evidence); `score_with_info` (edge + info/compute) |
-| Rank validation + stall retirement (Adds) | `rank_validation` cross-sectional gate; `family_stalls` retires SCREENED-streak families |
-| Staged discovery (R2) | stage-1 signal IC + spread (no exits/costs, NW-t kill) before any sim; epoch cap 30/dataset (+ one-run override); structural-only exploit; shrunk-median elites; dup retries/refunds + SPACE_EXHAUSTED; symbolic retired (`retired_families`), 6 hand-factor controls |
+| Paradigm search | `ARCHITECTURE` hypothesis + `develop_propose_architecture` gate for family jumps rules→factors→ML→deep |
+| Regime datasets + baseline ladder | `ensure_regime_datasets` 4 windows; `baseline_ladder` L0-L2; ML +4 features (mom_vol_20/dd_high_60/rev_5_20/range_vol) |
+| Ladder gating + info scoring | `gate_families` (ML needs L2 evidence); `score_with_info` (edge + info/compute) |
+| Rank validation + stall retirement | `rank_validation` cross-sectional gate; `family_stalls` retires SCREENED-streak families |
+| Pre-simulation signal screen | stage-1 signal IC + spread (no exits/costs, NW-t kill) before any sim; epoch cap 30/dataset (+ one-run override); structural-only exploit; shrunk-median elites; dup retries/refunds + SPACE_EXHAUSTED; symbolic retired (`retired_families`), 6 hand-factor controls |
 
 ## File map (all code under `codebase/modules/stock_analyser/` unless noted)
 

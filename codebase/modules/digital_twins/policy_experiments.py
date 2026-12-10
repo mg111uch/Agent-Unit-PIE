@@ -21,6 +21,7 @@ def record_experiment(
     results: Dict[str, Any],
     confidence: float,
     validation: Dict[str, Any],
+    relations: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     exp_id = f"pex_{city_id}_{policy_id[:12]}_s{seed}"
     return {
@@ -36,6 +37,8 @@ def record_experiment(
         "results": results,
         "confidence": float(confidence),
         "validation": validation,
+        # F-07: candidate city-graph paths, never causal evidence.
+        "relations": relations or {},
     }
 
 

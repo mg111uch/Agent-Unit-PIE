@@ -2,7 +2,27 @@
 
 ## Now
 
-- Current slice: personal job agent COMPLETE JF-1..JF-6 (funnel live: 8 scored, 1 READY, 2 drafts); next: better feeds.
+- **H42 outreach transport & compliance — shipped PARTIAL, sink-only (2026-12-05).**
+  `OUTREACH_MODE` (`disabled|sink|live`), sink outbox, SMTP adapter (loopback/
+  capture only), preflight (SPF/DKIM/DMARC, unsubscribe, identity, caps,
+  warm-up), atomic caps, global suppression + bounce/complaint ingest,
+  provenance/lawful-basis gates, audit-bound idempotent sends, policy docs.
+  **`LIVE_MODE: BLOCKED (D2)`** — sender domain/mailbox + counsel sign-off.
+- **H41 production hardening — shipped PARTIAL (2026-12-04).** Fail-fast JWT
+  secrets with `JWT_SECRET_PREVIOUS` rotation; role-based authorization
+  (`owner/admin/operator/agent/customer/worker`) replaces hardcoded `user id 1`;
+  structured request/error logs with redaction; rate limits on auth + prospects
+  import; health reports audit-chain + version; `updated_at` + triggers on every
+  mutable table (append-only excluded). B7 (npm audit + Next 15.3.6) and B9
+  (full jest suite) are unverifiable on a host with no Node/npm and are recorded
+  as accepted risks in `backend/SECURITY_CHECKLIST.md`. Portal token rules (B6)
+  are not applicable until portal endpoints exist.
+- **Next:** run `npm audit` + upgrade Next 15.3.6, rotate secrets, execute the
+  full jest suite on a Node host, then close B7/B9.
+- H43 dry run (2026-12-05): the PIE revenue runner/digest work file-only; the
+  FireFlow read-only digest endpoint and pilot rehearsal land **after** this app
+  is deployed (D3). No new FF endpoints were added in the dry run.
+- Current feature slice: personal job agent COMPLETE JF-1..JF-6 (funnel live: 8 scored, 1 READY, 2 drafts); next: better feeds.
 - Single-source rule: kernel owns the unit schema (`codebase/kernel/schemas/`); FireFlow vendors the artifact + drift-tests (no second source).
 - Maintained per session: exactly one active slice lives here; shipped slices
   move into the stages below as done.

@@ -1,0 +1,27 @@
+{
+ "schema": "decisions/1",
+ "updated_at": "2026-12-06",
+ "note": "Source of truth for D1-D10 and HA1-HA8. The state brief renders this file; do not put decisions in free text elsewhere.",
+ "decisions": {
+  "D1": {"title": "Off-machine backup target + key custody", "state": "DEFERRED", "decided_at": "2026-12-06", "owner": "human", "note": "Premise 'repo = backup' failed; pick one of the three H45 options; key stored offline, separately. Healthcheck keeps OFF_MACHINE unsatisfied until then."},
+  "D2": {"title": "Sender domain/mailbox + counsel review", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Gates any live outreach; stay sink; line up counsel/CA now."},
+  "D3": {"title": "Runner host, schedule, INR cap", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Gates timer enablement; always-on host, one morning IST run, cap = current llm_cost cap."},
+  "D4": {"title": "CCI weighting", "state": "CONFIRMED", "decided_at": "2026-12-06", "owner": "human", "note": "Equal weights over covered pillars."},
+  "D5": {"title": "ICP + three SKUs", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Batch 3; Kanpur-Unnao-Lucknow engineering/export MSMEs."},
+  "D6": {"title": "integration/CONTRACT.md approve or reject", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Decide after reading the file (unseen)."},
+  "D7": {"title": "Test runner", "state": "RESOLVED", "decided_at": "2026-12-07", "owner": "human", "note": "jest is the project runner. Node v26.14.0 LTS + npm 11.21.3 installed user-space on 2026-12-07; jest runs 18/25 suites (7 pre-existing schema-race suites). bun remains for backend/tests/ only."},
+  "D8": {"title": "Freeze new research-engine mechanisms", "state": "PENDING", "decided_at": null, "owner": "human", "note": "Data/units/gates work allowed meanwhile."},
+  "D9": {"title": "What '1000x' means and over what horizon", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Composite vs pillar; 50/100/200y; H49 refines."},
+  "D10": {"title": "Hosting for the first real pilot", "state": "OPEN", "decided_at": null, "owner": "human", "note": "None / local+tunnel / small host; manual-delivery pilot needs no hosting."}
+ },
+ "human_actions": {
+  "HA1": {"state": "answered", "at": "2026-12-06", "answer": "Remote stays public for now; switch to private later when needed."},
+  "HA2": {"state": "pending", "answer": "Choose D1 option"},
+  "HA3": {"state": "pending", "answer": "Decide D9"},
+  "HA4": {"state": "pending", "answer": "Start D2/D3, accept or edit D5"},
+  "HA5": {"state": "pending", "answer": "Exercise approvals on the 20 prospects / 3 drafts (sink mode)"},
+  "HA6": {"state": "pending", "answer": "Supply PROJECT_RULES.md, integration/CONTRACT.md, verbatim section-10 blocks of H41-H44"},
+  "HA7": {"state": "pending", "answer": "Decide D8"},
+  "HA8": {"state": "pending", "answer": "Decide D10"}
+ }
+}

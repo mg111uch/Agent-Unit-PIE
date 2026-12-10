@@ -1,4 +1,5 @@
 """Block contradictory claims until user resolves prior hypothesis."""
+import os
 from typing import Dict, List, Tuple
 from functools import lru_cache
 
@@ -13,7 +14,11 @@ def _jaccard(a: str, b: str) -> float:
 
 _ST_MODEL = None
 _ST_FAILED = False
-_CACHE_PATH = str(__import__("pathlib").Path(__file__).resolve().parents[2] / "encoding_cache" / "all-MiniLM-L6-v2")
+# H40: degraded paths must be countable, not silent. doctor/healthcheck read this.
+FALLBACK_STATS = {"jaccard": 0}
+_CACHE_PATH = os.environ.get(
+    "PIE_EMBED_CACHE",
+    str(__import__("pathlib").Path(__file__).resolve().parents[2] / "encoding_cache" / "all-MiniLM-L6-v2"))
 
 @lru_cache(maxsize=512)
 def _embed(text: str):
@@ -50,11 +55,15 @@ def _similar(a: str, b: str) -> float:
     j = _jaccard(a, b)
     try:
         ea, eb = _embed(a), _embed(b)
+        if ea is None or eb is None:
+            FALLBACK_STATS["jaccard"] += 1  # loud: token overlap instead of embeddings
+            return j
         c = _cosine(ea, eb)
         # embedding in [ -1,1], map to [0,1] and take max with jaccard
         c_norm = (c + 1) / 2 if c != 0 else 0
         return max(j, c_norm)
     except Exception:
+        FALLBACK_STATS["jaccard"] += 1
         return j
 
 _NEG_WORDS = frozenset({

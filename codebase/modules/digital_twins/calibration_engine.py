@@ -21,38 +21,46 @@ def calibrate(
     years: int = 14,
     domain: str = "agrarian",
     agents: int = 400,
+    city_id: str = "",
 ) -> Dict[str, Any]:
     if str(domain).lower() in ("urban", "city", "industrial"):
-        return _calibrate_urban(fields, seed=seed, years=years, agents=agents)
-    pop = float(fields["population"]["value"])
-    lit = float(fields["literacy_rate"]["value"])
-    init_pop = min(POP_CAP, max(POP_MIN, round(pop / POP_SCALE)))
-    n_spec = max(1, round(init_pop * lit * 0.05))
-    params = {
-        "initial_pop": init_pop,
-        "initial_toolmakers": n_spec,
-        "initial_healers": n_spec,
-        "initial_traders": max(1, n_spec // 2),
-        "seed": seed,
-        "years": years,
-    }
-    priors = {
-        "toolmaker_production_rate": [0.05, 0.20],  # industrial_capacity placeholder
-        "birth_rate": [0.03, 0.05],  # employment placeholder
-    }
-    params["toolmaker_production_rate"] = sum(priors["toolmaker_production_rate"]) / 2
-    params["birth_rate"] = sum(priors["birth_rate"]) / 2
-    mapping = {
-        "population->initial_pop": f"{pop:.0f}/{POP_SCALE} capped {POP_CAP}",
-        "literacy_rate->specialists": f"proxy share {lit:.2f} x5%",
-        "industrial_capacity->toolmaker_production_rate": "RANGE midpoint, flagged",
-        "employment->birth_rate": "RANGE midpoint, flagged",
-    }
-    unmapped = ["water_supply_mld", "energy_reliability", "air_quality_pm25"]
-    return {"params": params, "mapping": mapping, "priors": priors,
-            "unmapped": unmapped, "provenance": {
-                f: {"source": v.get("source"), "confidence": v.get("confidence")}
-                for f, v in fields.items()}}
+        out = _calibrate_urban(fields, seed=seed, years=years, agents=agents)
+    else:
+        pop = float(fields["population"]["value"])
+        lit = float(fields["literacy_rate"]["value"])
+        init_pop = min(POP_CAP, max(POP_MIN, round(pop / POP_SCALE)))
+        n_spec = max(1, round(init_pop * lit * 0.05))
+        params = {
+            "initial_pop": init_pop,
+            "initial_toolmakers": n_spec,
+            "initial_healers": n_spec,
+            "initial_traders": max(1, n_spec // 2),
+            "seed": seed,
+            "years": years,
+        }
+        priors = {
+            "toolmaker_production_rate": [0.05, 0.20],  # industrial_capacity placeholder
+            "birth_rate": [0.03, 0.05],  # employment placeholder
+        }
+        params["toolmaker_production_rate"] = sum(priors["toolmaker_production_rate"]) / 2
+        params["birth_rate"] = sum(priors["birth_rate"]) / 2
+        mapping = {
+            "population->initial_pop": f"{pop:.0f}/{POP_SCALE} capped {POP_CAP}",
+            "literacy_rate->specialists": f"proxy share {lit:.2f} x5%",
+            "industrial_capacity->toolmaker_production_rate": "RANGE midpoint, flagged",
+            "employment->birth_rate": "RANGE midpoint, flagged",
+        }
+        unmapped = ["water_supply_mld", "energy_reliability", "air_quality_pm25"]
+        out = {"params": params, "mapping": mapping, "priors": priors,
+               "unmapped": unmapped, "provenance": {
+                   f: {"source": v.get("source"), "confidence": v.get("confidence")}
+                   for f, v in fields.items()}}
+
+    # F-07: optional, read-only city-graph context for the calibration node.
+    if city_id:
+        from modules.digital_twins import city_relations
+        out["relations"] = city_relations.relation_paths(city_id, fields)
+    return out
 
 
 def _calibrate_urban(
@@ -65,7 +73,7 @@ def _calibrate_urban(
     out = urban.from_fields(fields, agents=agents)
     params = dict(out["params"])
     params.update({"seed": seed, "years": years})
-    return {
+    result = {
         "domain": "urban",
         "params": params,
         "mapping": {k: v["formula"] for k, v in out["provenance"].items()
@@ -76,6 +84,7 @@ def _calibrate_urban(
         "weight_per_agent": out["weight_per_agent"],
         "provenance": out["provenance"],
     }
+    return result
 
 
 def baseline_error(

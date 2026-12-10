@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import secrets as _secrets
 
 # codebase/ (parent of agent_core/)
 CODEBASE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -15,7 +16,18 @@ CODEBASE_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CONFIG_MD_PATH = os.path.join(CODEBASE_ROOT, "config.md")
 CONFIG_PATH = os.path.join(CODEBASE_ROOT, "config.json")
 
-JWT_SECRET = os.getenv("JWT_SECRET", "your_jwt_secret")
+def _jwt_secret() -> str:
+    """No weak literal default. Production must set JWT_SECRET; dev/test gets
+    an ephemeral key, so a leaked default can never validate a real token."""
+    value = os.getenv("JWT_SECRET", "").strip()
+    if value:
+        return value
+    if os.getenv("PIE_ENV", "").strip().lower() in {"prod", "production"}:
+        raise RuntimeError("JWT_SECRET must be set in production")
+    return _secrets.token_urlsafe(32)
+
+
+JWT_SECRET = _jwt_secret()
 AGENT_PORT = int(os.getenv("AGENT_PORT", "8001"))
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:8001").split(",")
 WORKSPACE_BASE = os.getenv("AGENT_WORKSPACE_BASE",
@@ -215,6 +227,14 @@ MODEL_COMPLEX_MAX_TOKENS: int = int(_CONFIG.get("complex_reasoning_max_tokens", 
 # contract), dropping the optional capability playbooks and AGENTS.md, so the
 # model-facing prefix stays ~700-1000 tokens.
 SYSTEM_PROMPT_CORE_ONLY: bool = bool(_CONFIG.get("system_prompt_core_only", False))
+# F-06 A/B arm: PIE_PROMPT_AB=core|full selects the prompt variant at startup
+# without editing config.json. Default keeps the deployed config value.
+_AB_ARM = os.environ.get("PIE_PROMPT_AB", "").strip().lower()
+if _AB_ARM in ("core", "core_only", "true", "1"):
+    SYSTEM_PROMPT_CORE_ONLY = True
+elif _AB_ARM in ("full", "full_prompt", "false", "0"):
+    SYSTEM_PROMPT_CORE_ONLY = False
+SYSTEM_PROMPT_AB_ARM: str = "core" if SYSTEM_PROMPT_CORE_ONLY else "full"
 
 # Dev-report fragments (onboarding.md + sys_devpt_reports.md) included in the
 # assembled system prompt. When false, agents don't receive the project-history /

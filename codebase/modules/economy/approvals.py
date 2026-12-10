@@ -16,13 +16,31 @@ Pure functions over dicts; persistence stays in `ledger`/audit.
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-from typing import Any, Dict, Iterable, List, Optional
+from typing import Any, Dict, Iterable, List, Optional, Tuple
 
 TIERS: Dict[int, Dict[str, Any]] = {
     1: {"name": "notify", "approvers": 0, "sla_hours": 0},
     2: {"name": "single", "approvers": 1, "sla_hours": 24},
     3: {"name": "dual", "approvers": 2, "sla_hours": 4},
 }
+
+# One ladder for both autonomy systems: development.validation_gate L0–L6 and
+# economic actions use the same three tiers. L0–L3 are agent-alone (notify);
+# L4–L6 are manual, mirroring the gate's L4 gating and L5–L6 human approval.
+DEV_LADDER: Dict[int, Dict[str, Any]] = {
+    0: {"name": "suggest", "tier": 1, "manual": False},
+    1: {"name": "edit+test", "tier": 1, "manual": False},
+    2: {"name": "edit+test+commit", "tier": 1, "manual": False},
+    3: {"name": "sim_modify", "tier": 1, "manual": False},
+    4: {"name": "workflow_modify", "tier": 2, "manual": True},
+    5: {"name": "kernel_propose", "tier": 2, "manual": True},
+    6: {"name": "kernel_modify", "tier": 2, "manual": True},
+}
+
+
+def dev_tier(level: int) -> Dict[str, Any]:
+    """Map a validation_gate level to the shared approval tier."""
+    return dict(DEV_LADDER.get(int(level), DEV_LADDER[0]))
 
 # Money above this (paise) always reaches the top tier.
 LIVE_AMOUNT_PAISE = 5_000_000  # ₹50,000
@@ -31,11 +49,11 @@ REFUND_AMOUNT_PAISE = 100_000  # ₹1,000
 CHARTER = {
     "may_act_alone": [
         "research.record", "prospect.score", "outreach.draft",
-        "deliverable.assemble", "kernel.write",
+        "deliverable.assemble",
     ],
     "needs_one_human": [
         "outreach.send.first", "deliverable.export", "contract.stage",
-        "money.cap_change", "worker.payout_under_5000",
+        "money.cap_change", "worker.payout_under_5000", "kernel.write",
     ],
     "needs_two_humans": [
         "money.live", "money.kill_switch", "ledger.refund",
@@ -55,7 +73,15 @@ _RULES: List[tuple] = [
     ("deliverable.export", 2), ("contract.stage", 2),
     ("research.record", 1), ("prospect.score", 1), ("outreach.draft", 1),
     ("deliverable.assemble", 1),
+    ("kernel.write", 2), ("workflow.write", 2),
 ]
+
+# Internal, low-risk actions may be approved in one batch. Money, outreach
+# sends, kernel/workflow writes, legal and customer data are never batchable.
+BATCH_PREFIXES: Tuple[str, ...] = (
+    "research.record", "prospect.score", "deliverable.assemble",
+    "deliverable.export", "contract.stage",
+)
 
 
 def classify(item: Dict[str, Any]) -> Dict[str, Any]:
@@ -145,6 +171,29 @@ def decide(item: Dict[str, Any], actor: str, decision: str = "approve",
             "approvals": approvals, "decided_by": actor, "reason": reason}
 
 
+def batchable(item: Dict[str, Any]) -> bool:
+    """Low-risk internal item that may be signed off in one batch click."""
+    action = str(item.get("action") or "")
+    return (action.startswith(BATCH_PREFIXES)
+            and classify(item)["tier"] <= 2
+            and action not in CHARTER["never_automatic"])
+
+
+def batch(items: Iterable[Dict[str, Any]], actor: str,
+          decision: str = "approve", reason: str = "") -> Dict[str, Any]:
+    """Decide many low-risk items at once; protected items are refused."""
+    out: Dict[str, Any] = {"approved": [], "refused": []}
+    for item in items:
+        tag = {"item_id": item.get("item_id", ""), "action": item.get("action")}
+        if not batchable(item):
+            out["refused"].append({**tag, "reason": "not batchable"})
+            continue
+        result = decide(item, actor, decision, reason)
+        key = "refused" if result.get("error") else "approved"
+        out[key].append({**tag, **result} if key == "refused" else result)
+    return out
+
+
 def _overdue(item: Dict[str, Any], now: datetime) -> bool:
     try:
         due = datetime.fromisoformat(str(item["due_at"]))
@@ -158,6 +207,7 @@ def _overdue(item: Dict[str, Any], now: datetime) -> bool:
 def charter() -> Dict[str, Any]:
     """Machine-readable autonomy contract (also dumped into docs)."""
     return {"tiers": TIERS, "charter": CHARTER,
+            "dev_ladder": DEV_LADDER, "batch_prefixes": BATCH_PREFIXES,
             "live_amount_paise": LIVE_AMOUNT_PAISE,
             "refund_amount_paise": REFUND_AMOUNT_PAISE,
             "invariants": [
@@ -165,4 +215,6 @@ def charter() -> Dict[str, Any]:
                 "tier 3 requires two distinct humans",
                 "unknown action defaults to tier 2, never tier 1",
                 "amount >= LIVE_AMOUNT_PAISE escalates to tier 3",
+                "dev L0-L3 map to tier 1; L4-L6 are manual (tier 2)",
+                "money, outreach sends and kernel L5-L6 are never batchable",
             ]}

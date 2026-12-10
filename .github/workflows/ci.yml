@@ -2,6 +2,8 @@ name: ci
 
 # OPS-02: every push runs the fast tier, the secret scan and the kernel smoke.
 # Slow/full suites are deliberately not here — they run pre-release.
+# Steps mirror scripts/ops/ci_local.py one-for-one; see
+# system_devpt_reports/sim_twn/ci_parity.md before changing either side.
 on:
   push:
     branches: [main, master]
@@ -10,6 +12,7 @@ on:
 jobs:
   fast:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,6 +27,9 @@ jobs:
       - name: Secret scan (OPS-03)
         run: python scripts/ops/secret_scan.py
 
+      - name: Containment guard (H45)
+        run: python scripts/ops/commit_guard.py --tracked --baseline scripts/ops/commit_guard_baseline.json
+
       - name: Path check (OPS-06)
         run: |
           if grep -rn "/home/manigupt" --include=*.py codebase | grep -v agent_tools; then
@@ -32,6 +38,31 @@ jobs:
 
       - name: Freeze check (STR-01)
         run: python scripts/ops/check_freeze.py
+
+      - name: DB copy guard (H40 A7)
+        run: python scripts/ops/check_db_copy.py --check
+
+      - name: Durability self-test (H40 A2/A3/A4)
+        run: python -m pytest -q tests/test_h40_durability.py
+
+      - name: Doc parity gate (F-05)
+        run: python scripts/dev/doc_parity_gate.py --check
+
+      - name: Capability graph parity (F-04)
+        run: python scripts/kernel/capability_graph.py --check
+        env:
+          PIE_DATA_ROOT: ${{ github.workspace }}/data
+
+      - name: CCI report + licence validation (H49 J2/J8)
+        run: |
+          # data/country_accounts.db is held data and is not in the checkout.
+          if [ ! -f data/country_accounts.db ]; then
+            echo "::notice::SKIP CCI check — held data (data/country_accounts.db) not in checkout"
+            exit 0
+          fi
+          python scripts/sim/earth/h44_capability_index.py --check
+        env:
+          PIE_DATA_ROOT: ${{ github.workspace }}/data
 
       - name: Fast tier (core sim guard suite)
         run: |
@@ -42,19 +73,41 @@ jobs:
             tests/test_h18_sourcing.py tests/test_frozen_files.py
 
       - name: Kernel smoke
-        run: python scripts/kernel/smoke_kernel.py || python scripts/kernel/smoke_kernel.py
+        # A fresh checkout has no kernel.db (gitignored). Rebuild it from the
+        # tracked data/topics exports first; never seed over an existing store.
+        run: |
+          if [ ! -f data/kernel.db ]; then
+            python scripts/kernel/backfill_topics.py
+          else
+            echo "kernel.db present; skipping fresh-checkout seed"
+          fi
+          python scripts/kernel/smoke_kernel.py
         env:
           PIE_DATA_ROOT: ${{ github.workspace }}/data
 
   fireflow:
+    # External repo, opt-in. Commands match the local H50 record:
+    # jest 27 suites / 87 tests, then the bun tests/ suite (42).
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     if: ${{ vars.FIREFLOW_CI == 'true' }}
     steps:
       - uses: actions/checkout@v4
         with:
           repository: ${{ vars.FIREFLOW_REPO }}
           path: fireflow
+          # A private FireFlow repo needs its own token; github.token only
+          # grants this repository.
+          token: ${{ secrets.FIREFLOW_TOKEN || github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: fireflow/backend/package-lock.json
+      - name: Install FireFlow backend deps
+        run: npm ci --prefix fireflow/backend
+      - name: FireFlow jest suites
+        run: npm test --prefix fireflow/backend -- --runInBand --forceExit
       - uses: oven-sh/setup-bun@v2
-      - name: FireFlow tests
-        working-directory: fireflow/backend
-        run: bun test
+      - name: FireFlow bun tests
+        run: npm run test:unit --prefix fireflow/backend

@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "id": "sm_graph_authoring",
+    "goal": "Meta state machine an agent follows to author a state-machine graph",
+    "kind": "meta_workflow",
+    "output_format": "graph_editor tuple JSON under data/workflows/"
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "goal": "Enter the authoring loop; read the node fragment before acting",
+      "inputs": [], "preconditions": [], "actions": ["read_fragment"],
+      "outputs": [], "success": ["entered"], "failure": ["aborted"],
+      "next": ["specify"], "mdRef": "sm_graph_authoring.md#start"
+    },
+    {
+      "id": "specify",
+      "goal": "Fix the SM name, purpose, boundary and acceptance criteria",
+      "inputs": ["description"], "preconditions": ["entered"],
+      "actions": ["draft_spec"], "outputs": ["spec"],
+      "success": ["spec_ok"], "failure": ["spec_unclear"],
+      "next": ["states"], "mdRef": "sm_graph_authoring.md#specify"
+    },
+    {
+      "id": "states",
+      "goal": "Enumerate states: exactly one initial, at least one terminal",
+      "inputs": ["spec"], "preconditions": ["spec_ok"],
+      "actions": ["list_states"], "outputs": ["states"],
+      "success": ["states_ok"], "failure": ["missing_initial_or_terminal"],
+      "next": ["events"], "mdRef": "sm_graph_authoring.md#states"
+    },
+    {
+      "id": "events",
+      "goal": "Enumerate the triggers that can occur in this SM",
+      "inputs": ["spec", "states"], "preconditions": ["states_ok"],
+      "actions": ["list_events"], "outputs": ["events"],
+      "success": ["events_ok"], "failure": ["no_events"],
+      "next": ["transitions"], "mdRef": "sm_graph_authoring.md#events"
+    },
+    {
+      "id": "transitions",
+      "goal": "Define from/event/to transitions covering all reachable states",
+      "inputs": ["states", "events"], "preconditions": ["events_ok"],
+      "actions": ["list_transitions"], "outputs": ["transitions"],
+      "success": ["transitions_ok"], "failure": ["dangling_transition"],
+      "next": ["validate"], "mdRef": "sm_graph_authoring.md#transitions"
+    },
+    {
+      "id": "validate",
+      "goal": "Check contract schema, references, initial/terminal and reachability",
+      "inputs": ["states", "events", "transitions"], "preconditions": ["transitions_ok"],
+      "actions": ["validate_artifact", "advance_if_ok"], "outputs": ["validation"],
+      "success": ["validated"], "failure": ["invalid_graph"],
+      "next": ["export", "transitions"], "mdRef": "sm_graph_authoring.md#validate"
+    },
+    {
+      "id": "export",
+      "goal": "Write graph_editor tuple JSON under data/workflows",
+      "inputs": ["validation"], "preconditions": ["validated"],
+      "actions": ["write_graph"], "outputs": ["graph_json"],
+      "success": ["exported"], "failure": ["write_failed"],
+      "next": ["stop"], "mdRef": "sm_graph_authoring.md#export"
+    },
+    {
+      "id": "stop",
+      "goal": "Terminal; the produced graph is ready to open in the editor",
+      "inputs": [], "preconditions": ["exported"], "actions": [],
+      "outputs": [], "success": ["done"], "failure": [],
+      "next": [], "mdRef": "sm_graph_authoring.md#stop"
+    }
+  ],
+  "edges": [
+    ["start", "specify"],
+    ["specify", "states"],
+    ["states", "events"],
+    ["events", "transitions"],
+    ["transitions", "validate"],
+    ["validate", "export"],
+    ["validate", "transitions"],
+    ["export", "stop"]
+  ]
+}

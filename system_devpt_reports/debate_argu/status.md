@@ -15,7 +15,7 @@ _Last verified: 2026-08-16_
 - `debate_step()` integration test blocked by circular dependency on `question_ops._pending` — blocker
 - LLM generation requires `GEMINI_API_KEY` or `OPENROUTER_API_KEY`; falls back to MockProvider with canned responses — low
 - Topic expansion is manual (no `/argu add-topic` tool) — low
-- Vector store persist directory hardcoded as `./chroma_db` — low
+- Vector store path is absolute via `CHROMA_DB_PATH` (default `data/chroma_db`) — DBT-05 closed; this older gap line was stale as of 2026-12-02
 
 ## Recent Changes (append-only, newest first, keep ~10)
 - 2026-07-21: Helper extraction — 5 helpers moved to `debate_helpers.py` with 14 unit tests — `modules/argu_god/engine/debate_helpers.py`, `tests/kernel/test_debate_helpers.py`

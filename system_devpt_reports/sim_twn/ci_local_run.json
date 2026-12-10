@@ -1,0 +1,112 @@
+{
+ "schema": "ci_local/1",
+ "generated_at": "2026-12-10T08:15:46+00:00",
+ "commit": "504b6e6",
+ "host": "piebook",
+ "overall": "pass",
+ "failed": [],
+ "steps": [
+  {
+   "name": "secret scan (OPS-03)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/secret_scan.py",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.8,
+   "summary": "0 hit(s)"
+  },
+  {
+   "name": "containment guard (H45)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/commit_guard.py --tracked --baseline",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 1.0,
+   "summary": "commit guard [tracked]: 1567 checked, 0 blocked, 4 skipped (max 262144 B / 500 LOC)"
+  },
+  {
+   "name": "path check (OPS-06)",
+   "cmd": "python inline scan",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.0,
+   "summary": "no personal paths"
+  },
+  {
+   "name": "freeze check (STR-01)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/check_freeze.py",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.0,
+   "summary": "freeze list OK (no frozen feature registered)"
+  },
+  {
+   "name": "db copy guard (H40 A7)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/check_db_copy.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.1,
+   "summary": "0 finding(s)"
+  },
+  {
+   "name": "durability self-test (H40 A2/A3/A4)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python -m pytest -q",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 1.1,
+   "summary": "........                                                                 [100%]"
+  },
+  {
+   "name": "doc parity gate (F-05)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/doc_parity_gate.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.1,
+   "summary": "| kernel | VERIFY | 6 | 0 | 89 | 3 | | | kernel_graph | VERIFY | 1 | 0 | 5 | 0 | | | populaDyn_simu | VERIFY | 0 | 0 | 25 | 1 | | | sim_twn | VERIFY | 0 | 0 | 1 | 0 | | | stock_analyser | VERIFY | 0 | 0 | 67 | 0 | | | virtual_silicon | VERIFY | 0 | 0 | 10 | 0 |"
+  },
+  {
+   "name": "capability graph parity (F-04)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/kernel/capability_graph.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.2,
+   "summary": "  \"topic\": \"capabilities\", |   \"expected\": \"f072ae74838b\", |   \"found\": \"f072ae74838b\", |   \"capabilities\": 69, |   \"claims\": 37 | }"
+  },
+  {
+   "name": "CCI report + licence validation (H49 J2/J8)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/sim/earth/h44_capability_index.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 10.4,
+   "summary": "H44 CCI CHECK: OK"
+  },
+  {
+   "name": "CCI v1.1 method + byte check (H53)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/sim/earth/h53_capability_v11.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 10.4,
+   "summary": "H53 CCI CHECK: OK"
+  },
+  {
+   "name": "fast tier (core sim guard suite)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python -m pytest -q",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 50.6,
+   "summary": "......................................................................   [100%]"
+  },
+  {
+   "name": "kernel smoke",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/kernel/smoke_kernel.py",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.2,
+   "summary": "ory] Semantic node removed: argu__smoke_k_ClaimB | [2026-12-10 13:45:46] [INFO] [agent_unit_pie.semantic_memory] Semantic edge removed: edge_supersedes_RefineB_RefineA | [2026-12-10 13:45:46] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_RefineA | [2026-12-10 13:45:46] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_RefineB | [2026-12-10 13:45:46] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_PlayX | [2026-12-10 13:45:46] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_ClaimC"
+  }
+ ],
+ "skipped": [
+  {
+   "name": "fireflow (jest + bun)",
+   "reason": "external repo not on this host; the CI job runs the same two commands when vars.FIREFLOW_CI=true"
+  }
+ ]
+}

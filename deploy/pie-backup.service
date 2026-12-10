@@ -1,0 +1,23 @@
+[Unit]
+# H40 / OPS-01: nightly online backup of every SQLite store.
+# H51: the restore drill moved to pie-drill.timer (monthly).
+# Disabled by default: `systemctl enable --now pie-backup.timer` once D1 is answered.
+# BACKUP_DIR, BACKUP_REMOTE and FIREFLOW_DIR come from /etc/pie/pie.env; no secrets here.
+Description=PIE encrypted SQLite + FireFlow source backups
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=pie
+WorkingDirectory=/srv/pie
+Environment=FIREFLOW_DIR=/srv/fireflow
+EnvironmentFile=/etc/pie/pie.env
+ExecStart=/opt/conda/envs/myenv/bin/python scripts/ops/backup.py --encrypt
+ExecStartPost=/opt/conda/envs/myenv/bin/python scripts/ops/healthcheck.py --json
+# A failed backup or drill must be visible: systemd marks the unit failed.
+TimeoutStartSec=1800
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

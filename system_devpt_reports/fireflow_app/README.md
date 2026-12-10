@@ -23,14 +23,16 @@ FireFlow owns: identity, markets, contracts, payments, workforce, compute, data,
 
 | Item | Detail |
 |---|---|
-| Prerequisites | Next.js 15.3.3 (pinned — OPS-05), Node.js (v18+), npm, SQLite (included) |
+| Prerequisites | Next.js 15.3.3 (pinned — OPS-05; **CVE-2025-66478 applies, patch 15.3.6 pending Node/npm** — see `backend/SECURITY_CHECKLIST.md`), Node.js (v18+), npm, SQLite (included) |
 | Frontend | Next.js 15.3.3, React, TypeScript; Jest, Playwright (E2E), Cypress |
 | Backend | Node.js (v18+) API, SQLite (included), jest; `backend/pie/` = PIE gateway |
 | Run both | `npm run app` (backend + frontend). Backend **:5000** (`backend/server.js: PORT || 5000` — DOC-01 closed); frontend 3000 |
 | Backend only / frontend only | `cd backend && npm start` (API at `http://localhost:5000`) · `cd frontend && npm run dev` (app at `http://localhost:3000`) |
-| Tests | backend `npm test [-- file] [-t name]` (e.g. `npm test -- forms.test.js -t "should submit form successfully"`); frontend `npm test`, `npm run test:watch` (e.g. `npm test -- payment-modal.test.tsx`); E2E `npx playwright install chromium` first, then `npm run test:e2e`, `npm run test:e2e:ui`, or `npm run test:e2e -- payment-flow.spec.ts` (app must be running); Cypress `npm run test:cypress:open` |
+| Tests | backend `npm test [-- file] [-t name]` (**jest** — H41 fixed the old `bun test` claim; e.g. `npm test -- forms.test.js -t "should submit form successfully"`); H41 pure modules `cd backend && bun test tests/`; frontend `npm test`, `npm run test:watch` (e.g. `npm test -- payment-modal.test.tsx`); E2E `npx playwright install chromium` first, then `npm run test:e2e`, `npm run test:e2e:ui`, or `npm run test:e2e -- payment-flow.spec.ts` (app must be running); Cypress `npm run test:cypress:open` |
 | Integration suites (counts at last gate) | drift+contract 8 · gateway 12 · ledger 18 · settlement 23 · sensors 26 (cumulative-looking numbers [INFERRED]) |
-| Local secrets | `backend/.pie_operator` (shared operator password, chmod 600), `backend/.sender_identity` (outreach signature) — never in docs |
+| Local secrets | `JWT_SECRET` is env-only (no default; production refuses to start without ≥32 chars). `backend/.pie_operator` (shared operator password, chmod 600), `backend/.sender_identity` (outreach signature) — never in docs |
+| Hardening (H41) | fail-fast secrets + `JWT_SECRET_PREVIOUS` rotation · role model (`lib/roles.js`) replaces hardcoded id 1 · JSON request/error logs with redaction · per-IP/user rate limits on auth + import · health adds audit-chain + version · `updated_at` triggers on 63 mutable tables. Details: `backend/SECURITY_CHECKLIST.md`; env/rotation: `README.md` |
+| Outreach transport (H42) | `OUTREACH_MODE=disabled|sink|live` (default disabled); sink adapter writes local `backend/sink_outbox/`; minimal SMTP adapter (loopback/capture only); preflight report (SPF/DKIM/DMARC, unsubscribe, identity, caps, warm-up); atomic caps; global suppression + bounce/complaint ingest; prospect provenance/lawful-basis gate; audit-bound sends with idempotent replay. **`LIVE_MODE: BLOCKED (D2)`**; policy: `backend/outreach_policy.md`. |
 | Frontend surface | social shell, forms, generative UI, services ✅; approval inbox `/approvals` and customer portal `/portal/{token}` shipped (STR-05, REV-07); other economic modules remain API/curl |
 
 ## 3. Feature inventory (shipped)
@@ -210,4 +212,4 @@ FireFlow owns: identity, markets, contracts, payments, workforce, compute, data,
 | Frontend for economic surfaces | ⬜ | tasks, escrow, ledger, twins, pipelines are API-only (STR-05) |
 | Secrets + observability | ⬜ | JWT falls back to a default secret; no request logging or error tracking in production paths (OPS-03) |
 | Contract/drift tests · data+compute settlement · ledger double-counting · gig verification gap | ✅ | shipped 2026-09-15/17 (see `roadmap.md` shipped log); older roadmap wording is stale |
-| **Stage F — Moon (deferred)** | ⛔ | cislunar economy, lunar twin + Earth–Moon supply chain, ISRU (water/oxygen/regolith), autonomous factories (terrestrial rehearsal first) — no Moon work before industrial autonomy |
+| **Moon + cislunar (deferred)** | ⛔ | cislunar economy, lunar twin + Earth–Moon supply chain, ISRU (water/oxygen/regolith), autonomous factories (terrestrial rehearsal first) — no Moon work before industrial autonomy |

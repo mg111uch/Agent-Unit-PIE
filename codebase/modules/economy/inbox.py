@@ -213,7 +213,7 @@ def pull(fetcher: Callable[..., Dict[str, Any]],
     return {"received": len(events), "duplicates": dupes,
             "staged": len(fresh), "applied": len(applied),
             "ignored": len(ignored), "dead": len(failed),
-            "applied_ids": applied}
+            "applied_ids": applied, "ignored_ids": ignored}
 
 
 def replay(event_id: str, db_path: Optional[str] = None) -> Dict[str, Any]:

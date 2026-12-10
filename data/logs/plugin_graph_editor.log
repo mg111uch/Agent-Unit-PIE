@@ -52,3 +52,27 @@ INFO:     Shutting down
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
 INFO:     Finished server process [8651]
+GraphEditor server starting at http://localhost:8004
+INFO:     Started server process [21375]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     127.0.0.1:34132 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34146 - "GET /static/script/main.js?v=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34132 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34132 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34146 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34154 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34158 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34174 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34176 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34176 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34158 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34154 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34154 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34158 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34154 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21375]
