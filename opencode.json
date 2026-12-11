@@ -30,20 +30,34 @@
     }
   },  
   
+  "permissions": [
+    {"action": "pie_find_tool", "resource": "*", "effect": "deny"},
+    {"action": "pie_get_tool_schema", "resource": "*", "effect": "deny"},
+    {"action": "pie_get_workspace_info", "resource": "*", "effect": "deny"},
+    {"action": "pie_read_section", "resource": "*", "effect": "deny"},
+    {"action": "pie_cross_file_edit", "resource": "*", "effect": "deny"},
+    {"action": "pie_git_status", "resource": "*", "effect": "deny"},
+    {"action": "pie_git_diff", "resource": "*", "effect": "deny"},
+    {"action": "pie_git_log", "resource": "*", "effect": "deny"},
+    {"action": "pie_git_commit", "resource": "*", "effect": "deny"}
+  ],
+
   "mcp": {
-    "pie": {
-      "type": "local",
-      "command": [
-        "/home/manigupt/miniconda3/envs/myenv/bin/python", 
-        "-m", 
-        "agent_core.mcp_server"
-      ],
-      "cwd": "/home/manigupt/Hello/Agentic_Unit_PIE/codebase",
-      "enabled": false,
-      "environment": {
-        "PYTHONPATH": "/home/manigupt/Hello/Agentic_Unit_PIE/codebase",
-        "WORKSPACE_ROOT": "/home/manigupt/Hello/Agentic_Unit_PIE",
-        "AGENT_WORKSPACE_ROOT": "/home/manigupt/Hello/Agentic_Unit_PIE"
+    "servers": {
+      "pie": {
+        "type": "local",
+        "command": [
+          "/home/manigupt/miniconda3/envs/myenv/bin/python",
+          "-m",
+          "agent_core.mcp_server"
+        ],
+        "cwd": "/home/manigupt/Hello/Agentic_Unit_PIE/codebase",
+        "protocol": "legacy",
+        "environment": {
+          "PYTHONPATH": "/home/manigupt/Hello/Agentic_Unit_PIE/codebase",
+          "WORKSPACE_ROOT": "/home/manigupt/Hello/Agentic_Unit_PIE",
+          "AGENT_WORKSPACE_ROOT": "/home/manigupt/Hello/Agentic_Unit_PIE"
+        }
       }
     }
   }

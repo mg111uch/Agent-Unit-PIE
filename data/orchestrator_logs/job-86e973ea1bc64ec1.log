@@ -1,0 +1,3 @@
+$ /home/manigupt/miniconda3/envs/myenv/bin/python scripts/sim/earth/h44_capability_index.py --check
+child_pid=14703
+H44 CCI CHECK: OK

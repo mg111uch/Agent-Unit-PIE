@@ -311,6 +311,40 @@ def _gated_write(path: str, old: str, new: str, replace_all: bool, level: int, h
         return False, f"GATE {g['message']}; needs={g['needs']}"
     return True, "gate pass"
 
+def _run_hooks_from_descriptor(desc: dict, fp) -> list:
+    """Run descriptor-declared post-edit hooks (Batch E): desc.hooks.post_edit
+    is a list of argv lists ('@PY@' -> sys.executable, '{path}' -> edited file).
+    Warn-only: failures are reported in results, never fail the edit."""
+    import subprocess
+    results = []
+    for h in (((desc or {}).get("hooks") or {}).get("post_edit") or []):
+        if isinstance(h, (list, tuple)):
+            argv = [sys.executable if a == "@PY@" else str(a).replace("{path}", str(fp))
+                    for a in h]
+        else:
+            argv = [sys.executable, "-c", str(h)]
+        try:
+            r = subprocess.run(argv, capture_output=True, text=True, timeout=300,
+                               cwd=str(Path(__file__).resolve().parents[2]))
+            tail = ((r.stdout or "") + (r.stderr or "")).strip().splitlines()[-2:]
+            results.append({"cmd": " ".join(argv)[:160], "rc": r.returncode, "tail": tail})
+        except Exception as e:
+            results.append({"cmd": " ".join(argv)[:160], "error": f"{type(e).__name__}: {e}"})
+    return results
+
+
+def _descriptor_post_edit_hooks(fp, sim_hint: str = "") -> list:
+    sim = sim_hint or ("popula_dyn" if "popula_dyn" in str(fp) else "")
+    if not sim:
+        return []
+    try:
+        from development.module_registry import load_module
+        desc = load_module(sim)
+    except Exception:
+        return []
+    return _run_hooks_from_descriptor(desc, fp)
+
+
 def develop_modify_simulator(input_data) -> str:
     _ensure_paths()
     if isinstance(input_data, str):
@@ -364,7 +398,9 @@ def develop_modify_simulator(input_data) -> str:
             except Exception as e:
                 # smoke failed — stay in modify_code for fix
                 pass
-        return json.dumps({"status":"edited","path":str(fp),"gate":gate_msg}, separators=(",",":"))
+        hooks = _descriptor_post_edit_hooks(fp, str(d.get("simulator") or ""))
+        return json.dumps({"status":"edited","path":str(fp),"gate":gate_msg,
+                           "post_edit_hooks":hooks}, separators=(",",":"))
     except Exception as e:
         return f"Error in develop_modify_simulator: {e}"
 

@@ -1,0 +1,176 @@
+$ /home/manigupt/miniconda3/envs/myenv/bin/python scripts/sim/engine/run_bottleneck.py --scenarios 200 --seed 7 --no-store --json
+child_pid=14529
+{
+ "summary": {
+  "n": 200,
+  "targets": [
+   100,
+   1000
+  ],
+  "share_sustainable": 0.82,
+  "share_sustainable_v2": 0.0,
+  "share_population_driven": 0.0,
+  "binder_frequency": {
+   "capital": 0,
+   "coordination": 0,
+   "demand": 0,
+   "energy": 4400,
+   "finance": 0,
+   "labor": 0,
+   "land": 0,
+   "materials": 5800
+  },
+  "mechanisms": [
+   {
+    "name": "density_stress",
+    "tag": "hypothesis",
+    "note": "High density lowers fertility (stress/crowding)."
+   },
+   {
+    "name": "demographic_transition",
+    "tag": "empirical_regularity",
+    "note": "Fertility falls with income, urbanisation, education, autonomy."
+   },
+   {
+    "name": "social_withdrawal",
+    "tag": "hypothesis",
+    "note": "Tie loss lowers fertility and childcare capacity."
+   }
+  ],
+  "seed": 7,
+  "method": "sobol",
+  "share_reach_100x": 0.0,
+  "share_dual_pass_100x": 0.0,
+  "share_reach_1000x": 0.0,
+  "share_dual_pass_1000x": 0.0,
+  "dual_target": 100,
+  "dual_parameter_envelope": {
+   "capital_learning_rate": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "capital_reinvest_rate": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "coordination_congestion": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "coordination_growth": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "demographic_transition_weight": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "density_stress_weight": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "energy_capex_share": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "energy_learning_rate": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "finance_collateral_fraction": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "finance_interest_rate": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "materials_extraction": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "materials_recycling": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "ownership_broadness": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "profit_share": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "savings_rate": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "social_withdrawal_weight": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "subsistence_demand": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "substitution_sigma": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   },
+   "wage_share": {
+    "n": 0,
+    "min": null,
+    "median": null,
+    "max": null
+   }
+  },
+  "dual_binder_frequency": {
+   "capital": 0,
+   "coordination": 0,
+   "demand": 0,
+   "energy": 0,
+   "finance": 0,
+   "labor": 0,
+   "land": 0,
+   "materials": 0
+  }
+ },
+ "runtime_seconds": 0.126,
+ "run_id": ""
+}

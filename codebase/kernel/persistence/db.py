@@ -128,6 +128,7 @@ CREATE TABLE IF NOT EXISTS tool_stats (
     total_duration_ms REAL DEFAULT 0,
     error_count INTEGER DEFAULT 0,
     output_chars INTEGER DEFAULT 0,
+    input_chars INTEGER DEFAULT 0,
     token_estimate INTEGER DEFAULT 0
 );
 
@@ -737,28 +738,37 @@ class KernelDB:
 
     # --- TOOL STATS ---
 
-    def record_tool_call(self, tool_name: str, duration_ms: float = 0, is_error: bool = False, output_chars: int = 0):
+    def record_tool_call(self, tool_name: str, duration_ms: float = 0, is_error: bool = False, output_chars: int = 0, input_chars: int = 0):
+        # token_estimate counts BOTH sides (args in + result out) / 4 — the
+        # input side was previously invisible in the stats.
+        if not getattr(self, "_tool_stats_input_col", False):
+            cols = {r[1] for r in self.conn.execute("PRAGMA table_info(tool_stats)")}
+            if "input_chars" not in cols:
+                self.conn.execute(
+                    "ALTER TABLE tool_stats ADD COLUMN input_chars INTEGER DEFAULT 0")
+            self._tool_stats_input_col = True
         now = time.time()
-        tokens = output_chars // 4
+        tokens = (input_chars + output_chars) // 4
         self.conn.execute(
-            """INSERT INTO tool_stats (tool_name, call_count, last_called_at, total_duration_ms, error_count, output_chars, token_estimate)
-               VALUES (?, 1, ?, ?, ?, ?, ?)
+            """INSERT INTO tool_stats (tool_name, call_count, last_called_at, total_duration_ms, error_count, output_chars, input_chars, token_estimate)
+               VALUES (?, 1, ?, ?, ?, ?, ?, ?)
                ON CONFLICT(tool_name) DO UPDATE SET
                    call_count = call_count + 1,
                    last_called_at = ?,
                    total_duration_ms = total_duration_ms + ?,
                    error_count = error_count + ?,
                    output_chars = output_chars + ?,
+                   input_chars = input_chars + ?,
                    token_estimate = token_estimate + ?""",
-            (tool_name, now, duration_ms, 1 if is_error else 0, output_chars, tokens,
-             now, duration_ms, 1 if is_error else 0, output_chars, tokens),
+            (tool_name, now, duration_ms, 1 if is_error else 0, output_chars, input_chars, tokens,
+             now, duration_ms, 1 if is_error else 0, output_chars, input_chars, tokens),
         )
         self.conn.commit()
 
     def get_tool_stats(self) -> List[Dict[str, Any]]:
         rows = self.conn.execute(
             "SELECT tool_name, call_count, last_called_at, total_duration_ms, error_count, "
-            "output_chars, token_estimate, "
+            "output_chars, COALESCE(input_chars,0) AS input_chars, token_estimate, "
             "CASE WHEN call_count > 0 THEN total_duration_ms / call_count ELSE 0 END AS avg_duration_ms, "
             "CASE WHEN call_count > 0 THEN CAST(error_count AS REAL) / call_count ELSE 0 END AS error_rate, "
             "CASE WHEN call_count > 0 THEN output_chars / call_count ELSE 0 END AS avg_chars, "

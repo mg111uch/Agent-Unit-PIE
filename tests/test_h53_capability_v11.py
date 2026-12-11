@@ -154,9 +154,9 @@ def test_pace_range_and_sensitivity_are_reported(tmp_path):
 def test_version_registry_marks_retraction_and_keeps_change_log(tmp_path):
     report = _report(tmp_path)
     rows = {r["version"]: r for r in report["versions"]["rows"]}
-    assert set(rows) == {"cci-v0", "cci-v1", "cci-v1.1"}
+    assert set(rows) == {"cci-v0", "cci-v1", "cci-v1.2"}  # H64: current version row is v1.2
     assert rows["cci-v0"]["retracted"]
-    assert rows["cci-v1.1"]["cci_ind"] == report["ind"]["composite"]["cci"]
+    assert rows["cci-v1.2"]["cci_ind"] == report["ind"]["composite"]["cci"]
     assert report["versions"]["change_log"]
 
 

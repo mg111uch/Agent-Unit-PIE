@@ -111,6 +111,34 @@
    "report_sha256": "bd98c48d07a8c0755f377fffdf4aa9b6a3fe81e55796b79d5eb7cd8cf05053f3",
    "retrieved_at": "2026-12-08",
    "version": "cci-v1.1"
+  },
+  {
+   "admissible": false,
+   "baseline_year": 2000,
+   "cci_ind": 2.385,
+   "cci_wld": 1.489,
+   "coverage_fraction_ind": 0.444,
+   "coverage_fraction_wld": 0.333,
+   "guardrails": "BREACHED",
+   "latest_year": 2020,
+   "pillars_used": 4,
+   "report_sha256": "1794e0edc9b37dee7cbe6f4c64280fccb89029de22c8a6f71e77204aa5f47fb7",
+   "retrieved_at": "2026-12-11",
+   "version": "cci-v1.2"
+  },
+  {
+   "admissible": false,
+   "baseline_year": 2000,
+   "cci_ind": 3.007,
+   "cci_wld": 1.306,
+   "coverage_fraction_ind": 0.556,
+   "coverage_fraction_wld": 0.556,
+   "guardrails": "BREACHED",
+   "latest_year": 2020,
+   "pillars_used": 5,
+   "report_sha256": "2fbc3c87076c65cfa06e6ef92bc20b561741a9839faf196f820114da03e426d1",
+   "retrieved_at": "2026-12-11",
+   "version": "cci-v1.2"
   }
  ],
  "schema": "capability_vintage/1"

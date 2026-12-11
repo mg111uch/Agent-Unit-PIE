@@ -1,0 +1,9 @@
+# H55 (2026-12-10, human-approved): import-boundary contracts.
+# BSD-2-Clause; grimp 3.20 (BSD-2-Clause) is its analysis dependency.
+import-linter==2.17
+# H56 (2026-12-10, human-approved): stateful/property invariant harness.
+# MPL-2.0 (License-Expression: MPL-2.0), dev-only.
+hypothesis==6.170.40
+# H58 (2026-12-10, human-approved): dimensional checks at boundaries only.
+# BSD; 0.26.x needs Python >=3.12, host is 3.11 — 0.25.3 is the compatible pin.
+pint==0.25.3

@@ -30,6 +30,8 @@ WDI_TO_KEY = {
     "SP.POP.SCIE.RD.P6": "researchers_per_million",
     "TX.VAL.TECH.MF.ZS": "high_tech_exports_share",
     "IP.PAT.RESD": "patent_applications",
+    "IP.TMK.TOTL": "trademark_applications",
+    "IP.JNL.ARTS.SC": "scientific_articles",
     "IT.NET.USER.ZS": "internet_users_share",
     "NV.IND.MANF.KD": "manufacturing_va_const",
     "NV.IND.MANF.ZS": "manufacturing_va_share",

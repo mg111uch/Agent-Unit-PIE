@@ -41,7 +41,7 @@ agent_core/
 | MCP Playbook Resources | Active-pack tool playbooks exposed as MCP resources (`pie://playbooks/<pack>`) — client fetches once per session; no per-turn sending |
 | Code RAG | SQLite-based symbol search + call graph from codebase atlas output |
 | Hot-Reload | Auto-detect tool module file changes and reload without restart; explicit `kernel_reload` and `hot_reload` tools |
-| Tool Call Stats | Per-tool call count, avg duration, error rate, token estimate — tracked in `kernel.db`; native loop and MCP both record durations per call |
+| Tool Call Stats | Per-tool call count, avg duration, error rate, token estimate — tracked in `kernel.db` (`tool_stats` table); native loop and MCP both record duration, errors, and **input+output chars** per call (token estimate = (in+out)÷4). Oversized MCP results are bounded with digest handles (`tool_result_fetch`), identical read-only calls cached 60s |
 | File Access Stats | Per-file read/write/edit count — tracks churn and most-accessed files |
 | User Reading Budget | Daily budget for LLM output lines shown to user; auto-alerts when &lt;20% remaining |
 | Hot-Reload MCP Tool | `hot_reload` re-registers tools + sends `notifications/tools/list_changed` to client — no restart needed |
@@ -114,6 +114,18 @@ Tool schemas from `code_rag` (~3.8k), `kernel` (~1.4k), `sim`/`debate`/`git`/
   either `mcp_always_expose` mode (`meta` = CAT_META + CAT_SEARCH, `search` =
   CAT_SEARCH only); in the loop they are force-included by name
   (`SEARCH_TOOL_NAMES`) independent of pack config.
+- **Scope distinction (verified against OpenCode V2, 2026-12-10):** PIE's
+  `find_tool` searches only this server's internal enabled registry
+  (`tool_packs`/`tool_mode`-filtered `CAT_*`), and several hits (e.g. `Read`,
+  `edit_file`) are loop-internal names that MCP `call_tool` then rejects as
+  unexposed. An external client's **native search** (OpenCode Code Mode
+  `search()`) has the opposite scope: it searches the whole *connected*
+  catalog — native tools **plus** every connected MCP server's exposed
+  tools (permissions-filtered; denied tools vanish from it), returning
+  signatures inline. Unexposed server-registry tools appear in neither
+  MCP `tools/list` nor native search. For external MCP clients the native
+  search therefore supersedes `find_tool`/`get_tool_schema` (hence the
+  `pie_*` deny entries for them in this workspace's `opencode.json`).
 
 ### Economic Tools (INT-05)
 | Tool | Purpose |
@@ -151,6 +163,19 @@ Tool schemas from `code_rag` (~3.8k), `kernel` (~1.4k), `sim`/`debate`/`git`/
 | `cross_file_edit` | Surgerical edits across files in one call, per-edit status.  |
 | `check_before_edit` |  read-only dry-run: validates each {path, old_string} target matches exactly once before applying. |
 | `tool_anatomy` | Registry introspection: tool_anatomy(name) traces a tool's category, registration/implementation locations, MCP exposure, schema, and all cross-file references; tool_anatomy() lists the full tool surface grouped by category with a stale-reference scan (docs/mocks referencing unregistered names)  |
+| `close_handout` | One-call handout close-out transaction: validates ALL writes first (section-10 append, PLAN_STATE row insert, README section, exact-once edits/appends), applies them, then runs record_iteration + State Brief regen + doc-parity — all-or-nothing, `dry_run` validates only and returns a `draft_token`; confirm with `{draft_token}` to apply without resending the payload (in-memory per server process) (`agent_core/tools/harness_tools.py`) |
+| `handout_step` | One-call handout state-machine step: compact status (current/allowed/history/last_token/outcome) or advance with produced dict + success token — no shell quoting, no full-status dumps; failure tokens (`baseline_red`, `gates_red`) accepted honestly by the engine and recorded as `outcome=failure` |
+| `structured_read` | JSON projection: `select='a.b[0].c'` (comma-separated) returns only those fields from a JSON file instead of the whole dump (gates/model_gaps/registry/brief) |
+| `md_outline` | Markdown heading map (level/title/line/span-lines/words) — jump to a section instead of reading whole documents |
+| `env_probe` | One-call environment sanity: myenv imports (mcp/pint/hypothesis/importlinter), handout workflow validation, rules check, kernel doctor — compact verdicts |
+| `tool_result_fetch` | Fetch a slice (offset/limit) of a truncated MCP tool result by digest_id — oversized results are bounded server-side (`PIE_TOOL_RESULT_MAX_CHARS`, default 8000) with the full text stored in `generic_memory`; identical read-only calls are cached briefly (`PIE_TOOL_CACHE_TTL_S`, default 60s). Tool stats record input+output chars |
+| `session_summary` | Session worklog + file facts on kernel.db `generic_memory`: record a session delta (files/decisions/pending/blockers), render the ≤300-token handoff injected pre-chat by the native loop, or store/fetch verified facts keyed by file. Post-chat worklog is auto-written from SessionState in the loop's finally block (fail-silent) |
+| `context_budget` | Agent's own token estimate: budgets stored session messages (history/tool-result breakdown via `agent_core.context_budget`) or reports live SessionState counters in-loop |
+| `compact_history` | Deterministic extractive compaction of a stored session (goal + touched files + recent turns, token before/after) — no LLM call; use as replacement history |
+| `module_profile` | Import-time profile (`-X importtime` subprocess): top-N modules by cumulative/self time, optional baseline-module delta (`delta_us`) |
+| `recon_pack` | Handout-driven recon in one call: backticked paths (existence+LOC), `file:symbol` mentions (AST-verified), criteria ids, loophole-register status, CI baseline — replaces ~15 ad-hoc grep/python probes |
+| `run_affected` | Changed files → candidate tests (content-token scan) → pytest run with failures-only summary (correct counts despite double `-q`, warnings collapsed by message) |
+| `session_delta` | Session-start delta packet: last recorded iteration excerpt, newest PLAN_STATE rows, last CI state, top unverified closures — replaces re-reading the static session-start file list |
 | `find_tool` | Lexical search over the enabled tool catalog by capability keywords; returns name, category, one-liner, compact params (`name:type`, req/opt) — used to discover non-base tools |
 | `get_tool_schema` | Full JSON schema (params, types, descriptions, required) for one/many tools by exact name — used after `find_tool` when the precise argument contract is needed |
 

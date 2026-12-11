@@ -1,0 +1,4106 @@
+{
+ "as_of": {
+  "baseline_year": 2000,
+  "latest_year": 2020,
+  "note": "each indicator uses its latest stored year in the window; vintages listed",
+  "retrieved_at": "2026-12-08"
+ },
+ "claim_bridge": {
+  "claim_tiers": [
+   "OBSERVED_AGGREGATE",
+   "DERIVED"
+  ],
+  "conversion": "UNCONVERTED: engine output is a year-50 GDP ratio; the index is a multi-pillar scale ratio",
+  "engine_output_label": "economic-output multiple (one pillar proxy)",
+  "forecast": false,
+  "index_label": "civilizational capability index v1.1 (Scale Index)"
+ },
+ "claim_tier": {
+  "baseline_values": "OBSERVED_AGGREGATE",
+  "composite": "DERIVED"
+ },
+ "classes": [
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "access_adoption",
+   "class_note": null,
+   "density": 0.892,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "electricity_access_share",
+   "observations": 6747,
+   "pillar": "infrastructure",
+   "unit": "% of population"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "access_adoption",
+   "class_note": null,
+   "density": 0.812,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "internet_users_share",
+   "observations": 6224,
+   "pillar": "infrastructure",
+   "unit": "% of population"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": 100.0,
+   "class": "access_adoption",
+   "class_note": "transition adoption; floor/milestone, excluded from Scale Index",
+   "density": 0.964,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "renewable_energy_share",
+   "observations": 6746,
+   "pillar": "energy_and_resources",
+   "unit": "% of final energy"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "inverse_risk",
+   "class_note": null,
+   "density": 0.401,
+   "direction": "lower_better",
+   "floor": 0,
+   "id": "co2_per_capita",
+   "observations": 22581,
+   "pillar": null,
+   "unit": "tonnes CO2 per person"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "inverse_risk",
+   "class_note": null,
+   "density": 0.998,
+   "direction": "lower_better",
+   "floor": 0,
+   "id": "death_rate",
+   "observations": 14075,
+   "pillar": null,
+   "unit": "deaths per 1,000 people"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "inverse_risk",
+   "class_note": null,
+   "density": 0.226,
+   "direction": "lower_better",
+   "floor": 0,
+   "id": "gini",
+   "observations": 2434,
+   "pillar": null,
+   "unit": "Gini index (0-100)"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "rate_quality",
+   "class_note": null,
+   "density": 0.91,
+   "direction": "lower_better",
+   "floor": 0,
+   "id": "energy_imports_share",
+   "observations": 4617,
+   "pillar": "energy_and_resources",
+   "unit": "percent of energy use"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "rate_quality",
+   "class_note": null,
+   "density": 0.91,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "energy_self_sufficiency",
+   "observations": 4617,
+   "pillar": "energy_and_resources",
+   "unit": "percent of energy use"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": 100.0,
+   "class": "rate_quality",
+   "class_note": "composition share, not access; ambiguous",
+   "density": 0.796,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "high_tech_exports_share",
+   "observations": 2665,
+   "pillar": "technological_capability",
+   "unit": "% of manufactured exports"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": 1.0,
+   "class": "rate_quality",
+   "class_note": "flow share; enters as a rate diagnostic, not a target-bearing scale",
+   "density": 0.818,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "investment_share",
+   "observations": 11020,
+   "pillar": "economic_capacity",
+   "unit": "share of GDP"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": 1.0,
+   "class": "rate_quality",
+   "class_note": "share with no monotone welfare reading; direction is provisional",
+   "density": 0.792,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "labor_share",
+   "observations": 8142,
+   "pillar": "human_productivity",
+   "unit": "share of GDP"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "rate_quality",
+   "class_note": "share of GDP; structural composition, not depth",
+   "density": 0.613,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "manufacturing_va_share",
+   "observations": 8253,
+   "pillar": "industrial_capacity",
+   "unit": "% of GDP"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": 0.1,
+   "class": "rate_quality",
+   "class_note": "policy rate; 10% is a planning ceiling, not a natural bound",
+   "density": 0.545,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "rd_expenditure_gdp",
+   "observations": 2467,
+   "pillar": "scientific_capability",
+   "unit": "% of GDP"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "density": 0.828,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "capital_per_worker",
+   "observations": 10847,
+   "pillar": "human_productivity",
+   "unit": "2017 US$ per worker"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "density": 0.828,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "capital_stock",
+   "observations": 10847,
+   "pillar": "economic_capacity",
+   "unit": "million 2017 US$ (PWT)"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "density": 0.758,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "employment",
+   "observations": 10156,
+   "pillar": "human_productivity",
+   "unit": "millions"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "density": 0.91,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "energy_production",
+   "observations": 4617,
+   "pillar": "energy_and_resources",
+   "unit": "kg oil equivalent"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "density": 0.91,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "energy_production_pc",
+   "observations": 4617,
+   "pillar": "energy_and_resources",
+   "unit": "kg oil equivalent per person"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": "throughput rises with development but is not welfare; ambiguous",
+   "density": 0.847,
+   "direction": "ambiguous",
+   "floor": 0,
+   "id": "energy_use_pc",
+   "observations": 5304,
+   "pillar": "energy_and_resources",
+   "unit": "kg oil equivalent per person"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "density": 0.847,
+   "direction": "neutral",
+   "floor": 0,
+   "id": "energy_use_total",
+   "observations": 5304,
+   "pillar": "energy_and_resources",
+   "unit": "kg oil equivalent"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "density": 0.818,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "gdp_per_worker",
+   "observations": 11020,
+   "pillar": "human_productivity",
+   "unit": "2017 US$ per worker"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "density": 0.585,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "manufacturing_va_const",
+   "observations": 7491,
+   "pillar": "industrial_capacity",
+   "unit": "constant 2015 US$"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": "resident applications; quality differences not captured",
+   "density": 0.587,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "patent_applications",
+   "observations": 4226,
+   "pillar": "technological_capability",
+   "unit": "applications (residents)"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": "denominator helper; not in a pillar",
+   "density": 0.998,
+   "direction": "neutral",
+   "floor": 0,
+   "id": "population",
+   "observations": 14292,
+   "pillar": "economic_capacity",
+   "unit": "people"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "density": 0.818,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "real_gdp_pwt",
+   "observations": 11020,
+   "pillar": "economic_capacity",
+   "unit": "million 2017 US$ (PWT)"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "density": 0.469,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "researchers_per_million",
+   "observations": 1973,
+   "pillar": "scientific_capability",
+   "unit": "per million people"
+  }
+ ],
+ "coverage_rule": {
+  "coverage_fraction_ind": 0.333,
+  "coverage_fraction_wld": 0.333,
+  "min_indicators_per_pillar": 2,
+  "min_pillars": 3,
+  "pillars": {
+   "civilizational_resilience": {
+    "computed": false,
+    "n_indicators": 1
+   },
+   "economic_capacity": {
+    "computed": true,
+    "n_indicators": 3
+   },
+   "energy_and_resources": {
+    "computed": true,
+    "n_indicators": 4
+   },
+   "human_productivity": {
+    "computed": true,
+    "n_indicators": 3
+   },
+   "industrial_capacity": {
+    "computed": true,
+    "n_indicators": 2
+   },
+   "infrastructure": {
+    "computed": true,
+    "n_indicators": 2
+   },
+   "scientific_capability": {
+    "computed": true,
+    "n_indicators": 2
+   },
+   "space_capability": {
+    "computed": false,
+    "n_indicators": 0
+   },
+   "technological_capability": {
+    "computed": true,
+    "n_indicators": 2
+   }
+  },
+  "scale_indicators": [
+   "real_gdp_pwt",
+   "capital_stock",
+   "gdp_per_worker",
+   "capital_per_worker",
+   "researchers_per_million",
+   "patent_applications",
+   "manufacturing_va_const",
+   "energy_use_pc",
+   "energy_production_pc"
+  ],
+  "scale_pillars": {
+   "civilizational_resilience": {
+    "computed": false,
+    "n_indicators": 0
+   },
+   "economic_capacity": {
+    "computed": true,
+    "n_indicators": 2
+   },
+   "energy_and_resources": {
+    "computed": true,
+    "n_indicators": 2
+   },
+   "human_productivity": {
+    "computed": true,
+    "n_indicators": 2
+   },
+   "industrial_capacity": {
+    "computed": false,
+    "n_indicators": 1
+   },
+   "infrastructure": {
+    "computed": false,
+    "n_indicators": 0
+   },
+   "scientific_capability": {
+    "computed": false,
+    "n_indicators": 1
+   },
+   "space_capability": {
+    "computed": false,
+    "n_indicators": 0
+   },
+   "technological_capability": {
+    "computed": false,
+    "n_indicators": 1
+   }
+  },
+  "v1_reference_fraction_ind": 0.778,
+  "v1_reference_fraction_wld": 0.778
+ },
+ "gaps": [
+  {
+   "indicators_held": 0,
+   "label": "Space capability",
+   "method": "zero held series; any launch/payload policy is unmeasurable",
+   "pillar": "space_capability",
+   "unblocks": "space launch and payload-mass comparison",
+   "value_of_information": "high"
+  },
+  {
+   "indicators_held": 1,
+   "label": "Civilizational resilience",
+   "method": "one health series; adaptation and recovery are unmeasured",
+   "pillar": "civilizational_resilience",
+   "unblocks": "resilience floor and mortality guardrail breadth",
+   "value_of_information": "high"
+  },
+  {
+   "indicators_held": 0,
+   "label": "Materials intensity",
+   "method": "no material-flow series; resource decoupling cannot be checked",
+   "pillar": "materials_intensity",
+   "unblocks": "materials/energy decoupling diagnostics",
+   "value_of_information": "medium"
+  }
+ ],
+ "guardrail_policy": {
+  "emissions_rule": "a breach on any variant counts; intensity improvement never offsets absolute or per-capita growth",
+  "noise_rule": "n<5 or 95% OLS interval includes zero",
+  "non_compensatory": true,
+  "on_breach": "any effective breach → composite NOT ADMISSIBLE",
+  "threshold_status": "UNSOURCED",
+  "tolerance": 0.0
+ },
+ "ind": {
+  "admissible": false,
+  "baseline_sensitivity": [
+   {
+    "baseline_year": 1990,
+    "cci": 3.388,
+    "computed": true,
+    "coverage_fraction": 0.333
+   },
+   {
+    "baseline_year": 2000,
+    "cci": 2.41,
+    "computed": true,
+    "coverage_fraction": 0.333
+   },
+   {
+    "baseline_year": 2010,
+    "cci": 1.454,
+    "computed": true,
+    "coverage_fraction": 0.333
+   }
+  ],
+  "baseline_year": 2000,
+  "code": "IND",
+  "composite": {
+   "cci": 2.41,
+   "computed": true,
+   "coverage_fraction": 0.333,
+   "pillars_used": 3,
+   "weights": {
+    "economic_capacity": 0.3333,
+    "energy_and_resources": 0.3333,
+    "human_productivity": 0.3333
+   }
+  },
+  "contributions_scale": {
+   "indicators": [
+    {
+     "indicator": "capital_stock",
+     "log_contribution": 0.2379,
+     "pillar": "economic_capacity",
+     "ratio": 4.168
+    },
+    {
+     "indicator": "real_gdp_pwt",
+     "log_contribution": 0.192,
+     "pillar": "economic_capacity",
+     "ratio": 3.1652
+    },
+    {
+     "indicator": "capital_per_worker",
+     "log_contribution": 0.1888,
+     "pillar": "human_productivity",
+     "ratio": 3.1056
+    },
+    {
+     "indicator": "gdp_per_worker",
+     "log_contribution": 0.143,
+     "pillar": "human_productivity",
+     "ratio": 2.3584
+    },
+    {
+     "indicator": "energy_use_pc",
+     "log_contribution": 0.0773,
+     "pillar": "energy_and_resources",
+     "ratio": 1.5901
+    },
+    {
+     "indicator": "energy_production_pc",
+     "log_contribution": 0.0405,
+     "pillar": "energy_and_resources",
+     "ratio": 1.2751
+    }
+   ],
+   "pillars": [
+    {
+     "log_contribution": 0.4299,
+     "pillar": "economic_capacity",
+     "ratio": 3.6322,
+     "share_pct": 48.9,
+     "weight": 0.3333
+    },
+    {
+     "log_contribution": 0.3318,
+     "pillar": "human_productivity",
+     "ratio": 2.7063,
+     "share_pct": 37.7,
+     "weight": 0.3333
+    },
+    {
+     "log_contribution": 0.1178,
+     "pillar": "energy_and_resources",
+     "ratio": 1.4239,
+     "share_pct": 13.4,
+     "weight": 0.3333
+    }
+   ]
+  },
+  "contributions_v1": {
+   "indicators": [
+    {
+     "indicator": "internet_users_share",
+     "log_contribution": 0.3151,
+     "pillar": "infrastructure",
+     "ratio": 82.2801
+    },
+    {
+     "indicator": "patent_applications",
+     "log_contribution": 0.1679,
+     "pillar": "technological_capability",
+     "ratio": 10.49
+    },
+    {
+     "indicator": "manufacturing_va_const",
+     "log_contribution": 0.0928,
+     "pillar": "industrial_capacity",
+     "ratio": 3.6641
+    },
+    {
+     "indicator": "capital_stock",
+     "log_contribution": 0.068,
+     "pillar": "economic_capacity",
+     "ratio": 4.168
+    },
+    {
+     "indicator": "researchers_per_million",
+     "log_contribution": 0.0609,
+     "pillar": "scientific_capability",
+     "ratio": 2.3436
+    },
+    {
+     "indicator": "real_gdp_pwt",
+     "log_contribution": 0.0549,
+     "pillar": "economic_capacity",
+     "ratio": 3.1652
+    },
+    {
+     "indicator": "capital_per_worker",
+     "log_contribution": 0.054,
+     "pillar": "human_productivity",
+     "ratio": 3.1056
+    },
+    {
+     "indicator": "gdp_per_worker",
+     "log_contribution": 0.0409,
+     "pillar": "human_productivity",
+     "ratio": 2.3584
+    },
+    {
+     "indicator": "electricity_access_share",
+     "log_contribution": 0.0336,
+     "pillar": "infrastructure",
+     "ratio": 1.6003
+    },
+    {
+     "indicator": "energy_use_pc",
+     "log_contribution": 0.0166,
+     "pillar": "energy_and_resources",
+     "ratio": 1.5901
+    },
+    {
+     "indicator": "rd_expenditure_gdp",
+     "log_contribution": -0.0114,
+     "pillar": "scientific_capability",
+     "ratio": 0.8528
+    },
+    {
+     "indicator": "investment_share",
+     "log_contribution": 0.011,
+     "pillar": "economic_capacity",
+     "ratio": 1.26
+    },
+    {
+     "indicator": "high_tech_exports_share",
+     "log_contribution": 0.0102,
+     "pillar": "technological_capability",
+     "ratio": 1.1529
+    },
+    {
+     "indicator": "renewable_energy_share",
+     "log_contribution": -0.0094,
+     "pillar": "energy_and_resources",
+     "ratio": 0.7697
+    },
+    {
+     "indicator": "energy_production_pc",
+     "log_contribution": 0.0087,
+     "pillar": "energy_and_resources",
+     "ratio": 1.2751
+    },
+    {
+     "indicator": "manufacturing_va_share",
+     "log_contribution": -0.0086,
+     "pillar": "industrial_capacity",
+     "ratio": 0.8866
+    },
+    {
+     "indicator": "energy_self_sufficiency",
+     "log_contribution": -0.0079,
+     "pillar": "energy_and_resources",
+     "ratio": 0.8019
+    },
+    {
+     "indicator": "labor_share",
+     "log_contribution": -0.0052,
+     "pillar": "human_productivity",
+     "ratio": 0.8967
+    }
+   ],
+   "pillars": [
+    {
+     "log_contribution": 0.3487,
+     "pillar": "infrastructure",
+     "ratio": 11.475,
+     "share_pct": 39.1,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.1781,
+     "pillar": "technological_capability",
+     "ratio": 3.4777,
+     "share_pct": 20.0,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.1339,
+     "pillar": "economic_capacity",
+     "ratio": 2.5521,
+     "share_pct": 15.0,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.0897,
+     "pillar": "human_productivity",
+     "ratio": 1.8727,
+     "share_pct": 10.1,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.0842,
+     "pillar": "industrial_capacity",
+     "ratio": 1.8024,
+     "share_pct": 9.4,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.0495,
+     "pillar": "scientific_capability",
+     "ratio": 1.4137,
+     "share_pct": 5.5,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.008,
+     "pillar": "energy_and_resources",
+     "ratio": 1.0577,
+     "share_pct": 0.9,
+     "weight": 0.1429
+    }
+   ]
+  },
+  "coverage_sensitivity": {
+   "base_cci": 2.41,
+   "gate": "drop-one diagnostic uses min_pillars=2; the index gate is 3",
+   "max_cci": 3.135,
+   "method": "leave-one-covered-pillar-out (Scale Index)",
+   "min_cci": 1.963,
+   "n_subsets": 3,
+   "note": "coverage subset sensitivity; v1 reference is reported separately and is not the target-bearing index",
+   "scale_coverage": 0.333,
+   "v1_reference_coverage": 0.778
+  },
+  "floors": [
+   {
+    "baseline": 46.9,
+    "baseline_year": 2000,
+    "ceiling": 100.0,
+    "change_pct": -23.03,
+    "class": "access_adoption",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 63.9,
+    "indicator": "renewable_energy_share",
+    "latest": 36.1,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": "transition adoption; floor/milestone, excluded from Scale Index",
+    "pillar": "energy_and_resources",
+    "unit": "% of final energy"
+   },
+   {
+    "baseline": 60.3,
+    "baseline_year": 2000,
+    "ceiling": 100.0,
+    "change_pct": 60.03,
+    "class": "access_adoption",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 3.5,
+    "indicator": "electricity_access_share",
+    "latest": 96.5,
+    "latest_year": 2020,
+    "milestone": "reached",
+    "note": null,
+    "pillar": "infrastructure",
+    "unit": "% of population"
+   },
+   {
+    "baseline": 0.527532449930946,
+    "baseline_year": 2000,
+    "ceiling": 100.0,
+    "change_pct": 8128.01,
+    "class": "access_adoption",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 56.59,
+    "indicator": "internet_users_share",
+    "latest": 43.40544313,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": null,
+    "pillar": "infrastructure",
+    "unit": "% of population"
+   }
+  ],
+  "guardrails": {
+   "admissible": false,
+   "assessed": 3,
+   "effective_breaches": 2,
+   "emissions": [
+    {
+     "baseline": 0.9072606,
+     "baseline_year": 2000,
+     "change_pct": 90.09,
+     "effective_breach": true,
+     "id": "per_capita",
+     "label": "per capita",
+     "latest": 1.7246144,
+     "latest_year": 2020,
+     "noise": {
+      "change": 1.1116175532467534,
+      "n": 21,
+      "noise_band": 0.09160972887815341,
+      "reason": "change exceeds noise",
+      "se": 0.00233698287954473,
+      "slope": 0.05558087766233767,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "BREACHED",
+     "unit": "tonnes CO2 per person"
+    },
+    {
+     "baseline": 286.9361516477837,
+     "baseline_year": 2000,
+     "change_pct": -20.38,
+     "effective_breach": false,
+     "id": "intensity",
+     "label": "per unit output",
+     "latest": 228.4720607566186,
+     "latest_year": 2020,
+     "noise": {
+      "change": -38.6107399259915,
+      "n": 21,
+      "noise_band": 12.98850213313223,
+      "reason": "change exceeds noise",
+      "se": 0.3313393401309242,
+      "slope": -1.930536996299575,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "PASS",
+     "unit": "tonnes CO2 per million 2017 US$"
+    },
+    {
+     "baseline": 959811613.4952198,
+     "baseline_year": 2000,
+     "change_pct": 152.03,
+     "effective_breach": true,
+     "id": "absolute",
+     "label": "absolute",
+     "latest": 2418974674.491808,
+     "latest_year": 2020,
+     "noise": {
+      "change": 1844405624.137916,
+      "n": 21,
+      "noise_band": 124042678.53167558,
+      "reason": "change exceeds noise",
+      "se": 3164354.0441753976,
+      "slope": 92220281.2068958,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "BREACHED",
+     "unit": "tonnes CO2"
+    }
+   ],
+   "guardrails": [
+    {
+     "baseline": 8.628,
+     "baseline_year": 2000,
+     "change_pct": -16.39,
+     "effective_breach": false,
+     "id": "mortality",
+     "indicator": "death_rate",
+     "latest": 7.214,
+     "latest_year": 2020,
+     "noise": {
+      "change": -1.9103636363636363,
+      "n": 21,
+      "noise_band": 0.3574879474455437,
+      "reason": "change exceeds noise",
+      "se": 0.009119590496059789,
+      "slope": -0.09551818181818181,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "PASS"
+    },
+    {
+     "baseline": 27.7,
+     "baseline_year": 2004,
+     "change_pct": 3.97,
+     "effective_breach": false,
+     "id": "inequality",
+     "indicator": "gini",
+     "latest": 28.8,
+     "latest_year": 2011,
+     "noise": {
+      "change": 0.915384615384617,
+      "change_pct": 3.9711191335740192,
+      "n": 3,
+      "reason": "n=3 < 5",
+      "se": 0.10658774200423728,
+      "slope": 0.130769230769231,
+      "within_noise": true
+     },
+     "observations": 3,
+     "status": "BREACHED_WITHIN_NOISE"
+    },
+    {
+     "baseline": 0.9072606,
+     "baseline_year": 2000,
+     "change_pct": 90.09,
+     "effective_breach": true,
+     "id": "emissions",
+     "indicator": "co2_per_capita",
+     "label": "per capita",
+     "latest": 1.7246144,
+     "latest_year": 2020,
+     "noise": {
+      "change": 1.1116175532467534,
+      "n": 21,
+      "noise_band": 0.09160972887815341,
+      "reason": "change exceeds noise",
+      "se": 0.00233698287954473,
+      "slope": 0.05558087766233767,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "BREACHED",
+     "unit": "tonnes CO2 per person",
+     "variant": "per_capita"
+    },
+    {
+     "baseline": 286.9361516477837,
+     "baseline_year": 2000,
+     "change_pct": -20.38,
+     "effective_breach": false,
+     "id": "emissions",
+     "indicator": "co2_per_capita",
+     "label": "per unit output",
+     "latest": 228.4720607566186,
+     "latest_year": 2020,
+     "noise": {
+      "change": -38.6107399259915,
+      "n": 21,
+      "noise_band": 12.98850213313223,
+      "reason": "change exceeds noise",
+      "se": 0.3313393401309242,
+      "slope": -1.930536996299575,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "PASS",
+     "unit": "tonnes CO2 per million 2017 US$",
+     "variant": "intensity"
+    },
+    {
+     "baseline": 959811613.4952198,
+     "baseline_year": 2000,
+     "change_pct": 152.03,
+     "effective_breach": true,
+     "id": "emissions",
+     "indicator": "co2_per_capita",
+     "label": "absolute",
+     "latest": 2418974674.491808,
+     "latest_year": 2020,
+     "noise": {
+      "change": 1844405624.137916,
+      "n": 21,
+      "noise_band": 124042678.53167558,
+      "reason": "change exceeds noise",
+      "se": 3164354.0441753976,
+      "slope": 92220281.2068958,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "BREACHED",
+     "unit": "tonnes CO2",
+     "variant": "absolute"
+    }
+   ],
+   "inequality": {
+    "baseline": 27.7,
+    "baseline_year": 2004,
+    "change_pct": 3.97,
+    "effective_breach": false,
+    "indicator": "gini",
+    "latest": 28.8,
+    "latest_year": 2011,
+    "noise": {
+     "change": 0.915384615384617,
+     "change_pct": 3.9711191335740192,
+     "n": 3,
+     "reason": "n=3 < 5",
+     "se": 0.10658774200423728,
+     "slope": 0.130769230769231,
+     "within_noise": true
+    },
+    "observations": 3,
+    "status": "BREACHED_WITHIN_NOISE"
+   },
+   "mortality": {
+    "baseline": 8.628,
+    "baseline_year": 2000,
+    "change_pct": -16.39,
+    "effective_breach": false,
+    "indicator": "death_rate",
+    "latest": 7.214,
+    "latest_year": 2020,
+    "noise": {
+     "change": -1.9103636363636363,
+     "n": 21,
+     "noise_band": 0.3574879474455437,
+     "reason": "change exceeds noise",
+     "se": 0.009119590496059789,
+     "slope": -0.09551818181818181,
+     "within_noise": false
+    },
+    "observations": 21,
+    "status": "PASS"
+   },
+   "noise_breaches": 1,
+   "policy": {
+    "emissions_rule": "a breach on any variant counts; intensity improvement never offsets absolute or per-capita growth",
+    "noise_rule": "n<5 or 95% OLS interval includes zero",
+    "non_compensatory": true,
+    "on_breach": "any effective breach → composite NOT ADMISSIBLE",
+    "threshold_status": "UNSOURCED",
+    "tolerance": 0.0
+   },
+   "status": "BREACHED"
+  },
+  "indicators": {
+   "capital_per_worker": {
+    "baseline": 24993.892760287352,
+    "baseline_year": 2000,
+    "cagr": 0.0583,
+    "latest": 77620.738427326,
+    "latest_year": 2020,
+    "status": "DERIVED"
+   },
+   "capital_stock": {
+    "baseline": 10228714.0,
+    "baseline_year": 2000,
+    "cagr": 0.074,
+    "latest": 42633508.0,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "death_rate": {
+    "baseline": 8.628,
+    "baseline_year": 2000,
+    "cagr": -0.0089,
+    "latest": 7.214,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "electricity_access_share": {
+    "baseline": 60.3,
+    "baseline_year": 2000,
+    "cagr": 0.0238,
+    "latest": 96.5,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "energy_production_pc": {
+    "baseline": 308.47929425211896,
+    "baseline_year": 2000,
+    "cagr": 0.0122,
+    "latest": 393.350780636104,
+    "latest_year": 2020,
+    "status": "DERIVED"
+   },
+   "energy_self_sufficiency": {
+    "baseline": 78.1146019833388,
+    "baseline_year": 2000,
+    "cagr": -0.011,
+    "latest": 62.641927374079,
+    "latest_year": 2020,
+    "status": "DERIVED"
+   },
+   "energy_use_pc": {
+    "baseline": 394.906056511579,
+    "baseline_year": 2000,
+    "cagr": 0.0235,
+    "latest": 627.935309664292,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "gdp_per_worker": {
+    "baseline": 8173.604088094962,
+    "baseline_year": 2000,
+    "cagr": 0.0438,
+    "latest": 19276.355342978346,
+    "latest_year": 2020,
+    "status": "DERIVED"
+   },
+   "high_tech_exports_share": {
+    "baseline": 9.56909614274288,
+    "baseline_year": 2009,
+    "cagr": 0.013,
+    "latest": 11.0325638466576,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "internet_users_share": {
+    "baseline": 0.527532449930946,
+    "baseline_year": 2000,
+    "cagr": 0.2467,
+    "latest": 43.40544313,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "investment_share": {
+    "baseline": 0.19812174141407,
+    "baseline_year": 2000,
+    "cagr": 0.0116,
+    "latest": 0.249632313847542,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "labor_share": {
+    "baseline": 0.594913601875305,
+    "baseline_year": 2000,
+    "cagr": -0.0054,
+    "latest": 0.533480644226074,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "manufacturing_va_const": {
+    "baseline": 109454437182.623,
+    "baseline_year": 2000,
+    "cagr": 0.0671,
+    "latest": 401053540820.835,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "manufacturing_va_share": {
+    "baseline": 15.9270230184323,
+    "baseline_year": 2000,
+    "cagr": -0.006,
+    "latest": 14.1204853576923,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "patent_applications": {
+    "baseline": 2206.0,
+    "baseline_year": 2000,
+    "cagr": 0.1247,
+    "latest": 23141.0,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "rd_expenditure_gdp": {
+    "baseline": 0.75699,
+    "baseline_year": 2000,
+    "cagr": -0.0079,
+    "latest": 0.64558,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "real_gdp_pwt": {
+    "baseline": 3345035.5,
+    "baseline_year": 2000,
+    "cagr": 0.0593,
+    "latest": 10587617.0,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "renewable_energy_share": {
+    "baseline": 46.9,
+    "baseline_year": 2000,
+    "cagr": -0.013,
+    "latest": 36.1,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "researchers_per_million": {
+    "baseline": 110.62568,
+    "baseline_year": 2000,
+    "cagr": 0.0435,
+    "latest": 259.26325,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   }
+  },
+  "latest_year": 2020,
+  "leave_one_out": {
+   "base_cci": 2.41,
+   "by_pillar": {
+    "economic_capacity": {
+     "cci_without": 1.963,
+     "computed": true,
+     "coverage_without": 0.222,
+     "delta_pct": -18.5
+    },
+    "energy_and_resources": {
+     "cci_without": 3.135,
+     "computed": true,
+     "coverage_without": 0.222,
+     "delta_pct": 30.1
+    },
+    "human_productivity": {
+     "cci_without": 2.274,
+     "computed": true,
+     "coverage_without": 0.222,
+     "delta_pct": -5.6
+    }
+   },
+   "computed": true
+  },
+  "pace": {
+   "by_window": [
+    {
+     "cci": 2.127,
+     "end": 2015,
+     "pace": 0.0516,
+     "start": 2000
+    },
+    {
+     "cci": 2.236,
+     "end": 2016,
+     "pace": 0.05158,
+     "start": 2000
+    },
+    {
+     "cci": 2.353,
+     "end": 2017,
+     "pace": 0.05162,
+     "start": 2000
+    },
+    {
+     "cci": 2.472,
+     "end": 2018,
+     "pace": 0.05156,
+     "start": 2000
+    },
+    {
+     "cci": 2.466,
+     "end": 2019,
+     "pace": 0.04865,
+     "start": 2000
+    },
+    {
+     "cci": 2.41,
+     "end": 2020,
+     "pace": 0.04496,
+     "start": 2000
+    },
+    {
+     "cci": 2.17,
+     "end": 2016,
+     "pace": 0.05301,
+     "start": 2001
+    },
+    {
+     "cci": 2.283,
+     "end": 2017,
+     "pace": 0.05295,
+     "start": 2001
+    },
+    {
+     "cci": 2.398,
+     "end": 2018,
+     "pace": 0.0528,
+     "start": 2001
+    },
+    {
+     "cci": 2.393,
+     "end": 2019,
+     "pace": 0.04967,
+     "start": 2001
+    },
+    {
+     "cci": 2.338,
+     "end": 2020,
+     "pace": 0.04571,
+     "start": 2001
+    },
+    {
+     "cci": 2.223,
+     "end": 2017,
+     "pace": 0.0547,
+     "start": 2002
+    },
+    {
+     "cci": 2.335,
+     "end": 2018,
+     "pace": 0.05443,
+     "start": 2002
+    },
+    {
+     "cci": 2.33,
+     "end": 2019,
+     "pace": 0.05102,
+     "start": 2002
+    },
+    {
+     "cci": 2.277,
+     "end": 2020,
+     "pace": 0.04678,
+     "start": 2002
+    },
+    {
+     "cci": 2.247,
+     "end": 2018,
+     "pace": 0.05546,
+     "start": 2003
+    },
+    {
+     "cci": 2.242,
+     "end": 2019,
+     "pace": 0.05176,
+     "start": 2003
+    },
+    {
+     "cci": 2.191,
+     "end": 2020,
+     "pace": 0.04722,
+     "start": 2003
+    },
+    {
+     "cci": 2.132,
+     "end": 2019,
+     "pace": 0.05177,
+     "start": 2004
+    },
+    {
+     "cci": 2.083,
+     "end": 2020,
+     "pace": 0.04693,
+     "start": 2004
+    },
+    {
+     "cci": 1.977,
+     "end": 2020,
+     "pace": 0.04649,
+     "start": 2005
+    }
+   ],
+   "computed": true,
+   "draws": 1000,
+   "max": 0.05546,
+   "median": 0.05158,
+   "min": 0.04496,
+   "min_years": 15,
+   "note": "overlapping windows; band reflects window choice, not independent samples",
+   "p05": 0.04938,
+   "p95": 0.05151,
+   "seed": 42,
+   "windows": 21
+  },
+  "pillars": {
+   "civilizational_resilience": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {
+     "death_rate": 1.196
+    },
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "economic_capacity": {
+    "cagr": 0.048,
+    "computed": true,
+    "indicators": {
+     "capital_stock": 4.168,
+     "investment_share": 1.26,
+     "real_gdp_pwt": 3.1652
+    },
+    "n_indicators": 3,
+    "ratio": 2.552106126808881
+   },
+   "energy_and_resources": {
+    "cagr": 0.0028,
+    "computed": true,
+    "indicators": {
+     "energy_production_pc": 1.2751,
+     "energy_self_sufficiency": 0.8019,
+     "energy_use_pc": 1.5901,
+     "renewable_energy_share": 0.7697
+    },
+    "n_indicators": 4,
+    "ratio": 1.0576953344961355
+   },
+   "human_productivity": {
+    "cagr": 0.0319,
+    "computed": true,
+    "indicators": {
+     "capital_per_worker": 3.1056,
+     "gdp_per_worker": 2.3584,
+     "labor_share": 0.8967
+    },
+    "n_indicators": 3,
+    "ratio": 1.8727220358021313
+   },
+   "industrial_capacity": {
+    "cagr": 0.0299,
+    "computed": true,
+    "indicators": {
+     "manufacturing_va_const": 3.6641,
+     "manufacturing_va_share": 0.8866
+    },
+    "n_indicators": 2,
+    "ratio": 1.8023619068929164
+   },
+   "infrastructure": {
+    "cagr": 0.1298,
+    "computed": true,
+    "indicators": {
+     "electricity_access_share": 1.6003,
+     "internet_users_share": 82.2801
+    },
+    "n_indicators": 2,
+    "ratio": 11.47499508164356
+   },
+   "scientific_capability": {
+    "cagr": 0.0175,
+    "computed": true,
+    "indicators": {
+     "rd_expenditure_gdp": 0.8528,
+     "researchers_per_million": 2.3436
+    },
+    "n_indicators": 2,
+    "ratio": 1.4137495065338608
+   },
+   "space_capability": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {},
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "technological_capability": {
+    "cagr": 0.0643,
+    "computed": true,
+    "indicators": {
+     "high_tech_exports_share": 1.1529,
+     "patent_applications": 10.49
+    },
+    "n_indicators": 2,
+    "ratio": 3.477691651712936
+   }
+  },
+  "quality": [
+   {
+    "baseline": 0.19812174141407,
+    "baseline_year": 2000,
+    "ceiling": 1.0,
+    "change_pct": 26.0,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 0.75,
+    "indicator": "investment_share",
+    "latest": 0.249632313847542,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": "flow share; enters as a rate diagnostic, not a target-bearing scale",
+    "pillar": "economic_capacity",
+    "unit": "share of GDP"
+   },
+   {
+    "baseline": 0.594913601875305,
+    "baseline_year": 2000,
+    "ceiling": 1.0,
+    "change_pct": -10.33,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 0.47,
+    "indicator": "labor_share",
+    "latest": 0.533480644226074,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": "share with no monotone welfare reading; direction is provisional",
+    "pillar": "human_productivity",
+    "unit": "share of GDP"
+   },
+   {
+    "baseline": 0.75699,
+    "baseline_year": 2000,
+    "ceiling": 0.1,
+    "change_pct": -14.72,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": -0.55,
+    "indicator": "rd_expenditure_gdp",
+    "latest": 0.64558,
+    "latest_year": 2020,
+    "milestone": "reached",
+    "note": "policy rate; 10% is a planning ceiling, not a natural bound",
+    "pillar": "scientific_capability",
+    "unit": "% of GDP"
+   },
+   {
+    "baseline": 9.56909614274288,
+    "baseline_year": 2009,
+    "ceiling": 100.0,
+    "change_pct": 15.29,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 88.97,
+    "indicator": "high_tech_exports_share",
+    "latest": 11.0325638466576,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": "composition share, not access; ambiguous",
+    "pillar": "technological_capability",
+    "unit": "% of manufactured exports"
+   },
+   {
+    "baseline": 15.9270230184323,
+    "baseline_year": 2000,
+    "ceiling": 100.0,
+    "change_pct": -11.34,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 85.88,
+    "indicator": "manufacturing_va_share",
+    "latest": 14.1204853576923,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": "share of GDP; structural composition, not depth",
+    "pillar": "industrial_capacity",
+    "unit": "% of GDP"
+   },
+   {
+    "baseline": 78.1146019833388,
+    "baseline_year": 2000,
+    "ceiling": 100.0,
+    "change_pct": -19.81,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 37.36,
+    "indicator": "energy_self_sufficiency",
+    "latest": 62.641927374079,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": null,
+    "pillar": "energy_and_resources",
+    "unit": "percent of energy use"
+   }
+  ],
+  "reality_check": {
+   "cci_latest": 2.41,
+   "note": "arithmetic only, not a forecast",
+   "observed_composite_cagr": 0.045,
+   "observed_pace": {
+    "max": 0.05546,
+    "median": 0.05158,
+    "min": 0.04496
+   },
+   "observed_years": 20,
+   "required_cagr": {
+    "100": {
+     "100": 0.0471,
+     "1000": 0.0715
+    },
+    "200": {
+     "100": 0.0233,
+     "1000": 0.0351
+    },
+    "25": {
+     "100": 0.2023,
+     "1000": 0.3183
+    },
+    "50": {
+     "100": 0.0965,
+     "1000": 0.1482
+    }
+   },
+   "years_to_target_at_observed": {
+    "100": {
+     "max": 85.3,
+     "median": 91.6,
+     "min": 104.7
+    },
+    "1000": {
+     "max": 128.0,
+     "median": 137.3,
+     "min": 157.1
+    }
+   }
+  },
+  "scale_pillars": {
+   "civilizational_resilience": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {},
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "economic_capacity": {
+    "cagr": 0.0666,
+    "computed": true,
+    "indicators": {
+     "capital_stock": 4.168,
+     "real_gdp_pwt": 3.1652
+    },
+    "n_indicators": 2,
+    "ratio": 3.63215550327901
+   },
+   "energy_and_resources": {
+    "cagr": 0.0178,
+    "computed": true,
+    "indicators": {
+     "energy_production_pc": 1.2751,
+     "energy_use_pc": 1.5901
+    },
+    "n_indicators": 2,
+    "ratio": 1.423915906927091
+   },
+   "human_productivity": {
+    "cagr": 0.051,
+    "computed": true,
+    "indicators": {
+     "capital_per_worker": 3.1056,
+     "gdp_per_worker": 2.3584
+    },
+    "n_indicators": 2,
+    "ratio": 2.7063346134578405
+   },
+   "industrial_capacity": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {
+     "manufacturing_va_const": 3.6641
+    },
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "infrastructure": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {},
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "scientific_capability": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {
+     "researchers_per_million": 2.3436
+    },
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "space_capability": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {},
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "technological_capability": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {
+     "patent_applications": 10.49
+    },
+    "n_indicators": 1,
+    "ratio": null
+   }
+  },
+  "v1_composite": {
+   "cci": 2.439,
+   "computed": true,
+   "coverage_fraction": 0.778,
+   "pillars_used": 7,
+   "weights": {
+    "economic_capacity": 0.1429,
+    "energy_and_resources": 0.1429,
+    "human_productivity": 0.1429,
+    "industrial_capacity": 0.1429,
+    "infrastructure": 0.1429,
+    "scientific_capability": 0.1429,
+    "technological_capability": 0.1429
+   }
+  },
+  "weight_sensitivity": {
+   "alpha": 1.0,
+   "cci_p05": 1.698,
+   "cci_p50": 2.493,
+   "cci_p95": 3.258,
+   "computed": true,
+   "dominant_pillar": "economic_capacity",
+   "draws": 1000,
+   "equal_weight_top_pillar": "economic_capacity",
+   "rank_stability": 0.373,
+   "seed": 42,
+   "top_pillar_frequency": {
+    "economic_capacity": 0.373,
+    "energy_and_resources": 0.317,
+    "human_productivity": 0.31
+   }
+  }
+ },
+ "label": "civilizational capability index v1.1 (Scale Index + floors)",
+ "methodology": {
+  "access_rule": "bounded access/adoption is a non-compensatory floor/milestone, never a multiplicative target",
+  "classes": [
+   "scale",
+   "access_adoption",
+   "rate_quality",
+   "inverse_risk"
+  ],
+  "guardrail_rule": "any effective breach → NOT ADMISSIBLE; within-noise breaches are reported but not effective",
+  "hold": "no new indicators without a class, ceiling/floor and density; H53 hold recorded in docs",
+  "pace_rule": "rolling windows of at least 15 years; median/range + window-choice bootstrap band",
+  "quality_rule": "bounded rate/quality is reported with a stated direction; excluded from the Scale Index",
+  "scale_index": "geometric mean over covered pillars, scale indicators only; equal pillar weights (D4)"
+ },
+ "registry": [
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "concept": "real gdp pwt",
+   "coverage": {
+    "entities": 182,
+    "years": [
+     1950,
+     2023
+    ]
+   },
+   "density": 0.818,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "real_gdp_pwt",
+   "licence": {
+    "attribution": "Feenstra, Inklaar & Timmer (2015), PWT 11.0",
+    "commercial_use": "permitted with attribution",
+    "name": "Penn World Table 11.0",
+    "retrieved_at": "2026-11-16",
+    "source_id": "pwt_110",
+    "spdx": "CC-BY-4.0",
+    "url": "https://www.rug.nl/ggdc/productivity/pwt/"
+   },
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "manifest_id": "pwt_110",
+   "observations": 11020,
+   "pillar": "economic_capacity",
+   "retrieved_at": "2026-11-16",
+   "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+   "source_id": "pwt_110",
+   "status": "AVAILABLE",
+   "unit": "million 2017 US$ (PWT)"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "concept": "capital stock",
+   "coverage": {
+    "entities": 177,
+    "years": [
+     1950,
+     2023
+    ]
+   },
+   "density": 0.828,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "capital_stock",
+   "licence": {
+    "attribution": "Feenstra, Inklaar & Timmer (2015), PWT 11.0",
+    "commercial_use": "permitted with attribution",
+    "name": "Penn World Table 11.0",
+    "retrieved_at": "2026-11-16",
+    "source_id": "pwt_110",
+    "spdx": "CC-BY-4.0",
+    "url": "https://www.rug.nl/ggdc/productivity/pwt/"
+   },
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "manifest_id": "pwt_110",
+   "observations": 10847,
+   "pillar": "economic_capacity",
+   "retrieved_at": "2026-11-16",
+   "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+   "source_id": "pwt_110",
+   "status": "AVAILABLE",
+   "unit": "million 2017 US$ (PWT)"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": 1.0,
+   "class": "rate_quality",
+   "class_note": "flow share; enters as a rate diagnostic, not a target-bearing scale",
+   "concept": "investment share",
+   "coverage": {
+    "entities": 182,
+    "years": [
+     1950,
+     2023
+    ]
+   },
+   "density": 0.818,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "investment_share",
+   "licence": {
+    "attribution": "Feenstra, Inklaar & Timmer (2015), PWT 11.0",
+    "commercial_use": "permitted with attribution",
+    "name": "Penn World Table 11.0",
+    "retrieved_at": "2026-11-16",
+    "source_id": "pwt_110",
+    "spdx": "CC-BY-4.0",
+    "url": "https://www.rug.nl/ggdc/productivity/pwt/"
+   },
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "manifest_id": "pwt_110",
+   "observations": 11020,
+   "pillar": "economic_capacity",
+   "retrieved_at": "2026-11-16",
+   "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+   "source_id": "pwt_110",
+   "status": "AVAILABLE",
+   "unit": "share of GDP"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "concept": "gdp per worker",
+   "coverage": {
+    "entities": 182,
+    "years": [
+     1950,
+     2023
+    ]
+   },
+   "density": 0.818,
+   "derivation": "real_gdp_pwt / employment",
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "gdp_per_worker",
+   "inputs": [
+    "real_gdp_pwt",
+    "employment"
+   ],
+   "licence": {
+    "attribution": "Feenstra, Inklaar & Timmer (2015), PWT 11.0",
+    "commercial_use": "permitted with attribution",
+    "name": "Penn World Table 11.0",
+    "retrieved_at": "2026-11-16",
+    "source_id": "pwt_110",
+    "spdx": "CC-BY-4.0",
+    "url": "https://www.rug.nl/ggdc/productivity/pwt/"
+   },
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "manifest_id": null,
+   "observations": 11020,
+   "pillar": "human_productivity",
+   "retrieved_at": null,
+   "sha256": null,
+   "source_id": null,
+   "status": "DERIVED",
+   "unit": "2017 US$ per worker"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "concept": "capital per worker",
+   "coverage": {
+    "entities": 177,
+    "years": [
+     1950,
+     2023
+    ]
+   },
+   "density": 0.828,
+   "derivation": "capital_stock / employment",
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "capital_per_worker",
+   "inputs": [
+    "capital_stock",
+    "employment"
+   ],
+   "licence": {
+    "attribution": "Feenstra, Inklaar & Timmer (2015), PWT 11.0",
+    "commercial_use": "permitted with attribution",
+    "name": "Penn World Table 11.0",
+    "retrieved_at": "2026-11-16",
+    "source_id": "pwt_110",
+    "spdx": "CC-BY-4.0",
+    "url": "https://www.rug.nl/ggdc/productivity/pwt/"
+   },
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "manifest_id": null,
+   "observations": 10847,
+   "pillar": "human_productivity",
+   "retrieved_at": null,
+   "sha256": null,
+   "source_id": null,
+   "status": "DERIVED",
+   "unit": "2017 US$ per worker"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": 1.0,
+   "class": "rate_quality",
+   "class_note": "share with no monotone welfare reading; direction is provisional",
+   "concept": "labor share",
+   "coverage": {
+    "entities": 139,
+    "years": [
+     1950,
+     2023
+    ]
+   },
+   "density": 0.792,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "labor_share",
+   "licence": {
+    "attribution": "Feenstra, Inklaar & Timmer (2015), PWT 11.0",
+    "commercial_use": "permitted with attribution",
+    "name": "Penn World Table 11.0",
+    "retrieved_at": "2026-11-16",
+    "source_id": "pwt_110",
+    "spdx": "CC-BY-4.0",
+    "url": "https://www.rug.nl/ggdc/productivity/pwt/"
+   },
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "manifest_id": "pwt_110",
+   "observations": 8142,
+   "pillar": "human_productivity",
+   "retrieved_at": "2026-11-16",
+   "sha256": "7b337e94f39dfe304bc459e433f8ce0624496c812707ae0c924888f5142b3ab3",
+   "source_id": "pwt_110",
+   "status": "AVAILABLE",
+   "unit": "share of GDP"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": 0.1,
+   "class": "rate_quality",
+   "class_note": "policy rate; 10% is a planning ceiling, not a natural bound",
+   "concept": "rd expenditure gdp",
+   "coverage": {
+    "entities": 156,
+    "years": [
+     1996,
+     2024
+    ]
+   },
+   "density": 0.545,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "rd_expenditure_gdp",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-12-08",
+    "source_id": "wdi_gb_xpd_rsdv_gd_zs",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_gb_xpd_rsdv_gd_zs",
+   "observations": 2467,
+   "pillar": "scientific_capability",
+   "retrieved_at": "2026-12-08",
+   "sha256": "5fdd6c17ba81a60915255e41378e3fac803941284a6e7abda8b2c82800c2f958",
+   "source_id": "wdi_gb_xpd_rsdv_gd_zs",
+   "status": "AVAILABLE",
+   "unit": "% of GDP"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "concept": "researchers per million",
+   "coverage": {
+    "entities": 145,
+    "years": [
+     1996,
+     2024
+    ]
+   },
+   "density": 0.469,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "researchers_per_million",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-12-08",
+    "source_id": "wdi_sp_pop_scie_rd_p6",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_sp_pop_scie_rd_p6",
+   "observations": 1973,
+   "pillar": "scientific_capability",
+   "retrieved_at": "2026-12-08",
+   "sha256": "dafaade18638ab5a83cc118ea3eb3e02343a46a3ea3492feb9a60bffe5540f43",
+   "source_id": "wdi_sp_pop_scie_rd_p6",
+   "status": "AVAILABLE",
+   "unit": "per million people"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": 100.0,
+   "class": "rate_quality",
+   "class_note": "composition share, not access; ambiguous",
+   "concept": "high tech exports share",
+   "coverage": {
+    "entities": 186,
+    "years": [
+     2007,
+     2024
+    ]
+   },
+   "density": 0.796,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "high_tech_exports_share",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-12-08",
+    "source_id": "wdi_tx_val_tech_mf_zs",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_tx_val_tech_mf_zs",
+   "observations": 2665,
+   "pillar": "technological_capability",
+   "retrieved_at": "2026-12-08",
+   "sha256": "73532334dd6a1a9078d5506a78b7be7aae3ecf99a234e005ecdc2fdd7a787baf",
+   "source_id": "wdi_tx_val_tech_mf_zs",
+   "status": "AVAILABLE",
+   "unit": "% of manufactured exports"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": "resident applications; quality differences not captured",
+   "concept": "patent applications",
+   "coverage": {
+    "entities": 160,
+    "years": [
+     1980,
+     2024
+    ]
+   },
+   "density": 0.587,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "patent_applications",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-12-08",
+    "source_id": "wdi_ip_pat_resd",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_ip_pat_resd",
+   "observations": 4226,
+   "pillar": "technological_capability",
+   "retrieved_at": "2026-12-08",
+   "sha256": "345981fa402e089c2b4b56a597e02f6455e200794c2f55cf4ea402945e6d136e",
+   "source_id": "wdi_ip_pat_resd",
+   "status": "AVAILABLE",
+   "unit": "applications (residents)"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "concept": "manufacturing va const",
+   "coverage": {
+    "entities": 194,
+    "years": [
+     1960,
+     2025
+    ]
+   },
+   "density": 0.585,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "manufacturing_va_const",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-12-08",
+    "source_id": "wdi_nv_ind_manf_kd",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_nv_ind_manf_kd",
+   "observations": 7491,
+   "pillar": "industrial_capacity",
+   "retrieved_at": "2026-12-08",
+   "sha256": "02b601b67959916d1fdd40cc7c3fde33c67f6cd4b21be4e2f6f02d68b64dec8d",
+   "source_id": "wdi_nv_ind_manf_kd",
+   "status": "AVAILABLE",
+   "unit": "constant 2015 US$"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "rate_quality",
+   "class_note": "share of GDP; structural composition, not depth",
+   "concept": "manufacturing va share",
+   "coverage": {
+    "entities": 204,
+    "years": [
+     1960,
+     2025
+    ]
+   },
+   "density": 0.613,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "manufacturing_va_share",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-12-08",
+    "source_id": "wdi_nv_ind_manf_zs",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_nv_ind_manf_zs",
+   "observations": 8253,
+   "pillar": "industrial_capacity",
+   "retrieved_at": "2026-12-08",
+   "sha256": "1764d83cc279931554af3074e3e7f9a4266d9947f72eb79bb336481d51402206",
+   "source_id": "wdi_nv_ind_manf_zs",
+   "status": "AVAILABLE",
+   "unit": "% of GDP"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": "throughput rises with development but is not welfare; ambiguous",
+   "concept": "energy use pc",
+   "coverage": {
+    "entities": 179,
+    "years": [
+     1990,
+     2024
+    ]
+   },
+   "density": 0.847,
+   "direction": "ambiguous",
+   "floor": 0,
+   "id": "energy_use_pc",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-11-16",
+    "source_id": "wdi_eg_use_pcap_kg_oe",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_eg_use_pcap_kg_oe",
+   "observations": 5304,
+   "pillar": "energy_and_resources",
+   "retrieved_at": "2026-11-16",
+   "sha256": "7454f2104d21ecca21de184f50ae83313dbd021d28684719de006fcb7808fc96",
+   "source_id": "wdi_eg_use_pcap_kg_oe",
+   "status": "AVAILABLE",
+   "unit": "kg oil equivalent per person"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": null,
+   "concept": "energy production pc",
+   "coverage": {
+    "entities": 145,
+    "years": [
+     1990,
+     2024
+    ]
+   },
+   "density": 0.91,
+   "derivation": "energy_production / population",
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "energy_production_pc",
+   "inputs": [
+    "energy_production",
+    "population"
+   ],
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": null,
+    "source_id": "derived:wdi+vault",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": null,
+   "observations": 4617,
+   "pillar": "energy_and_resources",
+   "retrieved_at": null,
+   "sha256": null,
+   "source_id": null,
+   "status": "DERIVED",
+   "unit": "kg oil equivalent per person"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "rate_quality",
+   "class_note": null,
+   "concept": "energy self sufficiency",
+   "coverage": {
+    "entities": 145,
+    "years": [
+     1990,
+     2024
+    ]
+   },
+   "density": 0.91,
+   "derivation": "energy_imports_share",
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "energy_self_sufficiency",
+   "inputs": [
+    "energy_imports_share"
+   ],
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-11-16",
+    "source_id": "wdi_eg_imp_cons_zs",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": null,
+   "observations": 4617,
+   "pillar": "energy_and_resources",
+   "retrieved_at": null,
+   "sha256": null,
+   "source_id": null,
+   "status": "DERIVED",
+   "unit": "percent of energy use"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": 100.0,
+   "class": "access_adoption",
+   "class_note": "transition adoption; floor/milestone, excluded from Scale Index",
+   "concept": "renewable energy share",
+   "coverage": {
+    "entities": 212,
+    "years": [
+     1990,
+     2022
+    ]
+   },
+   "density": 0.964,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "renewable_energy_share",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-12-08",
+    "source_id": "wdi_eg_fec_rnew_zs",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_eg_fec_rnew_zs",
+   "observations": 6746,
+   "pillar": "energy_and_resources",
+   "retrieved_at": "2026-12-08",
+   "sha256": "0cfb6dcb2de92cacec3c6eb327c072d2dd0e66bd62e4e7aa6388d14fe0602847",
+   "source_id": "wdi_eg_fec_rnew_zs",
+   "status": "AVAILABLE",
+   "unit": "% of final energy"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "access_adoption",
+   "class_note": null,
+   "concept": "electricity access share",
+   "coverage": {
+    "entities": 216,
+    "years": [
+     1990,
+     2024
+    ]
+   },
+   "density": 0.892,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "electricity_access_share",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-12-08",
+    "source_id": "wdi_eg_elc_accs_zs",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_eg_elc_accs_zs",
+   "observations": 6747,
+   "pillar": "infrastructure",
+   "retrieved_at": "2026-12-08",
+   "sha256": "55e385acefd650381cf27c71236e8ebdd67a6b8d096b776a76b023aabb779a28",
+   "source_id": "wdi_eg_elc_accs_zs",
+   "status": "AVAILABLE",
+   "unit": "% of population"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "access_adoption",
+   "class_note": null,
+   "concept": "internet users share",
+   "coverage": {
+    "entities": 213,
+    "years": [
+     1990,
+     2025
+    ]
+   },
+   "density": 0.812,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "internet_users_share",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-12-08",
+    "source_id": "wdi_it_net_user_zs",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_it_net_user_zs",
+   "observations": 6224,
+   "pillar": "infrastructure",
+   "retrieved_at": "2026-12-08",
+   "sha256": "0930196bcccc3d2228ba082ec26d0fb48b3cfc6f949d5d9d1217073252fbbae6",
+   "source_id": "wdi_it_net_user_zs",
+   "status": "AVAILABLE",
+   "unit": "% of population"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "inverse_risk",
+   "class_note": null,
+   "concept": "death rate",
+   "coverage": {
+    "entities": 217,
+    "years": [
+     1960,
+     2024
+    ]
+   },
+   "density": 0.998,
+   "direction": "lower_better",
+   "floor": 0,
+   "id": "death_rate",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-11-16",
+    "source_id": "wdi_sp_dyn_cdrt_in",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_sp_dyn_cdrt_in",
+   "observations": 14075,
+   "pillar": "civilizational_resilience",
+   "retrieved_at": "2026-11-16",
+   "sha256": "9a601b84885957ae8f8bf12e92ef6576ff8608a529bbab6599a5fa12569a2865",
+   "source_id": "wdi_sp_dyn_cdrt_in",
+   "status": "AVAILABLE",
+   "unit": "deaths per 1,000 people"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": null,
+   "class_note": "concept, no indicator",
+   "concept": "Space capability",
+   "coverage": {
+    "entities": 0,
+    "years": [
+     null,
+     null
+    ]
+   },
+   "density": 0.0,
+   "direction": null,
+   "floor": null,
+   "id": "space_capability.concept",
+   "licence": null,
+   "license": null,
+   "manifest_id": null,
+   "method_proposal": "Collect launches, payload mass and space-budget share; no defensible open series is held.",
+   "observations": 0,
+   "pillar": "space_capability",
+   "retrieved_at": null,
+   "sha256": null,
+   "source_id": null,
+   "status": "UNAVAILABLE",
+   "unit": ""
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "inverse_risk",
+   "class_note": null,
+   "concept": "death rate",
+   "coverage": {
+    "entities": 217,
+    "years": [
+     1960,
+     2024
+    ]
+   },
+   "density": 0.998,
+   "direction": "lower_better",
+   "floor": 0,
+   "id": "death_rate",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-11-16",
+    "source_id": "wdi_sp_dyn_cdrt_in",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_sp_dyn_cdrt_in",
+   "observations": 14075,
+   "pillar": null,
+   "retrieved_at": "2026-11-16",
+   "role": "guardrail",
+   "sha256": "9a601b84885957ae8f8bf12e92ef6576ff8608a529bbab6599a5fa12569a2865",
+   "source_id": "wdi_sp_dyn_cdrt_in",
+   "status": "AVAILABLE",
+   "unit": "deaths per 1,000 people"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": 100.0,
+   "class": "inverse_risk",
+   "class_note": null,
+   "concept": "gini",
+   "coverage": {
+    "entities": 171,
+    "years": [
+     1963,
+     2025
+    ]
+   },
+   "density": 0.226,
+   "direction": "lower_better",
+   "floor": 0,
+   "id": "gini",
+   "licence": {
+    "attribution": "World Bank, World Development Indicators",
+    "commercial_use": "permitted with attribution",
+    "name": "World Bank Open Data (WDI)",
+    "retrieved_at": "2026-12-08",
+    "source_id": "wdi_si_pov_gini",
+    "spdx": "CC-BY-4.0",
+    "url": "https://datacatalog.worldbank.org/public-licenses"
+   },
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "manifest_id": "wdi_si_pov_gini",
+   "observations": 2434,
+   "pillar": null,
+   "retrieved_at": "2026-12-08",
+   "role": "guardrail",
+   "sha256": "3cd9e3e2414911fb903ce7bb616c586a97161b3684d445ba5e26e4e134cc8c7a",
+   "source_id": "wdi_si_pov_gini",
+   "status": "AVAILABLE",
+   "unit": "Gini index (0-100)"
+  },
+  {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "inverse_risk",
+   "class_note": null,
+   "concept": "co2 per capita",
+   "coverage": {
+    "entities": 204,
+    "years": [
+     1750,
+     2025
+    ]
+   },
+   "density": 0.401,
+   "direction": "lower_better",
+   "floor": 0,
+   "id": "co2_per_capita",
+   "licence": {
+    "attribution": "Our World in Data; CO2: Global Carbon Budget",
+    "commercial_use": "permitted with attribution",
+    "name": "Our World in Data",
+    "retrieved_at": "2026-12-08",
+    "source_id": "owid_co2_per_capita",
+    "spdx": "CC-BY-4.0",
+    "url": "https://ourworldindata.org/licences"
+   },
+   "license": "CC-BY-4.0 (Our World in Data)",
+   "manifest_id": "owid_co2_per_capita",
+   "observations": 22581,
+   "pillar": null,
+   "retrieved_at": "2026-12-08",
+   "role": "guardrail",
+   "sha256": "95b2a79d143adaa3cfee68332ac09a0223cc3e6bbb483c7c78d1db119bb97d39",
+   "source_id": "owid_co2_per_capita",
+   "status": "AVAILABLE",
+   "unit": "tonnes CO2 per person"
+  }
+ ],
+ "registry_validation": {
+  "checked": 23,
+  "ok": true,
+  "problems": []
+ },
+ "version": "cci-v1.1",
+ "versions": {
+  "change_log": [
+   {
+    "change": "indicator classes",
+    "detail": "four classes: scale, access/adoption, rate/quality, inverse-risk"
+   },
+   {
+    "change": "Scale Index membership",
+    "detail": "only scale indicators enter the target-bearing index; bounded access/quality shares are floors/diagnostics"
+   },
+   {
+    "change": "window",
+    "detail": "v0 1990→2023; v1/v1.1 2000→2020 (common coverage)"
+   },
+   {
+    "change": "world aggregate",
+    "detail": "v0 WLD retracted after the H49 cache-defect fix"
+   },
+   {
+    "change": "guardrails",
+    "detail": "emissions reported per capita, per unit output and absolute; inequality carries observation count and noise flag"
+   },
+   {
+    "change": "pace",
+    "detail": "rolling windows of at least 15 years with a window-choice bootstrap band"
+   },
+   {
+    "change": "reality check",
+    "detail": "years-to-target at the observed pace range, arithmetic only"
+   }
+  ],
+  "retraction_note": "retracted values stay visible and are never used as current",
+  "rows": [
+   {
+    "admissible": null,
+    "baseline_year": 1990,
+    "cci_ind": 2.446,
+    "cci_wld": 1.692,
+    "coverage_fraction": 0.333,
+    "guardrails": "PARTIAL",
+    "latest_year": 2023,
+    "pillars_used": 3,
+    "retracted": [
+     "WLD composite: world-aggregate cache defect fixed in H49"
+    ],
+    "source": "H44 completion report (2026-12-05)",
+    "version": "cci-v0"
+   },
+   {
+    "admissible": false,
+    "baseline_year": 2000,
+    "cci_ind": 2.439,
+    "cci_wld": 1.546,
+    "coverage_fraction": 0.778,
+    "guardrails": "BREACHED",
+    "latest_year": 2020,
+    "pillars_used": 7,
+    "retracted": [],
+    "source": "H49 completion report (2026-12-08)",
+    "version": "cci-v1"
+   },
+   {
+    "admissible": false,
+    "baseline_year": 2000,
+    "cci_ind": 2.41,
+    "cci_wld": 1.489,
+    "coverage_fraction": 0.333,
+    "guardrails": "BREACHED",
+    "latest_year": 2020,
+    "pillars_used": 3,
+    "retracted": [],
+    "source": "this report",
+    "version": "cci-v1.1"
+   }
+  ]
+ },
+ "vintages": [
+  {
+   "entities": 182,
+   "indicator": "real_gdp_pwt",
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "source_id": "pwt_110",
+   "unit": "million 2017 US$ (PWT)",
+   "years": [
+    1950,
+    2023
+   ]
+  },
+  {
+   "entities": 177,
+   "indicator": "capital_stock",
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "source_id": "pwt_110",
+   "unit": "million 2017 US$ (PWT)",
+   "years": [
+    1950,
+    2023
+   ]
+  },
+  {
+   "entities": 182,
+   "indicator": "investment_share",
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "source_id": "pwt_110",
+   "unit": "share of GDP",
+   "years": [
+    1950,
+    2023
+   ]
+  },
+  {
+   "entities": 181,
+   "indicator": "employment",
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "source_id": "pwt_110",
+   "unit": "millions",
+   "years": [
+    1950,
+    2023
+   ]
+  },
+  {
+   "entities": 139,
+   "indicator": "labor_share",
+   "license": "CC-BY-4.0 (Penn World Table 11.0)",
+   "source_id": "pwt_110",
+   "unit": "share of GDP",
+   "years": [
+    1950,
+    2023
+   ]
+  },
+  {
+   "entities": 179,
+   "indicator": "energy_use_pc",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_eg_use_pcap_kg_oe",
+   "unit": "kg oil equivalent per person",
+   "years": [
+    1990,
+    2024
+   ]
+  },
+  {
+   "entities": 145,
+   "indicator": "energy_imports_share",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_eg_imp_cons_zs",
+   "unit": "percent of energy use",
+   "years": [
+    1990,
+    2024
+   ]
+  },
+  {
+   "entities": 156,
+   "indicator": "rd_expenditure_gdp",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_gb_xpd_rsdv_gd_zs",
+   "unit": "% of GDP",
+   "years": [
+    1996,
+    2024
+   ]
+  },
+  {
+   "entities": 145,
+   "indicator": "researchers_per_million",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_sp_pop_scie_rd_p6",
+   "unit": "per million people",
+   "years": [
+    1996,
+    2024
+   ]
+  },
+  {
+   "entities": 160,
+   "indicator": "patent_applications",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_ip_pat_resd",
+   "unit": "applications (residents)",
+   "years": [
+    1980,
+    2024
+   ]
+  },
+  {
+   "entities": 194,
+   "indicator": "manufacturing_va_const",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_nv_ind_manf_kd",
+   "unit": "constant 2015 US$",
+   "years": [
+    1960,
+    2025
+   ]
+  },
+  {
+   "entities": 204,
+   "indicator": "manufacturing_va_share",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_nv_ind_manf_zs",
+   "unit": "% of GDP",
+   "years": [
+    1960,
+    2025
+   ]
+  },
+  {
+   "entities": 216,
+   "indicator": "electricity_access_share",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_eg_elc_accs_zs",
+   "unit": "% of population",
+   "years": [
+    1990,
+    2024
+   ]
+  },
+  {
+   "entities": 213,
+   "indicator": "internet_users_share",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_it_net_user_zs",
+   "unit": "% of population",
+   "years": [
+    1990,
+    2025
+   ]
+  },
+  {
+   "entities": 212,
+   "indicator": "renewable_energy_share",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_eg_fec_rnew_zs",
+   "unit": "% of final energy",
+   "years": [
+    1990,
+    2022
+   ]
+  },
+  {
+   "entities": 217,
+   "indicator": "death_rate",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_sp_dyn_cdrt_in",
+   "unit": "deaths per 1,000 people",
+   "years": [
+    1960,
+    2024
+   ]
+  },
+  {
+   "entities": 171,
+   "indicator": "gini",
+   "license": "CC-BY-4.0 (World Bank Open Data (WDI))",
+   "source_id": "wdi_si_pov_gini",
+   "unit": "Gini index (0-100)",
+   "years": [
+    1963,
+    2025
+   ]
+  },
+  {
+   "entities": 204,
+   "indicator": "co2_per_capita",
+   "license": "CC-BY-4.0 (Our World in Data)",
+   "source_id": "owid_co2_per_capita",
+   "unit": "tonnes CO2 per person",
+   "years": [
+    1750,
+    2025
+   ]
+  }
+ ],
+ "weighting": {
+  "assumption": "equal weights across covered pillars",
+  "status": "CONFIRMED (D4, 2026-12-06)",
+  "treatment": "neutral prior; sensitivity is reported, not treated as belief"
+ },
+ "wld": {
+  "admissible": false,
+  "baseline_sensitivity": [
+   {
+    "baseline_year": 1990,
+    "cci": 1.691,
+    "computed": true,
+    "coverage_fraction": 0.333
+   },
+   {
+    "baseline_year": 2000,
+    "cci": 1.489,
+    "computed": true,
+    "coverage_fraction": 0.333
+   },
+   {
+    "baseline_year": 2010,
+    "cci": 1.195,
+    "computed": true,
+    "coverage_fraction": 0.333
+   }
+  ],
+  "baseline_year": 2000,
+  "code": "WLD",
+  "composite": {
+   "cci": 1.489,
+   "computed": true,
+   "coverage_fraction": 0.333,
+   "pillars_used": 3,
+   "weights": {
+    "economic_capacity": 0.3333,
+    "energy_and_resources": 0.3333,
+    "human_productivity": 0.3333
+   }
+  },
+  "contributions_scale": {
+   "indicators": [
+    {
+     "indicator": "capital_stock",
+     "log_contribution": 0.1161,
+     "pillar": "economic_capacity",
+     "ratio": 2.0073
+    },
+    {
+     "indicator": "real_gdp_pwt",
+     "log_contribution": 0.1062,
+     "pillar": "economic_capacity",
+     "ratio": 1.8914
+    },
+    {
+     "indicator": "capital_per_worker",
+     "log_contribution": 0.0758,
+     "pillar": "human_productivity",
+     "ratio": 1.576
+    },
+    {
+     "indicator": "gdp_per_worker",
+     "log_contribution": 0.0659,
+     "pillar": "human_productivity",
+     "ratio": 1.485
+    },
+    {
+     "indicator": "energy_production_pc",
+     "log_contribution": 0.0176,
+     "pillar": "energy_and_resources",
+     "ratio": 1.1113
+    },
+    {
+     "indicator": "energy_use_pc",
+     "log_contribution": 0.0163,
+     "pillar": "energy_and_resources",
+     "ratio": 1.1027
+    }
+   ],
+   "pillars": [
+    {
+     "log_contribution": 0.2223,
+     "pillar": "economic_capacity",
+     "ratio": 1.9485,
+     "share_pct": 55.9,
+     "weight": 0.3333
+    },
+    {
+     "log_contribution": 0.1417,
+     "pillar": "human_productivity",
+     "ratio": 1.5298,
+     "share_pct": 35.6,
+     "weight": 0.3333
+    },
+    {
+     "log_contribution": 0.0339,
+     "pillar": "energy_and_resources",
+     "ratio": 1.107,
+     "share_pct": 8.5,
+     "weight": 0.3333
+    }
+   ]
+  },
+  "contributions_v1": {
+   "indicators": [
+    {
+     "indicator": "internet_users_share",
+     "log_contribution": 0.1559,
+     "pillar": "infrastructure",
+     "ratio": 8.8588
+    },
+    {
+     "indicator": "patent_applications",
+     "log_contribution": 0.0726,
+     "pillar": "technological_capability",
+     "ratio": 2.762
+    },
+    {
+     "indicator": "capital_stock",
+     "log_contribution": 0.0332,
+     "pillar": "economic_capacity",
+     "ratio": 2.0073
+    },
+    {
+     "indicator": "manufacturing_va_const",
+     "log_contribution": 0.0316,
+     "pillar": "industrial_capacity",
+     "ratio": 1.5562
+    },
+    {
+     "indicator": "real_gdp_pwt",
+     "log_contribution": 0.0304,
+     "pillar": "economic_capacity",
+     "ratio": 1.8914
+    },
+    {
+     "indicator": "researchers_per_million",
+     "log_contribution": 0.0303,
+     "pillar": "scientific_capability",
+     "ratio": 1.528
+    },
+    {
+     "indicator": "capital_per_worker",
+     "log_contribution": 0.0217,
+     "pillar": "human_productivity",
+     "ratio": 1.576
+    },
+    {
+     "indicator": "gdp_per_worker",
+     "log_contribution": 0.0188,
+     "pillar": "human_productivity",
+     "ratio": 1.485
+    },
+    {
+     "indicator": "rd_expenditure_gdp",
+     "log_contribution": 0.0131,
+     "pillar": "scientific_capability",
+     "ratio": 1.201
+    },
+    {
+     "indicator": "electricity_access_share",
+     "log_contribution": 0.0103,
+     "pillar": "infrastructure",
+     "ratio": 1.1556
+    },
+    {
+     "indicator": "high_tech_exports_share",
+     "log_contribution": 0.0079,
+     "pillar": "technological_capability",
+     "ratio": 1.1175
+    },
+    {
+     "indicator": "manufacturing_va_share",
+     "log_contribution": -0.0067,
+     "pillar": "industrial_capacity",
+     "ratio": 0.9108
+    },
+    {
+     "indicator": "investment_share",
+     "log_contribution": 0.0058,
+     "pillar": "economic_capacity",
+     "ratio": 1.1284
+    },
+    {
+     "indicator": "renewable_energy_share",
+     "log_contribution": 0.005,
+     "pillar": "energy_and_resources",
+     "ratio": 1.1501
+    },
+    {
+     "indicator": "energy_production_pc",
+     "log_contribution": 0.0038,
+     "pillar": "energy_and_resources",
+     "ratio": 1.1113
+    },
+    {
+     "indicator": "energy_use_pc",
+     "log_contribution": 0.0035,
+     "pillar": "energy_and_resources",
+     "ratio": 1.1027
+    },
+    {
+     "indicator": "labor_share",
+     "log_contribution": -0.0013,
+     "pillar": "human_productivity",
+     "ratio": 0.9722
+    },
+    {
+     "indicator": "energy_self_sufficiency",
+     "log_contribution": 0.0,
+     "pillar": "energy_and_resources",
+     "ratio": 1.001
+    }
+   ],
+   "pillars": [
+    {
+     "log_contribution": 0.1662,
+     "pillar": "infrastructure",
+     "ratio": 3.1996,
+     "share_pct": 38.1,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.0805,
+     "pillar": "technological_capability",
+     "ratio": 1.7569,
+     "share_pct": 18.5,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.0693,
+     "pillar": "economic_capacity",
+     "ratio": 1.6242,
+     "share_pct": 15.9,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.0434,
+     "pillar": "scientific_capability",
+     "ratio": 1.3547,
+     "share_pct": 10.0,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.0392,
+     "pillar": "human_productivity",
+     "ratio": 1.3153,
+     "share_pct": 9.0,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.0249,
+     "pillar": "industrial_capacity",
+     "ratio": 1.1905,
+     "share_pct": 5.7,
+     "weight": 0.1429
+    },
+    {
+     "log_contribution": 0.0123,
+     "pillar": "energy_and_resources",
+     "ratio": 1.0899,
+     "share_pct": 2.8,
+     "weight": 0.1429
+    }
+   ]
+  },
+  "coverage_sensitivity": {
+   "base_cci": 1.489,
+   "gate": "drop-one diagnostic uses min_pillars=2; the index gate is 3",
+   "max_cci": 1.727,
+   "method": "leave-one-covered-pillar-out (Scale Index)",
+   "min_cci": 1.301,
+   "n_subsets": 3,
+   "note": "coverage subset sensitivity; v1 reference is reported separately and is not the target-bearing index",
+   "scale_coverage": 0.333,
+   "v1_reference_coverage": 0.778
+  },
+  "floors": [
+   {
+    "baseline": 15.426473295628767,
+    "baseline_year": 2000,
+    "ceiling": 100.0,
+    "change_pct": 15.01,
+    "class": "access_adoption",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 82.26,
+    "indicator": "renewable_energy_share",
+    "latest": 17.74168177042722,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": "transition adoption; floor/milestone, excluded from Scale Index",
+    "pillar": "energy_and_resources",
+    "unit": "% of final energy"
+   },
+   {
+    "baseline": 78.22496503197199,
+    "baseline_year": 2000,
+    "ceiling": 100.0,
+    "change_pct": 15.56,
+    "class": "access_adoption",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 9.6,
+    "indicator": "electricity_access_share",
+    "latest": 90.3995467820191,
+    "latest_year": 2020,
+    "milestone": "reached",
+    "note": null,
+    "pillar": "infrastructure",
+    "unit": "% of population"
+   },
+   {
+    "baseline": 6.655348236981989,
+    "baseline_year": 2000,
+    "ceiling": 100.0,
+    "change_pct": 785.88,
+    "class": "access_adoption",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 41.04,
+    "indicator": "internet_users_share",
+    "latest": 58.95859291383744,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": null,
+    "pillar": "infrastructure",
+    "unit": "% of population"
+   }
+  ],
+  "guardrails": {
+   "admissible": false,
+   "assessed": 3,
+   "effective_breaches": 2,
+   "emissions": [
+    {
+     "baseline": 3.9906750553680794,
+     "baseline_year": 2000,
+     "change_pct": 7.96,
+     "effective_breach": true,
+     "id": "per_capita",
+     "label": "per capita",
+     "latest": 4.308174280910497,
+     "latest_year": 2020,
+     "noise": {
+      "change": 0.5276201770902431,
+      "n": 21,
+      "noise_band": 0.22505635572815363,
+      "reason": "change exceeds noise",
+      "se": 0.005741233564493716,
+      "slope": 0.026381008854512153,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "BREACHED",
+     "unit": "tonnes CO2 per person"
+    },
+    {
+     "baseline": 326.30569534412086,
+     "baseline_year": 2000,
+     "change_pct": -27.2,
+     "effective_breach": false,
+     "id": "intensity",
+     "label": "per unit output",
+     "latest": 237.54333288244243,
+     "latest_year": 2020,
+     "noise": {
+      "change": -90.9856029495233,
+      "n": 21,
+      "noise_band": 8.61203638778526,
+      "reason": "change exceeds noise",
+      "se": 0.21969480581084846,
+      "slope": -4.549280147476165,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "PASS",
+     "unit": "tonnes CO2 per million 2017 US$"
+    },
+    {
+     "baseline": 24500174713.532074,
+     "baseline_year": 2000,
+     "change_pct": 37.69,
+     "effective_breach": true,
+     "id": "absolute",
+     "label": "absolute",
+     "latest": 33734207961.536636,
+     "latest_year": 2020,
+     "noise": {
+      "change": 11018530624.605618,
+      "n": 21,
+      "noise_band": 1490842234.7203584,
+      "reason": "change exceeds noise",
+      "se": 38031689.66123363,
+      "slope": 550926531.2302809,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "BREACHED",
+     "unit": "tonnes CO2"
+    }
+   ],
+   "guardrails": [
+    {
+     "baseline": 8.52178253331747,
+     "baseline_year": 2000,
+     "change_pct": -5.95,
+     "effective_breach": false,
+     "id": "mortality",
+     "indicator": "death_rate",
+     "latest": 8.014828533003234,
+     "latest_year": 2020,
+     "noise": {
+      "change": -0.9558627728066348,
+      "n": 21,
+      "noise_band": 0.22170383232116844,
+      "reason": "change exceeds noise",
+      "se": 0.0056557100081930725,
+      "slope": -0.04779313864033174,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "PASS"
+    },
+    {
+     "baseline": 39.14962216818268,
+     "baseline_year": 2000,
+     "change_pct": -4.38,
+     "effective_breach": false,
+     "id": "inequality",
+     "indicator": "gini",
+     "latest": 37.43554561542174,
+     "latest_year": 2020,
+     "noise": {
+      "change": -1.420252776321631,
+      "n": 21,
+      "noise_band": 2.1416261688391147,
+      "reason": "95% OLS band includes zero",
+      "se": 0.05463332063365089,
+      "slope": -0.07101263881608155,
+      "within_noise": true
+     },
+     "observations": 21,
+     "status": "PASS"
+    },
+    {
+     "baseline": 3.9906750553680794,
+     "baseline_year": 2000,
+     "change_pct": 7.96,
+     "effective_breach": true,
+     "id": "emissions",
+     "indicator": "co2_per_capita",
+     "label": "per capita",
+     "latest": 4.308174280910497,
+     "latest_year": 2020,
+     "noise": {
+      "change": 0.5276201770902431,
+      "n": 21,
+      "noise_band": 0.22505635572815363,
+      "reason": "change exceeds noise",
+      "se": 0.005741233564493716,
+      "slope": 0.026381008854512153,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "BREACHED",
+     "unit": "tonnes CO2 per person",
+     "variant": "per_capita"
+    },
+    {
+     "baseline": 326.30569534412086,
+     "baseline_year": 2000,
+     "change_pct": -27.2,
+     "effective_breach": false,
+     "id": "emissions",
+     "indicator": "co2_per_capita",
+     "label": "per unit output",
+     "latest": 237.54333288244243,
+     "latest_year": 2020,
+     "noise": {
+      "change": -90.9856029495233,
+      "n": 21,
+      "noise_band": 8.61203638778526,
+      "reason": "change exceeds noise",
+      "se": 0.21969480581084846,
+      "slope": -4.549280147476165,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "PASS",
+     "unit": "tonnes CO2 per million 2017 US$",
+     "variant": "intensity"
+    },
+    {
+     "baseline": 24500174713.532074,
+     "baseline_year": 2000,
+     "change_pct": 37.69,
+     "effective_breach": true,
+     "id": "emissions",
+     "indicator": "co2_per_capita",
+     "label": "absolute",
+     "latest": 33734207961.536636,
+     "latest_year": 2020,
+     "noise": {
+      "change": 11018530624.605618,
+      "n": 21,
+      "noise_band": 1490842234.7203584,
+      "reason": "change exceeds noise",
+      "se": 38031689.66123363,
+      "slope": 550926531.2302809,
+      "within_noise": false
+     },
+     "observations": 21,
+     "status": "BREACHED",
+     "unit": "tonnes CO2",
+     "variant": "absolute"
+    }
+   ],
+   "inequality": {
+    "baseline": 39.14962216818268,
+    "baseline_year": 2000,
+    "change_pct": -4.38,
+    "effective_breach": false,
+    "indicator": "gini",
+    "latest": 37.43554561542174,
+    "latest_year": 2020,
+    "noise": {
+     "change": -1.420252776321631,
+     "n": 21,
+     "noise_band": 2.1416261688391147,
+     "reason": "95% OLS band includes zero",
+     "se": 0.05463332063365089,
+     "slope": -0.07101263881608155,
+     "within_noise": true
+    },
+    "observations": 21,
+    "status": "PASS"
+   },
+   "mortality": {
+    "baseline": 8.52178253331747,
+    "baseline_year": 2000,
+    "change_pct": -5.95,
+    "effective_breach": false,
+    "indicator": "death_rate",
+    "latest": 8.014828533003234,
+    "latest_year": 2020,
+    "noise": {
+     "change": -0.9558627728066348,
+     "n": 21,
+     "noise_band": 0.22170383232116844,
+     "reason": "change exceeds noise",
+     "se": 0.0056557100081930725,
+     "slope": -0.04779313864033174,
+     "within_noise": false
+    },
+    "observations": 21,
+    "status": "PASS"
+   },
+   "noise_breaches": 0,
+   "policy": {
+    "emissions_rule": "a breach on any variant counts; intensity improvement never offsets absolute or per-capita growth",
+    "noise_rule": "n<5 or 95% OLS interval includes zero",
+    "non_compensatory": true,
+    "on_breach": "any effective breach → composite NOT ADMISSIBLE",
+    "threshold_status": "UNSOURCED",
+    "tolerance": 0.0
+   },
+   "status": "BREACHED"
+  },
+  "indicators": {
+   "capital_per_worker": {
+    "baseline": 131018.926870435,
+    "baseline_year": 2000,
+    "cagr": 0.023,
+    "latest": 206481.78109297037,
+    "latest_year": 2020,
+    "status": "DERIVED"
+   },
+   "capital_stock": {
+    "baseline": 338546344.5638428,
+    "baseline_year": 2000,
+    "cagr": 0.0355,
+    "latest": 679574124.7861328,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "death_rate": {
+    "baseline": 8.52178253331747,
+    "baseline_year": 2000,
+    "cagr": -0.0031,
+    "latest": 8.014828533003234,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "electricity_access_share": {
+    "baseline": 78.22496503197199,
+    "baseline_year": 2000,
+    "cagr": 0.0073,
+    "latest": 90.3995467820191,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "energy_production_pc": {
+    "baseline": 1562.9152652216114,
+    "baseline_year": 2000,
+    "cagr": 0.0053,
+    "latest": 1736.8521482046224,
+    "latest_year": 2020,
+    "status": "DERIVED"
+   },
+   "energy_self_sufficiency": {
+    "baseline": 101.61305880127678,
+    "baseline_year": 2000,
+    "cagr": 0.0001,
+    "latest": 101.71658337581685,
+    "latest_year": 2020,
+    "status": "DERIVED"
+   },
+   "energy_use_pc": {
+    "baseline": 1552.4434535978082,
+    "baseline_year": 2000,
+    "cagr": 0.0049,
+    "latest": 1711.9387743688085,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "gdp_per_worker": {
+    "baseline": 29057.64652338313,
+    "baseline_year": 2000,
+    "cagr": 0.02,
+    "latest": 43149.18285057636,
+    "latest_year": 2020,
+    "status": "DERIVED"
+   },
+   "high_tech_exports_share": {
+    "baseline": 19.841312699358976,
+    "baseline_year": 2007,
+    "cagr": 0.0086,
+    "latest": 22.173032066869013,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "internet_users_share": {
+    "baseline": 6.655348236981989,
+    "baseline_year": 2000,
+    "cagr": 0.1152,
+    "latest": 58.95859291383744,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "investment_share": {
+    "baseline": 0.24231036929972735,
+    "baseline_year": 2000,
+    "cagr": 0.0061,
+    "latest": 0.2734315641863903,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "labor_share": {
+    "baseline": 0.5633386304102848,
+    "baseline_year": 2000,
+    "cagr": -0.0014,
+    "latest": 0.5477058246049183,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "manufacturing_va_const": {
+    "baseline": 4587721331780.292,
+    "baseline_year": 2000,
+    "cagr": 0.0224,
+    "latest": 7139393215809.635,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "manufacturing_va_share": {
+    "baseline": 17.098894147302794,
+    "baseline_year": 2000,
+    "cagr": -0.0047,
+    "latest": 15.573629279781812,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "patent_applications": {
+    "baseline": 813292.0,
+    "baseline_year": 2000,
+    "cagr": 0.0521,
+    "latest": 2246323.0,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "rd_expenditure_gdp": {
+    "baseline": 2.0450004533269897,
+    "baseline_year": 2000,
+    "cagr": 0.0092,
+    "latest": 2.4560693607790336,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "real_gdp_pwt": {
+    "baseline": 75083503.17849731,
+    "baseline_year": 2000,
+    "cagr": 0.0324,
+    "latest": 142012859.51574707,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "renewable_energy_share": {
+    "baseline": 15.426473295628767,
+    "baseline_year": 2000,
+    "cagr": 0.007,
+    "latest": 17.74168177042722,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
+   "researchers_per_million": {
+    "baseline": 1080.9120364404143,
+    "baseline_year": 2000,
+    "cagr": 0.0214,
+    "latest": 1651.585169047196,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   }
+  },
+  "latest_year": 2020,
+  "leave_one_out": {
+   "base_cci": 1.489,
+   "by_pillar": {
+    "economic_capacity": {
+     "cci_without": 1.301,
+     "computed": true,
+     "coverage_without": 0.222,
+     "delta_pct": -12.6
+    },
+    "energy_and_resources": {
+     "cci_without": 1.727,
+     "computed": true,
+     "coverage_without": 0.222,
+     "delta_pct": 16.0
+    },
+    "human_productivity": {
+     "cci_without": 1.469,
+     "computed": true,
+     "coverage_without": 0.222,
+     "delta_pct": -1.3
+    }
+   },
+   "computed": true
+  },
+  "pace": {
+   "by_window": [
+    {
+     "cci": 1.38,
+     "end": 2015,
+     "pace": 0.0217,
+     "start": 2000
+    },
+    {
+     "cci": 1.407,
+     "end": 2016,
+     "pace": 0.02157,
+     "start": 2000
+    },
+    {
+     "cci": 1.441,
+     "end": 2017,
+     "pace": 0.02172,
+     "start": 2000
+    },
+    {
+     "cci": 1.478,
+     "end": 2018,
+     "pace": 0.02194,
+     "start": 2000
+    },
+    {
+     "cci": 1.5,
+     "end": 2019,
+     "pace": 0.02157,
+     "start": 2000
+    },
+    {
+     "cci": 1.489,
+     "end": 2020,
+     "pace": 0.0201,
+     "start": 2000
+    },
+    {
+     "cci": 1.393,
+     "end": 2016,
+     "pace": 0.02234,
+     "start": 2001
+    },
+    {
+     "cci": 1.426,
+     "end": 2017,
+     "pace": 0.02243,
+     "start": 2001
+    },
+    {
+     "cci": 1.463,
+     "end": 2018,
+     "pace": 0.02263,
+     "start": 2001
+    },
+    {
+     "cci": 1.484,
+     "end": 2019,
+     "pace": 0.02217,
+     "start": 2001
+    },
+    {
+     "cci": 1.473,
+     "end": 2020,
+     "pace": 0.02059,
+     "start": 2001
+    },
+    {
+     "cci": 1.406,
+     "end": 2017,
+     "pace": 0.02298,
+     "start": 2002
+    },
+    {
+     "cci": 1.442,
+     "end": 2018,
+     "pace": 0.02314,
+     "start": 2002
+    },
+    {
+     "cci": 1.464,
+     "end": 2019,
+     "pace": 0.02268,
+     "start": 2002
+    },
+    {
+     "cci": 1.453,
+     "end": 2020,
+     "pace": 0.02097,
+     "start": 2002
+    },
+    {
+     "cci": 1.408,
+     "end": 2018,
+     "pace": 0.02307,
+     "start": 2003
+    },
+    {
+     "cci": 1.429,
+     "end": 2019,
+     "pace": 0.02256,
+     "start": 2003
+    },
+    {
+     "cci": 1.418,
+     "end": 2020,
+     "pace": 0.02076,
+     "start": 2003
+    },
+    {
+     "cci": 1.384,
+     "end": 2019,
+     "pace": 0.0219,
+     "start": 2004
+    },
+    {
+     "cci": 1.374,
+     "end": 2020,
+     "pace": 0.02006,
+     "start": 2004
+    },
+    {
+     "cci": 1.337,
+     "end": 2020,
+     "pace": 0.01955,
+     "start": 2005
+    }
+   ],
+   "computed": true,
+   "draws": 1000,
+   "max": 0.02314,
+   "median": 0.0219,
+   "min": 0.01955,
+   "min_years": 15,
+   "note": "overlapping windows; band reflects window choice, not independent samples",
+   "p05": 0.02137,
+   "p95": 0.02206,
+   "seed": 42,
+   "windows": 21
+  },
+  "pillars": {
+   "civilizational_resilience": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {
+     "death_rate": 1.0633
+    },
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "economic_capacity": {
+    "cagr": 0.0245,
+    "computed": true,
+    "indicators": {
+     "capital_stock": 2.0073,
+     "investment_share": 1.1284,
+     "real_gdp_pwt": 1.8914
+    },
+    "n_indicators": 3,
+    "ratio": 1.624150110383377
+   },
+   "energy_and_resources": {
+    "cagr": 0.0043,
+    "computed": true,
+    "indicators": {
+     "energy_production_pc": 1.1113,
+     "energy_self_sufficiency": 1.001,
+     "energy_use_pc": 1.1027,
+     "renewable_energy_share": 1.1501
+    },
+    "n_indicators": 4,
+    "ratio": 1.089852078896415
+   },
+   "human_productivity": {
+    "cagr": 0.0138,
+    "computed": true,
+    "indicators": {
+     "capital_per_worker": 1.576,
+     "gdp_per_worker": 1.485,
+     "labor_share": 0.9722
+    },
+    "n_indicators": 3,
+    "ratio": 1.3152628543318923
+   },
+   "industrial_capacity": {
+    "cagr": 0.0088,
+    "computed": true,
+    "indicators": {
+     "manufacturing_va_const": 1.5562,
+     "manufacturing_va_share": 0.9108
+    },
+    "n_indicators": 2,
+    "ratio": 1.1905373927379566
+   },
+   "infrastructure": {
+    "cagr": 0.0599,
+    "computed": true,
+    "indicators": {
+     "electricity_access_share": 1.1556,
+     "internet_users_share": 8.8588
+    },
+    "n_indicators": 2,
+    "ratio": 3.1996214570562795
+   },
+   "scientific_capability": {
+    "cagr": 0.0153,
+    "computed": true,
+    "indicators": {
+     "rd_expenditure_gdp": 1.201,
+     "researchers_per_million": 1.528
+    },
+    "n_indicators": 2,
+    "ratio": 1.3546556730150303
+   },
+   "space_capability": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {},
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "technological_capability": {
+    "cagr": 0.0286,
+    "computed": true,
+    "indicators": {
+     "high_tech_exports_share": 1.1175,
+     "patent_applications": 2.762
+    },
+    "n_indicators": 2,
+    "ratio": 1.7568722916893558
+   }
+  },
+  "quality": [
+   {
+    "baseline": 0.24231036929972735,
+    "baseline_year": 2000,
+    "ceiling": 1.0,
+    "change_pct": 12.84,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 0.73,
+    "indicator": "investment_share",
+    "latest": 0.2734315641863903,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": "flow share; enters as a rate diagnostic, not a target-bearing scale",
+    "pillar": "economic_capacity",
+    "unit": "share of GDP"
+   },
+   {
+    "baseline": 0.5633386304102848,
+    "baseline_year": 2000,
+    "ceiling": 1.0,
+    "change_pct": -2.78,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 0.45,
+    "indicator": "labor_share",
+    "latest": 0.5477058246049183,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": "share with no monotone welfare reading; direction is provisional",
+    "pillar": "human_productivity",
+    "unit": "share of GDP"
+   },
+   {
+    "baseline": 2.0450004533269897,
+    "baseline_year": 2000,
+    "ceiling": 0.1,
+    "change_pct": 20.1,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": -2.36,
+    "indicator": "rd_expenditure_gdp",
+    "latest": 2.4560693607790336,
+    "latest_year": 2020,
+    "milestone": "reached",
+    "note": "policy rate; 10% is a planning ceiling, not a natural bound",
+    "pillar": "scientific_capability",
+    "unit": "% of GDP"
+   },
+   {
+    "baseline": 19.841312699358976,
+    "baseline_year": 2007,
+    "ceiling": 100.0,
+    "change_pct": 11.75,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 77.83,
+    "indicator": "high_tech_exports_share",
+    "latest": 22.173032066869013,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": "composition share, not access; ambiguous",
+    "pillar": "technological_capability",
+    "unit": "% of manufactured exports"
+   },
+   {
+    "baseline": 17.098894147302794,
+    "baseline_year": 2000,
+    "ceiling": 100.0,
+    "change_pct": -8.92,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": 84.43,
+    "indicator": "manufacturing_va_share",
+    "latest": 15.573629279781812,
+    "latest_year": 2020,
+    "milestone": "gap",
+    "note": "share of GDP; structural composition, not depth",
+    "pillar": "industrial_capacity",
+    "unit": "% of GDP"
+   },
+   {
+    "baseline": 101.61305880127678,
+    "baseline_year": 2000,
+    "ceiling": 100.0,
+    "change_pct": 0.1,
+    "class": "rate_quality",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": -1.72,
+    "indicator": "energy_self_sufficiency",
+    "latest": 101.71658337581685,
+    "latest_year": 2020,
+    "milestone": "reached",
+    "note": null,
+    "pillar": "energy_and_resources",
+    "unit": "percent of energy use"
+   }
+  ],
+  "reality_check": {
+   "cci_latest": 1.489,
+   "note": "arithmetic only, not a forecast",
+   "observed_composite_cagr": 0.0201,
+   "observed_pace": {
+    "max": 0.02314,
+    "median": 0.0219,
+    "min": 0.01955
+   },
+   "observed_years": 20,
+   "required_cagr": {
+    "100": {
+     "100": 0.0471,
+     "1000": 0.0715
+    },
+    "200": {
+     "100": 0.0233,
+     "1000": 0.0351
+    },
+    "25": {
+     "100": 0.2023,
+     "1000": 0.3183
+    },
+    "50": {
+     "100": 0.0965,
+     "1000": 0.1482
+    }
+   },
+   "years_to_target_at_observed": {
+    "100": {
+     "max": 201.3,
+     "median": 212.6,
+     "min": 237.9
+    },
+    "1000": {
+     "max": 302.0,
+     "median": 318.9,
+     "min": 356.8
+    }
+   }
+  },
+  "scale_pillars": {
+   "civilizational_resilience": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {},
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "economic_capacity": {
+    "cagr": 0.0339,
+    "computed": true,
+    "indicators": {
+     "capital_stock": 2.0073,
+     "real_gdp_pwt": 1.8914
+    },
+    "n_indicators": 2,
+    "ratio": 1.9484884449233972
+   },
+   "energy_and_resources": {
+    "cagr": 0.0051,
+    "computed": true,
+    "indicators": {
+     "energy_production_pc": 1.1113,
+     "energy_use_pc": 1.1027
+    },
+    "n_indicators": 2,
+    "ratio": 1.1069916485683169
+   },
+   "human_productivity": {
+    "cagr": 0.0215,
+    "computed": true,
+    "indicators": {
+     "capital_per_worker": 1.576,
+     "gdp_per_worker": 1.485
+    },
+    "n_indicators": 2,
+    "ratio": 1.5298235192335097
+   },
+   "industrial_capacity": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {
+     "manufacturing_va_const": 1.5562
+    },
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "infrastructure": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {},
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "scientific_capability": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {
+     "researchers_per_million": 1.528
+    },
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "space_capability": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {},
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "technological_capability": {
+    "cagr": null,
+    "computed": false,
+    "indicators": {
+     "patent_applications": 2.762
+    },
+    "n_indicators": 1,
+    "ratio": null
+   }
+  },
+  "v1_composite": {
+   "cci": 1.546,
+   "computed": true,
+   "coverage_fraction": 0.778,
+   "pillars_used": 7,
+   "weights": {
+    "economic_capacity": 0.1429,
+    "energy_and_resources": 0.1429,
+    "human_productivity": 0.1429,
+    "industrial_capacity": 0.1429,
+    "infrastructure": 0.1429,
+    "scientific_capability": 0.1429,
+    "technological_capability": 0.1429
+   }
+  },
+  "weight_sensitivity": {
+   "alpha": 1.0,
+   "cci_p05": 1.215,
+   "cci_p50": 1.508,
+   "cci_p95": 1.802,
+   "computed": true,
+   "dominant_pillar": "economic_capacity",
+   "draws": 1000,
+   "equal_weight_top_pillar": "economic_capacity",
+   "rank_stability": 0.373,
+   "seed": 42,
+   "top_pillar_frequency": {
+    "economic_capacity": 0.373,
+    "energy_and_resources": 0.317,
+    "human_productivity": 0.31
+   }
+  }
+ }
+}

@@ -1,0 +1,96 @@
+# Handout Implementation — Workflow Reference
+
+Operational companion to `handout_implementation.json` (contract format;
+`workflow_engine` enforces transitions). This is the **outer lifecycle**
+around the `research_development` inner loop: module legs still run via
+`develop.*` primitives at the `implement` node. Driver:
+`scripts/dev/handout_sm.py` (state in `data/kernel.db`, key `handout:<ID>`).
+
+```bash
+conda run -n myenv python scripts/dev/handout_sm.py validate
+conda run -n myenv python scripts/dev/handout_sm.py --handout H60 status
+conda run -n myenv python scripts/dev/handout_sm.py --handout H60 advance intake \
+  --produced '{"packet": {"mode": "single-session", "delta": "..."}}' --success entered
+```
+
+Every `advance` merges produced artifacts into the persisted state; the
+engine refuses skipped states, missing required outputs, and wrong success
+tokens. Human gates are the `awaiting_human` state — never fake-advance
+past them; record the decision verbatim in `human_decision`.
+
+**Tool discipline (efficiency, node actions in the JSON are authoritative):**
+- intake: `pie.session_delta` + `pie.handout_step(compact)` + skeleton-first handout read.
+- baseline: `ci_local.py --check-fresh` first (reuse), `--tier fast` only if not reusable.
+- recon: `pie.recon_pack`, `pie.file_skeleton` before reads, `pie.structured_read`
+  for JSON (never `python -c` dumps), `pie.md_outline` for large markdown.
+- implement/verify: `pie.check_before_edit` before multi-edits, `pie.run_affected`
+  for checks (never full suites mid-work), `pie.session_summary(record)` at verify.
+- full_gate: `--tier full` only for substrate/stale baseline, else delta gate.
+- close: `pie.close_handout` dry-run → `draft_token` confirm (no payload resend);
+  advance via `pie.handout_step` compact throughout instead of shell+status dumps.
+
+## Start
+Bind the handout id. `entered` → `intake`. Resuming: `status` shows the
+current node from DB state; continue there without re-verifying earlier nodes.
+
+## Intake
+`session_delta` (pie MCP tool) + read **only** the executing handout
+(PROJECT_RULES §1). Produce `packet`: {execution_mode, delta_summary,
+handout_path}. Success `packet_ready` → `awaiting_human`.
+
+## Awaiting human
+Ask before: starting (approval), installing any dependency, choosing tools/
+execution mode. Produce `human_decision`: {decision, by, date, notes}.
+`approved` resumes downstream, `recon_only` goes to `recon`, `deferred` is
+terminal via `stop`. Reachable mid-flight from baseline/recon/implement/
+verify when a decision blocks progress (`blocked`).
+
+## Baseline
+Run `scripts/ops/ci_local.py --tier fast` once; produce `ci_baseline` (overall, steps,
+fast-tier duration). Red baseline → `awaiting_human` (report, don't absorb).
+Reuse exception (Imp 2, 2026-12-11): if `ci_local.py --check-fresh` reports
+`reusable_as_baseline` (record ≤24h old and step fingerprints match current
+inputs), record that reuse in `ci_baseline` instead of rerunning CI; a reused
+red record is still reported red.
+
+## Recon
+`recon_pack(handout_path)` + targeted reads for the handout's Q1–Qn.
+Produce `recon_report`: answers keyed by question, with file/symbol evidence
+and any tool-choice recommendation (approval needed → `awaiting_human`).
+
+## Implement
+Inner loop (`research_development` develop.* for module legs; direct edits
+for harness/out-of-loop work per HANDOVER scope rule). Produce
+`changed_files` list. Success `implementation_done`; use `run_affected`
+for intermediate checks instead of full-suite runs.
+
+## Verify
+Criteria self-check: `run_affected` on changed files, mutation checks where
+the handout demands them, honest MET/PARTIAL/NOT MET per criterion.
+Produce `verify_report`. `criteria_unmet` loops back to `implement`.
+Tiering (Imp 1, 2026-12-11): intermediate checks are `--tier smoke`
+(guards only, seconds) + `run_affected`; fast tier (`--tier fast`, the
+default) at baseline/close; full suite only at `full_gate`.
+
+## Full gate
+Gate at close, risk-based (amended 2026-12-11): run `ci_local.py --tier full`
+once when changed paths touch shared substrate (`codebase/kernel/**`,
+`scripts/dev/rules_registry.py` / `closure_checks.py`, `scripts/ops/ci_local.py`,
+`scripts/dev/state_brief.py`, `codebase/modules/economy/ledger.py`,
+`codebase/agent_core/**`, `.importlinter`, workflow JSONs) or the baseline
+record is >7d old. Otherwise a **delta gate** suffices: `--tier smoke` pass +
+`run_affected` pass + cached/`--check-fresh` steps, with `gate_report.mode =
+"delta"` justifying why no shared substrate was touched (advance with
+success `gates_delta`). Produce `gate_report` with counts and durations
+(one heavy job at a time; prefer a detached orchestrator/background run so
+the session can continue). Never rerun the whole gate for a fix: rerun the
+failed step + affected tests and record honestly. Red → back to `implement`.
+
+## Close
+`close_handout` transaction (§10 append, PLAN_STATE row, README section,
+status flips, iteration record, Brief regen, parity check — validated
+all-or-nothing before applying). Produce `close_report` from its summary.
+
+## Stop
+Terminal. Report ≤200 words: verdict, criteria table pointer, evidence
+files, open human decisions.

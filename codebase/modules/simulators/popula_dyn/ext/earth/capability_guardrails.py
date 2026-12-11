@@ -139,25 +139,55 @@ def evaluate(conn, code: str, baseline: int, latest: int,
     inequality = _simple(conn, code, "gini", baseline, latest, cache)
     emissions = [_variant(conn, code, v, baseline, latest, cache)
                  for v in EMISSION_VARIANTS]
-    assessed = sum(1 for g in (mortality, inequality) if g["status"] != "UNAVAILABLE")
-    if any(e["status"] != "UNAVAILABLE" for e in emissions):
-        assessed += 1
-    breaches = [g for g in (mortality, inequality) if g["status"].startswith("BREACHED")]
-    breaches += [e for e in emissions if e["status"].startswith("BREACHED")]
-    effective = [g for g in breaches if g["effective_breach"]]
-    state = "BREACHED" if breaches else ("PASS" if assessed == len(GUARDRAILS) else
+    # H64/D12-C: count CONCERNS, not variants. Environment primary is the
+    # pre-registered two-part rule; variants are diagnostics (shown, no vote).
+    from modules.simulators.popula_dyn.ext.earth import capability_prereg as _prereg
+    try:
+        prereg = _prereg.load_prereg()
+        perr = _prereg.validate_prereg(prereg)
+    except Exception as e:
+        prereg, perr = {}, [f"prereg unreadable: {e}"]
+    ceiling = 0.0
+    if not perr:
+        env_c = next((c for c in prereg.get("concerns") or []
+                      if c.get("id") == "environment"), {})
+        ceiling = float(((env_c.get("primary") or {}).get("absolute_ceiling_pct", 0.0)))
+    by_id = {e["id"]: e for e in emissions}
+    env_assessed = any(e["status"] != "UNAVAILABLE" for e in emissions)
+    env_eff = _prereg.environment_breach(by_id, ceiling) if env_assessed else False
+    raw_by_id = {k: {**v, "noise": {**(v.get("noise") or {}), "within_noise": False}}
+                 for k, v in by_id.items()}
+    env_raw = _prereg.environment_breach(raw_by_id, ceiling) if env_assessed else False
+
+    def _concern(cid, g):
+        return {"id": cid, "assessed": g["status"] != "UNAVAILABLE",
+                "effective_breach": bool(g["effective_breach"]),
+                "raw_breach": g["status"].startswith("BREACHED")}
+    concerns = [_concern("mortality", mortality), _concern("inequality", inequality),
+                {"id": "environment", "assessed": env_assessed,
+                 "effective_breach": bool(env_eff), "raw_breach": bool(env_raw),
+                 "primary": "two-part", "ceiling_pct": ceiling,
+                 "diagnostics": [e["id"] for e in emissions]}]
+    assessed = sum(1 for c in concerns if c["assessed"])
+    effective = [c for c in concerns if c["effective_breach"]]
+    raw = [c for c in concerns if c["raw_breach"]]
+    state = "BREACHED" if raw else ("PASS" if assessed == len(GUARDRAILS) else
                                          ("PARTIAL" if assessed else "UNAVAILABLE"))
     admissible = False if effective else (True if assessed else None)
     return {
         "status": state, "admissible": admissible, "assessed": assessed,
-        "effective_breaches": len(effective), "noise_breaches": len(breaches) - len(effective),
+        "effective_breaches": len(effective), "noise_breaches": len(raw) - len(effective),
+        "concerns": concerns,
+        "sensitivity": _prereg.sensitivity_verdicts(by_id, ceiling),
+        "prereg": {"version": prereg.get("version"), "sha256": prereg.get("sha256"),
+                   "problems": perr},
         "mortality": mortality, "inequality": inequality, "emissions": emissions,
         "policy": {
             "non_compensatory": True, "tolerance": 0.0,
             "threshold_status": "UNSOURCED",
-            "on_breach": "any effective breach → composite NOT ADMISSIBLE",
+            "on_breach": "any effective concern breach → composite NOT ADMISSIBLE",
             "noise_rule": f"n<{NOISE_MIN_OBS} or 95% OLS interval includes zero",
-            "emissions_rule": "a breach on any variant counts; intensity improvement never offsets absolute or per-capita growth",
+            "emissions_rule": "D12-C two-part (preregistered): intensity must improve effectively AND absolute change <= ceiling; per-capita/intensity/absolute are diagnostics, concern counted once",
         },
         "guardrails": [
             {**g, "id": "mortality", "indicator": g["indicator"]} for g in (mortality,)

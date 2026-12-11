@@ -44,9 +44,18 @@ def _durability() -> dict:
         return {"skipped": True}
     try:
         from kernel.durability import report as durability_report
-        return durability_report()
+        dur = durability_report()
     except Exception as e:  # a broken probe is degraded, not healthy
         return {"error": f"{type(e).__name__}: {e}"}
+    try:  # H60: unclassified/uncovered stores are degraded, never silent
+        import store_coverage as _sc
+        _name, _paths = _sc.latest_manifest(_sc.ROOT / "data" / "backups")
+        cov = _sc.check_coverage(_sc.load_registry(), None, _paths, _name)
+        dur["store_coverage"] = {k: cov[k] for k in
+                                 ("ok", "failures", "gaps", "coverage_pct_authoritative_in_latest_backup")}
+    except Exception as e:
+        dur["store_coverage"] = {"ok": False, "error": f"{type(e).__name__}: {e}"}
+    return dur
 
 
 def check(pie: str, ff: str) -> dict:
@@ -83,6 +92,10 @@ def check(pie: str, ff: str) -> dict:
         out["alerts"].append("durability_probe_error")
     for issue in dur.get("issues") or []:
         out["alerts"].append("durability:" + issue.split(" — ")[0][:80])
+    cov = dur.get("store_coverage") or {}
+    if cov.get("ok") is False:
+        out["alerts"].append("store_coverage_failed:" +
+                             str((cov.get("failures") or [cov.get("error")])[0])[:80])
     out["ok"] = not out["alerts"]
     return out
 

@@ -736,12 +736,12 @@
    "url": "https://sdmx.oecd.org/public/rest/data/OECD.CFE.EDS,DSD_FUA_ECO@DF_ECONOMY,1.1/all?startPeriod=2000&endPeriod=2024&dimensionAtObservation=AllDimensions&format=csvfilewithlabels"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 31302,
    "first_seen": "2026-12-08",
    "format": "csv-zip",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.678300+00:00",
+   "last_checked": "2026-12-11T05:46:01.535614+00:00",
    "license": "World Bank Open Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_gb_xpd_rsdv_gd_zs/2026-12-08/wdi_gb_xpd_rsdv_gd_zs.zip",
    "retrieved_at": "2026-12-08",
@@ -752,12 +752,12 @@
    "url": "https://api.worldbank.org/v2/en/indicator/GB.XPD.RSDV.GD.ZS?downloadformat=csv"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 32026,
    "first_seen": "2026-12-08",
    "format": "csv-zip",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.696616+00:00",
+   "last_checked": "2026-12-11T05:46:02.046011+00:00",
    "license": "World Bank Open Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_sp_pop_scie_rd_p6/2026-12-08/wdi_sp_pop_scie_rd_p6.zip",
    "retrieved_at": "2026-12-08",
@@ -768,12 +768,12 @@
    "url": "https://api.worldbank.org/v2/en/indicator/SP.POP.SCIE.RD.P6?downloadformat=csv"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 45934,
    "first_seen": "2026-12-08",
    "format": "csv-zip",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.711210+00:00",
+   "last_checked": "2026-12-11T05:46:02.366879+00:00",
    "license": "World Bank Open Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_tx_val_tech_mf_zs/2026-12-08/wdi_tx_val_tech_mf_zs.zip",
    "retrieved_at": "2026-12-08",
@@ -784,12 +784,12 @@
    "url": "https://api.worldbank.org/v2/en/indicator/TX.VAL.TECH.MF.ZS?downloadformat=csv"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 25543,
    "first_seen": "2026-12-08",
    "format": "csv-zip",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.730586+00:00",
+   "last_checked": "2026-12-11T05:46:02.661436+00:00",
    "license": "World Bank Open Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_ip_pat_resd/2026-12-08/wdi_ip_pat_resd.zip",
    "retrieved_at": "2026-12-08",
@@ -800,12 +800,12 @@
    "url": "https://api.worldbank.org/v2/en/indicator/IP.PAT.RESD?downloadformat=csv"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 50163,
    "first_seen": "2026-12-08",
    "format": "csv-zip",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.757316+00:00",
+   "last_checked": "2026-12-11T05:46:12.610135+00:00",
    "license": "World Bank Open Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_it_net_user_zs/2026-12-08/wdi_it_net_user_zs.zip",
    "retrieved_at": "2026-12-08",
@@ -816,12 +816,12 @@
    "url": "https://api.worldbank.org/v2/en/indicator/IT.NET.USER.ZS?downloadformat=csv"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 96994,
    "first_seen": "2026-12-08",
    "format": "csv-zip",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.796185+00:00",
+   "last_checked": "2026-12-11T05:46:20.616108+00:00",
    "license": "World Bank Open Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_nv_ind_manf_kd/2026-12-08/wdi_nv_ind_manf_kd.zip",
    "retrieved_at": "2026-12-08",
@@ -832,12 +832,12 @@
    "url": "https://api.worldbank.org/v2/en/indicator/NV.IND.MANF.KD?downloadformat=csv"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 101970,
    "first_seen": "2026-12-08",
    "format": "csv-zip",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.840327+00:00",
+   "last_checked": "2026-12-11T05:46:24.922567+00:00",
    "license": "World Bank Open Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_nv_ind_manf_zs/2026-12-08/wdi_nv_ind_manf_zs.zip",
    "retrieved_at": "2026-12-08",
@@ -848,12 +848,12 @@
    "url": "https://api.worldbank.org/v2/en/indicator/NV.IND.MANF.ZS?downloadformat=csv"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 38514,
    "first_seen": "2026-12-08",
    "format": "csv-zip",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.888056+00:00",
+   "last_checked": "2026-12-11T05:46:25.537409+00:00",
    "license": "World Bank Open Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_eg_elc_accs_zs/2026-12-08/wdi_eg_elc_accs_zs.zip",
    "retrieved_at": "2026-12-08",
@@ -864,12 +864,12 @@
    "url": "https://api.worldbank.org/v2/en/indicator/EG.ELC.ACCS.ZS?downloadformat=csv"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 20090,
    "first_seen": "2026-12-08",
    "format": "csv-zip",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.928244+00:00",
+   "last_checked": "2026-12-11T05:46:26.031708+00:00",
    "license": "World Bank Open Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_si_pov_gini/2026-12-08/wdi_si_pov_gini.zip",
    "retrieved_at": "2026-12-08",
@@ -880,12 +880,12 @@
    "url": "https://api.worldbank.org/v2/en/indicator/SI.POV.GINI?downloadformat=csv"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 40464,
    "first_seen": "2026-12-08",
    "format": "csv-zip",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.944900+00:00",
+   "last_checked": "2026-12-11T05:46:26.303539+00:00",
    "license": "World Bank Open Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_eg_fec_rnew_zs/2026-12-08/wdi_eg_fec_rnew_zs.zip",
    "retrieved_at": "2026-12-08",
@@ -896,12 +896,12 @@
    "url": "https://api.worldbank.org/v2/en/indicator/EG.FEC.RNEW.ZS?downloadformat=csv"
   },
   {
-   "attempts": 6,
+   "attempts": 7,
    "bytes": 823234,
    "first_seen": "2026-12-08",
    "format": "csv",
    "http_status": 200,
-   "last_checked": "2026-12-08T07:56:28.984950+00:00",
+   "last_checked": "2026-12-11T05:46:28.754126+00:00",
    "license": "Our World in Data, CC BY 4.0",
    "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/owid_co2_per_capita/2026-12-08/owid_co2_per_capita.csv",
    "retrieved_at": "2026-12-08",
@@ -910,7 +910,40 @@
    "status": "ok",
    "transport": "curl",
    "url": "https://ourworldindata.org/grapher/co-emissions-per-capita.csv"
+  },
+  {
+   "attempts": 1,
+   "bytes": 47679,
+   "first_seen": "2026-12-11",
+   "format": "csv-zip",
+   "http_status": 200,
+   "last_checked": "2026-12-11T05:46:06.928854+00:00",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_ip_tmk_totl/2026-12-11/wdi_ip_tmk_totl.zip",
+   "retrieved_at": "2026-12-11",
+   "sha256": "9362799a550bb14ed18707a84d98f34b90a1fae85c9b3d1c7926dd26a7f7fbef",
+   "source_id": "wdi_ip_tmk_totl",
+   "status": "ok",
+   "transport": "curl",
+   "url": "https://api.worldbank.org/v2/en/indicator/IP.TMK.TOTL?downloadformat=csv"
+  },
+  {
+   "attempts": 3,
+   "bytes": 190,
+   "error": "content check: not a ZIP archive (likely an HTML error page)",
+   "first_seen": "2026-12-11T05:46:07.715030+00:00",
+   "format": "csv-zip",
+   "http_status": 200,
+   "last_checked": "2026-12-11T05:46:12.301004+00:00",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "path": null,
+   "retrieved_at": "2026-12-11T05:46:07.715030+00:00",
+   "sha256": null,
+   "source_id": "wdi_ip_jnl_arts_sc",
+   "status": "blocked",
+   "transport": "curl",
+   "url": "https://api.worldbank.org/v2/en/indicator/IP.JNL.ARTS.SC?downloadformat=csv"
   }
  ],
- "updated_at": "2026-12-08T07:56:28.985150+00:00"
+ "updated_at": "2026-12-11T05:46:28.754623+00:00"
 }

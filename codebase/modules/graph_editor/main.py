@@ -1,9 +1,11 @@
 import json
 import os
 import re
+import shutil
+from datetime import datetime, timezone
 
 from fastapi import FastAPI
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 BASE_PATH = os.path.dirname(os.path.abspath(__file__))
@@ -67,11 +69,33 @@ def find_save_target(name: str) -> str:
     return rel
 
 
+def graph_kind(data) -> str:
+    """'tuple' (editor format), 'dict' (engine contract format), or 'other'."""
+    nodes = data.get("nodes") if isinstance(data, dict) else None
+    if isinstance(nodes, list) and nodes:
+        first = nodes[0]
+        if isinstance(first, list):
+            return "tuple"
+        if isinstance(first, dict):
+            return "dict"
+    return "other"
+
+
+def _file_kind(path: str) -> str:
+    try:
+        with open(path) as f:
+            return graph_kind(json.load(f))
+    except Exception:
+        return "other"
+
+
 @app.get("/api/graphs")
 async def list_graphs():
     try:
         files = sorted(f for f in os.listdir(WORKFLOWS_DIR) if f.endswith(".json"))
-        return {"ok": True, "graphs": files}
+        kinds = {f: _file_kind(os.path.join(WORKFLOWS_DIR, f)) for f in files}
+        return JSONResponse(content={"ok": True, "graphs": files, "kinds": kinds},
+                            headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"})
     except Exception as e:
         return {"ok": False, "error": str(e)}
 
@@ -86,7 +110,11 @@ async def get_graph(path: str = ""):
         if not os.path.isfile(target):
             return {"ok": False, "error": f"Not found: {name}"}
         with open(target) as f:
-            return json.load(f)
+            data = json.load(f)
+        mtime_ns = os.stat(target).st_mtime_ns
+        return JSONResponse(content=data, headers={
+            "X-Graph-Mtime-Ns": str(mtime_ns),
+            "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"})
     except Exception as e:
         return {"ok": False, "error": str(e)}
 
@@ -208,6 +236,49 @@ async def md_content(path: str = ""):
         return {"ok": False, "error": str(e)}
 
 
+def validate_tuple_graph(data) -> list:
+    """Save-time validation for editor tuple graphs (mirrors render rules)."""
+    errors = []
+    nodes = data.get("nodes") if isinstance(data, dict) else None
+    edges = data.get("edges") if isinstance(data, dict) else None
+    if not isinstance(nodes, list) or not isinstance(edges, list):
+        return ['Expected {"nodes":[...],"edges":[...]}']
+    ids = set()
+    for i, t in enumerate(nodes):
+        if not isinstance(t, list) or len(t) < 1 or not str(t[0]).strip():
+            errors.append(f"node[{i}]: missing id")
+            continue
+        nid = str(t[0])
+        if nid in ids:
+            errors.append(f"node[{i}]: duplicate id {nid!r}")
+        ids.add(nid)
+        shape = t[2] if len(t) > 2 else "rect"
+        if shape not in {"rect", "diamond", "ellipse"}:
+            errors.append(f"node {nid}: unknown shape {shape!r}")
+        ref = t[8] if len(t) > 8 else ""
+        if ref and not os.path.isfile(os.path.join(WORKFLOWS_DIR, os.path.basename(str(ref)))):
+            errors.append(f"node {nid}: ref target missing: {ref}")
+        mdref = t[9] if len(t) > 9 else ""
+        if mdref:
+            file_part, _, anchor = str(mdref).partition("#")
+            md_target = _resolve_md_path(file_part)
+            if not os.path.isfile(md_target):
+                errors.append(f"node {nid}: mdRef file missing: {file_part}")
+            elif anchor.strip():
+                text = open(md_target, encoding="utf-8", errors="replace").read()
+                slugs = {h["slug"] for h in _parse_md_headings(text)}
+                if _slugify(anchor) not in slugs:
+                    errors.append(f"node {nid}: mdRef anchor not found: {anchor}")
+    for i, e in enumerate(edges):
+        if not isinstance(e, list) or len(e) < 2:
+            errors.append(f"edge[{i}]: malformed (need [from, to, ...])")
+            continue
+        for end in (str(e[0]), str(e[1])):
+            if end not in ids:
+                errors.append(f"edge[{i}]: dangling endpoint {end!r}")
+    return errors
+
+
 @app.post("/api/save")
 async def save_graph(body: dict):
     path = str(body.get("path", "")).strip()
@@ -218,10 +289,32 @@ async def save_graph(body: dict):
         return {"ok": False, "error": "Expected {\"nodes\":[...],\"edges\":[...]}"}
     try:
         target = find_save_target(path)
+        # Contract-format files are read-only here: never overwrite an
+        # engine graph with the editor's tuple rendering.
+        if os.path.isfile(target) and _file_kind(target) == "dict":
+            return {"ok": False, "readonly": True,
+                    "error": "contract-format graph is read-only in this editor"}
+        errors = validate_tuple_graph(data)
+        if errors:
+            return {"ok": False, "errors": errors, "error": errors[0]}
+        # Optimistic concurrency: if the client loaded a known mtime and the
+        # file changed since, refuse instead of silently clobbering.
+        base = body.get("base_mtime_ns")
+        if base is not None and os.path.isfile(target):
+            if os.stat(target).st_mtime_ns != int(base):
+                return JSONResponse(status_code=409, content={
+                    "ok": False, "conflict": True,
+                    "error": "file changed on disk since load; reload before saving"})
         os.makedirs(os.path.dirname(target), exist_ok=True)
+        backup = ""
+        if os.path.isfile(target):
+            stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+            backup = f"{target}.bak-{stamp}"
+            shutil.copy2(target, backup)
         with open(target, "w") as f:
             json.dump(data, f, indent=2)
-        return {"ok": True, "path": target}
+        return {"ok": True, "path": target, "backup": backup,
+                "mtime_ns": os.stat(target).st_mtime_ns}
     except Exception as e:
         return {"ok": False, "error": str(e)}
 

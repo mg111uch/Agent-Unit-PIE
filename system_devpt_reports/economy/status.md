@@ -10,6 +10,7 @@ _Last verified: 2026-09-15_
 _3 India READY packs (DealerGPT, RSG, VexarDrive-hybrid-caution). Next: your manual submits on hasjob links, then daily re-scan._
 
 ## Recent (newest first, max 5)
+- 2026-12-10: Provenance stamps complete at the economy boundary — `fiscal_runs` migration (additive columns, snapshot-verified, historical rows `_UNKNOWN_HISTORICAL`), `stamp()` carries model/manifest/fee/template/app stamps with loud `_UNKNOWN` (file-primary fee source in `data/economy/provenance.json`, env overrides), Unit-required fiscal writes, completeness/Unit probe in State Brief (`rules.stamps`); check `tests/test_h57_stamps.py`.
 - 2026-12-05: H43 revenue runner + daily digest dry run — drafting-only cycle with file lock, same-day idempotency, dry run and LLM cap; digest renders honest unknowns. Timer shipped disabled; pilot rehearsal + FireFlow digest endpoint deferred until FF deployment (D3).
 - 2026-11-14: Economy store separated from the stock module — `data/economy.db` is now the ledger/domain store; migrated rows dropped from `data/market.db` after a verified backup (`data/backups/market_pre_economy_drop_20261114T065238Z.db`).
 - 2026-11-06: Promotion corrected — only Kanpur power capex is `FALSIFICATION_PASSED`; Delhi levers fall to ~1% once dividends settle at step end (the earlier +12…35% was the mid-step payout artifact).

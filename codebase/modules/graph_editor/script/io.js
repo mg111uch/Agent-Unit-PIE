@@ -29,6 +29,15 @@ export function showModal(mode) {
 
 export function hideModal() { modal.hidden = true; }
 
+function refreshReadOnlyUI() {
+    const banner = document.getElementById('readonly-banner');
+    if (banner) banner.hidden = !state.readOnly;
+    const saveBtn = document.getElementById('btn-save');
+    if (saveBtn) saveBtn.disabled = state.readOnly;
+    const newBtn = document.getElementById('btn-new');
+    if (newBtn) newBtn.disabled = state.readOnly;
+}
+
 export function importData(text) {
     let data;
     try { data = JSON.parse(text); } catch (err) { alert('Invalid JSON: ' + err.message); return; }
@@ -38,8 +47,26 @@ export function importData(text) {
     state.edges = [];
     state.seq = 1;
     state.seqEdge = 0;
+    // Contract-format (dict) graphs render read-only: convert goal/next
+    // shape into display tuples; saving is blocked client- and server-side.
+    const isDict = data.nodes.length > 0 && data.nodes[0] && typeof data.nodes[0] === 'object' && !Array.isArray(data.nodes[0]);
+    state.readOnly = !!isDict;
+    state.baseMtimeNs = null;
     let gridCol = 0, gridRow = 0;
     data.nodes.forEach((t) => {
+        if (isDict) {
+            const goal = String(t.goal || t.id || '').split('\n')[0].slice(0, 80);
+            const shape = ['rect', 'diamond', 'ellipse'].includes(t.shape) ? t.shape : 'rect';
+            const x = Number.isFinite(t.x) ? t.x : gridCol;
+            const y = Number.isFinite(t.y) ? t.y : gridRow;
+            const w = Number.isFinite(t.w) ? t.w : 180;
+            const h = Number.isFinite(t.h) ? t.h : 70;
+            const ref = t.subgraph ? String(t.subgraph).split(':')[0] : '';
+            state.nodes.push({ id: String(t.id), label: goal, shape, color: t.color || '#e0e0ff', x, y, w, h, ref, mdRef: String(t.mdRef || '') });
+            gridCol += w + 60;
+            if (gridCol > 1600) { gridCol = 0; gridRow += h + 80; }
+            return;
+        }
         const [id, label = '', shape = 'rect', color = '#ffffff', x = gridCol, y = gridRow, w = 150, h = 70, ref = '', mdRef = ''] = t;
         state.nodes.push({ id: String(id), label, shape, color, x, y, w, h, ref: String(ref || ''), mdRef: String(mdRef || '') });
         gridCol += w + 60;
@@ -54,8 +81,12 @@ export function importData(text) {
     }));
     state.sel = null;
     render();
-    setStatus('Imported ' + state.nodes.length + ' nodes, ' + state.edges.length + ' edges');
+    refreshReadOnlyUI();
+    setStatus((state.readOnly ? 'READ-ONLY contract graph — ' : 'Imported ')
+        + state.nodes.length + ' nodes, ' + state.edges.length + ' edges');
 }
+
+export { refreshReadOnlyUI };
 
 export function save() {
     try { localStorage.setItem(LS_KEY, snapshot()); } catch (e) { /* ignore */ }
@@ -63,16 +94,29 @@ export function save() {
 
 export async function saveCurrentFile() {
     if (!currentFile) return;
+    if (state.readOnly) { setStatus('Read-only contract graph — saving disabled'); return; }
     save();
     try {
         const res = await fetch('/api/save', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ path: currentFile, data: exportData() }),
+            body: JSON.stringify({ path: currentFile, data: exportData(), base_mtime_ns: state.baseMtimeNs }),
         });
         const out = await res.json();
-        if (out.ok) { setStatus('Saved to ' + currentFile); setDirty(false); }
-        else setStatus('Save failed: ' + (out.error || 'unknown error'));
+        if (out.ok) {
+            if (out.mtime_ns != null) state.baseMtimeNs = out.mtime_ns;
+            const bak = out.backup ? ' (backup: ' + out.backup.split('/').pop() + ')' : '';
+            setStatus('Saved to ' + currentFile + bak); setDirty(false);
+        } else if (out.conflict) {
+            setStatus('Save conflict: file changed on disk since load');
+            if (confirm('This graph changed on disk since you loaded it. Reload the disk version? (your unsaved edits will be lost)')) {
+                const { importFromUrl } = await import('./subgraph.js');
+                await importFromUrl(currentFile);
+                setDirty(false);
+            }
+        } else if (Array.isArray(out.errors) && out.errors.length) {
+            setStatus('Save rejected: ' + out.errors.join('; ').slice(0, 300));
+        } else setStatus('Save failed: ' + (out.error || 'unknown error'));
     } catch (err) {
         setStatus('Save failed: ' + err.message);
     }

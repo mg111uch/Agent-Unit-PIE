@@ -47,12 +47,14 @@ def _call_tool(name: str, fn: Callable, arguments: Any) -> Any:
     return fn(arguments)
 
 
-def _record_tool_call(name: str, duration_ms: float, is_error: bool, text: str) -> None:
+def _record_tool_call(name: str, duration_ms: float, is_error: bool, text: str,
+                      input_chars: int = 0) -> None:
     """Persist per-tool call stats for the native loop (parity with MCP path).
     Never breaks tool execution on DB failures."""
     try:
         from kernel.persistence.db import kernel_db
-        kernel_db.record_tool_call(name, duration_ms, is_error, len(text))
+        kernel_db.record_tool_call(name, duration_ms, is_error, len(text),
+                                   input_chars=input_chars)
     except Exception:
         pass
 
@@ -144,7 +146,8 @@ def execute_tool_calls(
                 else:
                     result_str = str(result_obj)
                     is_ok = not result_str.startswith("Error")
-                _record_tool_call(tc.name, dur, not is_ok, result_str)
+                _record_tool_call(tc.name, dur, not is_ok, result_str,
+                              input_chars=len(str(tc.arguments or "")))
                 results.append({
                     "tool": tc.name,
                     "result": result_str[:_MODEL_RESULT_MAX],
@@ -177,7 +180,8 @@ def execute_tool_calls(
         else:
             result_str = str(result_obj)
             is_ok = not result_str.startswith("Error")
-        _record_tool_call(tc.name, dur, not is_ok, result_str)
+        _record_tool_call(tc.name, dur, not is_ok, result_str,
+                              input_chars=len(str(tc.arguments or "")))
         results.append({
             "tool": tc.name,
             "result": result_str[:_MODEL_RESULT_MAX],

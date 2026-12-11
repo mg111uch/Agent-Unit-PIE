@@ -24,6 +24,12 @@ PAYMENT_SETTLED = "payment_settled"
 PROFIT_SIGNAL = "capital_flow"
 
 
+def _stamp() -> Dict[str, str]:
+    """CONTRACT §5 regime stamps for kernel-bound outcomes (H57)."""
+    from modules.economy import provenance
+    return provenance.stamp()
+
+
 def payment_settled_to_event(payload: Dict[str, Any]) -> Dict[str, Any]:
     """Translate a PaymentSettled-shaped payload to a kernel event dict."""
     if not isinstance(payload, dict) or not payload.get("tx_id"):
@@ -48,6 +54,7 @@ def payment_settled_to_event(payload: Dict[str, Any]) -> Dict[str, Any]:
             "profit": profit,
             "adjustment_tx": payload.get("adjustment_tx"),
             "memo": payload.get("memo", ""),
+            "provenance": _stamp(),
         },
     }
 
@@ -64,7 +71,7 @@ def payment_settled_to_signal(payload: Dict[str, Any]) -> Dict[str, Any]:
         "source_type": "fireflow_shaped",
         "confidence": 0.9,
         "importance": 0.7,
-        "metadata": {"tx_id": payload["tx_id"]},
+        "metadata": {"tx_id": payload["tx_id"], "provenance": _stamp()},
     }
 
 

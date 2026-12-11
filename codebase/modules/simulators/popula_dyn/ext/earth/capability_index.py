@@ -39,7 +39,7 @@ from modules.simulators.popula_dyn.ext.earth.capability_spec import (
 
 DIRECT_ADDITIVE = ("real_gdp_pwt", "capital_stock", "employment", "population",
                    "electricity_production", "manufacturing_va_const",
-                   "patent_applications")
+                   "patent_applications", "trademark_applications")
 DERIVED_ADDITIVE = ("energy_use_total", "energy_production")
 
 
@@ -85,6 +85,8 @@ def _indicator_value(conn: sqlite3.Connection, indicator: str, code: str, year: 
         return a[0] * a[1]
     if indicator == "energy_production":
         return a[0] * (1.0 - a[1] / 100.0)
+    if indicator == "internet_users_total":  # H64 derived: share x population
+        return a[0] / 100.0 * a[1] if a[1] else None
     return None
 
 
@@ -171,14 +173,40 @@ def _last_observation(conn, code: str, indicator: str, lo: int, hi: int, cache):
     return None, None
 
 
-def _ratios(conn, code: str, indicator_ids: Sequence[str], baseline: int,
-            latest: int, cache) -> Dict[str, float]:
-    out = {}
+#: H64 low-base rule: count indicators need a minimum smoothed baseline
+#: level or they are reported-but-excluded (tiny bases make ratios explode).
+COUNT_MIN_BASELINE = {"patent_applications": 100.0, "space_objects_launched": 10.0,
+                      "scientific_articles": 1000.0, "trademark_applications": 1000.0}
+
+
+def smoothed_baseline(series: Dict[int, float], b_year: int) -> Optional[float]:
+    vals = [series[y] for y in range(b_year - 2, b_year + 3) if y in series]
+    return sum(vals) / len(vals) if vals else None
+
+
+def passes_low_base(iid: str, value: Optional[float]) -> bool:
+    return iid not in COUNT_MIN_BASELINE or (
+        value is not None and value >= COUNT_MIN_BASELINE[iid])
+
+
+def _ratios_with_exclusions(conn, code: str, indicator_ids: Sequence[str],
+                            baseline: int, latest: int, cache):
+    out, excluded = {}, []
     for iid in indicator_ids:
         b_year, v0 = _first_observation(conn, code, iid, baseline, latest, cache)
         l_year, v1 = _last_observation(conn, code, iid, baseline, latest, cache)
         if v0 is None or v1 is None or v0 == 0 or l_year <= b_year:
             continue
+        if iid in COUNT_MIN_BASELINE:
+            vals = [v for v in (_value(conn, code, iid, y, cache)
+                                for y in range(b_year - 2, b_year + 3)) if v is not None]
+            sm = sum(vals) / len(vals) if vals else None
+            if not passes_low_base(iid, sm):
+                excluded.append({"indicator": iid,
+                                 "reason": f"low-base: smoothed baseline {sm} "
+                                           f"< minimum {COUNT_MIN_BASELINE[iid]}"})
+                continue
+            v0 = sm
         ratio = v1 / v0
         if INDICATORS.get(iid, {}).get("inverse"):
             if v1 == 0:
@@ -186,7 +214,12 @@ def _ratios(conn, code: str, indicator_ids: Sequence[str], baseline: int,
             ratio = v0 / v1
         if ratio > 0:
             out[iid] = ratio
-    return out
+    return out, excluded
+
+
+def _ratios(conn, code: str, indicator_ids: Sequence[str], baseline: int,
+            latest: int, cache) -> Dict[str, float]:
+    return _ratios_with_exclusions(conn, code, indicator_ids, baseline, latest, cache)[0]
 
 
 def _geo(values: Iterable[float]) -> Optional[float]:
@@ -199,13 +232,14 @@ def pillar_ratios(conn, code: str, baseline: int, latest: int, cache) -> Dict[st
     years = latest - baseline
     for pid, pillar in PILLARS.items():
         ids = pillar["indicators"]
-        ratios = _ratios(conn, code, ids, baseline, latest, cache)
+        ratios, excluded = _ratios_with_exclusions(conn, code, ids, baseline, latest, cache)
         enough = len(ratios) >= MIN_INDICATORS_PER_PILLAR
         ratio = _geo(ratios.values()) if enough else None
         out[pid] = {"ratio": ratio,
                     "cagr": round(ratio ** (1.0 / years) - 1.0, 4)
                     if ratio and years > 0 else None,
                     "n_indicators": len(ratios), "computed": bool(enough),
+                    "excluded_low_base": excluded,
                     "indicators": {k: round(v, 4) for k, v in ratios.items()}}
     return out
 
@@ -222,6 +256,7 @@ def scale_pillar_ratios(pillars: Dict[str, Any], years: int) -> Dict[str, Any]:
                     "cagr": round(ratio ** (1.0 / years) - 1.0, 4)
                     if ratio and years > 0 else None,
                     "n_indicators": len(ratios), "computed": bool(enough),
+                    "excluded_low_base": d.get("excluded_low_base") or [],
                     "indicators": {k: round(v, 4) for k, v in ratios.items()}}
     return out
 

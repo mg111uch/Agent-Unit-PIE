@@ -250,6 +250,8 @@ Backup / verify (safe while the server runs):
 python scripts/ops/backup.py --encrypt            # all stores -> $BACKUP_DIR (default data/backups)
 BACKUP_REMOTE=/mnt/offsite python scripts/ops/backup.py   # verified off-machine copy
 python scripts/ops/backup.py --restore-drill      # scratch restore + sha256 + table sentinels
+python scripts/ops/store_coverage.py --check      # H60: unclassified/uncovered stores fail; red gaps listed
+python scripts/ops/store_coverage.py --snapshot --since 2026-12-04  # no-git workspace delta + hashed manifest -> data/backups
 python scripts/ops/healthcheck.py --json          # alerts: integrity, stale backup, stale drill, OFF_MACHINE
 python scripts/kernel/topic_ops.py doctor         # same probes inside the doctor report
 python scripts/kernel/prune_kernel_logs.py --keep 200   # log retention (>200 rows is the trigger)

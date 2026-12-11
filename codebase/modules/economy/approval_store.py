@@ -16,14 +16,14 @@ from modules.economy import approvals, ledger
 
 
 
-def _connect():
-    con = ledger.connect()
+def _connect(db_path=None):
+    con = ledger.connect(db_path)
     con.row_factory = Row
     return con
 
 _COLS = ("item_id", "action", "title", "payload_json", "tier", "status",
          "requested_by", "approvals_json", "amount_paise", "created_at",
-         "due_at", "decided_by", "reason")
+         "due_at", "decided_by", "reason", "unit_id")
 
 
 def _now() -> str:
@@ -47,14 +47,15 @@ def _row(r) -> Dict[str, Any]:
     return d
 
 
-def save(item: Dict[str, Any]) -> Dict[str, Any]:
+def save(item: Dict[str, Any], db_path=None) -> Dict[str, Any]:
     """Upsert one queued action; classification is applied once."""
     queued = approvals.enqueue(item)
     item_id = item.get("item_id") or _new_id(queued)
     queued["item_id"] = item_id
-    con = _connect()
+    con = _connect(db_path)
     try:
         con.executescript(ledger.SCHEMA)
+        ledger.migrate_unit_tags(con)
         con.execute(
             f"INSERT OR REPLACE INTO approvals({','.join(_COLS)}) "
             f"VALUES({','.join('?' for _ in _COLS)})",
@@ -65,7 +66,8 @@ def save(item: Dict[str, Any]) -> Dict[str, Any]:
              json.dumps(queued.get("approvals") or []),
              int(queued.get("amount_paise") or 0),
              queued.get("created_at", _now()), queued.get("due_at", ""),
-             queued.get("decided_by", ""), queued.get("reason", "")))
+             queued.get("decided_by", ""), queued.get("reason", ""),
+             item.get("unit_id") or queued.get("unit_id") or None))
         con.commit()
     finally:
         con.close()

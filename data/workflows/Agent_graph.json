@@ -1,66 +1,605 @@
 {
   "nodes": [
-    ["start", "New Task\nfrom AGENTS.md", "ellipse", "#d4f0c0", 250, 60, 150, 70],
-    ["read_task", "Read TASK\nsection", "rect", "#ffffff", 250, 155, 150, 70],
-    ["kernel_rule", "Kernel Probing\nRules Apply?", "diamond", "#ffffff", 250, 260, 120, 80],
-    ["use_pie_api", "Use pie_file_api\nfirst (no Read)", "rect", "#e0e0ff", 500, 260, 150, 70],
-    ["scenario", "Pick tool by\nscenario", "diamond", "#ffffff", 250, 375, 120, 80],
-    ["known_fn", "get_symbol\n(names=[...])", "rect", "#e0e0ff", 500, 335, 150, 70],
-    ["search", "search_symbols\n(query=...)", "rect", "#e0e0ff", 500, 430, 150, 70],
-    ["impact", "find_impact /\nget_callers_callees", "rect", "#e0e0ff", 500, 525, 150, 70],
-    ["metadata", "get_symbols_meta\n(names=[...])", "rect", "#e0e0ff", 500, 620, 150, 70],
-    ["workflow", "Token-saving\nworkflow", "diamond", "#ffffff", 250, 490, 120, 80],
-    ["calibrate", "CALIBRATE:\nget_index_info", "rect", "#e0e0ff", 250, 600, 150, 70],
-    ["orient", "ORIENT:\nfile_api/symbols_by_file", "rect", "#e0e0ff", 250, 695, 150, 70],
-    ["meta", "META:\nget_symbols_meta", "rect", "#e0e0ff", 250, 790, 150, 70],
-    ["fetch", "FETCH:\nget_symbol (2-3)", "rect", "#e0e0ff", 250, 885, 150, 70],
-    ["trace", "TRACE:\ncallers/callees if needed", "rect", "#e0e0ff", 250, 980, 150, 70],
-    ["atlas_miss", "Atlas returns\nempty?", "diamond", "#ffffff", 250, 1085, 120, 80],
-    ["search_fallback", "search_symbols\n(fuzzy)", "rect", "#e0e0ff", 500, 1045, 150, 70],
-    ["file_api_fallback", "file_api\n(partial index)", "rect", "#e0e0ff", 500, 1140, 150, 70],
-    ["read_fallback", "Read\n(last resort)", "rect", "#f0c0c0", 500, 1235, 150, 70],
-    ["report_check", "Check devpt\nreport freshness", "diamond", "#ffffff", 250, 1200, 120, 80],
-    ["stale_report", "Report stale?", "diamond", "#ffffff", 250, 1305, 120, 80],
-    ["revalidate", "Re-validate\nbefore trusting", "rect", "#ffe0b0", 500, 1305, 150, 70],
-    ["rules", "Follow Operating\n& Core Rules", "diamond", "#ffffff", 250, 1410, 120, 80],
-    ["operating", "Verify before trust\nKernel owns cognition\nOne persistence path", "rect", "#ffffff", 250, 1515, 150, 70],
-    ["tooling", "Tooling Workflow\nRules apply", "rect", "#ffffff", 250, 1610, 150, 70],
-    ["end", "Execute &\nGenerate Code", "ellipse", "#f0c0c0", 250, 1705, 150, 70],
-    ["sync_atlas", "Reindex atlas\nif kernel files changed", "rect", "#d4f0c0", 250, 1800, 150, 70]
+    [
+      "start",
+      "New Task\nfrom AGENTS.md",
+      "ellipse",
+      "#d4f0c0",
+      250,
+      60,
+      150,
+      70
+    ],
+    [
+      "read_task",
+      "Read TASK\nsection",
+      "rect",
+      "#ffffff",
+      250,
+      155,
+      150,
+      70
+    ],
+    [
+      "kernel_rule",
+      "Kernel Probing\nRules Apply?",
+      "diamond",
+      "#ffffff",
+      250,
+      260,
+      120,
+      80
+    ],
+    [
+      "use_pie_api",
+      "Use pie.file_skeleton\nfirst (no full Read)",
+      "rect",
+      "#e0e0ff",
+      500,
+      260,
+      150,
+      70
+    ],
+    [
+      "scenario",
+      "Pick tool by\nscenario",
+      "diamond",
+      "#ffffff",
+      250,
+      375,
+      120,
+      80
+    ],
+    [
+      "known_fn",
+      "get_symbol\n(names=[...])",
+      "rect",
+      "#e0e0ff",
+      500,
+      335,
+      150,
+      70
+    ],
+    [
+      "search",
+      "search_symbols\n(query=...)",
+      "rect",
+      "#e0e0ff",
+      500,
+      430,
+      150,
+      70
+    ],
+    [
+      "impact",
+      "find_impact /\nget_callers_callees",
+      "rect",
+      "#e0e0ff",
+      500,
+      525,
+      150,
+      70
+    ],
+    [
+      "metadata",
+      "get_symbols_meta\n(names=[...])",
+      "rect",
+      "#e0e0ff",
+      500,
+      620,
+      150,
+      70
+    ],
+    [
+      "workflow",
+      "Token-saving\nworkflow",
+      "diamond",
+      "#ffffff",
+      250,
+      490,
+      120,
+      80
+    ],
+    [
+      "calibrate",
+      "CALIBRATE:\nget_index_info",
+      "rect",
+      "#e0e0ff",
+      250,
+      600,
+      150,
+      70
+    ],
+    [
+      "orient",
+      "ORIENT:\npie.file_skeleton/who_imports",
+      "rect",
+      "#e0e0ff",
+      250,
+      695,
+      150,
+      70
+    ],
+    [
+      "meta",
+      "META:\nget_symbols_meta",
+      "rect",
+      "#e0e0ff",
+      250,
+      790,
+      150,
+      70
+    ],
+    [
+      "fetch",
+      "FETCH:\nget_symbol (2-3)",
+      "rect",
+      "#e0e0ff",
+      250,
+      885,
+      150,
+      70
+    ],
+    [
+      "trace",
+      "TRACE:\ncallers/callees if needed",
+      "rect",
+      "#e0e0ff",
+      250,
+      980,
+      150,
+      70
+    ],
+    [
+      "atlas_miss",
+      "Atlas returns\nempty?",
+      "diamond",
+      "#ffffff",
+      250,
+      1085,
+      120,
+      80
+    ],
+    [
+      "search_fallback",
+      "search_symbols\n(fuzzy)",
+      "rect",
+      "#e0e0ff",
+      500,
+      1045,
+      150,
+      70
+    ],
+    [
+      "file_api_fallback",
+      "file_api\n(partial index)",
+      "rect",
+      "#e0e0ff",
+      500,
+      1140,
+      150,
+      70
+    ],
+    [
+      "read_fallback",
+      "Read\n(last resort)",
+      "rect",
+      "#f0c0c0",
+      500,
+      1235,
+      150,
+      70
+    ],
+    [
+      "report_check",
+      "Check devpt\nreport freshness",
+      "diamond",
+      "#ffffff",
+      250,
+      1200,
+      120,
+      80
+    ],
+    [
+      "stale_report",
+      "Report stale?",
+      "diamond",
+      "#ffffff",
+      250,
+      1305,
+      120,
+      80
+    ],
+    [
+      "revalidate",
+      "Re-validate\nbefore trusting",
+      "rect",
+      "#ffe0b0",
+      500,
+      1305,
+      150,
+      70
+    ],
+    [
+      "rules",
+      "Follow Operating\n& Core Rules",
+      "diamond",
+      "#ffffff",
+      250,
+      1410,
+      120,
+      80
+    ],
+    [
+      "operating",
+      "Verify before trust\nKernel owns cognition\nOne persistence path",
+      "rect",
+      "#ffffff",
+      250,
+      1515,
+      150,
+      70
+    ],
+    [
+      "tooling",
+      "Tooling Workflow\nRules apply",
+      "rect",
+      "#ffffff",
+      250,
+      1610,
+      150,
+      70
+    ],
+    [
+      "end",
+      "Execute &\nGenerate Code",
+      "ellipse",
+      "#f0c0c0",
+      250,
+      1705,
+      150,
+      70
+    ],
+    [
+      "sync_atlas",
+      "Reindex atlas\nif kernel files changed",
+      "rect",
+      "#d4f0c0",
+      250,
+      1800,
+      150,
+      70
+    ],
+    [
+      "g_handout",
+      "HANDOUT LIFECYCLE\ndrill-down nested loop",
+      "rect",
+      "#ffe0b0",
+      250,
+      2000,
+      190,
+      70,
+      "handout_implementation.json",
+      "handout_implementation.md#start"
+    ],
+    [
+      "g_research",
+      "DEV LOOP (research_development)",
+      "rect",
+      "#e0e0ff",
+      510,
+      2000,
+      190,
+      70,
+      "research_development.json",
+      "research_development.md#start"
+    ],
+    [
+      "g_kernel",
+      "KERNEL OPS",
+      "rect",
+      "#d4f0c0",
+      770,
+      2000,
+      170,
+      70,
+      "kernel_ops.json",
+      "kernel_ops.md#orient-before-exploring"
+    ],
+    [
+      "g_implement",
+      "IMPLEMENT FIX",
+      "rect",
+      "#ffd866",
+      1010,
+      2000,
+      170,
+      70,
+      "implement_fix.json",
+      ""
+    ],
+    [
+      "g_popu",
+      "POPULATION DEV",
+      "rect",
+      "#fff2cc",
+      510,
+      2220,
+      170,
+      70,
+      "popu_sim_dev.json",
+      "popu_sim_dev.md"
+    ],
+    [
+      "g_docs",
+      "DOCS UPDATE",
+      "rect",
+      "#ffffff",
+      1010,
+      2220,
+      170,
+      70,
+      "docs_update.json",
+      "docs_update.md"
+    ],
+    [
+      "g_minctx",
+      "MINIMAL CONTEXT",
+      "rect",
+      "#ffffff",
+      250,
+      2220,
+      170,
+      70,
+      "minimal_context.json",
+      ""
+    ],
+    [
+      "g_autoimp",
+      "AUTO-IMPROVE",
+      "rect",
+      "#ffe0b0",
+      250,
+      2440,
+      170,
+      70,
+      "auto_improvement.json",
+      "auto_improvement.md#start"
+    ]
   ],
   "edges": [
-    ["start", "read_task", ""],
-    ["read_task", "kernel_rule", ""],
-    ["kernel_rule", "use_pie_api", "Yes"],
-    ["kernel_rule", "scenario", "No"],
-    ["use_pie_api", "scenario", ""],
-    ["scenario", "known_fn", "Known fn/class"],
-    ["scenario", "search", "Unsure of name"],
-    ["scenario", "impact", "Find impact"],
-    ["scenario", "metadata", "Cheap metadata"],
-    ["known_fn", "workflow", ""],
-    ["search", "workflow", ""],
-    ["impact", "workflow", ""],
-    ["metadata", "workflow", ""],
-    ["workflow", "calibrate", "Step 1"],
-    ["calibrate", "orient", "Step 2"],
-    ["orient", "meta", "Step 3"],
-    ["meta", "fetch", "Step 4"],
-    ["fetch", "trace", "Step 5"],
-    ["trace", "atlas_miss", ""],
-    ["atlas_miss", "search_fallback", "Yes"],
-    ["atlas_miss", "report_check", "No"],
-    ["search_fallback", "file_api_fallback", ""],
-    ["file_api_fallback", "read_fallback", "Still empty?"],
-    ["read_fallback", "report_check", ""],
-    ["report_check", "stale_report", ""],
-    ["stale_report", "revalidate", "Yes"],
-    ["stale_report", "rules", "No"],
-    ["revalidate", "rules", ""],
-    ["rules", "operating", "Core & Operating"],
-    ["operating", "tooling", ""],
-    ["tooling", "end", ""],
-    ["end", "sync_atlas", "If kernel\nfiles changed"],
-    ["sync_atlas", "read_task", "Next task", [[350, 1800], [430, 1800], [430, 155]]]
+    [
+      "start",
+      "read_task",
+      ""
+    ],
+    [
+      "read_task",
+      "kernel_rule",
+      ""
+    ],
+    [
+      "kernel_rule",
+      "use_pie_api",
+      "Yes"
+    ],
+    [
+      "kernel_rule",
+      "scenario",
+      "No"
+    ],
+    [
+      "use_pie_api",
+      "scenario",
+      ""
+    ],
+    [
+      "scenario",
+      "known_fn",
+      "Known fn/class"
+    ],
+    [
+      "scenario",
+      "search",
+      "Unsure of name"
+    ],
+    [
+      "scenario",
+      "impact",
+      "Find impact"
+    ],
+    [
+      "scenario",
+      "metadata",
+      "Cheap metadata"
+    ],
+    [
+      "known_fn",
+      "workflow",
+      ""
+    ],
+    [
+      "search",
+      "workflow",
+      ""
+    ],
+    [
+      "impact",
+      "workflow",
+      ""
+    ],
+    [
+      "metadata",
+      "workflow",
+      ""
+    ],
+    [
+      "workflow",
+      "calibrate",
+      "Step 1"
+    ],
+    [
+      "calibrate",
+      "orient",
+      "Step 2"
+    ],
+    [
+      "orient",
+      "meta",
+      "Step 3"
+    ],
+    [
+      "meta",
+      "fetch",
+      "Step 4"
+    ],
+    [
+      "fetch",
+      "trace",
+      "Step 5"
+    ],
+    [
+      "trace",
+      "atlas_miss",
+      ""
+    ],
+    [
+      "atlas_miss",
+      "search_fallback",
+      "Yes"
+    ],
+    [
+      "atlas_miss",
+      "report_check",
+      "No"
+    ],
+    [
+      "search_fallback",
+      "file_api_fallback",
+      ""
+    ],
+    [
+      "file_api_fallback",
+      "read_fallback",
+      "Still empty?"
+    ],
+    [
+      "read_fallback",
+      "report_check",
+      ""
+    ],
+    [
+      "report_check",
+      "stale_report",
+      ""
+    ],
+    [
+      "stale_report",
+      "revalidate",
+      "Yes"
+    ],
+    [
+      "stale_report",
+      "rules",
+      "No"
+    ],
+    [
+      "revalidate",
+      "rules",
+      ""
+    ],
+    [
+      "rules",
+      "operating",
+      "Core & Operating"
+    ],
+    [
+      "operating",
+      "tooling",
+      ""
+    ],
+    [
+      "tooling",
+      "end",
+      ""
+    ],
+    [
+      "end",
+      "sync_atlas",
+      "If kernel\nfiles changed"
+    ],
+    [
+      "sync_atlas",
+      "read_task",
+      "Next task",
+      [
+        [
+          350,
+          1800
+        ],
+        [
+          430,
+          1800
+        ],
+        [
+          430,
+          155
+        ]
+      ]
+    ],
+    [
+      "rules",
+      "g_handout",
+      "master loop",
+      []
+    ],
+    [
+      "g_handout",
+      "g_research",
+      "",
+      []
+    ],
+    [
+      "g_research",
+      "g_kernel",
+      "",
+      []
+    ],
+    [
+      "g_kernel",
+      "g_implement",
+      "",
+      []
+    ],
+    [
+      "g_implement",
+      "operating",
+      "verified + closed",
+      []
+    ],
+    [
+      "g_implement",
+      "g_docs",
+      "docs",
+      []
+    ],
+    [
+      "g_research",
+      "g_popu",
+      "sim leg",
+      []
+    ],
+    [
+      "read_task",
+      "g_minctx",
+      "context budget",
+      []
+    ],
+    [
+      "g_handout",
+      "g_autoimp",
+      "self-improve",
+      []
+    ]
   ]
 }

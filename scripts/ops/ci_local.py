@@ -12,6 +12,7 @@ never dropped.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -30,6 +31,12 @@ FAST_TESTS = [
     "tests/test_h17_integrity.py", "tests/test_bottleneck.py",
     "tests/test_human_core.py", "tests/test_h19_accounts.py",
     "tests/test_h18_sourcing.py", "tests/test_frozen_files.py",
+    "tests/test_integration_contract.py", "tests/test_h55_rules_registry.py",
+    "tests/test_h55_closures.py",
+    "tests/test_h56_outbox_pilot.py", "tests/test_h56_outreach_approvals.py",
+    "tests/test_h56_tiers_datause_claims.py", "tests/test_h56_mutations.py",
+    "tests/test_h57_stamps.py", "tests/test_h58_units.py",
+    "tests/test_h59_orchestrator.py", "tests/test_graph_editor.py",
 ]
 
 
@@ -82,6 +89,108 @@ def _run(name: str, cmd: list[str], env: dict) -> dict:
             "duration_s": round(time.time() - t0, 1), "summary": _summary(text)}
 
 
+CCI_INPUTS = ("scripts/sim/earth", "data/reports/capability_index.json",
+              "data/reports/capability_vintage.json")
+FAST_INPUTS = tuple(FAST_TESTS) + ("codebase/**/*.py", "pytest.ini")
+
+
+def _input_paths(specs, root: Path = ROOT) -> list:
+    out = []
+    for s in specs or ():
+        p = root / s
+        if p.is_dir():
+            out += [x for x in p.rglob("*") if x.is_file() and "__pycache__" not in x.parts]
+        elif any(ch in s for ch in "*?["):
+            out += [x for x in root.glob(s) if x.is_file()]
+        elif p.is_file():
+            out.append(p)
+    return sorted(set(out))
+
+
+def _fingerprint(paths, root: Path = ROOT) -> str:
+    h = hashlib.sha256()
+    for p in paths:
+        h.update(p.relative_to(root).as_posix().encode())
+        h.update(str(p.stat().st_size).encode())
+        with p.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+    return h.hexdigest()[:32]
+
+
+def _prev_steps():
+    try:
+        rec = json.loads(OUT.read_text())
+    except (OSError, ValueError):
+        return {}, None
+    return {s["name"]: s for s in rec.get("steps") or []}, rec.get("generated_at")
+
+
+def _step(name, cmd, env, inputs=None, prev=None, prev_at=None, root: Path = ROOT) -> dict:
+    """Run a step, or reuse a previous pass when its input fingerprint is unchanged (H60 Imp 3)."""
+    fp = _fingerprint(_input_paths(inputs, root), root) if inputs else None
+    if fp and prev and not os.environ.get("PIE_CI_NO_CACHE"):
+        old = prev.get(name) or {}
+        try:
+            age = (datetime.now(timezone.utc)
+                   - datetime.fromisoformat(str(prev_at).replace("Z", "+00:00"))
+                   ).total_seconds() / 86400
+        except ValueError:
+            age = 999.0
+        max_age = float(os.environ.get("PIE_CI_CACHE_MAX_AGE_D", "7"))
+        if old.get("status") == "pass" and old.get("fingerprint") == fp and age <= max_age:
+            return {"name": name, "cmd": " ".join(str(c) for c in cmd[:4]), "rc": 0,
+                    "status": "pass", "duration_s": 0.0,
+                    "summary": f"cached fingerprint {fp} (record {prev_at})",
+                    "fingerprint": fp, "cached": True}
+    r = _run(name, cmd, env)
+    r["fingerprint"] = fp
+    return r
+
+
+def check_fresh(max_age_h: float = 24.0, root: Path = ROOT, out=None) -> dict:
+    """Imp 2: may the last CI record be reused as a handout baseline?
+
+    Reusable means: record age <= max_age_h AND current fingerprints of every
+    cacheable step match the recorded ones (inputs unchanged since that run).
+    Recorded failures do not by themselves block reuse — a red baseline is
+    still a baseline measurement; the caller records it honestly.
+    """
+    out = Path(out or OUT)
+    try:
+        rec = json.loads(out.read_text())
+    except (OSError, ValueError):
+        return {"reusable_as_baseline": False, "reasons": ["no CI record at " + str(out)]}
+    try:
+        age_h = (datetime.now(timezone.utc) - datetime.fromisoformat(
+            str(rec.get("generated_at", "")).replace("Z", "+00:00"))).total_seconds() / 3600
+    except ValueError:
+        age_h = 9999.0
+    prev = {s["name"]: s for s in rec.get("steps") or []}
+    details, reasons = {}, []
+    for name, inputs in (("CCI report + licence validation (H49 J2/J8)", CCI_INPUTS),
+                         ("CCI v1.1 method + byte check (H53)", CCI_INPUTS),
+                         ("fast tier (core sim guard suite)", FAST_INPUTS)):
+        fp = _fingerprint(_input_paths(inputs, root), root)
+        exp = prev.get(name) or {}
+        match = exp.get("fingerprint") == fp
+        details[name] = {"fingerprint_match": match,
+                         "recorded_status": exp.get("status"),
+                         "recorded_fingerprint": exp.get("fingerprint"),
+                         "current_fingerprint": fp}
+        if not exp.get("fingerprint"):
+            reasons.append(f"{name}: record predates fingerprints (rerun CI once)")
+        elif not match:
+            reasons.append(f"{name}: inputs changed since record")
+    if age_h > max_age_h:
+        reasons.append(f"record age {age_h:.1f}h > {max_age_h}h")
+    return {"reusable_as_baseline": not reasons, "reasons": reasons,
+            "age_hours": round(age_h, 2), "max_age_hours": max_age_h,
+            "generated_at": rec.get("generated_at"),
+            "recorded_overall": rec.get("overall"),
+            "recorded_failed": rec.get("failed") or [], "steps": details}
+
+
 def _kernel_step(env: dict) -> dict:
     """Seed a fresh checkout from the tracked topic exports, then smoke.
 
@@ -104,9 +213,12 @@ def _kernel_step(env: dict) -> dict:
     return smoke
 
 
-def run_all() -> dict:
+def run_all(tier: str = "fast") -> dict:
+    """tier: smoke (guards only, seconds) | fast (smoke+CCI+fast tier, default,
+    historical behaviour) | full (fast + full not-slow suite). Imp 1 (H60)."""
     env = dict(os.environ, PIE_DATA_ROOT=str(ROOT / "data"),
                PYTHONPATH=str(ROOT / "codebase"))
+    prev, prev_at = _prev_steps()
     steps = []
     steps.append(_run("secret scan (OPS-03)",
                       [PY, "scripts/ops/secret_scan.py"], env))
@@ -121,24 +233,36 @@ def run_all() -> dict:
                       [PY, "scripts/ops/check_freeze.py"], env))
     steps.append(_run("db copy guard (H40 A7)",
                       [PY, "scripts/ops/check_db_copy.py", "--check"], env))
+    steps.append(_run("store coverage guard (H60)",
+                      [PY, "scripts/ops/store_coverage.py", "--check"], env))
     steps.append(_run("durability self-test (H40 A2/A3/A4)",
                       [PY, "-m", "pytest", "-q", "tests/test_h40_durability.py"], env))
     steps.append(_run("doc parity gate (F-05)",
                       [PY, "scripts/dev/doc_parity_gate.py", "--check"], env))
     steps.append(_run("capability graph parity (F-04)",
                       [PY, "scripts/kernel/capability_graph.py", "--check"], env))
-    steps.append(_run("CCI report + licence validation (H49 J2/J8)",
-                      [PY, "scripts/sim/earth/h44_capability_index.py", "--check"], env))
-    steps.append(_run("CCI v1.1 method + byte check (H53)",
-                      [PY, "scripts/sim/earth/h53_capability_v11.py", "--check"], env))
-    steps.append(_run("fast tier (core sim guard suite)",
-                      [PY, "-m", "pytest", "-q", *FAST_TESTS], env))
+    if tier in ("fast", "full"):
+        steps.append(_step("CCI report + licence validation (H49 J2/J8)",
+                           [PY, "scripts/sim/earth/h44_capability_index.py", "--check"], env,
+                           CCI_INPUTS, prev, prev_at))
+        steps.append(_step("CCI v1.1 method + byte check (H53)",
+                           [PY, "scripts/sim/earth/h53_capability_v11.py", "--check"], env,
+                           CCI_INPUTS, prev, prev_at))
+    steps.append(_run("rules registry + import contracts (H55)",
+                      [PY, "scripts/dev/rules_registry.py", "--check"], env))
+    if tier in ("fast", "full"):
+        steps.append(_step("fast tier (core sim guard suite)",
+                           [PY, "-m", "pytest", "-q", *FAST_TESTS], env,
+                           FAST_INPUTS, prev, prev_at))
+    if tier == "full":
+        steps.append(_run("full not-slow suite",
+                          [PY, "-m", "pytest", "-q", "-m", "not slow"], env))
     steps.append(_kernel_step(env))
     skipped = [{"name": "fireflow (jest + bun)",
                 "reason": "external repo not on this host; the CI job runs the same two "
                           "commands when vars.FIREFLOW_CI=true"}]
     failed = [s["name"] for s in steps if s["status"] != "pass"]
-    return {"schema": "ci_local/1",
+    return {"schema": "ci_local/1", "tier": tier,
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "commit": _commit(), "host": os.uname().nodename,
             "overall": "fail" if failed else "pass",
@@ -149,8 +273,24 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--no-cache", action="store_true",
+                    help="ignore cached step fingerprints (Imp 3)")
+    ap.add_argument("--check-fresh", action="store_true",
+                    help="report whether the last CI record may be reused as baseline (Imp 2)")
+    ap.add_argument("--max-age-hours", type=float,
+                    default=float(os.environ.get("PIE_CI_BASELINE_MAX_AGE_H", "24")))
+    ap.add_argument("--tier", choices=("smoke", "fast", "full"), default="fast",
+                    help="smoke=guards only | fast=historical default | full=+not-slow suite (Imp 1)")
     a = ap.parse_args(argv)
-    record = run_all()
+    if a.no_cache:
+        os.environ["PIE_CI_NO_CACHE"] = "1"
+    if a.check_fresh:
+        fresh = check_fresh(a.max_age_hours, out=Path(a.out))
+        print(json.dumps(fresh, indent=1) if a.json else
+              f"reusable={fresh['reusable_as_baseline']} age_h={fresh.get('age_hours')} "
+              f"recorded_overall={fresh.get('recorded_overall')} reasons={fresh.get('reasons') or 'none'}")
+        return 0 if fresh["reusable_as_baseline"] else 1
+    record = run_all(a.tier)
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(record, indent=1) + "\n")

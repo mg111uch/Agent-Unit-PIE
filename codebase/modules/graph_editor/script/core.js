@@ -11,6 +11,8 @@ export const state = {
     seq: 1,
     seqEdge: 0,
     editing: null,
+    readOnly: false,      // contract-format graph loaded: editing disabled
+    baseMtimeNs: null,    // file mtime at load (optimistic concurrency on save)
 };
 
 export const view = { x: 0, y: 0, k: 1 };

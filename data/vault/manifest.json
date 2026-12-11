@@ -724,8 +724,20 @@
    "source_id": "owid_co2_per_capita",
    "units": "tonnes CO2 per person",
    "url": "https://ourworldindata.org/grapher/co-emissions-per-capita.csv"
+  },
+  {
+   "geography_level": "country",
+   "kind": "dataset",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "notes": "WDI IP.TMK.TOTL: Trademark applications, total",
+   "raw_path": "raw/wdi_ip_tmk_totl/2026-12-11/wdi_ip_tmk_totl.zip",
+   "retrieval_date": "2026-12-11",
+   "sha256": "9362799a550bb14ed18707a84d98f34b90a1fae85c9b3d1c7926dd26a7f7fbef",
+   "source_id": "wdi_ip_tmk_totl",
+   "units": "as published",
+   "url": "https://api.worldbank.org/v2/en/indicator/IP.TMK.TOTL?downloadformat=csv"
   }
  ],
- "updated_at": "2026-12-08T07:50:02.079745+00:00",
+ "updated_at": "2026-12-11T05:46:06.927262+00:00",
  "version": "v0.1.0"
 }

@@ -84,3 +84,20 @@ guardrail dashboard; do not present it as a civilization-wide measure.
 
 D9: choose A, B or C (or amend). Until then, no new indicators are added without
 a class, ceiling/floor and density under the H53 hold rule.
+
+## H64 evidence update (2026-12-11, Scale Index v1.2)
+
+Scale coverage is now **5/9 pillars for both IND and WLD** (was 3/9):
+economic, energy, human, infrastructure (electricity production +
+derived internet users total) and technological (patents + trademarks).
+IND Scale Index 3.007 (pace median 5.68%/yr, range 4.99–6.57);
+WLD 1.306 (pace median 1.34%/yr). Environment guardrail is **breached**
+under the pre-registered D12 two-part rule for both (absolute emissions
+far exceed the 0% ceiling while intensity improves; verdict flips only
+under intensity-primary — disclosed with sensitivity). Removing
+infrastructure drops IND by 20.7% (internet adoption from a near-zero
+base dominates). Remaining gaps by VoI: space (no held series),
+scientific second scale (articles fetch blocked at source),
+resilience second series, industrial second scale. This update changes
+the evidence base for D9 options A/B/C (broader coverage strengthens
+option C's dashboard premise; it does not decide D9).

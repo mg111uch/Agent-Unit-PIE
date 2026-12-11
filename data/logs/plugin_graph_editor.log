@@ -76,3 +76,148 @@ INFO:     Shutting down
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
 INFO:     Finished server process [21375]
+GraphEditor server starting at http://localhost:8004
+INFO:     Started server process [23182]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52464 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52464 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38314 - "GET /static/script/main.js?v=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38314 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52464 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38328 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38336 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38320 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38346 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38320 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38346 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38328 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38346 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38328 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38346 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37612 - "GET /api/graph?path=agent_sub_graph.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39664 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [23182]
+GraphEditor server starting at http://localhost:8004
+INFO:     Started server process [23705]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56172 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56172 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56186 - "GET /static/script/main.js?v=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56186 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56172 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56190 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56192 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56200 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56212 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56200 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56190 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56192 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56192 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56190 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56200 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55784 - "GET /api/graph?path=agent_sub_graph.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55784 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35272 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35272 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35282 - "GET /static/script/main.js?v=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35282 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35272 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35290 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35306 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35320 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35326 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35290 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35326 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35320 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35320 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35320 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35326 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [23705]
+GraphEditor server starting at http://localhost:8004
+INFO:     Started server process [23972]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57290 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "GET /static/script/main.js?v=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57290 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57290 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57310 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57344 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57324 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57324 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57330 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57324 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45600 - "GET /api/graph?path=agent_sub_graph.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45600 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [23972]
+GraphEditor server starting at http://localhost:8004
+INFO:     Started server process [24304]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53944 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53956 - "GET /static/script/main.js?v=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53944 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53956 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53944 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53972 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53996 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53986 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53980 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53980 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53986 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53996 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53996 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53986 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53980 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45282 - "GET /api/graph?path=Agent_graph.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55726 - "GET /api/graph?path=handout_implementation.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47552 - "GET /api/graph?path=Agent_graph.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [24304]
+GraphEditor server starting at http://localhost:8004
+INFO:     Started server process [24530]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     127.0.0.1:40286 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40286 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40290 - "GET /static/script/main.js?v=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40290 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40298 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40286 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40312 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40328 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40338 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40338 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40286 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40298 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40298 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40286 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40338 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56788 - "GET /api/graph?path=Agent_graph.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [24530]

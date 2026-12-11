@@ -11,7 +11,9 @@ Integration with Claude Code:
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import importlib
+import json
 import os
 import sys
 import time
@@ -47,6 +49,42 @@ from agent_core.prompts import FRAGMENT_ORDER, PROMPT_FRAGMENTS_DIR, _filter_mod
 #   CAT_SEARCH; 'search' = CAT_SEARCH only (find_tool/get_tool_schema)
 # - other packs exposed only when enabled in config (tool_packs)
 _FILE_NEVER_EXPOSED = CAT_FILE
+
+# Result bounding + short-TTL cache (token efficiency): oversized results are
+# truncated with a digest handle (full text in generic_memory, fetched via
+# pie.tool_result_fetch slices); identical read-only calls within TTL reuse.
+_RESULT_MAX_CHARS = int(os.environ.get("PIE_TOOL_RESULT_MAX_CHARS", "8000"))
+_RESULT_CACHE_TTL_S = float(os.environ.get("PIE_TOOL_CACHE_TTL_S", "60"))
+_CACHEABLE_TOOLS = {"session_delta", "env_probe", "structured_read", "md_outline",
+                    "recon_pack", "file_skeleton", "who_imports", "tool_anatomy",
+                    "context_budget", "compact_history", "module_profile",
+                    "get_symbol", "get_symbols_meta", "search_symbols",
+                    "get_callers_callees", "file_api", "atlas_status"}
+_TOOL_RESULT_CACHE: dict = {}
+
+
+def _result_cache_key(reg_name: str, arguments: dict):
+    if reg_name not in _CACHEABLE_TOOLS:
+        return None
+    blob = f"{reg_name}:" + json.dumps(arguments or {}, sort_keys=True, default=str)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
+def _bound_result_text(text: str, reg_name: str) -> str:
+    if len(text) <= _RESULT_MAX_CHARS:
+        return text
+    digest = hashlib.sha256(text.encode()).hexdigest()[:16]
+    try:
+        from kernel.persistence.db import kernel_db
+        kernel_db.save_generic_memory(
+            memory_id=f"tool_result:{digest}", memory_type="tool_result",
+            data={"tool": reg_name, "full_chars": len(text),
+                  "sha256": hashlib.sha256(text.encode()).hexdigest(), "text": text})
+    except Exception:
+        pass
+    return (text[:_RESULT_MAX_CHARS]
+            + f"\n[... truncated: {len(text)} chars total; fetch slices via "
+              f"pie.tool_result_fetch(digest_id='tool_result:{digest}', offset=N)]")
 
 
 def _always_on_categories() -> set[str]:
@@ -112,9 +150,20 @@ def _do_reload():
     prefix = "agent_core.tools"
     for mod_name in list(sys.modules.keys()):
         if mod_name.startswith(prefix):
-            importlib.reload(sys.modules[mod_name])
+            try:
+                importlib.reload(sys.modules[mod_name])
+            except Exception:
+                continue  # one broken module must not kill the server
     from agent_core.tools import _register_all
     _register_all()
+
+
+def _as_text(value: Any) -> str:
+    """Tool payloads to text: strings pass through, anything else as JSON."""
+    if isinstance(value, str):
+        return value
+    import json
+    return json.dumps(value, default=str)
 
 
 def _reload_if_changed():
@@ -192,48 +241,43 @@ async def call_mcp_tool(name: str, arguments: dict[str, Any] | None) -> CallTool
             isError=True,
         )
 
-    import time
     t0 = time.time()
     is_error = False
     result_text = ""
+    _input_chars = len(str(arguments or ""))
+    _cache_key = _result_cache_key(reg_name, arguments or {})
     try:
-        fn = tools[reg_name]
-        arg = _normalize_tool_arg(reg_name, arguments or {})
-        result = fn(arg)
-
-        from agent_core.tools.types import ToolResult as TR
-        if isinstance(result, TR):
-            if result.ok:
-                text = result.data
-                result_text = text
-                return CallToolResult(
-                    content=[TextContent(type="text", text=text)]
-                )
-            else:
-                is_error = True
-                result_text = result.to_string()
-                return CallToolResult(
-                    content=[TextContent(type="text", text=result_text)],
-                    isError=True,
-                )
+        _hit = _TOOL_RESULT_CACHE.get(_cache_key) if _cache_key else None
+        if _hit is not None and time.time() - _hit[0] < _RESULT_CACHE_TTL_S:
+            result_text, is_error = _hit[1], _hit[2]
         else:
-            text = str(result)
-            result_text = text
-            return CallToolResult(
-                content=[TextContent(type="text", text=text)]
-            )
+            fn = tools[reg_name]
+            arg = _normalize_tool_arg(reg_name, arguments or {})
+            # Tools are synchronous and may run long (sims, kernel queries):
+            # keep the event loop responsive (pings, other calls) via a thread.
+            result = await asyncio.to_thread(fn, arg)
+
+            from agent_core.tools.types import ToolResult as TR
+            if isinstance(result, TR):
+                if result.ok:
+                    result_text = _as_text(result.data)
+                else:
+                    is_error = True
+                    result_text = result.to_string()
+            else:
+                result_text = _as_text(result)
+            result_text = _bound_result_text(result_text, reg_name)
+            if _cache_key and not is_error:
+                _TOOL_RESULT_CACHE[_cache_key] = (time.time(), result_text, is_error)
     except Exception as e:
         is_error = True
         result_text = f"Error: {e}"
-        return CallToolResult(
-            content=[TextContent(type="text", text=result_text)],
-            isError=True,
-        )
     finally:
         duration_ms = (time.time() - t0) * 1000
         try:
             from kernel.persistence.db import kernel_db
-            kernel_db.record_tool_call(reg_name, duration_ms, is_error, len(result_text))
+            kernel_db.record_tool_call(reg_name, duration_ms, is_error,
+                                       len(result_text), input_chars=_input_chars)
             if is_error:
                 kernel_db.save_generic_memory(
                     memory_id=f"tool_failure_{reg_name}_{int(t0)}",
@@ -242,6 +286,10 @@ async def call_mcp_tool(name: str, arguments: dict[str, Any] | None) -> CallTool
                 )
         except Exception:
             pass
+    return CallToolResult(
+        content=[TextContent(type="text", text=result_text)],
+        isError=is_error,
+    )
 
 
 async def main():
@@ -251,7 +299,7 @@ async def main():
             write,
             InitializationOptions(
                 server_name="pie-kernel-sim",
-                server_version="0.1.0",
+                server_version="0.2.0",
                 capabilities=ServerCapabilities(
                     tools=ToolsCapability(listTools=True),
                     resources=ResourcesCapability(listChanged=True, subscribe=False),

@@ -214,7 +214,7 @@ def _prune(outdir: Path, keep_stamp: str = "") -> list[str]:
     for f in outdir.iterdir():
         stamp = f.name.split("-")[0]
         if f.is_file() and stamp not in keep and not f.name.startswith(f"{stamp}-manifest"):
-            if f.suffix in (".json", ".sha256", ".age", ".gpg", ".db"):
+            if f.suffix in (".json", ".sha256", ".age", ".gpg", ".db", ".gz"):
                 f.unlink(missing_ok=True)
                 removed.append(f.name)
     return removed
@@ -244,11 +244,22 @@ def backup(outdir: Path, encrypt: bool = False, remote: str | None = None) -> di
     fireflow = _fireflow_archive(outdir, stamp, encrypt)
     if fireflow.get("status") == "ok" and Path(fireflow["file"]).exists():
         written.append(Path(fireflow["file"]))
+    workspace = {"status": "error", "reason": "workspace snapshot not attempted"}
+    try:  # H60: no-git delta vs previous workspace manifest, in the backup set
+        import store_coverage as _sc
+        prev = sorted(outdir.glob("*-workspace-manifest.json"))
+        baseline = json.loads(prev[-1].read_text()) if prev else None
+        workspace = _sc.create_snapshot(pie_root(), outdir, baseline=baseline)
+        if workspace.get("status") == "ok":
+            written.append(Path(workspace["archive"]))
+    except Exception as e:
+        workspace = {"status": "error", "reason": f"{type(e).__name__}: {e}"}
     manifest = {"ok": bool(entries) and not failed
-                      and fireflow.get("status") != "error",
+                      and fireflow.get("status") != "error"
+                      and workspace.get("status") != "error",
                 "stamp": stamp, "data_root": str(data_root()),
                 "skipped": skipped, "failed": failed, "files": entries,
-                "fireflow": fireflow,
+                "fireflow": fireflow, "workspace_snapshot": workspace,
                 "off_machine": _off_machine(written, remote)}
     manifest["pruned"] = _prune(outdir, stamp)
     (outdir / f"{stamp}-manifest.json").write_text(json.dumps(manifest, indent=1))

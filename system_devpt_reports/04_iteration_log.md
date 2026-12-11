@@ -2185,122 +2185,367 @@ Commit hook rejected two stale file+symbol citations in `system_devpt_reports/ag
 - H51 audit severity premise is stale (severity split exists); correct before approval.
 - OPS-06 remains the sole local CI red step; H47/H48/H49 partials unchanged.
 
-## Iteration 74 — 2026-12-09 (H51)
+## Iteration 78 — 2026-12-10 (H55 policy-as-code closure verification)
 
-**Goal:** CI-green and operational hygiene: remove personal paths, align remote CI with the local runner, split backup/drill units (disabled), prune logs, add Brief probes, triage every dependency advisory, and prove FireFlow readiness + loopback smoke.
-**Outcome:** PASS — L1–L10 MET. Nothing installed, no timer enabled, no major upgrade, no live mode.
+**Goal:** Batch 4 first handout: rules registry, import-boundary contracts, closure verification
+**Outcome:** PASS (P7: 4 of 11 closure probes honestly PARTIAL) — CI 13/13, rules 39 (19 ENFORCED/5 PARTIAL/15 MANUAL/0 BROKEN), closures 11/43 checked + 32 UNVERIFIED flagged
 
 ### Changes
 | Item | Detail |
 |---|---|
-| codebase/.../paper/cli.py, codebase/development/test_module_registry.py | OPS-06 personal paths removed |
-| deploy/pie-backup.service + .timer, pie-drill.service + .timer | daily backup / monthly drill, disabled by default, FIREFLOW_DIR wired |
-| codebase/kernel/durability.py | configured-but-missing FireFlow is reported as an issue |
-| scripts/dev/state_brief.py | revenue-preflight probe + stale-doc scanner, `unknown` with reason |
-| scripts/ops/scratch_smoke.py + pie_scratch.py --smoke | 10 loopback checks, honest FAIL, non-zero exit |
-| tests/test_h51_ops_hygiene.py, _brief_probes.py, _scratch_smoke.py, _ci_parity.py | 17 tests |
-| .github/workflows/ci.yml + scripts/ops/ci_local.py | CCI step, no kernel retry, FF install+jest+bun, held-data guards, grep-parity path check |
-| system_devpt_reports/sim_twn/ci_parity.md, dependency_triage.md | parity contract + 100/100 adversarial triage |
-| reddit-clone/backend: database/index.js, middleware/readiness.js, routes/health.js, app.js, tests | schemaReady gate; jest 27/87 |
-| 5 pre-existing tests | env-leak isolation fixes (f03, inbox, loop proof, H48 fixture, stale mock) |
+| system_devpt_reports/sim_twn/rules_registry.json | curated 39 rules + closures mapping + guard baselines + Import Linter 2.17 BSD pin |
+| scripts/dev/rules_registry.py | validate/derive-status, closure report, 3 guards, AST cycles, doc generator, --check CLI |
+| scripts/dev/closure_checks.py | 11 top-closure probes (VERIFIED/PARTIAL honest) |
+| .importlinter | 4 forbidden contracts (CONTRACT §2); pie_protocol exception justified |
+| tests/test_integration_contract.py | restored static guard missing on disk; id-map behaviour |
+| tests/test_h55_rules_registry.py + tests/test_h55_closures.py | 21 new tests incl. scratch contract violation |
+| scripts/ops/ci_local.py | H55 step + 3 test files in fast tier (13 CI steps) |
+| scripts/dev/state_brief.py | rules section: status counts, closures 11/43, 32 unverified, guards |
+| system_devpt_reports/sim_twn/rules_registry.md | generated registry/closure/guard/cycle report |
+| H55_amendment_proposals.md | diff proposals only: PROJECT_RULES FF exception, D6 resolved, closure rule (none applied) |
 
 ### Tests
 | Item | Detail |
 |---|---|
-| PIE full not-slow | 378 passed, 3 skipped (0 failed) |
-| H51 | 17 new; H40/H50 13 pass |
-| FireFlow | jest 27 suites / 87 tests; bun 42 |
+| ci_local | 13/13 pass (secret, containment, path, freeze, db-copy, durability, doc parity, capability graph, CCI x2, rules+contracts, fast tier, kernel smoke) |
+| new H55 tests | 21 passed (3 integration restored + 11 registry + 7 closures) |
+| lint-imports | 4 kept, 0 broken (518 files, 2853 deps, 2.2s) |
+
+### Register changes
+- HI-06 closure rule -> enforced by rules_registry --check (flag UNVERIFIED CLOSURE)
+- INT-01/02/04, FIN-01/02, DBT-02/03 -> VERIFIED by H55 probes
+- INT-06/FIN-04/OPS-01/REV-06 -> PARTIAL probes (H57/D1/D2/kernel-busy_timeout)
 
 ### Open at iteration end
-- Human: rotations, backup encryption key, enable timers, approve 30 dependency fixes, add CI token/vars and run the workflow remotely.
-- Engine: CCI seed fixture, loop-proof process isolation, frontend/browser coverage (by design absent).
+- 32 unverified closures flagged (next: severity order)
+- D6 + PROJECT_RULES amendment + closure-rule adoption: human decisions
+- 4 AST import cycles report-only
+- 9 economy tables untagged (Unit baseline ratchet)
+- H56 next in Batch 4 order
 
-## Iteration 75 — 2026-12-09 (H52)
+## Iteration 79 — 2026-12-10 (H56 stateful invariant harness)
 
-**Goal:** Human-led pilot ledger: warm-lead intake, manual event recorder, funnel/time-to-first-revenue from manual events, evidence-only drafts, opt-out suppression, n=1 learning capture, approvals-page + CLI surfaces.
-**Outcome:** PASS — M1–M10 MET. Record-only: nothing installed, sent, contacted, paid, or enabled.
+**Goal:** Batch 4 second handout: Hypothesis stateful machines + property tests for PIE invariants, mutation checks
+**Outcome:** PASS (Q7 FF leg NOT ATTEMPTED by human choice) — 6 machines + claim property green fast+deep, 3/3 scratch mutations caught, CI 13/13
 
 ### Changes
 | Item | Detail |
 |---|---|
-| codebase/modules/economy/pilot_ledger.py | Warm leads (provenance enum, erase), idempotent event recorder, order/role/key-reuse/opt-out guards, actor+time audit |
-| codebase/modules/economy/pilot_funnel.py | System+manual union with per-stage origins and `time_to_first_revenue` |
-| codebase/modules/economy/pilot_draft.py, pilot_learning.py | Evidence-only draft + opt-out line; n=1 HYPOTHESIS kernel finding |
-| codebase/modules/economy/pilot_cli.py, pilot_manual_rehearsal.py | Operator CLI; recorder-driven rehearsal (replay +0, 4 negatives) |
-| codebase/modules/economy/daily_digest.py, scripts/dev/state_brief.py | System/Manual digest split, small-N learnings, recording nudge, `funnel_origin` |
-| codebase/agent_core/server/economy_routes.py, codebase/frontend/approvals.* | Pilot API (role-gated, 403/400) + record-only page section |
-| tests/test_h52_pilot_ledger.py | 14 tests |
+| tests/h56_support.py | fast/deep profiles (derandomized fast; deep stores examples in data/hypothesis_examples), scratch-mutant loader, fake dispatch |
+| tests/test_h56_outbox_pilot.py | OutboxMachine (drain/replay/FF-down/poison) + PilotMachine (stage order, idempotency, opt-out, agent-money) |
+| tests/test_h56_outreach_approvals.py | OutreachMachine 7d cap + approval-gate property; ApprovalsMachine SoD/distinct-approver invariants + classify/batchable properties |
+| tests/test_h56_tiers_datause_claims.py | TierMachine weakest-tier/anchor bans; DataUseMachine disjointness; frozen claim-ladder property (read-only) |
+| tests/test_h56_mutations.py | 3 scratch mutants: ack omission (H54 class), opt-out removed, cap always-ok — all caught |
+| system_devpt_reports/sim_twn/rules_registry.json | invariants section linking 7 machines to H55 rule IDs |
+| scripts/dev/state_brief.py | rules section: invariants count + deep_last from h56_deep_result.json |
+| scripts/ops/ci_local.py | 4 H56 test files in fast tier |
+| requirements-dev.txt | hypothesis==6.170.40 (MPL-2.0, dev-only) |
+| data/reports/h56_deep_result.json | deep run record: pass, 35.3s, 2026-12-10 |
+| tests/test_h46_state_brief.py | expected section set adds H55 rules section (full-suite catch) |
 
 ### Tests
 | Item | Detail |
 |---|---|
-| PIE full not-slow | 392 passed, 3 skipped (0 failed) |
-| H52 | 14 new; affected H43/H46/H51 suites green |
+| H56 fast profile | 14 items pass; fast tier 65.2s -> 90.5s (+25s within +60s budget) |
+| H56 deep profile | 11 tests pass in 35.3s (mutations excluded) |
+| ci_local | 13/13 pass |
+| full not-slow suite | 447 passed / 3 skipped (411 baseline + 22 H55 + 14 H56); 1 initial failure in test_h46 section-set fixed and re-verified |
+| mutations | 3/3 caught with minimal counterexamples (H56_mutation_records.md) |
+
+### Register changes
+- M-03/M-04 -> statefulmachines enforce opt-out/cap sequences (pilot+outreach)
+- PR-16/PR-17 -> DataUseMachine vs ledger.overlaps spec
+- PR-09/KRN-06 claim ladder property-verified read-only
 
 ### Open at iteration end
-- Human: run the first warm-lead pilot; D2 counsel shapes use.
-- Engine: manual-path smoke in H54; learnings compaction if pilots accumulate.
+- Q7 FF money-plane property leg NOT ATTEMPTED (human PIE-only choice); revisit only with JS lib approval
+- Deep runs become H59 orchestrator job type
+- 32 unverified closures from H55 remain flagged
 
-## Iteration 76 — 2026-12-10 (H54)
+## Iteration 80 — 2026-12-10 (H57 provenance-stamp completion + Batch4 combined report (interim))
 
-**Goal:** Audit rehearsal fidelity; upgrade to a real cross-process loopback if the in-process map stubs ledger/outbox/poller links.
-**Outcome:** PASS — O1–O10 MET. Audit showed **0/32 steps cross-process**; upgrade built and passing **26/26** in ~2.2 s. No deploy, install, send or live mode.
+**Goal:** Complete CONTRACT §5 stamps at economy boundary; combined Batch 4 report for H55-H57
+**Outcome:** PASS — stamp() 5 fields, fiscal_runs additive migration snapshot-verified, loud unknown fee, INT-06 VERIFIED, CI 13/13, full suite 458 passed
 
 ### Changes
 | Item | Detail |
 |---|---|
-| codebase/modules/economy/rehearsal_map.py | 16 steps × 2 variants → process/store/boundary/stub + what each stub does not prove |
-| scripts/ops/rehearsal_boundary.py | Real PIE + FF loopback: scoped auth, outbox→poller→inbox→kernel, replay, negatives, teardown |
-| scripts/kernel/pie_poller.py, codebase/modules/economy/inbox.py | Ack ignored events too (fixes permanent pending rows / outbox starvation) |
-| codebase/modules/economy/readiness.py | Split `rehearsal_inprocess` / `rehearsal_cross_process` (UNKNOWN when not run) |
-| scripts/dev/state_brief.py | New `rehearsal` section: fidelity, stubs, cross-process status |
-| system_devpt_reports/sim_twn/boundary_map.json, cross_process_result.json | Published machine-readable evidence |
-| FF backend: database/index.js, server.js, pie/events.js | `FLOW_TEST_DB` file test DB; test-only agent bootstrap and test-emit/kill-switch/money-check (404 outside test) |
-| tests/test_h54_rehearsal_boundary.py | 9 tests (one `slow` runs the services) |
+| codebase/modules/economy/provenance.py | stamp() adds model_version (SMDE latest promoted) + data_manifest_version; loud once-per-key UserWarning on unknowns; stamp_sources() |
+| codebase/modules/economy/fiscal.py | additive stamp+unit_id columns, historical marking, Unit-required writes, CODE_VERSION fiscal-v2 |
+| codebase/modules/economy/fiscal_bridge.py + execution.py | callers: scenario allow_no_unit exemption; execution passes unit_id |
+| codebase/modules/economy/pie_protocol.py + event_adapter.py | provenance stamps on proposals and kernel event/signal metadata |
+| codebase/modules/economy/daily_digest.py + pilot_funnel.py | top-level provenance stamp |
+| codebase/modules/economy/stamp_probe.py | new read-only completeness + Unit-offender probe (Brief rules.stamps) |
+| scripts/dev/closure_checks.py | INT-06 probe VERIFIED post-H57 |
+| scripts/dev/state_brief.py | rules.stamps probe line |
+| system_devpt_reports/sim_twn/integration/CONTRACT.md | §5 gaps closed with check ids; §6 mapping-addition procedure |
+| system_devpt_reports/sim_twn/pie_batch4_handouts/BATCH4_combined_completion_report.md | interim combined report H55-H57 (H58/H59 pending) |
+| data/backups/economy_pre_h57_20261210T143142Z.db | pre-migration snapshot, integrity ok, counts unchanged |
 
 ### Tests
 | Item | Detail |
 |---|---|
-| H54 | 9 pass; slow cross-process 26/26 checks, 2.2 s |
-| Affected | H43/H46/H48/H51/H52 suites green |
+| test_h57_stamps.py | 11 pass (stamps, loud unknown, migration, unit rejection, probe math, drift expiry, ID procedure) |
+| ci_local | 13/13 pass |
+| full not-slow | 458 passed / 3 skipped rc=0 (447 + 11 H57) |
+
+### Register changes
+- INT-06 -> VERIFIED by H57 probe (was PARTIAL in H55)
+- PR-12/C5-1 stamp rule -> probe-enforced via stamp_probe in Brief
 
 ### Open at iteration end
-- Platform provider webhooks / public network delivery remain unproven (by design).
-- FF test-only endpoints must never be exposed in production.
-- D10 (platform vs manual) still open.
+- Human: write fee/template versions into data/economy/provenance.json (from FF fee_config) to clear loud unknowns
+- 32 unverified closures remain flagged
+- H58 units layer next, H59 orchestrator last
+- prospects 20/20 + approvals 40/40 rows without Unit (baseline debt)
 
-## Iteration 77 — 2026-12-10 (H53)
+## Iteration 81 — 2026-12-10 (H58 units layer + Batch4 combined report update)
 
-**Goal:** Correct the Capability Index methodology: separate a target-bearing Scale Index from bounded access/quality and guardrails; add honest pace/guardrail uncertainty.
-**Outcome:** PASS — N1–N10 MET. Scale Index covers **3/9 pillars** (IND 2.410 / WLD 1.489); v1 all-pillar reference (7/9, 2.439 / 1.546) retained but not target-bearing. Data/report only; no source, fetch, install, deploy or training.
+**Goal:** Boundary-only Pint units/dimensional layer: quantity+conversion registries, fail-closed checks, VoI gap ledger, perf guard
+**Outcome:** PASS (S1-S10) — coverage gate anchors 4/4 declared, params 16/132; perf median 382-409 vs 373.2 baseline; CI 13/13
 
 ### Changes
 | Item | Detail |
 |---|---|
-| `capability_spec.py` | Four classes + per-indicator floor/ceiling/direction/ambiguous; noise, pace, next-batch constants |
-| `capability_registry.py` | Class/density/observation fields; `class_rows` covers every indicator incl. helpers |
-| `capability_contrib.py` | Exact pillar/indicator log-contributions |
-| `capability_guardrails.py` | Three emissions variants; inequality observation count + OLS noise flag; explicit effective-breach rule |
-| `capability_pace.py` | Rolling ≥15 y windows, median/range/bootstrap band, years-to-target |
-| `capability_versions.py` | v0/v1/v1.1 registry; v0 WLD retracted; change log |
-| `capability_index.py` | Scale Index only; access floors/quality diagnostics; versions; gaps ranked |
-| `capability_report.py` | Class table, Scale Index, floors, contributions, guardrail variants, pace, versions, D9 pointer |
-| `scripts/sim/earth/h53_capability_v11.py` | Write/check CLI; `h44` compatibility updated; `ci_local` step |
-| `scripts/dev/state_brief.py` | `index` now exposes Scale Index, v1 reference, pace, versions, class count |
-| `tests/test_h53_capability_v11.py` | 11 tests; H44/H49 updated to Scale Index coverage |
+| codebase/modules/simulators/popula_dyn/ext/units_layer/quantities.py | quantity registry from anchors/params/init/constraints with DECLARED/INFERRED/UNDECLARED statuses |
+| codebase/modules/simulators/popula_dyn/ext/units_layer/conversions.py | Pint registry (2017 vs current USD distinct dims) + 6 sourced declared conversions |
+| codebase/modules/simulators/popula_dyn/ext/units_layer/boundaries.py | fail-closed require_compatible, total<->per-capita, gate/start-state checks with named errors |
+| codebase/modules/simulators/popula_dyn/ext/units_layer/gaps.py | 8-item VoI-ranked gap ledger (labour/materials/energy-flow/finance/PPP/deflator/service/capital-output) |
+| codebase/modules/simulators/popula_dyn/ext/units_layer/audit.py + scripts/sim/engine/units_audit.py | coverage report -> data/reports/units_audit.json |
+| tests/test_h58_units.py | 13 tests incl. boundary-only Pint grep contract, mismatch raises, perf guard median-of-3, H17 units.py non-shadow regression |
+| system_devpt_reports/sim_twn/rules_registry.json | rule U-01 (unit anchors fail-closed) |
+| requirements-dev.txt | pint==0.25.3 (BSD; 0.26.x needs py>=3.12) |
 
-### Result
-| Item | Value |
+### Tests
+| Item | Detail |
 |---|---|
-| Scale Index | IND **2.410**, WLD **1.489**; coverage **33.3%** (3/9) |
-| v1 reference | IND 2.439, WLD 1.546; coverage 77.8% |
-| Infrastructure | v1 log-share **39.1%**; v1.1 multiplicative share **0** (floor) |
-| Guardrails | mortality PASS; inequality +3.97% within noise (3 obs); emissions per capita +90.09% BREACHED, intensity −20.38% PASS, absolute +152.03% BREACHED; **admissible=false** |
-| Pace | IND 5.16%/yr (4.50–5.55); WLD 2.19% (1.96–2.31); 21 windows |
-| Versions | v0 WLD retracted; v1/v1.1 side by side; change log |
-| D9 | Memo delivered; recommendation **C** as `PRO`; decision still human |
+| test_h58_units.py | 13 pass |
+| ci_local | 13/13 pass (one perf-guard flake under CI load fixed via median-of-3 + 85% floor) |
+| full not-slow | 471 passed / 3 skipped rc=0 (458+13 H58) |
+
+### Register changes
+- U-01 new -> ENFORCED by test_h58_units
+- PR-17 unit-anchor rule linked to H58 check
 
 ### Open at iteration end
-- D9 (A/B/C) human decision.
-- Space/resilience/materials data gaps (ranked; no source added).
-- Migrate consumers that expected v1 coverage 7/9 to the Scale Index + v1 reference distinction.
+- Gap ledger VoI #1 labour real-unit anchor (gate-recovery work, not tuning)
+- 32 unverified closures remain
+- H59 orchestrator last in Batch 4
+
+## Iteration 82 — 2026-12-10 (H59 durable orchestrator — Batch 4 complete)
+
+**Goal:** Thin SQLite-queue experiment orchestrator; close Batch 4 (H55-H59) with combined report
+**Outcome:** PASS (T1-T10) — all 5 job types executed real via queue, crash/resume proven, CI 13/13, Batch 4 COMPLETE
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/orchestrator/store.py | SQLite queue: dedupe, atomic claim, heavy exclusivity, depends-on, heartbeat/stale, transitions+audit events, accounting |
+| codebase/modules/orchestrator/worker.py | subprocess executor: direct interpreter, nice, timeout/cancel, checkpoint resume injection, run_store registration at terminal states, RUSAGE cpu |
+| codebase/modules/orchestrator/jobs.py | 6 job types (rehearsal/deep-property/capability-index/sobol/benchmark/resumable-demo) + entrypoint safety guard |
+| codebase/modules/orchestrator/examples/resumable_demo.py | checkpoint/resume protocol example job (exactly-once items) |
+| scripts/ops/orchestrator.py | CLI submit/list/status/logs/cancel/resume/purge/explain/worker/accounting |
+| deploy/pie-orchestrator.service | worker unit shipped DISABLED (human enables) |
+| system_devpt_reports/sim_twn/pie_batch4_handouts/H59_recon_memo.md | tool recon: Snakemake 37 deps / doit no-queue / huey mismatch -> thin build (human decision) |
+| system_devpt_reports/sim_twn/pie_batch4_handouts/BATCH4_combined_completion_report.md | FINAL combined report H55-H59 |
+| scripts/dev/state_brief.py | rules.jobs accounting probe (absent-db safe) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h59_orchestrator.py | 10 pass incl. crash SIGKILL->stale->resume exactly-once, cancel, timeout, dedupe, heavy/depends, guard |
+| real job types via queue | benchmark/sobol/capability(after scratch-root failure recorded)/rehearsal/deep-property all succeeded |
+| ci_local | 13/13 pass |
+| full not-slow | 481 passed / 3 skipped rc=0 (471+10 H59); claim-order flake fixed via rowid tiebreak |
+
+### Register changes
+- ORC-01/ORC-02 new -> ENFORCED by test_h59_orchestrator
+- Batch 4 H55-H59 complete in PLAN_STATE + combined report
+
+### Open at iteration end
+- Human: enable pie-orchestrator.service when ready (ships disabled)
+- Human: fee/template values file; amendment proposals A/B/C decisions
+- 32 unverified closures + 8 unit gaps remain as ranked debt
+
+## Iteration 83 — 2026-12-11 (H60)
+
+**Goal:** Store-coverage guard & PIE workspace durability (SD-031) — Batch 5 first handout
+**Outcome:** PARTIAL — U1-U9 MET, U10 PARTIAL (pre-existing H58 perf guard red, host drift); all else green
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/ops/store_registry.json | 17 classified stores, gaps flagged |
+| scripts/ops/store_coverage.py | coverage guard + no-git snapshot/restore tool |
+| scripts/ops/backup.py | workspace snapshot in backup set + .gz prune |
+| scripts/ops/ci_local.py | 14th step: store coverage guard |
+| scripts/ops/healthcheck.py | store_coverage probe + alert |
+| scripts/dev/state_brief.py | ops.store_coverage section |
+| tests/test_h60_store_coverage.py | 8 tests incl. negative controls + gpg test-key proof |
+| system_devpt_reports/sim_twn/pie_batch5_handouts/H60_commit_plan.md | commit plan groups 1-7, no commit performed |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h60 + affected H40/H46/H51 | pass |
+| full gate CI + not-slow | only pre-existing perf guard fails; secret fixture hit fixed targeted rerun |
+| snapshot restore | 218/218 hashes match |
+
+### Register changes
+- DUR-01 ENFORCED (rules 43, BROKEN 0)
+- SD-031 implemented; D1 still deferred
+
+### Open at iteration end
+- D1 off-machine/key
+- HA13 fill provenance.json
+- run backup.py to cover orchestrator.db
+- perf re-baseline + dev-flow improvements 1-4 (approved follow-on)
+
+## Iteration 84 — 2026-12-11 (H61)
+
+**Goal:** Closure burn-down I (15 checks) & rule-artifact meta-guard (SD-032) — Batch 5 second handout
+**Outcome:** PASS — V1-V10 MET (V4 via documented blockers); full gate --tier full PASS
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/closure_checks.py | 15 burn-down probes + detectors |
+| scripts/dev/rules_registry.py | meta_guard + check_all wiring |
+| system_devpt_reports/sim_twn/rules_registry.json | 15 closures, 5 conversions, rule_index/retired_rules |
+| scripts/ops/operator_login_guard.py | PR-14 guard |
+| codebase/modules/economy/ledger.py | busy_timeout=5000 + migrate_unit_tags + prospect unit_id |
+| codebase/modules/economy/approval_store.py | unit_id threading + db_path |
+| codebase/modules/economy/portal.py | unit_id threading + db_path |
+| scripts/dev/state_brief.py | burndown section |
+| system_devpt_reports/sim_twn/PROJECT_RULES.md | amendment A FF exception |
+| system_devpt_reports/sim_twn/decisions.json | amendment B D6 APPROVED |
+| HANDOVER.md | amendment C closed-means-checked |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h61_* (burndown/meta/guards/unit_tags) | 25 pass |
+| targeted H61+H55+CI suites | 54 pass |
+| full gate --tier full | PASS 15/15 (fast 118.6s, not-slow 210.2s, CCI cached) |
+| orchestrator rehearsal job | succeeded 4.42s |
+
+### Register changes
+- closures 26/43 checked, 17 unverified
+- MANUAL 15->10, ENFORCED 28
+- amendments A/B/C applied
+- SD-032 implemented
+
+### Open at iteration end
+- D1 off-machine (OPS-01)
+- D2 sender/counsel (REV-06)
+- unit backfill decision (80 rows) + operator unit creation
+- remaining 17 closures -> burn-down II (Batch 6)
+
+## Iteration 85 — 2026-12-11 (H62)
+
+**Goal:** Architecture conformance: as-built map, cycle ratchet, module-admission checklist (SD-033, D13=C)
+**Outcome:** PASS — W1-W10 MET; full gate --tier full PASS
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/rules_registry.py | build_graph/_sccs refactor, architecture_ratchet, admission_violations |
+| scripts/dev/architecture_asbuilt.py | deterministic as-built doc generator |
+| system_devpt_reports/sim_twn/ARCHITECTURE_AS_BUILT.md | generated: 593 nodes, 3 SCCs post-fix, 36 intra edges classified |
+| system_devpt_reports/sim_twn/rules_registry.json | architecture_baseline + admission_baseline_modules |
+| codebase/kernel/hypothesis/contradiction_gate.py | hypotheses param (cycle cut) |
+| codebase/kernel/hypothesis/hypothesis_engine.py | pass self.hypotheses |
+| scripts/dev/state_brief.py | architecture probe |
+| data/workflows/handout_implementation.json/.md | risk-based gates_delta amendment |
+| HANDOVER.md | module admission rule |
+| tests/test_h62_architecture.py | ratchet/determinism/cycle-fix tests |
+| tests/test_h62_admission.py | admission guard tests |
+
+### Tests
+| Item | Detail |
+|---|---|
+| targeted verify suites | 47 pass |
+| kernel smoke | 15/15 pass |
+| full gate --tier full | PASS 15/15 wall 5m04s |
+
+### Register changes
+- architecture_baseline seeded (ratchet)
+- admission baseline 16 modules + simulators/popula_dyn
+- D13=C Hybrid decided
+- SD-033 implemented
+
+### Open at iteration end
+- stock SCC extraction plans (future)
+- baseline shrink discipline
+- Batch 6 candidates
+
+## Iteration 86 — 2026-12-11 (H63)
+
+**Goal:** Units gap resolution I & gate re-evaluation, no model changes (SD-034)
+**Outcome:** PASS — X1-X10 MET via delta gate; stamp 3/11, all non-pass classified
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/simulators/popula_dyn/ext/units_layer/gaps.py | top-4 resolution records with citations |
+| codebase/modules/orchestrator/jobs.py | gates job type |
+| scripts/sim/engine/h63_classify_gates.py | gate classifier + model_gaps writer |
+| data/reports/model_gaps.json | gate classifications |
+| data/reports/h63_gate_classification.json | classification summary |
+| system_devpt_reports/sim_twn/pie_batch5_handouts/H63_gate_reevaluation.md | gate re-evaluation report |
+| tests/test_h63_units.py | resolution/classification/conversion tests |
+
+### Tests
+| Item | Detail |
+|---|---|
+| targeted suites h63/h58/h59/h21 | 40 pass |
+| orchestrator gates job | succeeded 20.114s wall |
+| delta gate smoke | 11/11 pass 9.5s |
+
+### Register changes
+- SD-034 implemented (declarations audit)
+- gates job type added to orchestrator
+
+### Open at iteration end
+- VoI1 deflator fetch
+- VoI2 energy-price same-basket metadata
+- materials index->tonnes scale decision
+- D12/H64 next
+
+## Iteration 87 — 2026-12-11 (H64)
+
+**Goal:** Scale Index v1.2: pre-registered guardrails (D12=C), low-base rule, scale-data batch (SD-035)
+**Outcome:** PASS — Y1-Y10 MET via delta gate; coverage 5/9 both entities
+
+### Changes
+| Item | Detail |
+|---|---|
+| system_devpt_reports/sim_twn/guardrails_prereg.json | v1 hashed preregistration (D12=C) |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_prereg.py | validator + two-part pure logic |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_guardrails.py | per-concern counting + sensitivity |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_spec.py | VERSION cci-v1.2, proxy_quality, new indicators |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_index.py | low-base smoothed exclusion, internet_users_total derivation, trademark world additive |
+| codebase/modules/simulators/popula_dyn/ext/earth/capability_registry.py | proxy fields + validation |
+| codebase/modules/data_vault/fetchers/world_bank.py | EXT += trademarks + articles codes |
+| scripts/sim/earth/h49_capability_expansion.py | WDI map += trademarks/articles (articles blocked at source) |
+| data/reports/capability_index.json/.md | v1.2 regenerated (+v1.1 snapshots) |
+| system_devpt_reports/sim_twn/pie_batch5_handouts/H64_scale_index_v12_report.md | v1.2 report |
+| tests/test_h64_guardrails.py | prereg/two-part/low-base/proxy/derivation tests |
+
+### Tests
+| Item | Detail |
+|---|---|
+| capability suites (h64/h44/h49/h53/f04) | 37 pass |
+| H44+H53 --check | byte OK |
+| delta gate smoke | 11/11 pass 8.5s |
+
+### Register changes
+- SD-035 implemented
+- D12=C decided+preregistered
+- SD-030 pre-registration live
+
+### Open at iteration end
+- D9 decision (evidence updated only)
+- space fetch path VoI1
+- articles alternative source
+- resilience/industrial second scale

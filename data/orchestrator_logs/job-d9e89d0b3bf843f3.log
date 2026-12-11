@@ -1,0 +1,2 @@
+$ /home/manigupt/miniconda3/envs/myenv/bin/python codebase/modules/orchestrator/examples/resumable_demo.py --items 100 --delay 0.3 --checkpoint /tmp/pytest-of-manigupt/pytest-49/test_cancel_running_job0/ck.json --out /tmp/pytest-of-manigupt/pytest-49/test_cancel_running_job0/out.json
+child_pid=20786

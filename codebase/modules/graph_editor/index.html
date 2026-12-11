@@ -27,6 +27,9 @@
 
         <section>
             <h2>Subgraph</h2>
+            <select id="graph-picker" title="Open a graph from data/workflows (contract graphs open read-only)">
+                <option value="">— open graph —</option>
+            </select>
             <select id="node-ref" title="Link this node to another graph JSON file (9th tuple element). Select a node first.">
                 <option value="">— none —</option>
             </select>
@@ -73,6 +76,7 @@
             </div>
         </section>
 
+        <div id="readonly-banner" hidden>🔒 Read-only contract graph — editing &amp; saving disabled</div>
         <div id="status">Ready</div>
     </aside>
 

@@ -1,0 +1,10 @@
+{
+  "schema": "h56_deep_result/1",
+  "date": "2026-12-10",
+  "result": "pass",
+  "duration_s": 35.3,
+  "profile": "deep (H56_PROFILE=deep, derandomize=False, max_examples=120, stateful_step_count=60)",
+  "files": ["tests/test_h56_outbox_pilot.py", "tests/test_h56_outreach_approvals.py", "tests/test_h56_tiers_datause_claims.py"],
+  "tests_passed": 11,
+  "note": "One deep run on this host after fast profile green; mutations file excluded from deep (fast-profile only). Re-run on demand, one job at a time."
+}

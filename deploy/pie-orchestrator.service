@@ -1,0 +1,19 @@
+[Unit]
+# H59: PIE experiment orchestrator worker (durable SQLite queue, one worker).
+# Disabled by default: shipped for the human to enable with
+# `systemctl enable --now pie-orchestrator.service` once reviewed.
+# No network; jobs exec the direct myenv interpreter (never `conda run`).
+Description=PIE durable experiment orchestrator worker
+After=local-fs.target
+
+[Service]
+Type=simple
+User=pie
+WorkingDirectory=/srv/pie
+ExecStart=/opt/conda/envs/myenv/bin/python scripts/ops/orchestrator.py worker --loop --idle-limit 3600
+TimeoutStopSec=30
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

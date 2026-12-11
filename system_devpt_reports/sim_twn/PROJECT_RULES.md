@@ -11,7 +11,7 @@ Doc conventions: in SIM/TWN/SMDE READMEs use a `Handout history > HNN` section. 
 Digital twin of the Earth economy, staged: L1 countries as closed accounts, L2 city nodes, L3 focal cities with agents. Research question: what must be true for a city to reach ~1000x total GDP in 50 years (100x lower bar) with sustainable population, welfare reported per dimension. Personal research tool; 4-core i3, offline after download, Python + vectorized NumPy.
 
 ## Modules and ownership
-- **TWN + vault:** measured state with provenance. **SIM + SMDE:** scenarios, mechanisms, models. **economy (PIE):** broker between FireFlow and TWN/SIM. **FireFlow (FF):** sensors, actuators, system of record for transactions and identities; external repo, never modified by these handouts.
+- **TWN + vault:** measured state with provenance. **SIM + SMDE:** scenarios, mechanisms, models. **economy (PIE):** broker between FireFlow and TWN/SIM. **FireFlow (FF):** sensors, actuators, system of record for transactions and identities; external repo. SIM/TWN/SMDE handouts never modify FF; economy/FF-track handouts may modify FF only with explicit human approval for that handout (the H41–H52 pattern), and must report the change as a conflict-free exception, not silently.
 - Kernel schemas (`codebase/kernel/schemas/`) are the single source for shared envelopes.
 
 ## Hard rules

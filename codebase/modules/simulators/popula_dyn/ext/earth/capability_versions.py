@@ -35,6 +35,8 @@ CHANGE_LOG = (
     {"change": "guardrails", "detail": "emissions reported per capita, per unit output and absolute; inequality carries observation count and noise flag"},
     {"change": "pace", "detail": "rolling windows of at least 15 years with a window-choice bootstrap band"},
     {"change": "reality check", "detail": "years-to-target at the observed pace range, arithmetic only"},
+    {"change": "v1.2 guardrails (H64, D12=C)", "detail": "pre-registered two-part environment rule (intensity improves effectively AND absolute within 0% ceiling); admissibility counts concerns not variants; post-hoc disclosure with a/b/c sensitivity"},
+    {"change": "v1.2 indicators (H64)", "detail": "added scientific_articles, trademark_applications, electricity_production (infrastructure scale); low-base smoothed exclusion for count indicators; proxy_quality on every registry row"},
 )
 
 

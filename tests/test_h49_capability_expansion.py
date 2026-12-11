@@ -66,9 +66,10 @@ def _seed(tmp, drop=()):
 
 
 def test_expansion_sources_are_registered():
-    for code in ("GB.XPD.RSDV.GD.ZS", "SI.POV.GINI", "NV.IND.MANF.KD"):
+    for code in ("GB.XPD.RSDV.GD.ZS", "SI.POV.GINI", "NV.IND.MANF.KD",
+                 "IP.TMK.TOTL", "IP.JNL.ARTS.SC"):
         assert code in world_bank.EXT_INDICATORS
-    assert len(world_bank.EXT_INDICATORS) == 10
+    assert len(world_bank.EXT_INDICATORS) == 12  # H64 added trademarks + articles (articles fetch blocked at source)
     assert owid.CO2_PER_CAPITA.source_id == "owid_co2_per_capita"
     assert owid.CO2_PER_CAPITA.validator is not None
 

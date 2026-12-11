@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "id": "auto_improvement",
+    "goal": "Session-driven workflow self-improvement: observe friction signals, draft ONE evidence-linked proposal, human approves, implement, verify, record (incl. rejections)",
+    "subgraphs": ["handout_implementation.json"],
+    "determinism": "LLM supplies signals/patterns/proposal; engine enforces order. awaiting_human is mandatory — no proposal is ever auto-applied. Dismissals are recorded so the same suggestion never recurs.",
+    "persistence": "Single SQLite data/kernel.db — workflow_states keyed 'auto_improvement:<session-id>'"
+  },
+  "nodes": [
+    {"id":"start","goal":"Entry — bind a trigger (session end / initialize check / explicit request); at most one proposal per trigger","inputs":["trigger"],"preconditions":[],"actions":["hydrate"],"outputs":[],"success":["entered"],"failure":["error"],"next":["observe"],"x":250,"y":40,"w":150,"h":60,"color":"#d4f0c0","shape":"ellipse","mdRef":"auto_improvement.md#start"},
+    {"id":"observe","goal":"Collect signals: chain_admin candidates, observer tool_stats/file_stats, this session's user corrections/restatements and repeated failure repairs","inputs":["trigger"],"preconditions":["entered"],"actions":["chain_candidates","tool_stats","session_review","pie.session_summary + pie.context_budget"],"outputs":["signals"],"success":["signals_collected"],"failure":["no_signals"],"next":["detect","stop"],"x":250,"y":130,"w":180,"h":80,"color":"#e0e0ff","shape":"rect","mdRef":"auto_improvement.md#observe"},
+    {"id":"detect","goal":"Pattern detection with thresholds: same tool sequence >=3x, same failure repaired >=2x, or explicit user correction. Estimate token/call saving; drop anything already covered by an existing tool (tool_anatomy check)","inputs":["signals"],"preconditions":["signals_collected"],"actions":["pattern_match","duplicate_check"],"outputs":["patterns"],"success":["patterns_found"],"failure":["no_patterns"],"next":["draft","stop"],"x":250,"y":240,"w":180,"h":80,"color":"#fff2cc","shape":"rect","mdRef":"auto_improvement.md#detect"},
+    {"id":"draft","goal":"Draft exactly ONE proposal: change (workflow/tool/hook/prompt), evidence (counts + file/symbol refs), estimated saving, implementation sketch, rejection memory check (kernel decisions)","inputs":["patterns"],"preconditions":["patterns_found"],"actions":["duplicate_check","dismissal_check"],"outputs":["proposal"],"success":["proposal_drafted"],"failure":["already_covered"],"next":["awaiting_human","stop"],"x":250,"y":350,"w":180,"h":80,"color":"#ffe0b0","shape":"diamond","mdRef":"auto_improvement.md#draft"},
+    {"id":"awaiting_human","goal":"Human gate: present the single proposal with evidence; record verdict verbatim. Never auto-apply","inputs":["proposal"],"preconditions":["proposal_drafted"],"actions":["ask_user"],"outputs":["human_decision"],"success":["approved","rejected","deferred"],"failure":[],"next":["implement","record"],"x":520,"y":350,"w":190,"h":80,"color":"#ffe0b0","shape":"diamond","mdRef":"auto_improvement.md#awaiting_human"},
+    {"id":"implement","goal":"Implement the approved change (handout fast-forward for large changes; direct patch for small ones). Scope rule: harness/workflow edits are out-of-loop direct patches","inputs":["human_decision"],"preconditions":["approved"],"actions":["code_edit (pie.check_before_edit)","pie.run_affected"],"outputs":["changed_files"],"success":["implemented"],"failure":["blocked"],"next":["verify","awaiting_human"],"x":250,"y":460,"w":180,"h":80,"color":"#ffd866","shape":"rect","mdRef":"auto_improvement.md#implement"},
+    {"id":"verify","goal":"Verify: eval_harness stays green, affected tests pass, doc parity clean; measure the claimed token/call saving where measurable","inputs":["changed_files"],"preconditions":["implemented"],"actions":["eval_harness","pie.run_affected"],"outputs":["verify_report"],"success":["verified"],"failure":["verify_failed"],"next":["record","implement"],"x":250,"y":570,"w":180,"h":80,"color":"#ffffff","shape":"rect","mdRef":"auto_improvement.md#verify"},
+    {"id":"record","goal":"Persist outcome as kernel decision (topic_ops add-node on project_history, premise = evidence+verdict). Covers rejections/deferrals too — dismissal memory","inputs":["human_decision","verify_report"],"preconditions":[],"actions":["kernel_store_context","pie.session_summary(record outcome)"],"outputs":["record_report"],"success":["recorded"],"failure":[],"next":["stop"],"x":250,"y":680,"w":180,"h":80,"color":"#d4f0c0","shape":"rect","mdRef":"auto_improvement.md#record"},
+    {"id":"stop","goal":"Terminal — report the proposal outcome in <=200 words (or 'no proposal: <reason>')","inputs":[],"preconditions":[],"actions":[],"outputs":[],"success":["done"],"failure":[],"next":[],"x":250,"y":780,"w":150,"h":60,"color":"#f0c0c0","shape":"ellipse","mdRef":"auto_improvement.md#stop"}
+  ],
+  "edges": [
+    ["start","observe","entered",[]],
+    ["observe","detect","signals_collected",[]],
+    ["observe","stop","no_signals",[]],
+    ["detect","draft","patterns_found",[]],
+    ["detect","stop","no_patterns",[]],
+    ["draft","awaiting_human","proposal_drafted",[]],
+    ["draft","stop","already_covered",[]],
+    ["awaiting_human","implement","approved",[]],
+    ["awaiting_human","record","rejected",[]],
+    ["awaiting_human","record","deferred",[]],
+    ["implement","verify","implemented",[]],
+    ["implement","awaiting_human","blocked",[]],
+    ["verify","record","verified",[]],
+    ["verify","implement","verify_failed",[]],
+    ["record","stop","recorded",[]]
+  ]
+}

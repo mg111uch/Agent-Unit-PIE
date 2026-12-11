@@ -19,7 +19,11 @@ LABEL = "MECHANISTIC_SCENARIO"
 
 
 def to_fiscal_args(record: Mapping[str, Any]) -> Dict[str, Any]:
-    """Map an H15 `evaluation_record` onto `fiscal.record_fiscal` kwargs."""
+    """Map an H15 `evaluation_record` onto `fiscal.record_fiscal` kwargs.
+
+    Scenario evaluations are MECHANISTIC_SCENARIO rows, not ledger rows, so
+    they pass `allow_no_unit=True` (H57) unless the record carries a unit.
+    """
     return {
         "run": str(record.get("run_id") or ""),
         "policy": str(record.get("policy_id") or ""),
@@ -29,6 +33,8 @@ def to_fiscal_args(record: Mapping[str, Any]) -> Dict[str, Any]:
         "welfare": record.get("welfare", 0.0),
         "passed": bool(record.get("passed", False)),
         "code_version": str(record.get("code_version") or "gov-h15-v1"),
+        "unit_id": str(record.get("unit_id") or ""),
+        "allow_no_unit": True,
     }
 
 

@@ -15,10 +15,12 @@ This is distinct from the read-only kernel graph (port 8011, `data/kernel.db`) a
 |---|---|
 | Extension-bar view | `frontend/plugins/graph_editor.json` (id `graph_editor`, port 8004, localhost URL, auto-start command `modules/graph_editor/main.py`, 15s readiness); discovered by `agent_core/server/plugin_routes.py:_manifests()` — no `ExtensionBar.js` edit needed |
 | FastAPI backend | `modules/graph_editor/main.py:app`; `/static` mounted through `NoCacheStaticFiles` (no-store headers), `root()` serves `index.html`; standalone run uses uvicorn on `0.0.0.0:8004` |
-| Graph endpoints | `GET /api/graphs` (lists `data/workflows/*.json`), `GET /api/graph?path=`, `POST /api/save` (`{"path":…, "data":{nodes,edges}}`, `indent=2`) |
+| Graph endpoints | `GET /api/graphs` (lists `data/workflows/*.json` + per-file schema `kinds`: tuple/dict/other), `GET /api/graph?path=` (returns `X-Graph-Mtime-Ns` header), `POST /api/save` (`{"path":…, "data":{nodes,edges}, "base_mtime_ns":…}`, `indent=2`) |
+| Save safety | `main.py:validate_tuple_graph` (unique ids, shapes, dangling edges, ref/mdRef targets incl. anchor slugs), contract-format guard (dict graphs refuse save), optimistic concurrency (409 on stale `base_mtime_ns`), timestamped `.bak-<UTC>` backup before every overwrite |
+| Read-only contract graphs | Dict-format graphs render read-only (`io.js:importData` converts goal/next/subgraph/mdRef to display tuples; editing gestures, keyboard, undo/delete/new/save all guarded; banner + disabled Save). Ref dropdown badges non-tuple kinds |
 | Path resolution | `main.py:find_save_target` — absolute → existing basename in workspace (preferring `data/workflows/`, then `data/`) → CWD-relative → fallback; skip-list walk avoids `.git`, caches, env dirs |
 | Markdown endpoints | `GET /api/md_files`, `GET /api/md_sections?path=`, `GET /api/md_content?path=#anchor`; `_parse_md_headings` + `_slugify` slice a section by heading level |
-| Editing tools | `script/interactions.js` — select/move (V), pan (H, middle-drag), square (R), diamond (D), oval (O), edge (E) with click waypoints; double-click label editor (Shift+Enter newline); resize handle; wheel zoom + Fit |
+| Editing tools | `script/interactions.js` — select/move (V), pan (H, middle-drag), square (R), diamond (D), oval (O), edge (E) with click waypoints; double-click label editor (Shift+Enter newline); wheel zoom + Fit. Selection UI + resize handle live in `script/selection.js:updateSelectionUI` |
 | Colour & undo | `script/core.js:PALETTE` swatches; `script/mutations.js:snapshot/pushUndo/undo/redo` (60-snapshot cap), Delete, Clear, dirty dot on Save |
 | Import / export | `script/io.js:exportData/importData/showModal/saveCurrentFile` — modal copy + download, file import, paste JSON, Save back to the imported file, localStorage autosave (`core.js:LS_KEY`) |
 | Subgraph navigation | `script/subgraph.js:importFromUrl/openRefNode/goBack` — node `ref` (9th tuple) opens another graph; `navStack` powers Back; `render.js` draws a `ref-ring` |
@@ -34,7 +36,7 @@ The folder holds two distinct kinds of JSON; only the first is editor-compatible
 |---|---|---|
 | `main_agent.json` | 4 / 3 | Startup canvas: session START/STOP, a subgraph hook, a doc-section node → `node_sections.md#rectangle-task` |
 | `agent_sub_graph.json` | 3 / 2 | Small demo subgraph reached from `main_agent.json` via a node `ref` |
-| `Agent_graph.json` | 27 / 33 | Full tool-use recipe: tool selection by scenario, token-saving rules, atlas miss/sync → `Agent_graph.md` |
+| `Agent_graph.json` | 35 / 42 | Full tool-use recipe: tool selection by scenario, token-saving rules, atlas miss/sync → `Agent_graph.md`; bottom band (y≥2000) is the master loop: 8 ref nodes (`g_*`, tuple[8] = subgraph filename, ref-ring + Open/Back drill-down) linking handout/research/kernel/implement/population/docs/minimal-context/auto-improve graphs into the spine `rules → g_handout → g_research → g_kernel → g_implement → operating` |
 | `implement_fix.json` | 19 / 23 | Fix recipe: trace data flow, impact check, root cause first + defence in depth, batch edits, validate, document |
 | `kernel_ops.json` | 19 / 22 | Kernel recipe: retrieve before exploring, version sync, prior decisions, topic-graph CLI, doctor, contradiction edges → `kernel_ops.md` |
 | `minimal_context.json` | 18 / 20 | Build a minimal symbol/file context dump with atlas freshness and token-budget checks |
@@ -50,8 +52,10 @@ The folder holds two distinct kinds of JSON; only the first is editor-compatible
 | `stock_analyser_dev.json` | 5 nodes | Domain subgraph: ingest → features → backtest → robustness → register |
 | `freeze.json` | token/path lists | Not a graph — CI freeze guard for forbidden surfaces (`00_README_master.md` §14) |
 | `sm_graph_authoring.json` | 8 nodes / 8 edges | Meta-FSM for authoring SM graphs (`development/sm_graph.py`, doc `sm_graph_authoring.md`); dict contract nodes, not editor-loadable |
+| `handout_implementation.json` | 10 nodes / 20 edges | Handout lifecycle FSM wrapping the research loop (`scripts/dev/handout_sm.py`, doc `handout_implementation.md`); dict contract nodes, not editor-loadable |
+| `auto_improvement.json` | 9 nodes / 15 edges | Session self-improvement FSM (`scripts/dev/handout_sm.py --graph auto_improvement.json`, doc `auto_improvement.md`); dict contract nodes, not editor-loadable |
 
-**Markdown** is the doc layer linked from the 10th tuple: `Agent_graph.md`, `docs_update.md`, `kernel_ops.md`, `popu_sim_dev.md`, `research_development.md` are per-graph references; `node_sections.md` documents node shapes and supplies the demo section linked by `main_agent.json`. `workflow_graph.html` is a separate static viewer, not an editor input.
+**Markdown** is the doc layer linked from the 10th tuple: `Agent_graph.md`, `docs_update.md`, `kernel_ops.md`, `popu_sim_dev.md`, `research_development.md` are per-graph references; `node_sections.md` documents node shapes and supplies the demo section linked by `main_agent.json`. `workflow_graph.html` is a separate static viewer, not an editor input. Contract-format graphs are authored by drivers (`development/sm_graph.py` exports tuple graphs here; `scripts/dev/handout_sm.py` reads the dict graphs above) — the editor never writes them.
 
 ## 4. Data mapping
 
@@ -92,8 +96,11 @@ In the frontend, click **Graph editor** in the extension bar. Confirm `main_agen
 |---|---|---|
 | — | 🟡 | `core.js:LS_KEY` (`graph_editor_state`) is a browser-only autosave cache — a second persistence path. Canonical data is `data/workflows/*.json`; never treat localStorage as source of truth |
 | — | 🟡 | `find_save_target` / `_resolve_md_path` resolve by basename walk; duplicate filenames across the workspace can load/save the wrong file. Prefer explicit paths |
-| — | 🟡 | `GET /api/graphs` lists every `*.json`, including engine definitions and `freeze.json`; opening those in the editor fails with `Expected {"nodes":[...],"edges":[...]}`. Filter by schema before loading |
+| — | ✅ | `GET /api/graphs` reports per-file `kinds` (tuple/dict/other) and the ref dropdown badges non-tuple graphs; dict graphs open read-only instead of failing |
 | — | 🟡 | `POST /api/save` has no path allow-list — it writes wherever the process user can reach. Acceptable behind the local agent server only |
+| — | ✅ | Backup-on-save shipped: timestamped `.bak-<UTC>` sibling before every overwrite (`main.py:save_graph`) |
+| — | ✅ | Save-time validation shipped: `validate_tuple_graph` rejects duplicate ids, unknown shapes, dangling edges, missing ref files and broken mdRef anchors before writing; optimistic concurrency via `base_mtime_ns` → HTTP 409 on stale saves |
+| — | ✅ | Contract-format graphs render read-only (goal labels, `next` edges, subgraph→ref, mdRef preserved); all mutation paths guarded client-side and save refused server-side (`readonly` flag) |
 | — | ✅ | No SQLite/store invention; reads and writes canonical workflow JSON/MD under `data/workflows/` |
 | — | ✅ | Static assets served `no-store` via `NoCacheStaticFiles`, so edits are never masked by browser caching |
 

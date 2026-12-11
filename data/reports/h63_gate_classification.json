@@ -1,0 +1,74 @@
+{
+ "stamp": {
+  "version": "h25-v1",
+  "gates_passed": "3/11",
+  "passed": 3,
+  "failed": 8,
+  "unavailable": 0,
+  "total": 11,
+  "failed_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G5",
+   "G6",
+   "G8",
+   "G10",
+   "G11"
+  ],
+  "unavailable_gates": [],
+  "gates_passed_valid": "3/11",
+  "n_valid": 11,
+  "invalid_gates": []
+ },
+ "failed": [
+  "G1",
+  "G2",
+  "G3",
+  "G5",
+  "G6",
+  "G8",
+  "G10",
+  "G11"
+ ],
+ "classification": {
+  "G1": {
+   "class": "model structure",
+   "evidence": "urban adoption 0 in calibration run sits outside held-out band at >=1 horizon; adoption mechanism absent/zero in pack, units comparable (multiples)"
+  },
+  "G2": {
+   "class": "real mismatch",
+   "evidence": "held-out agglomeration beta 1.149 [1.115,1.185] vs engine 1.000-1.050; dimensionless elasticity on both sides, CI excludes engine"
+  },
+  "G3": {
+   "class": "model structure",
+   "evidence": "density_stress subcheck passes; role_status elasticity has opposite sign to held-out countries \u2014 sign/mechanism error, not a unit issue"
+  },
+  "G5": {
+   "class": "data gap",
+   "evidence": "GDP/NSDP legs compare engine constant-2017 output to vault current-price NSDP (rbi_nsdp_table19) with no declared deflator (gap-constant-current-deflator); like-for-like comparison blocked until deflator fetched"
+  },
+  "G6": {
+   "class": "data gap",
+   "evidence": "energy CAGR outside held-out band while capex-flow->kg_oe stock conversion has no sourced energy price (gap-energy-flow-price, INFERRED-NEEDS-REVIEW)"
+  },
+  "G8": {
+   "class": "real mismatch",
+   "evidence": "structural-change speed beta -0.0067/yr vs held-out -0.0030 [-0.0066,0.0006]; rates comparable, engine speed outside interval"
+  },
+  "G10": {
+   "class": "model structure",
+   "evidence": "engine median growth SD 9.57%/yr vs held-out p90 9.48%; shock-draw amplitude parameterisation, not a basis artefact"
+  },
+  "G11": {
+   "class": "data gap",
+   "evidence": "median-age MAE tolerance tight vs naive baseline; WPP carries no age distribution in vault, dependency ratio is a derived proxy (finding text)"
+  }
+ },
+ "counts": {
+  "data gap": 3,
+  "model structure": 3,
+  "real mismatch": 2,
+  "unit-resolved": 0
+ }
+}

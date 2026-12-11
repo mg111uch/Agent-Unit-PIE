@@ -1,0 +1,19 @@
+$ /home/manigupt/miniconda3/envs/myenv/bin/python scripts/sim/earth/h44_capability_index.py --check
+child_pid=14542
+Traceback (most recent call last):
+  File "/home/manigupt/Hello/Agentic_Unit_PIE/scripts/sim/earth/h44_capability_index.py", line 73, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/manigupt/Hello/Agentic_Unit_PIE/scripts/sim/earth/h44_capability_index.py", line 37, in main
+    report = cci.build(baseline=args.baseline, latest=args.latest)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manigupt/Hello/Agentic_Unit_PIE/codebase/modules/simulators/popula_dyn/ext/earth/capability_index.py", line 401, in build
+    span = _year_span(conn, "IND")
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manigupt/Hello/Agentic_Unit_PIE/codebase/modules/simulators/popula_dyn/ext/earth/capability_index.py", line 388, in _year_span
+    vals = _series(conn, code, iid) if code != "WLD" else {}
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/manigupt/Hello/Agentic_Unit_PIE/codebase/modules/simulators/popula_dyn/ext/earth/capability_index.py", line 57, in _series
+    rows = conn.execute(
+           ^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: country_year

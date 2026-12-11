@@ -89,9 +89,17 @@ class WorkflowEngine:
         if not self.can_transition(target):
             raise ValueError(f"transition {self.current} -> {target} not allowed (allowed: {self.allowed()})")
         node = self.nodes.get(self.current, {})
-        # check success predicate if provided
-        if success and success not in node.get("success", []) and node.get("success"):
-            raise ValueError(f"success '{success}' not in {node.get('success')} for {self.current}")
+        # check success predicate if provided. Failure tokens are accepted
+        # honestly (H62 rec): record outcome=failure instead of forcing the
+        # caller to mislabel a red result with a success token.
+        outcome = ""
+        if success:
+            if success in node.get("failure", []):
+                outcome = "failure"
+            elif node.get("success") and success not in node.get("success", []):
+                raise ValueError(f"success '{success}' not in {node.get('success')} for {self.current}")
+            else:
+                outcome = "success"
         # check required outputs present
         if produced:
             for out in node.get("outputs", []):
@@ -103,8 +111,12 @@ class WorkflowEngine:
         # (branch==* preconditions are advisory only)
         self.history.append(self.current)
         self.current = target
+        if success:
+            self.outputs["last_token"] = success
+            self.outputs["last_outcome"] = outcome
         self._save()
-        return {"from": self.history[-1], "to": target, "allowed_next": self.allowed()}
+        return {"from": self.history[-1], "to": target, "allowed_next": self.allowed(),
+                "token": success, "outcome": outcome}
 
     def reset(self):
         self.current="start"; self.history=[]; self.outputs={}

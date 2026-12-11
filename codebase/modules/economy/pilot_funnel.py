@@ -142,6 +142,8 @@ def build(db_path: Optional[str] = None,
                                   manual_payment == payment else "system")}
 
     return {**base, "stages": stages, "manual": manual,
+            "provenance": __import__("modules.economy.provenance",
+                                     fromlist=["stamp"]).stamp(),
             "time_to_first_revenue": ttf,
             "origin_available": {"system": True, "manual": any(
                 v for k, v in manual.items() if k != "revenue_paise")}}

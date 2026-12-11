@@ -55,9 +55,12 @@ def _meta(conn: sqlite3.Connection, indicator: str) -> Dict[str, Any]:
 
 def _class(meta: Dict[str, Any], indicator: str) -> Dict[str, Any]:
     spec = class_spec(indicator)
+    from modules.simulators.popula_dyn.ext.earth.capability_spec import proxy_quality
+    pq = proxy_quality(indicator)
     return {"class": spec["class"], "ceiling": spec.get("ceiling"),
             "floor": spec.get("floor"), "direction": spec.get("direction", "ambiguous"),
             "class_note": spec.get("note"), "ambiguous": indicator in AMBIGUOUS,
+            "proxy_quality": pq["quality"], "proxy_note": pq["note"],
             "density": meta.get("density"), "observations": meta.get("observations", 0)}
 
 
@@ -85,7 +88,8 @@ def build_registry(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
                          "license": None, "licence": None,
                          "coverage": {"years": [None, None], "entities": 0},
                          "class": None, "ceiling": None, "floor": None,
-                         "direction": None, "class_note": "concept, no indicator",
+                         "direction": None, "class_note": "concept, no indicator", "proxy_quality": "weak",
+                          "proxy_note": "concept only, no indicator held",
                          "ambiguous": False, "density": 0.0, "observations": 0,
                          "method_proposal": pillar.get("method", "")})
             continue
@@ -154,6 +158,8 @@ def class_rows(conn: sqlite3.Connection,
                         "direction": row.get("direction"), "density": row.get("density"),
                         "observations": row.get("observations", 0),
                         "ambiguous": row.get("ambiguous", False),
+                        "proxy_quality": row.get("proxy_quality"),
+                        "proxy_note": row.get("proxy_note"),
                         "class_note": row.get("class_note")})
             continue
         meta = _meta(conn, iid)
@@ -167,6 +173,8 @@ def validate_registry(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     """E2 + J2: provenance and a complete licence block for every stored row."""
     problems: List[str] = []
     for r in rows:
+        if r.get("proxy_quality") not in ("strong", "moderate", "weak"):
+            problems.append(f"{r['id']}: proxy_quality missing/invalid (H64)")
         if r["status"] in ("AVAILABLE", "DERIVED"):
             if r["status"] == "AVAILABLE":
                 for key in REQUIRED_AVAILABLE:

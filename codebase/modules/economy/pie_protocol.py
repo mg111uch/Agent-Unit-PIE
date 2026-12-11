@@ -26,6 +26,7 @@ def build_proposal(objective: str, action: str, budget_paise: float,
                    authorization: str = "agent") -> Dict[str, Any]:
     if risk not in RISKS:
         raise ValueError(f"risk must be one of {RISKS}")
+    from modules.economy import provenance as _prov  # H57 CONTRACT §5 stamps
     return {
         "proposal_id": proposal_id or f"prop_{uuid.uuid4().hex[:8]}",
         "objective": objective,
@@ -35,6 +36,9 @@ def build_proposal(objective: str, action: str, budget_paise: float,
         "required_capabilities": list(required_capabilities or []),
         "expected_outcome": dict(expected_outcome or {}),
         "authorization": authorization,
+        # Extra key: FF validateProposal checks required keys only and
+        # tolerates unknown keys (verified in FF pie/commands.js, H57).
+        "provenance": _prov.stamp(),
     }
 
 
@@ -66,5 +70,7 @@ def receipt_to_kernel_event(receipt: Dict[str, Any]) -> Dict[str, Any]:
             "execution_id": r["execution_id"],
             "actual_cost_paise": r["actual_cost_paise"],
             "economic_delta": delta,
+            "provenance": __import__("modules.economy.provenance",
+                                     fromlist=["stamp"]).stamp(),
         },
     }

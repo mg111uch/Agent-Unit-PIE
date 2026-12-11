@@ -4,6 +4,10 @@ PIE research engine: TWN data → vault → discovery → SIM scenarios → grad
 claims. The repo stands on these modules and the handouts under
 `system_devpt_reports/sim_twn/`; nothing depends on a handout to run.
 
+As-built import architecture (generated, H62/D13-C): `ARCHITECTURE_AS_BUILT.md`
+in this directory — SCCs, closing edges, drift classification, non-import
+dependencies; regenerate with `scripts/dev/architecture_asbuilt.py --write`.
+
 ## Module map
 
 | Module | Path | Role |

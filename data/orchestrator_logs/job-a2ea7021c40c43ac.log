@@ -1,0 +1,8 @@
+$ /home/manigupt/miniconda3/envs/myenv/bin/python codebase/modules/orchestrator/examples/resumable_demo.py --items 5 --delay 0.02 --checkpoint /tmp/pytest-of-manigupt/pytest-16/test_submit_run_success_regist0/ck.json --out /tmp/pytest-of-manigupt/pytest-16/test_submit_run_success_regist0/out.json
+child_pid=9396
+done 0
+done 1
+done 2
+done 3
+done 4
+complete 5 items

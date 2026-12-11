@@ -1185,7 +1185,7 @@
  "gates": [
   {
    "name": "G1",
-   "status": "pass",
+   "status": "fail",
    "split": {
     "by": "window end year",
     "train": "<= 2000",
@@ -1294,7 +1294,7 @@
   },
   {
    "name": "G6",
-   "status": "pass",
+   "status": "fail",
    "split": {
     "by": "country",
     "train": "all observed countries",
@@ -1304,7 +1304,7 @@
   },
   {
    "name": "G7",
-   "status": "fail",
+   "status": "pass",
    "split": {
     "by": "country_hash",
     "rule": "sha256(ISO3) mod 3 == 0 holds out",
@@ -1320,7 +1320,7 @@
   },
   {
    "name": "G8",
-   "status": "pass",
+   "status": "fail",
    "split": {
     "by": "country_hash",
     "rule": "sha256(ISO3) mod 3 == 0 holds out",
@@ -1336,7 +1336,7 @@
   },
   {
    "name": "G9",
-   "status": "unavailable",
+   "status": "pass",
    "split": {
     "by": "country_hash",
     "rule": "sha256(ISO3) mod 3 == 0 holds out",

@@ -2435,9 +2435,9 @@
  "ledger": {
   "version": "h21-v1",
   "clean": true,
-  "sourcing_slices": 15,
+  "sourcing_slices": 16,
   "gate_slices": 30,
-  "calibration_slices": 4,
+  "calibration_slices": 9,
   "sourcing_sources": [
    "eurostat_cmur",
    "eurostat_mfa",
@@ -2469,7 +2469,9 @@
    "wpp_2024"
   ],
   "calibration_sources": [
+   "derived:pwt_110",
    "pwt_110",
+   "wdi_sp_dyn_cdrt_in",
    "wdi_sp_pop_totl"
   ],
   "overlaps": 0,
@@ -2496,6 +2498,22 @@
       0.1,
       0.9
      ]
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "depreciation_rate",
+     "years": [
+      1970,
+      1989
+     ],
+     "countries": "all",
+     "use": "sourcing",
+     "parameter": "capital_depreciation",
+     "source_range": [
+      0.03,
+      0.0635
+     ],
+     "quantiles": null
     },
     {
      "source_id": "pwt_110",
@@ -2801,6 +2819,66 @@
      "use": "calibration",
      "target": "population_growth",
      "free_because": "G3 uses 2019"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "hc",
+     "years": [
+      1970,
+      1989
+     ],
+     "countries": "all",
+     "use": "calibration",
+     "target": "human_capital_growth",
+     "free_because": "G7 uses 1990-2014; no prior uses hc"
+    },
+    {
+     "source_id": "wdi_sp_dyn_cdrt_in",
+     "variable": "death_rate",
+     "years": [
+      1970,
+      1989
+     ],
+     "countries": "all",
+     "use": "calibration",
+     "target": "death_rate",
+     "free_because": "sourcing uses 2020-2024; no gate uses 1970-1989"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "emp",
+     "years": [
+      1970,
+      1989
+     ],
+     "countries": "all",
+     "use": "calibration",
+     "target": "employment_rate",
+     "free_because": "G7 uses 1990-2014; WDI population 1970-1990 is free"
+    },
+    {
+     "source_id": "derived:pwt_110",
+     "variable": "investment_share*rgdpna/rnna - capital growth",
+     "years": [
+      1970,
+      1989
+     ],
+     "countries": "all",
+     "use": "calibration",
+     "target": "implied_depreciation",
+     "free_because": "derived from the three free PWT slices above"
+    },
+    {
+     "source_id": "pwt_110",
+     "variable": "rtfpna",
+     "years": [
+      1970,
+      1989
+     ],
+     "countries": "all",
+     "use": "calibration",
+     "target": "tfp_growth",
+     "free_because": "G7 uses 1990-2014; no prior uses rtfpna"
     },
     {
      "source_id": "wdi_ny_gdp_mktp_kd",

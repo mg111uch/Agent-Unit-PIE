@@ -49,7 +49,7 @@
       "id": "validate",
       "goal": "Check contract schema, references, initial/terminal and reachability",
       "inputs": ["states", "events", "transitions"], "preconditions": ["transitions_ok"],
-      "actions": ["validate_artifact", "advance_if_ok"], "outputs": ["validation"],
+      "actions": ["validate_artifact", "advance_if_ok", "pie.run_affected on touched code"], "outputs": ["validation"],
       "success": ["validated"], "failure": ["invalid_graph"],
       "next": ["export", "transitions"], "mdRef": "sm_graph_authoring.md#validate"
     },

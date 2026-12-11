@@ -7,6 +7,8 @@ each pass.
 | File | Contents |
 |---|---|
 | `PROJECT_RULES.md` | Standing rules for every handout (procedure, hard rules, doc conventions) — read first |
+| `pie_batch4_handouts/BATCH4_AGENT_HANDOFF.md` | **Batch 4 entry point** — H55 complete 2026-12-10, H56–H59 `PROPOSED`, session-start packet, human gates, definition of done |
+| `rules_registry.md` | H55 policy-as-code: generated rules/closure/guard/cycle report (source `rules_registry.json`, generator `scripts/dev/rules_registry.py`) |
 | `ARCHITECTURE.md` | module map, data flow, validation/reporting contract, integration view, open items |
 | `capability_index.md` | H44→H53 Civilizational Capability Index v1.1 — class-aware registry, scale-only Scale Index (3/9), access floors, three emissions variants, noise flags, rolling pace, v0/v1/v1.1 registry, D9 memo (measurement only) |
 | `D9_capability_targets_memo.md` | H53 options memo (A/B/C) for D9 — proposal, recommendation `PRO` = C |
@@ -29,6 +31,90 @@ Module contracts live next to the code:
 - `system_devpt_reports/populaDyn_simu/ext/README.md` — new SIM code contract
 
 Master doc set remains `system_devpt_reports/00_README_master.md`. The H01 frozen-file guard (`scripts/ops/freeze_manifest.py`) is complemented by the STR-01 freeze guard (`data/workflows/freeze.json` + `scripts/ops/check_freeze.py`) in CI.
+
+
+**H60 (2026-12-11)** — Store-coverage guard & workspace durability: 17-store registry, CI/health/Brief guard (90.9%, gaps flagged), no-git hashed workspace snapshot (218 files, restore 218/218), commit plan, test-key encryption proof; U1–U9 MET, U10 PARTIAL (pre-existing perf guard). See `pie_batch5_handouts/H60_store_coverage_workspace_durability.md` §10 + `H60_commit_plan.md`.
+
+
+**H61 (2026-12-11)** — Closure burn-down I & meta-guard: 15 probes (13 VERIFIED, 2 PARTIAL, 0 FAILED), closures 26/43; meta-guard + rule_index/retirement; FIN-04 busy_timeout fixed; 5 MANUAL→guard conversions; unit-tag memo+tagging (no backfill); amendments A/B/C applied. See `pie_batch5_handouts/H61_closure_burndown_meta_guard.md` §10.
+
+
+**H62 (2026-12-11)** — Architecture conformance (D13=C Hybrid): generated as-built doc, cycle ratchet (SCCs 4→3 after hypothesis-pair fix), module-admission guard, non-import deps table; workflow gained risk-based delta gate. See `pie_batch5_handouts/H62_architecture_conformance_admission.md` §10 + `ARCHITECTURE_AS_BUILT.md`.
+
+
+**H63 (2026-12-11)** — Units gaps & gate re-evaluation: top-4 sourced audit (materials basis declared via UNEP; labour/energy-price/finance unresolved with missing-data statements), orchestrator gates job (20s), stamp 3/11, all failed gates classified, VoI list. See `pie_batch5_handouts/H63_gate_reevaluation.md`.
+
+
+**H64 (2026-12-11)** — Scale Index v1.2: hashed guardrail pre-registration (D12=C two-part), concern-counted admissibility, low-base + proxy-quality rules, coverage 5/9 (IND 3.007, WLD 1.306), D9 evidence updated. See `pie_batch5_handouts/H64_scale_index_v12_report.md`.
+
+## Handout history > H55
+
+Rules registry (39 rules from PROJECT_RULES/CONTRACT/HANDOVER/STR-01/money-outreach:
+19 ENFORCED, 5 PARTIAL, 15 MANUAL, 0 BROKEN), 4 Import Linter forbidden contracts
+KEPT (`.importlinter`, import-linter 2.17 BSD pinned in `requirements-dev.txt`),
+restored `tests/test_integration_contract.py` static guard, closure verification
+(11/43 closed S1/S2 checked — top-11 probes in `scripts/dev/closure_checks.py`;
+32 flagged UNVERIFIED CLOSURE), 3 guards (descriptor, owning-Unit ratchet,
+closed-without-check), 4 AST import cycles reported. Amendment proposals for
+PROJECT_RULES/D6/closure-rule are diffs in `pie_batch4_handouts/H55_amendment_proposals.md`
+(not applied — human-owned). Evidence: `rules_registry.md`, §10 of the H55 handout.
+
+## Handout history > H56
+
+Stateful/property invariant harness (Hypothesis 6.170.40, MPL-2.0, dev-only):
+6 machines + claim-ladder property (`tests/test_h56_*.py`, support in
+`tests/h56_support.py`) over outbox, pilot ledger, outreach cap, approvals
+tiers, provenance tiers, data-use ledger, frozen claim ladder — reference
+models are plain dicts/sets; each machine documents why a unit test would not
+suffice (sequence-shaped defects). Profiles: fast derandomized in CI
+(fast tier +25 s), deep on-demand (`H56_PROFILE=deep`, pass recorded
+2026-12-10, 35.3 s). Three scratch mutations (ack omission, opt-out removal,
+cap always-ok) all caught — counterexamples in
+`pie_batch4_handouts/H56_mutation_records.md`. FF money-plane leg NOT
+ATTEMPTED (PIE-only by human choice). No real defect found.
+
+## Handout history > H57
+
+Provenance-stamp completion: `provenance.stamp()` carries all five CONTRACT
+§5 fields (model_version from the SMDE registry's latest promoted model,
+data_manifest_version from run_store, fee/template file-primary in
+`data/economy/provenance.json` with env override — human decision
+2026-12-10; unset stamps are loud `_UNKNOWN`, never silent). `fiscal_runs`
+gained additive stamp + `unit_id` columns (snapshot-verified migration;
+legacy rows `_UNKNOWN_HISTORICAL`, scratch-tested; live table had 0 rows).
+New fiscal writes require an owning Unit (scenario evaluations exempted
+explicitly). Stamps now also ride proposals, kernel events/signals, digest,
+and funnel. Completeness + Unit-offender counts live in State Brief
+`rules.stamps` (`economy/stamp_probe.py`); INT-06 closure probe VERIFIED.
+Evidence: `tests/test_h57_stamps.py`, CONTRACT §5/§6.
+
+## Handout history > H58
+
+Units/dimensional layer (`ext/units_layer/`, Pint boundary-only): quantity
+registry over gate anchors (4/4 DECLARED), start-state vars, 132 params
+(16 DECLARED / 102 INFERRED / 14 UNDECLARED), state vars, outputs;
+sourced conversions only (anchors.json) + total↔per-capita identity;
+fail-closed mismatch raises (total vs per-capita, constant vs current,
+unsourced materials). Gap ledger (8, VoI-ranked) heads: labour anchor,
+materials scale, energy-flow price, finance anchor. Perf guard:
+median-of-3 @1e4 = 382–409 steps/s vs H09 baseline 373.2 (85% floor).
+Package is `units_layer`, not `units` — `ext/units.py` is the H17 engine
+module. Audit: `scripts/sim/engine/units_audit.py` →
+`data/reports/units_audit.json`; Brief `rules.units`; registry rule U-01.
+
+## Handout history > H59
+
+Durable experiment orchestrator (`codebase/modules/orchestrator/`, CLI
+`scripts/ops/orchestrator.py`): thin SQLite queue (`data/orchestrator.db`)
+chosen over Snakemake/doit/huey in `H59_recon_memo.md` (human decision).
+One worker, ≤3 cores nice'd, at most one heavy job, heartbeat→stale,
+dedupe on (git, args-hash, manifests, seed), checkpoint/resume protocol,
+run_store registration only at terminal states, wall+CPU accounting.
+Job types: rehearsal, deep-property, capability-index, sobol, benchmark,
+resumable-demo — all executed for real through the queue. Entrypoint
+guard blocks outreach/money/provider paths; systemd unit
+`deploy/pie-orchestrator.service` ships **disabled** (human enables).
+Brief: `rules.jobs`. Registry rules ORC-01/ORC-02.
 
 ## Standing rules
 

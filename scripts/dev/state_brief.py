@@ -294,11 +294,31 @@ def _healthcheck() -> dict:
     return {"rc": p.returncode, **data}
 
 
+def _store_coverage() -> dict:
+    cmd = [sys.executable, str(ROOT / "scripts" / "ops" / "store_coverage.py"),
+           "--check", "--json"]
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+    data = json.loads(p.stdout) if p.stdout.strip().startswith("{") else None
+    if data is None:
+        raise RuntimeError(f"no JSON (rc={p.returncode}): {(p.stderr or '').strip()[-200:]}")
+    snaps = sorted((ROOT / "data" / "backups").glob("*-workspace-manifest.json"))
+    snap = {}
+    if snaps:
+        m = json.loads(snaps[-1].read_text(encoding="utf-8"))
+        import time as _time
+        snap = {"manifest": snaps[-1].name, "changed_files": m.get("changed_files"),
+                "age_hours": round((_time.time() - snaps[-1].stat().st_mtime) / 3600.0, 1)}
+    return {"ok": data["ok"], "coverage_pct": data["coverage_pct_authoritative_in_latest_backup"],
+            "gaps": data["gaps"], "latest_manifest": data["latest_backup_manifest"],
+            "workspace_snapshot": snap}
+
+
 def sec_ops() -> dict:
     from kernel.durability import report as durability_report
     dur = durability_report()
     src = "kernel.durability.report"
     return {
+        "store_coverage": _probe("scripts/ops/store_coverage.py --check", _store_coverage),
         "backup": _m(dur.get("backup"), src),
         "integrity": _m({k: v.get("ok") for k, v in (dur.get("stores") or {}).items()}, src),
         "missing_stores": _m(dur.get("missing"), src),
@@ -496,11 +516,75 @@ def sec_work() -> dict:
     }
 
 
+def _h56_deep_last():
+    path = ROOT / "data/reports/h56_deep_result.json"
+    if not path.exists():
+        return "not run"
+    try:
+        d = _read_json(path)
+        return {"date": d.get("date"), "result": d.get("result"),
+                "duration_s": d.get("duration_s")}
+    except Exception as e:
+        return f"unreadable: {e}"
+
+
+def _arch_summary(data, summ) -> dict:
+    import rules_registry as rr
+    r = rr.architecture_ratchet(data)
+    return {"cycles": len(r["sccs"]), "intra_edges": len(r["intra_edges"]),
+            "admission": summ.get("admission_violations") or "clean",
+            "ratchet": r["problems"] or "clean"}
+
+
+def sec_rules() -> dict:
+    import rules_registry as rr
+    data = rr.load_registry()
+    summ = rr.summarize(data, with_probes=True, with_cycles=False)
+    src = "scripts/dev/rules_registry.py:summarize"
+    return {
+        "summary": _m({"rules": summ["rules_total"], "by_status": summ["rules_by_status"],
+                       "by_enforcement": summ["rules_by_enforcement"]}, src),
+        "closures": _m({"checked": summ["closures_checked"],
+                        "s1_s2_total": summ["closures_s1_s2_total"],
+                        "unverified": len(summ["closures_unverified"])}, src),
+        "burndown": _m({
+            "verified": sum(1 for c in summ["closures"] if c.get("probe_status") == "VERIFIED"),
+            "partial": sum(1 for c in summ["closures"] if c.get("probe_status") == "PARTIAL"),
+            "manual_attested": 0, "failed": 0,
+            "unverified": len(summ["closures_unverified"]),
+            "total": summ["closures_s1_s2_total"]}, src),
+        "unverified_closures": _m(summ["closures_unverified"], src),
+        "guards": _m({"descriptor": summ["guard_descriptor_violations"],
+                      "unit_new": summ["guard_unit_new"],
+                      "unit_flagged_baseline": summ["guard_unit_flagged"]}, src),
+        "invariants": _m({"machines": len(summ.get("invariants") or []),
+                          "deep_last": _h56_deep_last()}, src),
+        "stamps": _probe("modules.economy.stamp_probe.completeness_probe",
+                         lambda: __import__("modules.economy.stamp_probe",
+                                            fromlist=["completeness_probe"]
+                                            ).completeness_probe()),
+        "units": _probe("ext.units_layer.audit:coverage",
+                        lambda: __import__(
+                            "modules.simulators.popula_dyn.ext.units_layer.audit",
+                            fromlist=["coverage"]).coverage()),
+        "jobs": _probe("orchestrator.store:accounting", _jobs_summary),
+        "architecture": _probe("rules_registry.architecture_ratchet",
+                               lambda: _arch_summary(data, summ)),
+    }
+
+
+def _jobs_summary() -> dict:
+    from modules.orchestrator import store
+    if not Path(store.db_path()).exists():
+        return {"queue_db": "absent (never submitted; probe does not create it)"}
+    return store.accounting()
+
+
 SECTIONS = (
     ("revenue", sec_revenue), ("kernel", sec_kernel), ("ops", sec_ops),
     ("security", sec_security), ("tests", sec_tests), ("docs", sec_docs),
     ("index", sec_index), ("cost", sec_cost), ("readiness", sec_readiness),
-    ("rehearsal", sec_rehearsal),
+    ("rehearsal", sec_rehearsal), ("rules", sec_rules),
     ("work", sec_work),
 )
 
@@ -528,7 +612,14 @@ def _batch_facts(sections: dict) -> str:
     dur_issues = val(["kernel", "doctor_warnings"]) or []
     docs = val(["docs", "doc_parity"]) or {}
     sf = val(["docs", "open_silent_fallbacks"]) or []
+    rules = val(["rules", "summary"]) or {}
+    closures = val(["rules", "closures"]) or {}
+    inv = val(["rules", "invariants"]) or {}
     return "\n".join([
+        f"- Rules (H55): {rules.get('by_status') or 'unknown'} · closures "
+        f"{closures.get('checked', '?')}/{closures.get('s1_s2_total', '?')} checked · "
+        f"unverified={closures.get('unverified', '?')} · H56 invariants={inv.get('machines', '?')} "
+        f"deep_last={inv.get('deep_last', '?')}",
         f"- CI (local): {ci.get('overall', 'unknown')} · "
         f"{ci.get('steps', '?')} steps · failed={ci.get('failed') or 'none'} · "
         f"skipped={len(ci.get('skipped') or [])}",

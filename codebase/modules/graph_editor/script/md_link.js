@@ -93,6 +93,7 @@ export async function updateMdUI() {
 }
 
 async function onFileChange() {
+    if (state.readOnly) return;
     const n = state.sel && state.sel.type === 'node' ? nodeById(state.sel.id) : null;
     if (!n) return;
     const file = mdFileInput.value.trim();
@@ -112,6 +113,7 @@ async function onFileChange() {
 }
 
 async function onSectionChange() {
+    if (state.readOnly) return;
     const n = state.sel && state.sel.type === 'node' ? nodeById(state.sel.id) : null;
     if (!n) return;
     const file = mdFileInput.value.trim();
@@ -128,6 +130,7 @@ async function onSectionChange() {
 }
 
 function clearMd() {
+    if (state.readOnly) return;
     const n = state.sel && state.sel.type === 'node' ? nodeById(state.sel.id) : null;
     if (!n || !n.mdRef) return;
     pushUndo();

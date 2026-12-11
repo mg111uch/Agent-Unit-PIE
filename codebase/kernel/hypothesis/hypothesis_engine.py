@@ -62,7 +62,8 @@ class HypothesisEngine:
         if not force:
             from kernel.hypothesis.contradiction_gate import check_hypothesis_contradiction
             blocked, conflicts = check_hypothesis_contradiction(
-                title, description, category, predictions or [])
+                title, description, category, predictions or [],
+                hypotheses=self.hypotheses)
             if blocked:
                 return {"blocked": True,
                         "reason": "Contradicts existing hypothesis. Resolve prior claim or re-run with force=True after user approval.",

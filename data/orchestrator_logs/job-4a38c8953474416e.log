@@ -1,0 +1,9 @@
+$ /home/manigupt/miniconda3/envs/myenv/bin/python -m pytest -q tests/test_h54_rehearsal_boundary.py::test_cross_process_rehearsal_passes_on_scratch
+child_pid=14555
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/test_h54_rehearsal_boundary.py:108
+  /home/manigupt/Hello/Agentic_Unit_PIE/tests/test_h54_rehearsal_boundary.py:108: PytestUnknownMarkWarning: Unknown pytest.mark.slow - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    @pytest.mark.slow
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html

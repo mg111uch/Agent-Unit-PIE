@@ -93,7 +93,20 @@ def connect(db_path: Optional[str] = None) -> sqlite3.Connection:
     p.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(str(p))
     con.execute("PRAGMA journal_mode=WAL")
+    con.execute("PRAGMA busy_timeout=5000")  # FIN-04/H61: match kernel persistence
     return con
+
+
+def migrate_unit_tags(con: sqlite3.Connection) -> None:
+    """H61: additive unit_id on ledger-like tables. Old rows stay NULL —
+    backfill needs a human ownership decision (H61_unit_tag_memo.md)."""
+    for t in ("prospects", "approvals", "proposals"):
+        try:
+            cols = {r[1] for r in con.execute(f"PRAGMA table_info({t})")}
+            if cols and "unit_id" not in cols:
+                con.execute(f"ALTER TABLE {t} ADD COLUMN unit_id TEXT")
+        except Exception:
+            pass
 
 
 def ensure_schema(db_path: Optional[str] = None) -> str:
@@ -105,6 +118,7 @@ def ensure_schema(db_path: Optional[str] = None) -> str:
         _migrate_opportunities(con)
         _migrate_actor(con)
         migrate_proposals(con)
+        migrate_unit_tags(con)
         con.commit()
     finally:
         con.close()
@@ -305,12 +319,13 @@ def record_prospect(p: Any, db_path: Optional[str] = None,
     try:
         con.executescript(SCHEMA)
         _migrate_actor(con)
+        migrate_unit_tags(con)
         con.execute(
             "INSERT OR IGNORE INTO prospects(prospect_id,company,problem,"
             "region,industry,evidence_json,triggers_json,"
             "estimated_monthly_value,recommended_pilot,contactability,"
-            "confidence,source,no_contact,actor_type,actor_id,fireflow_id)"
-            " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "confidence,source,no_contact,actor_type,actor_id,fireflow_id,unit_id)"
+            " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (d["prospect_id"], d["company"], d["problem"],
              d.get("region", ""), d.get("industry", ""),
              json.dumps(d.get("evidence", [])),
@@ -321,7 +336,8 @@ def record_prospect(p: Any, db_path: Optional[str] = None,
              d.get("source", ""), int(bool(d.get("no_contact", False))),
              d.get("actor_type", fields["actor_type"]),
              d.get("actor_id", fields["actor_id"]),
-             str(d.get("fireflow_id", "") or "")))
+             str(d.get("fireflow_id", "") or ""),
+             d.get("unit_id") or None))
         con.commit()
         return d["prospect_id"]
     finally:

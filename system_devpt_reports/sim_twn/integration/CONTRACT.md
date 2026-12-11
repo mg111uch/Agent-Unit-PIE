@@ -82,9 +82,9 @@ Every outcome crossing a module boundary carries:
 
 | Stamp | Source today | Gap |
 |---|---|---|
-| `model_version` | SMDE registry (`data/discovery/models.json`) | not yet in `economy/fiscal_runs` |
-| `data_manifest_version` | `common/run_store.data_manifest_version()` | absent from economy stamp |
-| `fee_policy_version` | `economy/provenance._versions()` (`PIE_FEE_POLICY_VERSION` or `data/economy/provenance.json`) | present, defaults to `_UNKNOWN` |
+| `model_version` | SMDE registry (`data/discovery/models.json`) | **closed H57** — carried in `economy/fiscal_runs` + `provenance.stamp()`; check `tests/test_h57_stamps.py`, probe `economy.stamp_probe` |
+| `data_manifest_version` | `common/run_store.data_manifest_version()` | **closed H57** — same check/probe as above |
+| `fee_policy_version` | `economy/provenance._versions()` — **file primary** (`data/economy/provenance.json`, human-set from FF `fee_config`), env `PIE_FEE_POLICY_VERSION` overrides | present; when unset stamps `_UNKNOWN` **loudly** (warning + State Brief `rules.stamps`), never silently. `offer_template_version` likewise. Pre-H57 rows: `_UNKNOWN_HISTORICAL` |
 
 Ledger-like rows are tagged by the owning Unit (`unit_id`, FF `units.unit_id`;
 vault rows by `city_id`). A row without an owning Unit is rejected in review,
@@ -98,6 +98,15 @@ region text. Only verified entries exist (`delhi_ua`, `kanpur_ua`, both from
 unknown region text returns `unmapped`. FF keeps `region` as free text, so
 the map fixes the spelling this repo sends — it is not a claim that FF holds
 that region, and it never promotes a tier.
+
+**Adding a mapping (H57 procedure):** (1) evidence first — the vault
+`city_id` must exist in `data/vault/cities.json` (id or alias) and the FF
+region text must be observed (export/doc), both cited in the entry's
+`verified_from`; (2) add the entry to `id_map.json` only — no code change;
+(3) verify with `ids.to_fireflow(...)` returning `mapped`, unknown ids still
+`unmapped` (`tests/test_h57_stamps.py::test_id_map_procedure_on_scratch_root`
+exercises the mechanism on a scratch root; the live map stays exactly the
+verified set until evidence is provided).
 
 ## 7. Approval asks
 

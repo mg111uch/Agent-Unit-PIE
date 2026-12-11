@@ -1,0 +1,49 @@
+[importlinter]
+include_external_packages = True
+root_packages =
+    modules.data_vault
+    modules.model_discovery
+    modules.simulators.popula_dyn.ext
+    modules.economy
+    modules.stock_analyser
+    agent_core
+    kernel
+
+[importlinter:contract:forbidden-data-vault-economy-stock]
+name = CONTRACT §2: data_vault must not import economy ledger, stock store, or agent_core
+type = forbidden
+source_modules =
+    modules.data_vault
+forbidden_modules =
+    modules.economy
+    modules.stock_analyser
+    agent_core
+
+[importlinter:contract:forbidden-model-discovery-economy-stock]
+name = CONTRACT §2: model_discovery must not import economy ledger, stock store, or agent_core
+type = forbidden
+source_modules =
+    modules.model_discovery
+forbidden_modules =
+    modules.economy
+    modules.stock_analyser
+    agent_core
+
+[importlinter:contract:forbidden-ext-ledger-stock-agentcore]
+name = CONTRACT §2: SIM ext must not import economy ledger writers, stock store, or agent_core (pie_protocol proposal builder is the one allowed economy import)
+type = forbidden
+source_modules =
+    modules.simulators.popula_dyn.ext
+forbidden_modules =
+    modules.economy.ledger
+    modules.stock_analyser
+    agent_core
+
+[importlinter:contract:forbidden-kernel-economy-stock-sim]
+name = Kernel substrate must not import economy or stock_analyser
+type = forbidden
+source_modules =
+    kernel
+forbidden_modules =
+    modules.economy
+    modules.stock_analyser

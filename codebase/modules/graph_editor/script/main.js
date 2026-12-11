@@ -8,6 +8,8 @@ import { setTool } from './interactions.js';
 importFromUrl('main_agent.json')
     .then(() => {
         setCurrentFile('main_agent.json');
+        const picker = document.getElementById('graph-picker');
+        if (picker) picker.value = 'main_agent.json';
         updateRefUI();
         updateMdUI();
         setDirty(false);

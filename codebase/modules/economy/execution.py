@@ -64,7 +64,7 @@ def record_outcome_tx(tx_id: str, actual_revenue: float, actual_cost: float,
         run=f"outcome:{tx_id}", policy=brow.get("name", f"experiment:{tx_id}"),
         costs={"staged": staged, "actual": cost},
         benefits={"revenue": rev}, source="experiment",
-        welfare=brow.get("welfare", profit),
+        welfare=brow.get("welfare", profit), unit_id=str(unit),
         passed=brow.get("pass", profit >= 0), db_path=db_path)
     return {"profit": profit, "adjustment_tx": adj,
             "ledger_balance": capital.balance(unit, db_path),

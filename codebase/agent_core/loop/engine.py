@@ -136,6 +136,13 @@ def iter_agent_events(
     context_info = ""
     if retrieve_context:
         context_info = retrieve_kernel_context(user_input, log=log_context)
+    try:  # Batch D pre-chat: last session's handoff (<=300 tok), fail-silent
+        from kernel.session_log import build_handoff as _build_handoff
+        _handoff = _build_handoff()
+        if _handoff:
+            context_info = (_handoff + "\n" + context_info).strip()
+    except Exception:
+        pass
 
     state = session_state if session_state is not None else SessionState()
     state.begin_turn()
@@ -185,6 +192,13 @@ def iter_agent_events(
         )
     finally:
         reset_session_state(_state_token)
+        try:  # Batch D post-chat: persist worklog delta, never break the turn
+            from kernel.session_log import write_worklog_from_state
+            write_worklog_from_state(
+                state=state,
+                session_id=session_id or conversation_id or "native-session")
+        except Exception:
+            pass
         try:
             if msg_store is not None and session_id:
                 from agent_core.config import WORKFLOW_LEARN_SESSION_END, WORKFLOW_LEARN_GRAPH_EVOLVE

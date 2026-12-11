@@ -8,7 +8,7 @@
   "D3": {"title": "Runner host, schedule, INR cap", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Gates timer enablement; always-on host, one morning IST run, cap = current llm_cost cap."},
   "D4": {"title": "CCI weighting", "state": "CONFIRMED", "decided_at": "2026-12-06", "owner": "human", "note": "Equal weights over covered pillars."},
   "D5": {"title": "ICP + three SKUs", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Batch 3; Kanpur-Unnao-Lucknow engineering/export MSMEs."},
-  "D6": {"title": "integration/CONTRACT.md approve or reject", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Decide after reading the file (unseen)."},
+  "D6": {"title": "integration/CONTRACT.md approve or reject", "state": "APPROVED", "decided_at": "2026-11-14", "owner": "human", "note": "§1/§3/§4 approved by user 2026-11-14 (CONTRACT.md header). Applied H61 (amendment B, approved 2026-12-11)."},
   "D7": {"title": "Test runner", "state": "RESOLVED", "decided_at": "2026-12-07", "owner": "human", "note": "jest is the project runner. Node v26.14.0 LTS + npm 11.21.3 installed user-space on 2026-12-07; jest runs 18/25 suites (7 pre-existing schema-race suites). bun remains for backend/tests/ only."},
   "D8": {"title": "Freeze new research-engine mechanisms", "state": "PENDING", "decided_at": null, "owner": "human", "note": "Data/units/gates work allowed meanwhile."},
   "D9": {"title": "What '1000x' means and over what horizon", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Composite vs pillar; 50/100/200y; H49 refines."},

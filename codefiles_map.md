@@ -1,7 +1,7 @@
 ## Codebase size
-Total files processed: 684
-Total lines of code: 106984
-Total tokens: 1009596
+Total files processed: 841
+Total lines of code: 129337
+Total tokens: 1295408
 ## End Codebase size
 
 ## Directory Structure 

@@ -307,10 +307,13 @@ def check_observation_contradiction(topic: str, new_meta: Dict) -> Tuple[bool, L
             conflicts.append({"node_id": n.node_id, "title": n.title, "premise": n.content[:120], "symbolic": True, "reason": f"opposite outcome {new_meta.get('outcome')} vs {existing_meta.get('outcome')}", "baseline": new_meta.get("baseline")})
     return (len(conflicts) > 0, conflicts)
 
-def check_hypothesis_contradiction(title: str, description: str, category: str, predictions: List[str] = None) -> Tuple[bool, List[Dict]]:
-    from kernel.hypothesis.hypothesis_engine import hypothesis_engine
+def check_hypothesis_contradiction(title: str, description: str, category: str, predictions: List[str] = None, hypotheses=None) -> Tuple[bool, List[Dict]]:
+    """H62 cycle fix: the caller supplies existing hypotheses (the engine
+    passes its own dict) so this module never imports hypothesis_engine.
+    ``hypotheses`` may be a mapping id->hypothesis or an iterable."""
+    vals = hypotheses.values() if hasattr(hypotheses, "values") else (hypotheses or [])
     conflicts = []
-    for h in hypothesis_engine.hypotheses.values():
+    for h in vals:
         if category != "general" and h.category != category:
             continue
         sim_title = _similar(title, h.title)

@@ -1,0 +1,56 @@
+{
+ "schema": "guardrails-prereg/1",
+ "version": 1,
+ "handout": "H64",
+ "created_at": "2026-12-11",
+ "decision": "D12=C two-part rule (human decision 2026-12-11, strategist PRO option c)",
+ "disclosure": "POST-HOC PRIMARY: H53 emission variants were seen before a primary was fixed (IND: per-capita +90.09% breach, absolute +152.03% breach, intensity -20.38% pass). The primary below is chosen on principle, not fit; the v1.2 report shows verdict sensitivity to alternatives (a) and (b).",
+ "principle": "The Scale Index multiplies activity, so admissibility requires relative decoupling (intensity improving effectively) without absolute pressure growth beyond the ceiling.",
+ "counting": "Admissibility counts CONCERNS with an effective breach, not variants. Diagnostics are shown but do not vote.",
+ "noise_rule": "n<5 annual observations or 95% OLS interval on the change includes zero (existing NOISE_MIN_OBS/NOISE_Z); sparse series breach only above NOISE_MAX_CHANGE_PCT.",
+ "concerns": [
+  {
+   "id": "environment",
+   "primary": {
+    "rule": "two-part",
+    "intensity_must": "improve effectively (change<0 and not within noise)",
+    "absolute_ceiling_pct": 0.0,
+    "ceiling_justification": "0% = no absolute growth allowed while scale multiplies (strictest principled ceiling); sensitivity at +10% shown in report"
+   },
+   "diagnostics": [
+    "per_capita",
+    "intensity",
+    "absolute"
+   ],
+   "tolerance_pct": 0.0,
+   "min_density": 0.5
+  },
+  {
+   "id": "inequality",
+   "primary": {
+    "indicator": "gini",
+    "rule": "not worse than baseline year (effective breach only)"
+   },
+   "diagnostics": [
+    "gini"
+   ],
+   "tolerance_pct": 0.0,
+   "min_density": 0.5
+  },
+  {
+   "id": "mortality",
+   "primary": {
+    "indicator": "death_rate",
+    "rule": "not worse than baseline year (effective breach only)"
+   },
+   "diagnostics": [
+    "death_rate"
+   ],
+   "tolerance_pct": 0.0,
+   "min_density": 0.5
+  }
+ ],
+ "sensitivity": "Report environment verdict under (a) absolute-primary, (b) intensity-primary, (c) two-part, plus ceiling sensitivity at 0% and +10%.",
+ "supersedes": null,
+ "sha256": "468d42f68e625903f81abff2563eda17c6ee020755200618bc3148b3358b736f"
+}

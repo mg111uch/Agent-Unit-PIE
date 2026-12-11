@@ -29,6 +29,21 @@ from agent_core.tools.meta_ops import (
     cross_file_edit,
     check_before_edit,
 )
+from agent_core.tools.harness_tools import (
+    close_handout,
+    compact_history,
+    context_budget,
+    env_probe,
+    handout_step,
+    module_profile,
+    md_outline,
+    recon_pack,
+    run_affected,
+    session_delta,
+    session_summary,
+    structured_read,
+    tool_result_fetch,
+)
 from agent_core.tools.git_ops import (
     git_status,
     git_diff,
@@ -643,6 +658,103 @@ def _register_all():
          {"mode": str_p("One of: summary (default), full, candidates, evolve")}),
     ])
     _register_stored_chains()
+    _register([
+        ("close_handout", close_handout, CAT_META,
+         "One-call handout close-out transaction: validate-all then apply "
+         "section-10 append, PLAN_STATE row, README section, status edits, "
+         "iteration record, Brief regen, doc-parity check. dry_run=true validates only.",
+         {"handout_path": str_p("Handout file to append section10 to"),
+          "section10": str_p("Completion-block markdown to append"),
+          "plan_state_row": str_p("Full PLAN_STATE table row line"),
+          "plan_state_after": str_p("Handout id whose row precedes the new row (e.g. H58)"),
+          "readme_section": obj_p("Section insert {path, marker, text}", additionalProperties=True),
+          "edits": arr_p("object", "Exact-once {path, old_string, new_string} edits (optional when confirming by draft_token)"),
+          "appends": arr_p("object", "{path, text} EOF appends"),
+          "iteration_spec": obj_p("record_iteration spec dict", additionalProperties=True),
+          "regen_brief": bool_p("Regenerate State Brief after writes (default true)"),
+          "parity_check": bool_p("Run doc-parity gate after writes (default true)"),
+          "dry_run": bool_p("Validate only, apply nothing"),
+          "draft_token": str_p("Confirm a prior dry_run by token (no payload resend)")}),
+        ("handout_step", handout_step, CAT_META,
+         "One-call handout SM step: compact status or advance with produced "
+         "dict + success token (failure tokens accepted honestly). Returns "
+         "compact {current, allowed, history, last_token} instead of full status.",
+         {"handout": str_p("Handout id e.g. H63 (key handout:<ID>)"),
+          "key": str_p("Full workflow-state key (overrides handout)"),
+          "action": str_p("status (default) | compact | advance"),
+          "target": str_p("Advance target node (action=advance)"),
+          "produced": obj_p("Produced outputs dict for advance", additionalProperties=True),
+          "success": str_p("Success/failure token for current node"),
+          "graph": str_p("Workflow graph path or basename"),
+          "persist": bool_p("Persist state (default true)")}),
+        ("structured_read", structured_read, CAT_META,
+         "JSON projection: select dot-paths (a.b[0].c, comma-separated) from a "
+         "JSON file and return only those fields instead of the whole dump.",
+         {"path": str_p("JSON file path relative to workspace", req=True),
+          "select": str_p("Comma-separated dot paths to project (omit for top-level keys)")}),
+        ("md_outline", md_outline, CAT_META,
+         "Markdown heading map: level/title/line/span-lines/words per heading — "
+         "jump to a section instead of reading the whole document.",
+         {"path": str_p("Markdown file path relative to workspace", req=True)}),
+        ("env_probe", env_probe, CAT_META,
+         "One-call environment sanity: myenv imports (mcp/pint/hypothesis/"
+         "importlinter), handout workflow validation, rules check, kernel doctor — compact verdicts.",
+         {}),
+        ("context_budget", context_budget, CAT_META,
+         "Agent's own context-token estimate: with session_id budgets stored messages "
+         "(history/tool-result breakdown); without, live SessionState counters in-loop.",
+         {"session_id": str_p("Stored session id to budget"),
+          "limit": int_p("Max messages to load (default 200)")}),
+        ("compact_history", compact_history, CAT_META,
+         "Deterministic extractive compaction of a stored session (or supplied messages): "
+         "goal + touched files + recent turns with token before/after. No LLM call.",
+         {"session_id": str_p("Stored session id to compact"),
+          "messages": arr_p("object", "Supplied messages [{role, content}]"),
+          "limit": int_p("Max messages to load (default 500)")}),
+        ("module_profile", module_profile, CAT_META,
+         "Import-time profile (-X importtime subprocess): top-N modules by cumulative/self "
+         "time, optional baseline module delta_us comparison.",
+         {"module": str_p("Module to import and profile (req)", req=True),
+          "top_n": int_p("Rows to return (default 15)"),
+          "baseline": str_p("Baseline module for delta comparison")}),
+        ("tool_result_fetch", tool_result_fetch, CAT_META,
+         "Fetch a slice (offset/limit chars) of a truncated MCP tool result by "
+         "digest_id from the truncation tail. Full text lives in kernel.db generic_memory.",
+         {"digest_id": str_p("Digest id from truncation tail (req)", req=True),
+          "offset": int_p("Char offset (default 0)"),
+          "limit": int_p("Chars to return (default 4000)")}),
+        ("session_summary", session_summary, CAT_META,
+         "Session worklog + file facts (kernel.db generic_memory): record a session delta, "
+         "render the <=300-token handoff, or store/fetch verified facts keyed by file. "
+         "actions: summary (default) | record | handoff | fact | facts.",
+         {"action": str_p("summary | record | handoff | fact | facts"),
+          "session_id": str_p("Session id for record/fact"),
+          "files_changed": arr_p("object", "[{path, summary}] for record"),
+          "decisions": arr_p("string", "Decisions for record"),
+          "pending": arr_p("string", "Pending todos for record"),
+          "blockers": arr_p("string", "Blockers for record"),
+          "token_estimate": int_p("Token estimate for record"),
+          "file": str_p("File path for fact/facts"),
+          "fact": str_p("Verified fact text (action=fact)"),
+          "paths": arr_p("string", "Files to pull facts/handoff for"),
+          "last": int_p("How many recent sessions for summary (default 1)")}),
+        ("recon_pack", recon_pack, CAT_META,
+         "Handout-driven recon in one call: backticked paths (existence+LOC), "
+         "file:symbol mentions (AST-verified), criteria ids, loophole-register "
+         "status for mentioned ids, CI baseline from ci_local_run.json.",
+         {"handout_path": str_p("Handout/design doc path relative to workspace", req=True)}),
+        ("run_affected", run_affected, CAT_META,
+         "Map changed files to candidate tests (content-token scan), run them, "
+         "return correct pass/fail counts, failed ids, first error lines, and "
+         "warnings collapsed by message. run=false returns the test list only.",
+         {"paths": arr_p("string", "Changed file paths relative to workspace", req=True),
+          "run": bool_p("Execute pytest (default true)"),
+          "timeout_s": int_p("Pytest timeout seconds (default 900)")}),
+        ("session_delta", session_delta, CAT_META,
+         "Session-start delta packet: last recorded iteration excerpt, newest "
+         "PLAN_STATE rows, last CI state, top unverified closures — instead of "
+         "re-reading the static session-start file list.", {}),
+    ])
     registry.register_lazy(CAT_DEBATE, _register_debate_tools)
     registry.register_lazy(CAT_SIM, _register_sim_tools)
     registry.register_lazy(CAT_ECONOMIC, _register_economic_tools)

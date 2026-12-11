@@ -161,7 +161,10 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true
+   "not_tuned": true,
+   "classification": "model structure",
+   "classification_evidence": "urban adoption 0 in calibration run sits outside held-out band at >=1 horizon; adoption mechanism absent/zero in pack, units comparable (multiples)",
+   "classification_source": "H63 h63_classify_gates.py"
   },
   {
    "id": "gate_g10",
@@ -243,7 +246,10 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true
+   "not_tuned": true,
+   "classification": "model structure",
+   "classification_evidence": "engine median growth SD 9.57%/yr vs held-out p90 9.48%; shock-draw amplitude parameterisation, not a basis artefact",
+   "classification_source": "H63 h63_classify_gates.py"
   },
   {
    "id": "gate_g11",
@@ -288,7 +294,10 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true
+   "not_tuned": true,
+   "classification": "data gap",
+   "classification_evidence": "median-age MAE tolerance tight vs naive baseline; WPP carries no age distribution in vault, dependency ratio is a derived proxy (finding text)",
+   "classification_source": "H63 h63_classify_gates.py"
   },
   {
    "id": "gate_g2",
@@ -376,7 +385,10 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true
+   "not_tuned": true,
+   "classification": "real mismatch",
+   "classification_evidence": "held-out agglomeration beta 1.149 [1.115,1.185] vs engine 1.000-1.050; dimensionless elasticity on both sides, CI excludes engine",
+   "classification_source": "H63 h63_classify_gates.py"
   },
   {
    "id": "gate_g3",
@@ -487,7 +499,10 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true
+   "not_tuned": true,
+   "classification": "model structure",
+   "classification_evidence": "density_stress subcheck passes; role_status elasticity has opposite sign to held-out countries \u2014 sign/mechanism error, not a unit issue",
+   "classification_source": "H63 h63_classify_gates.py"
   },
   {
    "id": "gate_g5",
@@ -586,7 +601,10 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true
+   "not_tuned": true,
+   "classification": "data gap",
+   "classification_evidence": "GDP/NSDP legs compare engine constant-2017 output to vault current-price NSDP (rbi_nsdp_table19) with no declared deflator (gap-constant-current-deflator); like-for-like comparison blocked until deflator fetched",
+   "classification_source": "H63 h63_classify_gates.py"
   },
   {
    "id": "gate_g6",
@@ -635,7 +653,10 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true
+   "not_tuned": true,
+   "classification": "data gap",
+   "classification_evidence": "energy CAGR outside held-out band while capex-flow->kg_oe stock conversion has no sourced energy price (gap-energy-flow-price, INFERRED-NEEDS-REVIEW)",
+   "classification_source": "H63 h63_classify_gates.py"
   },
   {
    "id": "gate_g8",
@@ -691,7 +712,10 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true
+   "not_tuned": true,
+   "classification": "real mismatch",
+   "classification_evidence": "structural-change speed beta -0.0067/yr vs held-out -0.0030 [-0.0066,0.0006]; rates comparable, engine speed outside interval",
+   "classification_source": "H63 h63_classify_gates.py"
   },
   {
    "id": "governor_no_gain",

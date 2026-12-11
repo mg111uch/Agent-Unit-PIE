@@ -1,0 +1,57 @@
+$ /home/manigupt/miniconda3/envs/myenv/bin/python scripts/sim/engine/run_gates.py
+child_pid=16624
+STYLIZED-FACT GATES (h25-v1) — 3/11 passed (8 fail, 0 unavailable)
+
+  G1  fail        growth frontier
+      urban adoption 0 is outside the observed test band for at least one horizon; reported, not tuned
+  G2  fail        urban scaling
+      held-out output beta 1.149 [1.115, 1.185] (n=3877); engine agglomeration beta 1.000-1.050 (urban 1.000, futuristic 1.050). engine outside the CI; reported, not tuned. India beta 1.049 [0.991, 1.099] (n=663), engine insid
+  G3  fail        demographic transition
+      density_stress: matches sign and slope within the held-out 95% CI; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95%
+  G4  pass        capital-output and savings
+      investment_share: pass (engine value is inside the held-out p10-p90 band); savings_rate: pass (engine value is inside the held-out p10-p90 band). Capital-output is 3.519 against an observed median of 3.857730141532604; i
+  G5  fail        engine backcast
+      population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 36.3% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 32.1% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff le
+  G6  fail        world materials and energy
+      energy: fail (engine energy CAGR is outside the observed country p10-p90 band; reported, not tuned); closed_earth: descriptive (H19 closed Earth fixes supply; the engine grows an energy stock, so the two are compared des
+  G7  pass        growth accounting
+      capital_share: pass; tfp_share: pass. Engine run: urban pack calibration (shares only), 20 years, alpha=0.490 from the train fold; observed 1990-2014, n_test=38, n_train=82.
+  G8  fail        conditional convergence
+      observed beta=-0.0030/yr per log income (95% CI -0.0066..0.0006, n=53); engine beta=-0.0067 over a 3.0x TFP gap. engine speed is outside the held-out interval; reported, not tuned
+  G9  pass        material intensity trend
+      observed DMC-per-GDP decline p10/median/p90 0.24%/1.13%/3.34% per year (n=11); engine 3.25%/yr. engine trend is inside the held-out band
+  G10 fail        growth volatility
+      held-out annual growth SD p10/median/p90 2.76%/4.73%/9.48% per year (n=63); engine median SD 9.57% from 105 drawn shocks over 24 paths. engine volatility is outside the held-out band; reported, not tuned. Inside by incom
+  G11 fail        age structure
+      held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored
+
+HEADLINE (MECHANISTIC_SCENARIO)
+  all_widened  reach 100x 75.6% 1000x 1.2% dual 100x 52.8% 1000x 1.2%
+  hybrid       reach 100x 24.1% 1000x 0.0% dual 100x 19.1% 1000x 0.0%
+  shock-adjusted (H25, current defaults):
+    all_widened  none      dual 100x 67.8% 1000x 32.8% recovery n/ay
+    all_widened  recession dual 100x 64.4% 1000x 20.3% recovery 1.0y
+    all_widened  global    dual 100x 67.2% 1000x 30.3% recovery 1.0y
+    hybrid       none      dual 100x 70.0% 1000x 21.6% recovery n/ay
+    hybrid       recession dual 100x 63.1% 1000x 10.9% recovery 1.0y
+    hybrid       global    dual 100x 69.7% 1000x 19.7% recovery 1.0y
+    governor rule_planner         dual 0.00 multiple 65.3 worst continuity
+    governor rule_market          dual 0.00 multiple 43.2 worst continuity
+    governor rule_mixed           dual 0.00 multiple 50.8 worst continuity
+    governor optimizer            dual 0.00 multiple 65.3 worst continuity
+    governor agent_hook_disabled  dual 0.00 multiple 78.6 worst continuity
+
+LEDGER data/reports/data_use_ledger.json: 16 sourcing slices, 30 gate slices, 0 overlap(s), clean
+
+MODEL GAPS
+  [open] gate_g1 — G1 fail: urban adoption 0 is outside the observed test band for at least one horizon; reported, not tuned
+  [open] gate_g2 — G2 fail: held-out output beta 1.149 [1.115, 1.185] (n=3877); engine agglomeration beta 1.000-1.050 (urban 1.000, futuristic 1.050). engine outside the CI; reported, not tuned. Indi
+  [open] gate_g3 — G3 fail: density_stress: matches sign and slope within the held-out 95% CI; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: s
+  [open] gate_g5 — G5 fail: population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 36.3% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 32.1% vs baseline 16.0% on n=31.
+  [open] gate_g6 — G6 fail: energy: fail (engine energy CAGR is outside the observed country p10-p90 band; reported, not tuned); closed_earth: descriptive (H19 closed Earth fixes supply; the engine g
+  [open] gate_g8 — G8 fail: observed beta=-0.0030/yr per log income (95% CI -0.0066..0.0006, n=53); engine beta=-0.0067 over a 3.0x TFP gap. engine speed is outside the held-out interval; reported, n
+  [open] gate_g10 — G10 fail: held-out annual growth SD p10/median/p90 2.76%/4.73%/9.48% per year (n=63); engine median SD 9.57% from 105 drawn shocks over 24 paths. engine volatility is outside the h
+  [open] gate_g11 — G11 fail: held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP 
+
+stored: data/reports/gates.json
+model gaps: 59 rows ({'open': 27, 'documented': 22, 'blocked': 10})

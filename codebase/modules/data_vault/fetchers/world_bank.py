@@ -56,6 +56,8 @@ EXT_INDICATORS = {
     "SP.POP.SCIE.RD.P6": "Researchers in R&D (per million people)",
     "TX.VAL.TECH.MF.ZS": "High-technology exports (% of manufactured exports)",
     "IP.PAT.RESD": "Patent applications, residents",
+    "IP.TMK.TOTL": "Trademark applications, total",
+    "IP.JNL.ARTS.SC": "Scientific and technical journal articles",
     "IT.NET.USER.ZS": "Individuals using the Internet (% of population)",
     "NV.IND.MANF.KD": "Manufacturing, value added (constant 2015 US$)",
     "NV.IND.MANF.ZS": "Manufacturing, value added (% of GDP)",

@@ -4,3 +4,4 @@ fastapi uvicorn
 google-genai
 openai
 jwt
+mcp==1.30.0

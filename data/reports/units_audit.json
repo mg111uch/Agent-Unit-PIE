@@ -1,0 +1,1688 @@
+{
+ "schema": "units_audit/1",
+ "coverage": {
+  "gate_anchors": {
+   "total": 4,
+   "declared": 4,
+   "inferred_needs_review": 0,
+   "undeclared": 0,
+   "pct_declared": 100.0
+  },
+  "start_state": {
+   "total": 6,
+   "declared": 4,
+   "inferred_needs_review": 2,
+   "undeclared": 0,
+   "pct_declared": 66.7
+  },
+  "parameters": {
+   "total": 132,
+   "declared": 16,
+   "inferred_needs_review": 102,
+   "undeclared": 14,
+   "pct_declared": 12.1
+  },
+  "state_variables": {
+   "total": 10,
+   "declared": 4,
+   "inferred_needs_review": 5,
+   "undeclared": 1,
+   "pct_declared": 40.0
+  },
+  "outputs": {
+   "total": 6,
+   "declared": 5,
+   "inferred_needs_review": 0,
+   "undeclared": 1,
+   "pct_declared": 83.3
+  }
+ },
+ "quantities": {
+  "gate_anchors": [
+   {
+    "name": "capital",
+    "kind": "gate_anchor",
+    "dimension": "million 2017 US$ (PWT capital stock basis)",
+    "unit": "million 2017 US$ (PWT capital stock basis)",
+    "source": "pwt_110",
+    "status": "DECLARED",
+    "engine_unit": "index capital",
+    "truth": "derived"
+   },
+   {
+    "name": "energy",
+    "kind": "gate_anchor",
+    "dimension": "energy_service/time",
+    "unit": "kg oil equivalent per year",
+    "source": "wdi_eg_use_pcap_kg_oe",
+    "status": "DECLARED",
+    "engine_unit": "index energy",
+    "truth": "derived"
+   },
+   {
+    "name": "materials",
+    "kind": "gate_anchor",
+    "dimension": "mass/time",
+    "unit": "tonnes per year",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "engine_unit": "index materials",
+    "truth": "unsourced"
+   },
+   {
+    "name": "output",
+    "kind": "gate_anchor",
+    "dimension": "million 2017 US$ per year (PWT real GDP basis)",
+    "unit": "million 2017 US$ per year (PWT real GDP basis)",
+    "source": "pwt_110",
+    "status": "DECLARED",
+    "engine_unit": "index output",
+    "truth": "derived"
+   },
+   {
+    "name": "population",
+    "kind": "gate_anchor",
+    "dimension": "person",
+    "unit": "people",
+    "source": "twins_series_delhi",
+    "status": "DECLARED",
+    "engine_unit": "people (index and real are the same)",
+    "truth": "observed"
+   }
+  ],
+  "parameters": [
+   {
+    "name": "agglomeration_exponent",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "area_km2",
+    "kind": "parameter",
+    "dimension": "area",
+    "unit": "km2",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "automation_rate",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "automation_substitution",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "birth_rate",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "rate/yr",
+    "source": "owid_crude_birth_rate",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "capital_depreciation",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "rate/yr",
+    "source": "pwt_110",
+    "status": "DECLARED",
+    "price_basis": "2017 US$ constant (PWT)",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "capital_growth_cap",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "multiple/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "capital_learning_rate",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "elasticity",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "capital_reinvest_rate",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "pwt_110",
+    "status": "DECLARED",
+    "price_basis": "2017 US$ constant (PWT)",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "capital_service_rate",
+    "kind": "parameter",
+    "dimension": "service/yr",
+    "unit": "service/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "capital_unit_cost",
+    "kind": "parameter",
+    "dimension": "index",
+    "unit": "index",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "catch_up_absorption",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "coordination_congestion",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "coordination_congestion_half",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "coordination_depreciation",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "rate/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "coordination_growth",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "rate/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "coordination_scale_elast",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "elasticity",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "coordination_scale_reference",
+    "kind": "parameter",
+    "dimension": "person",
+    "unit": "people",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "coordination_service_rate",
+    "kind": "parameter",
+    "dimension": "service/yr",
+    "unit": "service/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "credit_base",
+    "kind": "parameter",
+    "dimension": "index",
+    "unit": "index",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "death_rate",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "rate/yr",
+    "source": "wdi_sp_dyn_cdrt_in",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "demand_closure",
+    "kind": "parameter",
+    "dimension": "categorical",
+    "unit": "categorical",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "demand_service_rate",
+    "kind": "parameter",
+    "dimension": "service/yr",
+    "unit": "service/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "demographic_transition_weight",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "density_exponent",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "elasticity",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "density_fertility_coef",
+    "kind": "parameter",
+    "dimension": "log TFR per log persons per km2",
+    "unit": "log TFR per log persons per km2",
+    "source": "wpp_2024",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "density_form",
+    "kind": "parameter",
+    "dimension": "categorical",
+    "unit": "categorical",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "density_half",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "density_reference",
+    "kind": "parameter",
+    "dimension": "people/km2",
+    "unit": "people/km2",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "density_sharpness",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "density_stress_weight",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "density_threshold",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "dependency_ratio_max",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "employment_target",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_build_rate",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_capacity_margin",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_capex_share",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_growth_cap",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "multiple/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_intensity_decline",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "wdi_eg_use_pcap_kg_oe",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_learning_rate",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "elasticity",
+    "source": "owid_lcoe",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_renewable_learning",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "elasticity",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_renewable_max",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_renewable_premium",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_renewable_rate",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_service_rate",
+    "kind": "parameter",
+    "dimension": "service/yr",
+    "unit": "service/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "energy_unit_cost",
+    "kind": "parameter",
+    "dimension": "index",
+    "unit": "index",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "engel_income_scale",
+    "kind": "parameter",
+    "dimension": "output/person (engine index)",
+    "unit": "output/person",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "per-capita"
+   },
+   {
+    "name": "engel_saturation",
+    "kind": "parameter",
+    "dimension": "output/person (engine index)",
+    "unit": "output/person",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "per-capita"
+   },
+   {
+    "name": "finance_collateral_fraction",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "finance_interest_rate",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "rate/yr",
+    "source": "wdi_fr_inr_lend",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "finance_service_rate",
+    "kind": "parameter",
+    "dimension": "service/yr",
+    "unit": "service/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "frontier_gap",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "frontier_growth",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "full_util_threshold",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_action_risk_threshold",
+    "kind": "parameter",
+    "dimension": "categorical",
+    "unit": "categorical",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_approval_budget_share",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_borrow_limit",
+    "kind": "parameter",
+    "dimension": "[0,1]",
+    "unit": "[0,1]",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_collection_rate",
+    "kind": "parameter",
+    "dimension": "[0,1]",
+    "unit": "[0,1]",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_coordination_floor",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_coordination_form",
+    "kind": "parameter",
+    "dimension": "categorical",
+    "unit": "categorical",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_gap_fiscal_weight",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_gap_institutional_weight",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_implementation_gap",
+    "kind": "parameter",
+    "dimension": "[0,1]",
+    "unit": "[0,1]",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_information_delay_years",
+    "kind": "parameter",
+    "dimension": "time",
+    "unit": "years",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_institutional_decay",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "rate/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_institutional_growth",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "rate/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_legitimacy_inequality_weight",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_observation_noise",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_optimizer_mismatch",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "gov_tax_base_fraction",
+    "kind": "parameter",
+    "dimension": "[0,1]",
+    "unit": "[0,1]",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "horizon_years",
+    "kind": "parameter",
+    "dimension": "time",
+    "unit": "years",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "human_capital_max",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "human_capital_rate",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "implausible_growth_threshold",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "rate/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "income_reference",
+    "kind": "parameter",
+    "dimension": "currency2017/person/time",
+    "unit": "million 2017 US$ per person per year",
+    "source": "pwt_110",
+    "status": "DECLARED",
+    "price_basis": "2017 US$ constant (PWT)",
+    "normalisation": "per-capita"
+   },
+   {
+    "name": "initial_demand",
+    "kind": "parameter",
+    "dimension": "index",
+    "unit": "index",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "labor_participation",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "wdi_sl_tlf_cact_zs",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "labor_service_rate",
+    "kind": "parameter",
+    "dimension": "service/yr",
+    "unit": "service/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "land_density_effect",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "land_service_rate",
+    "kind": "parameter",
+    "dimension": "service/yr",
+    "unit": "service/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "learning_by_doing_rate",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "materials_extraction",
+    "kind": "parameter",
+    "dimension": "index/yr",
+    "unit": "index/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "materials_extraction_budget",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "materials_intensity_decline",
+    "kind": "parameter",
+    "dimension": "1/time",
+    "unit": "share/yr",
+    "source": "eurostat_mfa",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "materials_recycling",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "eurostat_cmur",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "materials_reserve",
+    "kind": "parameter",
+    "dimension": "stock",
+    "unit": "stock",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "materials_scarcity_exponent",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "elasticity",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "materials_service_rate",
+    "kind": "parameter",
+    "dimension": "service/yr",
+    "unit": "service/yr",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "need_capital",
+    "kind": "parameter",
+    "dimension": "output unit",
+    "unit": "output unit",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "need_coordination",
+    "kind": "parameter",
+    "dimension": "output unit",
+    "unit": "output unit",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "need_demand",
+    "kind": "parameter",
+    "dimension": "output unit",
+    "unit": "output unit",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "need_energy",
+    "kind": "parameter",
+    "dimension": "output unit",
+    "unit": "output unit",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "need_finance",
+    "kind": "parameter",
+    "dimension": "output unit",
+    "unit": "output unit",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "need_labor",
+    "kind": "parameter",
+    "dimension": "output unit",
+    "unit": "output unit",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "need_land",
+    "kind": "parameter",
+    "dimension": "output unit",
+    "unit": "output unit",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "need_materials",
+    "kind": "parameter",
+    "dimension": "output unit",
+    "unit": "output unit",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "ownership_broadness",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "population",
+    "kind": "parameter",
+    "dimension": "person",
+    "unit": "people",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "population_clamp",
+    "kind": "parameter",
+    "dimension": "mode",
+    "unit": "mode",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "profit_leakage",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "profit_share",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "record_every_years",
+    "kind": "parameter",
+    "dimension": "time",
+    "unit": "years",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "replacement_fertility",
+    "kind": "parameter",
+    "dimension": "births/woman",
+    "unit": "births/woman",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "role_exponent",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "elasticity",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "role_form",
+    "kind": "parameter",
+    "dimension": "categorical",
+    "unit": "categorical",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "role_half",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "role_sharpness",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "role_status_weight",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "role_threshold",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "savings_rate",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "wdi_ny_gns_ictr_zs",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "social_withdrawal_weight",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "state_cap",
+    "kind": "parameter",
+    "dimension": "index",
+    "unit": "index",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "subsistence_demand",
+    "kind": "parameter",
+    "dimension": "output/person (engine index)",
+    "unit": "output/person",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "per-capita"
+   },
+   {
+    "name": "substitution_sigma",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "elasticity",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "transition_autonomy",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "transition_education",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "transition_exponent",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "elasticity",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "transition_form",
+    "kind": "parameter",
+    "dimension": "categorical",
+    "unit": "categorical",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "transition_half",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "transition_income_coef",
+    "kind": "parameter",
+    "dimension": "log TFR per log income",
+    "unit": "log TFR per log income",
+    "source": "wpp_2024",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "transition_sharpness",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "transition_threshold",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "transition_urbanization",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "wdi_sp_urb_totl_in_zs",
+    "status": "DECLARED",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "wage_share",
+    "kind": "parameter",
+    "dimension": "dimensionless",
+    "unit": "share",
+    "source": "pwt_110",
+    "status": "DECLARED",
+    "price_basis": "2017 US$ constant (PWT)",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "weight_capital",
+    "kind": "parameter",
+    "dimension": "weight",
+    "unit": "weight",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "weight_coordination",
+    "kind": "parameter",
+    "dimension": "weight",
+    "unit": "weight",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "weight_demand",
+    "kind": "parameter",
+    "dimension": "weight",
+    "unit": "weight",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "weight_energy",
+    "kind": "parameter",
+    "dimension": "weight",
+    "unit": "weight",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "weight_finance",
+    "kind": "parameter",
+    "dimension": "weight",
+    "unit": "weight",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "weight_labor",
+    "kind": "parameter",
+    "dimension": "weight",
+    "unit": "weight",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "weight_land",
+    "kind": "parameter",
+    "dimension": "weight",
+    "unit": "weight",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   },
+   {
+    "name": "weight_materials",
+    "kind": "parameter",
+    "dimension": "weight",
+    "unit": "weight",
+    "source": "unsourced",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "price_basis": "unspecified",
+    "normalisation": "unspecified"
+   }
+  ],
+  "state_variables": [
+   {
+    "name": "capital",
+    "kind": "state_variable",
+    "dimension": "million 2017 US$ (PWT capital stock basis)",
+    "unit": "million 2017 US$ (PWT capital stock basis)",
+    "source": "pwt_110",
+    "status": "DECLARED",
+    "engine_unit": "index capital",
+    "truth": "derived"
+   },
+   {
+    "name": "coordination",
+    "kind": "state_variable",
+    "dimension": "index",
+    "unit": "index",
+    "source": "ext/units.py:DIMENSIONS (model convention)",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "note": "engine-index dimension declared (supply_dim=coordination); no real-unit anchor"
+   },
+   {
+    "name": "demand",
+    "kind": "state_variable",
+    "dimension": "output",
+    "unit": "output",
+    "source": "ext/units.py:DIMENSIONS (model convention)",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "note": "engine-index dimension declared (supply_dim=output); no real-unit anchor"
+   },
+   {
+    "name": "energy",
+    "kind": "state_variable",
+    "dimension": "energy_service/time",
+    "unit": "kg oil equivalent per year",
+    "source": "wdi_eg_use_pcap_kg_oe",
+    "status": "DECLARED",
+    "engine_unit": "index energy",
+    "truth": "derived"
+   },
+   {
+    "name": "finance",
+    "kind": "state_variable",
+    "dimension": "index (capital / baseline)",
+    "unit": "index (capital / baseline)",
+    "source": "ext/units.py:DIMENSIONS (model convention)",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "note": "engine-index dimension declared (supply_dim=finance); no real-unit anchor; legacy mismatch: supply was capital units, need was an output coefficient"
+   },
+   {
+    "name": "labor",
+    "kind": "state_variable",
+    "dimension": "index (labor force / baseline)",
+    "unit": "index (labor force / baseline)",
+    "source": "ext/units.py:DIMENSIONS (model convention)",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "note": "engine-index dimension declared (supply_dim=labor); no real-unit anchor; legacy mismatch: supply was people, need was output-index units"
+   },
+   {
+    "name": "land",
+    "kind": "state_variable",
+    "dimension": "area",
+    "unit": "km2",
+    "source": "ext/units.py:DIMENSIONS (model convention)",
+    "status": "INFERRED-NEEDS-REVIEW",
+    "note": "engine-index dimension declared (supply_dim=land); no real-unit anchor"
+   },
+   {
+    "name": "materials",
+    "kind": "state_variable",
+    "dimension": "mass/time",
+    "unit": "tonnes per year",
+    "source": "unsourced",
+    "status": "UNDECLARED",
+    "engine_unit": "index materials",
+    "truth": "unsourced"
+   },
+   {
+    "name": "output",
+    "kind": "state_variable",
+    "dimension": "million 2017 US$ per year (PWT real GDP basis)",
+    "unit": "million 2017 US$ per year (PWT real GDP basis)",
+    "source": "pwt_110",
+    "status": "DECLARED",
+    "engine_unit": "index output",
+    "truth": "derived"
+   },
+   {
+    "name": "population",
+    "kind": "state_variable",
+    "dimension": "person",
+    "unit": "people",
+    "source": "twins_series_delhi",
+    "status": "DECLARED",
+    "engine_unit": "people (index and real are the same)",
+    "truth": "observed"
+   }
+  ],
+  "outputs": [
+   {
+    "name": "final_multiple",
+    "kind": "output",
+    "dimension": "dimensionless",
+    "unit": "ratio",
+    "source": "ext/aggregate.py:run (final/initial output)",
+    "status": "DECLARED"
+   },
+   {
+    "name": "population",
+    "kind": "output",
+    "dimension": "person",
+    "unit": "people",
+    "source": "anchors.json:population",
+    "status": "DECLARED"
+   },
+   {
+    "name": "output",
+    "kind": "output",
+    "dimension": "currency2017/time",
+    "unit": "million 2017 US$ per year",
+    "source": "anchors.json:output (pwt_110)",
+    "status": "DECLARED"
+   },
+   {
+    "name": "output_per_capita",
+    "kind": "output",
+    "dimension": "currency2017/person/time",
+    "unit": "million 2017 US$ per person per year",
+    "source": "anchors.json:output/population conversion",
+    "status": "DECLARED"
+   },
+   {
+    "name": "capital",
+    "kind": "output",
+    "dimension": "currency2017",
+    "unit": "million 2017 US$",
+    "source": "anchors.json:capital (pwt_110)",
+    "status": "DECLARED"
+   },
+   {
+    "name": "materials",
+    "kind": "output",
+    "dimension": "mass/time",
+    "unit": "tonnes per year",
+    "source": "anchors.json:materials (unsourced)",
+    "status": "UNDECLARED"
+   }
+  ]
+ },
+ "conversions_declared": [
+  {
+   "name": "output_index_to_m2017usd_per_year",
+   "variable": "output",
+   "scale": 1.0,
+   "offset": 0.0,
+   "from": "index output",
+   "to": "million 2017 US$ per year",
+   "source": "anchors.json:output (pwt_110)"
+  },
+  {
+   "name": "capital_index_to_m2017usd",
+   "variable": "capital",
+   "scale": 1.0,
+   "offset": 0.0,
+   "from": "index capital",
+   "to": "million 2017 US$",
+   "source": "anchors.json:capital (pwt_110)"
+  },
+  {
+   "name": "population_identity",
+   "variable": "population",
+   "scale": 1.0,
+   "offset": 0.0,
+   "from": "people",
+   "to": "people",
+   "source": "anchors.json:population (twins_series_delhi)"
+  },
+  {
+   "name": "energy_index_to_kg_oe_per_year",
+   "variable": "energy",
+   "scale": 1.0,
+   "offset": 0.0,
+   "from": "index energy",
+   "to": "kg oil equivalent per year",
+   "source": "anchors.json:energy (wdi_eg_use_pcap_kg_oe)"
+  },
+  {
+   "name": "total_to_per_capita_output",
+   "variable": "output_per_capita",
+   "scale": null,
+   "offset": null,
+   "from": "m2017usd/year",
+   "to": "m2017usd/people/year",
+   "method": "divide/multiply by population (people)",
+   "source": "identity over anchors.json:output + anchors.json:population"
+  },
+  {
+   "name": "capital_output_ratio",
+   "variable": "capital/output",
+   "scale": null,
+   "offset": null,
+   "from": "m2017usd / (m2017usd/year)",
+   "to": "dimensionless years",
+   "method": "same currency scale for capital and output (anchors.json:capital method)",
+   "source": "anchors.json:capital (pwt_110 capital-output ratio init)"
+  }
+ ],
+ "gap_ledger": [
+  {
+   "id": "gap-labor-anchor",
+   "variable": "labor",
+   "blocks": "labor-involved gates/start-state comparisons (H17 labour units mismatch)",
+   "needed": "a fetched labour quantity with unit basis (hours vs persons vs output/person) declared in anchors.json",
+   "voi_rank": 1,
+   "evidence": "no labor entry in anchors.json; ext/units.py LEGACY_MISMATCH['labor'] + labor_index normalized convention (engine-internal only); param need_labor unit='output unit'"
+  },
+  {
+   "id": "gap-materials-scale",
+   "variable": "materials",
+   "blocks": "G9 materials intensity + any materials comparison (anchor scale=None)",
+   "needed": "global extraction/use series fetched into the vault (H19 materials balance)",
+   "voi_rank": 2,
+   "evidence": "anchors.json:materials truth=unsourced; model_gaps gate_g6 materials unavailable"
+  },
+  {
+   "id": "gap-energy-flow-price",
+   "variable": "energy (capex flow)",
+   "blocks": "G6 energy stock dynamics (stock kg_oe/yr vs capex flow in currency)",
+   "needed": "sourced energy price/cost curve converting currency capex to kg_oe stock additions",
+   "voi_rank": 3,
+   "evidence": "anchors.json:energy method note (H21/H23); model_gaps gate_g6 suspected"
+  },
+  {
+   "id": "gap-finance-anchor",
+   "variable": "finance",
+   "blocks": "finance constraint comparisons (H17: finance not an own stock)",
+   "needed": "declared finance stock unit/basis from a fetched source",
+   "voi_rank": 4,
+   "evidence": "no finance entry in anchors.json; ext/units.py LEGACY_MISMATCH['finance'] + finance_index normalized convention (engine-internal only)"
+  },
+  {
+   "id": "gap-ppp-market",
+   "variable": "output (currency basis)",
+   "blocks": "PPP vs market-rate comparisons between PWT (2017 PPP-ish real basis in params) and WDI market series",
+   "needed": "fetched PPP conversion factor series with manifest id",
+   "voi_rank": 5,
+   "evidence": "anchors.json:output basis is PWT real GDP; no PPP factor in vault manifests (recon Q3)"
+  },
+  {
+   "id": "gap-constant-current-deflator",
+   "variable": "output/capital (price basis)",
+   "blocks": "constant-2017 vs current-price comparisons (e.g. NSDP current-price series)",
+   "needed": "fetched deflator series (base year declared) in the vault",
+   "voi_rank": 6,
+   "evidence": "anchors fix 2017 basis; vault NSDP rows are current-price (H05) with no declared deflator"
+  },
+  {
+   "id": "gap-service-assets",
+   "variable": "labor_service_rate/finance_service_rate (service/yr params)",
+   "blocks": "interpreting service flows against output/people stocks",
+   "needed": "declaration of what one 'service' unit is per constraint, from the model convention or a source",
+   "voi_rank": 7,
+   "evidence": "ext/params/registry.json unit='service/yr' (8 rows) \u2014 dimension undefined"
+  },
+  {
+   "id": "gap-capital-output-open-item",
+   "variable": "capital/output conversion",
+   "blocks": "none currently (declared via PWT K/Y init) \u2014 kept visible from H17/H20 open items",
+   "needed": "nothing to declare; revisit only if a gate compares capital across bases",
+   "voi_rank": 8,
+   "evidence": "anchors.json:capital method (sourced pwt_110) \u2014 represented as declared, caveat recorded in audit"
+  }
+ ],
+ "target_direction": "100% DECLARED for gate anchors and start-state variables; parameters/state/outputs rise via sourced declarations only \u2014 never by relabelling"
+}

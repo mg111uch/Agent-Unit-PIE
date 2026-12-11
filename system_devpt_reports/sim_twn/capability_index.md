@@ -1,4 +1,4 @@
-# Civilizational Capability Index v1.1 (H44 → H49 → H53, L2)
+# Civilizational Capability Index v1.2 (H44 → H49 → H53 → H64, L2)
 
 A **measurement framework**, not a forecast. It turns the held country accounts
 (`data/country_accounts.db`, PWT 11.0 + WDI + OWID) into a class-aware registry,
@@ -122,3 +122,17 @@ Engine output is labelled **“economic-output multiple (one pillar proxy)”**.
 The Scale Index is a multi-pillar **scale** ratio; the unit conversion is
 **`UNCONVERTED`**. Claim tiers are `OBSERVED_AGGREGATE` (values) and `DERIVED`
 (composite). No index output is a validated forecast.
+
+## H64 update — v1.2 (2026-12-11)
+
+Guardrails are now **pre-registered** (`guardrails_prereg.json`, hashed,
+D12=C two-part environment rule: intensity must improve effectively AND
+absolute emissions change ≤ 0% ceiling; admissibility counts concerns,
+not variants; post-hoc disclosure with a/b/c sensitivity in the report).
+Scale coverage **5/9 pillars** for IND and WLD (was 3/9): added
+trademark applications, electricity production and derived internet
+users total as scale indicators; low-base smoothed exclusion and
+per-indicator `proxy_quality` fields are enforced in the registry.
+IND Scale Index 3.007 (pace median 5.68%/yr), WLD 1.306 (1.34%/yr);
+environment concern breached for both under the two-part rule.
+Details: `pie_batch5_handouts/H64_scale_index_v12_report.md`. Not a forecast.

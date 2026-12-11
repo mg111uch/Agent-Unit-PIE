@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "id": "handout_implementation",
+    "goal": "Complete handout lifecycle — LLM thinks inside workflow, engine enforces transitions; outer wrapper around the research_development inner loop",
+    "subgraphs": ["research_development.json", "kernel_ops.json"],
+    "determinism": "LLM supplies per-node produced artifacts; engine enforces order, required outputs, success tokens. Human gates are explicit awaiting_human states, never fake-advanced.",
+    "persistence": "Single SQLite data/kernel.db — workflow_states keyed 'handout:<ID>' (current/history/outputs per handout)"
+  },
+  "nodes": [
+    {"id":"start","goal":"Entry — bind one handout id; state persists under handout:<ID> so any session can resume mid-handout","inputs":["handout_id"],"preconditions":[],"actions":["hydrate"],"outputs":[],"success":["entered"],"failure":["error"],"next":["intake"],"x":250,"y":40,"w":150,"h":60,"color":"#d4f0c0","shape":"ellipse","mdRef":"handout_implementation.md#start"},
+    {"id":"intake","goal":"Session-start packet: session_delta + read only the executing handout (PROJECT_RULES §1); record execution mode","inputs":["handout_id"],"preconditions":["entered"],"actions":["pie.session_delta","pie.handout_step(compact)","read_handout (pie.file_skeleton first if >200 lines)","pie.session_summary(handoff)"],"outputs":["packet"],"success":["packet_ready"],"failure":["handout_missing"],"next":["awaiting_human"],"x":250,"y":130,"w":180,"h":80,"color":"#e0e0ff","shape":"rect","mdRef":"handout_implementation.md#intake"},
+    {"id":"awaiting_human","goal":"Human gate: project approval, dependency installs, tool choices, execution mode. Record the decision verbatim; never invent approval","inputs":["packet"],"preconditions":[],"actions":["ask_user (batch all decisions in ONE question call)"],"outputs":["human_decision"],"success":["approved","recon_only","deferred"],"failure":[],"next":["baseline","recon","implement","verify","full_gate","stop"],"x":520,"y":300,"w":190,"h":80,"color":"#ffe0b0","shape":"diamond","mdRef":"handout_implementation.md#awaiting_human"},
+    {"id":"baseline","goal":"Confirm measured baseline before changing anything (local CI once, or reuse a --check-fresh record <=24h with matching fingerprints; record steps/durations)","inputs":["human_decision"],"preconditions":["approved"],"actions":["ci_local.py --check-fresh (reuse if reusable_as_baseline)","ci_local.py --tier fast (only if not reusable)"],"outputs":["ci_baseline"],"success":["baseline_recorded"],"failure":["baseline_red"],"next":["recon","awaiting_human"],"x":250,"y":240,"w":180,"h":80,"color":"#e0e0ff","shape":"rect","mdRef":"handout_implementation.md#baseline"},
+    {"id":"recon","goal":"Answer handout recon questions with evidence (recon_pack + targeted reads); decide approach/tool choices","inputs":["packet","ci_baseline"],"preconditions":["packet_ready"],"actions":["pie.recon_pack","pie.file_skeleton before reads","pie.structured_read for JSON (no python -c dumps)","pie.md_outline for large .md","targeted_reads"],"outputs":["recon_report"],"success":["recon_ready"],"failure":["recon_blocked_missing"],"next":["implement","awaiting_human"],"x":250,"y":350,"w":180,"h":80,"color":"#fff2cc","shape":"rect","mdRef":"handout_implementation.md#recon"},
+    {"id":"implement","goal":"Implement in scope (inner loop: research_development develop.* for module legs); new files only in frozen vicinities; tests alongside","inputs":["recon_report"],"preconditions":["recon_ready"],"actions":["code_edit (pie.check_before_edit before multi-edits)","pie.run_affected for intermediate checks","pie.structured_read for JSON queries","pie.handout_step advance (compact)"],"outputs":["changed_files"],"success":["implementation_done"],"failure":["blocked"],"next":["verify","awaiting_human"],"x":250,"y":460,"w":180,"h":80,"color":"#ffd866","shape":"rect","mdRef":"handout_implementation.md#implement","subgraph":"research_development.json"},
+    {"id":"verify","goal":"Criteria self-check: run affected tests, mutation/failure-injection checks where the handout demands them; honest MET/PARTIAL per criterion","inputs":["changed_files"],"preconditions":["implementation_done"],"actions":["pie.run_affected","criteria_check (honest tri-state)","pie.session_summary(record worklog delta)"],"outputs":["verify_report"],"success":["criteria_met"],"failure":["criteria_unmet"],"next":["full_gate","implement","awaiting_human"],"x":250,"y":570,"w":180,"h":80,"color":"#ffe0b0","shape":"diamond","mdRef":"handout_implementation.md#verify"},
+    {"id":"full_gate","goal":"Gate at close: --tier full when shared substrate touched (kernel/, rules_registry/closure_checks, ci_local, state_brief, economy ledger, agent_core, .importlinter, workflow JSONs) or baseline stale >7d; otherwise recorded delta gate (smoke + affected + cached/fresh steps) justified in gate_report; record counts/timings (one heavy job at a time)","inputs":["verify_report"],"preconditions":["criteria_met"],"actions":["ci_local.py --tier full (substrate touched or baseline stale)","delta: ci_local.py --tier smoke + pie.run_affected + cached/fresh steps (gates_delta)","pie.handout_step advance"],"outputs":["gate_report"],"success":["gates_green","gates_delta"],"failure":["gates_red"],"next":["close","implement"],"x":250,"y":680,"w":180,"h":80,"color":"#ffffff","shape":"rect","mdRef":"handout_implementation.md#full_gate"},
+    {"id":"close","goal":"Close-out transaction: section-10 block, PLAN_STATE row, README handout-history, status flips, iteration record, Brief regen, doc parity (close_handout tool)","inputs":["gate_report"],"preconditions":[],"actions":["pie.close_handout dry_run -> draft_token","pie.close_handout({draft_token}) confirm (no payload resend)","pie.handout_step stop (compact)"],"outputs":["close_report"],"success":["closed"],"failure":["close_failed"],"next":["stop"],"x":250,"y":790,"w":180,"h":70,"color":"#d4f0c0","shape":"rect","mdRef":"handout_implementation.md#close"},
+    {"id":"stop","goal":"Terminal — handout complete (or deferred at awaiting_human); report <=200 words with evidence pointers","inputs":[],"preconditions":[],"actions":[],"outputs":[],"success":["done"],"failure":[],"next":[],"x":250,"y":890,"w":150,"h":60,"color":"#f0c0c0","shape":"ellipse","mdRef":"handout_implementation.md#stop"}
+  ],
+  "edges": [
+    ["start","intake","entered",[]],
+    ["intake","awaiting_human","packet_ready",[]],
+    ["awaiting_human","baseline","approved",[]],
+    ["awaiting_human","recon","recon_only",[]],
+    ["awaiting_human","implement","approved",[]],
+    ["awaiting_human","verify","approved",[]],
+    ["awaiting_human","full_gate","approved",[]],
+    ["awaiting_human","stop","deferred",[]],
+    ["baseline","recon","baseline_recorded",[]],
+    ["baseline","awaiting_human","baseline_red",[]],
+    ["recon","implement","recon_ready",[]],
+    ["recon","awaiting_human","recon_blocked_missing",[]],
+    ["implement","verify","implementation_done",[]],
+    ["implement","awaiting_human","blocked",[]],
+    ["verify","full_gate","criteria_met",[]],
+    ["verify","implement","criteria_unmet",[]],
+    ["verify","awaiting_human","blocked",[]],
+    ["full_gate","close","gates_green",[]],
+    ["full_gate","close","gates_delta",[]],
+    ["full_gate","implement","gates_red",[]],
+    ["close","stop","closed",[]]
+  ]
+}

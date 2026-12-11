@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, Optional
 
-VERSION = "cci-v1.1"
+VERSION = "cci-v1.2"
 CLAIM_TIERS = ("OBSERVED_AGGREGATE", "DERIVED")
 #: H53: four classes, kept deliberately small. Only `scale` indicators enter the
 #: target-bearing Scale Index; bounded shares can inflate early ratios and cannot
@@ -44,6 +44,14 @@ CLASS_SPEC: Dict[str, Dict[str, Any]] = {
                                 "note": "composition share, not access; ambiguous"},
     "patent_applications": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
                             "note": "resident applications; quality differences not captured"},
+    "trademark_applications": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
+                               "note": "total trademark applications; counts differ in quality"},
+    "scientific_articles": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
+                            "note": "journal article counts; field/quality mix not captured"},
+    "electricity_production": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
+                               "note": "physical generation account (kWh)"},
+    "internet_users_total": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
+                             "note": "derived: internet_users_share x population (documented derivation)"},
     "manufacturing_va_const": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better"},
     "manufacturing_va_share": {"class": QUALITY, "floor": 0, "ceiling": 100.0,
                                "direction": "higher_better",
@@ -75,12 +83,57 @@ CLASS_SPEC: Dict[str, Dict[str, Any]] = {
 AMBIGUOUS = {
     "energy_use_pc": "scale quantity, but throughput is not welfare; direction left ambiguous",
     "patent_applications": "counts differ in quality and residency; scale proxy only",
+    "trademark_applications": "application counts differ in filings strategy and grants; scale proxy only",
+    "scientific_articles": "counts differ by field and venue quality; scale proxy only",
     "high_tech_exports_share": "bounded composition share, not access or depth",
     "labor_share": "bounded share; higher is not monotone welfare",
     "investment_share": "policy rate, not a capability level",
     "rd_expenditure_gdp": "policy input; 10% ceiling is a planning convention",
     "renewable_energy_share": "transition adoption with a natural ceiling",
 }
+
+
+#: H64 proxy quality per indicator: how directly the series measures the
+#: capability it stands for. Weak proxies can never be a pillar's only scale
+#: indicator alone — with <2 scale indicators the pillar is not counted anyway.
+PROXY_QUALITY: Dict[str, Dict[str, str]] = {
+    "real_gdp_pwt": {"quality": "strong", "note": "direct real output account (PWT)"},
+    "capital_stock": {"quality": "strong", "note": "direct produced-capital account (PWT)"},
+    "investment_share": {"quality": "moderate", "note": "flow share; policy rate not capability level"},
+    "gdp_per_worker": {"quality": "moderate", "note": "derived output per worker; composition-sensitive"},
+    "capital_per_worker": {"quality": "moderate", "note": "derived capital depth per worker"},
+    "labor_share": {"quality": "moderate", "note": "income share; no monotone welfare reading"},
+    "employment": {"quality": "strong", "note": "direct labour-force level count (PWT)"},
+    "rd_expenditure_gdp": {"quality": "moderate", "note": "input intensity, not research output"},
+    "researchers_per_million": {"quality": "moderate", "note": "headcount density; output quality not captured"},
+    "high_tech_exports_share": {"quality": "weak", "note": "composition share; value/quality not captured"},
+    "patent_applications": {"quality": "weak", "note": "counts differ in quality/residency; counts are not capability"},
+    "trademark_applications": {"quality": "weak", "note": "application counts; grants/quality not captured"},
+    "scientific_articles": {"quality": "moderate", "note": "publication counts; field mix and quality not captured"},
+    "manufacturing_va_const": {"quality": "strong", "note": "direct constant-price production account"},
+    "manufacturing_va_share": {"quality": "moderate", "note": "composition share, not depth"},
+    "energy_use_pc": {"quality": "weak", "note": "throughput per capita; welfare/capability reading ambiguous"},
+    "energy_production_pc": {"quality": "moderate", "note": "production per capita; throughput proxy"},
+    "energy_self_sufficiency": {"quality": "moderate", "note": "ratio diagnostic, not a level"},
+    "energy_imports_share": {"quality": "moderate", "note": "dependence share diagnostic"},
+    "renewable_energy_share": {"quality": "moderate", "note": "transition adoption share"},
+    "electricity_access_share": {"quality": "strong", "note": "direct access measure with natural ceiling"},
+    "internet_users_share": {"quality": "strong", "note": "direct adoption measure with natural ceiling"},
+    "death_rate": {"quality": "strong", "note": "direct mortality rate"},
+    "population": {"quality": "strong", "note": "denominator helper, direct count"},
+    "energy_use_total": {"quality": "strong", "note": "direct physical energy account"},
+    "energy_production": {"quality": "strong", "note": "direct physical production account"},
+    "electricity_production": {"quality": "strong", "note": "direct physical generation account (kWh)"},
+    "internet_users_total": {"quality": "moderate", "note": "derived share x population; inherits share definition"},
+    "gini": {"quality": "strong", "note": "direct inequality measure"},
+    "co2_per_capita": {"quality": "strong", "note": "direct emissions per capita account"},
+    "space_objects_launched": {"quality": "weak", "note": "launch counts conflate constellations with capability"},
+}
+
+
+def proxy_quality(indicator: str) -> Dict[str, str]:
+    return dict(PROXY_QUALITY.get(indicator,
+                                  {"quality": "moderate", "note": "no explicit proxy assessment"}))
 
 
 def class_spec(indicator: str) -> Dict[str, Any]:
@@ -125,16 +178,16 @@ PILLARS: Dict[str, Dict[str, Any]] = {
     "human_productivity": {"label": "Human productivity",
                            "indicators": ["gdp_per_worker", "capital_per_worker", "labor_share"]},
     "scientific_capability": {"label": "Scientific capability",
-                              "indicators": ["rd_expenditure_gdp", "researchers_per_million"]},
+                              "indicators": ["rd_expenditure_gdp", "researchers_per_million", "scientific_articles"]},
     "technological_capability": {"label": "Technological capability",
-                                 "indicators": ["high_tech_exports_share", "patent_applications"]},
+                                 "indicators": ["high_tech_exports_share", "patent_applications", "trademark_applications"]},
     "industrial_capacity": {"label": "Industrial capacity",
                             "indicators": ["manufacturing_va_const", "manufacturing_va_share"]},
     "energy_and_resources": {"label": "Energy & resources",
                              "indicators": ["energy_use_pc", "energy_production_pc",
                                             "energy_self_sufficiency", "renewable_energy_share"]},
     "infrastructure": {"label": "Infrastructure",
-                       "indicators": ["electricity_access_share", "internet_users_share"]},
+                       "indicators": ["electricity_access_share", "internet_users_share", "electricity_production", "internet_users_total"]},
     "civilizational_resilience": {"label": "Civilizational resilience",
                                   "indicators": ["death_rate"],
                                   "method": "Add a second health/adaptation series (e.g. healthy life expectancy) to reach two indicators."},
@@ -158,6 +211,11 @@ INDICATORS: Dict[str, Dict[str, Any]] = {
     "researchers_per_million": {"pillar": "scientific_capability", "unit": "per million people", "status": "AVAILABLE"},
     "high_tech_exports_share": {"pillar": "technological_capability", "unit": "% of manufactured exports", "status": "AVAILABLE"},
     "patent_applications": {"pillar": "technological_capability", "unit": "applications (residents)", "status": "AVAILABLE"},
+    "trademark_applications": {"pillar": "technological_capability", "unit": "applications (total)", "status": "AVAILABLE"},
+    "scientific_articles": {"pillar": "scientific_capability", "unit": "articles", "status": "AVAILABLE"},
+    "electricity_production": {"pillar": "infrastructure", "unit": "kWh", "status": "AVAILABLE"},
+    "internet_users_total": {"pillar": "infrastructure", "unit": "users",
+                             "status": "DERIVED", "inputs": ["internet_users_share", "population"]},
     "manufacturing_va_const": {"pillar": "industrial_capacity", "unit": "constant 2015 US$", "status": "AVAILABLE"},
     "manufacturing_va_share": {"pillar": "industrial_capacity", "unit": "% of GDP", "status": "AVAILABLE"},
     "energy_use_pc": {"pillar": "energy_and_resources", "unit": "kg oil equivalent per person", "status": "AVAILABLE"},
@@ -214,7 +272,10 @@ WEIGHTED_MEAN = {
     "co2_per_capita": ("population", "co2_per_capita"),
 }
 #: World-only helper indicators. Empty in v1: shares are weighted means above.
-WORLD_HELPERS: Dict[str, Any] = {}
+#: H64: internet_users_total derived at world level as weighted share x world pop.
+WORLD_HELPERS: Dict[str, Any] = {
+    "internet_users_total": ("internet_users_share", "population", "share_of"),
+}
 GUARDRAILS = (
     {"id": "mortality", "indicator": "death_rate", "direction": "lower_better",
      "threshold_method": "not worse than the baseline year", "tolerance": 0.0,

@@ -73,6 +73,7 @@ svg.addEventListener('mousedown', (e) => {
     }
 
     if (e.button !== 0) return;
+    if (state.readOnly && state.tool !== 'select') return;  // read-only: no create/edge tools
     const w = toWorld(e.clientX, e.clientY);
     const node = hitNode(w.x, w.y);
 
@@ -83,7 +84,7 @@ svg.addEventListener('mousedown', (e) => {
         return;
     }
 
-    const rs = hitResize(w.x, w.y);
+    const rs = state.readOnly ? null : hitResize(w.x, w.y);
     if (rs) {
         setGesture({ mode: 'resize', node: rs, sx: w.x, sy: w.y, ow: rs.w, oh: rs.h });
         pushUndo();
@@ -92,8 +93,13 @@ svg.addEventListener('mousedown', (e) => {
 
     if (node) {
         state.sel = { type: 'node', id: node.id };
-        setGesture({ mode: 'drag', node, sx: w.x, sy: w.y });
-        pushUndo();
+        if (state.readOnly) {  // select only; drag becomes pan
+            setGesture({ mode: 'pan', sx: e.clientX, sy: e.clientY, ox: view.x, oy: view.y });
+            svg.classList.add('panning');
+        } else {
+            setGesture({ mode: 'drag', node, sx: w.x, sy: w.y });
+            pushUndo();
+        }
         updateSelectionUI();
         return;
     }
@@ -184,7 +190,7 @@ svg.addEventListener('contextmenu', (e) => {
 });
 
 svg.addEventListener('dblclick', (e) => {
-    if (state.tool === 'edge' || state.editing) return;
+    if (state.readOnly || state.tool === 'edge' || state.editing) return;
     const w = toWorld(e.clientX, e.clientY);
     const node = hitNode(w.x, w.y);
     if (node) { state.sel = { type: 'node', id: node.id }; render(); openLabelEditor('node', node.id); return; }
@@ -209,6 +215,7 @@ document.addEventListener('keydown', (e) => {
     if (state.editing) return;
     const tag = document.activeElement.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (state.readOnly && !['v', 'h', 'escape'].includes(e.key.toLowerCase())) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
     if (e.key === 'Escape' && drawing) { setDrawing(null); render(); setStatus('Edge drawing cancelled'); return; }
@@ -235,9 +242,9 @@ document.getElementById('zoom-fit').addEventListener('click', () => {
 });
 
 // ---------- actions ----------
-document.getElementById('btn-undo').addEventListener('click', undo);
-document.getElementById('btn-redo').addEventListener('click', redo);
-document.getElementById('btn-del').addEventListener('click', deleteSel);
+document.getElementById('btn-undo').addEventListener('click', () => { if (!state.readOnly) undo(); });
+document.getElementById('btn-redo').addEventListener('click', () => { if (!state.readOnly) redo(); });
+document.getElementById('btn-del').addEventListener('click', () => { if (!state.readOnly) deleteSel(); });
 document.getElementById('btn-new').addEventListener('click', clearAll);
 
 // ---------- color swatches ----------

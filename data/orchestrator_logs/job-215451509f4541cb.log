@@ -1,0 +1,35 @@
+$ /home/manigupt/miniconda3/envs/myenv/bin/python codebase/modules/orchestrator/examples/resumable_demo.py --items 30 --delay 0.2 --checkpoint /tmp/pytest-of-manigupt/pytest-30/test_crash_stale_then_resume_f0/ck.json --out /tmp/pytest-of-manigupt/pytest-30/test_crash_stale_then_resume_f0/out.json
+child_pid=15059
+done 0
+done 1
+done 2
+$ /home/manigupt/miniconda3/envs/myenv/bin/python codebase/modules/orchestrator/examples/resumable_demo.py --items 30 --delay 0.2 --checkpoint /tmp/pytest-of-manigupt/pytest-30/test_crash_stale_then_resume_f0/ck.json --out /tmp/pytest-of-manigupt/pytest-30/test_crash_stale_then_resume_f0/out.json --resume-from /tmp/pytest-of-manigupt/pytest-30/test_crash_stale_then_resume_f0/ck.json
+child_pid=15060
+done 3
+done 4
+done 5
+done 6
+done 7
+done 8
+done 9
+done 10
+done 11
+done 12
+done 13
+done 14
+done 15
+done 16
+done 17
+done 18
+done 19
+done 20
+done 21
+done 22
+done 23
+done 24
+done 25
+done 26
+done 27
+done 28
+done 29
+complete 30 items

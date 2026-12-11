@@ -1,0 +1,8 @@
+$ /home/manigupt/miniconda3/envs/myenv/bin/python codebase/modules/orchestrator/examples/resumable_demo.py --items 5 --delay 0.05 --checkpoint /tmp/opencode/h59_smoke/ck.json --out /tmp/opencode/h59_smoke/out.json
+child_pid=14035
+done 0
+done 1
+done 2
+done 3
+done 4
+complete 5 items

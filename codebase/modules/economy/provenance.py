@@ -1,27 +1,38 @@
-"""Economic finding provenance (INT-06).
+"""Economic finding provenance (INT-06, completed by H57/CONTRACT §5).
 
 A conversion or margin finding is only valid for the regime that produced it.
 Fee policy is runtime-changeable, so every economic finding carries the
 versions it was learned under:
 
-    stamp() -> {"app_commit", "fee_policy_version", "offer_template_version"}
+    stamp() -> {"app_commit", "fee_policy_version", "offer_template_version",
+                "model_version", "data_manifest_version"}
 
     finding = stamped({"kind": "conversion", "value": 0.11})
     needs_invalidation(finding, current)  # policy bumped since -> True
     mark_historical(finding)              # validity ACTIVE -> HISTORICAL
 
-Versions are read from `data/economy/provenance.json` (or env), because the
-authoritative values live in FireFlow's fee_config, not in PIE.
+Fee/template source decision (H57, human 2026-12-10): FILE primary —
+`data/economy/provenance.json` — with env (`PIE_FEE_POLICY_VERSION` /
+`PIE_OFFER_TEMPLATE_VERSION`) overriding when set. The authoritative values
+live in FireFlow's fee_config (no version string there to copy), so a human
+writes the file from FF; PIE invents no value. While unset, stamps carry
+`_UNKNOWN` ("unversioned") and `stamp()` warns loudly once per process.
+Pre-H57 stored rows are marked `_UNKNOWN_HISTORICAL` by the fiscal
+migration — never back-filled with current values.
 """
 from __future__ import annotations
 
 import json
 import os
+import warnings
 from pathlib import Path
 from typing import Any, Dict, Optional
 
 FINDING_MEMORY_TYPE = "economic_findings"
 _UNKNOWN = "unversioned"
+_UNKNOWN_HISTORICAL = "_UNKNOWN_HISTORICAL"
+UNKNOWN_VALUES = frozenset({"", _UNKNOWN, _UNKNOWN_HISTORICAL})
+_warned_unknown: set = set()
 
 
 def _root() -> Path:
@@ -64,11 +75,78 @@ def _app_commit() -> str:
         return _UNKNOWN
 
 
+def _model_version() -> str:
+    """Latest promoted SMDE model as `model_id@version`, else _UNKNOWN.
+
+    Read lazily through the registry API only; any failure degrades to
+    _UNKNOWN (loud via stamp()), never a guessed version.
+    """
+    try:
+        from modules.model_discovery.registry import ModelRegistry
+        promoted = [m for m in ModelRegistry().models()
+                    if m.get("status") == "promoted" and m.get("model_id")]
+        if not promoted:
+            return _UNKNOWN
+        latest = sorted(promoted, key=lambda m: (str(m["model_id"]),
+                                                 str(m.get("version") or "")))[-1]
+        return f"{latest['model_id']}@{latest.get('version') or _UNKNOWN}"
+    except Exception:
+        return _UNKNOWN
+
+
+def _data_manifest_version() -> str:
+    try:
+        from modules.common.run_store import data_manifest_version
+        return str(data_manifest_version() or _UNKNOWN)
+    except Exception:
+        return _UNKNOWN
+
+
+def _warn_if_unknown(versions: Dict[str, str]) -> None:
+    """Loud, once per process per unknown key: never a silent default (H57 R3)."""
+    for key in ("fee_policy_version", "offer_template_version",
+                "model_version", "data_manifest_version"):
+        if versions.get(key) in UNKNOWN_VALUES and key not in _warned_unknown:
+            _warned_unknown.add(key)
+            warnings.warn(
+                f"provenance stamp {key} is {_UNKNOWN} (unset): set it in "
+                f"data/economy/provenance.json (file primary) or env; "
+                f"outcomes stamped now carry an unknown {key}",
+                UserWarning, stacklevel=3)
+
+
 def stamp() -> Dict[str, str]:
-    """The three version tags every economic finding must carry."""
+    """The five version tags every economic finding must carry (CONTRACT §5)."""
     s = {"app_commit": _app_commit()}
     s.update(_versions())
+    s["model_version"] = _model_version()
+    s["data_manifest_version"] = _data_manifest_version()
+    _warn_if_unknown(s)
     return s
+
+
+def stamp_sources() -> Dict[str, str]:
+    """Where each version came from: env | file | registry | missing."""
+    p = _root() / "economy" / "provenance.json"
+    env_fee = bool(os.environ.get("PIE_FEE_POLICY_VERSION"))
+    env_tpl = bool(os.environ.get("PIE_OFFER_TEMPLATE_VERSION"))
+    file_has = p.exists()
+    data: Dict[str, Any] = {}
+    if file_has:
+        try:
+            data = json.loads(p.read_text() or "{}")
+        except ValueError:
+            data = {}
+    return {
+        "fee_policy_version": "env" if env_fee else
+            ("file" if data.get("fee_policy_version") else "missing"),
+        "offer_template_version": "env" if env_tpl else
+            ("file" if data.get("offer_template_version") else "missing"),
+        "app_commit": "env" if os.environ.get("PIE_APP_COMMIT") else
+            ("file" if data.get("app_commit") else "git"),
+        "model_version": "registry" if _model_version() not in UNKNOWN_VALUES else "missing",
+        "data_manifest_version": "vault" if _data_manifest_version() not in UNKNOWN_VALUES else "missing",
+    }
 
 
 def stamped(payload: Dict[str, Any]) -> Dict[str, Any]:

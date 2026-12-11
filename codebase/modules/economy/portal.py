@@ -25,21 +25,22 @@ PAYMENT_INSTRUCTIONS = ("Pay by bank/UPI against the invoice number. "
 
 
 
-def _connect():
-    con = ledger.connect()
+def _connect(db_path=None):
+    con = ledger.connect(db_path)
     con.row_factory = Row
     return con
 
 _COLS = ("proposal_id", "token_hash", "customer", "title", "price",
          "currency", "status", "deliverable_path", "request_json",
          "created_at", "accepted_at", "accepted_by", "invoice_id",
-         "paid_at", "payment_ref", "expires_at", "revoked_at")
+         "paid_at", "payment_ref", "expires_at", "revoked_at", "unit_id")
 
 
 def _ensure(con) -> None:
     """Create/migrate the store before any portal read or write (H47)."""
     con.executescript(ledger.SCHEMA)
     ledger.migrate_proposals(con)
+    ledger.migrate_unit_tags(con)
 
 
 def _now() -> str:
@@ -59,7 +60,8 @@ def _row(r) -> Dict[str, Any]:
 
 def create(customer: str, title: str, price: float,
            deliverable_path: str = "", request: Optional[Dict[str, Any]] = None,
-           currency: str = "INR", token: Optional[str] = None) -> Dict[str, Any]:
+           currency: str = "INR", token: Optional[str] = None,
+           unit_id: Optional[str] = None, db_path=None) -> Dict[str, Any]:
     """Create a proposal; an explicit token makes a replay idempotent.
 
     `token` is for deterministic callers (the H48 rehearsal). Product callers
@@ -75,7 +77,7 @@ def create(customer: str, title: str, price: float,
     if ledger.PROPOSAL_TTL_DAYS > 0:
         expires = (datetime.now(timezone.utc)
                    + timedelta(days=ledger.PROPOSAL_TTL_DAYS)).isoformat()
-    con = _connect()
+    con = _connect(db_path)
     try:
         _ensure(con)
         con.execute(
@@ -83,7 +85,7 @@ def create(customer: str, title: str, price: float,
             f"VALUES({','.join('?' for _ in _COLS)})",
             (pid, _hash(token), customer, title, float(price), currency,
              "sent", deliverable_path or "", json.dumps(request or {}),
-             _now(), "", "", "", "", "", expires, ""))
+             _now(), "", "", "", "", "", expires, "", unit_id or None))
         con.commit()
     finally:
         con.close()
