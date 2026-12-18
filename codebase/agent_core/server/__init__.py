@@ -129,6 +129,21 @@ def reset_session(user_key: str) -> None:
     user_sessions.pop(user_key, None)
 
 
+def bind_session(user_key: str, session_id: str) -> bool:
+    """Rebind a user to an existing stored session (frontend restore).
+
+    Only ids present in msg_store may bind, so a typo/restore of an unknown
+    id fails loudly instead of silently continuing a phantom history.
+    """
+    if not session_id:
+        return False
+    known = {s.get("id") for s in (msg_store.get_all_sessions() or [])}
+    if session_id not in known:
+        return False
+    user_sessions[user_key] = session_id
+    return True
+
+
 iter_agent_events = _iter_agent_events_base
 
 app = FastAPI(title="Agentic Unit PIE Server")
@@ -177,6 +192,12 @@ from agent_core.server import paper_routes as _paper_routes  # noqa: F401
 
 # Extension-bar plugin discovery + background start (registers /api/plugins/*)
 from agent_core.server import plugin_routes as _plugin_routes  # noqa: F401
+
+# Read-only Operator Console API (registers /api/operator/*)
+from agent_core.server import operator_routes as _operator_routes  # noqa: F401
+
+# Read-only Council Context Pack (registers /api/operator/context-pack*)
+from agent_core.server import council_routes as _council_routes  # noqa: F401
 
 # Serve frontend at / (no-cache for development)
 _frontend_dir = os.path.normpath(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "frontend"))

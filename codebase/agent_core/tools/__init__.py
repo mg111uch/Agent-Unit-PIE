@@ -35,6 +35,7 @@ from agent_core.tools.harness_tools import (
     context_budget,
     env_probe,
     handout_step,
+    json_delta,
     module_profile,
     md_outline,
     recon_pack,
@@ -43,6 +44,33 @@ from agent_core.tools.harness_tools import (
     session_summary,
     structured_read,
     tool_result_fetch,
+)
+from agent_core.tools.harness_tools2 import (
+    artifact_digest,
+    derived_regen,
+    fetch_once,
+    gate_triage,
+    handout_drive,
+    harvest_facts,
+    json_patch_lines,
+)
+from agent_core.tools.harness_tools3 import (
+    external_patch,
+    gates_run,
+    test_profile,
+    tree_hash,
+)
+from agent_core.tools.harness_tools4 import (
+    ci_run,
+    db_logical_hash,
+    graph_validate,
+    handout_close_prep,
+    job_once,
+    symbol_body,
+)
+from agent_core.tools.harness_tools5 import (
+    rename_refactor,
+    sm_overview,
 )
 from agent_core.tools.git_ops import (
     git_status,
@@ -687,6 +715,141 @@ def _register_all():
           "success": str_p("Success/failure token for current node"),
           "graph": str_p("Workflow graph path or basename"),
           "persist": bool_p("Persist state (default true)")}),
+        ("handout_drive", handout_drive, CAT_CHAIN,
+         "Advance a handout SM through multiple nodes in ONE call from "
+         "steps=[{target,success,produced}] or produced_file (JSON list on "
+         "disk); stops at first failure with compact trajectory. "
+         "Single-step needs stay with handout_step.",
+         {"handout": str_p("Handout id e.g. H63 (key handout:<ID>)"),
+          "key": str_p("Full workflow-state key (overrides handout)"),
+          "steps": arr_p("object", "[{target, success, produced}] advances in order"),
+          "produced_file": str_p("JSON file with the steps list (alternative to inline steps)"),
+          "graph": str_p("Workflow graph path or basename")}),
+        ("gate_triage", gate_triage, CAT_META,
+         "Classify failures in a ci_local record: mine vs environmental "
+         "(gitignored .env) vs generated-file growth vs stale derivative, "
+         "with exact rerun nodeids extracted. Without record=, newest "
+         "ci_local_run*.json wins.",
+         {"record": str_p("Path to ci_local_run*.json (default: newest record)")}),
+        ("artifact_digest", artifact_digest, CAT_META,
+         "Counts-first digest of a big JSON/YAML artifact (sha256, per-key "
+         "shapes/counts, capped excerpts) — learn select-paths without "
+         "dumping whole files; select= comma paths to digest subtrees.",
+         {"path": str_p("Artifact path relative to workspace", req=True),
+          "select": str_p("Comma-separated dot paths to digest subtrees")}),
+        ("json_patch_lines", json_patch_lines, CAT_META,
+         "Format-safe JSON edits: set_fields by id + append_entry to a "
+         "named list/object, with in-memory json.loads validation BEFORE "
+         "write (trailing-comma trap killer). dry_run validates only.",
+         {"path": str_p("JSON file path relative to workspace", req=True),
+          "ops": arr_p("object", "[{op:'set_fields',id,fields} | {op:'set_fields_at',path,fields} | {op:'append_entry',list_key,entry} | {op:'append_object_entry',path,key,entry}]", req=True),
+          "dry_run": bool_p("Validate only, apply nothing")}),
+        ("test_profile", test_profile, CAT_META,
+         "Per-file test counts + summed durations (ci_durations artifact) + "
+         "FAST-tier membership + slow inventory, ranked — suite-trim decisions "
+         "without bespoke collect/parse scripts.",
+         {"top_n": int_p("Max files in the ranked table (default 20)")}),
+        ("tree_hash", tree_hash, CAT_META,
+         "Sorted-file sha256 manifest hash of a tree (glob, default *.py) — "
+         "engine-tree/frozen provenance attestations.",
+         {"path": str_p("Directory path relative to workspace", req=True),
+          "glob": str_p("Glob pattern (default *.py)")}),
+        ("gates_run", gates_run, CAT_CHAIN,
+         "Orchestrator gates job chain: submit (dedupe reported honestly; "
+         "force only for mandated reruns) -> worker --once -> status -> "
+         "structured gates summary.",
+         {"force": bool_p("Force a fresh job past dedupe (ablation runs)"),
+          "dry_run": bool_p("Return the plan only, run nothing")}),
+        ("external_patch", external_patch, CAT_META,
+         "Exact-once edit under a registered external root (FireFlow/"
+         "control-works) with dry-run validation — sanctioned replacement "
+         "for shell patches against absolute paths.",
+         {"path": str_p("Absolute path under an external root", req=True),
+          "old_string": str_p("Exact existing text (must occur once)", req=True),
+          "new_string": str_p("Replacement text", req=True),
+          "dry_run": bool_p("Validate only, apply nothing")}),
+        ("job_once", job_once, CAT_CHAIN,
+         "Generalized orchestrator one-shot: submit raw entrypoint (no --type "
+         "template override; harness-owned flag-only argv) -> worker --once -> "
+         "status/log tail. gates_run covers the gates job only.",
+         {"entrypoint": str_p("Entrypoint script path", req=True),
+          "args": arr_p("string", "Flag-only args (e.g. ['--n','512','--json'])"),
+          "force": bool_p("Force past dedupe"),
+          "timeout_s": int_p("Worker timeout seconds (default 900)"),
+          "dry_run": bool_p("Return the submit plan only")}),
+        ("ci_run", ci_run, CAT_CHAIN,
+         "Execute a ci_local tier; return overall + failed steps with nodeids "
+         "+ slowest steps only (gate_triage classifies existing records).",
+         {"tier": str_p("delta/full/fast/smoke (default delta)"),
+          "changed": arr_p("string", "Changed files for delta tier"),
+          "timeout_s": int_p("Timeout seconds (default 1500)"),
+          "dry_run": bool_p("Return the command plan only")}),
+        ("symbol_body", symbol_body, CAT_META,
+         "Exact source lines of one symbol from the on-disk file (fresh AST; "
+         "get_symbol reads the possibly-stale atlas). Supports Class.method.",
+         {"path": str_p("File path relative to workspace", req=True),
+          "symbol": str_p("Function/class name or Class.method", req=True)}),
+        ("db_logical_hash", db_logical_hash, CAT_META,
+         "Logical-content sha256 of a sqlite store (iterdump) + table counts — "
+         "store-untouched proofs without byte-level WAL noise.",
+         {"path": str_p("DB path relative to workspace", req=True)}),
+        ("graph_validate", graph_validate, CAT_META,
+         "Validate a workflow graph JSON (development.contracts) in one call.",
+         {"path": str_p("Graph JSON path relative to workspace", req=True)}),
+        ("handout_close_prep", handout_close_prep, CAT_META,
+         "Assemble a close_handout payload (section-10 criteria line + sections, "
+         "PLAN_STATE row, iteration_spec skeleton) from compact structured "
+         "fields — the boilerplate assembly was the biggest repeated token sink.",
+         {"handout": str_p("Handout id e.g. H88", req=True),
+          "criteria": arr_p("object", "[{id, verdict, evidence}]"),
+          "sections": arr_p("object", "[{heading, body}] extra §10 sections"),
+          "title": str_p("PLAN_STATE row title"),
+          "status_line": str_p("PLAN_STATE status cell e.g. 'complete (88-1 MET...)'"),
+          "date": str_p("Close date YYYY-MM-DD (default today)"),
+          "detail": str_p("PLAN_STATE detail cell"),
+          "plan_state_after": str_p("Preceding PLAN_STATE handout id e.g. H87"),
+          "handout_path": str_p("Handout file path for the payload"),
+          "open_items": arr_p("string", "Open items list"),
+          "deviations": arr_p("string", "Deviations list"),
+          "iteration_spec": obj_p("record_iteration spec dict", additionalProperties=True),
+          "dry_run": bool_p("Reserved (payload always dry_run-shaped)")}),
+        ("sm_overview", sm_overview, CAT_META,
+         "All active workflow states in one call: handout/council_cycle/"
+         "batch_authoring/context_pack/auto_improvement keys with current "
+         "node, allowed next, last token, produced keys. Replaces per-graph "
+         "handout_sm status shell round-trips at session start (2026-12-17).",
+         {"prefixes": arr_p("string", "Simulator prefixes to include (default all known)"),
+          "db_path": str_p("Kernel DB path (default data/kernel.db)")}),
+        ("rename_refactor", rename_refactor, CAT_META,
+         "Literal rename across workspace text trees: occurrence plan "
+         "(dry_run default) -> exact replace-all apply -> zero-hit verify, "
+         "in one call. Composes grep/edit primitives; guards old len>=4.",
+         {"old": str_p("Literal string to replace", req=True),
+          "new": str_p("Replacement string", req=True),
+          "paths": arr_p("string", "Files/dirs to search (default workspace root)"),
+          "dry_run": bool_p("Plan only, no writes (default true)"),
+          "allow_short": bool_p("Allow old len<4 (requires explicit paths; scoped short-token mode e.g. id renames)")}),
+        ("derived_regen", derived_regen, CAT_CHAIN,
+         "Regenerate derived docs/indexes in dependency order after a "
+         "source edit: capability graph, as-built, rules doc, mission "
+         "map, brief — with parity checks. dry_run returns the plan.",
+         {"steps": arr_p("string", "Subset of step names to run (default all)"),
+          "skip_brief": bool_p("Skip the state_brief regen step"),
+          "dry_run": bool_p("Return the plan only, run nothing")}),
+        ("fetch_once", fetch_once, CAT_META,
+         "Download a URL once into a sha256-manifested cache (PDFs get "
+         "pdftotext extraction); repeat calls are network-free cache hits. "
+         "For source verification instead of rediscovering curl+pdftotext.",
+         {"url": str_p("URL to fetch (http/https/file)", req=True),
+          "name": str_p("Cache file name (default: url hash)"),
+          "force": bool_p("Re-download even on cache hit")}),
+        ("harvest_facts", harvest_facts, CAT_META,
+         "Post-chat mechanical fact harvest: scan stored session messages "
+         "for tool-asserted numbers (sha256, test counts, coverage) and "
+         "store them as session_summary facts keyed by co-occurring file. "
+         "Numbers only, never LLM-asserted prose.",
+         {"session_id": str_p("Session to harvest (default: most recent)"),
+          "limit": int_p("Max messages to scan (default 200)")}),
         ("structured_read", structured_read, CAT_META,
          "JSON projection: select dot-paths (a.b[0].c, comma-separated) from a "
          "JSON file and return only those fields instead of the whole dump.",
@@ -741,15 +904,25 @@ def _register_all():
         ("recon_pack", recon_pack, CAT_META,
          "Handout-driven recon in one call: backticked paths (existence+LOC), "
          "file:symbol mentions (AST-verified), criteria ids, loophole-register "
-         "status for mentioned ids, CI baseline from ci_local_run.json.",
-         {"handout_path": str_p("Handout/design doc path relative to workspace", req=True)}),
+         "status for mentioned ids, CI baseline from ci_local_run.json. "
+         "Free-query mode: pass query=text instead of handout_path.",
+         {"handout_path": str_p("Handout/design doc path relative to workspace"),
+          "query": str_p("Free text to recon (paths/symbols/criteria extracted from it)")}),
         ("run_affected", run_affected, CAT_META,
          "Map changed files to candidate tests (content-token scan), run them, "
          "return correct pass/fail counts, failed ids, first error lines, and "
-         "warnings collapsed by message. run=false returns the test list only.",
-         {"paths": arr_p("string", "Changed file paths relative to workspace", req=True),
+         "warnings collapsed by message. run=false returns the test list only. "
+         "nodeids=[...] reruns exactly those tests (failed-nodeid fix loop).",
+         {"paths": arr_p("string", "Changed file paths relative to workspace"),
+          "nodeids": arr_p("string", "Exact test nodeids to rerun (overrides paths mapping)"),
           "run": bool_p("Execute pytest (default true)"),
           "timeout_s": int_p("Pytest timeout seconds (default 900)")}),
+        ("json_delta", json_delta, CAT_META,
+         "Changed-paths-only diff of two JSON files/objects (gates/reports): "
+         "{a, b, max_changes} -> {changed, truncated, changes:[{path,before,after}]}.",
+         {"a": str_p("Path or JSON text of the before value (req)", req=True),
+          "b": str_p("Path or JSON text of the after value (req)", req=True),
+          "max_changes": int_p("Max changes to return (default 50)")}),
         ("session_delta", session_delta, CAT_META,
          "Session-start delta packet: last recorded iteration excerpt, newest "
          "PLAN_STATE rows, last CI state, top unverified closures — instead of "
@@ -769,7 +942,11 @@ for _mod in list(sys.modules.values()):
     if _mod is None or _mod is sys.modules.get(__name__):
         continue
     _ref = getattr(_mod, "registry", None)
-    if _ref is not None and _ref is not registry and hasattr(_ref, "register") and hasattr(_ref, "get_tools"):
+    # H78: some third-party modules expose a `registry` object (e.g. torch's
+    # custom-class proxy) whose attributes raise on access. Rebind only a
+    # genuine Registry instance of the same class.
+    if _ref is not None and _ref is not registry and \
+            _ref.__class__ is registry.__class__:
         _mod.registry = registry
 
 

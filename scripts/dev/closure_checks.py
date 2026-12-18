@@ -20,7 +20,9 @@ for _p in (ROOT / "codebase", ROOT / "codebase" / "modules"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-FF_DIR = Path(os.environ.get("FIREFLOW_DIR") or Path.home() / "Hello" / "reddit-clone")
+# H66: single resolver; sentinel keeps _ff_text honest ("") when unresolved.
+from paths import fireflow as _paths_fireflow  # noqa: E402
+FF_DIR = _paths_fireflow() or Path("/nonexistent-fireflow")
 
 
 def _text(path: Path) -> str:
@@ -399,6 +401,15 @@ PROBES = {
     "REV-07": rev07_portal, "DUR-01": dur01_no_live_copy,
     "STR-01": str01_freeze_enforced,
 }
+
+# H71: 17 S2 closures that were DONE without a named check (Amendment C
+# burn-down II). Kept in a sibling module to respect the 500-line cap;
+# a merge failure here must be loud, not a silent partial PROBES.
+try:
+    from closure_checks_h71 import PROBES_H71
+    PROBES.update(PROBES_H71)
+except Exception as _h71_exc:  # pragma: no cover - import guard
+    raise RuntimeError(f"H71 closure probes failed to load: {_h71_exc}") from _h71_exc
 
 
 def run_all() -> dict:

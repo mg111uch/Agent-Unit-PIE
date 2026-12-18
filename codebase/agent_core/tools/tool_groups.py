@@ -74,15 +74,28 @@ def select_tools_for_request(user_input: str) -> set[str]:
         return set(_BASE)
     if _has(text, _EXISTS_TOKENS) and len(text) < 80:
         return set(_EXISTS)
+    # Multi-intent: an exec request combined with any other intent (e.g.
+    # "develop X, write it in chunks, run its tests") must union the groups.
+    # First-match-wins starved such turns of execute_command (T9 regression:
+    # model could not run the tests it was explicitly asked to run).
+    exec_hit = _has(text, _EXEC_TOKENS)
+    matched = []
     if _has(text, _WRITE_TOKENS):
-        return set(_WRITE)
+        matched.append(_WRITE)
     if _has(text, _LIST_TOKENS):
-        return set(_LIST)
+        matched.append(_LIST)
     if _has(text, _GREP_TOKENS):
-        return set(_GREP)
+        matched.append(_GREP)
     if _has(text, _FIND_TOKENS):
-        return set(_FIND)
-    if _has(text, _EXEC_TOKENS):
+        matched.append(_FIND)
+    if exec_hit and matched:
+        out = set(_EXEC)
+        for g in matched:
+            out |= g
+        return out
+    if matched:
+        return set(matched[0])
+    if exec_hit:
         return set(_EXEC)
     if _has(text, _READ_TOKENS):
         return set(_READ)

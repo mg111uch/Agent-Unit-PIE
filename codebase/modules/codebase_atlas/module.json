@@ -1,0 +1,39 @@
+{
+ "class": "SUPPORT-TOOL",
+ "docs": "system_devpt_reports/codebase_atlas/README.md",
+ "entrypoints": [
+  "main.py"
+ ],
+ "evidence_pointer": "codebase/modules/codebase_atlas/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-15",
+ "long_jobs": false,
+ "mission_level": "B",
+ "mission_pillars": [
+  "UNK"
+ ],
+ "mission_role_reason": "code-index tooling; no CCI pillar claim sourced (H84)",
+ "name": "codebase_atlas",
+ "owner": "sim_twn",
+ "pillars": [
+  "tooling"
+ ],
+ "purpose": "Codebase atlas generator: AST levels + code_rag index (atlas_output/code_rag.db)",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": true,
+ "stores": [
+  "atlas_output/code_rag.db"
+ ],
+ "tests": [
+  "test_f09_plugin_lifecycle.py"
+ ],
+ "topic": "codebase_atlas",
+ "units": []
+}

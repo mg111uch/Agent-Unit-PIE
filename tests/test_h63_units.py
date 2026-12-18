@@ -20,7 +20,9 @@ def test_top4_gap_resolutions_recorded():
         assert g["resolution"] and g["source_citation"] and g["missing"], gid
     assert by_id["gap-materials-scale"]["declared"] is True
     assert "unep_mfa" in by_id["gap-materials-scale"]["source_citation"]
-    assert by_id["gap-labor-anchor"]["declared"] is False
+    # H68: PWT emp Legend in vault states persons engaged (millions) -> declared.
+    assert by_id["gap-labor-anchor"]["declared"] is True
+    assert "pwt110" in by_id["gap-labor-anchor"]["source_citation"]
     assert by_id["gap-energy-flow-price"]["declared"] is False
     assert by_id["gap-finance-anchor"]["declared"] is False
 

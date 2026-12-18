@@ -1,6 +1,8 @@
 # Stock Analyser Status
 _Last verified: 2026-10-03_
 
+<!-- generated-status: 2026-12-15 -->
+
 > Agent rule: Current holds max 5 entries (newest first). Shipped detail lives in README Features — never duplicate the full list here; drop oldest when adding.
 
 ## Current State

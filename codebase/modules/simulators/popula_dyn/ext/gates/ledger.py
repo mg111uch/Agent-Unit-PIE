@@ -49,7 +49,8 @@ def sourcing_slices(path: Optional[str | Path] = None) -> List[Dict[str, Any]]:
             continue
         rows.append({"source_id": entry["source"], "variable": prov.get("variable"),
                      "years": [int(window[0]), int(window[1])],
-                     "countries": "all", "use": "sourcing",
+                     "countries": prov.get("countries", "all"),
+                     "use": "sourcing",
                      "parameter": name,
                      "source_range": entry.get("source_range"),
                      "quantiles": prov.get("quantiles")})
@@ -101,6 +102,14 @@ def build(rows: Iterable[Mapping[str, Any]],
     return doc
 
 
+def _split_disjoint(a: Mapping[str, Any], b: Mapping[str, Any]) -> bool:
+    """Fold-split slices (split:train vs split:test) never overlap: the
+    country sets are disjoint even when years/variables coincide (H79)."""
+    ca, cb = str(a.get("countries") or ""), str(b.get("countries") or "")
+    return (ca.startswith("split:") and cb.startswith("split:")
+            and ca != cb)
+
+
 def overlaps(slices: Iterable[Mapping[str, Any]]) -> List[Dict[str, Any]]:
     """A non-gate slice and a gate slice on the same variable, overlapping years.
 
@@ -120,6 +129,8 @@ def overlaps(slices: Iterable[Mapping[str, Any]]) -> List[Dict[str, Any]]:
                 continue
             if not _overlap(s["years"], g["years"]):
                 continue
+            if _split_disjoint(s, g):
+                continue
             out.append({"parameter": s.get("parameter"),
                         "target": s.get("target"), "use": s["use"],
                         "gate": g["gate"],
@@ -134,6 +145,8 @@ def overlaps(slices: Iterable[Mapping[str, Any]]) -> List[Dict[str, Any]]:
             if a["variable"] != b["variable"]:
                 continue
             if not _overlap(a["years"], b["years"]):
+                continue
+            if _split_disjoint(a, b):
                 continue
             out.append({"parameter": a.get("parameter"),
                         "target": b.get("target"), "use": a["use"],

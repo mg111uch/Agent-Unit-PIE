@@ -14,6 +14,14 @@ from typing import Any, Dict, List
 
 DECISIONS = ("IGNORE", "RESEARCH", "OUTREACH", "PILOT")
 
+# H70: provenance sources a prospect may carry. Collector sources
+# (discovery.SOURCES) plus the seed kinds in revenue_job.SEEDS. `source`
+# on a Prospect IS its source_type; a seed's own kind (press/directory/
+# marketplace) must survive ingestion — it was overwritten by the
+# collector name, then dropped again at persistence (H70 Q1 trace).
+ALLOWED_SOURCES = ("manual", "signal", "udyam", "gem", "ondc",
+                   "press", "directory", "marketplace")
+
 
 def _hid(prefix: str, canon: Dict[str, Any]) -> str:
     return prefix + hashlib.sha256(
@@ -34,10 +42,30 @@ class Prospect:
     contactability: float = 0.5
     confidence: float = 0.5
     source: str = ""
+    source_ref: str = ""
+    source_date: str = ""
+    contact_type: str = ""
     no_contact: bool = False
 
 
-def validate_prospect(p: Dict[str, Any]) -> Dict[str, Any]:
+def provenance_fields(item: Dict[str, Any]) -> Dict[str, str]:
+    """Provenance carried by a raw item/seed dict (H70 design 1).
+
+    source_type = item's own source/source_type; source_ref falls back to
+    the first evidence citation (seeds cite inline, e.g. "(The Hindu)").
+    source_date/contact_type stay "" when unknown — never invented.
+    """
+    ev = list(item.get("evidence") or [])
+    return {
+        "source_type": str(item.get("source_type") or item.get("source") or ""),
+        "source_ref": str(item.get("source_ref") or (ev[0] if ev else "")),
+        "source_date": str(item.get("source_date") or ""),
+        "contact_type": str(item.get("contact_type") or ""),
+    }
+
+
+def validate_prospect(p: Dict[str, Any],
+                      require_provenance: bool = False) -> Dict[str, Any]:
     for k in ("company", "problem"):
         if not p.get(k) or not isinstance(p[k], str):
             raise ValueError(f"prospect missing/bad '{k}'")
@@ -52,6 +80,14 @@ def validate_prospect(p: Dict[str, Any]) -> Dict[str, Any]:
     for k in ("evidence", "triggers"):
         if k in p and not isinstance(p[k], list):
             raise ValueError(f"prospect '{k}' must be a list")
+    if require_provenance:
+        # H70-2: a seed without provenance fails at write time, not approve time.
+        if p.get("source") not in ALLOWED_SOURCES:
+            raise ValueError(
+                f"prospect source {p.get('source')!r} not in {ALLOWED_SOURCES}")
+        ev = [e for e in (p.get("evidence") or []) if str(e).strip()]
+        if not ev:
+            raise ValueError("prospect with provenance needs >=1 evidence entry")
     return p
 
 
@@ -61,15 +97,20 @@ def make_prospect(company: str, problem: str, region: str = "",
                   estimated_monthly_value: float = 0.0,
                   recommended_pilot: float = 0.0,
                   contactability: float = 0.5, confidence: float = 0.5,
-                  source: str = "") -> Prospect:
+                  source: str = "", source_ref: str = "",
+                  source_date: str = "", contact_type: str = "",
+                  require_provenance: bool = True) -> Prospect:
+    ev = list(evidence or [])
     d = {"company": company, "problem": problem, "region": region,
-         "industry": industry, "evidence": list(evidence or []),
+         "industry": industry, "evidence": ev,
          "triggers": list(triggers or []),
          "estimated_monthly_value": float(estimated_monthly_value),
          "recommended_pilot": float(recommended_pilot),
          "contactability": float(contactability),
-         "confidence": float(confidence), "source": source}
-    validate_prospect(d)
+         "confidence": float(confidence), "source": source,
+         "source_ref": source_ref or (str(ev[0]) if ev else ""),
+         "source_date": source_date, "contact_type": contact_type}
+    validate_prospect(d, require_provenance=require_provenance)
     return Prospect(prospect_id=_hid("pro_", d), **d)
 
 

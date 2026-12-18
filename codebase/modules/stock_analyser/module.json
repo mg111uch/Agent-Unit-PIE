@@ -1,0 +1,38 @@
+{
+ "class": "SEPARATE-VENTURE",
+ "docs": "system_devpt_reports/stock_analyser/README.md",
+ "entrypoints": [
+  "__init__.py"
+ ],
+ "evidence_pointer": "codebase/modules/stock_analyser/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-13",
+ "long_jobs": false,
+ "mission_level": "C",
+ "mission_pillars": [
+  "economic_capacity"
+ ],
+ "name": "stock_analyser",
+ "owner": "stock_analyser",
+ "pillars": [
+  "standalone"
+ ],
+ "purpose": "Stock research analyser: own ledger data/market.db and research loop; findings mirrored to kernel sim_stock (standalone per PhasePlan)",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "measure"
+ ],
+ "stamps": true,
+ "stores": [
+  "data/market.db"
+ ],
+ "tests": [
+  "test_integration_contract.py"
+ ],
+ "topic": "sim_stock",
+ "units": []
+}

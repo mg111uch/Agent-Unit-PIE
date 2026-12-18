@@ -33,13 +33,14 @@ from modules.simulators.popula_dyn.ext.earth.capability_registry import (
 from modules.simulators.popula_dyn.ext.earth.capability_spec import (
     ACCESS, CLAIM_TIERS, COMPOSITE_RAW, DEFAULT_BASELINE, DRAWS, GUARDRAILS,
     GUARDRAIL_TOLERANCE, INDICATORS, MIN_INDICATORS_PER_PILLAR,
-    MIN_PILLARS, PACE_MIN_YEARS, PILLARS, QUALITY, RATIO_AGG, SEED, VERSION,
-    WEIGHTED_MEAN, WORLD_HELPERS, access_indicators, class_spec,
-    quality_indicators, scale_indicators)
+    MIN_PILLARS, PACE_MIN_YEARS, PILLARS, QUALITY, RATIO_AGG, REVIEW_INDICATORS, SCALE,
+    SEED, VERSION, WEIGHTED_MEAN, WORLD_HELPERS, access_indicators, class_spec,
+    lineage_audit, quality_indicators, scale_indicators)
 
 DIRECT_ADDITIVE = ("real_gdp_pwt", "capital_stock", "employment", "population",
                    "electricity_production", "manufacturing_va_const",
-                   "patent_applications", "trademark_applications")
+                   "patent_applications", "trademark_applications",
+                   "space_objects_launched")
 DERIVED_ADDITIVE = ("energy_use_total", "energy_production")
 
 
@@ -95,9 +96,10 @@ def _codes(conn: sqlite3.Connection) -> List[str]:
 
 
 def _sum_countries(conn: sqlite3.Connection, indicator: str, year: int,
-                   cache: Dict[str, Dict[int, float]]) -> Optional[float]:
+                   cache: Dict[str, Dict[int, float]],
+                   codes: Optional[List[str]] = None) -> Optional[float]:
     total, n = 0.0, 0
-    for code in _codes(conn):
+    for code in (codes if codes is not None else _codes(conn)):
         v = _indicator_value(conn, indicator, code, year, cache)
         if v is not None:
             total += v
@@ -106,9 +108,10 @@ def _sum_countries(conn: sqlite3.Connection, indicator: str, year: int,
 
 
 def _weighted_mean(conn: sqlite3.Connection, weight: str, value: str, year: int,
-                   cache: Dict[str, Dict[int, float]]) -> Optional[float]:
+                   cache: Dict[str, Dict[int, float]],
+                   codes: Optional[List[str]] = None) -> Optional[float]:
     num = den = 0.0
-    for code in _codes(conn):
+    for code in (codes if codes is not None else _codes(conn)):
         w = _indicator_value(conn, weight, code, year, cache)
         v = _indicator_value(conn, value, code, year, cache)
         if w is None or v is None or w <= 0:
@@ -119,9 +122,37 @@ def _weighted_mean(conn: sqlite3.Connection, weight: str, value: str, year: int,
 
 
 def world_value(conn: sqlite3.Connection, indicator: str, year: int,
-                cache: Optional[Dict[str, Dict[int, float]]] = None) -> Optional[float]:
-    """Reporting-world aggregate. Sums and documented ratios; no imputation."""
+                cache: Optional[Dict[str, Dict[int, float]]] = None,
+                balanced: bool = False,
+                win: Optional[tuple] = None) -> Optional[float]:
+    """Reporting-world aggregate. Sums and documented ratios; no imputation.
+    H67 balanced=True: fixed reporter set present every year of `win`
+    (same codes for numerator/denominator/weights within the indicator)."""
     cache = cache if cache is not None else {}
+    if balanced and win is not None:
+        codes = rob.balanced_codes(conn, indicator, win[0], win[1], cache)
+        if not codes:
+            return None
+        if indicator in WORLD_HELPERS:
+            share_id, pop_id, kind = WORLD_HELPERS[indicator]
+            pop = _sum_countries(conn, pop_id, year, cache, codes)
+            mean = _weighted_mean(conn, pop_id, share_id, year, cache, codes)
+            if mean is None or pop is None:
+                return None
+            return mean / 100.0 * pop if kind == "share_of" else mean * pop
+        if indicator in RATIO_AGG:
+            num, den = RATIO_AGG[indicator]
+            nv = _sum_countries(conn, num, year, cache, codes)
+            dv = _sum_countries(conn, den, year, cache, codes)
+            return nv / dv if nv is not None and dv else None
+        if indicator in WEIGHTED_MEAN:
+            weight, value = WEIGHTED_MEAN[indicator]
+            return _weighted_mean(conn, weight, value, year, cache, codes)
+        if indicator == "energy_self_sufficiency":
+            imp = _weighted_mean(conn, "energy_use_total",
+                                 "energy_imports_share", year, cache, codes)
+            return 100.0 - imp if imp is not None else None
+        return _sum_countries(conn, indicator, year, cache, codes)
     if indicator in WORLD_HELPERS:
         share_id, pop_id, kind = WORLD_HELPERS[indicator]
         pop = world_value(conn, pop_id, year, cache)
@@ -149,25 +180,29 @@ def world_value(conn: sqlite3.Connection, indicator: str, year: int,
     return None
 
 
-def _value(conn, code: str, indicator: str, year: int, cache) -> Optional[float]:
+def _value(conn, code: str, indicator: str, year: int, cache,
+           balanced: bool = False, win: Optional[tuple] = None) -> Optional[float]:
     if code == "WLD":
-        return world_value(conn, indicator, year, cache)
+        return world_value(conn, indicator, year, cache,
+                           balanced=balanced, win=win)
     return _indicator_value(conn, indicator, code, year, cache)
 
 
-def _first_observation(conn, code: str, indicator: str, lo: int, hi: int, cache):
+def _first_observation(conn, code: str, indicator: str, lo: int, hi: int, cache,
+                       balanced: bool = False, win: Optional[tuple] = None):
     """Earliest stored year in [lo, hi] (never interpolated)."""
     for year in range(int(lo), int(hi) + 1):
-        v = _value(conn, code, indicator, year, cache)
+        v = _value(conn, code, indicator, year, cache, balanced=balanced, win=win)
         if v is not None:
             return year, v
     return None, None
 
 
-def _last_observation(conn, code: str, indicator: str, lo: int, hi: int, cache):
+def _last_observation(conn, code: str, indicator: str, lo: int, hi: int, cache,
+                      balanced: bool = False, win: Optional[tuple] = None):
     """Latest stored year in [lo, hi] (never extrapolated)."""
     for year in range(int(hi), int(lo) - 1, -1):
-        v = _value(conn, code, indicator, year, cache)
+        v = _value(conn, code, indicator, year, cache, balanced=balanced, win=win)
         if v is not None:
             return year, v
     return None, None
@@ -189,24 +224,65 @@ def passes_low_base(iid: str, value: Optional[float]) -> bool:
         value is not None and value >= COUNT_MIN_BASELINE[iid])
 
 
+def _bounded_ancestor(iid: str) -> Optional[str]:
+    from modules.simulators.popula_dyn.ext.earth.capability_spec import _ancestors
+    bounded = sorted(a for a in _ancestors(iid)
+                     if class_spec(a).get("ceiling") is not None)
+    return bounded[0] if bounded else None
+
+
 def _ratios_with_exclusions(conn, code: str, indicator_ids: Sequence[str],
-                            baseline: int, latest: int, cache):
-    out, excluded = {}, []
+                            baseline: int, latest: int, cache,
+                            balanced: bool = False):
+    win = (baseline, latest) if balanced else None
+    out, excluded, verdicts = {}, [], []
     for iid in indicator_ids:
-        b_year, v0 = _first_observation(conn, code, iid, baseline, latest, cache)
-        l_year, v1 = _last_observation(conn, code, iid, baseline, latest, cache)
+        b_year, v0 = _first_observation(conn, code, iid, baseline, latest, cache,
+                                        balanced=balanced, win=win)
+        l_year, v1 = _last_observation(conn, code, iid, baseline, latest, cache,
+                                       balanced=balanced, win=win)
+        # H67 low-base verdicts on the correct quantity (see §4.4): counts
+        # test the smoothed count; share-derived series report the smoothed
+        # underlying share; everything else reports its baseline level.
+        verdict = {"indicator": iid, "basis": "baseline level",
+                   "baseline_value": v0, "threshold": None,
+                   "verdict": "pass (no minimum defined)"}
+        if b_year is None:
+            verdict["verdict"] = "no observation in window"
+        elif iid in COUNT_MIN_BASELINE:
+            vals = [v for v in (_value(conn, code, iid, y, cache,
+                                        balanced=balanced, win=win)
+                                for y in range(b_year - 2, b_year + 3)) if v is not None]
+            sm = sum(vals) / len(vals) if vals else None
+            verdict.update({"basis": "smoothed count baseline",
+                            "baseline_value": round(sm, 2) if sm is not None else None,
+                            "threshold": COUNT_MIN_BASELINE[iid],
+                            "verdict": "pass" if passes_low_base(iid, sm)
+                                       else "excluded (low-base)"})
+        else:
+            anc = _bounded_ancestor(iid)
+            if anc is not None and b_year is not None:
+                svals = [v for v in (_value(conn, code, anc, y, cache,
+                                             balanced=balanced, win=win)
+                                     for y in range(b_year - 2, b_year + 3))
+                         if v is not None]
+                sm = sum(svals) / len(svals) if svals else None
+                is_scale = class_spec(iid).get("class") == SCALE
+                verdict.update({
+                    "basis": f"underlying bounded input ({anc}) smoothed baseline",
+                    "baseline_value": round(sm, 3) if sm is not None else None,
+                    "verdict": ("pass (bounded_exempt documented)" if is_scale
+                                else "access floor — not target-bearing")})
+        verdicts.append(verdict)
         if v0 is None or v1 is None or v0 == 0 or l_year <= b_year:
             continue
         if iid in COUNT_MIN_BASELINE:
-            vals = [v for v in (_value(conn, code, iid, y, cache)
-                                for y in range(b_year - 2, b_year + 3)) if v is not None]
-            sm = sum(vals) / len(vals) if vals else None
-            if not passes_low_base(iid, sm):
+            if not passes_low_base(iid, verdict["baseline_value"]):
                 excluded.append({"indicator": iid,
-                                 "reason": f"low-base: smoothed baseline {sm} "
+                                 "reason": f"low-base: smoothed baseline {verdict['baseline_value']} "
                                            f"< minimum {COUNT_MIN_BASELINE[iid]}"})
                 continue
-            v0 = sm
+            v0 = verdict["baseline_value"]
         ratio = v1 / v0
         if INDICATORS.get(iid, {}).get("inverse"):
             if v1 == 0:
@@ -214,7 +290,7 @@ def _ratios_with_exclusions(conn, code: str, indicator_ids: Sequence[str],
             ratio = v0 / v1
         if ratio > 0:
             out[iid] = ratio
-    return out, excluded
+    return out, excluded, verdicts
 
 
 def _ratios(conn, code: str, indicator_ids: Sequence[str], baseline: int,
@@ -227,29 +303,35 @@ def _geo(values: Iterable[float]) -> Optional[float]:
     return math.exp(sum(math.log(v) for v in vals) / len(vals)) if vals else None
 
 
-def pillar_ratios(conn, code: str, baseline: int, latest: int, cache) -> Dict[str, Any]:
+def pillar_ratios(conn, code: str, baseline: int, latest: int, cache,
+                  balanced: bool = False) -> Dict[str, Any]:
     out = {}
     years = latest - baseline
     for pid, pillar in PILLARS.items():
         ids = pillar["indicators"]
-        ratios, excluded = _ratios_with_exclusions(conn, code, ids, baseline, latest, cache)
+        ratios, excluded, verdicts = _ratios_with_exclusions(
+            conn, code, ids, baseline, latest, cache, balanced=balanced)
         enough = len(ratios) >= MIN_INDICATORS_PER_PILLAR
         ratio = _geo(ratios.values()) if enough else None
         out[pid] = {"ratio": ratio,
                     "cagr": round(ratio ** (1.0 / years) - 1.0, 4)
                     if ratio and years > 0 else None,
                     "n_indicators": len(ratios), "computed": bool(enough),
-                    "excluded_low_base": excluded,
+                    "excluded_low_base": excluded, "low_base_verdicts": verdicts,
                     "indicators": {k: round(v, 4) for k, v in ratios.items()}}
     return out
 
 
 def scale_pillar_ratios(pillars: Dict[str, Any], years: int) -> Dict[str, Any]:
-    """H53: keep only `scale` indicators; bounded shares leave the Scale Index."""
+    """H53+H67: keep only `scale` indicators, excluding REVIEW series."""
     scale = set(scale_indicators())
     out = {}
     for pid, d in pillars.items():
-        ratios = {k: v for k, v in (d.get("indicators") or {}).items() if k in scale}
+        ratios = {k: v for k, v in (d.get("indicators") or {}).items()
+                  if k in scale and k not in REVIEW_INDICATORS}
+        excluded_review = [{"indicator": k, "reason": REVIEW_INDICATORS[k]}
+                           for k in (d.get("indicators") or {})
+                           if k in REVIEW_INDICATORS]
         enough = len(ratios) >= MIN_INDICATORS_PER_PILLAR
         ratio = _geo(ratios.values()) if enough else None
         out[pid] = {"ratio": ratio,
@@ -257,6 +339,8 @@ def scale_pillar_ratios(pillars: Dict[str, Any], years: int) -> Dict[str, Any]:
                     if ratio and years > 0 else None,
                     "n_indicators": len(ratios), "computed": bool(enough),
                     "excluded_low_base": d.get("excluded_low_base") or [],
+                    "excluded_review": excluded_review,
+                    "low_base_verdicts": d.get("low_base_verdicts") or [],
                     "indicators": {k: round(v, 4) for k, v in ratios.items()}}
     return out
 
@@ -382,6 +466,23 @@ def _summary(conn, code: str, baseline: int, latest: int,
     all_pillars = pillar_ratios(conn, code, baseline, latest, cache)
     scale_pillars = scale_pillar_ratios(all_pillars, latest - baseline)
     composite = compute_composite(scale_pillars)
+    # H67: headline WLD composite uses the balanced (fixed-reporter) panel;
+    # the available-country composite is retained alongside, never hidden.
+    balanced_fallback = False
+    if code == "WLD":
+        bal_raw = pillar_ratios(conn, code, baseline, latest, cache, balanced=True)
+        scale_bal = scale_pillar_ratios(bal_raw, latest - baseline)
+        comp_bal = compute_composite(scale_bal)
+        if not comp_bal["computed"] and composite["computed"]:
+            # Sparse panels can have no fixed reporters: fall back to the
+            # available-country composite, flagged, never silently.
+            balanced_fallback = True
+    else:
+        scale_bal, comp_bal = scale_pillars, composite
+    if code == "WLD" and comp_bal["computed"]:
+        head_pillars, head_composite = scale_bal, comp_bal
+    else:
+        head_pillars, head_composite = scale_pillars, composite
     v1_composite = compute_composite(all_pillars)
     guards = guards_mod.evaluate(conn, code, baseline, latest, cache)
     indicators = {}
@@ -405,16 +506,22 @@ def _summary(conn, code: str, baseline: int, latest: int,
                                 if i in indicators])
     return {"code": code, "baseline_year": baseline, "latest_year": latest,
             "indicators": indicators, "pillars": all_pillars,
-            "scale_pillars": scale_pillars, "composite": composite,
+            "scale_pillars": head_pillars, "composite": head_composite,
+            "scale_pillars_unbalanced": scale_pillars,
+            "scale_pillars_balanced": scale_bal,
+            "composite_unbalanced": composite, "composite_balanced": comp_bal,
+            "balanced_fallback": balanced_fallback,
+            "tech_diagnosis": (rob.tech_diagnosis(conn, baseline, latest, cache)
+                               if code == "WLD" else None),
             "v1_composite": v1_composite, "floors": floors, "quality": quality,
             "contributions_v1": {
                 "pillars": contrib.pillar_contributions(v1_composite, all_pillars),
                 "indicators": contrib.indicator_contributions(all_pillars, v1_composite)},
             "contributions_scale": {
-                "pillars": contrib.pillar_contributions(composite, scale_pillars),
-                "indicators": contrib.indicator_contributions(scale_pillars, composite)},
+                "pillars": contrib.pillar_contributions(head_composite, head_pillars),
+                "indicators": contrib.indicator_contributions(head_pillars, head_composite)},
             "guardrails": guards,
-            "admissible": guards["admissible"] if composite["computed"] else None}
+            "admissible": guards["admissible"] if head_composite["computed"] else None}
 
 
 def _year_span(conn, code: str) -> Dict[str, Optional[int]]:
@@ -445,9 +552,12 @@ def build(conn: Optional[sqlite3.Connection] = None, *,
         wld = _summary(conn, "WLD", baseline, latest, cache)
 
         def _pace(code: str):
+            # H67: WLD pace uses the balanced panel (headline composite basis).
             return pace_mod.rolling_pace(
                 lambda s, e: compute_composite(
-                    scale_pillar_ratios(pillar_ratios(conn, code, s, e, cache), e - s)),
+                    scale_pillar_ratios(
+                        pillar_ratios(conn, code, s, e, cache,
+                                      balanced=(code == "WLD")), e - s)),
                 baseline, latest, PACE_MIN_YEARS)
 
         for side, code in ((ind, "IND"), (wld, "WLD")):
@@ -468,7 +578,7 @@ def build(conn: Optional[sqlite3.Connection] = None, *,
                            "computed": d["computed"]}
                        for p, d in ind["scale_pillars"].items()}
         report = {
-            "version": VERSION, "label": "civilizational capability index v1.1 (Scale Index + floors)",
+            "version": VERSION, "label": "civilizational capability index v1.3 (Scale Index + floors)",
             "claim_tier": {"baseline_values": CLAIM_TIERS[0], "composite": CLAIM_TIERS[1]},
             "as_of": {"baseline_year": baseline, "latest_year": latest,
                       "retrieved_at": retrieved_at,
@@ -481,6 +591,10 @@ def build(conn: Optional[sqlite3.Connection] = None, *,
                 "guardrail_rule": "any effective breach → NOT ADMISSIBLE; within-noise breaches are reported but not effective",
                 "pace_rule": "rolling windows of at least 15 years; median/range + window-choice bootstrap band",
                 "hold": "no new indicators without a class, ceiling/floor and density; H53 hold recorded in docs",
+                "class_propagation_rule": "H67: an indicator derived from any bounded input (ceiling) inherits the bounded class unless a documented bounded_exempt argument removes the bound; validator fails CI on violations",
+                "balanced_rule": "H67: WLD headline composite and pace use the balanced (fixed-reporter) panel; available-country aggregates reported alongside; if the balanced panel cannot compute, headline falls back to available-country with balanced_fallback=true",
+                "review_rule": "H67: REVIEW_INDICATORS are excluded from the Scale Index geometric mean until their stored series is explained/repaired; listed per pillar",
+                "low_base_rule": "H67: minimum-baseline test on smoothed counts for count indicators, on the smoothed underlying bounded input for share-derived series; verdicts per indicator",
             },
             "weighting": {"assumption": "equal weights across covered pillars",
                           "status": "CONFIRMED (D4, 2026-12-06)",
@@ -490,6 +604,7 @@ def build(conn: Optional[sqlite3.Connection] = None, *,
                               "scale_indicators": [i for i in scale_indicators()
                                                    if any(i in p["indicators"]
                                                           for p in PILLARS.values())],
+                              "review_excluded": sorted(REVIEW_INDICATORS),
                               "coverage_fraction_ind": ind["composite"]["coverage_fraction"],
                               "coverage_fraction_wld": wld["composite"]["coverage_fraction"],
                               "v1_reference_fraction_ind": ind["v1_composite"]["coverage_fraction"],
@@ -497,13 +612,14 @@ def build(conn: Optional[sqlite3.Connection] = None, *,
                               "pillars": cover, "scale_pillars": scale_cover},
             "guardrail_policy": ind["guardrails"]["policy"],
             "registry_validation": validate_registry(registry),
+            "lineage_audit": lineage_audit(),
             "classes": class_rows(conn, registry),
             "vintages": rob.vintage_rows(conn),
             "gaps": rob.gap_ranking(conn),
             "registry": registry, "ind": ind, "wld": wld,
             "claim_bridge": {
                 "engine_output_label": "economic-output multiple (one pillar proxy)",
-                "index_label": "civilizational capability index v1.1 (Scale Index)",
+                "index_label": "civilizational capability index v1.3 (Scale Index)",
                 "conversion": "UNCONVERTED: engine output is a year-50 GDP ratio; the index is a multi-pillar scale ratio",
                 "claim_tiers": list(CLAIM_TIERS), "forecast": False},
         }

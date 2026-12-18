@@ -26,7 +26,7 @@ A tool-driven LLM agent loop (`Observe → Execute → Learn → Store → Evolv
 | Files/shell | read/write/edit with size limits; shell [INFERRED] |
 | Simulation | `SimulationConnector` (`run_and_extract`, `compare_runs`, `inject_policy`, `get_signals`, `list_runs`) |
 | Economy / FireFlow | compressed `economic_*` surface (INT-05, 12 tools) over deterministic engines + a path-whitelisted gateway; scoped agent identity (INT-02), declared store ownership (INT-04), versioned provenance (INT-06) |
-| Operations (OPS-01/02/03/06/07) | systemd unit + healthcheck + backup/restore drill, CI workflow, secret scan, `paths.py` env roots, per-task LLM budget/cost log |
+| Operations (OPS-01/02/03/06/07) | systemd unit + healthcheck + backup/restore drill, CI workflow, secret scan, `paths.py:resolve()` env roots, per-task LLM budget/cost log |
 
 ## 4. Workflows (engine-enforced)
 
@@ -64,4 +64,4 @@ Server-assembled prompts inject fragments in `FRAGMENT_ORDER`: `kernel_playbook.
 [SUGGESTION OPS-02 · P1] ~~No CI~~ — **closed**: `.github/workflows/ci.yml` runs secret scan, path check, fast tier, kernel smoke and the STR-01 freeze guard. [/SUGGESTION]
 [SUGGESTION INT-05 · P1] ~~No compressed economic toolset~~ — **closed**: 12 `economic_*` tools in `economic_ops.py`; see `agent_core/README.md`. [/SUGGESTION]
 [VERIFY OPS-07] Which LLM(s) does the loop use and what is the average cost of an `/auto` run? [/VERIFY]
-[VERIFY INT-01] ~~No live transport~~ — **closed**: live test-mode settlement → outbox → poller → kernel event/`capital_flow`; replay no-op. An unattended revenue scheduler is still not documented. [/VERIFY]
+~~No live transport~~ — **closed**: live test-mode settlement → outbox → poller → kernel event/`capital_flow`; replay no-op. An unattended revenue scheduler is still not documented.

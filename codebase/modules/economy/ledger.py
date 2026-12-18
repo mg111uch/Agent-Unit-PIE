@@ -45,7 +45,9 @@ CREATE TABLE IF NOT EXISTS prospects(
   estimated_monthly_value REAL DEFAULT 0.0,
   recommended_pilot REAL DEFAULT 0.0,
   contactability REAL DEFAULT 0.5, confidence REAL DEFAULT 0.5,
-  source TEXT DEFAULT '', no_contact INTEGER DEFAULT 0,
+  source TEXT DEFAULT '', source_ref TEXT DEFAULT '',
+  source_date TEXT DEFAULT '', contact_type TEXT DEFAULT '',
+  no_contact INTEGER DEFAULT 0,
   actor_type TEXT DEFAULT 'system', actor_id TEXT DEFAULT '',
   fireflow_id TEXT DEFAULT '');
 CREATE TABLE IF NOT EXISTS approvals(
@@ -116,6 +118,7 @@ def ensure_schema(db_path: Optional[str] = None) -> str:
         con.commit()
         _migrate_units(con)
         _migrate_opportunities(con)
+        _migrate_provenance(con)
         _migrate_actor(con)
         migrate_proposals(con)
         migrate_unit_tags(con)
@@ -123,6 +126,21 @@ def ensure_schema(db_path: Optional[str] = None) -> str:
     finally:
         con.close()
     return str(get_db_path(db_path))
+
+
+def _migrate_provenance(con: sqlite3.Connection) -> None:
+    """H70: additive provenance columns on prospects (source_type lives in
+    the existing `source` column). Old rows keep '' — backfilled only by
+    the approved H70 backfill script, never silently."""
+    try:
+        cols = {r[1] for r in con.execute("PRAGMA table_info(prospects)").fetchall()}
+        if cols and cols & {"source_ref", "source_date", "contact_type"} != {
+                "source_ref", "source_date", "contact_type"}:
+            for name in ("source_ref", "source_date", "contact_type"):
+                if name not in cols:
+                    con.execute(f"ALTER TABLE prospects ADD COLUMN {name} TEXT DEFAULT ''")
+    except Exception:
+        pass
 
 
 def _migrate_opportunities(con: sqlite3.Connection) -> None:
@@ -314,26 +332,44 @@ def get_tx(txid: str, db_path: Optional[str] = None) -> Optional[Dict[str, Any]]
 def record_prospect(p: Any, db_path: Optional[str] = None,
                     actor: Any = None) -> str:
     d = asdict(p) if not isinstance(p, dict) else dict(p)
+    # H70-2 (write-time): a dict that carries provenance keys must carry
+    # VALID provenance. Legacy minimal dicts (no provenance keys at all,
+    # pre-H70 callers/tests) are untouched.
+    if {"source", "source_type", "source_ref", "source_date",
+            "contact_type"} & set(d):
+        from modules.economy.prospects import ALLOWED_SOURCES
+        eff = str(d.get("source_type") or d.get("source") or "")
+        if eff not in ALLOWED_SOURCES:
+            raise ValueError(f"prospect source {eff!r} not in {ALLOWED_SOURCES}")
+        d["source"] = eff
+    else:
+        eff = ""
     fields = actor_fields(actor)
     con = connect(db_path)
     try:
         con.executescript(SCHEMA)
         _migrate_actor(con)
+        _migrate_provenance(con)
         migrate_unit_tags(con)
+        ev = d.get("evidence", [])
         con.execute(
             "INSERT OR IGNORE INTO prospects(prospect_id,company,problem,"
             "region,industry,evidence_json,triggers_json,"
             "estimated_monthly_value,recommended_pilot,contactability,"
-            "confidence,source,no_contact,actor_type,actor_id,fireflow_id,unit_id)"
-            " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            "confidence,source,source_ref,source_date,contact_type,"
+            "no_contact,actor_type,actor_id,fireflow_id,unit_id)"
+            " VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
             (d["prospect_id"], d["company"], d["problem"],
              d.get("region", ""), d.get("industry", ""),
-             json.dumps(d.get("evidence", [])),
+             json.dumps(ev),
              json.dumps(d.get("triggers", [])),
              d.get("estimated_monthly_value", 0.0),
              d.get("recommended_pilot", 0.0),
              d.get("contactability", 0.5), d.get("confidence", 0.5),
-             d.get("source", ""), int(bool(d.get("no_contact", False))),
+             eff or d.get("source", ""),
+             str(d.get("source_ref") or (ev[0] if ev else "")),
+             str(d.get("source_date") or ""), str(d.get("contact_type") or ""),
+             int(bool(d.get("no_contact", False))),
              d.get("actor_type", fields["actor_type"]),
              d.get("actor_id", fields["actor_id"]),
              str(d.get("fireflow_id", "") or ""),

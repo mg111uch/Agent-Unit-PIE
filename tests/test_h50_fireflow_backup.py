@@ -1,5 +1,6 @@
 """H50 guards: FireFlow code/config archive excludes sensitive files, restores
-on scratch, and reports an unset FIREFLOW_DIR as skipped (never a green).
+on scratch, and reports an unresolved FireFlow path as RED (H66; never a
+green, never a silent skip).
 """
 from __future__ import annotations
 
@@ -68,14 +69,14 @@ def test_tampered_archive_fails_restore(tmp_path, monkeypatch):
     assert restored["status"] == "fail"
 
 
-def test_unset_fireflow_dir_is_skipped_with_reason(tmp_path, monkeypatch):
-    monkeypatch.delenv("FIREFLOW_DIR", raising=False)
+def test_unresolved_fireflow_is_red_with_reason(tmp_path, monkeypatch):
+    monkeypatch.setenv("FIREFLOW_DIR", "/nonexistent-h66-fireflow")
     result = backup._fireflow_archive(tmp_path, "20260101T000000Z", False)
-    assert result["status"] == "skipped"
+    assert result["status"] == "red"
     assert "FIREFLOW_DIR" in result["reason"]
 
 
-def test_restore_without_manifest_entry_is_skipped(tmp_path):
+def test_restore_without_manifest_entry_is_red(tmp_path):
     result = backup._restore_fireflow(None, tmp_path)
-    assert result["status"] == "skipped"
+    assert result["status"] == "red"
     assert "no FireFlow" in result["reason"]

@@ -14,7 +14,7 @@ from typing import Any, Dict, List
 WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
 NATIVE_SIMS = WORKSPACE_ROOT / "codebase" / "modules" / "simulators"
 DESCRIPTOR = "module.json"
-KINDS = ("native_sim", "external")
+KINDS = ("native_sim", "external", "module")  # H69: internal non-sim modules carry mission descriptors
 REQUIRED = ("name", "kind", "topic")
 
 

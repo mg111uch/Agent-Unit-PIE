@@ -26,7 +26,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "codebase"))
 
-from kernel.durability import data_root, pie_root, store_paths  # noqa: E402
+from kernel.durability import data_root, manifest_kind, pie_root, store_paths  # noqa: E402
+from paths import fireflow, fireflow_db, fireflow_status  # noqa: E402
 
 KEEP_DAYS = float(os.environ.get("PIE_BACKUP_KEEP_DAYS", "14"))
 KEEP_WEEKS = float(os.environ.get("PIE_BACKUP_KEEP_WEEKS", "8"))
@@ -115,16 +116,14 @@ def _fireflow_archive(outdir: Path, stamp: str, encrypt: bool) -> dict:
     """H50: code/config archive for the external FireFlow repo.
 
     Databases, identities, env files, dependencies and build output are never
-    included. `FIREFLOW_DIR` is explicit: an unset variable is reported as
-    skipped, never guessed from a hardcoded personal path.
+    included. Path comes from the single H66 resolver (`paths.fireflow`):
+    unresolved is reported RED with the resolver's reason, never skipped
+    silently and never guessed from a hardcoded personal path.
     """
-    ff = os.environ.get("FIREFLOW_DIR")
-    if not ff:
-        return {"status": "skipped",
-                "reason": "FIREFLOW_DIR not set (FireFlow source not backed up)"}
-    src = Path(ff)
-    if not src.is_dir():
-        return {"status": "skipped", "reason": f"FIREFLOW_DIR is not a directory: {src}"}
+    src = fireflow()
+    if src is None:
+        return {"status": "red",
+                "reason": fireflow_status()["reason"]}
     outdir.mkdir(parents=True, exist_ok=True)
     dest = outdir / f"{stamp}-fireflow_src.tar.gz"
     skip_parts = {".git", "node_modules", ".next", "dist", "build", "coverage",
@@ -148,7 +147,8 @@ def _fireflow_archive(outdir: Path, stamp: str, encrypt: bool) -> dict:
                 count += 1
         if not count:
             dest.unlink(missing_ok=True)
-            return {"status": "skipped", "reason": "FireFlow archive contained no files"}
+            return {"status": "red",
+                    "reason": "FireFlow archive contained no files"}
         digest = _sha256(dest)
         Path(f"{dest}.sha256").write_text(f"{digest}  {dest.name}\n")
         entry = {"kind": "fireflow_source", "file": str(dest), "sha256": digest,
@@ -162,12 +162,67 @@ def _fireflow_archive(outdir: Path, stamp: str, encrypt: bool) -> dict:
         return {"status": "error", "reason": f"{type(e).__name__}: {e}"}
 
 
+def _fireflow_db_backup(outdir: Path, stamp: str) -> dict:
+    """H66: FireFlow DB snapshot via the online backup API (read-only open
+    of the live DB) into the fireflow backup set. Unresolved path or
+    missing DB file is RED with the resolver's specific reason."""
+    db = fireflow_db()
+    if db is None:
+        return {"status": "red", "reason": fireflow_status()["reason"]}
+    dest = outdir / f"{stamp}-fireflow_reddit_clone.db"
+    try:
+        _copy_db(db, dest)
+        digest = _sha256(dest)
+        Path(f"{dest}.sha256").write_text(f"{digest}  {dest.name}\n")
+        return {"status": "ok", "kind": "fireflow_db", "file": str(dest),
+                "sha256": digest, "bytes": dest.stat().st_size,
+                "tables": _tables(dest), "source_name": db.name,
+                "store": "external:fireflow/backend/database/reddit_clone.db"}
+    except (sqlite3.Error, OSError) as e:
+        dest.unlink(missing_ok=True)
+        return {"status": "error", "reason": f"{type(e).__name__}: {e}"}
+
+
+def _restore_fireflow_db(outdir: Path, scratch: Path) -> dict:
+    """H66: verify the latest fireflow-set DB snapshot on scratch only."""
+    cands = [p for p in outdir.glob("*-fireflow-manifest.json")] \
+        if outdir.exists() else []
+    if not cands:
+        return {"status": "red", "reason": "no fireflow backup manifest"}
+    meta = json.loads(max(cands, key=lambda p: p.stat().st_mtime).read_text())
+    entry = meta.get("db") or {}
+    if entry.get("status") != "ok" or not entry.get("file"):
+        return {"status": entry.get("status") or "red",
+                "reason": entry.get("reason") or "FireFlow DB snapshot not present"}
+    src = Path(entry["file"])
+    out = scratch / "fireflow_db" / src.name
+    try:
+        sidecar = Path(f"{src}.sha256")
+        expected = sidecar.read_text().split(" ")[0] if sidecar.exists() else ""
+        checksum_ok = src.exists() and bool(expected) and expected == _sha256(src)
+        if not checksum_ok:
+            return {"status": "fail", "checksum_ok": False,
+                    "reason": "DB snapshot missing or checksum mismatch"}
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, out)
+        with sqlite3.connect(f"file:{out}?mode=ro", uri=True) as con:
+            verdict = con.execute("PRAGMA quick_check").fetchone()[0]
+        tables = _tables(out)
+        ok = verdict == "ok" and tables == int(entry.get("tables", -1))
+        return {"status": "ok" if ok else "fail", "checksum_ok": True,
+                "tables": tables, "quick_check": verdict}
+    except (OSError, sqlite3.Error, ValueError) as e:
+        return {"status": "error", "reason": f"{type(e).__name__}: {e}"}
+
+
 def _restore_fireflow(entry: dict | None, scratch: Path) -> dict:
     """H50: verify the source archive and extract it on scratch only."""
+    if isinstance(entry, dict) and "source" in entry:
+        entry = entry.get("source")
     if not entry:
-        return {"status": "skipped", "reason": "no FireFlow source archive in manifest"}
+        return {"status": "red", "reason": "no FireFlow source archive in manifest"}
     if entry.get("status") != "ok" or not entry.get("file"):
-        return {"status": "skipped",
+        return {"status": entry.get("status") or "red",
                 "reason": entry.get("reason") or "FireFlow archive not present"}
     src = Path(entry.get("file", ""))
     out = scratch / "fireflow_src"
@@ -244,6 +299,18 @@ def backup(outdir: Path, encrypt: bool = False, remote: str | None = None) -> di
     fireflow = _fireflow_archive(outdir, stamp, encrypt)
     if fireflow.get("status") == "ok" and Path(fireflow["file"]).exists():
         written.append(Path(fireflow["file"]))
+    fireflow_db_result = _fireflow_db_backup(outdir, stamp)
+    if fireflow_db_result.get("status") == "ok" \
+            and Path(fireflow_db_result["file"]).exists():
+        written.append(Path(fireflow_db_result["file"]))
+    ff_section = {"status": "ok" if fireflow.get("status") == "ok"
+                  and fireflow_db_result.get("status") == "ok" else "red",
+                  "source": fireflow, "db": fireflow_db_result}
+    ff_manifest = {"stamp": stamp, "ok": ff_section["status"] == "ok",
+                   "status": ff_section["status"], "source": fireflow,
+                   "db": fireflow_db_result}
+    (outdir / f"{stamp}-fireflow-manifest.json").write_text(
+        json.dumps(ff_manifest, indent=1))
     workspace = {"status": "error", "reason": "workspace snapshot not attempted"}
     try:  # H60: no-git delta vs previous workspace manifest, in the backup set
         import store_coverage as _sc
@@ -259,7 +326,8 @@ def backup(outdir: Path, encrypt: bool = False, remote: str | None = None) -> di
                       and workspace.get("status") != "error",
                 "stamp": stamp, "data_root": str(data_root()),
                 "skipped": skipped, "failed": failed, "files": entries,
-                "fireflow": fireflow, "workspace_snapshot": workspace,
+                "fireflow": fireflow, "fireflow_db": fireflow_db_result,
+                "workspace_snapshot": workspace,
                 "off_machine": _off_machine(written, remote)}
     manifest["pruned"] = _prune(outdir, stamp)
     (outdir / f"{stamp}-manifest.json").write_text(json.dumps(manifest, indent=1))
@@ -318,24 +386,26 @@ def _scratch_doctor(scratch: Path) -> dict:
 
 
 def _scratch_ledger_audit(scratch: Path) -> dict:
-    """H46 A4: FireFlow ledger audit when a FireFlow checkout is provided.
+    """H46 A4: FireFlow ledger audit when a FireFlow checkout resolves.
 
-    FireFlow is not tracked/deployed on this host, so the honest default is
-    `skipped` with the reason — never a green claim about a ledger not read.
+    Unresolved FireFlow (H66 resolver) is RED with the resolver's reason —
+    never a green (or silent-skip) claim about a ledger not read.
     """
-    ff = os.environ.get("FIREFLOW_DIR")
-    script = Path(ff) / "scripts" / "ledger_audit.js" if ff else None
-    if not ff:
-        return {"status": "skipped",
-                "reason": "FIREFLOW_DIR not set (FireFlow not tracked/deployed here)"}
-    if not script or not script.exists():
-        return {"status": "skipped", "reason": f"no ledger_audit.js under {ff}"}
+    ff = fireflow()
+    if ff is None:
+        return {"status": "red", "reason": fireflow_status()["reason"]}
+    # H66: script lives at backend/scripts/ (the pre-H66 path scripts/ never
+    # existed, so this audit silently skipped since H46 — path masked).
+    script = ff / "backend" / "scripts" / "ledger_audit.js"
+    if not script.exists():
+        return {"status": "red",
+                "reason": f"no ledger_audit.js under resolved FireFlow {ff}"}
     runner = shutil.which("bun") or shutil.which("node")
     if not runner:
-        return {"status": "skipped", "reason": "no bun/node runtime"}
+        return {"status": "red", "reason": "no bun/node runtime"}
     try:
         out = subprocess.run([runner, str(script)], capture_output=True, text=True,
-                             cwd=ff, timeout=300)
+                             cwd=str(ff / "backend"), timeout=300)
     except (subprocess.SubprocessError, OSError) as e:
         return {"status": "error", "reason": f"{type(e).__name__}: {e}"}
     return {"status": "ok" if out.returncode == 0 else "fail",
@@ -346,9 +416,10 @@ def _scratch_ledger_audit(scratch: Path) -> dict:
 def restore_drill(outdir: Path) -> dict:
     """Restore into scratch, verify hashes/tables, never touch live data."""
     t0 = time.time()
-    manifests = sorted(outdir.glob("*-manifest.json"))
+    manifests = sorted(p for p in outdir.glob("*-manifest.json")
+                       if manifest_kind(p.name) == "data")
     if not manifests:
-        return {"ok": False, "error": "no backups found; run without --restore-drill"}
+        return {"ok": False, "error": "no data backups found; run without --restore-drill"}
     latest = manifests[-1]
     manifest = json.loads(latest.read_text())
     scratch = Path(tempfile.mkdtemp(prefix="pie_restore_"))
@@ -377,6 +448,7 @@ def restore_drill(outdir: Path) -> dict:
         doctor = _scratch_doctor(scratch)
         ledger = _scratch_ledger_audit(scratch)
         fireflow = _restore_fireflow(manifest.get("fireflow"), scratch)
+        fireflow_db_check = _restore_fireflow_db(outdir, scratch)
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
     checks_ok = all(c["checksum_ok"] and c["restored"] for c in checks)
@@ -385,13 +457,14 @@ def restore_drill(outdir: Path) -> dict:
     # exercised, so the drill is not green.
     result = {"ok": checks_ok and doctor["status"] != "error"
                     and ledger["status"] != "fail"
-                    and fireflow.get("status") not in ("fail", "error"),
+                    and fireflow.get("status") not in ("fail", "error")
+                    and fireflow_db_check.get("status") not in ("fail", "error"),
               "manifest": latest.name, "at": time.time(),
               "duration_s": round(time.time() - t0, 2),
               "encrypted": any((e.get("encryption") or {}).get("tool")
                                for e in manifest["files"]),
               "checks": checks, "doctor": doctor, "ledger_audit": ledger,
-              "fireflow": fireflow}
+              "fireflow": fireflow, "fireflow_db": fireflow_db_check}
     (outdir / f"{manifest['stamp']}-drill.json").write_text(json.dumps(result, indent=1))
     return result
 

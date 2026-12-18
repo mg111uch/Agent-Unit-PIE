@@ -57,7 +57,8 @@ def test_g3_all_section_groups_declared():
     names = {name for name, _ in sb.SECTIONS}
     assert names == {"revenue", "kernel", "ops", "security", "tests",
                      "docs", "index", "cost", "readiness", "rehearsal",
-                     "rules", "work"}  # rules added H55 (sec_rules)
+                     "rules", "mission", "work",
+                     "safeguards"}  # rules H55, mission H69, safeguards H71
 
 
 def test_g9_decisions_registry_matches_file(monkeypatch):

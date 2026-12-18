@@ -1,6 +1,6 @@
 # ArguGod Debate Engine (Level 1)
 
-> Code: `$PIE_ROOT/codebase/modules/argu_god/` + bridge `$PIE_ROOT/codebase/agent_core/tools/debate_ops.py` · Topic data is owned by `engine/topic_store.py` (SQLite canonical, exported by the kernel — see `kernel/README.md`).
+> Code: `$PIE_ROOT/codebase/modules/argu_god/` + bridge `modules/argu_god/engine/debate.py:debate_step()` · Topic data is owned by `engine/topic_store.py` (SQLite canonical, exported by the kernel — see `kernel/README.md`).
 > **Level-2 files (same dir, still live):** `roadmap.md` (unimplemented only), `status.md` (next task + recent changes).
 > This doc **corrects** three contradictions found between the old debate README and the kernel manual (DBT-01/02/03); items marked ❓ still need a coding-agent answer. Facts below were re-checked against code on 2026-10-25 — the old README's file list (Jul 17) was stale.
 
@@ -14,21 +14,21 @@ ArguGod is the **epistemic validation engine** and human-belief tracker: contrad
 
 | Path | Purpose |
 |---|---|
-| `modules/argu_god/main.py` | FastAPI app: `/`, `/ws`, `/api/topics`, `/api/graph`, `/api/compile/{topic}`, `/api/mindmap` |
-| `modules/argu_god/engine/loop.py` | argument graph loading + next-argument selection (`load_graph`, `get_next_argument`) |
-| `modules/argu_god/engine/debate.py` | the loop itself — `debate_step` (prepare/wait phases), `debate_expand`, `export_topic`, `import_topic`, `_populate_semantic_memory` |
-| `modules/argu_god/engine/debate_helpers.py` | extracted knowledge-check / novelty-check / write-back helpers |
-| `modules/argu_god/engine/storage.py` | state + belief persistence (`interaction_log.json`, `belief_state.json`) |
-| `modules/argu_god/engine/topic_store.py` | **single writer/reader of topic data** (SQLite canonical; `export_graph` writes the derived `graph.json` view) |
-| `modules/argu_god/engine/expand.py` | `expand_topic` — add nodes/edges through `topic_store` (strict duplicate-error contract) |
-| `modules/argu_god/engine/dedup.py` | duplicate detection for proposed nodes |
-| `modules/argu_god/engine/retriever.py` | counter-argument retrieval (vector/semantic) |
-| `modules/argu_god/engine/vector_store.py` | ChromaDB (`all-MiniLM-L6-v2`) argument embeddings |
-| `modules/argu_god/llm_compiler.py` | topic compiler — `compile_topic_llm`, `generate_llm_question`, and `compile_topic_to_store` (LLM proposes → `build_batch_spec` → `topic_store` add-node/add-edge, contradiction gate enforced; DBT-04) |
-| `agent_core/tools/debate_ops.py` | thin bridge exposing `debate_step` as a tool |
-| `agent_core/tools/expand_ops.py` | thin bridge exposing `expand_topic` as a tool (graph expansion, not a CLI) |
-| `sub-agents/debate_agent.py` | `emit_belief_signal` / `emit_confidence_signal` / `emit_contradiction_signal` — the kernel bridge, relocated here (the old `engine/kernel_bridge.py` was deleted) |
-| — | `engine/analyzer.py` was **deleted** (dead code); contradiction detection now runs through the kernel's generalized detector (`kernel/patterns/contradiction_detector.py`, `detect_contradictions_for_beliefs`) plus the edge check inside `debate_step` |
+| `modules/argu_god/main.py:compile_topic()` | FastAPI app: `/`, `/ws`, `/api/topics`, `/api/graph`, `/api/compile/{topic}`, `/api/mindmap` |
+| `modules/argu_god/engine/loop.py:load_graph()` | argument graph loading + next-argument selection (`load_graph`, `get_next_argument`) |
+| `modules/argu_god/engine/debate.py:_populate_semantic_memory()` | the loop itself — `debate_step` (prepare/wait phases), `debate_expand`, `export_topic`, `import_topic`, `_populate_semantic_memory` |
+| `modules/argu_god/engine/debate_helpers.py:_check_novelty()` | extracted knowledge-check / novelty-check / write-back helpers |
+| `modules/argu_god/engine/storage.py:load_state()` | state + belief persistence (`interaction_log.json`, `belief_state.json`) |
+| `modules/argu_god/engine/topic_store.py:export_graph()` | **single writer/reader of topic data** (SQLite canonical; `export_graph` writes the derived `graph.json` view) |
+| `modules/argu_god/engine/expand.py:expand_topic()` | `expand_topic` — add nodes/edges through `topic_store` (strict duplicate-error contract) |
+| `modules/argu_god/engine/dedup.py:cosine_similarity()` | duplicate detection for proposed nodes |
+| `modules/argu_god/engine/retriever.py:get_best_counter()` | counter-argument retrieval (vector/semantic) |
+| `modules/argu_god/engine/vector_store.py:embed()` | ChromaDB (`all-MiniLM-L6-v2`) argument embeddings |
+| `modules/argu_god/llm_compiler.py:compile_topic_llm()` | topic compiler — `compile_topic_llm`, `generate_llm_question`, and `compile_topic_to_store` (LLM proposes → `build_batch_spec` → `topic_store` add-node/add-edge, contradiction gate enforced; DBT-04) |
+| `modules/argu_god/engine/debate.py:debate_step()` | thin bridge (`agent_core/tools/debate_ops` re-export) exposing `debate_step` as a tool |
+| `modules/argu_god/engine/expand.py:expand_topic()` | thin bridge (`agent_core/tools/expand_ops` re-export) exposing `expand_topic` as a tool (graph expansion, not a CLI) |
+| `modules/argu_god/debate_agent.py:emit_belief_signal()` | `emit_belief_signal` / `emit_confidence_signal` / `emit_contradiction_signal` — the kernel bridge, relocated here (the old kernel bridge module was deleted) |
+| — | `engine/analyzer` was **deleted** (dead code); contradiction detection now runs through the kernel's generalized detector (`kernel/patterns/contradiction_detector.py:detect_contradictions_for_beliefs()`, `detect_contradictions_for_beliefs`) plus the edge check inside `debate_step` |
 | `prompt_fragments/debate_playbook.md` | the `CAT_DEBATE` playbook injected with the debate tools |
 | `data/topics/<topic>/` | canonical topic store (`theism_atheism`, `popu_sim`, `sim_stock`, `project_history`, `controlworks_*`) |
 | `data/mindmaps/local_user/` | beliefs, state, sessions (`belief_state.json`, `interaction_log.json`, `sessions/`); mindmap layer is largely a schema stub |
@@ -69,7 +69,7 @@ The legacy `refutes` relation is aliased to the kernel vocabulary `{contradicts,
 
 ## 4. Kernel integration
 
-Every response emits `belief_shift`, `confidence_change`, `contradiction_detected` via `sub-agents/debate_agent.py` → `signal_engine` persists to episodic memory → `belief_signal_handler` stores in working memory, detects patterns, emits `pattern_detected` → retrievable with `kernel_retrieve(query="argument belief", limit=5)`. Working memory after a session holds belief shifts per argument, confidence changes, contradictions, session metadata.
+Every response emits `belief_shift`, `confidence_change`, `contradiction_detected` via `modules/argu_god/debate_agent.py:emit_belief_signal()` → `signal_engine` persists to episodic memory → `belief_signal_handler` stores in working memory, detects patterns, emits `pattern_detected` → retrievable with `kernel_retrieve(query="argument belief", limit=5)`. Working memory after a session holds belief shifts per argument, confidence changes, contradictions, session metadata.
 
 ## 5. Status
 
@@ -79,22 +79,22 @@ Every response emits `belief_shift`, `confidence_change`, `contradiction_detecte
 | 3 predefined options + frontend custom | ✅ |
 | Belief tracking (stance + confidence) | ✅ |
 | Contradiction detection | ✅ (`refutes` aliased to `contradicts`) |
-| Kernel signal emission, session persistence, hypothesis engine | ✅ (bridge now `sub-agents/debate_agent.py`) |
+| Kernel signal emission, session persistence, hypothesis engine | ✅ (bridge now `modules/argu_god/debate_agent.py:emit_belief_signal()`) |
 | Vector counter-arguments (ChromaDB) | ✅ |
 | Topic expansion (`expand_topic` + `expand_ops`) | ✅ |
-| LLM topic compiler (`llm_compiler.py`) | ✅ `compile_topic_to_store()` feeds the engine batch + gate |
+| LLM topic compiler (`llm_compiler.py:compile_topic_to_store()`) | ✅ `compile_topic_to_store()` feeds the engine batch + gate |
 | Per-user belief stores | ✅ `PIE_DEBATE_USER` selects `data/mindmaps/<user>/` (mindmap layer itself remains a stub) |
 
 ## 6. External paths & hazards (verify — docs conflict)
 
 | Hazard | Detail | ID |
 |---|---|---|
-| Topic editing | **Never hand-edit `graph.json`** — it is a derived view rewritten by `write_export`. Add topics with `scripts/kernel/topic_ops.py add-node` / `batch`, or `expand_topic` | DBT-01 |
+| Topic editing | **Never hand-edit `graph.json`** — it is a derived view rewritten by `write_export`. Add topics with `scripts/kernel/topic_ops.py:main() add-node` / `batch`, or `expand_topic` | DBT-01 |
 | Data-path drift between docs | live paths are `data/topics/…` and `data/mindmaps/local_user/…`; the old README's `modules/argu_god/{topics,mindmaps}` no longer exist | DBT-02 |
 | Relation vocabulary | kernel vocabulary `{contradicts, requires, supports, supersedes}`; `refutes` is aliased on write/load, legacy relations survive only in backfilled data | DBT-03 |
 | ~~CWD-relative vector store~~ | **Resolved (DBT-05):** `engine/vector_store._persist_dir()` resolves an absolute path from `CHROMA_DB_PATH` (default `data/chroma_db`), independent of CWD | DBT-05 |
 | ~~`sys.path` mutation~~ | **Resolved (DBT-06):** `debate_agent` lives in `modules/argu_god/`; internal `argu_god.engine.*` imports are package-relative; no debate-specific `sys.path` edits remain | DBT-06 |
-| Cross-module imports | `sub-agents/debate_agent.py` imports `kernel.extractors.signal_extractor` (which emits the signals); `retriever` imports `argu_god.engine.vector_store`; bridges import `modules.argu_god.engine.*` and `agent_core.tools.question_ops._pending` | — |
+| Cross-module imports | `modules/argu_god/debate_agent.py:emit_belief_signal()` imports `kernel.extractors.signal_extractor` (which emits the signals); `retriever` imports `argu_god.engine.vector_store`; bridges import `modules.argu_god.engine.*` and `agent_core.tools.question_ops._pending` | — |
 
 [LOOPHOLE DBT-01 · S1] ~~Old README says create `graph.json` by hand~~ — **resolved**: `topic_store` is the single writer, `graph.json` is a derived view. Documented above. [/LOOPHOLE]
 [LOOPHOLE DBT-02 · S2] ~~If writers and readers disagree on paths, detection silently never fires~~ — **resolved**: `engine/storage.live_paths()` reports the live paths; `tests/test_debate_contract.py` asserts they match `topic_store.BELIEF_PATH`/`TOPICS_DIR`. [/LOOPHOLE]
@@ -103,20 +103,20 @@ Every response emits `belief_shift`, `confidence_change`, `contradiction_detecte
 [SUGGESTION DBT-06 · P3] ~~sys.path hacks~~ — **resolved**: implementation moved into the package; no debate-specific path mutation. (Editable install remains optional.) [/SUGGESTION]
 [SUGGESTION DBT-07 · P3] ~~Fixed confidence / single user~~ — **resolved**: `PIE_DEBATE_CONF_*` env overrides for choice confidences and `PIE_DEBATE_USER` selects `data/mindmaps/<user>/`; defaults unchanged. [/SUGGESTION]
 [SUGGESTION DBT-08 · P2] ~~Decide challenge integration~~ — **decision: keep independent**. `economy/challenge.py` stays a pure adapter (no ArguGod imports, no persistence); rationale recorded in its docstring. [/SUGGESTION]
-[VERIFY DBT-02] Live paths: `cd $PIE_ROOT/codebase && conda run -n myenv python -c "from modules.argu_god.engine.storage import live_paths; print(live_paths())"`; asserted against the topic store in `tests/test_debate_contract.py`. [/VERIFY]
+Live paths: `cd $PIE_ROOT/codebase && conda run -n myenv python -c "from modules.argu_god.engine.storage import live_paths; print(live_paths())"`; asserted against the topic store in `tests/test_debate_contract.py`.
 
 ## 7. Loopholes closed (register IDs)
 
 | ID | Evidence |
 |---|---|
-| DBT-01 | live README documents `topic_ops.py add-node/batch`; `graph.json` is a derived view |
-| DBT-02 | `engine/storage.live_paths()` asserted against `topic_store` in `tests/test_debate_contract.py` |
+| DBT-01 | live README documents `topic_ops.py:main() add-node/batch`; `graph.json` is a derived view |
+| DBT-02 | `engine/storage.live_paths()` asserted against `topic_store` in `tests/test_debate_contract.py:DebateContractTest()` |
 | DBT-03 | `engine/relation_vocab.normalize_relation` maps `refutes → contradicts` at every write |
 | DBT-04 | `llm_compiler.compile_topic_to_store()` feeds the engine batch + contradiction gate |
 | DBT-05 | `engine/vector_store._persist_dir()` absolute from `CHROMA_DB_PATH` |
 | DBT-06 | `debate_agent` moved into `modules/argu_god`; no debate-specific `sys.path` edits |
 | DBT-07 | `PIE_DEBATE_USER` + `PIE_DEBATE_CONF_*` env keys; defaults unchanged |
-| DBT-08 | `economy/challenge.py` stays an independent pure adapter (decision in its docstring) |
+| DBT-08 | `economy/challenge.py:challenge()` stays an independent pure adapter (decision in its docstring) |
 
 ## 8. Run
 

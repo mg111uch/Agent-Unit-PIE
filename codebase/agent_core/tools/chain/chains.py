@@ -74,6 +74,48 @@ CHAIN_SPECS = [
         budget_tokens=8000,
     ),
     ChainSpec(
+        name="handout_kickoff",
+        category=CAT_META,
+        description=(
+            "Handout session start in one call: session_delta + handout_step status "
+            "+ env_probe + optional session_summary handoff + optional recon_pack. "
+            "Replaces ~5 serial calls at every handout start (CI-speed lesson)."
+        ),
+        params={
+            "handout": str_p("Handout id e.g. H69 (req)", req=True),
+            "handout_path": str_p("Handout file path for recon_pack (optional)"),
+        },
+        steps=[
+            Step(tool="session_delta", args={}),
+            Step(tool="handout_step", args={"handout": "$input.handout", "action": "status"}),
+            Step(tool="env_probe", args={}),
+            Step(tool="session_summary", args={"action": "handoff"}, optional=True),
+            Step(tool="recon_pack", args={"handout_path": "$input.handout_path"}, optional=True),
+        ],
+        budget_tokens=16000,
+    ),
+    ChainSpec(
+        name="gate_loop",
+        category=CAT_META,
+        description=(
+            "Affected-test gate loop: run_affected(paths) for changed files, or "
+            "run_affected(nodeids) to rerun exactly failed nodeids after a fix — "
+            "never the whole suite per fix (CI-speed lesson). Pair with shell "
+            "ci_local --tier delta for the full gate record."
+        ),
+        params={
+            "paths": arr_p("string", "Changed file paths (mapped to affected tests)"),
+            "nodeids": arr_p("string", "Exact test nodeids to rerun (overrides paths)"),
+        },
+        steps=[
+            Step(tool="run_affected",
+                 args={"paths": "$input.paths", "run": True}, optional=True),
+            Step(tool="run_affected",
+                 args={"nodeids": "$input.nodeids", "run": True}, optional=True),
+        ],
+        budget_tokens=16000,
+    ),
+    ChainSpec(
         name="safe_edit",
         category=CAT_META,
         description=(

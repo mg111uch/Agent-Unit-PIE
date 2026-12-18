@@ -1,0 +1,38 @@
+{
+ "g5_oracle": [
+  {
+   "k_scale": 0.5,
+   "n": 31,
+   "percap_mape": 0.3091587043790724
+  },
+  {
+   "k_scale": 1.0,
+   "n": 31,
+   "percap_mape": 0.3091587110423286
+  },
+  {
+   "k_scale": 2.0,
+   "n": 31,
+   "percap_mape": 0.30915870939448953
+  },
+  {
+   "k_scale": 3.0,
+   "n": 31,
+   "percap_mape": 0.30915870923585503
+  }
+ ],
+ "urban_KY_median": 3.1661997970264895,
+ "urban_baseline": {
+  "pc_growth_20y": 0.1753952794142565,
+  "final_multiple": 36.13190705579242,
+  "KY0": 0.5144324145363606
+ },
+ "urban_oracle": {
+  "pc_growth_20y": 0.16975157079485492,
+  "final_multiple": 32.27648053451631,
+  "KY0": 2.9279013906383473
+ },
+ "manifest": {
+  "scorer": "g5_backcast._score_field mirror (nsdp_per_capita, deflated)"
+ }
+}

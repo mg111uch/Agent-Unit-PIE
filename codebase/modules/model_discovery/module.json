@@ -1,0 +1,37 @@
+{
+ "class": "SUPPORT-TOOL",
+ "docs": "codebase/modules/model_discovery/README.md",
+ "entrypoints": [
+  "__init__.py"
+ ],
+ "evidence_pointer": "codebase/modules/model_discovery/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-13",
+ "long_jobs": false,
+ "mission_level": "B",
+ "mission_pillars": [
+  "scientific_capability"
+ ],
+ "name": "model_discovery",
+ "owner": "population",
+ "pillars": [
+  "population_lab",
+  "tooling"
+ ],
+ "purpose": "SIM discovery tooling: rolling-origin backcast, causal guard, codegen (H07/H12)",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": false,
+ "stores": [],
+ "tests": [
+  "test_integration_contract.py"
+ ],
+ "topic": "model_discovery",
+ "units": []
+}

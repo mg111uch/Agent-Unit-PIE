@@ -1,0 +1,336 @@
+{
+ "meta": {
+  "id": "evidence_sweep",
+  "goal": "Evidence-sweep loop formalized from H84 anchoring, H85 deliverable audit, H86 privacy map/DSAR and H87 diagnostics: enumerate references from a LIVE source, classify with per-type verifiers, review before applying, dry-run-first application, re-verify, then register a guard so the class cannot regress. Composes inside handout_implementation implement/recon nodes; does not replace them.",
+  "determinism": "Counters are mandatory evidence (0 examined = RED). Tools named per node are defaults, not mandates: substitute an equivalent when unavailable and record the substitution in the produced artifact. Judgement (classify severity, choose symbols, narrow wording) stays with the agent/human gate — the graph requires the artifacts (proposal table, dry-run transcript, verification counts), not their content.",
+  "source_handouts": [
+   "H84",
+   "H85",
+   "H86",
+   "H87"
+  ]
+ },
+ "nodes": [
+  {
+   "id": "start",
+   "goal": "Bind one sweep: scope (handout range / store set / doc set), live source of truth, and whether application is in scope or read-only audit",
+   "inputs": [
+    "sweep_id"
+   ],
+   "preconditions": [],
+   "actions": [
+    "record scope + live source; read-only sweeps still stop at guard"
+   ],
+   "outputs": [],
+   "success": [
+    "entered"
+   ],
+   "failure": [
+    "error"
+   ],
+   "next": [
+    "enumerate"
+   ],
+   "x": 250,
+   "y": 40,
+   "w": 150,
+   "h": 60,
+   "color": "#d4f0c0",
+   "shape": "ellipse",
+   "mdRef": "evidence_sweep.md#start"
+  },
+  {
+   "id": "enumerate",
+   "goal": "Extract every reference/record from the live source (never from quoted numbers); keep source pointers (file, line, id)",
+   "inputs": [
+    "packet"
+   ],
+   "preconditions": [
+    "entered"
+   ],
+   "actions": [
+    "scripted extractor over live files/stores (rglob + regex/AST), deduped per source id",
+    "exclude the sweep's own outputs from inputs (self-reference trap)",
+    "pie.tree_hash({path, glob}) baseline snapshot when a no-change proof will be needed"
+   ],
+   "outputs": [
+    "reference_list"
+   ],
+   "success": [
+    "enumerated"
+   ],
+   "failure": [
+    "empty_red"
+   ],
+   "next": [
+    "classify"
+   ],
+   "x": 250,
+   "y": 150,
+   "w": 180,
+   "h": 80,
+   "color": "#fff2cc",
+   "shape": "rect",
+   "mdRef": "evidence_sweep.md#enumerate"
+  },
+  {
+   "id": "classify",
+   "goal": "Verify each reference with a per-type verifier and classify EXISTS/MOVED/MISSING/UNVERIFIABLE with evidence; counters mandatory (0 examined = RED)",
+   "inputs": [
+    "reference_list"
+   ],
+   "preconditions": [
+    "enumerated"
+   ],
+   "actions": [
+    "counters mandatory: 0 examined = RED (non-vacuity), never a pass",
+    "path: exact -> suffix/glob search -> external roots -> MISSING (MOVED detection before declaring missing)",
+    "commands: --help rc on scratch; modules: find_spec prefix-walk; ids: registry + register-document scan",
+    "check verifier blindness first (can it see scripts/, tests/, class symbols?)",
+    "extractor hygiene pass: globs, dual-extension shorthand, license fragments (CC-BY-4.0) are not deliverables"
+   ],
+   "outputs": [
+    "classification_table"
+   ],
+   "success": [
+    "classified"
+   ],
+   "failure": [
+    "vacuous_red"
+   ],
+   "next": [
+    "review"
+   ],
+   "x": 250,
+   "y": 260,
+   "w": 180,
+   "h": 80,
+   "color": "#ffe6cc",
+   "shape": "rect",
+   "mdRef": "evidence_sweep.md#classify"
+  },
+  {
+   "id": "review",
+   "goal": "Human/agent review gate BEFORE any application: proposal table (ref -> action -> evidence), narrowings with originals, negative controls planted",
+   "inputs": [
+    "classification_table"
+   ],
+   "preconditions": [
+    "classified"
+   ],
+   "actions": [
+    "planted-missing negative control must be caught before trusting the sweep",
+    "never delete silently: narrowed/flagged items logged with original text + reason",
+    "awaiting human for destructive, legal, or externally-visible changes"
+   ],
+   "outputs": [
+    "approved_plan"
+   ],
+   "success": [
+    "approved"
+   ],
+   "failure": [
+    "deferred"
+   ],
+   "next": [
+    "apply",
+    "stop"
+   ],
+   "x": 250,
+   "y": 370,
+   "w": 180,
+   "h": 80,
+   "color": "#f8cecc",
+   "shape": "rect",
+   "mdRef": "evidence_sweep.md#review"
+  },
+  {
+   "id": "apply",
+   "goal": "Apply exactly the approved plan; dry-run first for anything destructive; prior-state copy + audit entry for store writes",
+   "inputs": [
+    "approved_plan"
+   ],
+   "preconditions": [
+    "approved"
+   ],
+   "actions": [
+    "pie.json_patch_lines for JSON list edits; pie.external_patch for out-of-tree sibling-repo files",
+    "orchestrator jobs for heavy re-extraction: omit --type for custom entrypoints, flag-only args, --force on dedupe reruns, one heavy job at a time",
+    "live stores: mode=ro reads, logical-hash before/after; erase/expire execute only with recorded approval"
+   ],
+   "outputs": [
+    "change_log"
+   ],
+   "success": [
+    "applied"
+   ],
+   "failure": [
+    "apply_blocked"
+   ],
+   "next": [
+    "verify"
+   ],
+   "x": 250,
+   "y": 480,
+   "w": 180,
+   "h": 80,
+   "color": "#fff2cc",
+   "shape": "rect",
+   "mdRef": "evidence_sweep.md#apply"
+  },
+  {
+   "id": "verify",
+   "goal": "Re-run the verifier/gate over the same enumeration; prove counts moved as planned and nothing else broke",
+   "inputs": [
+    "change_log"
+   ],
+   "preconditions": [
+    "applied"
+   ],
+   "actions": [
+    "pie.run_affected surgical reruns; pie.test_profile for timing claims",
+    "pie.gates_run({force}) / pie.derived_regen({}) when gate or derived artefacts regenerated — expect downstream pins to stale",
+    "symbol/choice refinement pass when picks were heuristic (named > filename-class > overlap > public)",
+    "filled-check via sentinel+end-marker tail, never existence alone (kernel.dev_artifacts.is_filled)"
+   ],
+   "outputs": [
+    "verify_report"
+   ],
+   "success": [
+    "verified"
+   ],
+   "failure": [
+    "regressed"
+   ],
+   "next": [
+    "guard"
+   ],
+   "x": 250,
+   "y": 590,
+   "w": 180,
+   "h": 80,
+   "color": "#d5e8d4",
+   "shape": "rect",
+   "mdRef": "evidence_sweep.md#verify"
+  },
+  {
+   "id": "guard",
+   "goal": "Register the regression guard so this sweep class cannot silently recur: rule + CI step + State Brief probe + resolutions allow-list with expiry",
+   "inputs": [
+    "verify_report"
+   ],
+   "preconditions": [
+    "verified"
+   ],
+   "actions": [
+    "rules_registry entry (ENFORCED needs artifact + verify + evidence_metric)",
+    "CI step in scripts/ops/ci_local.py; State Brief probe (read-only)",
+    "new-module tax: ARCHITECTURE_AS_BUILT --write, status freshness, unit/capability baselines"
+   ],
+   "outputs": [
+    "guard_evidence"
+   ],
+   "success": [
+    "registered"
+   ],
+   "failure": [
+    "guard_blocked"
+   ],
+   "next": [
+    "stop"
+   ],
+   "x": 250,
+   "y": 700,
+   "w": 180,
+   "h": 80,
+   "color": "#d5e8d4",
+   "shape": "rect",
+   "mdRef": "evidence_sweep.md#guard"
+  },
+  {
+   "id": "stop",
+   "goal": "Terminal — report counts by outcome/severity, narrowings, open items; <=200 words",
+   "inputs": [
+    "guard_evidence"
+   ],
+   "preconditions": [
+    "registered",
+    "deferred"
+   ],
+   "actions": [
+    "pie.close_handout dry-run -> confirm when the sweep ran inside a handout"
+   ],
+   "outputs": [],
+   "success": [
+    "done"
+   ],
+   "failure": [
+    "error"
+   ],
+   "next": [],
+   "x": 250,
+   "y": 810,
+   "w": 150,
+   "h": 60,
+   "color": "#d4f0c0",
+   "shape": "ellipse",
+   "mdRef": "evidence_sweep.md#stop"
+  }
+ ],
+ "edges": [
+  [
+   "start",
+   "enumerate",
+   "entered",
+   []
+  ],
+  [
+   "enumerate",
+   "classify",
+   "enumerated",
+   [
+    "tool:pie.tree_hash"
+   ]
+  ],
+  [
+   "classify",
+   "review",
+   "classified",
+   []
+  ],
+  [
+   "review",
+   "apply",
+   "approved",
+   []
+  ],
+  [
+   "review",
+   "stop",
+   "deferred",
+   []
+  ],
+  [
+   "apply",
+   "verify",
+   "applied",
+   [
+    "tool:pie.run_affected"
+   ]
+  ],
+  [
+   "verify",
+   "guard",
+   "verified",
+   [
+    "tool:pie.gates_run"
+   ]
+  ],
+  [
+   "guard",
+   "stop",
+   "registered",
+   []
+  ]
+ ]
+}

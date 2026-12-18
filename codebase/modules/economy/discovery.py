@@ -8,18 +8,25 @@ that say so honestly; agents push finds via manual/signal collectors.
 from __future__ import annotations
 from typing import Any, Dict, List
 
-from modules.economy.prospects import decide, make_prospect, pain_score
+from modules.economy.prospects import (decide, make_prospect, pain_score,
+                                       provenance_fields)
 
 SOURCES = ("manual", "signal", "udyam", "gem", "ondc")
 LIVE_DEFERRED = ("udyam", "gem", "ondc")
 
 
-def normalize_raw(source: str, items: List[Dict[str, Any]]) -> List[Any]:
-    """Raw dicts -> Prospects, source-stamped. Skips invalid rows."""
+def normalize_raw_report(source: str, items: List[Dict[str, Any]]):
+    """Raw dicts -> (Prospects, skipped[{company, reason}]).
+
+    H70: the item's own source kind wins over the collector name (a press
+    seed stays "press", not "manual"); provenance is required at write
+    time. Skips are reported, never silent (non-vacuity).
+    """
     if source not in SOURCES:
         raise ValueError(f"source must be one of {SOURCES}")
-    out = []
+    out, skipped = [], []
     for it in items or []:
+        prov = provenance_fields(it)
         try:
             out.append(make_prospect(
                 company=str(it.get("company", "") or ""),
@@ -32,10 +39,19 @@ def normalize_raw(source: str, items: List[Dict[str, Any]]) -> List[Any]:
                 recommended_pilot=float(it.get("recommended_pilot", 0) or 0),
                 contactability=float(it.get("contactability", 0.5)),
                 confidence=float(it.get("confidence", 0.5)),
-                source=source))
-        except (ValueError, TypeError):
-            continue
-    return out
+                source=prov["source_type"] or source,
+                source_ref=prov["source_ref"],
+                source_date=prov["source_date"],
+                contact_type=prov["contact_type"]))
+        except (ValueError, TypeError) as e:
+            skipped.append({"company": str(it.get("company", "") or ""),
+                            "reason": str(e)})
+    return out, skipped
+
+
+def normalize_raw(source: str, items: List[Dict[str, Any]]) -> List[Any]:
+    """Raw dicts -> Prospects, source-stamped. Skips invalid rows."""
+    return normalize_raw_report(source, items)[0]
 
 
 def from_signals(rows: List[Dict[str, Any]]) -> List[Any]:
@@ -62,12 +78,15 @@ def collect(source: str, items: List[Dict[str, Any]] | None = None) -> Dict[str,
     'deferred' rather than pretending to fetch.
     """
     if source in LIVE_DEFERRED and not items:
-        return {"items": [], "note": f"{source} live connector deferred; push via manual import"}
+        return {"items": [], "skipped": [],
+                "note": f"{source} live connector deferred; push via manual import"}
     if source == "signal":
-        return {"items": from_signals(items or []), "note": ""}
+        return {"items": from_signals(items or []), "skipped": [], "note": ""}
     if source in ("gem", "udyam", "ondc"):
-        return {"items": normalize_raw(source, items or []), "note": "imported from file"}
-    return {"items": normalize_raw("manual", items or []), "note": ""}
+        got, skipped = normalize_raw_report(source, items or [])
+        return {"items": got, "skipped": skipped, "note": "imported from file"}
+    got, skipped = normalize_raw_report("manual", items or [])
+    return {"items": got, "skipped": skipped, "note": ""}
 
 
 def rank(prospects: List[Any], unit: Any = None, limit: int = 20) -> List[Dict[str, Any]]:
@@ -84,7 +103,8 @@ def rank(prospects: List[Any], unit: Any = None, limit: int = 20) -> List[Dict[s
             "triggers": p.triggers, "estimated_monthly_value": p.estimated_monthly_value,
             "recommended_pilot": p.recommended_pilot, "contactability": p.contactability,
             "confidence": p.confidence, "source": p.source,
-            "no_contact": p.no_contact}
+            "source_ref": p.source_ref, "source_date": p.source_date,
+            "contact_type": p.contact_type, "no_contact": p.no_contact}
         s = pain_score(d, unit)
         rows.append({**d, "pain_score": s["score"],
                      "pain_breakdown": s["breakdown"], **decide(d, unit)})

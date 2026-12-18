@@ -1,0 +1,40 @@
+{
+ "class": "CORE",
+ "docs": "codebase/modules/common/README.md",
+ "entrypoints": [
+  "__init__.py"
+ ],
+ "evidence_pointer": "codebase/modules/common/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-15",
+ "long_jobs": false,
+ "mission_level": "A",
+ "mission_pillars": [
+  "UNK"
+ ],
+ "mission_role_reason": "shared-utility library; no CCI pillar claim sourced (H84)",
+ "name": "common",
+ "owner": "population",
+ "pillars": [
+  "kernel_substrate"
+ ],
+ "purpose": "Shared types, provenance and run bookkeeping for the PIE engine (H01); thin wrappers around frozen modules",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": false,
+ "stores": [],
+ "tests": [
+  "test_bottleneck.py",
+  "test_h33_final.py",
+  "test_h56_tiers_datause_claims.py",
+  "test_h59_orchestrator.py"
+ ],
+ "topic": "common",
+ "units": []
+}

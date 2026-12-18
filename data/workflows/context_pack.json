@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "id": "context_pack",
+    "goal": "Draft, review and publish a deterministic Council Context Pack for an external planning agent. The LLM/agent may drive drafting; only a human may approve publishing.",
+    "determinism": "Pack content and pack_id are derived from the allowlisted manifest and source hashes. The draft is hashed before the human gate; publish refuses if the draft changed.",
+    "persistence": "Single SQLite data/kernel.db — workflow_states keyed 'context_pack:<pack_id>' (current/history/outputs).",
+    "human_gate": "human_approval must record an explicit approver. publish is the only state that writes to pie_development_intelligence/agent_packets/context/."
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "goal": "Entry — bind one preset and the council question; state resumes under context_pack:<pack_id> once composed",
+      "inputs": ["preset", "question"],
+      "preconditions": [],
+      "actions": ["select_preset"],
+      "outputs": [],
+      "success": ["entered"],
+      "failure": ["error"],
+      "next": ["resolve"],
+      "x": 250, "y": 40, "w": 160, "h": 64, "color": "#d4f0c0", "shape": "ellipse",
+      "mdRef": "context_pack.md#start"
+    },
+    {
+      "id": "resolve",
+      "goal": "Load the allowlisted source manifest for the preset and record the exact file list",
+      "inputs": ["preset"],
+      "preconditions": ["entered"],
+      "actions": ["load_context_manifest"],
+      "outputs": ["manifest"],
+      "success": ["manifest_ready"],
+      "failure": ["unknown_preset"],
+      "next": ["compose"],
+      "x": 250, "y": 140, "w": 170, "h": 72, "color": "#e0e0ff", "shape": "rect",
+      "mdRef": "context_pack.md#resolve"
+    },
+    {
+      "id": "compose",
+      "goal": "Compose the Markdown pack, write the draft, and hash it for approval",
+      "inputs": ["manifest", "question"],
+      "preconditions": ["manifest_ready"],
+      "actions": ["build_pack", "write_draft", "sha256"],
+      "outputs": ["pack"],
+      "success": ["pack_built"],
+      "failure": ["source_unavailable"],
+      "next": ["human_approval"],
+      "x": 250, "y": 250, "w": 170, "h": 72, "color": "#e0e0ff", "shape": "rect",
+      "mdRef": "context_pack.md#compose"
+    },
+    {
+      "id": "human_approval",
+      "goal": "Human gate: review the draft preview and source warnings; record approved or rejected verbatim",
+      "inputs": ["pack"],
+      "preconditions": ["pack_built"],
+      "actions": ["human_review"],
+      "outputs": ["human_decision"],
+      "success": ["approved", "rejected"],
+      "failure": [],
+      "next": ["publish", "done"],
+      "x": 250, "y": 370, "w": 180, "h": 80, "color": "#ffe0b0", "shape": "diamond",
+      "mdRef": "context_pack.md#human_approval"
+    },
+    {
+      "id": "publish",
+      "goal": "Copy the approved draft into agent_packets/context/published/ and record approver, timestamp and hash",
+      "inputs": ["human_decision"],
+      "preconditions": ["approved"],
+      "actions": ["copy_draft", "record_publish"],
+      "outputs": ["published"],
+      "success": ["published"],
+      "failure": ["write_failed"],
+      "next": ["done"],
+      "x": 500, "y": 470, "w": 180, "h": 72, "color": "#e0e0ff", "shape": "rect",
+      "mdRef": "context_pack.md#publish"
+    },
+    {
+      "id": "done",
+      "goal": "Terminal — pack is published, rejected, or the run was abandoned",
+      "inputs": [],
+      "preconditions": [],
+      "actions": [],
+      "outputs": [],
+      "success": ["done"],
+      "failure": [],
+      "next": [],
+      "x": 250, "y": 480, "w": 150, "h": 60, "color": "#d4f0c0", "shape": "ellipse",
+      "mdRef": "context_pack.md#done"
+    }
+  ],
+  "edges": [
+    ["start", "resolve"],
+    ["resolve", "compose"],
+    ["compose", "human_approval"],
+    ["human_approval", "publish"],
+    ["human_approval", "done"],
+    ["publish", "done"]
+  ]
+}

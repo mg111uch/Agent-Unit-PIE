@@ -19,6 +19,28 @@ capacity, human productivity, energy & resources). v1's all-pillar composite is
 retained as a reference only. Infrastructure's 39.1% v1 log-contribution came
 from bounded access shares; in v1.1 its multiplicative share is zero by design.
 
+## H67 correction (2026-12-12) — evidence update, options unchanged
+
+v1.2's apparent 5/9 coverage was inflated and is **retracted** where noted:
+`internet_users_total` (share × population, IND ratio 109.1) is a
+bounded-derived series and moves to the access floor; infrastructure leaves
+the Scale Index. `trademark_applications` is REVIEW-excluded (fixed-reporter
+balanced ratio 0.194 ≈ unbalanced 0.204 — a ~2015 within-reporter series
+break, not composition); `electricity_production` is REVIEW-excluded (stored
+series implausible/declining, ends 2012, WDI code archived). Corrected v1.3
+numbers (baseline 2000 → 2020, balanced WLD headline): **coverage 3/9**
+(economic, human, energy — the same pillars as v1.1); IND **2.410**, WLD
+**1.491** (available-country 1.489); IND pace median **5.16 %/yr**
+(4.50–5.55), WLD **2.20 %/yr** (1.98–2.32); IND baseline sensitivity
+1990/2000/2010 = 3.388 / 2.410 / 1.454. Access view: IND internet share
+43.4% (2020) with 56.6pp headroom to the 100% ceiling — a floor/milestone,
+not a multiplicative target. Space launches are now held (UNOOSA via OWID,
+weak proxy) but the pillar still needs a second series before it can compute.
+Option A therefore remains a 3-pillar "Scale Index" target if chosen (1000×
+at 100 y needs 7.15 %/yr vs IND observed ~5.2 %/yr — arithmetic, not a
+forecast); B and C are unaffected in structure. The `PRO` recommendation
+below (Option C) stands on the corrected evidence.
+
 ## Options
 
 ### A — Scale-composite target with a ≥100-year horizon, guardrails as admissibility

@@ -4,45 +4,6 @@
 > Active source: `data/kernel.db` (`project_history` nodes, `kind=iteration_log`) + `dev_change` timeline events.
 > Add an entry with `scripts/dev/record_iteration.py --spec <file.json>`.
 
-## Seed entries (migrated from the pre-kernel log)
-
-### Seed — (undated in sources) — Revenue acquisition + job agent shipped
-
-- PIE: prospects/pain score, discovery (stubs for Udyam/GeM/ONDC), service templates (2), outreach, delivery bridge + margin gate, revenue metrics/experiments, `revenue_job.py`; jobs: candidate twin, 6 source adapters, fit engine, application packs, job outreach, learning.
-- FireFlow: prospect CRM + import, proposals, outreach pipeline, proposal launch, funnel; job store, fit scoring, tracker, job outreach, jobs funnel.
-- Revenue recorded: **none documented**.
-
-### Seed — 2026-08-29 — Kernel manual verified
-
-- Kernel `usage.md` stamped "Last verified 2026-08-29"; smoke harness 9/9.
-- Note: predates bus, registry, adapters (KRN-05).
-
-### Seed — 2026-09-15 — Integration gates (all PASS per PhasePlan)
-
-| Gate | Result |
-|---|---|
-| Capability registry | 66 entries (16/8/42 ACTIVE/PARTIAL/DORMANT, order inferred) |
-| Identity | unit schema artifact; 0 live actor refs; drift jest 8/8 |
-| Bus + economic event adapter | shaped `PaymentSettled` → event → signal → memory read-back |
-| Capacity slice | Kanpur question answered from retrieval cascade (3/3/1 + history) |
-| Twins | Kanpur + Delhi versioned; truth tiers on 14 fields |
-| Calibration | baseline pop error 0.036 (caps: pop 400, skill 1.0) |
-| Policy lab | one twin→popula→scenario→finding run (lineage `sim@2cac23d`); contrast lab null Pareto verdict |
-| Evidence-gated opportunity scoring | ✅ |
-| FireFlow gateway + RBAC | jest 12/12 |
-| Authoritative ledger | jest 18/18 |
-| Settlement + dataset licenses | jest 23/23 |
-| Sensors anti-fraud | jest 26/26 |
-- Open at that point: hierarchy/relation retrievers dormant; oversized `city_twin.py`; real city feeds; multi-seed + falsify before promoting findings.
-
-### Seed — 2026-10-19 — Doc set v2.0 (this refresh)
-
-- Created two-level hierarchy (master + 11 files); inline markers; register of ~85 IDs; recommendation ledger; session playbook.
-- Contradictions found and recorded: DBT-01/02/03, DOC-01/02/03. No code changed.
-- Next-iteration recommendation: master §14.
-
----
-
 ## Iteration 1 — 2026-11-01
 
 **Goal (one line):** close the transport half of INT-01 on both sides of the PIE↔FireFlow boundary.
@@ -2262,43 +2223,6 @@ Commit hook rejected two stale file+symbol citations in `system_devpt_reports/ag
 - Deep runs become H59 orchestrator job type
 - 32 unverified closures from H55 remain flagged
 
-## Iteration 80 — 2026-12-10 (H57 provenance-stamp completion + Batch4 combined report (interim))
-
-**Goal:** Complete CONTRACT §5 stamps at economy boundary; combined Batch 4 report for H55-H57
-**Outcome:** PASS — stamp() 5 fields, fiscal_runs additive migration snapshot-verified, loud unknown fee, INT-06 VERIFIED, CI 13/13, full suite 458 passed
-
-### Changes
-| Item | Detail |
-|---|---|
-| codebase/modules/economy/provenance.py | stamp() adds model_version (SMDE latest promoted) + data_manifest_version; loud once-per-key UserWarning on unknowns; stamp_sources() |
-| codebase/modules/economy/fiscal.py | additive stamp+unit_id columns, historical marking, Unit-required writes, CODE_VERSION fiscal-v2 |
-| codebase/modules/economy/fiscal_bridge.py + execution.py | callers: scenario allow_no_unit exemption; execution passes unit_id |
-| codebase/modules/economy/pie_protocol.py + event_adapter.py | provenance stamps on proposals and kernel event/signal metadata |
-| codebase/modules/economy/daily_digest.py + pilot_funnel.py | top-level provenance stamp |
-| codebase/modules/economy/stamp_probe.py | new read-only completeness + Unit-offender probe (Brief rules.stamps) |
-| scripts/dev/closure_checks.py | INT-06 probe VERIFIED post-H57 |
-| scripts/dev/state_brief.py | rules.stamps probe line |
-| system_devpt_reports/sim_twn/integration/CONTRACT.md | §5 gaps closed with check ids; §6 mapping-addition procedure |
-| system_devpt_reports/sim_twn/pie_batch4_handouts/BATCH4_combined_completion_report.md | interim combined report H55-H57 (H58/H59 pending) |
-| data/backups/economy_pre_h57_20261210T143142Z.db | pre-migration snapshot, integrity ok, counts unchanged |
-
-### Tests
-| Item | Detail |
-|---|---|
-| test_h57_stamps.py | 11 pass (stamps, loud unknown, migration, unit rejection, probe math, drift expiry, ID procedure) |
-| ci_local | 13/13 pass |
-| full not-slow | 458 passed / 3 skipped rc=0 (447 + 11 H57) |
-
-### Register changes
-- INT-06 -> VERIFIED by H57 probe (was PARTIAL in H55)
-- PR-12/C5-1 stamp rule -> probe-enforced via stamp_probe in Brief
-
-### Open at iteration end
-- Human: write fee/template versions into data/economy/provenance.json (from FF fee_config) to clear loud unknowns
-- 32 unverified closures remain flagged
-- H58 units layer next, H59 orchestrator last
-- prospects 20/20 + approvals 40/40 rows without Unit (baseline debt)
-
 ## Iteration 81 — 2026-12-10 (H58 units layer + Batch4 combined report update)
 
 **Goal:** Boundary-only Pint units/dimensional layer: quantity+conversion registries, fail-closed checks, VoI gap ledger, perf guard
@@ -2549,3 +2473,1037 @@ Commit hook rejected two stale file+symbol citations in `system_devpt_reports/ag
 - space fetch path VoI1
 - articles alternative source
 - resilience/industrial second scale
+
+## Iteration 88 — 2026-12-12 (H65)
+
+**Goal:** H65 test integrity & live-store isolation (Batch 6 first; human approvals H65-H69, single-session, silent-until-validate; live-row clean-up report-only)
+**Outcome:** PASS — 65-1..65-10 MET; zero live-store writes by tests in re-audit; contamination frozen at 72 and proposed-only
+
+### Changes
+| Item | Detail |
+|---|---|
+| tests/conftest.py | H65 autouse live-store guard: mutable live connects fail, reference stores forced mode=ro, kernel_db singleton swapped to scratch per test, justified _ALLOW_READONLY list |
+| codebase/modules/economy/approval_store.py | db_path threaded through get/list/counts/decide/decide_batch; expire_stale (PIE_APPROVAL_EXPIRY_DAYS default 30, expired never deleted) |
+| codebase/modules/economy/revenue_runner.py | queue_drafts threads db_path + pending cap (PIE_APPROVALS_PENDING_CAP default 50); expire step in cycle; digest build threads db_path |
+| codebase/modules/economy/daily_digest.py | counts/list thread db_path; queue adds backlog_pending/expired/oldest_pending_days; render shows backlog |
+| codebase/modules/economy/portal.py | db_path threaded get/get_by_id/list_all/accept/mark_paid/revoke/deliverable + record_tx (create internal get no longer reads live) |
+| tests/test_f03_unified_ladder.py | StoreBatchTest uses tmp db_path (the 72-row contaminator) |
+| tests/test_h55_rules_registry.py | flaky guard hermetic: sys.executable importlinter API + explicit PIE_DATA_ROOT (PATH root cause) |
+| tests/test_h58_units.py | perf trend recording (loadavg, breach streak, open-item escalation) in data/reports/perf_trend.jsonl |
+| scripts/dev/state_brief.py + scripts/ops/ci_local.py | Brief tests prefix-match + counts + 7d stale warning; ci pytest -o addopts= so counts emit; _summary preserves counts head |
+| scripts/ops/h65_quarantine_proposed.py | proposed reversible quarantine (dry-run default; verified 72; NOT executed) |
+| tests/test_event_hydration.py,tests/test_h47_deployment_gate.py,tests/test_harness_efficiency.py | hermetic/live_read fixes from re-audit (seeded scratch DB, scratch PIE_DATA_ROOT, justified live_read marker) |
+| H65_store_touch_audit.md + H65_contamination_report.md | audit + contamination evidence reports |
+
+### Tests
+| Item | Detail |
+|---|---|
+| reaudit post-fix | full not-slow injected-plugin run rc=0: LIVE rw in tests 0/49,207 connects (4 import residual), live approvals frozen 72 |
+| ci_local --tier full | PASS overall; full not-slow 605 passed/3 skipped; durability 8 passed; fast cached-fingerprint pass; doc-parity/freeze/capability green |
+| flaky 50 reps | 50/50 shuffled mixed-batch PASS with PATH stripped of myenv/bin |
+| new tests/test_h65_store_guard.py | 7 tests: negative control, reference ro, singleton swap, db_path threading, expiry, cap, digest backlog |
+| perf triage | 5 orchestrator benchmark runs load~0.55: 254-297 steps/s median 285 vs H09 373 — unexplained, trend+streak policy, item open |
+
+### Register changes
+- TST-01 ENFORCED (tests must not touch live stores; artifact tests/conftest.py)
+- TST-02 ENFORCED (enforcement tests hermetic; artifact tests/test_h55_rules_registry.py)
+- rules 43->45, BROKEN 0; rules_registry.md regenerated; ARCHITECTURE_AS_BUILT regenerated
+
+### Open at iteration end
+- Perf 256-vs-382 gap unexplained — trend recording live, open item until sustained >=85% of H09
+- Live-row quarantine execution awaits human approval (script dry-run only)
+- D14 unit:pie_operator backfill decision pending (HA14')
+- Import-time kernel/agent-log singleton connects remain outside per-test guard (residual)
+
+## Iteration 89 — 2026-12-12 (H66)
+
+**Goal:** H66 durability-signal integrity & FireFlow path unification (Batch 6 second; H65 complete; D1 deferred)
+**Outcome:** PASS — 66-1..66-10 MET; per-set freshness + single resolver + FF backup/drill live; remaining red is OFF_MACHINE/D1 only
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/paths.py | fireflow()/fireflow_db()/fireflow_status() single resolver (FIREFLOW_DIR>FIREFLOW_ROOT>sibling default; FIREFLOW_DB override; explicit-missing=None red); describe() carries resolution verdict |
+| codebase/kernel/durability.py | per-set backup_status (data/workspace/fireflow own manifest age; legacy keys follow DATA set); backup_issues per-set stale + fireflow unresolved red |
+| scripts/ops/backup.py | resolver-based FF archive (red not skipped); NEW _fireflow_db_backup online-API + {stamp}-fireflow-manifest.json set; drill picks DATA manifest + verifies FF DB on scratch; ledger_audit path backend/scripts fixed (7/7) |
+| scripts/ops/store_coverage.py | discover via resolver (production) + latest_manifest unions fireflow-set stores |
+| scripts/ops/ci_local.py | fireflow jest+bun step in fast/full when resolved (counts parsed), explicit skip+reason when unresolved |
+| scripts/dev/state_brief.py | preflight via paths.fireflow_db + resolver reason; Brief tests.fireflow_ci from CI record |
+| scripts/dev/closure_checks.py + scripts/ops/pie_scratch.py | FF paths via resolver (no home-hardcode / own env logic) |
+| scripts/ops/store_registry.json | FF entry backup/integrity/gap updated to H66 reality; orchestrator gap text de-staled |
+
+### Tests
+| Item | Detail |
+|---|---|
+| real backup+drill | stamp 20261212T051105Z ok (13 stores incl orchestrator.db, ff source+db ok, workspace ok); drill ok=True checks 13/13, ff_db 72 tables quick_check ok, ledger 7/7 |
+| ci_local --tier full | PASS: fast 148, full 615 passed/3 skipped, durability 8, fireflow jest 87/27 + bun 42; no skipped steps |
+| new tests/test_h66_durability_signals.py | 10 tests: resolver order/unresolved red, per-set masking negative control, ff db backup+restore, preflight reasons, grep contract 66-1 |
+| affected batch | 69 passed (h40/h46/h50/h51/h60/h47/h55-closures/h51-brief) after contract updates (unresolved=red) |
+| durability report live | issues = OFF_MACHINE only; sets data/workspace/fireflow all fresh |
+
+### Register changes
+- SIG-01 ENFORCED (no safeguard depends on unset variable without red; artifact tests/test_h66_durability_signals.py)
+- rules 46 BROKEN 0; store_registry FF entry updated; coverage 100.0%
+
+### Open at iteration end
+- D1 off-machine target + encryption (human decision; sole remaining durability red)
+- FF preflight snapshot empty (FF-side: run GET /api/outreach/preflight) — probe honestly unknown until then
+- pie-backup/drill timers still disabled (human enables, HA18)
+- FF default-path ratification (proceeded on pre-existing sibling default)
+
+## Iteration 90 — 2026-12-12 (H67)
+
+**Goal:** H67 Scale Index v1.3 class-integrity audit (Batch 6 third, sequential before H68 per human direction; data/report only, no training)
+**Outcome:** PASS — 67-1..67-10 MET; coverage honestly falls 5/9 -> 3/9 (IND 2.410, WLD 1.491 balanced); v1.2 inflated claims retracted
+
+### Changes
+| Item | Detail |
+|---|---|
+| capability_spec.py | VERSION cci-v1.3; internet_users_total SCALE->ACCESS; REVIEW_INDICATORS (trademark series break, electricity implausible/archived); bounded_exempt for energy_production(_pc); space_objects_launched scale/weak; lineage_audit()+validate_class_propagation() |
+| capability_registry.py | validate_registry now fails on class-propagation violations |
+| capability_index.py | REVIEW exclusion in scale geo-mean + excluded_review; low-base verdicts on underlying quantities; balanced threading (world_value/_value/pillar_ratios); WLD headline composite+pace balanced with fallback flag; tech_diagnosis attached; DIRECT_ADDITIVE += space_objects_launched |
+| capability_robustness.py | balanced_codes (fixed-reporter) + tech_diagnosis (composition vs break vs genuine) |
+| capability_versions.py | V1_1/V1_2 published rows preserved; v1.3 retractions listed; H67 changelog |
+| capability_report.py | v1.3 title; lineage audit, balanced-vs-unbalanced, tech diagnosis, low-base verdict sections; city-case reference rates |
+| owid.py + h67_space_fetch.py | SPACE_OBJECTS SourceSpec (UNOOSA via OWID CC-BY, slug verified live); fetched 1052 rows/101 countries into country_accounts.db |
+| data/reports/capability_index_v1_2_snapshot.json | v1.2 published report preserved before recompute; vintage log gains v1.3 entry |
+
+### Tests
+| Item | Detail |
+|---|---|
+| new tests/test_h67_class_integrity.py | 8 tests: validator pass + 2 negative controls, lineage completeness, v1.3 coverage/composite, balanced fields, tech verdicts, versions/retractions |
+| h44/h49/h53/h64 affected | all pass (version-row + space-concept assertions updated to v1.3 contract) |
+| byte checks | h44 --check OK and h53 --check OK regenerated==stored; licence validator green in CI |
+| ci_local --tier full | PASS (full 623 passed/3 skipped, CCI steps pass, fireflow pass) |
+
+### Register changes
+- No rules-registry rule added (H67 deliverables are code/report/vintage; validator enforced via validate_registry CI path)
+
+### Open at iteration end
+- D9 decision itself pending (evidence corrected; PRO=C unchanged)
+- Trademark/electricity REVIEW reinstatement needs repaired source series (WDI trademark break unexplained upstream; EG.ELC.PROD.KH archived)
+- Space pillar needs second series (payload mass/budget) before it can compute
+- WLD baseline-sensitivity/LOO diagnostics remain available-country based (labelled; headline+pace balanced)
+
+## Iteration 91 — 2026-12-12 (H68)
+
+**Goal:** H68 gate recovery II data-first (Batch 6 fourth, sequential after H67 per human direction; no model changes)
+**Outcome:** PASS — 68-1..68-10 MET; stamp 3/11 unchanged with zero flips (attributed to added data only); G5/G11 data gaps closed and reclassified model structure
+
+### Changes
+| Item | Detail |
+|---|---|
+| ext/gates/g5_backcast.py | deflator_index from vault IND current/constant GDP; G5 GDP legs scored deflated constant-2015 (anchors+points) with declared conversion |
+| ext/gates/g11_age_structure.py + ext/demography/data.py | measured WPP age5 1990 init shares where fetched (proxy fallback), measured 2019 dependency descriptive |
+| ext/units_layer/conversions.py + gaps.py | declared deflator/PPP/labour-persons conversions with manifest citations; gap resolutions updated (energy price remains INFERRED-NEEDS-REVIEW with candidate assessed) |
+| fetchers: world_bank EXT +PA.NUS.PPP, owid FOSSIL_FUEL_PRICE_INDEX, new wpp.py WPP_AGE5 | sourced ingestion specs (WDI CC-BY, UN CC BY 3.0 IGO catalogue-verified, OWID CC-BY) |
+| scripts/sim/earth/h68_data_fetch.py | PPP 7043 rows into country_accounts; WPP derived shares 237 countries; fossil index vault-held |
+| scripts/sim/engine/h63_classify_gates.py | G5/G11 reclassified model structure with H68 evidence; optional out-path arg; rerun -> h68_gate_classification.json (data1/struct5/mismatch2) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| orchestrator gates job-cef0f70071d54c76 | succeeded 20.6s; stamp 3/11 -> 3/11 zero flips; G5 deflated MAPEs 35.1%/30.9%, G11 measured MAE 8.63y |
+| new tests/test_h68_gate_data.py | deflator round-trip + real index sanity, forbidden currency-basis mix, G11 measured init unit, manifest presence |
+| affected updates | h28 age-structure expectation inverted (fetched), h49 EXT count 13, h63 labour declared, asbuilt regenerated |
+| ci_local --tier full | PASS (full 628 passed/3 skipped; CCI/fireflow/guards green) |
+
+### Register changes
+- No rules-registry rule added (declarations live in units_layer conversions/gaps with manifest citations; meta-guard unaffected)
+
+### Open at iteration end
+- Energy price LEVEL for capex basket (sole remaining data gap; needs approval + basket judgement — IEA paid/login checked)
+- D8' mechanism work now covers five model-structure + two real-mismatch gates
+- Materials scale convention decision (VoI 3)
+
+## Iteration 92 — 2026-12-12 (CI-speed)
+
+**Goal:** CI gate speed fixes (user-directed after H68): delta tier + fingerprint-cached full step + xdist + failed-nodeid rerun policy
+**Outcome:** Implemented and validated: ci_local --tier delta live PASS (90s wall broad change set); full suite xdist 628 passed in 121s direct / 125.5s via CI (was 202s serial); HANDOVER gate policy delta-default
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/ops/ci_local.py delta tier | --tier delta --changed <paths>: smoke guards + affected tests (content-token mapping, tightened to stem/dotted tokens) + architecture as-built check + fireflow step; no fast/full tiers |
+| scripts/ops/ci_local.py full-step cache | full not-slow suite converted _run -> _step with FULL_INPUTS fingerprint (tests/**, codebase/**, pytest.ini; check_fresh covers it); unchanged inputs reuse recorded pass |
+| scripts/ops/ci_local.py xdist | -n 4 --dist loadfile when pytest-xdist importable (PIE_CI_XDIST=0 disables); installed pytest-xdist 3.9.0 into myenv with user go-ahead |
+| HANDOVER.md gate policy | delta default wording: full only shared substrate/>7d/batch-close; on CI failure rerun failed nodeids only; passing re-audit counts as gate evidence (no duplicate full CI) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| tests/test_ci_tiers.py + test_ci_cache.py | delta tier step selection, affected-mapping unit test (tmp root), check_fresh with full fingerprint — 17 passed with h46 |
+| xdist full suite (direct) | 628 passed/3 skipped in 121s vs 202s serial (only failures were the two expectation updates, both fixed) |
+| ci_local --tier delta (live) | PASS overall 90s wall for gates+demography+ci_local change set (affected 73.6s parallel) |
+| ci_local --tier full (live, xdist) | PASS overall 3m45 wall: fast tier 58.2s (was 97s), full not-slow 125.5s (was 177-207s), counts preserved; full-tier record restored after delta validation |
+
+### Open at iteration end
+- ci_local single OUT record: a delta run overwrites the full-tier record the Brief reads (per-tier records would fix; noted, not implemented)
+- Affected-test mapping is heuristic (content tokens); shared-substrate changes still route to full tier by policy
+- pytest-xdist loadfile speedup ~1.7x on this suite (heavy per-file gate tests); -n auto/load tuning left as-is
+
+## Iteration 93 — 2026-12-12 (H69)
+
+**Goal:** H69 mission map, module descriptor backfill & kernel decision ledger (Batch 6 fifth/last; deps H65+H66 done; silent single-session)
+**Outcome:** PASS (anticipated at close) — 69-1..69-10 MET pending close_handout apply; Batch 6 H65-H69 complete after this close
+
+### Changes
+| Item | Detail |
+|---|---|
+| 17 module.json descriptors | backfilled via scripts/dev/backfill_module_descriptors.py (curated purpose/class/level/pillars + computed entrypoints/stores/tests; popula_dyn file frozen-restored + overlay in mission_coverage) |
+| codebase/kernel/capability_registry.yaml + capability_graph.py | mission attributes backfilled 69/69 (scripts/kernel/backfill_capability_mission.py, idempotent); projection passthrough; rematerialized parity green |
+| scripts/dev/mission_coverage.py + MISSION_MAP.md | generated mission map: modules, per-pillar capabilities, pillars-no-ACTIVE, dormant-no-consumer, low-confidence, plugins, open decisions |
+| scripts/dev/dormant_pack.py + H69_dormant_decision_pack.md | 21 DORMANT assessed (ACTIVATE 2/DEPRECATE 2/KEEP 17), apply_recommendations mechanism provided, nothing executed |
+| scripts/dev/import_decisions.py | decision ledger importer: decisions.json D1-D10 + master D11-D14 + review SD-031..042 -> project_history decision nodes (26), --list-open retrieval (18 open) |
+| scripts/dev/rules_registry.py + state_brief.py | grandfather_gaps() in summarize; MOD-01/MOD-02 rules; Brief mission section (descriptor/mission coverage + open decisions) |
+| codebase/development/module_registry.py | KINDS += module (H69 non-sim descriptors loadable by path) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| new tests/test_h69_mission.py | 9 tests: descriptor completeness, frozen-popula_dyn overlay, grandfather-vs-admission negative controls, capability attrs 100%, coverage structure, dormant pack + apply mechanism, decision parse/dry-plan, brief section |
+| affected nodeid fixes | freeze restore (hash-verified), h46 section list +mission, h61 burndown probes green again, live_read markers for kernel-ro reads |
+| parity/guards | capability_graph --check ok (hash match), freeze_manifest OK 65 files, rules_registry 48 BROKEN 0, topic doctor export=match |
+| ci_local --tier full | PASS (xdist; fast 56.8s, full 122.2s) after delta-gate failures fixed at nodeid level |
+
+### Register changes
+- MOD-01 ENFORCED (every module has a descriptor; guard artifact rules_registry.py)
+- MOD-02 ENFORCED (every capability has mission attributes; test_h69_mission.py); rules 46->48
+
+### Open at iteration end
+- Dormant ACTIVATE/DEPRECATE recommendations await human approval per id (nothing executed)
+- SD-037..042 ledger statuses still PROPOSED though H65-H68 implemented them — ratification update pending
+- D11 '(a)' format clarification from master §6.2
+- Descriptor rot: last_verified + grandfather gaps surface drift in Brief
+
+## Iteration 94 — 2026-12-12 (batch-workflow)
+
+**Goal:** Formalize H65-H69+CI-speed session pattern into drivable workflow graph with MCP calls per node (user request after 641.8k-token session measurement)
+**Outcome:** data/workflows/batch_execution.json (12 nodes, validated + smoke-driven) + batch_execution.md; HANDOVER context-links pointer added
+
+### Changes
+| Item | Detail |
+|---|---|
+| data/workflows/batch_execution.json | 12-node batch loop: intake(approvals) -> baseline -> recon -> prereg(conditional) -> implement -> verify(affected/nodeid reruns) -> gate(delta default/full shared-substrate) -> close(pie.close_handout) -> batch_report -> stop; awaiting_human explicit exits preserved |
+| data/workflows/batch_execution.md | per-node tool recipes + token discipline + deliberate non-formalization note (content judgement stays in recon/implement artifacts) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| handout_sm validate | valid=true, 12 nodes |
+| smoke drive | --graph batch_execution.json --key batch:smoketest advance intake ok, reset to start |
+
+### Open at iteration end
+- Graph actions are guidance for the LLM, not scripts; domain content inside recon/implement remains judgement work by design
+- pie.handout_step persist unreliability documented in graph determinism note (shell SM for state, pie for read-only)
+
+## Iteration 96 — 2026-12-12 (CI-speed-tools)
+
+**Goal:** Implement CI-speed/token recommendations from session retrospective: kickoff/gate_loop chains, json_delta, freeze pre-check, kernel thread fix, per-tier CI records, harness tool-guard plugin, HANDOVER lessons
+**Outcome:** Implemented and validated: chains execute via registry, kernel thread fix verified in fresh process, delta CI PASS 35s with full record untouched, plugin logic mock-validated (host wiring unverified until restart)
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/kernel/persistence/db.py + durability.py | check_same_thread=False on KernelDB/_connect_ro connections — fixes pie.handout_step persist + session_summary thread failures in MCP worker threads (needs MCP service restart to take effect live) |
+| harness_tools: json_delta + run_affected nodeids + context_budget stored fallback | json_delta changed-paths diff; nodeids exact rerun mode; budget falls back to largest stored session via read-only sqlite |
+| meta_ops.check_before_edit | FROZEN flag for freeze-manifested paths (H69 popula_dyn lesson) |
+| chains: handout_kickoff + gate_loop | CAT_META/CAT_CHAIN composites registered; gate_loop nodeid step validated live (1 passed) |
+| mcp_server CAT_CHAIN always-on (meta mode) | safe_edit/probe_module/chains exposed to MCP clients (OpenCode catalog gains safe_edit) |
+| scripts/ops/ci_local.py | per-tier record files (delta/smoke/fast no longer clobber ci_local_run.json full record) |
+| .opencode/plugins/tool-guard/index.ts | skeleton-on-read + shell output compression + freeze pre-edit block; dual hook-shape registration, defensive; bun mock-validated, host firing unverified until restart |
+
+### Tests
+| Item | Detail |
+|---|---|
+| tests/test_ci_speed_tools.py | 7 tests: json_delta paths/cap, nodeids mode, freeze flag, stored-fallback budget, chain registration, per-tier out selection |
+| affected batch | 55 passed (ci_speed_tools/ci_tiers/ci_cache/h55/h46/h69/h66) |
+| kernel thread repro | fresh-process KernelDB main-thread create + worker-thread write PASS (was ProgrammingError class) |
+| ci_local --tier delta (live) | PASS 35.6s wall; full record md5 unchanged (de02d3d8...), delta record separate |
+| plugin mock (bun) | skeleton prepend, shell compression, freeze throw, legacy+new event shapes all pass under mock ctx |
+
+### Open at iteration end
+- Live MCP server restart needed for kernel thread fix + new chains to appear in OpenCode catalog (not restarted mid-session by design)
+- tool-guard plugin host firing unverified until next harness restart (mock-validated only); read-skeleton plugin still inert
+- context_budget still cannot see OpenCode harness-native sessions (stored PIE-loop fallback only)
+
+## Iteration 97 — 2026-12-13 (H70-revenue-truth)
+
+**Goal:** Batch 7 H70: repair revenue-path provenance persistence (seeds lost source twice), ship readiness triage + human-input template, scratch FireFlow preflight, cross-process freshness job; execute approved decision-pack actions (quarantine, D14 backfill, stamps, decisions recorded)
+**Outcome:** PARTIAL on 70-10 only (delta gate PASS + all full-CI failures fixed/rerun pass by nodeid; full record not regenerated per CI-speed rule); 70-1..70-9 MET. provenance_mix now press14/directory4/marketplace2; readiness 6/2/6 all triaged (needs_input=5); scratch preflight honest 7-fail with live unchanged
+
+### Changes
+| Item | Detail |
+|---|---|
+| prospects/discovery/ledger/revenue_job | seed source kind survives ingestion (press stays press); source_ref/source_date/contact_type end-to-end; write-time provenance rejection; collect() reports skipped; backfill rewrites canonical IDs + unit:pie_operator (D14), prior stored, restore tested |
+| readiness (g1_readiness/2) | per-item triage probe/human-input/decision with exact needs; human_inputs.json merge (sender=identity+postal, capacity=executors+hours); summary needs_input + open_items |
+| scratch_preflight + orchestrator | FireFlow own runPreflight on sqlite-backup scratch copy, logical-hash live-unchanged assert; cross-process-rehearsal job definition (worker disabled); Brief scratch_preflight probe + cross_process age_days |
+| decision-pack actions | #1 quarantine 72 test approvals moved reversible; #2 D14 unit+backfill executed; #3 SD-037..041 ratified; #8 timer NOT enabled (host layout absent, manual backup run instead); #9 provenance.json identifiers set; decisions.json D2 sink-only/D3/D5/D10 decided |
+| gate fixes | db-copy guard false positive from sidecar-size loop removed (logical hash only); ARCHITECTURE_AS_BUILT regenerated; secret_scan skips gitignored local .env* (deviation, flagged for ratification) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h70_revenue_truth (new) | 11 tests pass (incl. slow live scratch-preflight); provenance persistence, negative controls, backfill execute/idempotent/restore on scratch, readiness triage/flips, job definition |
+| affected suites | h48/h54/agent_governance/h61/store_ownership/h43 pass; h48 evidence strengthened (postal+hours) |
+| ci_local delta | PASS all steps incl. affected 70.1s + FireFlow jest/bun; full tier once: 668 passed, 4 failed — all fixed and rerun by nodeid to pass |
+
+### Register changes
+- PLAN_STATE H70 row added (complete, 70-10 PARTIAL disclosed)
+- decisions.json: D1/D2/D3/D5/D8/D9/D10 updated; D11/D14/QUARANTINE/FF-PATH/FF-DEPS/EMBEDDING/BACKUP-TIMER/COMMIT-PLAN/DORMANT/SD-037..041 recorded 2026-12-13
+- Economy README §6a + first_pilot_runbook Before-the-pilot sections; ARCHITECTURE_AS_BUILT regenerated
+
+### Open at iteration end
+- HA26: human fills data/economy/human_inputs.json (template shipped empty)
+- D1: provision off-machine target + key custody (decision recorded, hardware pending); backup timer needs host-layout units (none on this host)
+- Embedding model provisioning (#10 approved, outside H70 scope); FF dependency remediation Batch 8 (#17); commit plan human-run after Batch 7 (#18)
+- Secret-scan .env skip deviation pending ratification (one-line revert)
+
+## Iteration 98 — 2026-12-13 (H71-nonvacuity)
+
+**Goal:** Batch 7 H71: give the 17 unverified S2 closures executable checks + negative controls; non-vacuity audit of every safeguard (evidence metric + minimum, empty/missing = RED, skip = AMBER); convert >=3 MANUAL rules to guards
+**Outcome:** 71-1..71-9 MET, 71-10 PARTIAL (delta PASS; full tier deferred to batch close). Closures 43/43 checked, 0 unverified: 38 VERIFIED / 5 PARTIAL (OPS-04 gap + SIM-01/TWN-01/REV-06/OPS-01 pre-existing). Defect found+fixed: OPS-04 hash-chain claim was false (no chain existed) — AuditLog now chains; approvals-table gap remains PARTIAL
+
+### Changes
+| Item | Detail |
+|---|---|
+| closure_checks_h71 (17 probes) | KRN-01..06, SIM-02/03, DBT-04/05/08, OPS-02/03/04/07, DOC-03, STR-05 — behavioral where claim is behavioral, scratch/negative controls per class; merged into PROBES (43 total) |
+| nonvacuity + safeguard_audit | generic verdict() (PASS/RED/AMBER); 18-row inventory with evidence counts (secret 2093 files, containment 1762, closure probes 43, sets 3...) wired into Brief §safeguards |
+| guard wiring | secret_scan/db-copy/doc-parity RED on empty target; closure runner RUNNER_FAILED instead of silent unavailable; durability surfaces drill_ledger_status (H66 residual silent path closed) |
+| OPS-04 fix | agent_core/audit_log.py: additive SHA-256 prev/entry chain + verify_chain (tamper + mid-chain deletion detected); 471 legacy live rows honestly legacy_unlinked |
+| registry | evidence_metric+min_evidence on all 48 rules (meta-guard enforced, deletion fails); MANUAL->guard PR-04/PR-07/HI-05 (36 ENFORCED/7 MANUAL/0 BROKEN); closures entries +17 (43/43) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h71_nonvacuity + test_h71_guards | 21 pass: helper tri-state, empty-target reds, drill regression, chain tamper/delete, 6 sabotage neg-controls, meta-guard field deletion, burndown accounting |
+| delta gate | PASS all steps; affected 249 pass (2 expectation updates: h55 unverified-empty earned, h46 sections+safeguards) |
+
+### Register changes
+- PLAN_STATE H71 row (complete, 71-10 PARTIAL disclosed)
+- rules_registry.json/.md: closures 43/43, evidence fields, 3 conversions
+- HANDOVER non-vacuity bullet (standing rule 19); Brief §safeguards + burndown counts
+
+### Open at iteration end
+- OPS-04 remainder: hash-chain the economy approvals table (decided_by rows)
+- Batch-close full CI run clears ci_last_full_record RED in safeguards audit
+- Remaining MANUAL rules: PR-01/02/03, C2-4, C3-1, HI-02, HI-03 (HI-03 needs scratch-kernel subprocess seeding)
+
+## Iteration 99 — 2026-12-13 (H72-pillar-remap)
+
+**Goal:** Batch 7 H72: re-map capabilities/modules from owner-groups to the nine CCI pillars with serves_as + evidence pointers, build Moonshot Readiness Matrix, eliminate tbd placeholders, apply approved dormant/ledger decisions
+**Outcome:** 72-1..72-9 MET, 72-10 PARTIAL (delta PASS; full at batch close). Matrix matches v1.3: MEASURED=economic/human/energy, space BLIND, 7 pillars named with no ACTIVE capability. tbd 32->0. Frozen descriptor hash unchanged
+
+### Changes
+| Item | Detail |
+|---|---|
+| capability_registry.yaml | pillars->owner_group rename; mission_pillars/serves_as/evidence_pointer on 69 caps (60 UNK substrate); tbd fills from APIs, stubs explicit UNK; DEPRECATE core.package_init + schemas.hypothesis_schema (pack #6) |
+| module descriptors ×16 | additive mission_pillars/serves_as/evidence_pointer (9 UNK); popula_dyn via overlay only, file byte-identical |
+| mission_coverage + Brief | readiness matrix (report-backed availability, MEASURED=v1.3 computed set), pillar_violations guard fn (MOD-03), owner-group secondary view; Brief mission readiness + pillars_blind |
+| decision ledger | import_decisions STATE_MAP/dedupe/BLOCKERS fixed; ratifications applied (SD-037..041 IMPLEMENTED, D11 APPROVED, D14 IMPLEMENTED, +7 nodes); capability graph hash parity f90d0420 |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h72_pillars (new) | 9 pass: guard negative (owner-group value fails), coverage/UNK counts, tbd=0, frozen hash, matrix=v1.3, deprecations applied vs ACTIVATE untouched, ledger parse, brief shape |
+| delta gate | PASS all steps (containment allow entry for generated project_history graph.json) |
+
+### Register changes
+- PLAN_STATE H72 row; rules_registry MOD-03 (49 rules); MISSION_MAP regenerated with matrix
+- decisions.json D14 IMPLEMENTED; kernel ledger nodes updated via importer (33 planned)
+
+### Open at iteration end
+- Batch-close full CI run; H73 next (D8' structural diagnosis, design-only)
+- Chain formalization candidates for Batch 8: SM advance sequence (27 calls/3 handouts), close-out (validated via pie.close_handout H72), delta-fix-rerun loop
+
+## Iteration 100 — 2026-12-13 (H73-gate-diagnosis)
+
+**Goal:** Batch 7 H73: design-only structural decomposition of the 7 structure/mismatch gate failures, pre-registered shared-cause test, <=5 mechanism candidate cards and the D8' protocol — no engine change
+**Outcome:** 73-1..73-9 MET, 73-10 PARTIAL (delta PASS; full at batch close). Shared-cause SUPPORT on pre-registered P1+P2 (P3/P4 inconclusive as pre-registered). Engine tree hash identical; claims MECHANISTIC_SCENARIO
+
+### Changes
+| Item | Detail |
+|---|---|
+| gate_diagnosis analysis | scripts/sim/engine/gate_diagnosis.py (artifact-only, deterministic) -> data/reports/gate_diagnosis.json via orchestrator job-400ab2dc6382429e; gates dedupe job-cef0f70071d54c76 |
+| orchestrator | new gate-diagnosis job type (standard, scratch_guard); worker service still disabled, manual worker --once used |
+| docs | H73_preregistration.md (hashed pre-analysis), H73_gate_diagnosis.md (per-gate decomposition + sourcing list), D8prime_protocol_and_candidates.md (protocol + 5 cards + PRO ranking K1>K3>K5>K4>K2), sim_twn README Handout history > H73, populaDyn README H73 note |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h73_diagnosis (new) | 4 pass: prereg hash pinned, verdict recomputed independently, determinism diagnose()==on-disk, cards complete |
+| delta gate | PASS all steps; engine tree sha256 identical pre/post; freeze clean |
+
+### Register changes
+- PLAN_STATE H73 row; no rules_registry change (design-only)
+- model_gaps.json untouched (generated by gates job; diagnosis points to it)
+
+### Open at iteration end
+- D8' per-mechanism human approval pending (K1 recommended first, PRO)
+- P3 per-country residuals + P4 no-shock SD need D8' runs to exist
+- Batch-close full CI; H74 next (twin evidence-gap VoI)
+
+## Iteration 101 — 2026-12-13 (H74-twin-voi)
+
+**Goal:** Batch 7 H74: re-measure twin coverage, rank evidence gaps by value of information, ingest top verifiable series from approved sources only, G2 city-series feasibility — no model/tuning changes
+**Outcome:** 74-1..74-9 MET, 74-10 PARTIAL (delta PASS; full at batch close). Coverage 7/10/3 -> 9/9/2 after 2 approved ingestions; VoI top gap (kanpur road_km) honestly still missing (no comparable approved source); TWN-01 closure flipped VERIFIED
+
+### Changes
+| Item | Detail |
+|---|---|
+| ingestion | delhi water_supply_mld 4540 (ES 2023-24 Stmt 13.5, govt-open) + kanpur power_supply_hours 23.26 (TOI/UPPCL Apr-May 2025, press-report, period-flagged); manifest.json additive H74 checked/resolved entries |
+| twin_voi (new) | scripts/sim/twins/twin_voi.py: documented linkage-proxy VoI over 13 gap instances -> data/twins/voi_ranking.json (road_km kanpur top, still missing on scope) |
+| docs | H74_twin_evidence_gaps.md (coverage before/after, VoI, source table, G2 memo GO via GHSL CC BY, AR1-AR4 approval requests); README handout-history entries |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h74_twins (new) | 7 pass: coverage after, provenance/tier of ingested rows, calibration anchors unchanged, adapters intact, bad-row rejection, VoI shape, manifest records |
+| delta gate | PASS; TWN-01 flip expectations updated in test_h61/test_h71 (39V/4P) |
+
+### Register changes
+- PLAN_STATE H74 row; closures burndown 39V/4P (TWN-01 VERIFIED)
+- series manifest h74_resolved + checked appendices (additive)
+
+### Open at iteration end
+- AR1 Kanpur road scope-definition source; AR2 Delhi power derivation protocol; AR3 CPCB/PLFS/ASI new sources; AR4 Kanpur water current-year — all await human approval
+- Batch 7 close next: combined report + full CI run (clears safeguards ci_last_full_record RED)
+
+## Iteration 102 — 2026-12-13 (Batch7-close)
+
+**Goal:** Batch 7 close (H70-H74): combined completion report assembly + batch-close full-tier CI gate
+**Outcome:** Batch 7 complete: H70 revenue data truth, H71 non-vacuity (17 closures burned down, 43/43), H72 pillar re-map + readiness matrix, H73 design-only gate diagnosis (shared-cause SUPPORT, D8' protocol + 5 cards), H74 twin VoI (2 approved ingestions, AR1-AR4 filed). Full CI PASS 714 passed/3 skipped at batch close; safeguards RED cleared
+
+### Changes
+| Item | Detail |
+|---|---|
+| combined report | BATCH7_combined_completion_report.md assembled (summary + exit gates AK-AO + per-handout §10 verbatim + decisions/human-actions + deviations roll-up + Batch 8 candidates) |
+| full gate | ci_local --tier full PASS 2026-12-13 (16/16 steps; full not-slow 714 passed/3 skipped, fast 148, FireFlow jest 87/27 + bun 42) |
+| HANDOVER | batch-track pointer + Context Link #3 updated to Batch 7 complete (Batch 8 candidates listed) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| full tier | PASS overall (ci_local_run.json 2026-12-13T09:57:50Z); supersedes stale 08:26 fail record |
+| per-handout deltas | all PASS during H70-H74 (70.1s/249/119s+22s/21.8s/38.6s affected runs) |
+
+### Register changes
+- HANDOVER pointers to Batch 7; combined report filed in pie_batch7_handouts/
+- State Brief regenerated post-full-run (safeguards ci_last_full_record PASS)
+
+### Open at iteration end
+- D8' K1 per-mechanism approval (human); AR1-AR4 source approvals; D1 provisioning; HA26 human_inputs fill; HA16 warm contacts
+- Batch 8: doc freshness by generation, FF dependency remediation (approved), offer productization (D5 decided), energy-price level (source approval), handout_drive chain formalization
+
+## Iteration 103 — 2026-12-13 (session-optimization-tools)
+
+**Goal:** Implement session-derived optimization recommendations: novel harness tools (handout_drive, gate_triage, artifact_digest, json_patch_lines, derived_regen, fetch_once, harvest_facts), expectation-pin CI step, pre/mid/post-chat hooks (session-digest plugin, tool-guard LOC warn, loop fact harvest), batch_execution triage node
+**Outcome:** 7 new tools registered + unit-tested (12 tests), expectation pins wired into ci_local smoke (6/6 current), graph triage node added (13 nodes valid), session-digest plugin fired live in this session, tool-guard LOC warn + loop harvest shipped guarded. MCP catalog refresh pending service reload (native registry verified)
+
+### Changes
+| Item | Detail |
+|---|---|
+| harness_tools2 (new file) | handout_drive, gate_triage, artifact_digest, json_patch_lines, derived_regen, fetch_once, harvest_facts; run_affected dry-run gains count+broad_warning |
+| expectation_pins + CI | scripts/dev/expectation_pins.py (6 pin extractors) wired as ci_local smoke step 'expectation pins (H74)' |
+| hooks | session-digest plugin (pre-chat instructions.entry digest, fired live), tool-guard post-edit LOC warn, engine finally-block fact harvest via kernel.session_log.harvest_facts_from_messages |
+| workflow graph | batch_execution +triage node (gate --gates_red--> triage --> verify) and H70-H74 MCP chains/pitfalls in actions; md mirrors + pitfalls section |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_harness_tools2 (new) | 12 pass: digest caps, json patch set/append/dry/bad-id, gate_triage classification, fetch_once cache, handout_drive multi-advance + stop-on-failure, derived_regen plan, harvest facts, pins current, run_affected preview |
+| plugin pure-fns (bun) | tool-guard locWarning/isFrozenPath + session-digest buildDigest scratch tests PASS |
+| delta gate | PASS after derived_regen fixed as-built staleness (dogfooded gate_triage+derived_regen) |
+
+### Register changes
+- agent_core README tool tables (+7 rows); HANDOVER session-lessons pointer
+- batch_execution.json/md updated (13 nodes incl. triage)
+
+### Open at iteration end
+- MCP catalog refresh: new pie.* tools need opencode service reload/restart to appear in this harness catalog (native registry + tests verified)
+- tool-guard LOC warn fires on next >500-line edit (code-verified, not yet triggered live)
+- handout_drive multi-advance via MCP pending catalog refresh (direct-import tested)
+
+## Iteration 104 — 2026-12-13 (dormancy-formalization)
+
+**Goal:** Formalize tool dormancy checkup: generated tool_usage_stats.md + batch_execution tool_audit node; mining off; meta/chain/develop packs ON; develop wired into handout loop (config + CAT_DEVELOP MCP exposure); stats hygiene (ghost purge + recorder exclusion); dormancy delta in report; Brief safeguards freshness row
+**Outcome:** All implemented + delta PASS. Service restarted twice: pie catalog 40->47 (iteration 103 tools) ->56 (develop pack). develop_state live-called via MCP (first develop call recorded; stats delta shows it). Never-called 71->70
+
+### Changes
+| Item | Detail |
+|---|---|
+| config (codebase/config.md) | tool_packs meta/chain/develop = true (semantics aligned with effective exposure); workflow_learn in_loop/session_end/graph_evolve/context_hints = false (mining fully off; enabled was already false) |
+| mcp_server.py | CAT_DEVELOP added to _exposed_categories others-set (was missing entirely — pack-on alone could never expose develop tools) |
+| kernel db recorder | _tool_stats_excluded() in record_tool_call (ghost/smoke names skipped); 3 ghost rows purged from live tool_stats |
+| tool_dormancy.py | delta-since-last-report section (newly dormant/newly active vs previous md) + regenerated tool_usage_stats.md |
+| safeguard_audit + Brief | tool_usage_stats_freshness row (registered/called/never + fingerprint match) — Brief safeguards now 19 rows, tool row PASS |
+| workflow | batch_execution recon node: develop_orient first for module handouts (md+json); tool_audit node from iteration 103 round |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_tool_dormancy additions | delta pure-fn, config semantics parse, safeguard row live (live_read) — pass |
+| delta gate | PASS all steps incl. expectation pins + affected (40.1s) |
+| live MCP | develop_state via pie MCP returned popula_dyn state (wf_node version_sync) post-restart |
+
+### Register changes
+- tool_usage_stats.md regenerated (fp fresh, delta section: develop_state newly active)
+- Brief regenerated (safeguards 19 rows incl tool_usage_stats_freshness PASS)
+
+### Open at iteration end
+- mine_* chains remain registered but inert (mining off; delete via chain_admin if desired — not executed)
+- kernel/observer/code_rag/sim/debate packs remain config-off (deliberate; code_rag file_api is the exception that proves use)
+
+## Iteration 105 — 2026-12-14 (offer-productization)
+
+**Goal:** H75 Batch 8 first handout: third SKU template, per-SKU offer packs, deliverable specs+assembly, QC definitions, pricing experiments, pilot-kit docs, readiness lines
+**Outcome:** All criteria 75-1..75-10 MET; full CI PASS. Offers/qc/prices remain PROPOSED until human fills human_inputs.json; nothing sent.
+
+### Changes
+| Item | Detail |
+|---|---|
+| service_templates.py | third template catalogue_cleaning_100 (100 cleaned rows, est_cost 2000, est_days 5) |
+| offers.py (new) | offer_pack/all_packs, qc_plan_for, deliverable_spec/assemble_sku, prospect_fit, pricing_experiments, pilot_kit_documents, summary |
+| revenue_job.py | additive TEMPLATE_FOR catalogue/data cleaning mappings (legacy kept) |
+| readiness.py | summary adds offers_ready/offer_skus/qc_defined_proposed/human_inputs_outstanding |
+| tests/test_h75_offers.py (new) | 12 tests scratch-only incl. proposals-never-flip-readiness |
+| docs | economy README 6b, first_pilot_runbook offer-kit section, derived regen (as-built/rules/mission/brief) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h75_offers | 12 passed |
+| gate_loop affected | 59 passed |
+| ci delta | PASS 2026-12-14 (after derived_regen as-built fix) |
+| ci full | PASS 2026-12-14 fast 148, full 743 passed 3 skipped |
+
+### Register changes
+- PLAN_STATE H75 complete row
+- State Brief readiness offers lines
+- ARCHITECTURE_AS_BUILT + rules_registry.md + MISSION_MAP regenerated
+
+### Open at iteration end
+- Human review/edit offer wording + price ranges (proposals)
+- HA26 fill human_inputs.json sender/capacity/QC/refund
+- D2 counsel pending (sink-only)
+
+## Iteration 106 — 2026-12-14 (fireflow-dep-remediation)
+
+**Goal:** H76 Batch 8 second handout: fresh FireFlow audit, grouped non-major fixes with per-group tests, re-audit, full accepted-risk register + SEC-01 guard, Brief audit lines
+**Outcome:** All criteria 76-1..76-10 MET; full CI PASS. Backend 50->26, frontend 50->23 advisories; no major bumps; external commits left as human-run plan.
+
+### Changes
+| Item | Detail |
+|---|---|
+| external fireflow lockfiles | backend+frontend npm audit fix (non-major): 247+485 lock pkgs changed, package.json unchanged |
+| external frontend/jest.config.ts | type-only fix: config typed Parameters<typeof createJestConfig>[0] (jest-types drift broke build typecheck) |
+| external backend/SECURITY_CHECKLIST.md | H76 accepted-risk row (expiry 2027-01-14) |
+| check_ff_accepted_risks.py (new) | SEC-01 guard: register vs snapshot coverage, non-vacuous |
+| fireflow_accepted_risks.json + ff_audit_snapshot.json (new) | 49 remaining advisories with owner/date/expiry/reason |
+| rules_registry SEC-01 | new ENFORCED boundary rule (50 rules) |
+| state_brief.py | ff_accepted_risks probe in security section; ff_audit_summary refreshed |
+| tests/test_h76_ff_risks.py (new) | 6 tests incl. failing cases |
+| docs | h76_fireflow_remediation.md, dependency_triage.md H76 section |
+
+### Tests
+| Item | Detail |
+|---|---|
+| backend jest+bun after G1/final | 87 passed/27 suites, bun 42 pass |
+| frontend build | PASS baseline and after (post type fix) |
+| test_h76_ff_risks | 6 passed |
+| gate_loop affected | 88 passed |
+| ci delta+full | PASS 2026-12-14 full 749 passed 3 skipped |
+
+### Register changes
+- SEC-01 rule added (ENFORCED)
+- PLAN_STATE H76 complete row
+- ff_audit_summary refreshed to 2026-12-14 counts
+
+### Open at iteration end
+- Human-run commit plan for external lockfiles (hashes in h76 report)
+- Next 16 decision before hosting
+- sqlite3 major chain decision
+- Register expiry review 2027-01-14
+- Real JWT rotation is human action
+
+## Iteration 107 — 2026-12-14 (audit-chain-manual-rules)
+
+**Goal:** H77 Batch 8 third handout: additive hash chain for human-decision records (approvals, pilot events), live migration with approval, >=4 MANUAL rules converted, closure burn-down
+**Outcome:** 77-1..77-10 MET; delta and full CI PASS; OPS-04 VERIFIED (40V/3P/0F); rules 42 ENFORCED/5 PARTIAL/3 MANUAL/0 BROKEN
+
+### Changes
+| Item | Detail |
+|---|---|
+| modules/economy/integrity.py (new) | additive SHA-256 chain: append-only integrity_chain (per-store contiguous seq) + per-row prev/entry hash columns; verify() read-only detects edited/deleted/re-ordered events, tampered/deleted rows, legacy_unlinked |
+| approval_store.py / pilot_ledger.py | chain hooks on save/decide/expire and record_event; no-op when unmigrated (no live writes pre-approval) |
+| scripts/ops/migrate_audit_chain.py (new) | --check dry-run; --apply snapshots economy.db then adds columns, asserts row counts unchanged; approved live run 2026-12-14 (0 legacy rows) |
+| state_brief.py + healthcheck.py | ops.audit_chain per-store linked/legacy/broken; audit_chain_broken:<store> turns healthcheck red |
+| closure_checks_h71.py | OPS-04 probe now requires a migrated live store (non-vacuous) -> VERIFIED |
+| rules_registry.json/.md | C3-1, C2-4, HI-02, HI-03 converted to guard checks with in-test negative controls; PR-01/02/03 MANUAL with reasons+owner; PR-03 artifact path repaired |
+| tests/test_h77_integrity.py (new) | 11 tests: chain tamper/delete/reorder/legacy, healthcheck negative control, C3-1/C2-4 mapping guards, HI-02 lineage/validity subprocess, HI-03 consolidated-view subprocess |
+| tests/test_h71_nonvacuity.py / test_harness_efficiency.py / test_h69_mission.py | expectation pin 40V/3P; batch5->batch8 handout paths (deleted dir drift); SD-id expectation aligned with decisions.json vs kernel ledger |
+| docs | economy README H77 row, HANDOVER integrity invariant, PLAN_STATE H77 row, ARCHITECTURE_AS_BUILT regenerated, H77 completion report |
+
+### Tests
+| Item | Detail |
+|---|---|
+| new H77 guards | 11 passed (tests/test_h77_integrity.py) |
+| ci delta (affected+guards) | PASS, 403 passed/3 skipped in affected set |
+| ci full | PASS 17/17 steps (fast 60.1s, not-slow 132.6s) |
+| migration | dry-run clean; apply row_counts_unchanged=true; second idempotent pass added unit_id |
+
+### Register changes
+- OPS-04 PARTIAL -> VERIFIED (approvals + pilot-event chains, migrated live store, scratch tamper control)
+- 7 MANUAL rules -> 3 MANUAL (C3-1/C2-4/HI-02/HI-03 ENFORCED); closures 40 verified / 3 partial / 0 unverified
+
+### Open at iteration end
+- pilot_events chain activates on first live pilot event (table absent at migration)
+- proposals acceptance/payment chaining deferred (mutable portal rows; rationale in H77 report)
+- REV-06 (D2) and OPS-01 (D1) remain PARTIAL on human blockers
+
+## Iteration 108 — 2026-12-14 (doc-freshness-kernel-hygiene)
+
+**Goal:** H78 Batch 8 fourth handout: generation-derived doc freshness, parity truth, non-kernel registry entries, .env guard, kernel hygiene, embeddings, twin tier audit
+**Outcome:** 78-1..78-10 MET; delta+full CI PASS; PASS cards 0->2; doctor warnings 9->1; twin rows audited; docs/registry/PLAN_STATE updated
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/render_status.py + state_brief.py | regeneration writes a generated-status marker; freshness scan classifies generated/hybrid/narrative and uses the later stamp (0 stale / 9 current / 0 unmapped) |
+| scripts/dev/doc_parity_gate.py | fixed anchored-citation double counting as shorthand (PASS was impossible); codebase_atlas + kernel_graph anchored -> PASS 0->2, FAIL 0 |
+| codebase/kernel/capability_registry.yaml | +8 non-kernel capabilities (economy approvals/integrity/pilot/outreach, data_vault ingest, twins state/series/calibration), UNK pillars counted 60->68, 77 total; graph hash parity green |
+| scripts/ops/secret_scan.py | .env skip only when untracked AND gitignored (fail-safe scan); tracked-.env negative control; rule SEC-02 registered |
+| codebase/kernel/doctor.py | hydrate topic store before export parity (fresh process saw 0 nodes -> all exports falsely stale); warnings 9->1 (OFF_MACHINE/D1) |
+| scripts/sim/twins/twin_coverage.py + data/twins/series/*.json | tier audit: 7 rows carry truth/confidence/period/annual; Kanpur power VERIFIED/0.8 -> REPORTED/0.4 (single-period heatwave press), press budgets -> REPORTED/0.5; coverage 9/9/2, no rows deleted; frozen ingest untouched |
+| codebase/agent_core/tools/__init__.py | registry rebind loop no longer calls hasattr on foreign (torch) registry proxies |
+| codebase/modules/graph_rag/kernel_graph_api.py | rank title matches first in /nodes/search after chronology metadata restoration |
+| tests | new test_h78_docs_hygiene (6); pins updated in test_h72_pillars (77/68), test_h69_mission (77), test_h74_twins (power tier), test_h70 (env skip with root) |
+| docs | H78_doc_classification.md, digital_twins README tier rows, rules_registry(.json/.md), doc_parity.md, ARCHITECTURE_AS_BUILT, PLAN_STATE H78 row, handout completion report |
+
+### Tests
+| Item | Detail |
+|---|---|
+| new H78 guards | 6 passed |
+| affected suites | 50 passed (H69/H70/H71/H74/H78); kernel graph API 3 passed |
+| ci delta | PASS 15/15 steps |
+| ci full | PASS 17/17 steps (764 passed / 3 skipped, 0 failed) |
+| creator checks | freeze manifest OK (65 files); capability graph hash parity ok |
+
+### Register changes
+- rules 51: 43 ENFORCED / 5 PARTIAL / 3 MANUAL / 0 BROKEN; SEC-02 added
+- capability registry 69 -> 77 entries (8 non-kernel, UNK counted)
+- parity PASS 0 -> 2; doctor warnings 9 -> 1
+- twin rows: 3 press/secondary rows re-tiered; 7 rows retained
+
+### Open at iteration end
+- 14 README cards remain VERIFY (unanchored prose); anchor one claim per doc in a later pass
+- frozen city_state.field coerces THIRD_PARTY_REPORTED to AI_INFERRED if a caller bypasses twin_coverage overlay; needs an approved thaw
+- legacy graph.json backfill can overwrite chronology metadata; use record_iteration/kernel_history as the writer, not legacy re-import
+
+## Iteration 109 — 2026-12-14 (h79-k3-mechanism-failure)
+
+**Goal:** H79 first D8prime mechanism: Step A oracle bound (K1 vs K3), hashed pre-registration, K3 catch-up saturation, single held-out evaluation, verdict per pre-registered rule
+**Outcome:** Mechanism FAILURE by pre-registered falsifier (G5 per-capita 31.98% > 31.4% bound) despite G8 primary pass; K3 rejected/disabled by default; ablation baseline reproduced exactly; stop-rule strike 1/2. Handout process complete, full CI PASS.
+
+### Changes
+| Item | Detail |
+|---|---|
+| ext/productivity.py | K3 saturating catch-up (kappa<1 scales absorption by exp(log-gap*(kappa-1))); kappa=1 ablation-identical |
+| ext/params/registry.json | catch_up_saturation derived/frozen/default 1.0 (fitted 0.523025 documented), pwt_110 provenance |
+| ext/gates/ledger.py | fold-split disjointness in overlaps() (split:train vs split:test) |
+| scripts/sim/engine/fit_k3_saturation.py | train-fold-only kappa fit with held-out refusal |
+| tests/test_h79_k3.py | 6 tests: registry, ablation bit-for-bit, saturation, leakage guard |
+| rules_registry MECH-01 | mechanism changes need hashed pre-reg + ablation equality test |
+| docs | H79_prereg_K3.md, D8prime first-application, validation ledger H79 note, SIM/TWN READMEs |
+| data/reports | gates.json/model_gaps.json ablation-baseline rows; gate_diagnosis.json regenerated (SUPPORT) |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h79_k3 | 6 passed |
+| ablation scratch | G5 percap 0.309159 and G8 speed 0.0066761 reproduced exactly at kappa=1 |
+| orchestrator gates held-out | job-90ee5ced09ad473a succeeded 20.3s (mechanism-on) |
+| orchestrator gates ablation | job-9423d4b5476b4120 succeeded 20.1s (baseline restored) |
+| ci delta+full | PASS 2026-12-14 full 772 passed 3 skipped |
+
+### Register changes
+- MECH-01 rule added ENFORCED (52 rules)
+- PLAN_STATE H79 complete row (mechanism FAILURE verdict)
+- params registry catch_up_saturation frozen at 1.0
+
+### Open at iteration end
+- Stop-rule strike 1/2: next failed mechanism pauses mechanism work for re-diagnosis
+- K1 redesign needs age-schedule sourcing (vault gap)
+- G10 shock-draw boundary variance unaddressed
+
+## Iteration 110 — 2026-12-14 (test-tier-restoration)
+
+**Goal:** H80 Batch 9 first handout: reverse permanent demotion — restore six files as slow tier on weekly orchestrator cadence, demoted-but-live detector + retirement register, TST-03 policy rule, Brief tier table
+**Outcome:** All criteria 80-1..80-10 MET; slow tier 71 passed via orchestrator; guard PASS; full CI PASS. No test deleted or weakened.
+
+### Changes
+| Item | Detail |
+|---|---|
+| tests/ (6 restored) | h28_demography, harness_efficiency, h32_extensions, h26_calibration, h31_core_v2, h24_cities back from legacy + pytestmark slow (harness_efficiency 2 path fixes to archived handout location) |
+| scripts/ops/run_slow_tier.py (new) | pytest -m slow runner writing ci_slow_run.json evidence |
+| codebase/modules/orchestrator/jobs.py | slow-tests JOB_TYPES entry (heavy, 1800s) |
+| scripts/dev/check_test_tiers.py (new) | TST-03 guard: demoted-but-live detector + retirement register checks + staleness + slow inventory |
+| test_retirements.json (new) | 34 retirement entries with reason/replacement/approver |
+| rules_registry TST-03 | no test leaves CI permanently (ENFORCED, 53 rules) |
+| state_brief sec_tests | slow_tier probe: ok/RED-stale/RED-never-run from ci_slow_run.json |
+| deploy/pie-slow-tier.{service,timer} (new) | weekly cadence units, shipped disabled |
+| tests/test_h80_test_tiers.py (new) | 8 tests incl. dummy-detector and simulated-age controls |
+
+### Tests
+| Item | Detail |
+|---|---|
+| slow tier via orchestrator | job-b6dca512b8a84211: 71 passed 0 failed 119.2s (first run 69p/2f exposed path rot, fixed) |
+| test_h80_test_tiers | 8 passed |
+| check_test_tiers --check | PASS (legacy=34 retirements=34 uncovered=0) |
+| ci delta+full | PASS 2026-12-14 full 720 passed 3 skipped; fast 139/25.0s full 58.4s |
+
+### Register changes
+- TST-03 rule ENFORCED
+- PLAN_STATE H80 complete row
+- test_retirements.json register created (34 entries)
+
+### Open at iteration end
+- Enable pie-slow-tier.timer (human; host-layout adaptation)
+- Cadence review if slow tier wall grows
+
+## Iteration 111 — 2026-12-14 (d2-readiness-packet)
+
+**Goal:** H81 Batch 9 second handout: D2 readiness packet — counsel brief, sender checklist, human-input form v2, warm-contact sheet/importer, readiness walk-through, preflight rerun, Brief lines
+**Outcome:** All criteria 81-1..81-10 MET; packet generated from live policy/readiness/preflight state; answers remain human-supplied; nothing sent, no modes touched. Full CI PASS.
+
+### Changes
+| Item | Detail |
+|---|---|
+| readiness_packet.py (new) | policy facts from code constants; counsel_brief/sender_checklist/human_inputs_form/warm import/walkthrough/generate with inputs-hash stamps |
+| readiness.py summary | steps_remaining + human_only_steps |
+| pilot_packet/ (generated) | counsel_brief.md sender_setup_checklist.md human_inputs_form_v2.md warm_contact_sheet.csv readiness_walkthrough.md |
+| first_pilot_runbook + economy README | packet pointers |
+| tests/test_h81_packet.py (new) | 9 tests incl. real scratch preflight execution |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h81_packet | 9 passed (incl. preflight rerun live_unchanged) |
+| affected h48/h70/h75 | green in combined run (39 passed) |
+| ci delta+full | PASS 2026-12-14 full 729 passed 3 skipped (after derived_regen) |
+
+### Register changes
+- PLAN_STATE H81 complete row
+- State Brief readiness steps_remaining/human_only_steps
+
+### Open at iteration end
+- Human answers: HA26 form fill, counsel session (D2), sender DNS/mailbox setup
+- Warm-contact list itself is human-supplied
+
+## Iteration 112 — 2026-12-14 (diagnosis-ii-growth-path)
+
+**Goal:** H82 Batch 9 third handout (design-only): hashed pre-registration, growth-accounting decomposition of G5 per-capita error, candidate cards with oracle bounds, 20-seed gate-stamp stability, protocol amendment proposal
+**Outcome:** All criteria 82-1..82-10 MET; capital dominant but no eligible lever (oracle ~0); recommendation WAIT on strike 2; amendment proposed not applied. Full CI PASS.
+
+### Changes
+| Item | Detail |
+|---|---|
+| H82_preregistration.md | hashed d4daf700 before analysis (hypotheses + thresholds + seed design) |
+| H82_diagnosis_ii_report.md (new) | decomposition table, hypothesis outcomes, K6 card, stability table, amendment + H79 counterfactual |
+| scripts/sim/engine/h82_decomposition.py + h82_seed_stability.py (new) | standalone analysis scripts (orchestrator jobs) |
+| data/reports/h82_*.json (generated) | decomposition + seed-stability artifacts |
+| D8prime protocol S6 appendix | seed-set amendment proposal (not applied) |
+| validation ledger + READMEs | H82 notes/history |
+| tests/test_h82_diagnosis.py (new) | 5 tests: hash pin, dominance, stability artifact, ext-tree unchanged |
+
+### Tests
+| Item | Detail |
+|---|---|
+| orchestrator decomposition | job-3b79f3ffe82d4864 succeeded 3.5s (after 1 bugfix rerun) |
+| orchestrator seed stability | job-2d664270fcde44a6 succeeded 15.1s: G10 4/20, G2 0/20, determinism checks true |
+| test_h82_diagnosis | 5 passed |
+| ci delta+full | PASS 2026-12-14 full 734 passed 3 skipped |
+
+### Register changes
+- PLAN_STATE H82 complete row
+- D8prime S6 amendment proposal (not applied)
+
+### Open at iteration end
+- Human decision: protocol amendment (seed-set pass-rate)
+- Strike 2: recommendation WAIT (PRO)
+- Batch 10 candidates: Delhi capital proxy sourcing, K1 age-schedule data
+
+## Iteration 113 — 2026-12-15 (must-be-true-ledger-adr)
+
+**Goal:** H83 Batch 9 fourth handout: Must-Be-True Ledger v0 + tech/industry graph ADR + decision node + Brief section
+**Outcome:** 83-1..83-10 MET; 12-row ranked ledger byte-identical; ADR PROPOSED pending human; H14 bounds not reproduced (0/512) recorded. Full CI PASS.
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/must_be_true_ledger.py (new) | generator + --check |
+| data/reports/must_be_true_ledger.json + sim_twn/must_be_true_ledger.md | 12 ranked rows + pace table |
+| data/reports/h83_regimes_recheck.json | run_regimes n=512 recheck artefact |
+| H83_tech_graph_ADR.md (new) | ADR design |
+| decisions.json | ADR-H83 PROPOSED node |
+| scripts/dev/state_brief.py | docs.must_be_true_ledger probe |
+| combine_reports.py / gate_diagnosis.json | archive-root fix / diagnosis regen |
+| tests/test_h83_ledger.py (new) | 7 tests |
+
+### Tests
+| Item | Detail |
+|---|---|
+| orchestrator recheck | job-b0938e1677674be6: 0/512 dual-pass |
+| test_h83_ledger | 7 passed |
+| ci delta+full | PASS 2026-12-15 full 744 passed 3 skipped |
+
+### Register changes
+- PLAN_STATE H83 complete row
+- decisions.json ADR-H83 PROPOSED
+
+### Open at iteration end
+- Human: ADR-H83 approval
+- Human confirm: ledger framing wording
+- R-10/R-11/R-12 extraction runs
+
+## Iteration 114 — 2026-12-15 (self-map-labelling-anchoring)
+
+**Goal:** H84 Batch 9 fifth handout: cross_cutting labelling + guard, UNK reduction with reasons, README claim anchoring/narrowing, conflict log
+**Outcome:** 84-1..84-10 MET; UNK 68->14 all reasoned; parity 8/16 PASS 0 FAIL 347 anchors; statuses unchanged. Full CI PASS. Human ratification of cross_cutting pending.
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/mission_coverage.py | guard: cross_cutting infra-rule + UNK-reason; cross/UNK accounting + render |
+| scripts/dev/remap_mission_pillars.py | H84 relabel rules + module UNK reasons + writer head |
+| codebase/kernel/capability_registry.yaml | 50 cross_cutting + 4 economic_capacity + 14 mission_role_reason (out-of-loop patch) |
+| codebase/modules/*/module.json (9) | mission_role_reason for UNK modules |
+| scripts/lib/citations.py | resolver fallback: scripts/+tests/ dirs, class grep |
+| 16 module READMEs | 347 resolved anchors; 7 logged narrowings |
+| H84_anchoring_and_conflicts.md (new) | action table + narrowed-claims log + conflict log C1–C5 |
+| MISSION_MAP.md + rules_registry.json MOD-03 + state_brief mission counts | regenerated/amended |
+| tests/test_h84_self_map.py (new) + h72/h78 pin updates | 5 new tests; pins to H84 labelling |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h84_self_map | 5 passed (+h72/h78/h69/h46/h71 suites green) |
+| parity | 8/16 PASS, 0 FAIL, 347/347 anchors |
+| ci delta+full | PASS 2026-12-15 full 749 passed 3 skipped |
+
+### Register changes
+- PLAN_STATE H84 complete row
+- MOD-03 text amended (cross_cutting + UNK-reason rule)
+
+### Open at iteration end
+- Human ratify: cross_cutting allowed value
+- Human: digital_twins CCI pillar mapping
+- Conflict owners C1–C4 (argu bridge path, absent smoke test, no-anchor bridges)
+
+## Iteration 115 — 2026-12-15 (deliverable-existence-audit)
+
+**Goal:** H85 Batch 10 first handout: audit every deliverable referenced in H40–H84 completion blocks against the repo; register CLM-01 guard
+**Outcome:** 85-1..85-10 MET; 650 refs classified, 4 unique MISSING dispositioned; H42 resolved as MOVED-external; guard live in CI. Full CI PASS.
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/check_deliverables.py (new) | extractor + per-type verifiers + audit report + --check guard |
+| deliverable_audit.md + data/reports/deliverable_audit.json (generated) | 650 refs: EXISTS 197/MOVED 358/UNVERIFIABLE 90/MISSING 5 |
+| deliverable_resolutions.json (new) | allow-list dispositions + expiry for the 4 unique MISSING |
+| rules_registry.json | CLM-01 ENFORCED registered |
+| scripts/ops/ci_local.py | deliverable existence audit CI step |
+| scripts/dev/state_brief.py | docs.deliverable_audit probe |
+| tests/test_h85_audit.py (new) | 6 tests incl. planted-missing + vacuous-red controls |
+
+### Tests
+| Item | Detail |
+|---|---|
+| check_deliverables audit | 650 examined; guard --check PASS |
+| test_h85_audit | 6 passed |
+| ci delta+full | PASS 2026-12-15 full 755 passed 3 skipped (18 steps) |
+
+### Register changes
+- PLAN_STATE H85 complete row
+- rules_registry CLM-01 ENFORCED
+
+### Open at iteration end
+- Human: H42 correction (cite external FireFlow path vs generate copies)
+- Human: acknowledge h57 snapshot loss (ACCEPTED_MISSING to 2027-06-15)
+- HA26 human_inputs.json (S1, owner human)
+
+## Iteration 116 — 2026-12-15 (retention-dsar-mechanics)
+
+**Goal:** H86 Batch 10 second handout: privacy data map, placeholder retention config, dry-run expiry, DSAR locate/export/erase with chain-safe redaction
+**Outcome:** 86-1..86-10 MET; DSAR scratch-proven incl. chain verification + suppression survival; live stores untouched (logical hash identical); periods remain counsel placeholders. Full CI PASS.
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/modules/economy/privacy.py (new) | data map registry, locate/export/erase, expiry, chain-safe redaction, guard |
+| data/privacy_retention.json (new) | 7 retention classes, PLACEHOLDER-FOR-COUNSEL |
+| scripts/dev/privacy_data_map.py + check_privacy_map.py (new) | map generator + PRIV-01 guard |
+| codebase/modules/economy/pilot_ledger.py | _is_suppressed_con honours tombstone + contact hashes |
+| privacy_data_map.md/json + privacy_runbook.md (new) | generated map + DSAR procedure |
+| readiness_packet counsel_brief + packet regen | §2 mechanics update |
+| rules_registry.json PRIV-01 + ci_local step | ENFORCED rule + CI guard |
+| state_brief docs.privacy probe | retention/pending/DSAR counts |
+| ARCHITECTURE_AS_BUILT.md + economy/status.md | regen/freshness |
+| tests/test_h86_privacy.py (new) | 7 scratch tests |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h86_privacy | 7 passed (locate/export/erase/chain/suppression/expiry/guard) |
+| live hash | economy logical sha256 21ddef50 identical before/after |
+| ci delta+full | PASS 2026-12-15 full 762 passed 3 skipped |
+
+### Register changes
+- PLAN_STATE H86 complete row
+- rules_registry PRIV-01 ENFORCED
+
+### Open at iteration end
+- Human/counsel: retention periods per class (placeholders until decided)
+- Human approval required for any live erase/export execution
+- FireFlow-side DSAR procedure (external store)
+
+## Iteration 117 — 2026-12-15 (diagnosis-iii-capital-dynamics)
+
+**Goal:** H87 Batch 10 third handout (design-only): preregistered capital-dynamics diagnosis for both samples, K0 oracle bounds, Delhi proxy memo, strike-2 recommendation
+**Outcome:** 87-1..87-10 MET; H-K0/H-CAL REFUTED, H-KA SUPPORTED; K6 split K6a/K6b; strike-2 WAIT stands. Full CI PASS.
+
+### Changes
+| Item | Detail |
+|---|---|
+| H87_preregistration.md (new) | hashed d7bb81e7 before analysis (H-K0/H-KA/H-CAL thresholds) |
+| scripts/sim/engine/h87_diagnostics.py + h87_oracle.py (new) | unit-consistent KY diagnostics + K0 oracle bounds (orchestrator jobs) |
+| data/reports/h87_diagnostics.json + h87_oracle.json (generated) | per-origin KY/implied-share + MAPE/urban oracle artefacts |
+| H87_capital_dynamics_report.md (new) | diagnostics, verdicts, opposite-sign split, strike-2 WAIT |
+| H87_delhi_capital_proxy_memo.md (new) | options A–D verified; PRO: D now/A retained |
+| D8prime_protocol_and_candidates.md | K6a/K6b cards (K6 superseded) |
+| validation_ledger.md + sim_twn README + rules_registry unit baseline | H87 notes; pilot tables baselined |
+| scripts/dev/seed_hypotheses.py | blocked-create dict guard (pre-existing renderer crash fix) |
+| tests/test_h87_capital.py (new) + test_h73 card-count update | 5 new tests; ranked-5 + study-cards pin |
+
+### Tests
+| Item | Detail |
+|---|---|
+| orchestrator diagnostics | job-4ab4095a30574573 succeeded 3.8s |
+| orchestrator oracle | job-a8399a23ad04455a succeeded 4.8s: MAPE invariant, urban -0.57pp |
+| test_h87_capital | 5 passed |
+| ci delta+full | PASS 2026-12-15 full 774 passed 3 skipped |
+
+### Register changes
+- PLAN_STATE H87 complete row
+- D8prime K6a/K6b cards
+- unit_baseline_tables += pilot_* (materialised schema)
+
+### Open at iteration end
+- Human decision: Delhi capital-proxy option (memo PRO: D/A)
+- Strike 2: recommendation WAIT stands (PRO)
+- Batch 11 candidate: K6a accumulation design-only diagnosis
+
+## Iteration 118 — 2026-12-16 (ledger-completion-h14-reconciliation)
+
+**Goal:** H88 Batch 10 fourth handout: complete Must-Be-True Ledger (v0.1) and reconcile H14 bounds non-reproduction
+**Outcome:** PASS; 88-1..88-10 MET; R-10/11/12 NOT AVAILABLE with named builds; H14 verdict UNATTRIBUTED (engine-drift residual, config exonerated)
+
+### Changes
+| Item | Detail |
+|---|---|
+| scripts/dev/h88_replay.py (new) | pre-registered A-F+S replay variants via orchestrator jobs job-b9fbba82/job-fa6280e1 |
+| data/reports/h88_reconciliation.json (generated) | per-variant dual counts, config hashes, energy-pc growth |
+| scripts/dev/must_be_true_ledger.py | v0.1: sensitivity/source_status columns, gate stamp, reconciliation section |
+| data/reports/must_be_true_ledger.json + must_be_true_ledger.md (generated) | ledger v0.1, 12 rows 8D/1U/3NA |
+| scripts/dev/state_brief.py | _must_be_true_summary extended (sensitivity/source tallies, verdict) |
+| H88_preregistration.md (new) | hashed 454b04bf before sweeps |
+| tests/test_h88_ledger_v01.py (new) | 7 tests: columns/ranking, R-10/11/12, pins, scan, stamp |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h88_ledger_v01 + test_h83_ledger | 14 passed |
+| CI delta/full | pass (pie.ci_run) |
+
+### Open at iteration end
+- ADR-H83 approval pending (human)
+- engine-drift bisection handout proposal (needs approval) to restore reaching envelope for R-10/11/12
+
+## Iteration 119 — 2026-12-16 (self-map-truth-ii)
+
+**Goal:** H89 Batch 10 fifth/last handout: register pillar-measuring/acting/governance capabilities, fix doc conflicts C1-C4, anchor remaining READMEs
+**Outcome:** PASS; 89-1..89-10 MET; registry 88 entries; parity 10 PASS; C1-C3 resolved doc-side, C4 open with owners
+
+### Changes
+| Item | Detail |
+|---|---|
+| codebase/kernel/capability_registry.yaml | +11 entries (claim_strength, gate_suite, units_layer, ledger, orchestrator, deliverable_audit, state_brief, mission_coverage, rules_registry, closure_verifier, privacy_dsar); F-04 parity fa2771e11da4 |
+| scripts/dev/mission_coverage.py | ACTIVE-consumers guard (89-2) + measure/act matrix (89-3) + INFRA sim/ops |
+| scripts/dev/remap_mission_pillars.py | INFRA sync sim/ops |
+| MISSION_MAP.md (generated) | per-pillar ACTIVE measure/act table |
+| debate_argu/populaDyn_simu/stock_analyser/frontend/kernel READMEs | C1-C3 doc fixes + narrowings logged; KRN-01 counts 88 |
+| H89_anchoring_and_conflicts.md (new) | action table, conflict log, matrices |
+| tests/test_h89_self_map2.py (new) | 7 tests; h69/h72/h84 pins updated to 88 |
+
+### Tests
+| Item | Detail |
+|---|---|
+| test_h89+h84+h72+h69 | green |
+| CI delta/full | pass (F-04 parity included) |
+
+### Open at iteration end
+- cross_cutting ratification incl sim/ops (human)
+- digital_twins CCI mapping 3 UNK (human)
+- C4 VERIFY owners
+- ADR-H83 approval pending
+
+## Iteration 120 — 2026-12-17 (D_001)
+
+**Goal:** D_001 close-prep operational verification (AC-C01): prove pie.handout_close_prep live over MCP post-restart
+**Outcome:** closed PASS — AC-X08 MET on live evidence; AC-C01.1-4 MET. (Executed/closed as H90 pre-rename; renamed D_001 per operator namespace rule.)
+
+### Changes
+| Item | Detail |
+|---|---|
+| legacy_project_docs/Handouts/pie_batch11_handouts/D_001_close_prep_operational_verification.md | created + §10 close-out appended |
+| system_devpt_reports/sim_twn/PLAN_STATE.md | D_001 row inserted after H89 |
+
+### Tests
+| Item | Detail |
+|---|---|
+| tests/test_harness_tools4.py | 9 passed |
+| live MCP synthetic call | non-empty row; all fields propagated; iteration_spec exact round-trip; synthetic warnings named |
+
+### Open at iteration end
+- AC-G03 residuals -> D_002
+- H (Claude) may review/amend standby (D) draft on return
+
+## Iteration 121 — 2026-12-17
+
+**Goal:** D_002 truth-sync/RIDS residual close-out (AC-C02): safe-half verification + gated residual table
+**Outcome:** closed PASS — safe half MET with evidence; AC-G03 remains PARTIAL (gated rows to D_005)
+
+## Iteration 122 — 2026-12-18
+
+**Goal:** D_003 decision packets (AC-C03+AC-C04): bisection authorization packet vs reality-loop design packet for human sequencing
+**Outcome:** closed PASS — packets verified; PARKED awaiting human selection
+
+## Iteration 123 — 2026-12-18
+
+**Goal:** D_004 gate integrity + human operations gate (AC-C05+AC-C06): SF-16/probe spec + unfreeze draft + timer/D1 human checklist
+**Outcome:** closed PASS — spec/checklist authored and verified; OPEN/NOT EXECUTED items remain human actions
+
+## Iteration 124 — 2026-12-18
+
+**Goal:** D_005 governance decision register (AC-C07): REG-01..26 packet with zero governed-file mutation
+**Outcome:** closed PASS — register verified; all dispositions remain human/counsel
+
+## Iteration 125 — 2026-12-18
+
+**Goal:** D_006 Packet A execution: read-only bisection attributing 5/512 -> 0/512 collapse
+**Outcome:** closed PASS — attributed to 787545e demand-mode defaults (Energy+Material systems); main tree untouched
+
+## Iteration 126 — 2026-12-18
+
+**Goal:** D_007 Packet B execution: reality-loop fixture design (AC-C04) with named interfaces, negative control, falsification target
+**Outcome:** closed PASS — design verified; implementation NOT authorized

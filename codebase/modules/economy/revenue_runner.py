@@ -152,11 +152,19 @@ def build_offers(rows: List[Any], limit: int) -> List[Dict[str, Any]]:
 
 
 def queue_drafts(offers: List[Dict[str, Any]], date: str,
-                 dry_run: bool) -> Dict[str, Any]:
+                 dry_run: bool, db_path: Optional[str] = None) -> Dict[str, Any]:
     """Queue tier-1 `outreach.draft` items; deterministic ids, never approve."""
     if dry_run:
         return _step("queue", "skipped", "dry run: nothing queued",
                      queued=len(offers))
+    cap = _env_int("PIE_APPROVALS_PENDING_CAP", 50)
+    if cap > 0:
+        pending = int(approval_store.counts(db_path=db_path).get("pending", 0))
+        if pending >= cap:
+            return _step("queue", "skipped",
+                         f"pending cap reached ({pending} >= {cap}); "
+                         "runner stops drafting (H65 backlog policy)",
+                         queued=0, pending=pending)
     queued = 0
     for o in offers:
         item_id = f"apv_rev_{date}_{o['prospect_id']}"
@@ -168,7 +176,7 @@ def queue_drafts(offers: List[Dict[str, Any]], date: str,
                             "company": o["company"], "problem": o["problem"],
                             "price": o["price"], "subject": o["subject"],
                             "body": o["body"], "source": "revenue_runner"},
-                "requested_by": "revenue_runner"})
+                "requested_by": "revenue_runner"}, db_path=db_path)
             queued += 1
         except Exception:  # noqa: BLE001 - keep later offers queued
             continue
@@ -238,7 +246,15 @@ def _cycle(**kw: Any) -> Dict[str, Any]:
         steps.append(_step("draft", "ok", f"{len(offers)} draft(s) built",
                            drafted=len(offers)))
 
-    steps.append(queue_drafts(offers, date, dry_run))
+    if dry_run:
+        steps.append(_step("expire", "skipped", "dry run: nothing expired",
+                           expired=0))
+    else:
+        exp = approval_store.expire_stale(db_path=db_path)
+        steps.append(_step("expire", "ok",
+                           f"expired {exp['expired']} stale pending item(s)",
+                           expired=exp["expired"]))
+    steps.append(queue_drafts(offers, date, dry_run, db_path=db_path))
     steps.append(poll_fireflow())
 
     mode = os.environ.get("OUTREACH_MODE", "disabled").strip().lower()
@@ -253,7 +269,7 @@ def _cycle(**kw: Any) -> Dict[str, Any]:
     status = "failed" if failed else ("partial" if skipped else "ok")
 
     digest = daily_digest.build(
-        db_path=None, runner={"status": "red" if failed else "ok",
+        db_path=db_path, runner={"status": "red" if failed else "ok",
                               "dry_run": dry_run, "steps": steps,
                               "finished_at": started.isoformat(),
                               "duration_ms": round((time.time() - t0) * 1000)})

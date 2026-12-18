@@ -1,0 +1,25 @@
+{
+  "_notes": {
+    "purpose": "H70-6: copy this file to data/economy/human_inputs.json and fill every field with real values. Readiness reads ONLY the filled copy. This template ships empty on purpose - never prefilled, and copying it unchanged flips nothing.",
+    "sender_identity": "Legal/operating name shown to prospects. Required (with postal_address_line) for the sender_identity readiness item.",
+    "postal_address_line": "Postal address line for outreach signatures. Required (with sender_identity) for the sender_identity readiness item.",
+    "delivery_executors": "Named people who deliver pilots (list of names). Required (with capacity_hours) for delivery_capacity.",
+    "capacity_hours": "Delivery capacity, e.g. '10h/week for pilot work'. Required (with delivery_executors) for delivery_capacity.",
+    "qc_promise": "QC promise/SLA sentence, e.g. 'checked twice, 48h turnaround target'. Flips qc_thresholds when non-empty.",
+    "refund_dispute_sentence": "One sentence stating the refund/dispute rule. Flips refund_policy when non-empty.",
+    "payment_path": "How a pilot gets paid (e.g. UPI invoice from named account). Recorded for completeness; no readiness item flips on this field alone.",
+    "hosting_choice": "Hosting choice, e.g. 'manual' for a manual-delivery pilot (no hosting). Feeds the hosting item via pilot_config hosting_mode.",
+    "counsel_contact": "Counsel/CA contact booked for the D2 review. Recorded for completeness; legal_signoff flips only via decisions.json D2, never via this file.",
+    "accepted_risks_reviewed": "Set true ONLY after a human has reviewed the accepted-risks list. Flips accepted_risks when true; a human judgement, not a probe."
+  },
+  "sender_identity": "",
+  "postal_address_line": "",
+  "delivery_executors": [],
+  "capacity_hours": "",
+  "qc_promise": "",
+  "refund_dispute_sentence": "",
+  "payment_path": "",
+  "hosting_choice": "",
+  "counsel_contact": "",
+  "accepted_risks_reviewed": false
+}

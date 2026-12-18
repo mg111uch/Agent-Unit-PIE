@@ -36,6 +36,7 @@ def test_mutation_outbox_ack_omission_caught(tmp_path):
     _expect_failure(cls, "outbox ack omission (H54 defect class)")
 
 
+@pytest.mark.slow
 def test_mutation_optout_removed_caught(tmp_path):
     mod = h56_support.load_scratch_module(
         ROOT / "codebase/modules/economy/pilot_ledger.py",

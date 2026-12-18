@@ -117,6 +117,11 @@ class Productivity:
         if "catch_up" in self.mechanisms:
             absorption = self.p("catch_up_absorption", 0.0)
             gap = np.maximum(self.frontier - self.log_tfp, 0.0)
+            # H79 K3: saturating absorption in the log gap (pre-registered,
+            # hash ec545669...). kappa=1 restores the linear arithmetic.
+            kappa = np.clip(self.p("catch_up_saturation", 1.0), 0.0, 1.0)
+            if np.any(kappa < 1.0):
+                absorption = absorption * np.exp(gap * (kappa - 1.0))
             self.log_tfp = self.log_tfp + absorption * gap
             self.frontier = self.frontier + self.p("frontier_growth", 0.0)
         if "human_capital" in self.mechanisms:

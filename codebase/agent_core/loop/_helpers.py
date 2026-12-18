@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import inspect
 import json
 import os
 import threading
@@ -12,6 +13,36 @@ from agent_core.tools.types import ToolResult
 from agent_core.loop.messages import build_corrective_msg
 
 _DEBUG_LOG = os.path.join(CODEBASE_ROOT, "tui_output.txt")
+
+
+def call_tool_with_input(fn, tool_input):
+    """Invoke a tool from a text-action call.
+
+    Tools come in two shapes: dict-style ``fn(input_data)`` (Write,
+    edit_file) and kwargs-style ``fn(path=..., limit=...)`` (Read,
+    list_files). The single-text-action path used to pass the args dict
+    positionally to both, crashing kwargs-style tools with
+    ``'dict' object has no attribute 'strip'``. Dispatch by signature:
+    dict-style first params stay positional; otherwise pass matching keys
+    as kwargs (audit wrappers with *args/**kwargs forward correctly).
+    """
+    if not isinstance(tool_input, dict):
+        return fn(tool_input)
+    try:
+        params = inspect.signature(fn).parameters
+    except (TypeError, ValueError):
+        return fn(tool_input)
+    names = [n for n in params if n != "self"]
+    if names and names[0] in ("input_data", "input", "params") \
+            and not (set(tool_input) & (set(names[1:]))) :
+        return fn(tool_input)
+    has_var_kw = any(p.kind == inspect.Parameter.VAR_KEYWORD
+                     for p in params.values())
+    if (set(tool_input) & set(names)) or has_var_kw:
+        kwargs = tool_input if has_var_kw else {
+            k: v for k, v in tool_input.items() if k in params}
+        return fn(**kwargs)
+    return fn(tool_input)
 
 
 def _debug_dump(mode: str, **kwargs):

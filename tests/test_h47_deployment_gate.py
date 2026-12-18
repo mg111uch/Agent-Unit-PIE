@@ -115,7 +115,10 @@ def test_deliverable_outside_allowed_roots_is_refused(store):
     assert portal.deliverable(created["token"]) is None
 
 
-def test_public_view_strips_internal_fields():
+def test_public_view_strips_internal_fields(tmp_path, monkeypatch):
+    # H65: _public resolves the deliverable via the env-resolved economy
+    # store; point it at a scratch root so the test never touches live.
+    monkeypatch.setenv("PIE_DATA_ROOT", str(tmp_path))
     view = economy_routes._public(
         {"proposal_id": "p", "deliverable_path": "/secret", "request": {"x": 1},
          "request_json": "{}", "token_hash": "h", "customer": "ACME"}, "t")

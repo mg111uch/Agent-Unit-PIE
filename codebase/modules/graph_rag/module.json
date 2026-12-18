@@ -1,0 +1,38 @@
+{
+ "class": "SUPPORT-TOOL",
+ "docs": "system_devpt_reports/kernel_graph/README.md",
+ "entrypoints": [
+  "kernel_graph_api.py"
+ ],
+ "evidence_pointer": "codebase/modules/graph_rag/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-15",
+ "long_jobs": false,
+ "mission_level": "B",
+ "mission_pillars": [
+  "UNK"
+ ],
+ "mission_role_reason": "retrieval support tooling at module level; capability-level labels carry the pillar claims (H84)",
+ "name": "graph_rag",
+ "owner": "kernel",
+ "pillars": [
+  "tooling",
+  "kernel_substrate"
+ ],
+ "purpose": "Kernel graph read-only API (port 8011) + static UI over topic capabilities graph",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": false,
+ "stores": [
+  "data/kernel.db (read-only)"
+ ],
+ "tests": [],
+ "topic": "kernel_graph",
+ "units": []
+}

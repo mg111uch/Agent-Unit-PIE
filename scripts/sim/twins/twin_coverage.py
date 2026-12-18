@@ -26,6 +26,27 @@ CITIES = {
 }
 
 
+def apply_audit_overrides(state: dict, rows: list[dict]) -> dict:
+    """H78: effective tier/confidence comes from the audited row metadata.
+
+    The frozen engine coerces an unknown truth value to `infer_truth(source)`
+    and hard-codes confidence in `_to_field`; this reporting layer restores the
+    audited row values (data is source of truth, no frozen code edited).
+    """
+    fields = state.get("fields") or {}
+    for row in rows:
+        v = fields.get(row.get("field"))
+        if not v:
+            continue
+        if row.get("truth"):
+            v["truth"] = row["truth"]
+        if "confidence" in row:
+            v["confidence"] = float(row["confidence"])
+        if row.get("quality"):
+            v["quality"] = row["quality"]
+    return state
+
+
 def build_states(series_dir: Path | None) -> dict:
     states, loaded = {}, {}
     for name, (city_id, adapter) in CITIES.items():
@@ -33,7 +54,8 @@ def build_states(series_dir: Path | None) -> dict:
         path = (series_dir / f"{name}.json") if series_dir else None
         if path and path.exists():
             out = city_series.ingest(path, base)
-            states[name] = out["state"]
+            rows = (json.loads(path.read_text()).get("series") or [])
+            states[name] = apply_audit_overrides(out["state"], rows)
             loaded[name] = {"path": str(path), "rows": out.get("series_loaded", 0),
                             "rejected": out.get("rejected", [])}
         else:

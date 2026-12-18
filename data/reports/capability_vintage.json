@@ -139,6 +139,48 @@
    "report_sha256": "2fbc3c87076c65cfa06e6ef92bc20b561741a9839faf196f820114da03e426d1",
    "retrieved_at": "2026-12-11",
    "version": "cci-v1.2"
+  },
+  {
+   "admissible": false,
+   "baseline_year": 2000,
+   "cci_ind": 2.41,
+   "cci_wld": 1.491,
+   "coverage_fraction_ind": 0.333,
+   "coverage_fraction_wld": 0.333,
+   "guardrails": "BREACHED",
+   "latest_year": 2020,
+   "pillars_used": 3,
+   "report_sha256": "95f3f7fb95d887d1e338ac97e76e702f3b912264ad0e076ea5216e6d972b5a24",
+   "retrieved_at": "2026-12-12",
+   "version": "cci-v1.3"
+  },
+  {
+   "admissible": false,
+   "baseline_year": 2000,
+   "cci_ind": 2.41,
+   "cci_wld": 1.491,
+   "coverage_fraction_ind": 0.333,
+   "coverage_fraction_wld": 0.333,
+   "guardrails": "BREACHED",
+   "latest_year": 2020,
+   "pillars_used": 3,
+   "report_sha256": "9a587a8e159f6d440032767441de3738dfd12ec19cacff2aa5eaf2537fdcfd99",
+   "retrieved_at": "2026-12-12",
+   "version": "cci-v1.3"
+  },
+  {
+   "admissible": false,
+   "baseline_year": 2000,
+   "cci_ind": 2.41,
+   "cci_wld": 1.491,
+   "coverage_fraction_ind": 0.333,
+   "coverage_fraction_wld": 0.333,
+   "guardrails": "BREACHED",
+   "latest_year": 2020,
+   "pillars_used": 3,
+   "report_sha256": "0fe9509045c0adc62070597e8242d03f9eb1f8159c9b6667055fa50ad173c671",
+   "retrieved_at": "2026-12-12",
+   "version": "cci-v1.3"
   }
  ],
  "schema": "capability_vintage/1"

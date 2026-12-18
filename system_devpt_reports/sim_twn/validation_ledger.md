@@ -269,3 +269,78 @@ trajectories, and the shock adapter draws only from the H25 **train-fold**
 library calibration. The futuristic adoption layer has no observed comparator,
 so its parameters are recorded `scenario` (not sourced) and no fit claim is
 made. The machine ledger stays at 55 slices with zero overlaps.
+
+## H68 note (2026-12-12)
+
+Data-first gate recovery, no model/threshold changes and no new ledger
+slice: G5 now deflates current-price NSDP with the declared IND GDP deflator
+(conversion `gdp_deflator_current_to_constant2015`, manifests
+wdi_ny_gdp_mktp_cd/kd) and G11 initialises from measured WPP2024 age5 band
+shares where fetched (wpp_2024_age5, CC BY 3.0 IGO; derived
+`age_shares_1990_2019.json`), with dependency measured-descriptive-only.
+PPP (PA.NUS.PPP) and labour-persons (PWT emp Legend) conversions are
+declared in ext/units_layer without entering any gate score. The fossil-fuel
+price index is vault-held REVIEW (no $/kg_oe level for the capex basket).
+Orchestrator re-run (job-cef0f70071d54c76): stamp **3/11 unchanged** — G5
+(gdp MAPE 36.3%→35.1% deflated) and G11 (MAE 8.51y→8.63y measured init) stay
+fail and are reclassified data gap → model structure; G6 stays the sole data
+gap. Machine ledger unchanged at 55 slices, 0 overlaps (gate input
+transformations only; sourced slices untouched). See
+`pie_batch6_handouts/H68_gate_reevaluation.md`.
+
+## H79 note (2026-12-14)
+
+First D8′ mechanism attempt adds no new data slice and changes no gate,
+threshold or split. K3 (`catch_up_saturation`, derived) was fitted on the
+G8 train fold only (129 countries, held-out fold refused by the fit
+function) from a hashed pre-registration (`H79_prereg_K3.md`). Held-out
+evaluation moved G8 into its CI but breached the pre-registered G5
+falsifier, so the verdict is FAILURE and the parameter default is back to
+1.0 (ablation; baseline gate rows reproduced exactly). Machine ledger
+unchanged at 55 slices, 0 overlaps.
+
+## H87 note (2026-12-15)
+
+Diagnosis III (design-only, strike 2 held): G5 vault-init capital level is
+exact vs PWT (ratio 1.000) and K0 oracle-inert (MAPE Δ<0.001pp) — H-K0
+REFUTED; accumulation shortfall SUPPORTED (implied investment share
+0.01–0.06 vs csh_i 0.16–0.29; K/Y drifts to 0.64×) — H-KA SUPPORTED;
+urban-20 overshoot is not initial-K/Y (rescaling removes 4.3%) — H-CAL
+REFUTED. Cards split K6a (Delhi accumulation) / K6b (urban calibration);
+strike-2 recommendation remains WAIT (`PRO`). 2024-origin init refusal
+(pack fallback in G5 scoring) flagged. Machine ledger unchanged.
+
+## H88 note (2026-12-16)
+
+Ledger v0.1 (schema 1.1): sensitivity + source-status columns; gate stamp
+3/11 (seed distribution expected 3.2, range [3,4]) beside the pace table.
+R-10/11/12 stay NOT AVAILABLE with named builds — no envelope reaches
+dual-pass on the current engine (R-11 observed energy-pc median 0.0710/yr
+now measured). H14 reconciliation (pre-registered, hashed before sweeps):
+the archived H10 configuration replayed on today's engine also reaches
+0/512 (max multiple 74.1 < 100; era result was 5/512). Every config axis
+is exonerated by one-change-at-a-time replay (keys/seed/envelope/hybrid;
+robust seeds 0–2, n=2048 max 79.9): verdict UNATTRIBUTED, engine-drift
+residual; finer isolation needs an engine-history bisection handout.
+
+## H89 note (2026-12-16)
+
+Self-map truth II: +11 capability registrations (88 total; 28 ACTIVE with
+consumer-evidence guard + negative control; cross_cutting 60, UNK 14).
+Matrices now split ACTIVE pillar-specific measure vs act: no pillar has an
+ACTIVE measure yet (CCI index PARTIALLY_ACTIVE); economic_capacity gained
+ACTIVE act (`economy.privacy_dsar`). Doc conflicts C1–C3 resolved doc-side
+(debate_argu + stock_analyser + frontend PASS; parity 8→10 PASS, 355/355
+anchors); C4 [VERIFY] questions stay open with named owners.
+
+## H82 note (2026-12-14)
+
+Diagnosis II adds no slice and changes no gate: PWT growth-accounting
+decomposition (IND capital-led in all income groups) vs engine-implied
+components attributes the G5 per-capita gap dominantly to capital
+deepening, but accumulation-parameter oracles move MAPE ≈0 — no eligible
+card, strike 2 held (`PRO` recommendation: WAIT). Seed-set study: only
+G2 (bootstrap) and G10 (shock draws) consume RNG; baseline stamp is a
+distribution (expected 3.2 passes, range [3,4]). Machine ledger unchanged
+at 55 slices, 0 overlaps; seed-set pass-rate amendment proposed in the
+D8′ protocol doc, not applied.

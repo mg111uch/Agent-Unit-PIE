@@ -41,6 +41,84 @@ def leave_one_out(conn, code: str, baseline: int, latest: int, cache,
     return {"computed": True, "base_cci": base, "by_pillar": by_pillar}
 
 
+def balanced_codes(conn, indicator: str, baseline: int, latest: int,
+                   cache) -> List[str]:
+    """H67: fixed-sample (balanced) panel codes — present every year in
+    [baseline, latest] for this indicator. Cached per (indicator, window)."""
+    from modules.simulators.popula_dyn.ext.earth import capability_index as ci
+    key = ("__balanced__", indicator, baseline, latest)
+    if key in cache:
+        return cache[key]
+    codes = [c for c in ci._codes(conn)
+             if all(ci._indicator_value(conn, indicator, c, y, cache) is not None
+                    for y in range(baseline, latest + 1))]
+    cache[key] = codes
+    return codes
+
+
+def tech_diagnosis(conn, baseline: int, latest: int, cache) -> Dict[str, Any]:
+    """H67 §4.3: why is the WLD technological pillar below 1? Per-year
+    reporting counts and available-country sums vs fixed-reporter
+    (balanced) sums for patent/trademark applications, with a mechanical
+    verdict: composition (balanced >= 1 > unbalanced), within-reporter
+    break (balanced also collapses, with the largest single-year drop),
+    or genuine decline."""
+    from modules.simulators.popula_dyn.ext.earth import capability_index as ci
+    out: Dict[str, Any] = {}
+    for iid in ("patent_applications", "trademark_applications"):
+        present_by_year = {}
+        for y in range(baseline, latest + 1):
+            present = {}
+            for c in ci._codes(conn):
+                v = ci._indicator_value(conn, iid, c, y, cache)
+                if v is not None:
+                    present[c] = v
+            present_by_year[y] = present
+        # Balanced window ends at the indicator's last year with any data
+        # (trademark series ends 2019: no fixed reporters span 2000-2020).
+        end_i = max((y for y, p in present_by_year.items() if p), default=latest)
+        bal = balanced_codes(conn, iid, baseline, end_i, cache)
+        years = {}
+        for y in range(baseline, latest + 1):
+            present = present_by_year[y]
+            years[y] = {
+                "n_reporting": len(present),
+                "sum_unbalanced": round(sum(present.values()), 1) if present else None,
+                "sum_balanced": (round(sum(present[c] for c in bal), 1)
+                                 if bal and y <= end_i
+                                 and all(c in present for c in bal) else None),
+            }
+        def _ratio(field):
+            pts = [(y, years[y][field]) for y in sorted(years)
+                   if years[y][field] is not None]
+            return round(pts[-1][1] / pts[0][1], 3) if len(pts) >= 2 and pts[0][1] else None
+        bal_series = [(y, years[y]["sum_balanced"]) for y in sorted(years)
+                      if years[y]["sum_balanced"] is not None]
+        max_drop = None
+        for (y0, v0), (y1, v1) in zip(bal_series, bal_series[1:]):
+            if v0:
+                drop = round((v1 / v0 - 1.0) * 100.0, 1)
+                if max_drop is None or drop < max_drop[2]:
+                    max_drop = (y0, y1, drop)
+        unbal_r, bal_r = _ratio("sum_unbalanced"), _ratio("sum_balanced")
+        if bal_r is None:
+            verdict = "balanced panel empty over window (no fixed reporters)"
+        elif unbal_r is not None and unbal_r < 1.0 <= bal_r:
+            verdict = "composition effect (balanced reporters grow; available-country sum falls)"
+        elif bal_r < 1.0 and max_drop is not None and max_drop[2] <= -25.0:
+            verdict = "within-reporter series break (fixed reporters collapse too)"
+        elif bal_r < 1.0:
+            verdict = "genuine decline within fixed reporters (no single-year break)"
+        else:
+            verdict = "no decline on either basis"
+        out[iid] = {"years": years, "n_balanced_codes": len(bal),
+                    "ratio_unbalanced": unbal_r, "ratio_balanced": bal_r,
+                    "max_single_year_change_pct": max_drop[2] if max_drop else None,
+                    "verdict": verdict}
+    return {"baseline": baseline, "latest": latest, "indicators": out,
+            "note": "balanced = fixed reporter set present every year in window"}
+
+
 def vintage_rows(conn) -> List[Dict[str, Any]]:
     """J8: per-indicator coverage window and source, for the report footer."""
     ids = list(COMPOSITE_RAW) + [g["indicator"] for g in GUARDRAILS]

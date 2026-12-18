@@ -1,4 +1,4 @@
-# Civilizational Capability Index v1.2 (H44 → H49 → H53 → H64, L2)
+# Civilizational Capability Index v1.3 (H44 → H49 → H53 → H64 → H67, L2)
 
 A **measurement framework**, not a forecast. It turns the held country accounts
 (`data/country_accounts.db`, PWT 11.0 + WDI + OWID) into a class-aware registry,
@@ -14,8 +14,24 @@ imputed or typed from memory: an indicator with no stored observation is
 - **Report:** `data/reports/capability_index.json` + `.md` (+ `.sha256` sidecars)
 - **Vintage log:** `data/reports/capability_vintage.json` (hash-keyed, append-only)
 - **D9 memo:** `system_devpt_reports/sim_twn/D9_capability_targets_memo.md`
-- **Tests:** `tests/test_h44_*`, `tests/test_h49_*`, `tests/test_h53_capability_v11.py`
-- **Handouts:** batch 1 H44 §10, batch 2 H49 §10, batch 3 H53 §10
+- **Tests:** `tests/test_h44_*`, `tests/test_h49_*`, `tests/test_h53_capability_v11.py`,
+  `tests/test_h64_*`, `tests/test_h67_class_integrity.py`
+- **Handouts:** batch 1 H44 §10, batch 2 H49 §10, batch 3 H53 §10, batch 5 H64 §10,
+  batch 6 H67 §10
+
+**H67 class-integrity correction (v1.3):** a validator over `derived_from`
+lineage enforces class propagation — an indicator derived from any bounded
+input inherits the bounded class unless a documented `bounded_exempt`
+argument is recorded. `internet_users_total` (share × population) is
+reclassified to the access floor; `trademark_applications` (within-reporter
+~2015 series break) and `electricity_production` (implausible stored series,
+WDI code archived) are REVIEW-excluded from the Scale Index. World headline
+composites use balanced fixed-reporter panels (available-country sums shown
+alongside; flagged fallback only when no balanced panel exists). Corrected
+coverage is **3/9** (IND 2.410, WLD 1.491 balanced) — v1.2's 5/9 and
+infrastructure 7.598 are retracted in the version registry. Space launches
+(UNOOSA via OWID, weak proxy) are held since H67; the space pillar still
+needs a second series. Fetch: `scripts/sim/earth/h67_space_fetch.py`.
 
 > The module lives in `popula_dyn/ext/`, explicitly excluded from the frozen
 > manifest. The frozen `popula_dyn` core was not modified; no training ran.

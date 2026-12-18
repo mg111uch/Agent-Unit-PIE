@@ -9,7 +9,7 @@
     2020,
     2024
    ],
-   "countries": "all",
+   "countries": 253,
    "use": "sourcing",
    "parameter": "birth_rate",
    "source_range": [
@@ -44,7 +44,7 @@
     2015,
     2023
    ],
-   "countries": "all",
+   "countries": 185,
    "use": "sourcing",
    "parameter": "capital_reinvest_rate",
    "source_range": [
@@ -57,13 +57,29 @@
    ]
   },
   {
+   "source_id": "pwt_110",
+   "variable": "rgdpna,pop",
+   "years": [
+    1990,
+    2014
+   ],
+   "countries": "split:train",
+   "use": "sourcing",
+   "parameter": "catch_up_saturation",
+   "source_range": [
+    0.0,
+    1.0
+   ],
+   "quantiles": null
+  },
+  {
    "source_id": "wdi_sp_dyn_cdrt_in",
    "variable": "SP.DYN.CDRT.IN",
    "years": [
     2020,
     2024
    ],
-   "countries": "all",
+   "countries": 217,
    "use": "sourcing",
    "parameter": "death_rate",
    "source_range": [
@@ -98,7 +114,7 @@
     1990,
     2012
    ],
-   "countries": "all",
+   "countries": 163,
    "use": "sourcing",
    "parameter": "energy_intensity_decline",
    "source_range": [
@@ -117,7 +133,7 @@
     2010,
     2024
    ],
-   "countries": "all",
+   "countries": 1,
    "use": "sourcing",
    "parameter": "energy_learning_rate",
    "source_range": [
@@ -133,7 +149,7 @@
     2015,
     2024
    ],
-   "countries": "all",
+   "countries": 136,
    "use": "sourcing",
    "parameter": "finance_interest_rate",
    "source_range": [
@@ -152,7 +168,7 @@
     2015,
     2023
    ],
-   "countries": "all",
+   "countries": 163,
    "use": "sourcing",
    "parameter": "income_reference",
    "source_range": [
@@ -171,7 +187,7 @@
     2015,
     2024
    ],
-   "countries": "all",
+   "countries": 187,
    "use": "sourcing",
    "parameter": "labor_participation",
    "source_range": [
@@ -190,7 +206,7 @@
     1990,
     2012
    ],
-   "countries": "all",
+   "countries": 32,
    "use": "sourcing",
    "parameter": "materials_intensity_decline",
    "source_range": [
@@ -209,7 +225,7 @@
     2024,
     2024
    ],
-   "countries": "all",
+   "countries": 27,
    "use": "sourcing",
    "parameter": "materials_recycling",
    "source_range": [
@@ -228,7 +244,7 @@
     2015,
     2024
    ],
-   "countries": "all",
+   "countries": 170,
    "use": "sourcing",
    "parameter": "savings_rate",
    "source_range": [
@@ -263,7 +279,7 @@
     2020,
     2024
    ],
-   "countries": "all",
+   "countries": 217,
    "use": "sourcing",
    "parameter": "transition_urbanization",
    "source_range": [
@@ -282,7 +298,7 @@
     2015,
     2023
    ],
-   "countries": "all",
+   "countries": 140,
    "use": "sourcing",
    "parameter": "wage_share",
    "source_range": [

@@ -1,0 +1,597 @@
+{
+ "schema": "privacy_data_map/1",
+ "generated_by": "modules.economy.privacy:data_map",
+ "stores": [
+  {
+   "store": "economy.db",
+   "table": "prospects",
+   "id_col": "prospect_id",
+   "contact_fields": [
+    "company",
+    "evidence_json",
+    "source_ref"
+   ],
+   "classification": "business+contact-identifying (via evidence/source_ref)",
+   "writers": "modules.economy.discovery",
+   "readers": "modules.economy.outreach",
+   "retention_class": "prospect_without_contact/contacted_prospect",
+   "erasure_method": "field redaction (company/evidence/source_ref)",
+   "timestamp_col": "source_date",
+   "live": {
+    "columns": [
+     "prospect_id",
+     "company",
+     "problem",
+     "region",
+     "industry",
+     "evidence_json",
+     "triggers_json",
+     "estimated_monthly_value",
+     "recommended_pilot",
+     "contactability",
+     "confidence",
+     "source",
+     "no_contact",
+     "actor_type",
+     "actor_id",
+     "fireflow_id",
+     "unit_id",
+     "source_ref",
+     "source_date",
+     "contact_type"
+    ],
+    "rows": 20
+   }
+  },
+  {
+   "store": "economy.db",
+   "table": "approvals",
+   "id_col": "item_id",
+   "contact_fields": [
+    "payload_json",
+    "title",
+    "reason",
+    "decided_by",
+    "requested_by"
+   ],
+   "classification": "business+identifying (payload may carry contact details)",
+   "writers": "modules.economy.approval_store",
+   "readers": "modules.economy.approvals",
+   "retention_class": "approvals_audit",
+   "erasure_method": "chain-safe redaction (scrub + dsar_redact chain event)",
+   "timestamp_col": "created_at",
+   "live": {
+    "columns": [
+     "item_id",
+     "action",
+     "title",
+     "payload_json",
+     "tier",
+     "status",
+     "requested_by",
+     "approvals_json",
+     "amount_paise",
+     "created_at",
+     "due_at",
+     "decided_by",
+     "reason",
+     "unit_id",
+     "prev_hash",
+     "entry_hash"
+    ],
+    "rows": 0
+   }
+  },
+  {
+   "store": "economy.db",
+   "table": "proposals",
+   "id_col": "proposal_id",
+   "contact_fields": [
+    "customer",
+    "accepted_by",
+    "request_json"
+   ],
+   "classification": "contact-identifying",
+   "writers": "modules.economy.offers",
+   "readers": "modules.economy.pilot_funnel",
+   "retention_class": "drafts_outbox",
+   "erasure_method": "field redaction (customer/accepted_by/request_json)",
+   "timestamp_col": "created_at",
+   "live": {
+    "columns": [
+     "proposal_id",
+     "token_hash",
+     "customer",
+     "title",
+     "price",
+     "currency",
+     "status",
+     "deliverable_path",
+     "request_json",
+     "created_at",
+     "accepted_at",
+     "accepted_by",
+     "invoice_id",
+     "paid_at",
+     "payment_ref",
+     "expires_at",
+     "revoked_at",
+     "unit_id"
+    ],
+    "rows": 0
+   }
+  },
+  {
+   "store": "economy.db",
+   "table": "pilot_leads",
+   "id_col": "lead_id",
+   "contact_fields": [
+    "company",
+    "role",
+    "display_name",
+    "how_known",
+    "introducer",
+    "permission_note",
+    "channel",
+    "channel_type"
+   ],
+   "classification": "contact-identifying",
+   "writers": "modules.economy.pilot_ledger",
+   "readers": "modules.economy.pilot_funnel",
+   "retention_class": "warm_lead",
+   "erasure_method": "pilot_ledger.erase_lead scrub + erased_at tombstone",
+   "timestamp_col": "created_at",
+   "live": "table_absent"
+  },
+  {
+   "store": "economy.db",
+   "table": "pilot_events",
+   "id_col": "event_key",
+   "contact_fields": [
+    "payload_json",
+    "actor_id"
+   ],
+   "classification": "derived (pseudonymous by lead_id; payload may identify)",
+   "writers": "modules.economy.pilot_ledger",
+   "readers": "modules.economy.pilot_funnel",
+   "retention_class": "derived_analytics",
+   "erasure_method": "chain-safe payload redaction (scrub + dsar_redact chain event)",
+   "timestamp_col": "occurred_at",
+   "live": "table_absent"
+  },
+  {
+   "store": "economy.db",
+   "table": "pilot_optouts",
+   "id_col": "lead_id",
+   "contact_fields": [
+    "lead_id",
+    "reason"
+   ],
+   "classification": "contact-identifying (suppression record)",
+   "writers": "modules.economy.pilot_ledger",
+   "readers": "modules.economy.pilot_ledger:_is_suppressed_con",
+   "retention_class": "optout_record",
+   "erasure_method": "minimise: lead_id -> supp_<sha256> tombstone + privacy_suppressions hash",
+   "timestamp_col": "at",
+   "live": "table_absent"
+  },
+  {
+   "store": "economy.db",
+   "table": "privacy_suppressions",
+   "id_col": "identifier_hash",
+   "contact_fields": [
+    "identifier_hash"
+   ],
+   "classification": "derived (irreversible hash of normalised contact identifier)",
+   "writers": "modules.economy.privacy:erase",
+   "readers": "modules.economy.pilot_ledger:_is_suppressed_con",
+   "retention_class": "optout_record",
+   "erasure_method": "kept while opt-out must be honoured (hash only, no raw identifier)",
+   "timestamp_col": "at",
+   "live": "table_absent"
+  },
+  {
+   "store": "economy.db",
+   "table": "privacy_audit",
+   "id_col": "audit_id",
+   "contact_fields": [
+    "identifier_hash"
+   ],
+   "classification": "derived (hashes only)",
+   "writers": "modules.economy.privacy",
+   "readers": "modules.economy.privacy:brief_summary",
+   "retention_class": "approvals_audit",
+   "erasure_method": "append-only audit; hashes only, never raw identifiers",
+   "timestamp_col": "at",
+   "live": "table_absent"
+  },
+  {
+   "store": "economy.db",
+   "table": "ff_inbox",
+   "id_col": null,
+   "contact_fields": [
+    "payload_json"
+   ],
+   "classification": "business (FireFlow inbox payloads may reference contacts)",
+   "writers": "modules.economy.inbox",
+   "readers": "modules.economy.inbox",
+   "retention_class": "drafts_outbox",
+   "erasure_method": "payload substring redaction",
+   "timestamp_col": null,
+   "live": {
+    "columns": [
+     "event_id",
+     "event_type",
+     "payload_json",
+     "state",
+     "attempts",
+     "last_error",
+     "received_at",
+     "applied_at"
+    ],
+    "rows": 1
+   }
+  },
+  {
+   "store": "kernel.db",
+   "table": "semantic_nodes",
+   "id_col": "node_id",
+   "contact_fields": [
+    "title",
+    "metadata_json"
+   ],
+   "classification": "derived (findings may reference contacts in prose)",
+   "writers": "kernel/*",
+   "readers": "argu_god retrieval",
+   "retention_class": "derived_analytics",
+   "erasure_method": "NOT erasable here (graph-linked): redaction record in privacy_audit + manual kernel edit under separate approval",
+   "timestamp_col": "created_at",
+   "live": {
+    "present": true,
+    "nodes": 911,
+    "nodes_with_at_sign": 11
+   }
+  },
+  {
+   "store": "orchestrator.db",
+   "table": "jobs",
+   "id_col": "id",
+   "contact_fields": [
+    "args_json"
+   ],
+   "classification": "derived (job args may embed identifiers)",
+   "writers": "modules.orchestrator",
+   "readers": "scripts/ops/orchestrator.py",
+   "retention_class": "derived_analytics",
+   "erasure_method": "NOT erasable here (job history): listed with redaction-record alternative",
+   "timestamp_col": "created_at"
+  },
+  {
+   "store": "generated_reports/",
+   "table": "state_brief.json/digests",
+   "id_col": null,
+   "contact_fields": [
+    "*"
+   ],
+   "classification": "derived exports",
+   "writers": "scripts/dev/state_brief.py, modules.economy.daily_digest",
+   "readers": "humans/counsel packet",
+   "retention_class": "derived_analytics",
+   "erasure_method": "regenerate after erasure (generated files, never hand-edited)",
+   "timestamp_col": null
+  },
+  {
+   "store": "data/backups/",
+   "table": "*.db snapshots",
+   "id_col": null,
+   "contact_fields": [
+    "*"
+   ],
+   "classification": "contact-identifying (full store copies)",
+   "writers": "modules.economy.privacy (prior-state copies), ops backups",
+   "readers": "restore procedures only",
+   "retention_class": "approvals_audit",
+   "erasure_method": "aging-out by backup retention; NEVER rewritten (86-6)",
+   "timestamp_col": null,
+   "live": {
+    "backup_db_files": 66,
+    "oldest_age_days": 11.2
+   }
+  },
+  {
+   "store": "reddit-clone (external FireFlow repo)",
+   "table": "backend DB (prospects/outreach)",
+   "id_col": null,
+   "contact_fields": [
+    "*"
+   ],
+   "classification": "contact-identifying (external)",
+   "writers": "FireFlow backend (../reddit-clone)",
+   "readers": "FireFlow backend",
+   "retention_class": "drafts_outbox",
+   "erasure_method": "NOT erasable by this tool (external store): manual FireFlow-side DSAR procedure required",
+   "timestamp_col": null
+  }
+ ],
+ "economy_tables_live": [
+  "approvals",
+  "ff_inbox",
+  "fiscal_runs",
+  "integrity_chain",
+  "opportunities",
+  "proposals",
+  "prospects",
+  "quarantine_approvals",
+  "runner_runs",
+  "sqlite_sequence",
+  "tasks",
+  "transactions",
+  "units"
+ ],
+ "backups": [
+  {
+   "file": "20261204T084003Z-atlas_output__code_rag.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__bhav_copy.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__city_layer.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__country_accounts.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__economy.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__kernel.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__logs__agent_audit.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__logs__agent_sessions.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__logs__llm_cost.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__market.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__planner.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084003Z-data__test_viewer.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-atlas_output__code_rag.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__bhav_copy.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__city_layer.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__country_accounts.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__economy.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__kernel.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__logs__agent_audit.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__logs__agent_sessions.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__logs__llm_cost.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__market.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__planner.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084211Z-data__test_viewer.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-atlas_output__code_rag.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__bhav_copy.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__city_layer.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__country_accounts.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__economy.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__kernel.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__logs__agent_audit.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__logs__agent_sessions.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__logs__llm_cost.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__market.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__planner.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261204T084410Z-data__test_viewer.db",
+   "age_days": 11.2
+  },
+  {
+   "file": "20261212T051105Z-atlas_output__code_rag.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__bhav_copy.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__city_layer.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__country_accounts.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__economy.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__kernel.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__logs__agent_audit.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__logs__agent_sessions.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__logs__llm_cost.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__market.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__orchestrator.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__planner.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-data__test_viewer.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261212T051105Z-fireflow_reddit_clone.db",
+   "age_days": 3.3
+  },
+  {
+   "file": "20261213T082110Z-atlas_output__code_rag.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__bhav_copy.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__city_layer.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__country_accounts.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__economy.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__kernel.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__logs__agent_audit.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__logs__agent_sessions.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__logs__llm_cost.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__market.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__orchestrator.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__planner.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-data__test_viewer.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "20261213T082110Z-fireflow_reddit_clone.db",
+   "age_days": 2.2
+  },
+  {
+   "file": "economy_pre_h77_20261214T044438Z.db",
+   "age_days": 1.3
+  },
+  {
+   "file": "economy_pre_h77_20261214T044551Z.db",
+   "age_days": 1.3
+  }
+ ]
+}

@@ -125,12 +125,7 @@
       "name": "forfeit_accrued_on_termination",
       "side": "decision",
       "premise": "When a terminal penalty cannot exceed the accruable bonus, forfeit the accrued gains at termination instead of raising the fine: fatal episodes net negative regardless of farming rate.",
-      "evidence": [
-        {
-          "topic": "controlworks_arcade_games",
-          "node": "drift_death_forfeit"
-        }
-      ],
+      "evidence": [],
       "status": "active",
       "examples": [],
       "sources": [],

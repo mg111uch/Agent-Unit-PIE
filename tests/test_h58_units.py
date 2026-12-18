@@ -10,8 +10,11 @@ bottleneck suite.)
 from __future__ import annotations
 
 import importlib.util
+import json
+import os
 import sys
 import warnings
+from datetime import datetime, timezone
 from pathlib import Path
 
 import pytest
@@ -42,7 +45,7 @@ def test_gate_anchor_coverage_is_complete_and_declared():
 
 def test_parameter_coverage_counts():
     cov = audit.coverage()["parameters"]
-    assert cov["total"] == 132 and cov["declared"] == 16
+    assert cov["total"] == 133 and cov["declared"] == 17  # H79: +catch_up_saturation (unit declared)
     assert cov["undeclared"] >= 10  # 'output unit'/'categorical' rows
 
 
@@ -121,6 +124,54 @@ def test_pint_used_only_at_units_boundary():
     assert offenders == []
 
 
+PERF_TREND = ROOT / "data" / "reports" / "perf_trend.jsonl"
+
+
+def _record_perf_trend(measured: float, speeds: list) -> dict:
+    """H65 perf policy: trend-record every perf-guard run with host load.
+
+    The guard stays advisory (only the catastrophic floor gates), but 3+
+    consecutive runs below the 85% reference floor require an open item —
+    surfaced here as an escalated warning + open_item_required in the
+    trend record. Recording must never fail the test: IO errors degrade
+    to a warning. (H65 triage: 2026-12-12 orchestrator runs 254-297
+    steps/s at load ~0.55 — persistent advisory breach, gap unexplained.)
+    """
+    breach = measured < 0.85 * H09_BASELINE_1E4
+    streak = 0
+    try:
+        if PERF_TREND.exists():
+            for line in PERF_TREND.read_text(encoding="utf-8").splitlines()[-50:]:
+                try:
+                    prev = json.loads(line)
+                except ValueError:
+                    continue
+                streak = streak + 1 if prev.get("advisory_breach") else 0
+    except OSError:
+        streak = 0
+    if breach:
+        streak += 1
+    try:
+        load1m = os.getloadavg()[0]
+    except (AttributeError, OSError):
+        load1m = None
+    rec = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "median_steps_per_sec": round(measured, 1),
+           "runs": [round(s, 1) for s in speeds],
+           "loadavg_1m": None if load1m is None else round(load1m, 2),
+           "baseline_1e4": H09_BASELINE_1E4,
+           "advisory_breach": breach, "breach_streak": streak,
+           "open_item_required": streak >= 3}
+    try:
+        PERF_TREND.parent.mkdir(parents=True, exist_ok=True)
+        with PERF_TREND.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(rec) + "\n")
+    except OSError as e:
+        warnings.warn(f"perf trend recording failed: {e}", UserWarning,
+                      stacklevel=3)
+    return rec
+
+
 def test_perf_guard_1e4_within_tolerance_of_h09_baseline():
     spec = importlib.util.spec_from_file_location(
         "h58_bench", ROOT / "scripts/sim/humans/benchmark_agents.py")
@@ -137,11 +188,17 @@ def test_perf_guard_1e4_within_tolerance_of_h09_baseline():
     # H09); below the 85% reference floor emit an advisory warning (visible
     # in the pytest warnings summary) without failing the fast tier.
     # Precise perf tracking belongs to benchmark/orchestrator runs.
+    trend = _record_perf_trend(measured, speeds)
     if measured < 0.85 * H09_BASELINE_1E4:
         warnings.warn(f"perf advisory: 1e4 median {measured:.1f} steps/s (runs "
                       f"{[round(s, 1) for s in speeds]}) below 85% of H09 "
                       f"baseline {H09_BASELINE_1E4} — host drift suspected, "
                       f"not gated (Imp 4)", UserWarning, stacklevel=2)
+    if trend["open_item_required"]:
+        warnings.warn(f"perf OPEN ITEM (H65 policy): "
+                      f"{trend['breach_streak']} consecutive advisory breaches "
+                      f"— tracked in data/reports/perf_trend.jsonl + H65 "
+                      f"triage note", UserWarning, stacklevel=2)
     assert measured >= 0.10 * H09_BASELINE_1E4, (
         f"1e4 steps/s median {measured} (runs {speeds}) < 10% of H09 "
         f"baseline {H09_BASELINE_1E4} — catastrophic loop slowdown")

@@ -1,0 +1,35 @@
+{
+ "class": "SEPARATE-VENTURE",
+ "docs": "codebase/modules/recipie_maker/recipie_maker.md",
+ "entrypoints": [
+  "server.py"
+ ],
+ "evidence_pointer": "codebase/modules/recipie_maker/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-15",
+ "long_jobs": false,
+ "mission_level": "C",
+ "mission_pillars": [
+  "UNK"
+ ],
+ "mission_role_reason": "recipe tooling; no CCI pillar claim sourced (H84)",
+ "name": "recipie_maker",
+ "owner": "UNK",
+ "pillars": [
+  "standalone"
+ ],
+ "purpose": "Recipe-maker web app (server.py + static UI)",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": false,
+ "stores": [],
+ "tests": [],
+ "topic": "recipie_maker",
+ "units": []
+}

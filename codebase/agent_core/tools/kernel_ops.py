@@ -259,17 +259,68 @@ def kernel_emit_dev_change(input_data) -> str:
 
 
 def kernel_reload(input_data) -> str:
-    """Reload tool modules from disk to pick up code changes without restart."""
-    import importlib, sys
+    """Reload tool modules from disk to pick up code changes without restart.
+
+    2026-12-17 extension: also reloads FastAPI route modules
+    (agent_core.server.*_routes) — their old routes are deregistrable by
+    endpoint module before re-import, so route/schema edits take effect
+    without a server restart. All targets are py_compile-checked first;
+    a syntax error aborts before anything is unregistered. Only fires when
+    route modules are already loaded in-process (FastAPI server process);
+    from the MCP host it reports routes_reloaded=[] with an explanatory note.
+    """
+    import importlib, py_compile, sys
+    from pathlib import Path
     modules = [
         "agent_core.tools.sim_ops",
         "agent_core.tools.kernel_ops",
         "agent_core.tools.code_rag",
         "agent_core.tools",
     ]
+    route_modules = sorted(
+        n for n in sys.modules
+        if n.startswith("agent_core.server.") and n.rsplit(".", 1)[-1].endswith("_routes"))
+    # compile-check everything first: never half-unregister on a syntax error
+    bad = []
+    for name in modules + route_modules:
+        f = getattr(sys.modules.get(name), "__file__", None)
+        if f:
+            try:
+                py_compile.compile(f, doraise=True)
+            except Exception as exc:
+                bad.append(f"{name}: {exc}")
+    if bad:
+        return json.dumps({"status": "aborted", "errors": bad})
+    reloaded_routes = []
+    if route_modules:
+        from agent_core.server import app
+        keep = [r for r in app.router.routes
+                if getattr(getattr(r, "endpoint", None), "__module__", "")
+                not in route_modules]
+        removed = len(app.router.routes) - len(keep)
+        app.router.routes[:] = keep
+        for name in route_modules:
+            try:
+                importlib.reload(sys.modules[name])
+                reloaded_routes.append(name)
+            except Exception as exc:
+                return json.dumps({"status": "partial",
+                                   "routes_removed": removed,
+                                   "routes_reloaded": reloaded_routes,
+                                   "error": f"{name}: {exc}"})
     for mod_name in modules:
         if mod_name in sys.modules:
             importlib.reload(sys.modules[mod_name])
     from agent_core.tools import _register_all
     _register_all()
-    return json.dumps({"status": "reloaded", "modules": modules})
+    note = None
+    if not route_modules:
+        # Live-verified 2026-12-17: pie tools served from the MCP host
+        # process never import agent_core.server, so there is nothing to
+        # deregister/reload here — say so instead of a silent no-op.
+        # Route edits then require a server.py restart (digest probe warns).
+        note = ("no route modules loaded in this process (MCP host); route "
+                "reload only applies inside the FastAPI server process — "
+                "restart server.py for route edits")
+    return json.dumps({"status": "reloaded", "modules": modules,
+                       "routes_reloaded": reloaded_routes, "note": note})

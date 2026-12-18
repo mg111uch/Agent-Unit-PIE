@@ -29,6 +29,8 @@ for _p in (ROOT, ROOT / "codebase", ROOT / "codebase" / "modules",
 DECISIONS = ROOT / "system_devpt_reports" / "sim_twn" / "decisions.json"
 CI_RECORD = ROOT / "system_devpt_reports" / "sim_twn" / "ci_local_run.json"
 FF_AUDIT = ROOT / "system_devpt_reports" / "sim_twn" / "ff_audit_summary.json"
+FF_RISKS = ROOT / "system_devpt_reports" / "sim_twn" / "fireflow_accepted_risks.json"
+CI_SLOW = ROOT / "system_devpt_reports" / "sim_twn" / "ci_slow_run.json"
 FF_SUITES = ROOT / "system_devpt_reports" / "sim_twn" / "ff_suite_result.json"
 PLAN = ROOT / "system_devpt_reports" / "sim_twn" / "PLAN_STATE.md"
 REHEARSAL_MAP = ROOT / "system_devpt_reports" / "sim_twn" / "boundary_map.json"
@@ -121,24 +123,19 @@ def _provenance_mix() -> dict:
 
 
 def _fireflow_db() -> Path | None:
-    explicit = os.environ.get("FIREFLOW_DB")
-    if explicit:
-        return Path(explicit)
-    ff = os.environ.get("FIREFLOW_DIR")
-    if not ff:
-        return None
-    for rel in ("backend/database/reddit_clone.db", "backend/reddit_clone.db"):
-        path = Path(ff) / rel
-        if path.exists():
-            return path
-    return None
+    # H66: single resolver (paths.fireflow_db covers FIREFLOW_DB override,
+    # FIREFLOW_DIR/FIREFLOW_ROOT aliases and the sibling-repo default).
+    from paths import fireflow_db
+    return fireflow_db()
 
 
 def _revenue_preflight(db_path: Path | None = None) -> dict:
     """Read the stored H42 preflight result; statuses only, never evidence text."""
     db_path = db_path or _fireflow_db()
     if db_path is None:
-        raise RuntimeError("FIREFLOW_DIR/FIREFLOW_DB not set (no preflight store)")
+        from paths import fireflow_status
+        raise RuntimeError(
+            f"FireFlow unresolved: {fireflow_status()['reason']}")
     if not Path(db_path).exists():
         raise FileNotFoundError(f"preflight DB missing: {db_path}")
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True, timeout=5)
@@ -189,36 +186,53 @@ def _newest_code(root: Path) -> float:
 
 def _doc_freshness(reports_dir: Path | None = None,
                    roots: dict | None = None) -> dict:
-    """List status docs whose `_Last verified_` predates their code root's newest file."""
+    """Classify status docs (generated/hybrid/narrative) and list those whose
+    effective freshness stamp predates their code root's newest file.
+
+    H78: a generated block is fresh only when its generator ran after the last
+    input change. `render_status.py` writes `<!-- generated-status: DATE -->`;
+    the human `_Last verified_` stamp is kept separately.
+    """
     reports_dir = reports_dir or (ROOT / "system_devpt_reports")
     roots = roots or _DOC_CODE_ROOTS
     docs = sorted(reports_dir.glob("*/status.md"))
     if not docs:
         raise RuntimeError(f"no status docs under {reports_dir}")
-    stale, current, unmapped = [], 0, []
+    stale, current, unmapped, classes = [], 0, [], {"generated": 0,
+                                                    "hybrid": 0, "narrative": 0}
     for doc in docs:
         rel = str(doc.relative_to(reports_dir.parent))
         text = doc.read_text(encoding="utf-8", errors="replace")
-        m = re.search(r"_Last verified:\s*(\d{4}-\d{2}-\d{2})_", text)
+        stamp = re.search(r"_Last verified:\s*(\d{4}-\d{2}-\d{2})_", text)
+        gen = re.search(r"<!-- generated-status:\s*(\d{4}-\d{2}-\d{2}) -->", text)
         key = doc.parent.name
-        if not m:
+        if not stamp and not gen:
             unmapped.append({"doc": rel, "reason": "no _Last verified_ stamp"})
             continue
         if key not in roots:
             unmapped.append({"doc": rel, "reason": "no code-root mapping"})
             continue
-        verified = datetime.strptime(m.group(1), "%Y-%m-%d").date()
+        generated = [datetime.strptime(g, "%Y-%m-%d").date()
+                     for g in ((stamp.group(1) if stamp else None),
+                               (gen.group(1) if gen else None)) if g]
+        verified = max(generated)
+        cls = ("generated" if gen and not stamp else
+               "hybrid" if gen else "narrative")
+        classes[cls] += 1
         newest = max((_newest_code(ROOT / r) for r in roots[key]), default=0.0)
         if not newest:
             unmapped.append({"doc": rel, "reason": "code root missing/empty"})
             continue
         changed = datetime.fromtimestamp(newest, timezone.utc).date()
         if changed > verified:
-            stale.append({"doc": rel, "last_verified": str(verified),
+            stale.append({"doc": rel, "class": cls,
+                          "last_verified": str(verified),
+                          "generated_at": gen.group(1) if gen else None,
                           "code_changed": str(changed)})
         else:
             current += 1
-    return {"stale": stale, "current": current, "unmapped": unmapped}
+    return {"stale": stale, "current": current, "unmapped": unmapped,
+            "classes": classes}
 
 
 def sec_revenue() -> dict:
@@ -282,6 +296,15 @@ def _freeze() -> dict:
     return {"status": status, **diff}
 
 
+def _audit_chain() -> dict:
+    """H77: per-store hash-chain status for human-decision records."""
+    from modules.economy import integrity
+    report = integrity.verify()
+    return {store: {k: v[k] for k in ("status", "rows", "linked",
+                                      "legacy_unlinked", "broken", "missing")}
+            for store, v in report.items()}
+
+
 def _healthcheck() -> dict:
     cmd = [sys.executable, str(ROOT / "scripts" / "ops" / "healthcheck.py"), "--json"]
     try:
@@ -325,8 +348,26 @@ def sec_ops() -> dict:
         "durability_issues": _m(dur.get("issues"), src),
         "ci": _probe("ci_local_run.json", _ci_summary),
         "freeze_guard": _probe("scripts/ops/freeze_manifest.py:check", _freeze),
+        "audit_chain": _probe("economy.db:integrity_chain (H77)", _audit_chain),
         "healthcheck": _probe("scripts/ops/healthcheck.py --json", _healthcheck),
     }
+
+
+def _ff_accepted_risks() -> dict:
+    # H76/SEC-01: register coverage summary (guard is check_ff_accepted_risks.py).
+    reg = _read_json(FF_RISKS) or {}
+    entries = reg.get("entries") or []
+    if not entries:
+        raise FileNotFoundError("fireflow_accepted_risks.json has no entries")
+    by_sev: dict = {}
+    for e in entries:
+        by_sev[e.get("severity", "?")] = by_sev.get(e.get("severity", "?"), 0) + 1
+    return {"measured_at": reg.get("measured_at"), "entries": len(entries),
+            "by_severity": by_sev,
+            "prod_critical": [f"{e['project']}:{e['package']}" for e in entries
+                              if e.get("severity") == "critical" and e.get("prod")],
+            "oldest_expiry": min(str(e.get("expiry")) for e in entries
+                                  if e.get("expiry"))}
 
 
 def _accepted_risks() -> list:
@@ -355,22 +396,90 @@ def sec_security() -> dict:
         "auth_mode": _m(_auth_mode(), "process env AGENT_SKIP_AUTH"),
         "dependency_audit": _probe("ff_audit_summary.json",
                                    lambda: _read_json(FF_AUDIT)),
+        "ff_accepted_risks": _probe("fireflow_accepted_risks.json (SEC-01)",
+                                    _ff_accepted_risks),
         "accepted_risks": _probe("decisions.json", _accepted_risks),
     }
 
 
-PYTEST_SUITES = ("durability self-test", "fast tier")
+PYTEST_SUITES = ("durability self-test", "fast tier", "full not-slow suite")
+_STALE_DAYS = 7
+
+
+def _suite_counts(summary: str) -> dict:
+    out = {}
+    for key, pat in (("passed", r"(\d+) passed"), ("failed", r"(\d+) failed"),
+                     ("skipped", r"(\d+) skipped"),
+                     ("errors", r"(\d+) errors?")):
+        m = re.search(pat, summary or "")
+        if m:
+            out[key] = int(m.group(1))
+    return out
+
+
+def _slow_tier_status(record=None, now=None, max_age_days: float = 14.0) -> dict:
+    # H80: slow-tier liveness (weekly cadence; RED-stale beyond 14d, RED-never-run
+    # when no record exists). Mirrors check_test_tiers.slow_status thresholds.
+    rec = record if record is not None else (_read_json(CI_SLOW) or {})
+    gen_raw = rec.get("generated_at") if isinstance(rec, dict) else None
+    if not gen_raw:
+        return {"status": "RED-never-run", "last_run": None, "age_days": None,
+                "counts": None, "overall": None}
+    try:
+        gen = datetime.fromisoformat(str(gen_raw))
+        if gen.tzinfo is None:
+            gen = gen.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return {"status": "RED-never-run", "last_run": str(gen_raw),
+                "age_days": None, "counts": rec.get("counts"),
+                "overall": rec.get("overall")}
+    now = now or datetime.now(timezone.utc)
+    age_days = round((now - gen).total_seconds() / 86400, 1)
+    return {"status": "RED-stale" if age_days > max_age_days else "ok",
+            "last_run": str(gen_raw), "age_days": age_days,
+            "counts": rec.get("counts"), "overall": rec.get("overall")}
 
 
 def sec_tests() -> dict:
+    # H65: match by prefix — step names gained suffixes ("fast tier (core
+    # sim guard suite)") and the old exact-match list silently produced
+    # empty suites. Show counts + tier freshness; warn when stale.
     rec = _read_json(CI_RECORD)
     src = "ci_local_run.json"
-    suites = {s["name"]: {"status": s["status"], "rc": s["rc"],
-                          "summary": s.get("summary")}
-              for s in rec.get("steps", []) if s["name"] in PYTEST_SUITES}
-    not_run = [n for n in PYTEST_SUITES if n not in suites]
+    suites = {}
+    for s in rec.get("steps", []):
+        if any(s["name"].startswith(p) for p in PYTEST_SUITES):
+            suites[s["name"]] = {"status": s["status"], "rc": s["rc"],
+                                 "counts": _suite_counts(s.get("summary") or ""),
+                                 "summary": s.get("summary")}
+    not_run = [n for n in PYTEST_SUITES
+               if not any(k.startswith(n) for k in suites)]
+    age_days = None
+    try:
+        gen = datetime.fromisoformat(str(rec.get("generated_at")))
+        if gen.tzinfo is None:
+            gen = gen.replace(tzinfo=timezone.utc)
+        age_days = round((datetime.now(timezone.utc) - gen).total_seconds()
+                         / 86400, 1)
+    except (TypeError, ValueError):
+        age_days = None
+    stale = age_days is not None and age_days > _STALE_DAYS
     return {"suites": _m(suites, src),
             "not_run_this_cycle": _m(not_run, src),
+            "tier": _m(rec.get("tier"), src),
+            "full_tier_present": _m(
+                any(k.startswith("full not-slow suite") for k in suites), src),
+            "record_age_days": _m(age_days, src),
+            "stale_warning": _m(
+                f"STALE: CI record is {age_days}d old (> {_STALE_DAYS}d); "
+                "rerun ci_local" if stale else None, src),
+            "slow_tier": _m(_slow_tier_status(), "ci_slow_run.json (H80)"),
+            "fireflow_ci": _m(
+                next(({"status": s["status"], "rc": s["rc"],
+                       "counts": _suite_counts(s.get("summary") or ""),
+                       "summary": s.get("summary")}
+                      for s in rec.get("steps", [])
+                      if s["name"].startswith("fireflow")), None), src),
             "fireflow_legacy_suites": _probe("ff_suite_result.json",
                                              lambda: _read_json(FF_SUITES)),
             "recorded_at": _m(rec.get("generated_at"), src)}
@@ -379,10 +488,59 @@ def sec_tests() -> dict:
 def _open_sf() -> list:
     rows = []
     for line in SILENT.read_text(encoding="utf-8").splitlines():
-        if line.startswith("| SF-") and re.search(r"\|\s*OPEN\s*\|", line):
+        if line.startswith("| SF-") and re.search(r"\|\s*OPEN\b", line):
             cells = [c.strip() for c in line.split("|")]
             rows.append({"id": cells[1], "location": cells[2]})
     return rows
+
+
+def _must_be_true_summary() -> dict:
+    # H83: ledger rows by status/tier + largest gap factors (read-only probe).
+    doc = _read_json(ROOT / "data/reports/must_be_true_ledger.json")
+    rows = doc.get("rows") or []
+    by_status: dict = {}
+    by_tier: dict = {}
+    gaps = []
+    for r in rows:
+        by_status[r["status"]] = by_status.get(r["status"], 0) + 1
+        by_tier[r["evidence_tier"]] = by_tier.get(r["evidence_tier"], 0) + 1
+        g = r["gap_factor"]["1000x"] or r["gap_factor"]["100x"]
+        if g:
+            gaps.append({"id": r["id"], "variable": r["requirement_variable"],
+                         "gap_factor": g})
+    gaps.sort(key=lambda x: -x["gap_factor"])
+    # H88: sensitivity/source-status tallies + reconciliation verdict.
+    by_sens: dict = {}
+    by_source: dict = {}
+    for r in rows:
+        s = str(r.get("sensitivity") or "unknown").split(" (")[0]
+        by_sens[s] = by_sens.get(s, 0) + 1
+        ss = str(r.get("source_status") or "none").split(" (")[0].split(";")[0]
+        by_source[ss] = by_source.get(ss, 0) + 1
+    rec = doc.get("reconciliation") or {}
+    return {"rows": len(rows), "by_status": by_status, "by_tier": by_tier,
+            "by_sensitivity": by_sens, "by_source_status": by_source,
+            "reconciliation_verdict": rec.get("verdict"),
+            "largest_gaps": gaps[:5]}
+
+
+def _deliverable_audit_summary() -> dict:
+    # H85: deliverable references examined, outcomes, open MISSING (allow-listed).
+    path = ROOT / "data/reports/deliverable_audit.json"
+    doc = _read_json(path)
+    resolutions = _read_json(
+        ROOT / "system_devpt_reports/sim_twn/deliverable_resolutions.json")
+    listed = {e["ref"] for e in resolutions.get("entries", [])}
+    missing = doc.get("missing") or []
+    return {"examined": doc.get("examined"),
+            "by_outcome": doc.get("by_outcome"),
+            "by_type": doc.get("by_type"),
+            "missing_open": [{"ref": m["ref"], "handout": m["handout"],
+                              "severity": m["severity"],
+                              "allow_listed": m["ref"] in listed}
+                             for m in missing],
+            "last_run": datetime.fromtimestamp(
+                path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")}
 
 
 def sec_docs() -> dict:
@@ -397,6 +555,14 @@ def sec_docs() -> dict:
         "stale_doc_scan": _probe("filesystem:status stamps vs code mtime",
                                  _doc_freshness),
         "open_silent_fallbacks": _probe("silent_fallbacks.md", _open_sf),
+        "must_be_true_ledger": _probe("data/reports/must_be_true_ledger.json",
+                                      _must_be_true_summary),
+        "privacy": _probe("modules.economy.privacy:brief_summary",
+                          lambda: __import__("modules.economy.privacy",
+                                             fromlist=["brief_summary"]
+                                             ).brief_summary()),
+        "deliverable_audit": _probe("data/reports/deliverable_audit.json",
+                                    _deliverable_audit_summary),
     }
 
 
@@ -446,9 +612,26 @@ def _readiness_summary() -> dict:
     return readiness.summary()
 
 
+def _scratch_preflight() -> dict:
+    # H70-7: report FireFlow's own preflight checks run against a scratch
+    # copy. Labelled scratch everywhere: it never flips the live item.
+    data = _read_json(ROOT / "generated_reports" / "scratch_preflight.json")
+    if not data:
+        raise FileNotFoundError("scratch_preflight.json not recorded "
+                                "(run scripts/dev/scratch_preflight.py)")
+    return {"label": data.get("label"), "ok": data.get("ok"),
+            "failures": data.get("failures"), "unknowns": data.get("unknowns"),
+            "live_unchanged": data.get("live_unchanged"),
+            "checked_at": data.get("checked_at"),
+            "checks": {k: v.get("status") for k, v in
+                       sorted((data.get("checks") or {}).items())}}
+
+
 def sec_readiness() -> dict:
     return {
         "g1": _probe("modules.economy.readiness.compute", _readiness_summary),
+        "scratch_preflight": _probe("generated_reports/scratch_preflight.json",
+                                    _scratch_preflight),
         "report": _probe("system_devpt_reports/sim_twn/rehearsal_result.json",
                          lambda: {
                              "ok": _read_json(ROOT / "system_devpt_reports" /
@@ -483,7 +666,17 @@ def _cross_process():
         raise FileNotFoundError("cross_process_result.json not recorded")
     data = _read_json(CROSS_PROCESS)
     failed = [c.get("name") for c in data.get("checks", []) if not c.get("ok")]
+    age_days = None
+    try:  # H70-8: freshness age next to the result (rule: <=7d, readiness)
+        fin = datetime.fromisoformat(str(data.get("finished_at")))
+        if fin.tzinfo is None:
+            fin = fin.replace(tzinfo=timezone.utc)
+        age_days = round((datetime.now(timezone.utc) - fin).total_seconds()
+                         / 86400, 1)
+    except (TypeError, ValueError):
+        pass
     return {"ok": data.get("ok"), "finished_at": data.get("finished_at"),
+            "age_days": age_days,
             "runtime_s": data.get("runtime_s"),
             "checks": data.get("summary", {}).get("checks"),
             "passed": data.get("summary", {}).get("passed"),
@@ -550,7 +743,12 @@ def sec_rules() -> dict:
         "burndown": _m({
             "verified": sum(1 for c in summ["closures"] if c.get("probe_status") == "VERIFIED"),
             "partial": sum(1 for c in summ["closures"] if c.get("probe_status") == "PARTIAL"),
-            "manual_attested": 0, "failed": 0,
+            # H71: real tri-state counts (was hardcoded 0/0); runner failure
+            # and unavailable probes count as failed, never as neutral.
+            "manual_attested": sum(1 for c in summ["closures"]
+                                   if c.get("probe_status") == "MANUAL-ATTESTED"),
+            "failed": sum(1 for c in summ["closures"]
+                          if c.get("probe_status") in ("FAILED", "RUNNER_FAILED", "unavailable")),
             "unverified": len(summ["closures_unverified"]),
             "total": summ["closures_s1_s2_total"]}, src),
         "unverified_closures": _m(summ["closures_unverified"], src),
@@ -573,6 +771,45 @@ def sec_rules() -> dict:
     }
 
 
+def sec_safeguards() -> dict:
+    # H71/SD-043: every safeguard with its evidence count; RED = examined
+    # nothing or target missing, AMBER = skipped with reason (visible).
+    def _audit() -> dict:
+        import safeguard_audit as sa
+        return sa.run_all()
+    return {"inventory": _probe("scripts/dev/safeguard_audit.py:run_all", _audit)}
+
+
+def sec_mission() -> dict:
+    # H69: descriptor coverage, mission coverage, open decisions.
+    def _cov() -> dict:
+        import mission_coverage as mc
+        cov = mc.mission_coverage()
+        return {
+            "descriptors": f"{cov['descriptors_present']}/{cov['modules_total']}",
+            "grandfather_gap_modules": len(cov["descriptor_gaps"]),
+            "grandfather_gaps_total": sum(len(v) for v in cov["descriptor_gaps"].values()),
+            "pillars_no_active": cov["pillars_no_active"],
+            # H72: nine-pillar readiness summary (owner-group view secondary).
+            "readiness": {pid: {"confidence": m["confidence"],
+                                "available": m["available"],
+                                "gaps": m["gaps"]}
+                          for pid, m in cov["readiness_matrix"].items()},
+            "pillars_blind": [pid for pid, m in cov["readiness_matrix"].items()
+                              if m["confidence"] == "BLIND"],
+            "owner_groups_no_active": cov["owner_groups_no_active"],
+            "pillar_violations": cov["pillar_violations"],
+            # H84: cross-cutting vs pillar-specific vs UNK-with-reason counts.
+            "cross_cutting_capabilities": len(cov.get("cross_cutting_capabilities") or []),
+            "unk_capabilities_with_reason": len(cov.get("unk_capabilities") or []),
+            "dormant_no_consumer": len(cov["dormant_no_consumer"]),
+            "low_confidence": len(cov["low_confidence_capabilities"]),
+            "open_decisions": len(cov["open_decisions"]),
+            "open_decision_ids": [d["id"] for d in cov["open_decisions"]],
+        }
+    return {"coverage": _probe("scripts/dev/mission_coverage.py:mission_coverage", _cov)}
+
+
 def _jobs_summary() -> dict:
     from modules.orchestrator import store
     if not Path(store.db_path()).exists():
@@ -584,7 +821,8 @@ SECTIONS = (
     ("revenue", sec_revenue), ("kernel", sec_kernel), ("ops", sec_ops),
     ("security", sec_security), ("tests", sec_tests), ("docs", sec_docs),
     ("index", sec_index), ("cost", sec_cost), ("readiness", sec_readiness),
-    ("rehearsal", sec_rehearsal), ("rules", sec_rules),
+    ("rehearsal", sec_rehearsal), ("rules", sec_rules), ("mission", sec_mission),
+    ("safeguards", sec_safeguards),
     ("work", sec_work),
 )
 

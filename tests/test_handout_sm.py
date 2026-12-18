@@ -21,7 +21,7 @@ GRAPH = ROOT / "data/workflows/handout_implementation.json"
 DRIVER = ROOT / "scripts/dev/handout_sm.py"
 
 EXPECTED = {"start", "intake", "awaiting_human", "baseline", "recon",
-            "implement", "verify", "full_gate", "close", "stop"}
+            "prereg", "implement", "verify", "full_gate", "close", "stop"}
 
 
 def test_graph_validates_and_covers_lifecycle():
@@ -52,7 +52,10 @@ def test_engine_happy_path_and_deferred_path():
     eng.advance("awaiting_human", {"packet": {"mode": "single"}}, "packet_ready")
     eng.advance("baseline", {"human_decision": {"decision": "approved"}}, "approved")
     eng.advance("recon", {"ci_baseline": {"overall": "pass"}}, "baseline_recorded")
-    eng.advance("implement", {"recon_report": {"q1": "done"}}, "recon_ready")
+    # W1 (Batch 10): conditional prereg node between recon and implement.
+    eng.advance("prereg", {"recon_report": {"q1": "done"}}, "recon_ready")
+    eng.advance("implement", {"prereg_report": {"skipped": "mechanical handout"}},
+                "prereg_skipped")
     eng.advance("verify", {"changed_files": ["a.py"]}, "implementation_done")
     eng.advance("full_gate", {"verify_report": {"criteria": "MET"}}, "criteria_met")
     eng.advance("close", {"gate_report": {"ci": "13/13"}}, "gates_green")

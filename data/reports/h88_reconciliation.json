@@ -1,0 +1,505 @@
+{
+ "attribution_pending": {
+  "commit": "787545e",
+  "diff_analysis": "legacy_project_docs/Handouts/pie_batch11_handouts/D_006_diff_analysis.md",
+  "evidence": "legacy_project_docs/Handouts/pie_batch11_handouts/D_006_evidence.md",
+  "mechanism": "Energy+Material systems default demand mode when config has no resources block (archived config) at 787545e; both-legacy ablation restores anchor masks exactly",
+  "preregistration_sha256": "a8b1c7aaa43cf2ede493955d6e5bd723967544aeba6d2beb9619b92b2f4c9736",
+  "status": "PENDING-ATTRIBUTION (IMP-D48, added 2026-12-18; metrics above unchanged)"
+ },
+ "handout": "H88",
+ "preregistration": "system_devpt_reports/sim_twn/H88_preregistration.md",
+ "sensitivity": [
+  {
+   "conditions": {
+    "100": [],
+    "1000": []
+   },
+   "config_sha256_16": "b0a64d389eadce39",
+   "dual_pass_1000x_n": 0,
+   "dual_pass_100x_n": 0,
+   "energy_pc_growth": {
+    "all": {
+     "median": 0.070955,
+     "min": 0.058642,
+     "n": 512,
+     "p90": 0.079043
+    },
+    "dual100": null,
+    "dual1000": null
+   },
+   "max_multiple": 77.5029,
+   "median_multiple": 38.0289,
+   "n": 512,
+   "ranges_sampled": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "wage_share"
+   ],
+   "seed": 0,
+   "share_reach_1000x": 0.0,
+   "share_reach_100x": 0.0,
+   "share_sustainable": 0.8301,
+   "variant": "S_A_archived_s7_s0"
+  },
+  {
+   "conditions": {
+    "100": [],
+    "1000": []
+   },
+   "config_sha256_16": "7b0f004ffdb5a67f",
+   "dual_pass_1000x_n": 0,
+   "dual_pass_100x_n": 0,
+   "energy_pc_growth": {
+    "all": {
+     "median": 0.070962,
+     "min": 0.059701,
+     "n": 512,
+     "p90": 0.078646
+    },
+    "dual100": null,
+    "dual1000": null
+   },
+   "max_multiple": 73.3181,
+   "median_multiple": 37.871,
+   "n": 512,
+   "ranges_sampled": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "wage_share"
+   ],
+   "seed": 1,
+   "share_reach_1000x": 0.0,
+   "share_reach_100x": 0.0,
+   "share_sustainable": 0.8223,
+   "variant": "S_A_archived_s7_s1"
+  },
+  {
+   "conditions": {
+    "100": [],
+    "1000": []
+   },
+   "config_sha256_16": "2e370ab12801d302",
+   "dual_pass_1000x_n": 0,
+   "dual_pass_100x_n": 0,
+   "energy_pc_growth": {
+    "all": {
+     "median": 0.070885,
+     "min": 0.058191,
+     "n": 512,
+     "p90": 0.078645
+    },
+    "dual100": null,
+    "dual1000": null
+   },
+   "max_multiple": 74.3489,
+   "median_multiple": 38.3354,
+   "n": 512,
+   "ranges_sampled": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "wage_share"
+   ],
+   "seed": 2,
+   "share_reach_1000x": 0.0,
+   "share_reach_100x": 0.0,
+   "share_sustainable": 0.8164,
+   "variant": "S_A_archived_s7_s2"
+  },
+  {
+   "conditions": {
+    "100": [],
+    "1000": []
+   },
+   "config_sha256_16": "5052c5ad8893d9a2",
+   "dual_pass_1000x_n": 0,
+   "dual_pass_100x_n": 0,
+   "energy_pc_growth": {
+    "all": {
+     "median": 0.070855,
+     "min": 0.057518,
+     "n": 2048,
+     "p90": 0.078929
+    },
+    "dual100": null,
+    "dual1000": null
+   },
+   "max_multiple": 79.8833,
+   "median_multiple": 37.8403,
+   "n": 2048,
+   "ranges_sampled": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "wage_share"
+   ],
+   "seed": 0,
+   "share_reach_1000x": 0.0,
+   "share_reach_100x": 0.0,
+   "share_sustainable": 0.8203,
+   "variant": "S_A_archived_s7_n2048_s0"
+  }
+ ],
+ "sensitivity_on": "A_archived_s7",
+ "variants": [
+  {
+   "conditions": {
+    "100": [],
+    "1000": []
+   },
+   "config_sha256_16": "b295d0a650a963b2",
+   "dual_pass_1000x_n": 0,
+   "dual_pass_100x_n": 0,
+   "energy_pc_growth": {
+    "all": {
+     "median": 0.071006,
+     "min": 0.059769,
+     "n": 512,
+     "p90": 0.079048
+    },
+    "dual100": null,
+    "dual1000": null
+   },
+   "max_multiple": 74.1089,
+   "median_multiple": 37.8092,
+   "n": 512,
+   "ranges_sampled": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "wage_share"
+   ],
+   "seed": 7,
+   "share_reach_1000x": 0.0,
+   "share_reach_100x": 0.0,
+   "share_sustainable": 0.8203,
+   "variant": "A_archived_s7"
+  },
+  {
+   "conditions": {
+    "100": [],
+    "1000": []
+   },
+   "config_sha256_16": "de93a4d445a63ad4",
+   "dual_pass_1000x_n": 0,
+   "dual_pass_100x_n": 0,
+   "energy_pc_growth": {
+    "all": {
+     "median": 0.071006,
+     "min": 0.059769,
+     "n": 512,
+     "p90": 0.079048
+    },
+    "dual100": null,
+    "dual1000": null
+   },
+   "max_multiple": 74.1089,
+   "median_multiple": 37.8092,
+   "n": 512,
+   "ranges_sampled": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "wage_share"
+   ],
+   "seed": 7,
+   "share_reach_1000x": 0.0,
+   "share_reach_100x": 0.0,
+   "share_sustainable": 0.8203,
+   "variant": "B_current_s7"
+  },
+  {
+   "conditions": {
+    "100": [],
+    "1000": []
+   },
+   "config_sha256_16": "8004c0ceda6ad88b",
+   "dual_pass_1000x_n": 0,
+   "dual_pass_100x_n": 0,
+   "energy_pc_growth": {
+    "all": {
+     "median": 0.070955,
+     "min": 0.058642,
+     "n": 512,
+     "p90": 0.079043
+    },
+    "dual100": null,
+    "dual1000": null
+   },
+   "max_multiple": 77.5029,
+   "median_multiple": 38.0289,
+   "n": 512,
+   "ranges_sampled": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "wage_share"
+   ],
+   "seed": 0,
+   "share_reach_1000x": 0.0,
+   "share_reach_100x": 0.0,
+   "share_sustainable": 0.8301,
+   "variant": "C_current_s0"
+  },
+  {
+   "conditions": {
+    "100": [],
+    "1000": []
+   },
+   "config_sha256_16": "b0a64d389eadce39",
+   "dual_pass_1000x_n": 0,
+   "dual_pass_100x_n": 0,
+   "energy_pc_growth": {
+    "all": {
+     "median": 0.070955,
+     "min": 0.058642,
+     "n": 512,
+     "p90": 0.079043
+    },
+    "dual100": null,
+    "dual1000": null
+   },
+   "max_multiple": 77.5029,
+   "median_multiple": 38.0289,
+   "n": 512,
+   "ranges_sampled": [
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "wage_share"
+   ],
+   "seed": 0,
+   "share_reach_1000x": 0.0,
+   "share_reach_100x": 0.0,
+   "share_sustainable": 0.8301,
+   "variant": "D_archived_s0"
+  },
+  {
+   "conditions": {
+    "100": [],
+    "1000": []
+   },
+   "config_sha256_16": "4d716545a9fc687c",
+   "dual_pass_1000x_n": 0,
+   "dual_pass_100x_n": 0,
+   "energy_pc_growth": {
+    "all": {
+     "median": 0.072546,
+     "min": 0.050159,
+     "n": 512,
+     "p90": 0.081596
+    },
+    "dual100": null,
+    "dual1000": null
+   },
+   "max_multiple": 78.1062,
+   "median_multiple": 37.6138,
+   "n": 512,
+   "ranges_sampled": [
+    "birth_rate",
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "death_rate",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "labor_participation",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "transition_urbanization",
+    "wage_share"
+   ],
+   "seed": 7,
+   "share_reach_1000x": 0.0,
+   "share_reach_100x": 0.0,
+   "share_sustainable": 0.6797,
+   "variant": "E_widened_s7"
+  },
+  {
+   "conditions": {
+    "100": [],
+    "1000": []
+   },
+   "config_sha256_16": "ea4872a83fe6e1f9",
+   "dual_pass_1000x_n": 0,
+   "dual_pass_100x_n": 0,
+   "energy_pc_growth": {
+    "all": {
+     "median": 0.064844,
+     "min": 0.045444,
+     "n": 512,
+     "p90": 0.072106
+    },
+    "dual100": null,
+    "dual1000": null
+   },
+   "max_multiple": 50.118,
+   "median_multiple": 28.0737,
+   "n": 512,
+   "ranges_sampled": [
+    "birth_rate",
+    "capital_learning_rate",
+    "capital_reinvest_rate",
+    "coordination_congestion",
+    "coordination_growth",
+    "death_rate",
+    "demographic_transition_weight",
+    "density_stress_weight",
+    "energy_capex_share",
+    "energy_learning_rate",
+    "finance_collateral_fraction",
+    "finance_interest_rate",
+    "labor_participation",
+    "materials_extraction",
+    "materials_recycling",
+    "ownership_broadness",
+    "profit_share",
+    "savings_rate",
+    "social_withdrawal_weight",
+    "subsistence_demand",
+    "substitution_sigma",
+    "transition_urbanization",
+    "wage_share"
+   ],
+   "seed": 7,
+   "share_reach_1000x": 0.0,
+   "share_reach_100x": 0.0,
+   "share_sustainable": 0.7227,
+   "variant": "F_hybrid_s7"
+  }
+ ]
+}

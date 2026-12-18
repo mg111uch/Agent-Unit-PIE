@@ -13,7 +13,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 from modules.simulators.popula_dyn.ext.earth.capability_spec import (
     AMBIGUOUS, GUARDRAILS, INDICATORS, LICENCE_FIELDS, PILLARS,
-    class_spec, licence, licence_block)
+    class_spec, licence, licence_block, validate_class_propagation)
 
 REQUIRED_AVAILABLE = ("source_id", "manifest_id", "sha256", "retrieved_at", "license", "unit")
 
@@ -170,8 +170,9 @@ def class_rows(conn: sqlite3.Connection,
 
 
 def validate_registry(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
-    """E2 + J2: provenance and a complete licence block for every stored row."""
-    problems: List[str] = []
+    """E2 + J2: provenance and a complete licence block for every stored row.
+    H67: class-propagation violations fail validation (CI gate)."""
+    problems: List[str] = list(validate_class_propagation())
     for r in rows:
         if r.get("proxy_quality") not in ("strong", "moderate", "weak"):
             problems.append(f"{r['id']}: proxy_quality missing/invalid (H64)")

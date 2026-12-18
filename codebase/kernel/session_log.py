@@ -10,6 +10,7 @@ from the native loop's finally block. All engine call sites are fail-silent.
 """
 from __future__ import annotations
 
+import re
 import time
 from typing import Any, Dict, List, Optional
 
@@ -68,6 +69,107 @@ def facts_for(db=None, paths=None) -> Dict[str, List[str]]:
         if row:
             out[p] = [f.get("fact", "") for f in (row.get("data") or {}).get("facts") or []]
     return out
+
+
+_FACT_PATTERNS = (
+    re.compile(r"\b[0-9a-f]{64}\b"),
+    re.compile(r"\b\d+ passed\b"),
+    re.compile(r"\b\d+/\d+ (?:observed|checked)\b"),
+)
+_PATH_RE = re.compile(r"(codebase|scripts|data|tests|system_devpt_reports)/[\w./-]+")
+
+
+def harvest_facts_from_messages(db=None, messages=None, session_id: str = "",
+                                max_facts: int = 20) -> dict:
+    """Post-chat mechanical fact harvest (H74): extract tool-asserted
+    numbers (sha256 hashes, test counts, coverage fractions) from stored
+    messages and record them as file facts. Numbers only — nothing
+    LLM-asserted is harvested. Fail-silent by contract (callers wrap)."""
+    found: Dict[str, List[str]] = {}
+    _texts: List[str] = []
+    for m in messages or []:
+        text = str(m.get("content") or m.get("text") or m.get("output") or "")
+        if not text:
+            continue
+        _texts.append(text)
+        pm = _PATH_RE.search(text)
+        fkey = pm.group(0) if pm else "_session"
+        for rx in _FACT_PATTERNS:
+            for hit in rx.findall(text):
+                bucket = found.setdefault(fkey, [])
+                if hit not in bucket:
+                    bucket.append(hit)
+    stored = []
+    for fkey, vals in list(found.items())[:max_facts]:
+        fact = "; ".join(vals[:5])
+        if fact:
+            record_fact(db, file=fkey, fact=fact, session_id=session_id)
+            stored.append({"file": fkey, "fact": fact})
+    # Batch 10 E4: mechanical shell-pattern census (counts only) feeding the
+    # auto_improvement detect node with real adoption-gap numbers.
+    try:
+        counts = pattern_census(_texts)
+        if any(counts.values()):
+            fact = "; ".join(f"{k}={v}" for k, v in sorted(counts.items()) if v)
+            record_fact(db, file="_shell_patterns", fact=fact,
+                        session_id=session_id)
+            stored.append({"file": "_shell_patterns", "fact": fact})
+            # 2026-12-17: JSON sidecar so the pre-chat digest can surface the
+            # top repeated family without opening kernel.db from the plugin.
+            try:
+                import json as _json
+                from pathlib import Path as _P
+                _root = _P(__file__).resolve().parents[2]
+                _out = _root / "data/reports/shell_pattern_census.json"
+                _out.parent.mkdir(parents=True, exist_ok=True)
+                _out.write_text(_json.dumps(
+                    {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                     "session_id": session_id, "counts": counts}, indent=1) + "\n")
+            except Exception:
+                pass
+    except Exception:
+        counts = {}
+    return {"session_id": session_id, "facts_stored": stored, "patterns": counts}
+
+
+_PATTERN_CENSUS = {
+    "handout_sm_shell_advances": re.compile(r"handout_sm\.py[^|\n]*\badvance\b"),
+    "python_c_json_dumps": re.compile(r"python3?\s+-c\b[^|\n]*(json\.dumps|print\(json)"),
+    "sed_range_reads": re.compile(r"sed\s+-n\s+'?\d+,\d+p"),
+    "orchestrator_shell_cycles": re.compile(r"orchestrator\.py\s+(submit|worker|status|logs)\b"),
+    "conda_run_prefixes": re.compile(r"conda\s+run\s+-n\s+myenv\b"),
+}
+
+
+def pattern_census(texts: List[str]) -> Dict[str, int]:
+    """Count repeated shell-pattern families across message texts."""
+    return {name: sum(len(rx.findall(t)) for t in texts)
+            for name, rx in _PATTERN_CENSUS.items()}
+
+
+def script_census(db=None, session_id: str = "",
+                  tmpdir: str = "/tmp/opencode", max_age_h: float = 24.0) -> dict:
+    """Post-chat bespoke-script census (Batch 8 suggestions §5.3): count
+    scratch .py scripts written under /tmp/opencode in the last 24h and
+    record the count + latest names as a file fact. Reporting only —
+    chain mining stays OFF; the census feeds the human tool backlog.
+    Fail-silent by contract (callers wrap)."""
+    from pathlib import Path as _P
+    root = _P(tmpdir)
+    cutoff = time.time() - max_age_h * 3600
+    names: List[str] = []
+    if root.is_dir():
+        for f in root.rglob("*.py"):
+            try:
+                if f.stat().st_mtime >= cutoff:
+                    names.append(f.name)
+            except OSError:
+                continue
+    names.sort()
+    fact = (f"{len(names)} scratch scripts in last 24h under {tmpdir}"
+            + (f" (latest: {', '.join(names[-6:])})" if names else ""))
+    record_fact(db, file="_tmp_scripts", fact=fact, session_id=session_id)
+    return {"session_id": session_id, "count": len(names), "fact": fact}
 
 
 def build_handoff(db=None, paths=None, max_chars: int = 1200) -> str:

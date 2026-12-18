@@ -98,7 +98,7 @@ def render_markdown(report: Dict[str, Any]) -> str:
     derived = [r for r in reg if r["status"] == "DERIVED"]
     unavailable = [r for r in reg if r["status"] == "UNAVAILABLE"]
     ic, wc = ind["composite"], wld["composite"]
-    lines = ["# Civilizational Capability Index v1.1", "",
+    lines = [f"# Civilizational Capability Index {report['version']}", "",
              "Measurement framework only — **not a forecast**. The target-bearing",
              "**Scale Index** uses scale indicators only; bounded access/adoption is a",
              "non-compensatory floor and rate/quality is a bounded diagnostic. Claim",
@@ -143,6 +143,48 @@ def render_markdown(report: Dict[str, Any]) -> str:
               f"{v1_top.get('share_pct')}% of the log-composite. In v1.1 infrastructure is a "
               "floor, not a Scale Index pillar, so its multiplicative share is zero by construction.", ""]
     lines += _contrib_table(ind["contributions_scale"]["pillars"], "v1.1 (Scale Index)")
+    # H67 sections: lineage/class audit, balanced vs unbalanced, tech diagnosis.
+    lines += ["", "## Class & lineage audit (H67)", "",
+              "| Indicator | Pillar | Class | Status | Derived inputs | Bounded ancestors | Verdict |",
+              "|---|---|---|---|---|---|---|"]
+    for r in report.get("lineage_audit") or []:
+        lines.append(f"| {r['indicator']} | {r['pillar']} | {r['class']} | {r['status']} | "
+                     f"{', '.join(r['inputs']) or '—'} | "
+                     f"{', '.join(r['bounded_ancestors']) or '—'} | {r['verdict']} |")
+    wld_bal = wld.get("composite_balanced") or {}
+    wld_unb = wld.get("composite_unbalanced") or {}
+    lines += ["", "## Balanced vs available-country world aggregates (H67)", "",
+              f"- WLD headline (balanced fixed-reporter): **{_fmt(wld_bal.get('cci'))}** "
+              f"(coverage {_pct(wld_bal.get('coverage_fraction'))}, "
+              f"{wld_bal.get('pillars_used')} pillars).",
+              f"- WLD available-country sum (unbalanced): **{_fmt(wld_unb.get('cci'))}** "
+              f"(coverage {_pct(wld_unb.get('coverage_fraction'))}).", "",
+              "WLD pace and the headline composite use the balanced panel; "
+              "baseline-sensitivity and leave-one-out diagnostics remain on the "
+              "available-country series (labelled as such).", ""]
+    diag = wld.get("tech_diagnosis") or {}
+    if diag.get("indicators"):
+        lines += ["## WLD technological diagnosis (H67)", "",
+                  "| Indicator | Balanced codes | Ratio unbalanced | Ratio balanced | "
+                  "Max 1y change (balanced) | Verdict |",
+                  "|---|---|---|---|---|---|"]
+        for iid, d in diag["indicators"].items():
+            lines.append(f"| {iid} | {d['n_balanced_codes']} | {_fmt(d['ratio_unbalanced'])} | "
+                         f"{_fmt(d['ratio_balanced'])} | {_pct((d['max_single_year_change_pct'] or 0) / 100.0)} "
+                         f"| {d['verdict']} |")
+        lines += ["", f"- {diag.get('note', '')}.", ""]
+    _seen_verdicts = {}
+    for _pid, _pd in (ind.get("scale_pillars") or {}).items():
+        for _v in _pd.get("low_base_verdicts") or []:
+            _seen_verdicts.setdefault(_v["indicator"], _v)
+    if _seen_verdicts:
+        lines += ["## Low-base verdicts (IND, H67)", "",
+                  "| Indicator | Basis | Baseline value | Threshold | Verdict |",
+                  "|---|---|---|---|---|"]
+        for _iid, _v in sorted(_seen_verdicts.items()):
+            lines.append(f"| {_iid} | {_v['basis']} | {_fmt(_v['baseline_value'])} | "
+                         f"{_fmt(_v['threshold'])} | {_v['verdict']} |")
+        lines += [""]
     lines += _guard_lines(ind)
     lines += ["", "## Robustness (leave-one-out, Scale Index)", ""]
     lines += _robust_lines(ind, "IND") + [""] + _robust_lines(wld, "WLD")
@@ -186,7 +228,9 @@ def render_markdown(report: Dict[str, Any]) -> str:
     lines += ["", f"Observed point pace over {ind['reality_check']['observed_years']} years: "
               f"IND {_pct(ind['reality_check']['observed_composite_cagr'])}, WLD "
               f"{_pct(wld['reality_check']['observed_composite_cagr'])}. Years-to-target at the "
-              "rolling observed range is arithmetic, not a projection.", "",
+              "rolling observed range is arithmetic, not a projection. The 50-year "
+              "rows are the PROJECT_RULES city cases (100× = 9.65%/yr; "
+              "1000× = 14.82%/yr), arithmetic only.", "",
               "## Version registry", "",
               "| Version | Window | Coverage | IND | WLD | Guardrails | Admissible | Retracted | Source |",
               "|---|---|---|---|---|---|---|---|---|"]

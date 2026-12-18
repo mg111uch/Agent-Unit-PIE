@@ -124,9 +124,16 @@ def closure_report(data: dict, root: Path = ROOT, register_text: str | None = No
         if entry:
             probe_name = entry.get("probe", "")
             res = probes.get(item["id"]) or {}
+            # H71: a runner that produced nothing is RUNNER_FAILED (red),
+            # never a silent "unavailable" that reads as neutral.
+            if with_probes and not probes:
+                status = "RUNNER_FAILED"
+            else:
+                status = res.get("status", "unavailable")
             rows.append({**item, "closure_status": "CHECKED", "check_id": entry.get("check_id"),
-                         "probe": probe_name, "probe_status": res.get("status", "unavailable"),
-                         "evidence": res.get("evidence", entry.get("evidence", ""))})
+                         "probe": probe_name, "probe_status": status,
+                         "evidence": res.get("evidence", entry.get("evidence", "")),
+                         "evidence_count": res.get("evidence_count")})
         else:
             rows.append({**item, "closure_status": "UNVERIFIED CLOSURE",
                          "check_id": None, "probe": None, "probe_status": None,
@@ -203,6 +210,54 @@ def admission_violations(root: Path = ROOT, data: dict | None = None) -> list:
         if not docs_ok:
             problems.append(f"{tag}: docs pointer missing/not on disk")
     return problems
+
+
+REQUIRED_DESCRIPTOR_FIELDS = ("name", "purpose", "class", "mission_level",
+                              "pillars", "entrypoints", "stores", "tests",
+                              "owner", "last_verified", "docs")
+_DESCRIPTOR_CLASSES = {"CORE", "SUPPORT-TOOL", "PARKED", "SEPARATE-VENTURE"}
+
+
+def descriptor_gaps(desc: dict, root: Path = ROOT) -> list:
+    """H69 mission-descriptor completeness gaps for one module descriptor."""
+    gaps = []
+    for f in REQUIRED_DESCRIPTOR_FIELDS:
+        if not desc.get(f):
+            gaps.append(f"missing {f}")
+    if desc.get("class") and desc["class"] not in _DESCRIPTOR_CLASSES:
+        gaps.append(f"class '{desc['class']}' not in {sorted(_DESCRIPTOR_CLASSES)}")
+    if desc.get("docs") and not (root / str(desc["docs"])).exists():
+        gaps.append("docs pointer not on disk")
+    if desc.get("stamps") is not True:
+        gaps.append("stamps not declared true")
+    if not desc.get("units"):
+        gaps.append("units undeclared (empty)")
+    if not desc.get("invariant"):
+        gaps.append("invariant (exemption only)" if desc.get("invariant_exemption")
+                    else "invariant or exemption")
+    return gaps
+
+
+def grandfather_gaps(root: Path = ROOT, data: dict | None = None) -> dict:
+    """H69: per-baseline-module descriptor gaps (shown, never failing CI).
+    New (non-baseline) modules are gated by admission_violations instead."""
+    data = data if data is not None else load_registry(root / "system_devpt_reports/sim_twn/rules_registry.json")
+    baseline = (data.get("guards") or {}).get("admission_baseline_modules") or []
+    out = {}
+    for slug in baseline:
+        path = root / "codebase/modules" / slug / "module.json"
+        if not path.exists():
+            out[slug] = ["missing descriptor"]
+            continue
+        try:
+            desc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            out[slug] = [f"unreadable descriptor: {e}"]
+            continue
+        gaps = descriptor_gaps(desc, root)
+        if gaps:
+            out[slug] = gaps
+    return out
 
 
 def unit_detector(db_path: Path) -> list:
@@ -401,6 +456,7 @@ def summarize(data: dict, root: Path = ROOT, with_probes: bool = True,
         "guard_unit_flagged": unit_flagged,
         "guard_unit_new": unit_new,
         "admission_violations": admission_violations(root, data),
+        "grandfather_gaps": grandfather_gaps(root, data),
         "cycles": find_cycles() if with_cycles else [],
         "dependency": data.get("dependency") or {},
         "invariants": data.get("invariants") or [],
@@ -430,6 +486,17 @@ def meta_guard(data: dict, root: Path = ROOT, run_collect: bool = True) -> list:
                         f"{sorted(active + retired_ids)} (deletion needs retirement)")
     test_paths = []
     for r in data.get("rules") or []:
+        # H71 non-vacuity (SD-043): every non-manual rule declares what its
+        # enforcer examines (evidence_metric) and the minimum count that
+        # must actually be examined (min_evidence). Deleting either fails.
+        if r.get("enforcement") != "manual":
+            if not str(r.get("evidence_metric", "")).strip():
+                problems.append(f"{r.get('id')}: missing evidence_metric "
+                                f"(H71 non-vacuity)")
+            _me = r.get("min_evidence")
+            if not isinstance(_me, int) or isinstance(_me, bool) or _me < 0:
+                problems.append(f"{r.get('id')}: missing/invalid min_evidence "
+                                f"(H71 non-vacuity)")
         art = str(r.get("artifact", ""))
         if art.startswith("closure_checks:"):
             continue

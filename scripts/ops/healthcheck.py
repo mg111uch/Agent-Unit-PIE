@@ -58,6 +58,18 @@ def _durability() -> dict:
     return dur
 
 
+def _audit_chain(db_path: str | None = None) -> dict:
+    """H77: broken/missing chain links for human-decision stores are red."""
+    try:
+        from modules.economy import integrity
+        rep = integrity.verify(db_path)
+    except Exception as e:
+        return {"error": f"{type(e).__name__}: {e}"}
+    broken = sorted(s for s, v in rep.items()
+                    if v.get("migrated") and not v.get("ok"))
+    return {"stores": rep, "broken": broken, "ok": not broken}
+
+
 def check(pie: str, ff: str) -> dict:
     out = {"paths": describe(), "alerts": []}
     pie_body, pie_err = _get(pie.rstrip("/") + "/health")
@@ -96,6 +108,12 @@ def check(pie: str, ff: str) -> dict:
     if cov.get("ok") is False:
         out["alerts"].append("store_coverage_failed:" +
                              str((cov.get("failures") or [cov.get("error")])[0])[:80])
+    chain = _audit_chain()
+    out["audit_chain"] = chain
+    if chain.get("error"):
+        out["alerts"].append("audit_chain_probe_error")
+    for store in chain.get("broken") or []:
+        out["alerts"].append(f"audit_chain_broken:{store}")
     out["ok"] = not out["alerts"]
     return out
 

@@ -1,0 +1,70 @@
+{
+ "examined": 650,
+ "by_outcome": {
+  "EXISTS": 197,
+  "MOVED": 358,
+  "UNVERIFIABLE": 90,
+  "MISSING": 5
+ },
+ "by_type": {
+  "FILE": 411,
+  "JOB": 91,
+  "COMMAND": 9,
+  "RULE": 120,
+  "ARTEFACT": 16,
+  "TEST": 1,
+  "MODULE": 2
+ },
+ "missing": [
+  {
+   "handout": "H57",
+   "section": "s10",
+   "type": "FILE",
+   "ref": "economy_pre_h57_20261210T143142Z.db",
+   "line": 81,
+   "outcome": "MISSING",
+   "evidence": "not found: economy_pre_h57_20261210T143142Z.db",
+   "severity": "S3"
+  },
+  {
+   "handout": "H68",
+   "section": "s10",
+   "type": "FILE",
+   "ref": "downloads.json",
+   "line": 76,
+   "outcome": "MISSING",
+   "evidence": "not found: downloads.json",
+   "severity": "S3"
+  },
+  {
+   "handout": "H68",
+   "section": "s10",
+   "type": "FILE",
+   "ref": "Age5GroupSex_Medium.csv",
+   "line": 77,
+   "outcome": "MISSING",
+   "evidence": "not found: Age5GroupSex_Medium.csv",
+   "severity": "S3"
+  },
+  {
+   "handout": "H70",
+   "section": "s10",
+   "type": "FILE",
+   "ref": "human_inputs.json",
+   "line": 85,
+   "outcome": "MISSING",
+   "evidence": "not found: human_inputs.json",
+   "severity": "S3"
+  },
+  {
+   "handout": "H75",
+   "section": "s10",
+   "type": "FILE",
+   "ref": "human_inputs.json",
+   "line": 24,
+   "outcome": "MISSING",
+   "evidence": "not found: human_inputs.json",
+   "severity": "S3"
+  }
+ ]
+}

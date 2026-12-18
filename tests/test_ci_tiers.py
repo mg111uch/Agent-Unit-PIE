@@ -40,3 +40,32 @@ def test_fast_tier_is_historical_default(monkeypatch):
 def test_full_tier_adds_not_slow_suite(monkeypatch):
     names = _names(monkeypatch, "full")
     assert "full not-slow suite" in names and any("fast tier" in n for n in names)
+
+
+def test_delta_tier_runs_affected_not_tiers(monkeypatch):
+    monkeypatch.setattr(ci_local, "_run", _fake)
+    monkeypatch.setattr(ci_local, "_step", _fake)
+    monkeypatch.setattr(ci_local, "_kernel_step",
+                        lambda env: {"name": "kernel smoke", "cmd": "x", "rc": 0,
+                                     "status": "pass", "duration_s": 0.0, "summary": "fake"})
+    monkeypatch.setattr(ci_local, "_path_check", lambda: (0, "ok"))
+    monkeypatch.setattr(ci_local, "_prev_steps", lambda: ({}, None))
+    monkeypatch.setattr(ci_local, "_commit", lambda: "test")
+    monkeypatch.setattr(ci_local, "_fireflow_step", lambda env: None)
+    rec = ci_local.run_all("delta", changed=["codebase/paths.py"])
+    names = [s["name"] for s in rec["steps"]]
+    assert "delta affected tests" in names
+    assert "architecture as-built check" in names
+    assert not any("fast tier" in n or "full not-slow" in n for n in names)
+
+
+def test_affected_tests_mapping(tmp_path):
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tests / "test_alpha.py").write_text("from wombat import thing\n\ndef test_wombat():\n    pass\n")
+    (tests / "test_beta.py").write_text("def test_other():\n    pass\n")
+    hits = ci_local._affected_tests(["codebase/wombat.py"], root=tmp_path)
+    assert hits == ["tests/test_alpha.py"]
+    assert ci_local._affected_tests(["tests/test_beta.py"], root=tmp_path) == \
+        ["tests/test_beta.py"]
+    assert ci_local._affected_tests([], root=tmp_path) == []

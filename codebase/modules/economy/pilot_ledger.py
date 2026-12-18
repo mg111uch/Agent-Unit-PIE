@@ -18,7 +18,7 @@ import sqlite3
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
-from modules.economy import ledger
+from modules.economy import integrity, ledger
 
 PROVENANCE = ("referral", "inbound", "existing_relationship")
 RELATIONSHIPS = ("weak", "warm", "strong")
@@ -187,8 +187,26 @@ def _missing_prereq(con, lead_id: str, event_type: str, seen=None):
 
 
 def _is_suppressed_con(con, lead_id: str) -> bool:
-    return con.execute("SELECT 1 FROM pilot_optouts WHERE lead_id=?",
-                       (lead_id,)).fetchone() is not None
+    if con.execute("SELECT 1 FROM pilot_optouts WHERE lead_id=?",
+                   (lead_id,)).fetchone() is not None:
+        return True
+    # H86: honoured after erasure minimisation — tombstone opt-out ids
+    # (supp_<sha256(lead_id)[:16]>) and privacy suppression contact hashes.
+    import hashlib as _hl
+    tomb = "supp_" + _hl.sha256(lead_id.encode()).hexdigest()[:16]
+    if con.execute("SELECT 1 FROM pilot_optouts WHERE lead_id=?",
+                   (tomb,)).fetchone() is not None:
+        return True
+    if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' "
+                   "AND name='privacy_suppressions'").fetchone() is not None:
+        row = con.execute("SELECT company,display_name,channel FROM pilot_leads "
+                          "WHERE lead_id=?", (lead_id,)).fetchone()
+        if row:
+            from modules.economy.privacy import contact_hash
+            ch = contact_hash(row[0] or "", row[1] or "", row[2] or "")
+            return con.execute("SELECT 1 FROM privacy_suppressions "
+                               "WHERE identifier_hash=?", (ch,)).fetchone() is not None
+    return False
 
 
 def is_suppressed(lead_id: str, db_path: Optional[str] = None) -> bool:
@@ -268,6 +286,11 @@ def record_event(lead_id: str, event_type: str, event_key: str, *,
         if event_type == "opt_out":
             con.execute("INSERT OR REPLACE INTO pilot_optouts(lead_id,reason,at)"
                         " VALUES(?,?,?)", (lead_id, reason.strip(), _now()))
+        row = con.execute("SELECT * FROM pilot_events WHERE event_key=?",
+                          (event_key,)).fetchone()
+        if row:
+            integrity.append(con, "pilot_events", event_key, event_type,
+                             dict(row))
         con.commit()
         return {"event_key": event_key, "lead_id": lead_id,
                 "event_type": event_type, "actor_type": actor_type,

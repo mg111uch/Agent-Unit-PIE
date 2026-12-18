@@ -329,14 +329,16 @@ vault raw ─► WDI/PWT parsers ─► data/country_accounts.db
 - Welfare is a deterministic mapping of aggregate signals, never a survey or
   clinical measurement. Transformation and welfare claims are
   `MECHANISTIC_SCENARIO`; backcast and LOCO numbers are `DATA_VALIDATION`.
-- H44/H49 `scripts/sim/earth/h44_capability_index.py` →
+- H44/H49/H53/H64/H67 `scripts/sim/earth/h44_capability_index.py` →
   `data/reports/capability_index.{json,md}`: a measurement-only capability index
-  (registry with licence blocks, IND/WLD baseline, coverage-gated composite over
-  7/9 pillars, non-compensatory guardrails, weight/baseline/leave-one-out
-  sensitivity, vintages, horizon table). `h49_capability_expansion.py` fetches
-  the added WDI/OWID series through the vault manifest. Claim tiers are
-  `OBSERVED_AGGREGATE` / `DERIVED`; **not a forecast**, and the coverage fraction
-  is always reported. See `capability_index.md`.
+  (registry with licence blocks, IND/WLD baseline, coverage-gated composite —
+  3/9 pillars since the H67 class-integrity correction: bounded-derived
+  indicators reclassified to access floors, REVIEW series excluded,
+  balanced-panel world aggregates; see `capability_index.md`), non-compensatory
+  guardrails, weight/baseline/leave-one-out sensitivity, vintages, horizon
+  table. `h49_capability_expansion.py` fetches the added WDI/OWID series
+  through the vault manifest. Claim tiers are `OBSERVED_AGGREGATE` / `DERIVED`;
+  **not a forecast**, and the coverage fraction is always reported.
 - No validation number becomes an anchor or an empirical causal claim.
 
 ## Integration view (H13)

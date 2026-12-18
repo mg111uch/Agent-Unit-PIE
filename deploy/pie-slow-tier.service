@@ -1,0 +1,21 @@
+[Unit]
+# H80: weekly slow-tier test run (restored demoted files + slow-marked tests)
+# via the durable orchestrator queue. Disabled by default: enable with
+# `systemctl enable --now pie-slow-tier.timer` once reviewed. Staleness
+# (>14d without a fresh ci_slow_run.json) surfaces RED in the State Brief
+# and scripts/dev/check_test_tiers.py. Layout follows the shipped units
+# (/srv/pie + pie user) — adapt paths to this host before enabling.
+Description=PIE weekly slow-tier tests (orchestrator job slow-tests)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=pie
+WorkingDirectory=/srv/pie
+ExecStart=/bin/sh -c "/opt/conda/envs/myenv/bin/python scripts/ops/orchestrator.py submit --type slow-tests && /opt/conda/envs/myenv/bin/python scripts/ops/orchestrator.py worker --once"
+TimeoutStartSec=1800
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

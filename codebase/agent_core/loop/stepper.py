@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import uuid
 from dataclasses import dataclass, field
 from typing import Any, Generator
 
@@ -16,6 +17,7 @@ from agent_core.loop._helpers import (
     _check_cancelled,
     _finish_tool_events,
     _feed_chain_miner,
+    call_tool_with_input,
     _QUESTION_TOOLS,
 )
 from agent_core.loop.messages import (
@@ -141,11 +143,16 @@ def dispatch_step(
         _debug_dump("FINAL", step=step, response=parsed.content or "")
 
         content = parsed.content or ""
+        # Side-effect clause requires at least one completed tool call: a
+        # request routed as side-effect where the model correctly used NO
+        # tools (e.g. "reply exactly OK, do not use tools") must not trigger
+        # the honesty gate with its false "a tool failed" premise.
         tool_issue = (
             step_state.saw_tool_failure
             or (
                 step_state.request_is_side_effect
                 and not step_state.side_effect_succeeded
+                and bool(step_state.tool_call_history)
             )
         )
         # P0 honesty gate (PlanFixes3 #6): a failed tool must never be reported
@@ -336,8 +343,13 @@ def dispatch_step(
         tool = parsed.tool
         tool_input = parsed.tool_input
         input_str = serialize_tool_input(tool_input)
+        # Text-action calls carry no provider call id; assign one here so the
+        # assistant tool_call and its result share an id upstream (id-less
+        # pairs are rejected: "No tool output found for function call ...").
+        call_id = f"call_{uuid.uuid4().hex[:12]}"
 
-        yield {"type": "tool_call", "tool": tool, "input": input_str, "step": step, "usage": step_usage or {}}
+        yield {"type": "tool_call", "tool": tool, "input": input_str, "step": step,
+               "usage": step_usage or {}, "call_id": call_id}
 
         if tool in _QUESTION_TOOLS:
             tool_arg = tool_input if isinstance(tool_input, dict) else {}
@@ -356,7 +368,7 @@ def dispatch_step(
                 }
             result_obj = run_tool()
         else:
-            result_obj = tools[tool](tool_input)
+            result_obj = call_tool_with_input(tools[tool], tool_input)
 
         cancelled = _check_cancelled(cancel_event, step, conv_id)
         if cancelled:
@@ -388,16 +400,19 @@ def dispatch_step(
         if use_messages:
             step_state.current_messages.append({
                 "role": "assistant", "content": reply,
-                "tool_calls": [{"name": tool, "arguments": tool_input if isinstance(tool_input, dict) else {"input": tool_input}}],
+                "tool_calls": [{"id": call_id, "name": tool, "arguments": tool_input if isinstance(tool_input, dict) else {"input": tool_input}}],
             })
             msg_store.add_message(
                 session_id=session_id, role="assistant", content=reply,
-                tool_calls=[{"name": tool, "arguments": tool_input if isinstance(tool_input, dict) else {"input": tool_input}}],
+                tool_calls=[{"id": call_id, "name": tool, "arguments": tool_input if isinstance(tool_input, dict) else {"input": tool_input}}],
             )
-            step_state.current_messages.append(build_single_tool_result_msg(tool, result_str))
+            step_state.current_messages.append(
+                build_single_tool_result_msg(tool, result_str, call_id))
             msg_store.add_message(
                 session_id=session_id, role="tool", content=None,
-                tool_results=[{"tool": tool, "result": result_str}],
+                tool_results=[{"tool": tool, "result": result_str,
+                               "id": call_id, "_call_id": call_id,
+                               "tool_call_id": call_id}],
             )
 
         if is_error:

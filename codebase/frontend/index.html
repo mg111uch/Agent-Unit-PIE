@@ -48,9 +48,9 @@
       class="flex-1 min-w-0 min-h-0 flex flex-col bg-zinc-950">
       <div class="h-9 shrink-0 border-b border-zinc-800/80 flex items-center gap-2 px-3">
         <span class="text-[10px] font-medium uppercase tracking-wider text-zinc-500 flex-1">{{ p.label }}</span>
-        <button @click="store.restartPlugin(p)" :disabled="store.pluginStatus[p.id] === 'starting'"
+        <button v-if="p.autoStart" @click="store.restartPlugin(p)" :disabled="store.pluginStatus[p.id] === 'starting'"
           class="text-[11px] text-zinc-400 hover:text-sky-300 px-2 py-1 rounded hover:bg-zinc-800/60 disabled:opacity-40">↻ Restart</button>
-        <button @click="store.stopPlugin(p)"
+        <button v-if="p.autoStart" @click="store.stopPlugin(p)"
           :disabled="store.pluginStatus[p.id] === 'starting' || store.pluginStatus[p.id] === 'stopped'"
           class="text-[11px] text-zinc-400 hover:text-red-300 px-2 py-1 rounded hover:bg-zinc-800/60 disabled:opacity-40">Stop</button>
       </div>
@@ -296,7 +296,7 @@
             class="flex items-center justify-center w-7 h-7 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
           </button>
-          <div v-if="settingsOpen" class="absolute left-0 top-full mt-1 w-60 rounded-xl border border-zinc-700/80 bg-zinc-900/95 shadow-xl shadow-black/40 z-20">
+          <div v-if="settingsOpen" class="absolute left-0 top-full mt-1 w-60 rounded-xl border border-zinc-700/80 bg-zinc-900/95 shadow-xl shadow-black/40 z-20 max-h-[80vh] overflow-y-auto">
             <div class="px-3 py-2 text-[10px] font-medium uppercase tracking-wider text-zinc-500">Layout</div>
             <button @click="store.toggleChatVisible()" class="w-full flex items-center justify-between px-3 py-2 text-xs text-zinc-300 hover:bg-zinc-800/60 transition-colors">
               <span>Show chat panel</span>
@@ -342,6 +342,14 @@
               <p v-if="exportError" class="px-3 pb-2 text-[10px] text-red-400 break-safe">{{ exportError }}</p>
             </div>
             <div class="border-t border-zinc-800">
+              <div class="px-3 py-2 text-[10px] font-medium uppercase tracking-wider text-zinc-500">Council Context</div>
+              <a href="/operator/#context" target="_blank" rel="noopener"
+                class="block px-3 py-2 text-xs text-sky-400 hover:bg-sky-500/10 transition-colors">
+                Open context packs in Operator Console ↗
+              </a>
+              <p class="px-3 pb-2 text-[10px] text-zinc-600 leading-snug">Presets, previews, source freshness and downloads live in the console.</p>
+            </div>
+            <div class="border-t border-zinc-800">
               <div class="px-3 py-2 text-[10px] font-medium uppercase tracking-wider text-zinc-500">Projects</div>
               <button @click="addProject" class="w-full text-left px-3 py-2 text-xs text-zinc-300 hover:bg-zinc-800/60 transition-colors">
                 Add project folder…
@@ -376,11 +384,40 @@
         </div>
       </div>
     </div>
+
   </header>
 </template>
 
 <template id="agent-chat-tmpl">
-  <div ref="scrollRef" class="h-full overflow-y-auto" @click="onMarkdownClick">
+  <div class="h-full flex flex-col min-h-0">
+    <div class="shrink-0 flex items-center justify-between gap-2 border-b border-zinc-800/80 px-3 h-9">
+      <span class="text-[11px] text-zinc-500 truncate" :title="store.sessionId || ''">{{ store.sessionId ? 'Session …' + store.sessionId.slice(-8) : 'No active session' }}</span>
+      <button @click="toggleSessions" class="text-[11px] text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded hover:bg-zinc-800/60 shrink-0">Sessions {{ sessionsOpen ? '▴' : '▾' }}</button>
+    </div>
+    <div v-if="sessionsOpen" class="shrink-0 flex border-b border-zinc-800/80 min-h-0">
+      <div class="w-60 shrink-0 border-r border-zinc-800/80 flex flex-col min-h-0">
+        <div class="flex gap-1 p-2 border-b border-zinc-800/60">
+          <input v-model="sessionIdInput" @keydown.enter="restoreById" placeholder="session_id"
+            class="min-w-0 flex-1 rounded border border-zinc-700 bg-zinc-900 px-2 py-1 text-xs text-zinc-200">
+          <button @click="restoreById" class="rounded border border-zinc-700 bg-zinc-800 px-2 py-1 text-xs text-zinc-200 hover:bg-zinc-700">Restore</button>
+          <button @click="store.loadSessions()" title="Refresh list" class="rounded border border-zinc-700 bg-zinc-800 px-2 py-1 text-xs text-zinc-200 hover:bg-zinc-700">↻</button>
+        </div>
+        <div class="overflow-y-auto max-h-80 min-h-0">
+          <p v-if="!store.sessions.length" class="px-3 py-2 text-[11px] text-zinc-500">No saved sessions</p>
+          <button v-for="s in store.sessions" :key="s.id" @click="pickSession(s.id)" :title="s.id"
+            class="w-full flex items-center justify-between gap-2 px-3 py-1.5 text-left text-xs hover:bg-zinc-800/70"
+            :class="s.id === store.sessionId ? 'text-sky-300' : 'text-zinc-300'">
+            <span class="truncate">{{ s.title || s.id }}</span>
+            <span class="text-[10px] text-zinc-500 shrink-0">{{ s.count }} msgs</span>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 min-w-0 p-3 text-[11px] text-zinc-500 leading-relaxed">
+        <p>Pick a past chat to restore it here. New messages keep appending to that same session history.</p>
+        <p v-if="store.sessionId" class="mt-2 break-all" :title="store.sessionId">{{ store.sessionId }}</p>
+      </div>
+    </div>
+  <div ref="scrollRef" class="flex-1 min-h-0 overflow-y-auto" @click="onMarkdownClick">
     <div class="mx-auto max-w-3xl px-4">
       <!-- Error banner -->
       <div v-if="store.error" class="mt-2 rounded-lg bg-red-500/10 border border-red-500/20 px-4 py-3">
@@ -443,6 +480,7 @@
       <question-panel v-if="store.pendingQuestions" :questions="store.pendingQuestions" @submit="onQuestionSubmit"></question-panel>
 
       <div ref="anchorRef"></div>
+    </div>
     </div>
   </div>
 </template>
@@ -538,7 +576,7 @@
           <span class="text-[14px] text-zinc-500 hidden sm:block">Shift+Enter newline</span>
           <span class="text-[14px] text-zinc-500 sm:hidden">Shift+Enter newline</span>
           <span class="flex-1"></span>
-          <span v-if="store.sessionTokens > 0" class="text-[11px] text-zinc-500 tabular-nums mr-3">{{ formatTokens(store.sessionTokens) }} tok</span>
+          <span v-if="store.lastPromptTokens > 0" class="text-[11px] text-zinc-500 tabular-nums mr-3" :title="'Context on last call (incl. ' + formatTokens(store.lastCachedTokens) + ' cached); cumulative ' + formatTokens(store.sessionTokens)">{{ formatTokens(store.lastPromptTokens) }}{{ store.contextWindow ? ' / ' + formatTokens(store.contextWindow) : '' }} ctx · {{ formatTokens(store.sessionTokens) }} cum</span>
           <button type="button" v-if="store.isBusy" @click="store.sendCancel()"
             class="w-8 h-8 flex items-center justify-center rounded-lg bg-red-600 hover:bg-red-500 transition-colors">
             <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>

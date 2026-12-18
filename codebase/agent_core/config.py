@@ -218,8 +218,8 @@ TOOL_NUDGE_THRESHOLD: int = int(_CONFIG.get("tool_nudge_threshold", 12))
 
 # Step-aware output budgets (PlanFixes2 #13): a tool-decision call only needs a
 # small JSON envelope; a final answer gets room to explain.
-MODEL_TOOL_DECISION_MAX_TOKENS: int = int(_CONFIG.get("tool_decision_max_tokens", 512))
-MODEL_FINAL_MAX_TOKENS: int = int(_CONFIG.get("final_answer_max_tokens", 1024))
+MODEL_TOOL_DECISION_MAX_TOKENS: int = int(_CONFIG.get("tool_decision_max_tokens", 4096))
+MODEL_FINAL_MAX_TOKENS: int = int(_CONFIG.get("final_answer_max_tokens", 4096))
 MODEL_COMPLEX_MAX_TOKENS: int = int(_CONFIG.get("complex_reasoning_max_tokens", 2048))
 
 # System prompt split (PlanFixes2 #14): when true, the assembled system prompt
@@ -282,6 +282,7 @@ GEMINI_PRUNE_TOOLS_ON_CHAIN: bool = bool(_CONFIG.get("gemini_prune_tools_on_chai
 # multi-tool chains prematurely — keep OFF unless the chained step is known to
 # be a final-answer step.
 OPENROUTER_SKIP_TOOLS_ON_CHAIN: bool = bool(_CONFIG.get("openrouter_skip_tools_on_chain", False))
+OPENROUTER_REASONING_EFFORT: str = str(_CONFIG.get("openrouter_reasoning_effort", "") or "")
 
 # OpenRouter chained turns: instead of re-sending the full tool schema on every
 # tool-call follow-up, send only the tools already used this turn plus a small

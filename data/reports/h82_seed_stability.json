@@ -1,0 +1,167 @@
+{
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "gates": {
+  "G10": {
+   "seeds": 20,
+   "passed": 4,
+   "pass_rate": 0.2,
+   "wilson95": [
+    0.081,
+    0.416
+   ],
+   "class": "noisy",
+   "seed_median_sds": [
+    0.095737,
+    0.097114,
+    0.095155,
+    0.095787,
+    0.096175,
+    0.09332,
+    0.102981,
+    0.094999,
+    0.094682,
+    0.09655,
+    0.096033,
+    0.093495,
+    0.095959,
+    0.096371,
+    0.096364,
+    0.096497,
+    0.097352,
+    0.096308,
+    0.094635,
+    0.095573
+   ],
+   "note": "shock-draw seed via cfg shocks.seed (default_rng)"
+  },
+  "G2": {
+   "seeds": 20,
+   "passed": 0,
+   "pass_rate": 0.0,
+   "wilson95": [
+    0.0,
+    0.161
+   ],
+   "class": "stable",
+   "note": "bootstrap rng seeded by g2.SEED"
+  },
+  "G1": {
+   "seeds": 1,
+   "passed": null,
+   "pass_rate": null,
+   "wilson95": null,
+   "class": "deterministic",
+   "note": "no RNG reaches scoring (code inspection); see determinism_checks for G1/G5 spot checks"
+  },
+  "G3": {
+   "seeds": 1,
+   "passed": null,
+   "pass_rate": null,
+   "wilson95": null,
+   "class": "deterministic",
+   "note": "no RNG reaches scoring (code inspection); see determinism_checks for G1/G5 spot checks"
+  },
+  "G4": {
+   "seeds": 1,
+   "passed": null,
+   "pass_rate": null,
+   "wilson95": null,
+   "class": "deterministic",
+   "note": "no RNG reaches scoring (code inspection); see determinism_checks for G1/G5 spot checks"
+  },
+  "G5": {
+   "seeds": 1,
+   "passed": null,
+   "pass_rate": null,
+   "wilson95": null,
+   "class": "deterministic",
+   "note": "no RNG reaches scoring (code inspection); see determinism_checks for G1/G5 spot checks"
+  },
+  "G6": {
+   "seeds": 1,
+   "passed": null,
+   "pass_rate": null,
+   "wilson95": null,
+   "class": "deterministic",
+   "note": "no RNG reaches scoring (code inspection); see determinism_checks for G1/G5 spot checks"
+  },
+  "G7": {
+   "seeds": 1,
+   "passed": null,
+   "pass_rate": null,
+   "wilson95": null,
+   "class": "deterministic",
+   "note": "no RNG reaches scoring (code inspection); see determinism_checks for G1/G5 spot checks"
+  },
+  "G8": {
+   "seeds": 1,
+   "passed": null,
+   "pass_rate": null,
+   "wilson95": null,
+   "class": "deterministic",
+   "note": "no RNG reaches scoring (code inspection); see determinism_checks for G1/G5 spot checks"
+  },
+  "G9": {
+   "seeds": 1,
+   "passed": null,
+   "pass_rate": null,
+   "wilson95": null,
+   "class": "deterministic",
+   "note": "no RNG reaches scoring (code inspection); see determinism_checks for G1/G5 spot checks"
+  },
+  "G11": {
+   "seeds": 1,
+   "passed": null,
+   "pass_rate": null,
+   "wilson95": null,
+   "class": "deterministic",
+   "note": "no RNG reaches scoring (code inspection); see determinism_checks for G1/G5 spot checks"
+  }
+ },
+ "determinism_checks": {
+  "G1_multiple_repeat_equal": true,
+  "G5_origin_path_repeat_equal": true
+ },
+ "baseline_stamp": {
+  "recorded_statuses": {
+   "G1": "fail",
+   "G2": "fail",
+   "G3": "fail",
+   "G4": "pass",
+   "G5": "fail",
+   "G6": "fail",
+   "G7": "pass",
+   "G8": "fail",
+   "G9": "pass",
+   "G10": "fail",
+   "G11": "fail"
+  },
+  "expected_passes": 3.2,
+  "range": [
+   3,
+   4
+  ],
+  "note": "deterministic gates contribute their recorded status; G2/G10 contribute measured pass-rates"
+ }
+}

@@ -7,12 +7,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
+import os
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Iterable, List, Optional
 
 from sqlite3 import Row
 
-from modules.economy import approvals, ledger
+from modules.economy import approvals, integrity, ledger
 
 
 
@@ -68,14 +69,18 @@ def save(item: Dict[str, Any], db_path=None) -> Dict[str, Any]:
              queued.get("created_at", _now()), queued.get("due_at", ""),
              queued.get("decided_by", ""), queued.get("reason", ""),
              item.get("unit_id") or queued.get("unit_id") or None))
+        row = con.execute("SELECT * FROM approvals WHERE item_id=?",
+                          (item_id,)).fetchone()
+        if row:
+            integrity.append(con, "approvals", item_id, "save", dict(row))
         con.commit()
     finally:
         con.close()
     return queued
 
 
-def get(item_id: str) -> Optional[Dict[str, Any]]:
-    con = _connect()
+def get(item_id: str, db_path=None) -> Optional[Dict[str, Any]]:
+    con = _connect(db_path)
     try:
         con.executescript(ledger.SCHEMA)
         r = con.execute("SELECT * FROM approvals WHERE item_id=?",
@@ -86,8 +91,8 @@ def get(item_id: str) -> Optional[Dict[str, Any]]:
 
 
 def list_items(status: Optional[str] = "pending",
-               limit: int = 100) -> List[Dict[str, Any]]:
-    con = _connect()
+               limit: int = 100, db_path=None) -> List[Dict[str, Any]]:
+    con = _connect(db_path)
     try:
         con.executescript(ledger.SCHEMA)
         q = "SELECT * FROM approvals"
@@ -101,8 +106,8 @@ def list_items(status: Optional[str] = "pending",
         con.close()
 
 
-def counts() -> Dict[str, int]:
-    con = _connect()
+def counts(db_path=None) -> Dict[str, int]:
+    con = _connect(db_path)
     try:
         con.executescript(ledger.SCHEMA)
         rows = con.execute(
@@ -112,16 +117,56 @@ def counts() -> Dict[str, int]:
         con.close()
 
 
+def expire_stale(db_path=None, max_age_days=None,
+                 now=None) -> Dict[str, Any]:
+    """H65 backlog policy: pending items older than max_age_days become
+    'expired' (never deleted). Default 30d via PIE_APPROVAL_EXPIRY_DAYS;
+    <=0 disables. Returns expired ids so callers can audit the sweep."""
+    if max_age_days is None:
+        try:
+            max_age_days = int(os.environ.get("PIE_APPROVAL_EXPIRY_DAYS", "30"))
+        except ValueError:
+            max_age_days = 30
+    if max_age_days <= 0:
+        return {"expired": 0, "ids": [], "max_age_days": max_age_days}
+    now = now or datetime.now(timezone.utc)
+    cutoff = (now - timedelta(days=max_age_days)).isoformat()
+    con = _connect(db_path)
+    try:
+        con.executescript(ledger.SCHEMA)
+        ledger.migrate_unit_tags(con)
+        ids = [r[0] for r in con.execute(
+            "SELECT item_id FROM approvals WHERE status='pending' "
+            "AND created_at < ? ORDER BY created_at", (cutoff,)).fetchall()]
+        con.execute(
+            "UPDATE approvals SET status='expired', "
+            "decided_by='system:backlog-expiry', reason=? "
+            "WHERE status='pending' AND created_at < ?",
+            (f"expired: pending > {max_age_days}d (H65 backlog policy)",
+             cutoff))
+        for item_id in ids:
+            row = con.execute("SELECT * FROM approvals WHERE item_id=?",
+                              (item_id,)).fetchone()
+            if row:
+                integrity.append(con, "approvals", item_id, "expire",
+                                 dict(row))
+        con.commit()
+    finally:
+        con.close()
+    return {"expired": len(ids), "ids": ids,
+            "max_age_days": max_age_days, "cutoff": cutoff}
+
+
 def decide(item_id: str, actor: str, decision: str = "approve",
-           reason: str = "") -> Dict[str, Any]:
-    item = get(item_id)
+           reason: str = "", db_path=None) -> Dict[str, Any]:
+    item = get(item_id, db_path=db_path)
     if not item:
         return {"error": f"unknown approval {item_id}"}
     flat = {**item, "payload": item.get("payload") or {}}
     decided = approvals.decide(flat, actor, decision, reason)
     if decided.get("error"):
         return decided
-    con = _connect()
+    con = _connect(db_path)
     try:
         con.executescript(ledger.SCHEMA)
         con.execute(
@@ -130,10 +175,14 @@ def decide(item_id: str, actor: str, decision: str = "approve",
             (decided.get("status"), json.dumps(decided.get("approvals") or []),
              decided.get("decided_by") or actor, int(decided.get("tier") or 2),
              decided.get("reason", ""), item_id))
+        row = con.execute("SELECT * FROM approvals WHERE item_id=?",
+                          (item_id,)).fetchone()
+        if row:
+            integrity.append(con, "approvals", item_id, "decide", dict(row))
         con.commit()
     finally:
         con.close()
-    out = get(item_id) or decided
+    out = get(item_id, db_path=db_path) or decided
     if out.get("status") == "pending":
         out["remaining"] = max(0, int(out.get("approvers_required") or
                                        approvals.TIERS[int(out.get("tier") or 2)]["approvers"])
@@ -142,9 +191,9 @@ def decide(item_id: str, actor: str, decision: str = "approve",
 
 
 def decide_batch(item_ids: Iterable[str], actor: str, decision: str = "approve",
-                 reason: str = "") -> Dict[str, Any]:
+                 reason: str = "", db_path=None) -> Dict[str, Any]:
     """Batch-approve low-risk items; refuse all others before writing any."""
-    items = [(iid, get(iid)) for iid in item_ids]
+    items = [(iid, get(iid, db_path=db_path)) for iid in item_ids]
     allowed, refused = [], []
     for iid, item in items:
         why = ("unknown approval" if not item else
@@ -156,7 +205,7 @@ def decide_batch(item_ids: Iterable[str], actor: str, decision: str = "approve",
              "reason": why} if why else (iid, item))
     out: Dict[str, Any] = {"approved": [], "refused": refused, "actor": actor}
     for iid, item in allowed:
-        result = decide(iid, actor, decision, reason)
+        result = decide(iid, actor, decision, reason, db_path=db_path)
         key = "refused" if result.get("error") else "approved"
         out[key].append({"item_id": iid, **result} if key == "refused" else result)
     return out

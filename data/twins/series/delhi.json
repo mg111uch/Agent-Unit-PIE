@@ -1,19 +1,62 @@
-{"city_id": "city_delhi",
- "collected_by": "TWN-01 collection pass 2026-11-03",
- "series": [
-  {"field": "road_km", "value": 18594.34,
-   "source": "delhi_economic_survey_2023_24",
-   "truth": "THIRD_PARTY_VERIFIED", "year": 2023, "license": "govt-open",
-   "url": "https://www.hindustantimes.com/cities/delhi-news/delhi-economic-survey-pwd-in-race-with-time-to-finish-key-projects-101709319138140.html",
-   "note": "Net road length March 2023, as reported from the Economic Survey 2023-24"},
-  {"field": "industrial_units", "value": 120863,
-   "source": "msme_udyog_aadhaar_delhi",
-   "truth": "THIRD_PARTY_VERIFIED", "year": 2020, "license": "govt-open",
-   "url": "https://dashboard.msme.gov.in/udyog_aadhaar.aspx",
-   "note": "Cumulative Udyog Aadhaar registrations for Delhi"},
-  {"field": "municipal_budget_cr", "value": 16683.01,
-   "source": "business_standard_mcd_budget_2024_25",
-   "truth": "THIRD_PARTY_VERIFIED", "year": 2024, "license": "press-report",
-   "url": "https://www.business-standard.com/budget/news/mcd-passes-rs-16-683-crore-budget-for-fy-2024-25-amid-pandemonium-124020800802_1.html",
-   "note": "MCD approved expenditure for FY2024-25"}
- ]}
+{
+  "city_id": "city_delhi",
+  "collected_by": "TWN-01 collection pass 2026-11-03",
+  "series": [
+    {
+      "field": "road_km",
+      "value": 18594.34,
+      "source": "delhi_economic_survey_2023_24",
+      "truth": "THIRD_PARTY_VERIFIED",
+      "year": 2023,
+      "license": "govt-open",
+      "url": "https://www.hindustantimes.com/cities/delhi-news/delhi-economic-survey-pwd-in-race-with-time-to-finish-key-projects-101709319138140.html",
+      "note": "Net road length March 2023, as reported from the Economic Survey 2023-24",
+      "confidence": 0.8,
+      "quality": "observed",
+      "period": "FY2022-23",
+      "annual": true
+    },
+    {
+      "field": "industrial_units",
+      "value": 120863,
+      "source": "msme_udyog_aadhaar_delhi",
+      "truth": "THIRD_PARTY_VERIFIED",
+      "year": 2020,
+      "license": "govt-open",
+      "url": "https://dashboard.msme.gov.in/udyog_aadhaar.aspx",
+      "note": "Cumulative Udyog Aadhaar registrations for Delhi",
+      "confidence": 0.8,
+      "quality": "observed",
+      "period": "2020 snapshot (cumulative)",
+      "annual": false
+    },
+    {
+      "field": "municipal_budget_cr",
+      "value": 16683.01,
+      "source": "business_standard_mcd_budget_2024_25",
+      "truth": "THIRD_PARTY_REPORTED",
+      "year": 2024,
+      "license": "press-report",
+      "url": "https://www.business-standard.com/budget/news/mcd-passes-rs-16-683-crore-budget-for-fy-2024-25-amid-pandemonium-124020800802_1.html",
+      "note": "MCD approved expenditure for FY2024-25",
+      "confidence": 0.5,
+      "quality": "reported",
+      "period": "FY2024-25",
+      "annual": true
+    },
+    {
+      "field": "water_supply_mld",
+      "value": 4540,
+      "source": "delhi_economic_survey_2023_24",
+      "truth": "THIRD_PARTY_VERIFIED",
+      "year": 2023,
+      "license": "govt-open",
+      "url": "https://delhiplanning.delhi.gov.in/sites/default/files/Planning/chapter_13.pdf",
+      "note": "Total NET water supply 2023 = 4540 MLD (ES Statement 13.5); installed treatment capacity 946 MGD same source (Ch.13). Ingested H74 from approved ES source (same source as road_km row).",
+      "confidence": 0.8,
+      "quality": "observed",
+      "period": "2023 annual",
+      "annual": true
+    }
+  ]
+}

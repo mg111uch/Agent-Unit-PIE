@@ -1,0 +1,74 @@
+{
+ "stamp": {
+  "version": "h25-v1",
+  "gates_passed": "3/11",
+  "passed": 3,
+  "failed": 8,
+  "unavailable": 0,
+  "total": 11,
+  "failed_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G5",
+   "G6",
+   "G8",
+   "G10",
+   "G11"
+  ],
+  "unavailable_gates": [],
+  "gates_passed_valid": "3/11",
+  "n_valid": 11,
+  "invalid_gates": []
+ },
+ "failed": [
+  "G1",
+  "G2",
+  "G3",
+  "G5",
+  "G6",
+  "G8",
+  "G10",
+  "G11"
+ ],
+ "classification": {
+  "G1": {
+   "class": "model structure",
+   "evidence": "urban adoption 0 in calibration run sits outside held-out band at >=1 horizon; adoption mechanism absent/zero in pack, units comparable (multiples)"
+  },
+  "G2": {
+   "class": "real mismatch",
+   "evidence": "held-out agglomeration beta 1.149 [1.115,1.185] vs engine 1.000-1.050; dimensionless elasticity on both sides, CI excludes engine"
+  },
+  "G3": {
+   "class": "model structure",
+   "evidence": "density_stress subcheck passes; role_status elasticity has opposite sign to held-out countries \u2014 sign/mechanism error, not a unit issue"
+  },
+  "G5": {
+   "class": "model structure",
+   "evidence": "H68: deflator declared+applied (IND GDP deflator from vault NY.GDP.MKTP.CD/KD; conversion gdp_deflator_current_to_constant2015). Deflated MAPEs: gdp_nsdp 35.1% vs baseline 17.1%, per-capita 30.9% vs 16.0%, population 6.3% vs 2.1% \u2014 data gap closed, remaining engine growth-path error dominates"
+  },
+  "G6": {
+   "class": "data gap",
+   "evidence": "energy CAGR outside held-out band; H68 fetched candidate fossil fuel price INDEX (owid_fossil_fuel_price_index) but no $/kg_oe level for the capex basket exists open (IEA end-use paid/login) \u2014 conversion still unsourced (gap-energy-flow-price, INFERRED-NEEDS-REVIEW)"
+  },
+  "G8": {
+   "class": "real mismatch",
+   "evidence": "structural-change speed beta -0.0067/yr vs held-out -0.0030 [-0.0066,0.0006]; rates comparable, engine speed outside interval"
+  },
+  "G10": {
+   "class": "model structure",
+   "evidence": "engine median growth SD 9.57%/yr vs held-out p90 9.48%; shock-draw amplitude parameterisation, not a basis artefact"
+  },
+  "G11": {
+   "class": "model structure",
+   "evidence": "H68: measured WPP age5 1990 shares applied where fetched; held-out MAE 8.63y vs naive 8.81y (fails 95% margin) and train 8.13y \u2014 init-data gap closed, cohort birth/mortality dynamics are the remaining error; dependency now measured-descriptive"
+  }
+ },
+ "counts": {
+  "data gap": 1,
+  "model structure": 5,
+  "real mismatch": 2,
+  "unit-resolved": 0
+ }
+}

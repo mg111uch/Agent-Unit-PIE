@@ -1,0 +1,39 @@
+{
+ "class": "CORE",
+ "docs": "system_devpt_reports/debate_argu/README.md",
+ "entrypoints": [
+  "main.py"
+ ],
+ "evidence_pointer": "codebase/modules/argu_god/engine/topic_store.py",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-13",
+ "long_jobs": false,
+ "mission_level": "A",
+ "mission_pillars": [
+  "scientific_capability"
+ ],
+ "name": "argu_god",
+ "owner": "kernel",
+ "pillars": [
+  "kernel_substrate"
+ ],
+ "purpose": "Debate/belief-graph engine (topics, stances, contradiction discipline); owns topic_store, the kernel topic writer",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": true,
+ "stores": [
+  "kernel.db"
+ ],
+ "tests": [
+  "test_debate_contract.py",
+  "test_h61_burndown.py"
+ ],
+ "topic": "argu",
+ "units": []
+}

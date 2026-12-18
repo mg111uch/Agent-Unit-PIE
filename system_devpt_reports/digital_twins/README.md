@@ -27,20 +27,21 @@ sources (KMC / UP · DDA / Delhi · census · GIS)  → city_adapters (shaped/st
 
 | Feature | Notes |
 |---|---|
-| Generic CityTwin (`city_id` kanpur/delhi) | `codebase/modules/digital_twins/city_twin.py` + manager/initializer; human/company twins share Unit ids via `kernel/unit_registry.py` |
-| CityState with provenance | `city_state.py`: value+timestamp+source+quality+confidence+geography per field; placeholders labeled conf ≤ 0.35; census anchors 0.8–0.85 |
-| Truth tiers on every field | OBSERVED / TRANSACTION_DERIVED / THIRD_PARTY_VERIFIED / OWNER_REPORTED / AI_INFERRED / SIMULATED; adapters set explicitly, `infer_truth` fallback; census→verified, placeholders→inferred; (14 fields tiered at last gate) |
-| Reporter reliability + confirmations | `reporter_reliability.py`: Laplace per-capability scores, independent-confirmation counting, confirmation-weighted CityState confidence (scales, never replaces) |
-| City adapters (KMC/DDA-shaped → canonical) | `city_adapters.py`; shaped/static inputs only, **no network** |
+| Generic CityTwin (`city_id` kanpur/delhi) | `codebase/modules/digital_twins/city_twin.py:CityTwin()` + manager/initializer; human/company twins share Unit ids via `kernel/unit_registry.py:UnitRegistry()` |
+| CityState with provenance | `city_state.py:field()`: value+timestamp+source+quality+confidence+geography per field; placeholders labeled conf ≤ 0.35; census anchors 0.8–0.85 |
+| Truth tiers on every field | OBSERVED / TRANSACTION_DERIVED / THIRD_PARTY_VERIFIED / THIRD_PARTY_REPORTED / OWNER_REPORTED / AI_INFERRED / SIMULATED; adapters set explicitly, `infer_truth` fallback; census→verified, placeholders→inferred; press/secondary single-period figures → reported, conf ≤ 0.5, non-anchor (H78) |
+| Twin tier audit (H78) | Series rows carry `truth`/`confidence`/`period`/`annual`; Kanpur `power_supply_hours` (Apr–May 2025 heatwave press figure) lowered `THIRD_PARTY_VERIFIED`→`THIRD_PARTY_REPORTED`, 0.8→0.4; `twin_coverage.apply_audit_overrides()` makes the row metadata effective without editing frozen ingest code. Coverage stays 9 observed / 9 placeholder / 2 missing. |
+| Reporter reliability + confirmations | `reporter_reliability.py:confirmations()`: Laplace per-capability scores, independent-confirmation counting, confirmation-weighted CityState confidence (scales, never replaces) |
+| City adapters (KMC/DDA-shaped → canonical) | `city_adapters.py:kanpur_fields()`; shaped/static inputs only, **no network** |
 | Historical snapshots 2011→2025 | sparse anchors (2011 census) enabling baseline-vs-history validation |
-| Twin versioning via kernel validity | `twin_versioning.py`: field change retires `v1→HISTORICAL` with changed-variables recorded |
-| Kanpur capacity slice | `capacity_slice.py`: utilization observations → events → signals → trend pattern → cascade answer; candidates-only causality (answered "why is capacity…" from a 3/3/1 cascade + history) |
-| Calibration → popula params | `calibration_engine.py`: honest fields mapped, placeholders as flagged ranges; **water/energy/air explicitly unmapped**; caps pop 400, skill 1.0 recorded on every record; baseline pop error 0.036 (≈4%) at last gate |
-| Urban pack calibration (SIM-03 C) | `calibrate(domain="urban")` → `popula_dyn/core/calibration.py`: real rows → firms per 1000, budget-per-capita index, road km per 1000; fit report keeps `missing`/`unmapped` null; `scripts/calibrate_urban.py` writes `data/twins/calibration/urban_fit.{json,md}` |
-| Policy experiments + contrast lab + flywheel | `policy_experiments.py` (lineage registry), `contrast_lab.py` (same policy × both cities, Pareto verdict — **null** at last gate), `flywheel.py` (sensor→twin→scenario→opportunity finding) |
+| Twin versioning via kernel validity | `twin_versioning.py:version_id()`: field change retires `v1→HISTORICAL` with changed-variables recorded |
+| Kanpur capacity slice | `capacity_slice.py:answer_why_declining()`: utilization observations → events → signals → trend pattern → cascade answer; candidates-only causality (answered "why is capacity…" from a 3/3/1 cascade + history) |
+| Calibration → popula params | `calibration_engine.py:baseline_error()`: honest fields mapped, placeholders as flagged ranges; **water/energy/air explicitly unmapped**; caps pop 400, skill 1.0 recorded on every record; baseline pop error 0.036 (≈4%) at last gate |
+| Urban pack calibration (SIM-03 C) | `calibrate(domain="urban")` → `popula_dyn/core/calibration.py:fit_report()`: real rows → firms per 1000, budget-per-capita index, road km per 1000; fit report keeps `missing`/`unmapped` null; `scripts/sim/twins/calibrate_urban.py:main()` writes `data/twins/calibration/urban_fit.{json,md}` |
+| Policy experiments + contrast lab + flywheel | `policy_experiments.py:save_finding()` (lineage registry), `contrast_lab.py:run_contrast()` (same policy × both cities, Pareto verdict — **null** at last gate), `flywheel.py:sensor_loop()` (sensor→twin→scenario→opportunity finding) |
 | Latent seam fixes (verified) | `create_pattern` source_ids preserved via `metadata.extra`; `signal_to_event` uses valid schema kwargs; an earlier bypass removed so the cascade runs the real path |
-| Twin coverage + cited series (TWN-01) | `city_series.py` validation and `scripts/twin_coverage.py`: Kanpur 3/10, Delhi 4/10 observed; 5 cited rows; the 3 remaining gaps are named with rejected sources in `data/twins/series/manifest.json` |
-| One company-twin schema (INT-07) | `economy/company_twin_schema.py` (`company_twin.v1`) + FireFlow `lib/company_twin_schema.js`: shared TRUTH tiers and `company_<id>` Unit ids; FF data plane, PIE model plane |
+| Twin coverage + cited series (TWN-01) | `city_series.py:coverage_table()` validation and `scripts/sim/twins/twin_coverage.py:main()`: Kanpur 3/10, Delhi 4/10 observed; 5 cited rows; the 3 remaining gaps are named with rejected sources in `data/twins/series/manifest.json` |
+| One company-twin schema (INT-07) | `economy/company_twin_schema.py:from_company_twin()` (`company_twin.v1`) + FireFlow `lib/company_twin_schema.js`: shared TRUTH tiers and `company_<id>` Unit ids; FF data plane, PIE model plane |
 
 ## 4. Candidate real data sources (from the planning chats — all **[verify availability/licensing]**)
 
@@ -67,7 +68,7 @@ Project-recorded: real city feeds for conf ≤ 0.35 placeholders; twin water/ene
 [SUGGESTION TWN-04 · P2] When a twin version retires, list `invalidated_simulations` and queue reruns (retain unrelated experiments, e.g., water change invalidates water-dependent policies only). [/SUGGESTION]
 [SUGGESTION INT-07 · P2] ~~Two company twins~~ — **closed**: one `company_twin.v1` schema with shared truth tiers (`economy/company_twin_schema.py`); FF emits it from `/api/businesses/:id/twin`. [/SUGGESTION]
 [SUGGESTION STR-02 · P1] Moonshot ladder stays LOCKED (city twin → industrial capability → India twin → industry/technology graph → space industry → cislunar → lunar); unlock only after STR-02 criteria. [/SUGGESTION]
-[VERIFY TWN-01] Kanpur 3 observed / 5 placeholder / 2 missing; Delhi 4 / 5 / 1 of 10 fields (`scripts/twin_coverage.py`). [/VERIFY]
+Kanpur 4 observed / 5 placeholder / 1 missing; Delhi 5 / 4 / 1 of 10 fields (`scripts/sim/twins/twin_coverage.py:main()`).
 
 ## 8. Roadmap hand-off (detail lives in `roadmap.md` / `status.md`)
 
@@ -82,3 +83,9 @@ Project-recorded: real city feeds for conf ≤ 0.35 placeholders; twin water/ene
 | Individual-person resolution | rejected | representative stats first, per `FixesIssues` §8 |
 
 **Doc reconciliation:** `status.md` still lists "fix logged latent breaks (`create_pattern` illegal `source_ids`, `signal_to_event:289`)" as next-task #2, but §3 records both as verified fixed. Treat §3/code as current and drop that status entry when it is next refreshed (DOC-03).
+
+**H74 (2026-12-13):** coverage re-measured Kanpur 4/5/1, Delhi 5/4/1
+after ingesting Delhi water (ES 2023-24, 4540 MLD) and Kanpur power
+hours (23.26, heatwave-period press report); VoI ranking +
+source-approval requests in `sim_twn/H74_twin_evidence_gaps.md`.
+No `digital_twins/` code edited.

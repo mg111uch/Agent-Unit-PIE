@@ -361,7 +361,12 @@ def add_node(topic: str, node: dict, write: bool = True, force: bool = False) ->
     if supersedes and not force:
         if find_node(topic, supersedes) is None:
             raise TopicStoreError(f"Unknown node in topic {topic!r}: {supersedes!r}")
-    if not force and not supersedes and topic not in ("_smoke_k",):
+    # H78: chronology records (iteration/handout logs) are dated records, not
+    # competing claims; once embeddings are provisioned the similarity gate
+    # started blocking every new log entry against older ones.
+    _kind = (node.get("metadata") or {}).get("kind")
+    _chronology = _kind in ("iteration_log", "handout_log")
+    if not force and not supersedes and not _chronology and topic not in ("_smoke_k",):
         try:
             from kernel.hypothesis.contradiction_gate import check_topic_contradiction
             blocked, conflicts = check_topic_contradiction(topic, name, node.get("premise", ""), node.get("metadata"))

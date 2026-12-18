@@ -75,7 +75,15 @@ def build_spec(entries: List[Dict[str, Any]],
                          "consumers": consumers, "inputs": inputs,
                          "outputs": outputs, "evidence": evidence,
                          "needs_review": ("tbd" in inputs + outputs
-                                          and not evidence)},
+                                          and not evidence),
+                         # H69 mission attributes (absent -> None, backward compatible)
+                         "mission_level": row.get("mission_level"),
+                         "pillars": row.get("pillars") or [],
+                         "disposition": row.get("disposition") or row.get("status"),
+                         "strategic_value": row.get("strategic_value"),
+                         "strategic_rationale": row.get("strategic_rationale"),
+                         "evidence_confidence": row.get("evidence_confidence"),
+                         "last_verified": row.get("last_verified")},
         }
         provider = f"provider:{owner}"
         nodes.setdefault(provider, {

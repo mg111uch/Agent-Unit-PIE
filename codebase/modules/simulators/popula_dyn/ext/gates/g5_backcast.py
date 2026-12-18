@@ -74,12 +74,31 @@ def _mape(observed: List[float], predicted: List[float]) -> Optional[float]:
     return float(np.mean(np.abs(pred - obs) / np.maximum(np.abs(obs), 1e-12)))
 
 
+DEFLATED_FIELDS = ("gdp_nsdp", "nsdp_per_capita")
+
+
+def deflator_index(conn) -> Dict[int, float]:
+    """H68: implicit IND GDP deflator index (2015=100) from vault series
+    NY.GDP.MKTP.CD / NY.GDP.MKTP.KD (manifests wdi_ny_gdp_mktp_cd/kd)."""
+    cur = data.country_series(conn, "gdp_current").get("IND") or {}
+    const = data.country_series(conn, "gdp_constant").get("IND") or {}
+    return {y: 100.0 * cur[y] / const[y] for y in sorted(set(cur) & set(const))
+            if const[y]}
+
+
+def _deflate(value: float, year: int, deflator: Optional[Dict[int, float]]) -> float:
+    if not deflator or year not in deflator:
+        return value
+    return value / deflator[year] * 100.0
+
+
 def _score_field(field: str, rows: List[Dict[str, Any]], pop: Dict[int, float],
                  area: float, origins: List[Dict[str, Any]], *,
                  demography_mode: str = "scalar",
-                 overrides: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    by_year = {int(r["year"]): float(r["value"]) for r in rows
-               if r.get("value") is not None}
+                 overrides: Optional[Dict[str, Any]] = None,
+                 deflator: Optional[Dict[int, float]] = None) -> Dict[str, Any]:
+    by_year = {int(r["year"]): _deflate(float(r["value"]), int(r["year"]), deflator)
+               for r in rows if r.get("value") is not None}
     points, cutoffs, skipped = [], [], []
     for segment in origins:
         for origin in segment.get("cutoffs") or []:
@@ -107,6 +126,8 @@ def _score_field(field: str, rows: List[Dict[str, Any]], pop: Dict[int, float],
                 baseline = point.get("predicted")
                 if observed in (None, 0) or baseline is None:
                     continue
+                observed = _deflate(float(observed), year, deflator)
+                baseline = _deflate(float(baseline), year, deflator)
                 h = year - cutoff
                 if field == "population":
                     ratio = path["population"][h] / base_pop
@@ -149,11 +170,20 @@ def run(conn: Any = None, *, city: str = "delhi_ua") -> Dict[str, Any]:
             "G5", "engine backcast", source_ids=[data.DELHI],
             metric="rolling-origin growth MAPE vs H12 trend baseline",
             detail="Delhi population or area is absent from the vault")
+    own_conn = conn is None
+    conn = conn or data.accounts_conn()
+    try:
+        deflator = deflator_index(conn) or None
+    finally:
+        if own_conn:
+            conn.close()
     fields = {}
     for field in FIELDS:
         body = (report.get("fields") or {}).get(field) or {}
-        fields[field] = _score_field(field, data.delhi(field), pop, float(area),
-                                     body.get("segments") or [])
+        fields[field] = _score_field(
+            field, data.delhi(field), pop, float(area),
+            body.get("segments") or [],
+            deflator=deflator if field in DEFLATED_FIELDS else None)
     pop_body = (report.get("fields") or {}).get("population") or {}
     population_cohort = _score_field(
         "population", data.delhi("population"), pop, float(area),
@@ -174,7 +204,13 @@ def run(conn: Any = None, *, city: str = "delhi_ua") -> Dict[str, Any]:
         for name, b in fields.items())
         + ". Predictions are scaled to the observed cutoff level, so the score "
           "is growth error, not level error; the engine start-up transient is "
-          "included, not tuned away.")
+          "included, not tuned away."
+        + (" GDP legs are deflated to constant-2015 INR with the IND GDP "
+           "deflator (H68 conversion gdp_deflator_current_to_constant2015; "
+           "manifests wdi_ny_gdp_mktp_cd/kd), so engine real growth is "
+           "compared like-for-like."
+           if deflator else " No deflator available; GDP legs scored "
+           "current-price (pre-H68 basis)."))
     return framework.result(
         "G5", "engine backcast", status,
         source_ids=[data.DELHI, "census_ua_pca"],
@@ -183,6 +219,8 @@ def run(conn: Any = None, *, city: str = "delhi_ua") -> Dict[str, Any]:
                    "value": TOLERANCE},
         observed={"area_km2": float(area),
                   "population_years": [min(pop), max(pop)],
+                  "deflator_years": ([min(deflator), max(deflator)]
+                                     if deflator else None),
                   "level_anchor": "observed value at each cutoff"},
         model={"pack": "urban", "mechanisms": MECHANISMS,
                "population_cohort_backcast": population_cohort,

@@ -199,7 +199,8 @@ AgentComponents.AgentInput = {
 
     const tokenLinePct = Vue.computed(() => {
       if (!store.contextWindow) return '0%'
-      return Math.min(100, (store.sessionTokens / store.contextWindow) * 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + '%'
+      // Context-window occupancy = latest call's prompt size, NOT cumulative.
+      return Math.min(100, (store.lastPromptTokens / store.contextWindow) * 100).toLocaleString('en-US', { maximumFractionDigits: 2 }) + '%'
     })
 
     return { store, input, taRef, slashOpen, atOpen, slashIndex, fileIndex, filteredFiles, slashCommands, onInput, onKeydown, selectSlash, insertFile, submit, highlightInput, syncScroll, formatTokens, tokenLinePct }

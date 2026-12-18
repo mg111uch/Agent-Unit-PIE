@@ -27,11 +27,15 @@ WAL_RE = re.compile(r"[\"']-(wal|shm)[\"']")
 SKIP_RE = re.compile(r"(tempfile|mkdtemp|scratch|/tmp/|tmp /|dest\b)")
 
 
-def findings() -> list[dict]:
+def scanned_count(root: Path = ROOT) -> int:
+    return sum(1 for base in SCAN for _ in (root / base).rglob("*.py"))
+
+
+def findings(root: Path = ROOT) -> list[dict]:
     out = []
     for base in SCAN:
-        for path in (ROOT / base).rglob("*.py"):
-            rel = path.relative_to(ROOT).as_posix()
+        for path in (root / base).rglob("*.py"):
+            rel = path.relative_to(root).as_posix()
             if rel in ALLOW_FILES:
                 continue
             for i, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
@@ -51,8 +55,10 @@ def main(argv: list[str]) -> int:
     bad = findings()
     for f in bad:
         print(f"{f['file']}:{f['line']}  [{f['rule']}]  {f['text']}")
-    print(f"{len(bad)} finding(s)")
-    return 1 if (a.check and bad) else 0
+    scanned = scanned_count()
+    print(f"{len(bad)} finding(s); files_scanned={scanned}")
+    # H71 non-vacuity: examining nothing is red under --check.
+    return 1 if (a.check and (bad or not scanned)) else 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,37 @@
+{
+ "class": "SUPPORT-TOOL",
+ "docs": "codebase/frontend/plugins/graph_editor.json",
+ "entrypoints": [
+  "main.py"
+ ],
+ "evidence_pointer": "codebase/modules/graph_editor/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-15",
+ "long_jobs": false,
+ "mission_level": "B",
+ "mission_pillars": [
+  "UNK"
+ ],
+ "mission_role_reason": "graph editing tooling; no CCI pillar claim sourced (H84)",
+ "name": "graph_editor",
+ "owner": "sim_twn",
+ "pillars": [
+  "tooling"
+ ],
+ "purpose": "Graph editor web UI (FastAPI + static frontend; frontend plugin graph_editor.json)",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": false,
+ "stores": [],
+ "tests": [
+  "test_graph_editor.py"
+ ],
+ "topic": "graph_editor",
+ "units": []
+}

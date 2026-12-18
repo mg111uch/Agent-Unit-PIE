@@ -1,0 +1,40 @@
+{
+ "class": "CORE",
+ "docs": "codebase/modules/orchestrator/jobs.py",
+ "entrypoints": [
+  "__init__.py"
+ ],
+ "evidence_pointer": "codebase/modules/orchestrator/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "job_type": "worker",
+ "kind": "module",
+ "last_verified": "2026-12-15",
+ "long_jobs": true,
+ "mission_level": "A",
+ "mission_pillars": [
+  "UNK"
+ ],
+ "mission_role_reason": "job infrastructure at module level; no CCI pillar claim sourced (H84)",
+ "name": "orchestrator",
+ "owner": "ops",
+ "pillars": [
+  "kernel_substrate"
+ ],
+ "purpose": "Durable job queue + worker over data/orchestrator.db (systemd unit ships disabled)",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": false,
+ "stores": [
+  "data/orchestrator.db"
+ ],
+ "tests": [
+  "test_h59_orchestrator.py"
+ ],
+ "topic": "orchestrator",
+ "units": []
+}

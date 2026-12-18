@@ -50,12 +50,15 @@ def test_configured_fireflow_missing_from_backup_is_an_issue():
     assert any("FIREFLOW_DIR not set" in i for i in issues)
 
 
-def test_fireflow_ok_or_unconfigured_is_not_an_issue():
+def test_fireflow_ok_is_not_an_issue_but_unresolved_is_red():
+    # H66: an unresolved FireFlow path must be RED, never silently OK
+    # (standing rule: no safeguard may depend on an unset variable
+    # without turning red).
     ok = backup_issues(_base(fireflow_configured=True,
                              fireflow={"status": "ok", "files": 3}))
     assert not any("fireflow" in i for i in ok)
     unset = backup_issues(_base(fireflow_configured=False, fireflow=None))
-    assert not any("fireflow" in i for i in unset)
+    assert any(i.startswith("fireflow unresolved") for i in unset)
 
 
 def test_stale_backup_and_drill_are_issues():

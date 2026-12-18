@@ -1,0 +1,410 @@
+{
+ "schema": "test_retirements/1",
+ "policy": "H80/TST-03: no test leaves CI permanently; retirement requires this register entry",
+ "entries": [
+  {
+   "file": "test_agent_governance.py",
+   "reason": "Superseded campaign file retired under H80 policy: INT-02 + INT-06: agent identity, actor stamping, finding provenance.; live imports at retirement: modules.economy.",
+   "replacement_coverage": "test_agent_governance.py, test_company_twin_schema.py, test_economic_provenance.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.economy"
+   ]
+  },
+  {
+   "file": "test_analysis_tools.py",
+   "reason": "Superseded campaign file retired under H80 policy: H10 analysis tools: Sobol, regimes, conditions, ablations, agent runs.; live imports at retirement: modules.simulators.popula_dyn.ext, modules.simulators.popula_dyn.ext.analysis.",
+   "replacement_coverage": "test_baseline_stability.py, test_bottleneck.py, test_h17_integrity.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.simulators.popula_dyn.ext",
+    "modules.simulators.popula_dyn.ext.analysis"
+   ]
+  },
+  {
+   "file": "test_approvals.py",
+   "reason": "Superseded campaign file retired under H80 policy: STR-05: risk-tiered approvals and the autonomy charter.; live imports at retirement: modules.economy.",
+   "replacement_coverage": "test_agent_governance.py, test_company_twin_schema.py, test_economic_provenance.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.economy"
+   ]
+  },
+  {
+   "file": "test_approvals_portal.py",
+   "reason": "Superseded campaign file retired under H80 policy: Approval queue + magic-link portal (REV-07/STR-05), no frontend tests.; live imports at retirement: agent_core.server, modules.economy.",
+   "replacement_coverage": "test_agent_governance.py, test_company_twin_schema.py, test_economic_provenance.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "agent_core.server",
+    "modules.economy"
+   ]
+  },
+  {
+   "file": "test_capacity.py",
+   "reason": "Superseded campaign file retired under H80 policy: REV-03: agent-first delivery capacity and cost per verified record.; live imports at retirement: modules.economy.",
+   "replacement_coverage": "test_agent_governance.py, test_company_twin_schema.py, test_economic_provenance.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.economy"
+   ]
+  },
+  {
+   "file": "test_city_library.py",
+   "reason": "Superseded campaign file retired under H80 policy: H05: fetchers, tier determinism and city-library acceptance checks.; live imports at retirement: modules.data_vault, modules.data_vault.fetchers, modules.data_vault.store.",
+   "replacement_coverage": "test_h18_sourcing.py, test_h19_accounts.py, test_h24_cities.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.data_vault",
+    "modules.data_vault.fetchers",
+    "modules.data_vault.store"
+   ]
+  },
+  {
+   "file": "test_common_adapters.py",
+   "reason": "Superseded campaign file retired under H80 policy: H01 example adapters: thin, read-only wrappers over frozen city_state.; live imports at retirement: modules.common, modules.digital_twins.",
+   "replacement_coverage": "test_bottleneck.py, test_f07_city_relations.py, test_h33_final.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.common",
+    "modules.digital_twins"
+   ]
+  },
+  {
+   "file": "test_data_expansion.py",
+   "reason": "Superseded campaign file retired under H80 policy: H11: LOO-vs-pool curve and tier coverage aggregation.; live imports at retirement: modules.data_vault, modules.data_vault.store, scripts.sim.twins.",
+   "replacement_coverage": "test_h18_sourcing.py, test_h19_accounts.py, test_h24_cities.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.data_vault",
+    "modules.data_vault.store",
+    "scripts.sim.twins"
+   ]
+  },
+  {
+   "file": "test_delhi_series.py",
+   "reason": "Superseded campaign file retired under H80 policy: H11: Delhi series parsers (no network, no large PDF fixtures).; live imports at retirement: modules.data_vault.fetchers.",
+   "replacement_coverage": "test_h24_cities.py, test_h27_oecd.py, test_h49_capability_expansion.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.data_vault.fetchers"
+   ]
+  },
+  {
+   "file": "test_funnel_gem.py",
+   "reason": "Superseded campaign file retired under H80 policy: REV-01/REV-02: funnel provenance + GeM CSV import.; live imports at retirement: modules.economy, modules.economy.sources.",
+   "replacement_coverage": "test_agent_governance.py, test_company_twin_schema.py, test_economic_provenance.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.economy",
+    "modules.economy.sources"
+   ]
+  },
+  {
+   "file": "test_futuristic.py",
+   "reason": "Superseded campaign file retired under H80 policy: H04: packs, adoption sweep, transformation path, policy/claim adapters.; live imports at retirement: modules.simulators.popula_dyn.core, modules.simulators.popula_dyn.ext, modules.simulators.popula_dyn.ext.aggregate.",
+   "replacement_coverage": "test_baseline_stability.py, test_bottleneck.py, test_h17_integrity.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.simulators.popula_dyn.core",
+    "modules.simulators.popula_dyn.ext",
+    "modules.simulators.popula_dyn.ext.aggregate"
+   ]
+  },
+  {
+   "file": "test_h12_validation.py",
+   "reason": "Superseded campaign file retired under H80 policy: H12: rolling backcast, held-out tiers, reproducibility and cycle logic.; live imports at retirement: modules.data_vault.store, modules.model_discovery.",
+   "replacement_coverage": "test_h18_sourcing.py, test_h24_cities.py, test_h27_manual.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.data_vault.store",
+    "modules.model_discovery"
+   ]
+  },
+  {
+   "file": "test_h14_validity.py",
+   "reason": "Superseded campaign file retired under H80 policy: H14 model-validity guards: registry, closures, collapse, reproducibility.; live imports at retirement: modules.simulators.popula_dyn.ext, modules.simulators.popula_dyn.ext.analysis.",
+   "replacement_coverage": "test_baseline_stability.py, test_bottleneck.py, test_h17_integrity.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.simulators.popula_dyn.ext",
+    "modules.simulators.popula_dyn.ext.analysis"
+   ]
+  },
+  {
+   "file": "test_h15_governance.py",
+   "reason": "Superseded campaign file retired under H80 policy: H15 governance guards: envelope, null baseline, coord reachability, harness.; live imports at retirement: modules.economy, modules.simulators.popula_dyn.ext, modules.simulators.popula_dyn.ext.governance.",
+   "replacement_coverage": "test_agent_governance.py, test_baseline_stability.py, test_bottleneck.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.economy",
+    "modules.simulators.popula_dyn.ext",
+    "modules.simulators.popula_dyn.ext.governance"
+   ]
+  },
+  {
+   "file": "test_h16_bridges.py",
+   "reason": "Superseded campaign file retired under H80 policy: H16 bridge guards: tier mapping, sample scope, no ledger writes, SIM hints.; live imports at retirement: modules.common.provenance, modules.data_vault, modules.data_vault.adapters, modules.data_vault.schema, modules.data_vault.store, modules.economy.",
+   "replacement_coverage": "test_agent_governance.py, test_company_twin_schema.py, test_economic_provenance.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.common.provenance",
+    "modules.data_vault",
+    "modules.data_vault.adapters",
+    "modules.data_vault.schema",
+    "modules.data_vault.store",
+    "modules.economy"
+   ]
+  },
+  {
+   "file": "test_imputation.py",
+   "reason": "Superseded campaign file retired under H80 policy: H06: pooled imputation, LOO gating and the anchor guard.; live imports at retirement: modules.common.provenance, modules.data_vault, modules.data_vault.store.",
+   "replacement_coverage": "test_h18_sourcing.py, test_h19_accounts.py, test_h24_cities.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.common.provenance",
+    "modules.data_vault",
+    "modules.data_vault.store"
+   ]
+  },
+  {
+   "file": "test_inbox.py",
+   "reason": "Superseded campaign file retired under H80 policy: Inbox consumer tests (offline, tmp DB): dedup, replay no-op, DLQ, ignore.; live imports at retirement: modules.economy.",
+   "replacement_coverage": "test_agent_governance.py, test_company_twin_schema.py, test_economic_provenance.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.economy"
+   ]
+  },
+  {
+   "file": "test_integration_contract.py",
+   "reason": "Superseded campaign file retired under H80 policy: H13 integration guards: resolver mapping + static boundary checks.; live imports at retirement: modules.data_vault, modules.economy.",
+   "replacement_coverage": "test_agent_governance.py, test_company_twin_schema.py, test_economic_provenance.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.data_vault",
+    "modules.economy"
+   ]
+  },
+  {
+   "file": "test_kernel_w5.py",
+   "reason": "Superseded campaign file retired under H80 policy: W5 cognition: claim ladder, city relations, min support, DB concurrency.; live imports at retirement: kernel.compression_engine, kernel.hypothesis, kernel.memory.semantic_memory, kernel.retrieval.relation_retriever, kernel.retrieval.retrieval_engine.",
+   "replacement_coverage": "test_f07_city_relations.py, test_h56_tiers_datause_claims.py, test_h71_nonvacuity.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "kernel.compression_engine",
+    "kernel.hypothesis",
+    "kernel.memory.semantic_memory",
+    "kernel.retrieval.relation_retriever",
+    "kernel.retrieval.retrieval_engine"
+   ]
+  },
+  {
+   "file": "test_loop_proof.py",
+   "reason": "Superseded campaign file retired under H80 policy: G0 loop proof (PIE half), offline and deterministic.; live imports at retirement: kernel.memory.memory_engine, kernel.retrieval.retrieval_engine, modules.economy.",
+   "replacement_coverage": "test_agent_governance.py, test_company_twin_schema.py, test_economic_provenance.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "kernel.memory.memory_engine",
+    "kernel.retrieval.retrieval_engine",
+    "modules.economy"
+   ]
+  },
+  {
+   "file": "test_model_generator.py",
+   "reason": "Superseded campaign file retired under H80 policy: H08: mechanism forms, synthetic recovery, validation, codegen, first link.; live imports at retirement: modules.data_vault.store, modules.model_discovery, modules.model_discovery.graph, modules.model_discovery.registry, modules.simulators.popula_dyn.ext.",
+   "replacement_coverage": "test_baseline_stability.py, test_bottleneck.py, test_h17_integrity.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.data_vault.store",
+    "modules.model_discovery",
+    "modules.model_discovery.graph",
+    "modules.model_discovery.registry",
+    "modules.simulators.popula_dyn.ext"
+   ]
+  },
+  {
+   "file": "test_moved_redundant_h30.py",
+   "reason": "Superseded campaign file retired under H80 policy: Tests moved out of the active suite after the H30 audit (2026-11-25).; live imports at retirement: modules.simulators.popula_dyn.ext, modules.simulators.popula_dyn.ext.aggregate, scripts.ops.",
+   "replacement_coverage": "test_baseline_stability.py, test_bottleneck.py, test_frozen_files.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.simulators.popula_dyn.ext",
+    "modules.simulators.popula_dyn.ext.aggregate",
+    "scripts.ops"
+   ]
+  },
+  {
+   "file": "test_ops.py",
+   "reason": "Superseded campaign file retired under H80 policy: W4 ops: LLM spend accounting (OPS-07) and secret scan (OPS-03).; live imports at retirement: agent_core.",
+   "replacement_coverage": "test_harness_openrouter_bench.py, test_mcp_server.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "agent_core"
+   ]
+  },
+  {
+   "file": "test_popula_dyn_smoke.py",
+   "reason": "Superseded campaign file retired under H80 policy: Smoke: popula_dyn births work after Phase A-C fixes. Small, no frontend.; live imports at retirement: modules.simulators.popula_dyn.core.simulation_model.",
+   "replacement_coverage": "gate suite (tests/test_h20_gates.py) + fast guards",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.simulators.popula_dyn.core.simulation_model"
+   ]
+  },
+  {
+   "file": "test_provenance.py",
+   "reason": "Superseded campaign file retired under H80 policy: H01 provenance contract: truth ladder, anchors, missing is None.; live imports at retirement: modules.common.provenance, modules.digital_twins.",
+   "replacement_coverage": "test_f07_city_relations.py, test_h56_tiers_datause_claims.py, test_h74_twins.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.common.provenance",
+    "modules.digital_twins"
+   ]
+  },
+  {
+   "file": "test_qc_assembly.py",
+   "reason": "Superseded campaign file retired under H80 policy: REV-04/REV-07: QC primitives and deliverable assembly.; live imports at retirement: modules.economy.",
+   "replacement_coverage": "test_agent_governance.py, test_company_twin_schema.py, test_economic_provenance.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.economy"
+   ]
+  },
+  {
+   "file": "test_run_store.py",
+   "reason": "Superseded campaign file retired under H80 policy: H01 run registry: complete run folders and reproducible reload.; live imports at retirement: modules.common.",
+   "replacement_coverage": "test_bottleneck.py, test_h33_final.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.common"
+   ]
+  },
+  {
+   "file": "test_smde_core.py",
+   "reason": "Superseded campaign file retired under H80 policy: H07: graph persistence, hypotheses, registry immutability, promotion, guard.; live imports at retirement: modules.model_discovery, modules.model_discovery.graph, modules.model_discovery.hypotheses, modules.model_discovery.registry.",
+   "replacement_coverage": "gate suite (tests/test_h20_gates.py) + fast guards",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.model_discovery",
+    "modules.model_discovery.graph",
+    "modules.model_discovery.hypotheses",
+    "modules.model_discovery.registry"
+   ]
+  },
+  {
+   "file": "test_twin_sim_w6.py",
+   "reason": "Superseded campaign file retired under H80 policy: W6: twin coverage (TWN-01), scale invariance (SIM-01), run identity (SIM-02).; live imports at retirement: kernel, kernel.persistence.db, modules.digital_twins, modules.simulators.popula_dyn.constants, modules.simulators.popula_dyn.core.scale, modules.simulators.popula_dyn.core.simulation_model.",
+   "replacement_coverage": "test_f04_capability_graph.py, test_f07_city_relations.py, test_h65_store_guard.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "kernel",
+    "kernel.persistence.db",
+    "modules.digital_twins",
+    "modules.simulators.popula_dyn.constants",
+    "modules.simulators.popula_dyn.core.scale",
+    "modules.simulators.popula_dyn.core.simulation_model"
+   ]
+  },
+  {
+   "file": "test_urban_calibration.py",
+   "reason": "Superseded campaign file retired under H80 policy: SIM-03 Phase C: calibrate the urban pack to real city series.; live imports at retirement: kernel.hypothesis, modules.digital_twins, modules.simulators.observation_metrics, modules.simulators.popula_dyn.core, modules.simulators.popula_dyn.core.simulation_model, modules.simulators.simulation_connector.",
+   "replacement_coverage": "test_f07_city_relations.py, test_h56_tiers_datause_claims.py, test_h71_nonvacuity.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "kernel.hypothesis",
+    "modules.digital_twins",
+    "modules.simulators.observation_metrics",
+    "modules.simulators.popula_dyn.core",
+    "modules.simulators.popula_dyn.core.simulation_model",
+    "modules.simulators.simulation_connector"
+   ]
+  },
+  {
+   "file": "test_urban_domain.py",
+   "reason": "Superseded campaign file retired under H80 policy: SIM-03 Phase A: one engine, two domain packs (agrarian and urban).; live imports at retirement: modules.simulators.popula_dyn.behaviours.urban, modules.simulators.popula_dyn.constants, modules.simulators.popula_dyn.core, modules.simulators.popula_dyn.core.scale, modules.simulators.popula_dyn.core.simulation_model, modules.simulators.popula_dyn.core.society, modules.simulators.popula_dyn.core.urban.",
+   "replacement_coverage": "test_h71_nonvacuity.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.simulators.popula_dyn.behaviours.urban",
+    "modules.simulators.popula_dyn.constants",
+    "modules.simulators.popula_dyn.core",
+    "modules.simulators.popula_dyn.core.scale",
+    "modules.simulators.popula_dyn.core.simulation_model",
+    "modules.simulators.popula_dyn.core.society",
+    "modules.simulators.popula_dyn.core.urban"
+   ]
+  },
+  {
+   "file": "test_vault_api.py",
+   "reason": "Superseded campaign file retired under H80 policy: H02 vault API and export: coverage, truth filter, scope/anchor rules.; live imports at retirement: modules.common.provenance, modules.data_vault, modules.data_vault.export, modules.data_vault.schema, modules.data_vault.store.",
+   "replacement_coverage": "test_h18_sourcing.py, test_h19_accounts.py, test_h24_cities.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.common.provenance",
+    "modules.data_vault",
+    "modules.data_vault.export",
+    "modules.data_vault.schema",
+    "modules.data_vault.store"
+   ]
+  },
+  {
+   "file": "test_vault_ingest.py",
+   "reason": "Superseded campaign file retired under H80 policy: H02 acceptance: vault coverage equals twin coverage for Delhi/Kanpur.; live imports at retirement: modules.data_vault, modules.data_vault.ingest, modules.data_vault.store, scripts.sim.twins.",
+   "replacement_coverage": "test_h18_sourcing.py, test_h19_accounts.py, test_h24_cities.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.data_vault",
+    "modules.data_vault.ingest",
+    "modules.data_vault.store",
+    "scripts.sim.twins"
+   ]
+  },
+  {
+   "file": "test_vault_store.py",
+   "reason": "Superseded campaign file retired under H80 policy: H02 vault storage: append-only, checksums, quality, missing is not zero.; live imports at retirement: modules.common.provenance, modules.data_vault, modules.data_vault.schema, modules.data_vault.store.",
+   "replacement_coverage": "test_h18_sourcing.py, test_h19_accounts.py, test_h24_cities.py",
+   "approver": "human (H80 approval, 2026-12-14)",
+   "date": "2026-12-14",
+   "live_imports": [
+    "modules.common.provenance",
+    "modules.data_vault",
+    "modules.data_vault.schema",
+    "modules.data_vault.store"
+   ]
+  }
+ ]
+}

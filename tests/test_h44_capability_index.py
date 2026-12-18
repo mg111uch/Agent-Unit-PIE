@@ -64,8 +64,11 @@ def test_registry_provenance_and_unavailable_concepts(tmp_path):
     assert derived["status"] == "DERIVED"
     assert derived["inputs"] == ["real_gdp_pwt", "employment"]
     assert derived["sha256"] is None
-    concept = rows["space_capability.concept"]
-    assert concept["status"] == "UNAVAILABLE" and concept["method_proposal"]
+    # H67: space pillar now holds space_objects_launched (no longer an
+    # empty concept); unseeded here it is an UNAVAILABLE row with a proposal.
+    assert "space_capability.concept" not in rows
+    space = rows["space_objects_launched"]
+    assert space["status"] == "UNAVAILABLE" and space["method_proposal"]
 
 
 def test_coverage_gate_blocks_thin_database(tmp_path):

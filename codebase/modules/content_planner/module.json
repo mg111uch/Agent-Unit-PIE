@@ -1,0 +1,37 @@
+{
+ "class": "SEPARATE-VENTURE",
+ "docs": "codebase/modules/content_planner/store.py",
+ "entrypoints": [
+  "app.py"
+ ],
+ "evidence_pointer": "codebase/modules/content_planner/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-15",
+ "long_jobs": false,
+ "mission_level": "C",
+ "mission_pillars": [
+  "UNK"
+ ],
+ "mission_role_reason": "content tooling; no CCI pillar claim sourced (H84)",
+ "name": "content_planner",
+ "owner": "UNK",
+ "pillars": [
+  "standalone"
+ ],
+ "purpose": "Standalone stdlib planner server (port 8765): topic/item boards (planned/done) on SQLite planner.db; identified H69 \u2014 no kernel link",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": true,
+ "stores": [
+  "data/planner.db"
+ ],
+ "tests": [],
+ "topic": "content_planner",
+ "units": []
+}

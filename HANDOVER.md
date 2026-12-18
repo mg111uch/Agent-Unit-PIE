@@ -2,11 +2,11 @@
 
 Point your agent harness to this file to start autonomous research development. Static pointers (no duplication) — follow links.
 
-**Batch-track work (Batch 5 COMPLETE 2026-12-11, H60–H64; combined report `pie_batch5_handouts/BATCH5_combined_completion_report.md`; Batch 4 complete before that):** long jobs go through the durable queue (`scripts/ops/orchestrator.py submit|worker|list|status|logs|cancel|resume|purge|explain`, queue `data/orchestrator.db`, worker unit `deploy/pie-orchestrator.service` **disabled until the human enables it**). Start at
-`system_devpt_reports/sim_twn/pie_batch5_handouts/BATCH5_combined_completion_report.md` — status,
+**Batch-track work (Batch 10 COMPLETE 2026-12-16, H85–H89; combined report `system_devpt_reports/sim_twn/Handouts_completion_review/H85_H89_BATCH10_combined_report.md`; Batch 11 council authoring in progress — see operator console Council tab):** long jobs go through the durable queue (`scripts/ops/orchestrator.py submit|worker|list|status|logs|cancel|resume|purge|explain`, queue `data/orchestrator.db`, worker unit `deploy/pie-orchestrator.service` **disabled until the human enables it**). Start at
+the Batch 10 combined report — status,
 session-start packet, baseline numbers, human gates, known defects, definition of
 done. Handout status
-lives in `system_devpt_reports/sim_twn/PLAN_STATE.md`, never here.
+lives in `system_devpt_reports/sim_twn/PLAN_STATE.md`, never here. (Earlier batches: Batch 7 H70–H74, Batch 6 before that.)
 
 ## Initialize protocol — say `initialize` and point at this file
 
@@ -64,13 +64,30 @@ in order, then report readiness (≤200 words) and wait for the task:
 4. **Workflow binding:** handout task → `handout_sm.py --handout <ID> status`
    (resume or start at `intake`; prefer `pie.handout_step` compact over shell
    status dumps); module task → research_development loop
-   (`develop_orient(module=...)` first). Gate tier is risk-based: `--tier full`
-   only when shared substrate touched or baseline stale >7d, else recorded
-   delta gate (`gates_delta`: smoke + affected + cached/fresh steps).
+   (`develop_orient(module=...)` first). Gate tier is risk-based: `--tier delta
+   --changed <paths>` by default (smoke guards + affected tests + as-built
+   check; `gates_delta` token); `--tier full` only when shared substrate
+   touched (conftest/paths/kernel/`ci_local.py`/`state_brief.py`) or
+   baseline stale >7d — the full step is fingerprint-cached and xdist-parallel
+   (`PIE_CI_XDIST=0` disables). On CI failure rerun only the failed nodeids,
+   never the whole suite per fix; a passing affected/re-audit run counts as
+   gate evidence instead of an immediate second full CI.
    Ask execution mode per the two mandatory sections below before iteration 2+.
 5. **Report:** MCP status, native tool inventory one-liner, clashes flagged
    (or "none beyond known-denied"), last iteration + CI state, open human
    gates relevant to the upcoming task. `initialize` alone never starts work.
+
+## Session lessons (H65–H69 + CI-speed, 2026-12-12) — read before burning tokens
+
+That session accumulated **641.8k tokens**; fixed catalog/system overhead was ~3–4% — tool-result history was ~96%. Rules that measurably helped, now encoded:
+
+- **Reads:** `pie.file_skeleton`/`pie.md_outline`/`pie.structured_read` before full reads (files >300 lines: skeleton first, then targeted sections); `grep -c` before content greps; tail every shell output. Module purposes live in each `codebase/modules/<m>/module.json` (H69) — read it before re-deriving. `pie.json_delta(a,b)` for before/after JSON compares; `pie.recon_pack` for handout recon.
+- **Start/verify loops:** `pie.handout_kickoff` (session_delta+status+env_probe+handoff+recon in one call) and `pie.gate_loop` (affected mapping or exact nodeids) replace ~6 serial calls each. `pie.check_before_edit` now flags **FROZEN** paths (freeze-manifested files — never edit without an approved manifest update; popula_dyn lesson). On CI failure rerun **failed nodeids only**, never the suite per fix.
+- **Gates:** delta tier by default (above); full only shared substrate/>7d/batch-close (fingerprint-cached + xdist). Per-tier CI records: delta/smoke/fast write `ci_local_run.<tier>.json`, full record untouched.
+- **Known defects (fixed in repo, may need host restart to take effect):** KernelDB `check_same_thread=False` (MCP worker threads previously broke `pie.handout_step` persist + `session_summary` silently — shell `handout_sm.py` remains the authoritative SM writer until the MCP service restarts); `pie.context_budget` falls back to the largest stored PIE-loop session when no live state exists (harness sessions still aren't in that store). `.opencode/plugins/tool-guard/` (skeleton-on-read, shell-output compression, freeze pre-edit block) is mock-validated only — verify it actually fires after the next harness restart; the older `read-skeleton` plugin's hook never fired for harness-direct reads.
+- **Compaction:** `pie.compact_history` between handouts; fresh session per handout past ~150k accumulated tokens. The `batch_execution` graph (Context Links #1) encodes this loop — drive it instead of re-deriving the process.
+- **Non-vacuity (H71/SD-043):** a safeguard that examines nothing is RED, never skip-as-pass; a skip is AMBER-visible with reason, and dependent closures degrade instead of counting as verified. Declared per rule as `evidence_metric` + `min_evidence` (meta-guard enforced); inventory + live counts in `scripts/dev/safeguard_audit.py` and Brief §safeguards. Standing rule 19 in master handout v6.
+- **Session-optimization tools (2026-12-13, iteration 103):** `pie.handout_drive` (multi-node SM advance), `pie.gate_triage` (CI failure classification + rerun nodeids), `pie.artifact_digest` (counts-first caps for big artifacts), `pie.json_patch_lines` (validated JSON list edits), `pie.derived_regen` (derivative regen chain), `pie.fetch_once` (sha256 download cache + PDF text), `pie.harvest_facts` (mechanical post-chat fact extraction); `run_affected` dry-run preview (count + broad warning); `expectation pins` CI smoke step (pins checked pre-gate); hooks: session-digest pre-chat plugin (fires live), tool-guard post-edit LOC warn, loop finally fact harvest. MCP catalog needs a service reload to expose the new pie.* tools (native registry verified). Pitfalls + patterns: `batch_execution.md` §Pitfalls encountered H70–H74. Batch 8 additions (2026-12-14): `pie.test_profile`/`tree_hash`/`gates_run`/`external_patch`, `json_patch_lines` v2 (expanded/nested JSON), ci durations artifact, heredoc-blocker + registry-consumer + pitfall-retrieval hooks — see `system_devpt_reports/agent_core/batch8_session_optimization_suggestions_2026-12-14.md` §8 status.
 
 ## Modules (co-development — task source is each module's status.md, not here)
 
@@ -117,9 +134,91 @@ conda run -n myenv python -c "import sys;sys.path.insert(0,'codebase');from deve
 
 ## Context Links (read in order — minimal for new sessions)
 
-1. `data/workflows/research_development.json` + `research_development.md` — **Top-level 12-node loop** `start→orient→version_sync→hypothesis→decide_branch→{experiment,modify_code}→update_knowledge→evaluate→validate→loop→stop` (subgraphs: `kernel_ops.json`, `popu_sim_dev.json`, `stock_analyser_dev.json`). Contracts: `{id,goal,inputs,preconditions,actions,outputs,success,failure,next,mdRef}` via `development/contracts.py`. Handout lifecycle wraps this loop: `data/workflows/handout_implementation.json` + `.md`, driver `scripts/dev/handout_sm.py --handout <ID>` (state key `handout:<ID>`; nodes intake→awaiting_human→baseline→recon→implement→verify→full_gate→close→stop). Session self-improvement: `data/workflows/auto_improvement.json` + `.md` (same driver via `--graph auto_improvement.json --key auto_improvement:<session-id>`; observe→detect→draft→awaiting_human→implement→verify→record→stop; rejections recorded as dismissal memory).
+1. `data/workflows/batch_execution.json` + `batch_execution.md` — **Batch execution loop** (H65–H69 formalized: approvals→baseline→recon→prereg→implement→affected-verify→delta/full gate→close→combined report, MCP calls named per node; drivable via `handout_sm.py --graph batch_execution.json --key batch:<ID>`; H70–H74-validated MCP chains (kickoff/handout_step/close_handout) + pitfall guardrails encoded per node — read its "Pitfalls encountered H70–H74" and "H75–H79" sections before new batch work). Specialised sub-loops formalized from Batch 8 (same driver via `--graph`): `data/workflows/d8prime_mechanism.json` + `.md` (oracle Step A → eligibility → hashed prereg → implement → evaluate-once → verdict/rollback, stop-rule strikes; MCP calls per node) and `data/workflows/test_suite_trim.json` + `.md` (measure → classify A/B/C → approve → apply → verify slow-subset + timings → report)). `data/workflows/research_development.json` + `research_development.md` — **Top-level 12-node loop** `start→orient→version_sync→hypothesis→decide_branch→{experiment,modify_code}→update_knowledge→evaluate→validate→loop→stop` (subgraphs: `kernel_ops.json`, `popu_sim_dev.json`, `stock_analyser_dev.json`). Contracts: `{id,goal,inputs,preconditions,actions,outputs,success,failure,next,mdRef}` via `development/contracts.py`. Handout lifecycle wraps this loop: `data/workflows/handout_implementation.json` + `.md`, driver `scripts/dev/handout_sm.py --handout <ID>` (state key `handout:<ID>`; nodes intake→awaiting_human→baseline→recon→prereg(conditional)→implement→verify→full_gate→close→stop). Session self-improvement: `data/workflows/auto_improvement.json` + `.md` (same driver via `--graph auto_improvement.json --key auto_improvement:<session-id>`; observe→detect→draft→awaiting_human→implement→verify→record→stop; rejections recorded as dismissal memory). Batch 10 addition (2026-12-15): `data/workflows/evidence_sweep.json` + `.md` (enumerate→classify→review→dry-run apply→verify→guard; H84–H87 audit patterns, per-node MCP calls + non-vacuity rule) and enriched `handout_implementation.json` actions (kickoff/tree_hash/gates_run/derived_regen/checklists); pitfalls H83–H87 appended in `batch_execution.md` (§Pitfalls encountered H83–H87, items 23–31) — read before new batch work.
 2. `system_devpt_reports/kernel/README.md` + `usage.md` — Kernel capabilities & per-sim lineage/validity/retrieval docs (lazy-load only when task touches `kernel/**`, topics, signals, logs).
-3. `system_devpt_reports/sim_twn/pie_batch5_handouts/BATCH5_combined_completion_report.md` — Batch 5 complete (H60–H64, 2026-12-11; Batch 6 provisional queue in master §8: mission map, gate recovery II, twin gaps, closure burn-down II (17 left), offer productization needs D5). Earlier: `pie_batch4_handouts/BATCH4_AGENT_HANDOFF.md`. `PROJECT_RULES.md` + `integration/CONTRACT.md` sit in `system_devpt_reports/sim_twn/`.
+3. `system_devpt_reports/sim_twn/pie_batch7_handouts/BATCH7_combined_completion_report.md` — Batch 7 complete (H70–H74, 2026-12-13; Batch 8 candidates in that report: K1 vital-rate mechanism (needs D8′ per-mechanism approval), doc freshness by generation, FF dependency remediation, offer productization (D5 decided), energy-price level, handout_drive chain formalization). Earlier: `pie_batch6_handouts/BATCH6_combined_completion_report.md`. `PROJECT_RULES.md` + `integration/CONTRACT.md` sit in `system_devpt_reports/sim_twn/`.
+
+## Resume point — Batch 11 council cycle (2026-12-17, read this first)
+
+State: **`council_cycle:batch11` SM at `h_author`**; diagram (operator console
+**Council** tab) done through `c_synth`, current = H authors final handouts.
+Blind M/G/X arch reviews, G+X implementations, X verify/reconcile, and C's
+two-pass synthesis are all complete and frozen in
+`system_devpt_reports/sim_twn/batch_authoring/runs/batch11/` (start with
+`CONSOLIDATED_REVIEW.md` + `C_SYNTHESIS.md` §6 statuses). New-agent path:
+`data/workflows/council_cycle.md` → SM status → your node's section.
+
+**Next steps in order:**
+1. Restart once: `python codebase/server.py` (picks up council ctl endpoint +
+   filled-detection fixes) and `opencode service restart` (MCP catalog:
+   `close_prep` schema fields). Hard-refresh the console.
+2. **H turn:** paste `batch_authoring/COMMON_INSTRUCTION.md` + author delta,
+   attach the authoring context pack, paste `C_SYNTHESIS.md` after it; save
+   reply into blank `runs/batch11/CLAUDE_OUTPUT.md` (≤2,000 words, ends
+   `END OF BATCH 11 AUTHORING PACK`). If Claude's limit blocks again:
+   `handout_sm.py --graph council_cycle.json --key council_cycle:batch11
+   advance author_fallback --success output_limit` → standby author writes
+   the remainder, record `author_assignment`.
+3. Console **Advance** (gated on filled `CLAUDE_OUTPUT.md`) → `execute`:
+   dispatch the batch handouts one at a time via `handout_implementation.json`.
+4. Close: cycle report + registries (`NEXT_TURN.md`, `HANDOUT_REGISTRY.md`,
+   PLAN_STATE rows) → SM `done`.
+
+**Update 2026-12-17 (supersedes steps 2–3):** H turn was skipped-unavailable
+via the new console **Skip turn** control; D (DeepSeek, persistent subagent
+`ses_d7dbf240affeV9O529szn91C4m`) standby-authored the batch as
+**D_001–D_005** (`runs/batch11/DEEPSEEK_OUTPUT.md` + `D_REVIEW.md`) — the
+operator namespace rule reserves H-series ids for Claude-authored handouts.
+SM `council_cycle:batch11` is at **`done` (cycle closed 2026-12-18)**;
+**D_001–D_005 complete**
+(AC-C01/AC-C02 safe-half MET; D_003 packets verified — PARKED, selection
+form awaits the operator's sequencing call; D_004 gate/ops spec+checklist
+verified via packet_probe + changed-paths manifest; D_005 governance
+register REG-01..26 verified via `--require-field`, zero governed-file
+mutation; PLAN_STATE + iterations 120–124). **Operator selection recorded
+2026-12-18: A-first, then B** (sequencing only — NOT bisection
+authorization; separate authorization entry in `D_003_decision_packets.md`
+Operator records must be filled before any git command). Combined report:
+`Handouts_completion_review/D_001_D_005_BATCH11_combined_report.md`
+(IMP-D38 open-human-actions index + IMP-D39 status consistency).
+Packet/handout approval never authorizes git bisection, gate unfreeze,
+or timers.
+
+**Update 2026-12-18 (Packet A executed — D_006, iteration 125):** operator
+recorded Packet A authorization; preregistered read-only bisection complete.
+Attribution: commit `787545e` (2026-11-22) — Energy+Material systems default
+to demand mode when config has no `resources` block, replacing legacy flows
+(archived 5/512 → 0/512); both-modes-legacy ablation restores anchor exactly.
+Evidence: `D_006_evidence.md` + `D_006_diff_analysis.md` (D-verified);
+attribution NOT applied to `h88_reconciliation.json` (pointer key added
+IMP-D48; mask-equality proof IMP-D47). **Packet B design complete (D_007,
+iteration 126)** — named KernelDB/retrieval interfaces, negative control,
+R-05 scoreable, falsification target; implementation NOT authorized.
+Next decisions (operator): Packet B implementation approval (separate
+entry in D_003 Operator records), fix-direction handout
+(legacy-by-default vs explicit modes, IMP-D50 constraints).
+
+**Update 2026-12-17 (improvements round applied):** both agents' improvement
+lists implemented (`runs/batch11/IMP_D_R1.md` has per-item status): close
+preflight + date skeleton-fill, `allow_short` rename mode, traceability gate
+(live 26/26), skip-turn standby picker, canonical H88 pack block +
+cited-but-absent + excerpt self-check, COMMON_INSTRUCTION role deltas/verdict
+enum. Restart `server.py` + `opencode service restart` to expose today's
+route/schema edits live (console picker, `allow_short`). Post-close ritual:
+ask D (persistent session `ses_d7dbf240af…`) for delta IMP suggestions after
+every handout close.
+
+**Human decisions pending (full list `CONSOLIDATED_REVIEW.md` §4):** git
+bisection authorization (AC-G01 PARKED), gate-unfreeze for INIT_REFUSED
+probe (AC-X09), timers + D1 off-machine (AC-X10), retention periods via
+counsel, ADR-H83 + `cross_cutting` ratification, ORG-D01…D07, C4 owners,
+and the priority call (drift bisection first vs live-loop fixture first).
+Unresolved dissent preserved in `C_SYNTHESIS.md` §4 — do not overwrite.
+
+Status commands:
+`conda run -n myenv python scripts/dev/handout_sm.py --graph council_cycle.json --key council_cycle:batch11 status`
+(blank templates + pass bundles regenerate idempotently via
+`scripts/dev/council_turn_init.py --cycle batch11`.)
 
 ## Operations pointer map (whole project — open the linked doc for details)
 
@@ -133,10 +232,10 @@ conda run -n myenv python -c "import sys;sys.path.insert(0,'codebase');from deve
 | Kernel graph UI | `kernel_graph/README.md` | `modules/graph_rag/kernel_graph_api.py` (port 8011); `frontend/plugins/kernel_graph.json` |
 | Extension plugins | `frontend/plugins/*.json` | `agent_core/server/plugin_routes.py` (`/api/plugins` list/start/stop/stop-all; guarded startup reap of owned PIDs) |
 | Docs freshness / capability claims | each module `status.md`; `scripts/dev/render_status.py` | `validate_capabilities.py`; `report_freshness_tool` / `report_schema_check_tool` via `develop_validate` |
-| Tests & gates | `scripts/ops/run_tests.py`, `tests/` | pytest fast tier; `smoke_kernel.py`; FireFlow backend **jest** (`cd backend && npm test`) plus bun-only pure suites (`bun test tests/`); no frontend/Playwright tests |
+| Tests & gates | `scripts/ops/run_tests.py`, `tests/` | pytest fast tier; `smoke_kernel.py`; FireFlow backend **jest** (`cd backend && npm test`) plus bun-only pure suites (`bun test tests/`); no frontend/Playwright tests. **Test-tier policy (TST-03/H80):** no test leaves CI permanently — demote to `slow` tier (weekly orchestrator job `slow-tests`, Brief RED-stale >14d, guard `scripts/dev/check_test_tiers.py`) or retire only via `test_retirements.json` entry; `legacy_project_docs/tests/` is not retirement |
 | Handout lifecycle | `data/workflows/handout_implementation.md`, `scripts/dev/handout_sm.py` | state-machine driver (`status/advance/reset/validate`, key `handout:<ID>`); close-out via `pie.close_handout`; long jobs via orchestrator queue (above) |
 | Fresh-session initialize | §Initialize protocol above | MCP/native tool audit + clash flagging, `pie.session_delta` hydration, env sanity probes |
-| Ops / safety | `scripts/ops/healthcheck.py`, `secret_scan.py`, `check_freeze.py` + `data/workflows/freeze.json`, `backup.py`, `check_db_copy.py`, `commit_guard.py` + `commit_guard.json` (`install_commit_guard.py` installs the local hook) | Durability/containment: online backups + sha256 + restore drill shipped (H40/H45/H50); **off-machine UNSATISFIED (D1 deferred)** — git is not a backup, remote public by decision (DUR-02). Full runbook + archaeology: `kernel/usage.md` §Durability (this cell intentionally carries no history). |
+| Ops / safety | `scripts/ops/healthcheck.py`, `secret_scan.py`, `check_freeze.py` + `data/workflows/freeze.json`, `backup.py`, `check_db_copy.py`, `commit_guard.py` + `commit_guard.json` (`install_commit_guard.py` installs the local hook) | Durability/containment: online backups + sha256 + restore drill shipped (H40/H45/H50); per-set freshness (data/workspace/fireflow) + single FireFlow resolver `paths.fireflow()` with unresolved=red (H66/SIG-01); **off-machine UNSATISFIED (D1 deferred)** — git is not a backup, remote public by decision (DUR-02 loophole). Full runbook + archaeology: `kernel/usage.md` §Durability (this cell intentionally carries no history). |
 | Master maps | `00_README_master.md`, `02_roadmap_master.md`, `03_loopholes_and_suggestions.md`, `04_iteration_log.md`, `05_implementation_plan.md` | status/next-task lookup only |
 | External modules | §5–15 descriptors above | FireFlow / control-works use their in-repo `roadmap.md` `Now` marker and descriptor commands |
 
@@ -173,7 +272,8 @@ Plan-mode rule: do NOT re-verify checklist steps 1-5 by reading 10+ implementati
 - **Kernel = semantic validity** `ACTIVE→HISTORICAL` per-sim concept-level (`kernel/validity.py:mark_stale_findings` + `affected_by` via ontology-aware `_load_ontology_concepts()` from `modules/simulators/<sim>/ontology.yaml`).
 - **Consolidated = materialized view** `kernel/compression_engine.py:recompute_consolidated` (`<2` remaining → `HISTORICAL`, else recomputed `avg_delta`).
 - **Single persistence** `data/kernel.db` (SQLite) — no second store (simulation_runs, semantic_nodes, workflow_states all there; stock research ledger lives in `data/market.db` as domain store, findings mirrored to kernel). New stores must be classified in `scripts/ops/store_registry.json` or the H60 store-coverage guard fails (CI + healthcheck).
-- **Module admission (H62, D13-C hybrid):** new modules/packs need a `module.json` descriptor (topic/capability), rules-registry links, `stamps: true`, declared `units`, an invariant or explicit exemption, `job_type` if runs >1 min, and a docs pointer — enforced by the admission guard in `rules_registry.py` for post-baseline modules (baseline in `guards.admission_baseline_modules`); architecture ratchet fails on new import cycles/intra-SCC edges beyond `architecture_baseline`.
+- **Module admission (H62, D13-C hybrid):** new modules/packs need a `module.json` descriptor (topic/capability), rules-registry links, `stamps: true`, declared `units`, an invariant or explicit exemption, `job_type` if runs >1 min, and a docs pointer — enforced by the admission guard in `rules_registry.py` for post-baseline modules (baseline in `guards.admission_baseline_modules`); architecture ratchet fails on new import cycles/intra-SCC edges beyond `architecture_baseline`. Since H69 every baseline module also carries a mission descriptor (purpose/class/level/pillars/entrypoints/stores/tests/owner/last_verified; UNK allowed, counted) and legacy gaps surface in the State Brief `mission` section + `MISSION_MAP.md` instead of failing CI; capability nodes carry mission attributes (MOD-01/MOD-02).
+- **Human-decision records are hash-chained (H77):** `approvals` + `pilot_events` (economy) carry an additive SHA-256 chain (`modules/economy/integrity.py`, append-only `integrity_chain` + per-row `prev_hash`/`entry_hash`); `verify()` is read-only, reports pre-migration rows as `legacy_unlinked` (never retro-chained), and healthcheck turns red on any broken/deleted/re-ordered link. Live migration only via `scripts/ops/migrate_audit_chain.py --check` (dry-run) then `--apply` after recorded human approval + snapshot.
 - **Closed means checked:** an item may be marked closed/DONE only with a named executable check (test, probe, or command) recorded in `system_devpt_reports/sim_twn/rules_registry.json`. Items without one are flagged `UNVERIFIED CLOSURE` in the State Brief until a check exists. `PARTIAL` is a legitimate, stated result — never upgrade evidence to close an item. (Amendment C, approved/applied 2026-12-11, H61.)
 - **Kernel in the loop** every research batch auto-registers one episode finding (`register_episode_finding(episode_summary(rid))` at `run_job` end; topic `sim_stock`); retrieve via `topic_store` hydrate→find/list before new research so contradictions (`contradiction_gate`) and prior evidence guide hypotheses. Durable record is `generic_memory`, not `graph.json` (regenerated view).
 - **Renderer** `data/workflows/workflow_graph.html?graph=research_development.json` handles both legacy array and dict contract nodes.

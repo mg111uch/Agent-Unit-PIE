@@ -5,6 +5,7 @@
       "side": "pro",
       "premise": "Everything that begins to exist has a cause; the universe began to exist; therefore, the universe has a cause.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "William Lane Craig"
@@ -17,6 +18,7 @@
       "side": "pro",
       "premise": "The fundamental constants of the universe are precisely set to allow for life; this precise tuning is improbable and suggests design.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "Richard Swinburne",
@@ -30,6 +32,7 @@
       "side": "pro",
       "premise": "The complexity and apparent purpose in nature suggest an intelligent designer.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "William Paley"
@@ -42,6 +45,7 @@
       "side": "pro",
       "premise": "Objective moral values and duties exist, and the best explanation for their existence is God.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "C.S. Lewis",
@@ -55,6 +59,7 @@
       "side": "pro",
       "premise": "God is defined as the greatest conceivable being; a being that exists is greater than one that does not; therefore, God must exist.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "Anselm of Canterbury",
@@ -68,6 +73,7 @@
       "side": "con",
       "premise": "The existence of immense suffering and evil in the world is incompatible with the existence of an all-powerful, all-knowing, and all-good God.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "David Hume",
@@ -81,6 +87,7 @@
       "side": "con",
       "premise": "There is a lack of compelling, verifiable evidence for the existence of God.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "Bertrand Russell",
@@ -94,6 +101,7 @@
       "side": "con",
       "premise": "The numerous and often contradictory religious claims and scriptures throughout history suggest that they are human constructs rather than divine revelations.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "David Hume",
@@ -107,6 +115,7 @@
       "side": "con",
       "premise": "If a loving and personal God exists, and desires a relationship with humanity, then God would make His existence more evident to sincere seekers.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "J.L. Schellenberg"
@@ -119,6 +128,7 @@
       "side": "con",
       "premise": "Is something pious because the gods love it, or do the gods love it because it is pious? This dilemma challenges the basis of divine command ethics.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "Plato"
@@ -131,6 +141,7 @@
       "side": "neutral",
       "premise": "Theism can be evaluated as a scientific or philosophical hypothesis, with the burden of proof on theists to demonstrate its explanatory power and predictive success.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "Karl Popper",
@@ -144,6 +155,7 @@
       "side": "neutral",
       "premise": "A belief in a creator God who does not intervene in the universe or interact with humanity after creation.",
       "evidence": [],
+      "status": "active",
       "examples": [],
       "sources": [
         "Voltaire",

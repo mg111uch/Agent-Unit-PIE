@@ -1,42 +1,100 @@
-{"note": "Remaining TWN-01 gaps. Do not fill these with estimates; collect a cited value or leave them missing. Each entry records what was checked so the next pass does not repeat it.",
+{
+ "note": "Remaining TWN-01 gaps. Do not fill these with estimates; collect a cited value or leave them missing. Each entry records what was checked so the next pass does not repeat it.",
  "checked": "2026-11-06",
  "cities": {
   "kanpur": {
-   "road_km": {"candidate": "KMC / UP PWD annual report road length for Kanpur Nagar",
-               "why_hard": "city-level road length is not published in one open table; district road statistics aggregate rural roads",
-               "checked": [
-                 {"source": "Kanpur Metro DPR 2017 (RITES 2015 inventory)", "value": 624.3,
-                  "url": "https://upmrcl-media.s3.ap-south-1.amazonaws.com/media/documents/Kanpur_DPR_December_2017.pdf",
-                  "verdict": "rejected — surveyed major-road network by right-of-way only; excludes colony/lane roads, so it is not comparable to Delhi's 18,594 km all-roads total"},
-                 {"source": "Census District Handbook, Kanpur Nagar (2001)", "value": 3446,
-                  "url": "https://censusindia.gov.in/nada/index.php/catalog/43954",
-                  "verdict": "rejected — district total including rural roads, 2000-01"},
-                 {"source": "KMC GIS presentation", "value": 2500,
-                  "url": "http://kmc.up.nic.in/PDF_Files/others/GIS%20Presentation%20for%20Amsterdom%20.pdf",
-                  "verdict": "rejected — land-use line 'Roads and Railways 2500 Km', ambiguous scope, undated"}
-               ]},
-   "power_supply_hours": {"candidate": "UPPCL 'Average Supply Hours at Division' (KESCO divisions)",
-                          "why_hard": "outage hours are reported per feeder, not as one city average",
-                          "checked": [
-                            {"source": "UPPCL Average Supply Hours at Division", "url": "https://feeder.myxenius.com/getAvrghrssuply.php",
-                             "verdict": "unavailable — dynamic endpoint unreachable from this host; no static table published"},
-                            {"source": "UPPCL press statement (2026)", "url": "https://timesofindia.indiatimes.com/city/lucknow/pcl-chief-pushes-for-uninterrupted-power-supply-amid-heatwave/articleshow/131285470.cms",
-                             "verdict": "rejected — state-level target (18 h rural / 24 h urban), not a Kanpur measurement"}
-                          ]}
+   "road_km": {
+    "candidate": "KMC / UP PWD annual report road length for Kanpur Nagar",
+    "why_hard": "city-level road length is not published in one open table; district road statistics aggregate rural roads",
+    "checked": [
+     {
+      "source": "Kanpur Metro DPR 2017 (RITES 2015 inventory)",
+      "value": 624.3,
+      "url": "https://upmrcl-media.s3.ap-south-1.amazonaws.com/media/documents/Kanpur_DPR_December_2017.pdf",
+      "verdict": "rejected \u2014 surveyed major-road network by right-of-way only; excludes colony/lane roads, so it is not comparable to Delhi's 18,594 km all-roads total"
+     },
+     {
+      "source": "Census District Handbook, Kanpur Nagar (2001)",
+      "value": 3446,
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/43954",
+      "verdict": "rejected \u2014 district total including rural roads, 2000-01"
+     },
+     {
+      "source": "KMC GIS presentation",
+      "value": 2500,
+      "url": "http://kmc.up.nic.in/PDF_Files/others/GIS%20Presentation%20for%20Amsterdom%20.pdf",
+      "verdict": "rejected \u2014 land-use line 'Roads and Railways 2500 Km', ambiguous scope, undated"
+     },
+     {
+      "source": "UP DES Table 50 (dir. of Economics & Statistics, UP)",
+      "value": null,
+      "url": "http://updes.up.nic.in/spatrika/engspatrika/graphical/table50.asp",
+      "verdict": "rejected H74 re-check \u2014 district pakka-road length incl. rural roads; not comparable to Delhi all-roads city total (same scope mismatch as Census 2001 rejection)"
+     },
+     {
+      "source": "KMC roads TOI 2021 (1,219 roads, 737 km)",
+      "value": 737,
+      "url": "https://timesofindia.indiatimes.com/city/kanpur/officials-asked-to-complete-road-repair-work-by-nov-end/articleshow/87069921.cms",
+      "verdict": "rejected H74 re-check \u2014 municipal roads only (KMC jurisdiction), excludes PWD/other-agency city roads; scope mismatch vs Delhi total"
+     }
+    ]
+   },
+   "power_supply_hours": {
+    "candidate": "UPPCL 'Average Supply Hours at Division' (KESCO divisions)",
+    "why_hard": "outage hours are reported per feeder, not as one city average",
+    "checked": [
+     {
+      "source": "UPPCL Average Supply Hours at Division",
+      "url": "https://feeder.myxenius.com/getAvrghrssuply.php",
+      "verdict": "unavailable \u2014 dynamic endpoint unreachable from this host; no static table published"
+     },
+     {
+      "source": "UPPCL press statement (2026)",
+      "url": "https://timesofindia.indiatimes.com/city/lucknow/pcl-chief-pushes-for-uninterrupted-power-supply-amid-heatwave/articleshow/131285470.cms",
+      "verdict": "rejected \u2014 state-level target (18 h rural / 24 h urban), not a Kanpur measurement"
+     }
+    ]
+   }
   },
   "delhi": {
-   "power_supply_hours": {"candidate": "DERC performance report / BSES-Tata outage data",
-                          "why_hard": "three discoms with different feeder reliability; no single city series",
-                          "checked": [
-                            {"source": "CEEW IRES 2020 (Delhi households)", "value": ">23",
-                             "url": "https://www.ceew.in/sites/default/files/CEEW-State-of-electricity-access-Executive-Summary-1.pdf",
-                             "verdict": "rejected — reported as '>23 h/day', a bound not a value; household survey, 2020"},
-                            {"source": "DERC / DISCOM monthly performance reports", "url": "https://www.derc.gov.in/sites/default/files/Final_DERC_Aug24.pdf",
-                             "verdict": "rejected — feeder-wise outages and standards-of-performance cases, no city average supply hours"},
-                            {"source": "The Leap Journal, Delhi outages 2024-25", "url": "https://blog.theleapjournal.org/2025/12/an-analysis-of-electricity-outages-in.html",
-                             "verdict": "rejected — zone-wise outage days/intensity; deriving supply hours would be an estimate"}
-                          ]}
+   "power_supply_hours": {
+    "candidate": "DERC performance report / BSES-Tata outage data",
+    "why_hard": "three discoms with different feeder reliability; no single city series",
+    "checked": [
+     {
+      "source": "CEEW IRES 2020 (Delhi households)",
+      "value": ">23",
+      "url": "https://www.ceew.in/sites/default/files/CEEW-State-of-electricity-access-Executive-Summary-1.pdf",
+      "verdict": "rejected \u2014 reported as '>23 h/day', a bound not a value; household survey, 2020"
+     },
+     {
+      "source": "DERC / DISCOM monthly performance reports",
+      "url": "https://www.derc.gov.in/sites/default/files/Final_DERC_Aug24.pdf",
+      "verdict": "rejected \u2014 feeder-wise outages and standards-of-performance cases, no city average supply hours"
+     },
+     {
+      "source": "The Leap Journal, Delhi outages 2024-25",
+      "url": "https://blog.theleapjournal.org/2025/12/an-analysis-of-electricity-outages-in.html",
+      "verdict": "rejected \u2014 zone-wise outage days/intensity; deriving supply hours would be an estimate"
+     },
+     {
+      "source": "DERC Aug 2024 SOP format (BSES Rajdhani, monthly)",
+      "value": null,
+      "url": "https://www.derc.gov.in/sites/default/files/Final_DERC_Aug24.pdf",
+      "verdict": "rejected H74 re-check \u2014 single-discom single-month standards-of-performance format (SAIDI 0.142, units-period ambiguous); deriving a city supply-hours average would be an estimate"
+     }
+    ]
+   }
   }
  },
- "next": "Re-run scripts/sim/twins/twin_coverage.py after adding rows; it prints remaining missing fields. Do not add a row from the 'checked' lists without a scope field (see TWN-01 in 03_loopholes_and_suggestions.md)."
+ "next": "Re-run scripts/sim/twins/twin_coverage.py after adding rows; it prints remaining missing fields. Do not add a row from the 'checked' lists without a scope field (see TWN-01 in 03_loopholes_and_suggestions.md).",
+ "h74_rechecked": "2026-12-13",
+ "h74_resolved": {
+  "kanpur.power_supply_hours": {
+   "value": 23.26,
+   "source": "toi_uppcl_kesco_heatwave_aprmay2025",
+   "note": "Apr-May 2025 heatwave-period average (press-report); annual-average series still wanted \u2014 see approval requests in H74 report"
+  }
+ },
+ "note_h74": "H74 re-verified 2026-12-13: Delhi water_supply_mld ingested from ES 2023-24 Statement 13.5 (4540 MLD, 2023); Kanpur road_km re-rejected (UP DES Table 50 district scope; KMC 737 km municipal-only scope); Delhi power re-rejected (DERC Aug-24 is BSES-Rajdhani single-discom monthly SOP, SAIDI 0.142, no city average); Kanpur water_supply_mld candidates stale/conflicting (385 MLD supplied, 2012 case study) rejected as stale."
 }

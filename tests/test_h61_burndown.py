@@ -10,7 +10,7 @@ import closure_checks as cc  # noqa: E402
 NEW15 = ["REV-02", "REV-03", "KRN-08", "SIM-01", "TWN-01", "DBT-01", "FIN-03",
          "FIN-05", "FIN-08", "INT-03", "INT-05", "REV-04", "REV-07", "DUR-01",
          "STR-01"]
-EXPECTED_PARTIAL = {"SIM-01", "TWN-01"}
+EXPECTED_PARTIAL = {"SIM-01"}  # TWN-01 flipped VERIFIED in H74 (kanpur 3 cited rows)
 
 
 def test_all_15_probes_run_no_failed():
@@ -48,7 +48,8 @@ def test_negative_twn_entry_detector():
     assert cc._twn_entry_ok({"source": "s", "url": "u", "license": "l"}) is True
     assert cc._twn_entry_ok({"source": "s", "license": "l"}) is False
     r = cc.twn01_twin_coverage()
-    assert r["status"] == "PARTIAL" and "kanpur" in r["evidence"]
+    # H74: kanpur reached 3 cited rows (power_supply_hours ingested) -> VERIFIED.
+    assert r["status"] == "VERIFIED" and "kanpur" in r["evidence"]
 
 
 def test_negative_economic_count_detector():

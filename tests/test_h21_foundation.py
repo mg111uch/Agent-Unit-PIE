@@ -87,6 +87,7 @@ def test_ledger_accepts_disjoint_years_and_requires_declared_slices():
     assert any("declares no slices" in p for p in ledger.check(undeclared))
 
 
+@pytest.mark.slow
 def test_live_gate_ledger_is_clean():
     from modules.simulators.popula_dyn.ext.gates import run_all
     report = run_all()

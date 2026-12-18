@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 import sys
 from pathlib import Path
 from typing import Iterable, List, Tuple
@@ -49,15 +50,49 @@ ALLOW_MARKERS = ("<", ">", "$", "{", "}", "your", "example", "redacted",
                  "secrets.", "token_urlsafe", "location.", "getenv", "os.environ")
 
 
-def _skip(path: Path) -> bool:
+def _is_env(path: Path) -> bool:
+    return path.name == ".env" or (path.name.startswith(".env.")
+                                   and path.name != ".env.example")
+
+
+def _git_state(path: Path, root: Path) -> Tuple[bool, bool]:
+    """(tracked, ignored) for a root-relative path. Fail-safe: unknown ->
+    tracked, so the file is scanned."""
+    try:
+        rel = str(path)
+        tracked = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", "--", rel], cwd=root,
+            capture_output=True, text=True, timeout=15).returncode == 0
+        ignored = subprocess.run(
+            ["git", "check-ignore", "-q", "--", rel], cwd=root,
+            capture_output=True, text=True, timeout=15).returncode == 0
+        return tracked, ignored
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return True, False
+
+
+def _env_skip(tracked: bool, ignored: bool) -> bool:
+    """H78: a local env file is safe to skip only when untracked AND gitignored."""
+    return (not tracked) and ignored
+
+
+def _skip(path: Path, root: Path | None = None) -> bool:
     if path.suffix.lower() in SKIP_SUFFIXES:
         return True
+    # H70/H78: local env files are required runtime config and gitignored, so
+    # scanning every host's configured values makes CI permanently red. H78
+    # tightens the skip: only a file that is *untracked and gitignored* may be
+    # skipped; a tracked `.env` (or unknown git state) is scanned. `.env.example`
+    # is always scanned.
+    if _is_env(path):
+        tracked, ignored = _git_state(path, root) if root else (True, False)
+        return _env_skip(tracked, ignored)
     return any(part in SKIP_DIRS for part in path.parts)
 
 
 def _files(root: Path) -> Iterable[Path]:
     for p in root.rglob("*"):
-        if p.is_file() and not _skip(p.relative_to(root)):
+        if p.is_file() and not _skip(p.relative_to(root), root):
             yield p
 
 
@@ -100,18 +135,20 @@ def main(argv: List[str]) -> int:
     if a.all:
         SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv"}
 
+    files = list(_files(root))
     hits: List[dict] = []
-    for f in _files(root):
+    for f in files:
         hits.extend(scan(f, root))
 
     if a.json:
         import json
-        print(json.dumps({"hits": hits, "files_scanned": sum(1 for _ in _files(root))}, indent=1))
+        print(json.dumps({"hits": hits, "files_scanned": len(files)}, indent=1))
     else:
         for h in hits:
             print(f"{h['file']}:{h['line']}  {h['kind']}")
-        print(f"{len(hits)} hit(s)")
-    return 1 if hits else 0
+        print(f"{len(hits)} hit(s); files_scanned={len(files)}")
+    # H71 non-vacuity: scanning nothing is red, never a green secret scan.
+    return 1 if (hits or not files) else 0
 
 
 if __name__ == "__main__":

@@ -71,6 +71,35 @@ CO2_PER_CAPITA = base.SourceSpec(
     validator=_csv_check("CO₂ emissions per capita"),
 )
 
+SPACE_OBJECTS = base.SourceSpec(
+    source_id="owid_space_objects_launched",
+    url="https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space.csv",
+    format="csv",
+    license="Our World in Data, CC BY 4.0 (UNOOSA data via OWID)",
+    notes="Annual objects launched into outer space by launching authority "
+          "(satellites, probes, landers, crewed spacecraft, station elements). "
+          "Org-attributed joint launches (ESA/EU/operators) carry no ISO code "
+          "and are excluded from country sums by the country-code filter (H67).",
+    units="objects launched per year",
+    geography_level="country",
+    filename="owid_space_objects_launched.csv",
+    validator=_csv_check("Annual number of objects launched into outer space"),
+)
+
+FOSSIL_FUEL_PRICE_INDEX = base.SourceSpec(
+    source_id="owid_fossil_fuel_price_index",
+    url="https://ourworldindata.org/grapher/fossil-fuel-price-index.csv",
+    format="csv",
+    license="Our World in Data, CC BY 4.0 (Energy Institute / S&P Global Platts via OWID)",
+    notes="Fossil fuel price indices (2019=100): coal, oil spot crude, gas. "
+          "Candidate energy-price series held REVIEW in H68: an index, not a "
+          "$/kg_oe level for the engine capex basket.",
+    units="index 2019=100",
+    geography_level="country",
+    filename="owid_fossil_fuel_price_index.csv",
+    validator=_csv_check("Oil spot crude price index"),
+)
+
 SPECS = (LCOE, SOLAR_CAPACITY, CRUDE_BIRTH)
 
 
@@ -113,5 +142,6 @@ def world_pair(lcoe_path: str | Path, capacity_path: str | Path,
             "capacity": [capacity[y] for y in years]}
 
 
-__all__ = ["LCOE", "SOLAR_CAPACITY", "CRUDE_BIRTH", "SPECS", "fetch",
+__all__ = ["LCOE", "SOLAR_CAPACITY", "CRUDE_BIRTH", "CO2_PER_CAPITA",
+           "SPACE_OBJECTS", "FOSSIL_FUEL_PRICE_INDEX", "SPECS", "fetch",
            "parse", "world_pair"]

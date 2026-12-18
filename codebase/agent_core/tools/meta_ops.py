@@ -184,6 +184,23 @@ def cross_file_edit(input_data) -> ToolResult:
         return ToolResult(ok=False, message=f"cross_file_edit error: {e}")
 
 
+_FROZEN_CACHE: set | None = None
+
+
+def _frozen_files() -> set:
+    """Freeze-manifest paths (H01) — pre-edit warning source (H69 lesson)."""
+    global _FROZEN_CACHE
+    if _FROZEN_CACHE is None:
+        try:
+            man_path = os.path.join(str(WORKSPACE_ROOT),
+                                    "system_devpt_reports/sim_twn/frozen_manifest.json")
+            man = json.loads(open(man_path, encoding="utf-8").read())
+            _FROZEN_CACHE = set((man.get("files") or {}).keys())
+        except Exception:  # noqa: BLE001 - warning must never break checks
+            _FROZEN_CACHE = set()
+    return _FROZEN_CACHE
+
+
 def _find_match_lines(content: str, old: str) -> list[int]:
     if "\n" in old:
         idx = content.find(old)
@@ -247,9 +264,12 @@ def check_before_edit(input_data) -> ToolResult:
             with open(full, "r", encoding="utf-8") as f:
                 content = f.read()
             lines = _find_match_lines(content, old)
+            rel = os.path.relpath(full, WORKSPACE_ROOT).replace(os.sep, "/")
+            frozen = "  [FROZEN: freeze-manifested file — edit needs approved manifest update]" \
+                if rel in _frozen_files() else ""
             if len(lines) == 1:
                 ok_count += 1
-                results.append(f"[edit {i}] OK — 1 match at line {lines[0]}  ({path})")
+                results.append(f"[edit {i}] OK — 1 match at line {lines[0]}  ({path}){frozen}")
             elif not lines:
                 close = _closest_line(content, old)
                 hint = f"  closest: line {close[0]}: \"{close[1]}\"" if close else ""

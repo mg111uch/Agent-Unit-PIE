@@ -19,7 +19,9 @@ from modules.economy import ledger, agent_identity
 TEMPLATE_FOR = {"supplier discovery": "supplier_discovery_100",
                 "product catalogue": "price_collection_50",
                 "lead list": "price_collection_50",
-                "price collection": "price_collection_50"}
+                "price collection": "price_collection_50",
+                "catalogue cleaning": "catalogue_cleaning_100",
+                "data cleaning": "catalogue_cleaning_100"}
 
 SEEDS = [
     {"company": "DN Solutions India", "region": "Bengaluru, Karnataka", "industry": "machine tools", "problem": "supplier discovery", "evidence": ["Rs.600cr first India plant opened Aug 2026 (The Hindu)", "80% localisation by parts count, targeting domestic sourcing"], "triggers": ["new plant"], "estimated_monthly_value": 200000, "recommended_pilot": 8000, "contactability": 0.3, "confidence": 0.72, "source": "press"},
@@ -45,8 +47,14 @@ SEEDS = [
 ]
 
 
+REVENUE_UNIT_ID = "unit:pie_operator"  # D14 (decision pack #2, approved 2026-12-13)
+
+
 def main(persist: bool = True, gem_path: str | None = None) -> dict:
     bundle = collect("manual", SEEDS)
+    if bundle.get("skipped"):
+        # H70: a seed dropped at ingestion must be loud, never silent.
+        raise RuntimeError(f"seed(s) rejected at ingestion: {bundle['skipped']}")
     if gem_path:
         # REV-02: a human-downloaded GeM export is a real source, not a stub.
         from modules.economy.sources import gem_csv
@@ -73,7 +81,9 @@ def main(persist: bool = True, gem_path: str | None = None) -> dict:
             ledger.record_prospect({**{k: r[k] for k in (
                 "prospect_id", "company", "problem", "region", "industry",
                 "evidence", "triggers", "estimated_monthly_value",
-                "recommended_pilot", "contactability", "confidence")}, **fields})
+                "recommended_pilot", "contactability", "confidence",
+                "source", "source_ref", "source_date", "contact_type",
+                "no_contact")}, **fields, "unit_id": REVENUE_UNIT_ID})
             persisted += 1
     report = {"prospects": len(ranked), "persisted": persisted,
               "gem_import": bool(gem_path),

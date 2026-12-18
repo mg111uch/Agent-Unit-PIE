@@ -1,0 +1,248 @@
+{
+  "meta": {
+    "id": "d8prime_mechanism",
+    "goal": "One D8' mechanism attempt (formalized from H79/K3): oracle upper-bound eligibility -> hashed pre-registration -> implement in ext/ only -> evaluate held-out ONCE via orchestrator gates job -> verdict by the pre-registered falsifier (binding even when the primary succeeds) -> rollback-by-switch or keep -> strike accounting. Sub-loop of research_development for popula_dyn-class engines; driven standalone or under a handout. The graph enforces evidence order (oracle before prereg before code before evaluation); oracle design per gate and mechanism shape stay agent judgement.",
+    "subgraphs": ["research_development.json"],
+    "determinism": "LLM supplies oracle_report/preregistration/gate_report/verdict artifacts; engine enforces transitions. Human gates are explicit: per-mechanism approval recorded at start (never fake-advanced), PARTIAL verdict routes to awaiting_human. Stop-after-Step-A (no eligible mechanism) is a valid PASS outcome. Drivable via handout_sm.py --graph d8prime_mechanism.json --key mech:<id>.",
+    "persistence": "Single SQLite data/kernel.db — workflow_states keyed 'mech:<id>' for this graph; per-handout SM (if nested) keyed 'handout:<ID>'.",
+    "token_discipline": "pie.file_skeleton/pie.md_outline before reads; gate JSONs via pie.structured_read/artifact_digest; tail every shell output; analysis-copy scripts live in /tmp scratch and are never imported by production."
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "goal": "Bind one mechanism attempt; record the human per-mechanism approval verbatim",
+      "inputs": [],
+      "preconditions": [],
+      "actions": [
+        "pie.handout_kickoff({handout}) if nested under a handout; else pie.session_delta({}) + pie.env_probe({})",
+        "record approval verbatim (which card, or let-Step-A-decide) — an approval to attempt is not approval of any specific mechanism until eligibility rules"
+      ],
+      "outputs": ["packet"],
+      "success": ["entered"],
+      "failure": ["blocked"],
+      "next": ["recon"],
+      "mdRef": "d8prime_mechanism.md#start",
+      "color": "#dae8fc", "shape": "ellipse", "x": 0, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "recon",
+      "goal": "Extension points, gate mechanics, splits, oracle supply routes, job costs — read-only",
+      "inputs": ["packet"],
+      "preconditions": ["entered"],
+      "actions": [
+        "pie.file_skeleton on the engine extension area (ext/), the target gate modules, and the splits module",
+        "answer per gate: what does the scored path actually consume (config params? observed series? standalone helpers?) — oracle design follows from this, not from prose cards",
+        "check orchestrator job definitions + costs (gates job ~20s) and that frozen files exclude the intended attach point",
+        "pie.recon_pack if a handout file drives the attempt"
+      ],
+      "outputs": ["recon_report"],
+      "success": ["recon_ready"],
+      "failure": ["blocked"],
+      "next": ["oracle", "awaiting_human"],
+      "mdRef": "d8prime_mechanism.md#recon",
+      "color": "#dae8fc", "shape": "rect", "x": 200, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "oracle",
+      "goal": "Step A: per-gate oracle upper bounds in analysis copies (scratch only, discarded)",
+      "inputs": ["recon_report"],
+      "preconditions": ["recon_ready"],
+      "actions": [
+        "write oracle scripts under /tmp scratch ONLY (heredoc pitfall: write files, never conda heredocs); production imports nothing from scratch",
+        "per candidate: feed the observed path exogenously (or the exact free-parameter bound the gate mechanics allow) and re-score its primary gates; record bound vs held-out pass bar per gate",
+        "state infeasible oracles honestly (missing vault series = bound equals baseline, recorded as such — do not invent data)",
+        "pie.artifact_digest on gate/diagnosis JSONs instead of dumping them"
+      ],
+      "outputs": ["oracle_report"],
+      "success": ["bounds_ready"],
+      "failure": ["blocked"],
+      "next": ["eligibility", "awaiting_human"],
+      "mdRef": "d8prime_mechanism.md#oracle",
+      "color": "#dae8fc", "shape": "rect", "x": 400, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "eligibility",
+      "goal": "Apply the eligibility rule mechanically: bound must cross the held-out threshold on the primary gates",
+      "inputs": ["oracle_report"],
+      "preconditions": ["bounds_ready"],
+      "actions": [
+        "a mechanism is eligible only if its oracle bound crosses its primary held-out threshold (a gate already passing at baseline gives no headroom — not eligible)",
+        "exactly one mechanism proceeds; ties/ambiguity go to awaiting_human with the bound table, not to agent preference"
+      ],
+      "outputs": ["eligibility"],
+      "success": ["eligible", "ineligible"],
+      "failure": [],
+      "next": ["prereg", "stop_report"],
+      "mdRef": "d8prime_mechanism.md#eligibility",
+      "color": "#fff2cc", "shape": "rect", "x": 600, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "stop_report",
+      "goal": "No eligible mechanism: report bounds + decision and stop (valid PASS outcome, nothing implemented)",
+      "inputs": ["eligibility"],
+      "preconditions": ["ineligible"],
+      "actions": ["write the Step-A report into the handout/docs (bounds table per gate, why each card failed eligibility, what data would change the answer)"],
+      "outputs": ["stop_report"],
+      "success": ["reported"],
+      "failure": [],
+      "next": ["stop"],
+      "mdRef": "d8prime_mechanism.md#stop_report",
+      "color": "#dae8fc", "shape": "rect", "x": 600, "y": 400, "w": 180, "h": 80
+    },
+    {
+      "id": "prereg",
+      "goal": "Hash the pre-registration BEFORE any engine code exists; predictions capped by oracle bounds",
+      "inputs": ["eligibility"],
+      "preconditions": ["eligible"],
+      "actions": [
+        "fill the D8prime template (hypothesis, primary/secondary gates with magnitudes, falsifier, regression watch, leakage + overfit guards, ablation definition, stop rule)",
+        "sha256 the file and record hash + timestamp in produced BEFORE touching engine code (timestamp order is the audit trail)",
+        "pie.check_before_edit on planned edit targets (frozen paths are flagged — never edit them)"
+      ],
+      "outputs": ["preregistration"],
+      "success": ["preregistered"],
+      "failure": ["blocked"],
+      "next": ["implement", "awaiting_human"],
+      "mdRef": "d8prime_mechanism.md#prereg",
+      "color": "#dae8fc", "shape": "rect", "x": 800, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "implement",
+      "goal": "Implement exactly one mechanism in the extension area; parameters fitted on the training window only",
+      "inputs": ["preregistration"],
+      "preconditions": ["preregistered"],
+      "actions": [
+        "pie.file_skeleton before editing; smallest attach point; frozen files/thresholds/gate definitions untouched",
+        "fitting code takes an explicit train list and refuses held-out rows (leakage test with negative control, written before the fit is trusted)",
+        "ablation switch must reproduce the old arithmetic exactly (unit bit-for-bit test)",
+        "pie.json_patch_lines for params-registry edits (validated JSON); sourced-provenance/budget consequences checked via pie.gate_loop EARLY (registry consumers: active budget, provenance completeness, defaults-in-range, ledger overlaps, units coverage)"
+      ],
+      "outputs": ["changed_files"],
+      "success": ["implementation_done"],
+      "failure": ["blocked"],
+      "next": ["evaluate_once", "awaiting_human"],
+      "mdRef": "d8prime_mechanism.md#implement",
+      "color": "#dae8fc", "shape": "rect", "x": 1000, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "evaluate_once",
+      "goal": "Single held-out evaluation via orchestrator gates job; no re-tuning after viewing results",
+      "inputs": ["changed_files"],
+      "preconditions": ["implementation_done"],
+      "actions": [
+        "shell: orchestrator.py submit --type gates --entrypoint scripts/sim/engine/run_gates.py (note: identical specs dedupe to the existing succeeded job — use --force only for the mandated ablation re-run, and record which happened)",
+        "shell: orchestrator.py worker --once (one heavy job at a time); record job id + wall_s from orchestrator status",
+        "infra failure (job error, not gate movement): pie.gate_triage + rerun the job — that is not a mechanism evaluation",
+        "before/after 11-gate table assembled from the recorded baseline (ablation/Step-A artifacts), never from memory"
+      ],
+      "outputs": ["gate_report"],
+      "success": ["evaluated"],
+      "failure": ["infra_failed"],
+      "next": ["verdict", "evaluate_once"],
+      "mdRef": "d8prime_mechanism.md#evaluate_once",
+      "color": "#dae8fc", "shape": "rect", "x": 1200, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "verdict",
+      "goal": "Rule the verdict by the pre-registered falsifier — binding even when the primary gate passes",
+      "inputs": ["gate_report", "preregistration"],
+      "preconditions": ["evaluated"],
+      "actions": [
+        "SUCCESS only if primary gates move as predicted AND no falsifier/regression condition fires; any falsifier condition (incl. secondary bounds) => FAILURE",
+        "PARTIAL only where the preregistration itself defines an intermediate outcome — never invented post-hoc",
+        "update the stop-rule strike count (two consecutive failures pause all mechanism work for re-diagnosis)"
+      ],
+      "outputs": ["verdict"],
+      "success": ["mechanism_success", "mechanism_failure", "mechanism_partial"],
+      "failure": [],
+      "next": ["rollback_or_keep", "awaiting_human"],
+      "mdRef": "d8prime_mechanism.md#verdict",
+      "color": "#fff2cc", "shape": "rect", "x": 1400, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "rollback_or_keep",
+      "goal": "FAILURE: disable by switch (default = ablation) and restore baseline rows; SUCCESS: keep fitted default; record either way",
+      "inputs": ["verdict"],
+      "preconditions": ["mechanism_success", "mechanism_failure"],
+      "actions": [
+        "pie.json_patch_lines or python load/dump for the params-registry default/status change (frozen status when rejected — check active-budget consumers)",
+        "ablation gates run (orchestrator, --force) reproduces baseline rows bit-for-bit — this mandated control run is not a re-evaluation",
+        "pie.derived_regen({}) if gates/model_gaps derivatives went stale; pie.file_diff spot-checks instead of re-reads"
+      ],
+      "outputs": ["rollback_report"],
+      "success": ["settled"],
+      "failure": ["blocked"],
+      "next": ["close", "awaiting_human"],
+      "mdRef": "d8prime_mechanism.md#rollback_or_keep",
+      "color": "#dae8fc", "shape": "rect", "x": 1400, "y": 400, "w": 180, "h": 80
+    },
+    {
+      "id": "awaiting_human",
+      "goal": "Human gate for ambiguous cases (eligibility ties, PARTIAL verdicts, blocked states)",
+      "inputs": ["verdict", "eligibility"],
+      "preconditions": [],
+      "actions": ["present the bound/gate tables + the exact decision needed; record verbatim; never fake-advance"],
+      "outputs": ["human_decision"],
+      "success": ["approved", "deferred"],
+      "failure": ["deferred"],
+      "next": ["rollback_or_keep", "prereg", "stop"],
+      "mdRef": "d8prime_mechanism.md#awaiting_human",
+      "color": "#fff2cc", "shape": "rect", "x": 600, "y": 600, "w": 180, "h": 80
+    },
+    {
+      "id": "close",
+      "goal": "Close the attempt: tables, hashes, strike count, docs, guards",
+      "inputs": ["rollback_report", "gate_report"],
+      "preconditions": ["settled"],
+      "actions": [
+        "engine tree hash after (sorted-file sha256 manifest) + frozen hash check via CI freeze step",
+        "MECH-01 guard: preregistration hash recorded before implementation + ablation equality test present (tests/test_h79_k3.py pattern)",
+        "docs: protocol first-application note, validation ledger, READMEs history; pie.close_handout({dry_run}) -> confirm when nested under a handout"
+      ],
+      "outputs": ["close_report"],
+      "success": ["closed"],
+      "failure": ["blocked"],
+      "next": ["stop"],
+      "mdRef": "d8prime_mechanism.md#close",
+      "color": "#dae8fc", "shape": "rect", "x": 1600, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "stop",
+      "goal": "Terminal",
+      "inputs": [],
+      "preconditions": [],
+      "actions": [],
+      "outputs": [],
+      "success": ["done"],
+      "failure": [],
+      "next": [],
+      "mdRef": "d8prime_mechanism.md#stop",
+      "color": "#dae8fc", "shape": "ellipse", "x": 1800, "y": 200, "w": 180, "h": 80
+    }
+  ],
+  "edges": [
+    ["start", "recon", "entered", []],
+    ["recon", "oracle", "recon_ready", []],
+    ["recon", "awaiting_human", "blocked", []],
+    ["oracle", "eligibility", "bounds_ready", []],
+    ["oracle", "awaiting_human", "blocked", []],
+    ["eligibility", "prereg", "eligible", []],
+    ["eligibility", "stop_report", "ineligible", []],
+    ["stop_report", "stop", "reported", []],
+    ["prereg", "implement", "preregistered", []],
+    ["prereg", "awaiting_human", "blocked", []],
+    ["implement", "evaluate_once", "implementation_done", []],
+    ["implement", "awaiting_human", "blocked", []],
+    ["evaluate_once", "verdict", "evaluated", []],
+    ["evaluate_once", "evaluate_once", "infra_failed", []],
+    ["verdict", "rollback_or_keep", "mechanism_success", []],
+    ["verdict", "rollback_or_keep", "mechanism_failure", []],
+    ["verdict", "awaiting_human", "mechanism_partial", []],
+    ["rollback_or_keep", "close", "settled", []],
+    ["rollback_or_keep", "awaiting_human", "blocked", []],
+    ["awaiting_human", "rollback_or_keep", "approved", []],
+    ["awaiting_human", "prereg", "approved", []],
+    ["awaiting_human", "stop", "deferred", []],
+    ["close", "stop", "closed", []]
+  ]
+}

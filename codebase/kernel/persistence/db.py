@@ -26,6 +26,16 @@ def _note_lock(exc: BaseException) -> None:
         LOCK_STATS["last_error"] = str(exc)
         LOCK_STATS["last_at"] = time.time()
 
+# H74 stats hygiene: smoke/test ghost tool names (recorded by timing
+# probes) pollute dormancy reports forever. Excluded at record time and
+# purged from existing rows; batch_* variant names are REAL tools and stay.
+_TOOL_STATS_EXCLUDE = {"ghost_tool_xyz", "boom_timing_smoke", "echo_timing_smoke"}
+
+
+def _tool_stats_excluded(tool_name: str) -> bool:
+    return tool_name in _TOOL_STATS_EXCLUDE or tool_name.endswith("_timing_smoke")
+
+
 SCHEMA_SQL = """
 CREATE TABLE IF NOT EXISTS logs (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -211,7 +221,10 @@ class KernelDB:
         if self.read_only:
             return self.ro_conn
         if self._conn is None:
-            self._conn = sqlite3.connect(str(self.db_path))
+            # check_same_thread=False: MCP server calls tools from worker
+            # threads while this singleton was created on the main thread
+            # (H65/H69 lesson: ProgrammingError silently broke pie persist).
+            self._conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
             self._conn.row_factory = sqlite3.Row
             self._conn.execute("PRAGMA journal_mode=WAL")
             self._conn.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")
@@ -739,6 +752,8 @@ class KernelDB:
     # --- TOOL STATS ---
 
     def record_tool_call(self, tool_name: str, duration_ms: float = 0, is_error: bool = False, output_chars: int = 0, input_chars: int = 0):
+        if _tool_stats_excluded(tool_name):
+            return  # H74 hygiene: test/smoke ghost names never enter stats
         # token_estimate counts BOTH sides (args in + result out) / 4 — the
         # input side was previously invisible in the stats.
         if not getattr(self, "_tool_stats_input_col", False):

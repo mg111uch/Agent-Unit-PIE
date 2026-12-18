@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+pytestmark = pytest.mark.slow  # H80: restored to slow tier (weekly cadence, never only in legacy)
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "codebase"))
 
@@ -95,9 +97,12 @@ def test_g11_registered_with_slices_and_split():
     assert row["split"]["by"] == "country_hash"
 
 
-def test_wpp_panel_has_no_age_structure():
+def test_wpp_panel_age_structure_fetched():
+    # H68: WPP age5 shares fetched into the vault (derived JSON present);
+    # the compact panel itself still carries no shares (see availability).
     rows = data.panel()
     cov = data.coverage(rows)
-    assert cov["source_id"] == "wpp_2024" and cov["age_structure"] is False
+    assert cov["source_id"] == "wpp_2024" and cov["age_structure"] is True
+    assert data.age_shares()
     assert data.availability(rows)["age_structure_gap"] == \
         "h27_wpp_age_structure"

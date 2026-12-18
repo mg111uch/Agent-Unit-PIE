@@ -1,11 +1,36 @@
 {
   "schema": "ff_audit/1",
-  "measured_at": "2026-12-07",
+  "measured_at": "2026-12-14",
   "npm": "11.21.3",
-  "backend": {"critical": 3, "high": 20, "moderate": 24, "low": 3, "total": 50},
-  "frontend_before": {"critical": 4, "high": 19, "moderate": 26, "low": 2, "total": 51},
-  "frontend": {"critical": 3, "high": 18, "moderate": 27, "low": 2, "total": 50},
+  "backend_before": {
+    "critical": 3,
+    "high": 20,
+    "moderate": 24,
+    "low": 3,
+    "total": 50
+  },
+  "backend": {
+    "critical": 1,
+    "high": 3,
+    "moderate": 20,
+    "low": 2,
+    "total": 26
+  },
+  "frontend_before": {
+    "critical": 3,
+    "high": 18,
+    "moderate": 27,
+    "low": 2,
+    "total": 50
+  },
+  "frontend": {
+    "critical": 0,
+    "high": 4,
+    "moderate": 19,
+    "low": 0,
+    "total": 23
+  },
   "next_installed": "15.5.29",
   "next_fix": "15.5.29",
-  "note": "Next critical resolved; remaining `next` moderate is transitive postcss and needs Next 16.5.0 (semver-major). No automatic fix applied."
+  "note": "H76: non-major audit fix applied (backend 50->26, frontend 50->23); remaining advisories are major-only (sqlite3/next chains) or dev-only and are all in fireflow_accepted_risks.json (guard: scripts/dev/check_ff_accepted_risks.py, rule SEC-01). Next critical resolved earlier; remaining `next` moderate needs Next 16.x (semver-major, not applied)."
 }

@@ -1,6 +1,8 @@
 # Digital Twins Status
 _Last verified: 2026-09-15_
 
+<!-- generated-status: 2026-12-15 -->
+
 ## Current State
 - Kanpur + Delhi replicas live on one generic `CityTwin`: versioned CityState with provenance, KMC/DDA adapters, 2011→2025 anchors, validity-backed versioning; calibration → popula baseline (4% pop error) → policy registry → contrast lab (null Pareto on industrial policy) → sensor flywheel. 
 - SIM-03 Phases C–E (2026-11-04/06): real TWN-01 rows feed the urban pack via `calibration_engine.calibrate(domain="urban")`. Fit is on target (firms 1.0%/3.8%; Delhi road 1.5%). Promotion gate (3 seeds × 400/2k/10k + falsification) keeps **Kanpur power capex at `FALSIFICATION_PASSED`**; Delhi power/transport are ~1% and flip at 10k, Kanpur transport fails the seed shift → `HYPOTHESIS`. The earlier three-lever promotion was withdrawn after dividends were moved to step end. Report: `data/twins/calibration/urban_fit.{json,md}`; active findings are `... final2` in `popu_sim`.

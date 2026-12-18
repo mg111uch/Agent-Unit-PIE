@@ -85,9 +85,9 @@ model → operation costs → compile-time plan → task graph → cycle schedul
 - **Architecture search** — explores a design space of candidate chips (PE count, SRAM, bandwidth, precision, NoC topology, pipeline depth, batch size, expert replication/placement, process node, …), ranks them by tokens/sec, and returns the Pareto frontier against real die area and power. Supports explicit grids and random sampling (`--sample`) for 10k-scale spaces.
 - **Power & area estimation** — die area (PE + SRAM + NoC, mm²), dynamic energy/power plus static leakage from the simulated activity, and thermal-density (W/mm²) feasibility. Energy/token and tokens/Watt form the real design objective (`tokens/sec ÷ power`).
 - **Analytical benchmarking** — MACs, memory traffic, arithmetic intensity, roofline compute/memory-bound analysis, and target tok/s feasibility checks.
-- **FPGA prototype (pure-Python)** — turns a chip config into a concrete hardware specification (`vse/fpga/spec.py`), emits plain SystemVerilog RTL (`vse/fpga/rtl.py`), and validates the scheduler's assumptions on a small PE array with a cycle-accurate RTL simulator (`vse/fpga/sim.py` + `validate.py`) — scheduler, datapath, memory, routing, quantization, and pipeline — before any physical FPGA work.
-- **Full RTL generation** — `vse/rtl.py` generates the complete synthesizable SystemVerilog for the architecture: PE arrays, SRAM controllers, NoC routers, DMA, expert dispatch, accumulators, and activation units.
-- **ASIC physical estimation & closed loop** — `vse/asic/physical.py` estimates gates, die area, critical path, achievable frequency, and timing closure from the generated RTL; `vse/asic/loop.py` feeds those results back into the architecture (deepening pipelines / slowing clocks until timing closes), so reported tokens/sec are physically plausible.
+- **FPGA prototype (pure-Python)** — turns a chip config into a concrete hardware specification (`vse/fpga/spec.py:FPGASpec()`), emits plain SystemVerilog RTL (`vse/fpga/rtl.py:generate_rtl()`), and validates the scheduler's assumptions on a small PE array with a cycle-accurate RTL simulator (`vse/fpga/sim.py:vse_cycles_for()` + `validate.py:validate_fpga()`) — scheduler, datapath, memory, routing, quantization, and pipeline — before any physical FPGA work.
+- **Full RTL generation** — `vse/rtl.py:generate_expert_dispatch()` generates the complete synthesizable SystemVerilog for the architecture: PE arrays, SRAM controllers, NoC routers, DMA, expert dispatch, accumulators, and activation units.
+- **ASIC physical estimation & closed loop** — `vse/asic/physical.py:estimate_gates()` estimates gates, die area, critical path, achievable frequency, and timing closure from the generated RTL; `vse/asic/loop.py:run_design_loop()` feeds those results back into the architecture (deepening pipelines / slowing clocks until timing closes), so reported tokens/sec are physically plausible.
 
 ---
 
@@ -205,8 +205,8 @@ Current conceptual pipeline:
 - **`vse/graphs/`, `vse/compiler/`** — task graphs and model-specific compilation with auditable plan.
 - **`vse/silicon/`, `vse/physics/`** — process, area, power and physical feasibility.
 - **`vse/search/`** — architecture space and Pareto search.
-- **`vse/workload.py`, `vse/report/`, `vse/benchmark/`** — orchestration, reporting and roofline.
-- **`vse/cli.py`, `vse/fpga/`, `vse/rtl.py`, `vse/asic/`** — CLI, FPGA validation, RTL and ASIC loop.
+- **`vse/workload.py:HardwareConfig()`, `vse/report/`, `vse/benchmark/`** — orchestration, reporting and roofline.
+- **`vse/cli.py:main()`, `vse/fpga/`, `vse/rtl.py:generate_rtl()`, `vse/asic/`** — CLI, FPGA validation, RTL and ASIC loop.
 
 ---
 

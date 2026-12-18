@@ -103,6 +103,47 @@ The approvals page carries the same record-only form. Opt-out wins: after
 - If a link in the chain is broken, stop and report the exact step — do not
   mock it away.
 
+## Before the pilot (H70, 2026-12-13)
+
+1. Fill `data/economy/human_inputs.json` (copy
+   `data/economy/human_inputs.template.json`): sender identity + postal
+   line, named executors + capacity hours, QC promise, refund/dispute
+   sentence, payment path, hosting choice, counsel contact, and set
+   `accepted_risks_reviewed` only after actually reviewing the list.
+   Readiness items flip only on well-formed values; the template itself
+   flips nothing.
+2. Check the State Brief `readiness` section: every open item states
+   `needs` (exact probe or human input). `scratch_preflight` there is a
+   scratch-copy result — the live preflight item flips only on a live
+   `/api/outreach/preflight` run.
+3. D2 legal sign-off remains the gate for any live outreach (sink-only
+   until counsel sign-off is recorded in `decisions.json`).
+
+## D2 readiness packet (2026-12-14)
+
+Generated documents live in `system_devpt_reports/economy/pilot_packet/`
+(counsel brief, sender setup checklist, human-input form v2, warm-contact
+sheet, readiness walk-through), produced by
+`modules.economy.readiness_packet.generate()` from live policy/readiness/
+preflight state — regenerate after any of those inputs change; stamps carry
+the inputs hash. Sequence: work the sender checklist → re-run
+`conda run -n myenv python scripts/dev/scratch_preflight.py` → fill
+`human_inputs.json` via the form (validate with
+`readiness_packet.validate_human_inputs`) → counsel session (D2). Warm
+contacts: import dry-run first via `readiness_packet.import_warm_csv`.
+
+## Offer kit before the pilot (2026-12-14)
+
+`modules.economy.offers` generates the human-facing kit from one source:
+`pilot_kit_documents()` (offer sheet per SKU, sender/delivery checklists,
+manual-invoice template, post-pilot learning form, pricing experiments),
+`offer_pack(sku)` (outcome/scope/deadline/quote basis/QC/refund, all
+`PROPOSED`), and `assemble_sku` for evidence-checked deliverables. Review
+wording and price ranges before any use; QC/refund/capacity promises bind
+only once `human_inputs.json` is filled (readiness flips only from there).
+The kit states the pending-counsel (D2) note and manual-delivery (D10)
+path, includes the opt-out line, and must never claim anything was sent.
+
 ## After the pilot
 
 1. Re-run `python -m modules.economy.pilot_rehearsal --root <scratch> --publish`

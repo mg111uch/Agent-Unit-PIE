@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PIE — Octopus architecture map</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/operator/octopus.css">
+</head>
+<body>
+<div class="bg-glow glow-a"></div>
+<div class="bg-glow glow-b"></div>
+<header class="topbar">
+  <div class="brand">
+    <span class="sigil" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16 3.5c5 0 8.5 3.3 8.5 7.7 0 3-1.6 5.4-4 6.8M16 3.5C11 3.5 7.5 6.8 7.5 11.2c0 3 1.6 5.4 4 6.8M8.5 19c-2.6 1.3-4 4-4 7 0 1.4.8 2.4 2 2.4s2-.8 2-2.1M16 18v8.4c0 1.4.9 2.4 2.1 2.4s2.1-1 2.1-2.4M23.5 19c2.6 1.3 4 4 4 7 0 1.4-.8 2.4-2 2.4s-2-.8-2-2.1M12.3 10.5h.01M19.7 10.5h.01"/>
+      </svg>
+    </span>
+    <div>
+      <h1>PIE Organism <span>Architecture</span></h1>
+      <p class="subtitle">Octopus map · Phase 0 baseline · read-only living atlas</p>
+    </div>
+  </div>
+  <div class="stats" id="stats" aria-label="Architecture map totals"></div>
+  <div class="tools">
+    <a class="ghost-btn" href="/operator/" target="_blank" rel="noopener">Console ↗</a>
+    <button id="reset" class="ghost-btn" type="button">Reset</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="stage-wrap">
+    <div class="stage-controls">
+      <div class="filter-chips" id="filters" role="group" aria-label="Filter architecture layer">
+        <button type="button" class="filter-chip active" data-filter="all"><i class="dot dot-all"></i>All <b>32</b></button>
+        <button type="button" class="filter-chip" data-filter="H"><i class="dot dot-H"></i>Hearts <b>3</b></button>
+        <button type="button" class="filter-chip" data-filter="C"><i class="dot dot-C"></i>Centres <b>9</b></button>
+        <button type="button" class="filter-chip" data-filter="A"><i class="dot dot-A"></i>Arms <b>8</b></button>
+        <button type="button" class="filter-chip" data-filter="M"><i class="dot dot-M"></i>Mechanisms <b>12</b></button>
+      </div>
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5" stroke-linecap="round"/></svg>
+        <input id="search" type="search" placeholder="Search 32 responsibilities…" aria-label="Search architecture map">
+      </label>
+    </div>
+
+    <div class="stage" id="stage">
+      <svg id="octopus" viewBox="0 0 1200 900" role="img" aria-labelledby="mapTitle mapDesc" preserveAspectRatio="xMidYMid meet">
+        <title id="mapTitle">Interactive octopus architecture map of PIE</title>
+        <desc id="mapDesc">Three hearts and nine cognitive centres in the head, eight capability arms, and twelve cross-cutting biological mechanisms in orbit. Select any node to inspect its evidence.</desc>
+        <defs>
+          <radialGradient id="mantleGradient" cx="50%" cy="42%" r="65%">
+            <stop offset="0%" stop-color="#4c1d95" stop-opacity=".95"/>
+            <stop offset="55%" stop-color="#1e1b4b" stop-opacity=".96"/>
+            <stop offset="100%" stop-color="#0b1020" stop-opacity=".98"/>
+          </radialGradient>
+          <radialGradient id="mantleGlow" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#67e8f9" stop-opacity=".38"/>
+            <stop offset="45%" stop-color="#818cf8" stop-opacity=".16"/>
+            <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="armGradient" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#c084fc"/>
+            <stop offset="48%" stop-color="#818cf8"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+          <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff5c8a"/>
+            <stop offset="100%" stop-color="#ff9a6b"/>
+          </linearGradient>
+          <linearGradient id="centreGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2dd4bf"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+          <linearGradient id="armNodeGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a855f7"/>
+            <stop offset="100%" stop-color="#6366f1"/>
+          </linearGradient>
+          <linearGradient id="mechGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fbbf24"/>
+            <stop offset="100%" stop-color="#fb7185"/>
+          </linearGradient>
+          <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="9" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
+            <feGaussianBlur stdDeviation="18" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <filter id="noise" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/>
+            <feColorMatrix type="saturate" values="0"/>
+          </filter>
+        </defs>
+        <g id="bgLayer" aria-hidden="true"></g>
+        <g id="linksLayer" aria-hidden="true"></g>
+        <g id="armsLayer" aria-hidden="true"></g>
+        <g id="mantleLayer">
+          <ellipse cx="600" cy="345" rx="250" ry="215" fill="url(#mantleGlow)" filter="url(#softGlow)"/>
+          <path class="mantle-body" d="M600 122 C734 122 816 206 816 334 C816 432 760 510 664 528 C630 535 570 535 536 528 C440 510 384 432 384 334 C384 206 466 122 600 122 Z" fill="url(#mantleGradient)" stroke="rgba(165,180,252,.42)" stroke-width="1.5"/>
+          <path class="mantle-sheen" d="M470 278 C486 202 545 164 610 158 C560 190 518 234 500 300 C494 324 488 360 492 392 C468 354 462 316 470 278 Z" fill="rgba(103,232,249,.12)"/>
+          <path d="M455 490 C492 514 548 527 600 527 C652 527 708 514 745 490" fill="none" stroke="rgba(165,180,252,.22)" stroke-width="2" stroke-linecap="round"/>
+          <g class="eyes" aria-hidden="true">
+            <ellipse cx="505" cy="409" rx="16" ry="12" fill="#0b1020" stroke="#a5b4fc" stroke-width="1.4"/>
+            <ellipse cx="695" cy="409" rx="16" ry="12" fill="#0b1020" stroke="#a5b4fc" stroke-width="1.4"/>
+            <ellipse cx="505" cy="409" rx="5" ry="8.5" fill="#67e8f9"/>
+            <ellipse cx="695" cy="409" rx="5" ry="8.5" fill="#67e8f9"/>
+          </g>
+        </g>
+        <g id="spokesLayer" aria-hidden="true"></g>
+        <g id="coreLayer"></g>
+        <g id="nodesLayer"></g>
+        <g id="mechanismLayer"></g>
+      </svg>
+      <div id="tooltip" class="tooltip" hidden></div>
+      <div id="gate" class="overlay" role="status">
+        <div class="gate-card">
+          <div class="spinner" aria-hidden="true"></div>
+          <h2 id="gateTitle">Summoning the organism…</h2>
+          <p id="gateMsg">Reading the canonical architecture map.</p>
+          <div id="gateAuth" class="gate-auth" hidden>
+            <input id="gateToken" type="password" placeholder="Human JWT token" aria-label="JWT token">
+            <button id="gateSave" type="button">Use token</button>
+          </div>
+          <button id="gateRetry" class="ghost-btn" type="button" hidden>Retry</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="legend">
+      <span class="hint">Click a node to inspect · hover for quick read · search or filter layers</span>
+      <span class="legend-labels">
+        <span><i class="dot dot-H"></i>Hearts</span>
+        <span><i class="dot dot-C"></i>Centres</span>
+        <span><i class="dot dot-A"></i>Arms</span>
+        <span><i class="dot dot-M"></i>Mechanisms</span>
+      </span>
+    </footer>
+  </section>
+
+  <aside class="inspector" id="inspector" aria-live="polite"></aside>
+</main>
+
+<div id="sourceModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <span class="eyebrow">Canonical evidence</span>
+        <h2 id="modalTitle">architecture_map.md</h2>
+      </div>
+      <button id="modalClose" class="ghost-btn" type="button" aria-label="Close evidence">Close</button>
+    </div>
+    <div id="modalMeta" class="modal-meta"></div>
+    <pre id="modalBody">Loading…</pre>
+  </div>
+</div>
+
+<script src="/operator/octopus.js"></script>
+</body>
+</html>

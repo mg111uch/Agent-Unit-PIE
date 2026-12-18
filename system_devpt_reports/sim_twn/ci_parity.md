@@ -33,8 +33,11 @@ Record: `ci_local_run.json`.
 | `npm test --prefix fireflow/backend -- --runInBand --forceExit` | H50 record: 27 suites / 87 tests |
 | `npm run test:unit --prefix fireflow/backend` | H50 record: 42 pass |
 
-Local CI lists the whole job as `skip` with a reason — it is never counted as
-green.
+Since H66 the local CI runs the same suites whenever the single resolver
+(`paths.fireflow()`) finds the sibling checkout — step `fireflow (jest +
+bun)` in fast/full tiers, counts in the step summary + Brief `fireflow_ci`.
+Only when unresolved is it listed as `skip` with the resolver's reason
+(never silently green).
 
 ## Intentional differences
 
@@ -78,6 +81,20 @@ Empty `PIE_DATA_ROOT` + tracked `data/topics` only:
 6. If a fast step fails, fix the step in **both** `ci.yml` and `ci_local.py`;
    a difference between them is the bug this table exists to catch.
 7. Do not add `||` retries or `|| true` to a test command to make it green.
+
+## Test-store isolation + brief test counts (H65)
+
+- `tests/conftest.py` autouse guard: tests may not open mutable live
+  stores under `data/` (fails with the path); reference stores
+  (`country_accounts.db`, `city_layer.db`, `bhav_copy.db`, atlas
+  `code_rag.db`) are forced read-only; the `kernel_db` singleton is
+  swapped to scratch per test. Allow-listed read-only tests are marked
+  `live_read` or listed in conftest `_ALLOW_READONLY` with justification.
+  CI steps keep `PIE_DATA_ROOT=<workspace>/data` for guard scripts, but
+  pytest steps are protected by the guard regardless of env.
+- State Brief `tests` section matches CI step names by prefix (fast +
+  full tiers), parses passed/failed/skipped counts from step summaries
+  (`ci_local._summary`), and warns when the CI record is >7 days old.
 
 ## Open items
 

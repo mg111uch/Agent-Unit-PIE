@@ -1,0 +1,50 @@
+{
+ "class": "CORE",
+ "docs": "codebase/modules/data_vault/store.py",
+ "entrypoints": [
+  "__init__.py"
+ ],
+ "evidence_pointer": "data/vault/manifest.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-13",
+ "long_jobs": false,
+ "mission_level": "A",
+ "mission_pillars": [
+  "economic_capacity",
+  "human_productivity",
+  "scientific_capability",
+  "technological_capability",
+  "energy_and_resources",
+  "infrastructure"
+ ],
+ "name": "data_vault",
+ "owner": "data_vault",
+ "pillars": [
+  "kernel_substrate"
+ ],
+ "purpose": "Source ingestion framework: fetchers, manifests/sha256, VaultStore; writes country_accounts and city series",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "measure"
+ ],
+ "stamps": false,
+ "stores": [
+  "data/country_accounts.db",
+  "data/vault/"
+ ],
+ "tests": [
+  "test_h18_sourcing.py",
+  "test_h19_accounts.py",
+  "test_h27_manual.py",
+  "test_h27_oecd.py",
+  "test_h49_capability_expansion.py",
+  "test_h56_tiers_datause_claims.py",
+  "test_h57_stamps.py"
+ ],
+ "topic": "data_vault",
+ "units": []
+}

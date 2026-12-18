@@ -18,6 +18,7 @@ from agent_core.config import (
     OPENROUTER_SKIP_TOOLS_ON_CHAIN,
     OPENROUTER_PRUNE_TOOLS_ON_CHAIN,
     OPENROUTER_RETRY_SKIPPED_CHAIN,
+    OPENROUTER_REASONING_EFFORT,
 )
 from agent_core.providers import BaseLLMProvider
 
@@ -136,6 +137,7 @@ def _convert_messages_to_openai(
     and individual 'tool' messages with 'tool_call_id'.
     """
     oai_messages = []
+    pending_calls: List = []  # (call_id, name) awaiting their tool output
 
     for msg in messages:
         role = msg.get("role", "user")
@@ -148,35 +150,59 @@ def _convert_messages_to_openai(
             tool_results = msg.get("tool_results", [])
             if tool_results:
                 # OpenAI requires one message per tool result with tool_call_id
+                # matching a preceding assistant tool_call. Id-less results from
+                # text-action calls (stored before stepper assigned ids) are
+                # matched FIFO to pending calls by tool name; true orphans
+                # (harness parse corrective, tool="parse") become user messages
+                # instead of inventing ids upstream rejects.
                 for tr in tool_results:
-                    oai_messages.append({
-                        "role": "tool",
-                        "content": tr.get("result", ""),
-                        "tool_call_id": tr.get("tool_call_id", "") or f"call_{uuid.uuid4().hex[:12]}",
-                    })
-            else:
+                    tid = (tr.get("tool_call_id") or tr.get("id")
+                           or tr.get("_call_id") or "")
+                    if not tid and tr.get("tool") != "parse":
+                        idx = next((i for i, (_id, nm) in enumerate(pending_calls)
+                                    if nm == tr.get("tool")), 0 if pending_calls else -1)
+                        if idx >= 0:
+                            tid = pending_calls.pop(idx)[0]
+                    if tid:
+                        pending_calls[:] = [p for p in pending_calls if p[0] != tid]
+                        oai_messages.append({
+                            "role": "tool",
+                            "content": tr.get("result", ""),
+                            "tool_call_id": tid,
+                        })
+                    else:
+                        oai_messages.append({"role": "user",
+                                             "content": tr.get("result", "")})
+            elif msg.get("tool_call_id"):
                 oai_messages.append({
                     "role": "tool",
                     "content": msg.get("content", ""),
-                    "tool_call_id": msg.get("tool_call_id", "") or f"call_{uuid.uuid4().hex[:12]}",
+                    "tool_call_id": msg["tool_call_id"],
                 })
+            else:
+                oai_messages.append({"role": "user",
+                                     "content": msg.get("content", "")})
             continue
 
         if role == "assistant":
             entry = {"role": "assistant", "content": msg.get("content") or None}
             tool_calls = msg.get("tool_calls")
             if tool_calls:
-                entry["tool_calls"] = [
-                    {
-                        "id": tc.get("id", f"call_{tc.get('name', 'unknown')}"),
+                entry["tool_calls"] = []
+                for tc in tool_calls:
+                    # Unique synthesis per call (name-based ids collide on
+                    # parallel same-name calls); register pending for FIFO
+                    # matching of id-less stored tool results.
+                    cid = tc.get("id") or f"call_{uuid.uuid4().hex[:12]}"
+                    pending_calls.append((cid, tc.get("name", "")))
+                    entry["tool_calls"].append({
+                        "id": cid,
                         "type": "function",
                         "function": {
                             "name": tc.get("name", ""),
                             "arguments": json.dumps(_coerce_arguments(tc.get("arguments", {}))),
                         },
-                    }
-                    for tc in tool_calls
-                ]
+                    })
             oai_messages.append(entry)
             continue
 
@@ -224,6 +250,20 @@ class OpenRouterProvider(BaseLLMProvider):
         token_count = res.usage.total_tokens if res.usage else 0
         prompt_tokens = res.usage.prompt_tokens if res.usage else 0
         completion_tokens = res.usage.completion_tokens if res.usage else 0
+        # Cached-input split (OpenAI/OpenRouter prompt_tokens_details).
+        cached_tokens = 0
+        details = getattr(res.usage, "prompt_tokens_details", None) or \
+            getattr(res.usage, "input_tokens_details", None)
+        if details is not None:
+            cached_tokens = int(getattr(details, "cached_tokens", 0) or 0)
+        # Pass through generation id + USD cost for spend reconciliation
+        # (HARNESS_TEST_PLAN gap 2; cost needs usage:{include:true} upstream).
+        extra: Dict[str, Any] = {}
+        if getattr(res, "id", None):
+            extra["generation_id"] = res.id
+        cost = getattr(res.usage, "cost", None) if res.usage else None
+        if cost is not None:
+            extra["cost_usd"] = float(cost)
 
         return {
             "status": "success",
@@ -234,6 +274,8 @@ class OpenRouterProvider(BaseLLMProvider):
                 token_count,
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,
+                cached_tokens=cached_tokens,
+                extra=extra,
             ),
         }
 
@@ -265,9 +307,17 @@ class OpenRouterProvider(BaseLLMProvider):
         )
         # OpenRouter: stable session identity maximizes sticky-routing prompt
         # cache locality across multi-turn agentic workflows (PlanFixes2 §12).
+        # MUST go via extra_body: the OpenAI SDK rejects unknown top-level
+        # kwargs (Completions.create() got an unexpected keyword 'session_id').
+        # usage.include asks OpenRouter to return usage.cost (USD) for
+        # spend reconciliation (see _parse_chat_response cost_usd).
+        extra_body: Dict[str, Any] = {"usage": {"include": True}}
+        if OPENROUTER_REASONING_EFFORT:
+            extra_body["reasoning"] = {"effort": OPENROUTER_REASONING_EFFORT}
         session_id = kwargs.get("session_id") or getattr(self, "_session_id", None)
         if session_id:
-            api_kwargs["session_id"] = session_id
+            extra_body["session_id"] = session_id
+        api_kwargs["extra_body"] = extra_body
         chained = _is_chained_turn(messages or [])
         tools_skipped = bool(tools) and OPENROUTER_SKIP_TOOLS_ON_CHAIN and chained
         if tools:

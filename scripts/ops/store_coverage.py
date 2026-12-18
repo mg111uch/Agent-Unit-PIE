@@ -55,20 +55,40 @@ def load_registry(path: Path = REGISTRY) -> dict:
 
 
 def discover(root: Path = ROOT, env: dict | None = None) -> list[str]:
+    explicit_env = env is not None
     env = os.environ if env is None else env
     found = set()
     for pat in ("data/*.db", "data/logs/*.db", "data/chroma_db/*.sqlite3",
                 "atlas_output/*.db"):
         for p in root.glob(pat):
             found.add(p.relative_to(root).as_posix())
-    if env.get("FIREFLOW_DIR"):
-        found.add("external:fireflow/backend/database/reddit_clone.db")
+    # H66: single resolver for production (env=None -> paths.fireflow()).
+    # An explicit env dict (tests/callers) mirrors the same order:
+    # FIREFLOW_DIR -> FIREFLOW_ROOT -> sibling default; explicit-but-missing
+    # still inventories the store as a coverage gap.
+    if not explicit_env:
+        sys.path.insert(0, str(root / "codebase"))
+        try:
+            from paths import fireflow as _ff_resolver
+            if _ff_resolver() is not None:
+                found.add("external:fireflow/backend/database/reddit_clone.db")
+        except Exception:  # noqa: BLE001 - inventory must never crash the guard
+            pass
+    else:
+        ff_env = env.get("FIREFLOW_DIR") or env.get("FIREFLOW_ROOT")
+        ff_resolved = Path(ff_env).is_dir() if ff_env \
+            else (root.parent / "reddit-clone").is_dir()
+        if ff_resolved or ff_env:
+            found.add("external:fireflow/backend/database/reddit_clone.db")
     return sorted(found)
 
 
 def latest_manifest(backups: Path):
+    """(latest DATA manifest name, covered store paths incl. fireflow set)."""
+    if not backups.exists():
+        return None, set()
     cands = [p for p in backups.glob("*-manifest.json")
-             if "workspace" not in p.name] if backups.exists() else []
+             if "workspace" not in p.name and "fireflow" not in p.name]
     if not cands:
         return None, set()
     latest = max(cands, key=lambda p: p.stat().st_mtime)
@@ -76,8 +96,18 @@ def latest_manifest(backups: Path):
         data = json.loads(latest.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return latest.name, set()
-    return latest.name, {str(e.get("store", "")).replace("__", "/")
-                          for e in data.get("files") or []}
+    paths = {str(e.get("store", "")).replace("__", "/")
+             for e in data.get("files") or []}
+    ff_cands = sorted(backups.glob("*-fireflow-manifest.json"))
+    if ff_cands:
+        try:
+            ff_data = json.loads(ff_cands[-1].read_text(encoding="utf-8"))
+            db_entry = ff_data.get("db") or {}
+            if db_entry.get("store"):
+                paths.add(str(db_entry["store"]))
+        except (OSError, ValueError):
+            pass
+    return latest.name, paths
 
 
 def check_coverage(registry: dict, discovered: list[str] | None = None,

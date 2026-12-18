@@ -107,6 +107,23 @@ AgentComponents.AgentChat = {
       Vue.nextTick(() => { anchorRef.value?.scrollIntoView({ behavior: 'smooth' }) })
     }, { deep: true })
 
+    const sessionsOpen = Vue.ref(false)
+    const sessionIdInput = Vue.ref('')
+
+    function toggleSessions() {
+      sessionsOpen.value = !sessionsOpen.value
+      if (sessionsOpen.value) store.loadSessions()
+    }
+
+    function pickSession(sid) {
+      store.restoreSession(sid)
+    }
+
+    function restoreById() {
+      const sid = sessionIdInput.value.trim()
+      if (sid) pickSession(sid)
+    }
+
     function send(text) { store.sendMessage(text) }
 
     function onQuestionSubmit(answers) { store.submitQuestionAnswer(answers) }
@@ -129,6 +146,6 @@ AgentComponents.AgentChat = {
       return '$' + Number(cost).toFixed(6)
     }
 
-    return { store, scrollRef, anchorRef, suggestions, send, onQuestionSubmit, onMarkdownClick, groupedToolCalls, formatCost, renderMarkdown, formatTokens }
+    return { store, scrollRef, anchorRef, suggestions, send, onQuestionSubmit, onMarkdownClick, groupedToolCalls, formatCost, renderMarkdown, formatTokens, sessionsOpen, sessionIdInput, toggleSessions, pickSession, restoreById }
   }
 }

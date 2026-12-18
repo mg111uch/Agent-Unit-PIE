@@ -144,12 +144,18 @@ def build(db_path: Optional[str] = None,
           now: Optional[datetime] = None) -> Dict[str, Any]:
     now = now or datetime.now(timezone.utc)
     funnel = pilot_funnel.build(db_path=db_path, ff=ff)
-    counts = approval_store.counts()
-    pending_items = approval_store.list_items("pending", limit=100)
+    counts = approval_store.counts(db_path=db_path)
+    pending_items = approval_store.list_items("pending", limit=100,
+                                              db_path=db_path)
+    oldest_h = _oldest_age_hours(pending_items)
     queue = {"pending": int(counts.get("pending", 0)),
+             "backlog_pending": int(counts.get("pending", 0)),
              "approved": int(counts.get("approved", 0)),
              "rejected": int(counts.get("rejected", 0)),
-             "oldest_pending_hours": _oldest_age_hours(pending_items)}
+             "expired": int(counts.get("expired", 0)),
+             "oldest_pending_hours": oldest_h,
+             "oldest_pending_days": (None if oldest_h is None
+                                     else round(oldest_h / 24, 1))}
     backup = _backup_info()
     llm = _llm_spend_today()
     budget = float(os.environ.get("PIE_REVENUE_DAILY_LLM_INR", "0") or 0)
@@ -227,9 +233,12 @@ def render(report: Dict[str, Any]) -> str:
         lines += ["", "**No outreach recorded yet** (system or manual)."]
     q = r["queue"]
     lines += ["", "## Queue", "",
-              f"- pending: {q['pending']} · approved: {q['approved']} · rejected: {q['rejected']}",
+              f"- pending (backlog): {q['pending']} · approved: {q['approved']} · "
+              f"rejected: {q['rejected']} · expired: {q.get('expired', 0)}",
               f"- oldest pending: "
-              f"{'unknown' if q['oldest_pending_hours'] is None else str(q['oldest_pending_hours']) + ' h'}"]
+              f"{'unknown' if q['oldest_pending_hours'] is None else str(q['oldest_pending_hours']) + ' h'}"
+              + ("" if q.get("oldest_pending_days") is None
+                 else f" ({q['oldest_pending_days']} d)")]
     ops = r["operations"]
     b = ops["backup"]
     lines += ["", "## Operations", "",

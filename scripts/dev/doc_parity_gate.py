@@ -53,13 +53,22 @@ def collect() -> dict:
     for path in sorted(DOCS.glob("*/README.md")):
         text = path.read_text(encoding="utf-8")
         anchors, failed, shorthand = 0, [], 0
+        shorthand_detail = []
         for _no, line in _claim_lines(text):
             for m in citations.FILE_FUNC_RE.finditer(line):
                 anchors += 1
                 ok, _ = resolve(m.group(1), m.group(2))
                 if not ok:
                     failed.append(f"{m.group(1)}:{m.group(2)}()")
-            shorthand += len(citations.FILE_ONLY_RE.findall(line))
+            # H78: an anchored citation also matches FILE_ONLY_RE; count only
+            # *unanchored* file mentions as shorthand (0/16 PASS was a bug,
+            # not 16 unanchorable docs).
+            unanchored = citations.FILE_FUNC_RE.sub("", line)
+            hits = citations.FILE_ONLY_RE.findall(unanchored)
+            shorthand += len(hits)
+            # IMP-D17: locate shorthand downgrades (module+line+token) instead
+            # of a bare count — D_002 took a hand probe to find 4 anchors.
+            shorthand_detail += [{"line": _no, "token": h} for h in hits]
         verifies = len(VERIFY_RE.findall(text))
         verdict = ("FAIL" if failed else
                    "VERIFY" if (verifies or shorthand or not anchors) else "PASS")
@@ -69,6 +78,7 @@ def collect() -> dict:
             "verdict": verdict, "anchors": anchors,
             "resolved": anchors - len(failed), "unresolved": failed,
             "shorthand": shorthand, "verify_markers": verifies,
+            "shorthand_detail": shorthand_detail,
         })
     return {
         "cards": len(modules),
@@ -100,6 +110,12 @@ def render(data: dict) -> str:
     if broken:
         lines += ["", "## Unresolved anchors", ""]
         lines += [f"- {mod}: {item}" for mod, item in broken]
+    short = [(m["module"], d) for m in data["modules"]
+             for d in m.get("shorthand_detail", [])]
+    if short:
+        lines += ["", "## Shorthand downgrades (unanchored file mentions)", ""]
+        lines += [f"- {mod} line {d['line']}: `{d['token']}`"
+                  for mod, d in short]
     return "\n".join(lines) + "\n"
 
 
@@ -110,6 +126,8 @@ def main(argv=None) -> int:
     ap.add_argument("--write", action="store_true",
                     help=f"write the generated view to {REPORT.name}")
     ap.add_argument("--check", action="store_true", help="exit 1 on any FAIL verdict")
+    ap.add_argument("--min-pass", type=int, default=0,
+                    help="exit 1 if PASS count < N (IMP-D18 regression guard)")
     a = ap.parse_args(argv)
     data = collect()
     if a.json:
@@ -119,7 +137,12 @@ def main(argv=None) -> int:
         print(f"wrote {REPORT.relative_to(ROOT)}")
     else:
         print(render(data))
-    return 1 if (a.check and data["fail"]) else 0
+    # H71 non-vacuity: zero cards examined is red, not a pass.
+    if a.check and data["pass"] < a.min_pass:
+        print(f"parity PASS {data['pass']} < --min-pass {a.min_pass} "
+              f"(regression; see shorthand downgrades above)", file=sys.stderr)
+        return 1
+    return 1 if (a.check and (data["fail"] or not data["cards"])) else 0
 
 
 if __name__ == "__main__":

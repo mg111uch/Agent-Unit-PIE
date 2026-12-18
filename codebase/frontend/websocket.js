@@ -31,7 +31,22 @@ AgentStore.sendMessage = (content) => {
   AgentStore.messages.push({ id: 'user-' + Date.now(), role: 'user', content, timestamp: Date.now() })
   AgentStore.messages.push({ id: 'assistant-' + Date.now(), role: 'assistant', content: '', isStreaming: true, isThinking: true, toolCalls: [] })
   AgentStore.sessionActive = true
-  sendJson({ type: 'chat', content })
+  const payload = { type: 'chat', content }
+  if (AgentStore.sessionId) payload.session_id = AgentStore.sessionId
+  sendJson(payload)
+}
+
+AgentStore.loadSessions = async () => {
+  try {
+    const res = await fetch('/api/sessions')
+    if (res.ok) AgentStore.sessions = (await res.json()).sessions || []
+  } catch (e) { console.warn('[sessions] load failed:', e) }
+}
+
+AgentStore.restoreSession = (sessionId) => {
+  if (!sessionId) return
+  AgentStore.sessionId = sessionId
+  sendJson({ type: 'restore_session', session_id: sessionId })
 }
 
 AgentStore.sendCancel = () => {
@@ -47,6 +62,10 @@ AgentStore.resetConversation = () => {
   AgentStore.pendingQuestions = null
   AgentStore.error = null
   AgentStore.sessionActive = false
+  AgentStore.sessionId = null
+  AgentStore.sessionTokens = 0
+  AgentStore.lastPromptTokens = 0
+  AgentStore.lastCachedTokens = 0
   sendJson({ type: 'reset' })
 }
 

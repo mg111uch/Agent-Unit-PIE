@@ -1,0 +1,418 @@
+{
+ "measured_at": "2026-12-14",
+ "projects": {
+  "backend": {
+   "by_severity": {
+    "critical": 1,
+    "high": 3,
+    "low": 2,
+    "moderate": 20
+   },
+   "packages": [
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "@jest/core",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "@jest/expect",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "@jest/globals",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "@jest/reporters",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "@jest/transform",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "major",
+     "fix_target": "sqlite3@6.0.1",
+     "name": "@tootallnate/once",
+     "prod": true,
+     "severity": "low"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "babel-jest",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "babel-plugin-istanbul",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "major",
+     "fix_target": "sqlite3@6.0.1",
+     "name": "cacache",
+     "prod": true,
+     "severity": "high"
+    },
+    {
+     "direct": false,
+     "fix": "major",
+     "fix_target": "sqlite3@6.0.1",
+     "name": "glob",
+     "prod": true,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "major",
+     "fix_target": "sqlite3@6.0.1",
+     "name": "http-proxy-agent",
+     "prod": true,
+     "severity": "low"
+    },
+    {
+     "direct": true,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-circus",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-cli",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-config",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-resolve-dependencies",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-runner",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-runtime",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-snapshot",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "major",
+     "fix_target": "sqlite3@6.0.1",
+     "name": "make-fetch-happen",
+     "prod": true,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "major",
+     "fix_target": "sqlite3@6.0.1",
+     "name": "minimatch",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "major",
+     "fix_target": "sqlite3@6.0.1",
+     "name": "node-gyp",
+     "prod": true,
+     "severity": "high"
+    },
+    {
+     "direct": false,
+     "fix": "major",
+     "fix_target": "sqlite3@6.0.1",
+     "name": "rimraf",
+     "prod": true,
+     "severity": "moderate"
+    },
+    {
+     "direct": true,
+     "fix": "major",
+     "fix_target": "sqlite3@6.0.1",
+     "name": "sqlite3",
+     "prod": true,
+     "severity": "high"
+    },
+    {
+     "direct": false,
+     "fix": "major",
+     "fix_target": "sqlite3@6.0.1",
+     "name": "tar",
+     "prod": true,
+     "severity": "critical"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "test-exclude",
+     "prod": false,
+     "severity": "moderate"
+    }
+   ],
+   "total": 26
+  },
+  "frontend": {
+   "by_severity": {
+    "high": 4,
+    "moderate": 19
+   },
+   "packages": [
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "@jest/core",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "@jest/expect",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "@jest/globals",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "@jest/reporters",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "@jest/transform",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "babel-jest",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "babel-plugin-istanbul",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "brace-expansion",
+     "prod": false,
+     "severity": "high"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "glob",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": true,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-circus",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-cli",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-config",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-resolve-dependencies",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-runner",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-runtime",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "jest-snapshot",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "minimatch",
+     "prod": false,
+     "severity": "moderate"
+    },
+    {
+     "direct": true,
+     "fix": "major",
+     "fix_target": "next@16.5.1",
+     "name": "next",
+     "prod": true,
+     "severity": "moderate"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "picomatch",
+     "prod": false,
+     "severity": "high"
+    },
+    {
+     "direct": false,
+     "fix": "major",
+     "fix_target": "next@16.5.1",
+     "name": "postcss",
+     "prod": true,
+     "severity": "high"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "tar",
+     "prod": false,
+     "severity": "high"
+    },
+    {
+     "direct": false,
+     "fix": "safe",
+     "fix_target": null,
+     "name": "test-exclude",
+     "prod": false,
+     "severity": "moderate"
+    }
+   ],
+   "total": 23
+  }
+ },
+ "schema": "ff_audit_snapshot/1"
+}

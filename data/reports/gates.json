@@ -696,6 +696,10 @@
      1981,
      2025
     ],
+    "deflator_years": [
+     1960,
+     2025
+    ],
     "level_anchor": "observed value at each cutoff"
    },
    "model": {
@@ -736,8 +740,8 @@
      ],
      "skipped": []
     },
-    "engine_mape_weighted": 0.2765878490275728,
-    "baseline_mape_weighted": 0.13184193770778835
+    "engine_mape_weighted": 0.26752036842478805,
+    "baseline_mape_weighted": 0.13184193770778838
    },
    "split": {
     "by": "time",
@@ -768,7 +772,7 @@
     },
     "initialization": "observed start state at each cutoff year"
    },
-   "detail": "population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 36.3% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 32.1% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away.",
+   "detail": "population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 35.1% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 30.9% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away. GDP legs are deflated to constant-2015 INR with the IND GDP deflator (H68 conversion gdp_deflator_current_to_constant2015; manifests wdi_ny_gdp_mktp_cd/kd), so engine real growth is compared like-for-like.",
    "suspected": "the start state is now initialized from observed data at each cutoff (H21 task 3); a remaining gap would be the capital composition and reinvestment loop, not a start-up transient",
    "components": {
     "population": {
@@ -809,8 +813,8 @@
     "gdp_nsdp": {
      "field": "gdp_nsdp",
      "n": 31,
-     "engine_mape": 0.3631883680577041,
-     "baseline_mape": 0.17114925456330604,
+     "engine_mape": 0.3514001735099966,
+     "baseline_mape": 0.1711492545633061,
      "tolerance": 0.02,
      "status": "fail",
      "cutoffs": [
@@ -856,8 +860,8 @@
     "nsdp_per_capita": {
      "field": "nsdp_per_capita",
      "n": 31,
-     "engine_mape": 0.32106296581157473,
-     "baseline_mape": 0.16031160259391256,
+     "engine_mape": 0.3091587110423286,
+     "baseline_mape": 0.16031160259391258,
      "tolerance": 0.02,
      "status": "fail",
      "cutoffs": [
@@ -1532,7 +1536,7 @@
     "naive_mae": 8.814549295774645,
     "naive_margin": 0.95,
     "years": 2.0,
-    "train_mae": 7.961178591942464
+    "train_mae": 8.127501327424064
    },
    "observed": {
     "year": 2019,
@@ -1541,13 +1545,16 @@
     "n_test": 71
    },
    "model": {
-    "test_mae": 8.507129772283573,
-    "train_mae": 7.961178591942464,
+    "test_mae": 8.633906362506464,
+    "train_mae": 8.127501327424064,
     "accuracy_beats_naive": false,
     "generalisation_ok": true,
-    "dependency_proxy_rows": 71,
-    "dependency_model_p50": 0.8946426168201597,
-    "dependency_observed_p50": 0.21986334797462176
+    "dependency_proxy_rows": 0,
+    "dependency_measured_rows": 71,
+    "init_measured_rows": 237,
+    "dependency_observed_measured_p50": 0.562039588370916,
+    "dependency_model_p50": null,
+    "dependency_observed_p50": null
    },
    "split": {
     "by": "country_hash",
@@ -1556,88 +1563,108 @@
     "train": 166,
     "test": 71
    },
-   "detail": "held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored",
-   "suspected": "initial age shares are derived from median age, not measured; a real age/sex table is needed to score dependency directly",
+   "detail": "held-out median-age MAE 8.63y vs train 8.13y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored; initial shares measured (WPP age5, H68) for 237 countries where fetched, median-age proxy otherwise",
+   "suspected": "initial age shares measured (WPP age5) where fetched, median-age proxy otherwise; dependency scored descriptively only",
    "components": [
     {
      "country": "AFG",
-     "model_median_age": 30.18339976003141,
+     "model_median_age": 30.125631908329066,
      "observed_median_age": 16.234,
-     "abs_error": 13.949399760031408,
-     "model_dependency": 1.037595465322269,
-     "observed_dependency_proxy": 0.20714637517675286
+     "abs_error": 13.891631908329064,
+     "init_source": "measured",
+     "model_dependency": 1.0383029378630473,
+     "observed_dependency_proxy": null,
+     "observed_dependency_measured": 0.8851207419835241
     },
     {
      "country": "AGO",
-     "model_median_age": 29.570780465493282,
+     "model_median_age": 29.566669417837456,
      "observed_median_age": 16.302,
-     "abs_error": 13.268780465493283,
-     "model_dependency": 0.9931666750310496,
-     "observed_dependency_proxy": 0.20932261185389608
+     "abs_error": 13.264669417837457,
+     "init_source": "measured",
+     "model_dependency": 0.9934625870172358,
+     "observed_dependency_proxy": null,
+     "observed_dependency_measured": 0.91647070773276
     },
     {
      "country": "AND",
-     "model_median_age": 46.06955069509182,
+     "model_median_age": 45.93615783821769,
      "observed_median_age": 41.731,
-     "abs_error": 4.3385506950918185,
-     "model_dependency": 0.9170460192718891,
-     "observed_dependency_proxy": 0.2558800447097434
+     "abs_error": 4.205157838217687,
+     "init_source": "measured",
+     "model_dependency": 0.7794712569485754,
+     "observed_dependency_proxy": null,
+     "observed_dependency_measured": 0.38018223926287226
     },
     {
      "country": "ARG",
-     "model_median_age": 39.49449905857368,
+     "model_median_age": 39.87308125243796,
      "observed_median_age": 30.763,
-     "abs_error": 8.731499058573679,
-     "model_dependency": 0.8456291431948132,
-     "observed_dependency_proxy": 0.23173318411909377
+     "abs_error": 9.110081252437961,
+     "init_source": "measured",
+     "model_dependency": 0.8148475971953968,
+     "observed_dependency_proxy": null,
+     "observed_dependency_measured": 0.5559310535831536
     },
     {
      "country": "AZE",
-     "model_median_age": 38.84566758503884,
+     "model_median_age": 39.38995770901445,
      "observed_median_age": 30.699,
-     "abs_error": 8.146667585038838,
-     "model_dependency": 0.7927783722651536,
-     "observed_dependency_proxy": 0.2046391049256378
+     "abs_error": 8.690957709014452,
+     "init_source": "measured",
+     "model_dependency": 0.7886778932633045,
+     "observed_dependency_proxy": null,
+     "observed_dependency_measured": 0.4321395018445957
     },
     {
      "country": "BEL",
-     "model_median_age": 44.28813290561305,
+     "model_median_age": 43.88326091787463,
      "observed_median_age": 40.735,
-     "abs_error": 3.5531329056130474,
-     "model_dependency": 0.8881676785089992,
-     "observed_dependency_proxy": 0.24859778823241888
+     "abs_error": 3.14826091787463,
+     "init_source": "measured",
+     "model_dependency": 0.7217884341451337,
+     "observed_dependency_proxy": null,
+     "observed_dependency_measured": 0.5605639253800754
     },
     {
      "country": "BES",
-     "model_median_age": 42.60226350977399,
+     "model_median_age": 42.681690740665225,
      "observed_median_age": 39.565,
-     "abs_error": 3.037263509773993,
-     "model_dependency": 0.6114030119603819,
-     "observed_dependency_proxy": 0.218871784248482
+     "abs_error": 3.116690740665227,
+     "init_source": "measured",
+     "model_dependency": 0.5786832409593028,
+     "observed_dependency_proxy": null,
+     "observed_dependency_measured": 0.42994213024198913
     },
     {
      "country": "BFA",
-     "model_median_age": 29.481228031121525,
+     "model_median_age": 29.432526235379427,
      "observed_median_age": 16.444,
-     "abs_error": 13.037228031121526,
-     "model_dependency": 1.0068267490087142,
-     "observed_dependency_proxy": 0.20307722982852588
+     "abs_error": 12.988526235379428,
+     "init_source": "measured",
+     "model_dependency": 1.0098830600927058,
+     "observed_dependency_proxy": null,
+     "observed_dependency_measured": 0.8890022290226303
     },
     {
      "country": "BHR",
-     "model_median_age": 41.73643087697002,
+     "model_median_age": 41.77252629076165,
      "observed_median_age": 31.21,
-     "abs_error": 10.526430876970018,
-     "model_dependency": 0.7364235799898938,
-     "observed_dependency_proxy": 0.2373774403201153
+     "abs_error": 10.562526290761646,
+     "init_source": "measured",
+     "model_dependency": 0.7140551889769962,
+     "observed_dependency_proxy": null,
+     "observed_dependency_measured": 0.3004695995724056
     },
     {
      "country": "BLM",
-     "model_median_age": 45.23477271139921,
+     "model_median_age": 45.0906395461857,
      "observed_median_age": 37.967,
-     "abs_error": 7.2677727113992106,
-     "model_dependency": 0.7102752473195755,
-     "observed_dependency_proxy": 0.25702662721893493
+     "abs_error": 7.1236395461857,
+     "init_source": "measured",
+     "model_dependency": 0.6231602810744657,
+     "observed_dependency_proxy": null,
+     "observed_dependency_measured": 0.42375709564942543
     }
    ],
    "slices": [
@@ -1718,7 +1745,20 @@
   "unavailable_gates": [],
   "gates_passed_valid": "3/11",
   "n_valid": 11,
-  "invalid_gates": []
+  "invalid_gates": [],
+  "distribution": {
+   "expected_passes": 3.2,
+   "range": [
+    3,
+    4
+   ],
+   "stochastic_pass_rates": {
+    "G2": 0.0,
+    "G10": 0.2
+   },
+   "artifact": "data/reports/h82_seed_stability.json",
+   "seeds": 20
+  }
  },
  "controls": {
   "version": "h30-v1",
@@ -2103,7 +2143,7 @@
   {
    "id": "gate_g5",
    "area": "gates",
-   "finding": "G5 fail: population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 36.3% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 32.1% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away.",
+   "finding": "G5 fail: population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 35.1% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 30.9% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away. GDP legs are deflated to constant-2015 INR with the IND GDP deflator (H68 conversion gdp_deflator_current_to_constant2015; manifests wdi_ny_gdp_mktp_cd/kd), so engine real growth is compared like-for-like.",
    "evidence": {
     "metric": "rolling-origin MAPE of engine growth path vs H12 trend",
     "tolerance": {
@@ -2114,6 +2154,10 @@
      "area_km2": 421.0,
      "population_years": [
       1981,
+      2025
+     ],
+     "deflator_years": [
+      1960,
       2025
      ],
      "level_anchor": "observed value at each cutoff"
@@ -2156,8 +2200,8 @@
       ],
       "skipped": []
      },
-     "engine_mape_weighted": 0.2765878490275728,
-     "baseline_mape_weighted": 0.13184193770778835
+     "engine_mape_weighted": 0.26752036842478805,
+     "baseline_mape_weighted": 0.13184193770778838
     },
     "suspected": "the start state is now initialized from observed data at each cutoff (H21 task 3); a remaining gap would be the capital composition and reinvestment loop, not a start-up transient",
     "source_ids": [
@@ -2389,7 +2433,7 @@
   {
    "id": "gate_g11",
    "area": "gates",
-   "finding": "G11 fail: held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored",
+   "finding": "G11 fail: held-out median-age MAE 8.63y vs train 8.13y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored; initial shares measured (WPP age5, H68) for 237 countries where fetched, median-age proxy otherwise",
    "evidence": {
     "metric": "held-out median-age error (years), 1990-2019 cohort projection",
     "tolerance": {
@@ -2397,7 +2441,7 @@
      "naive_mae": 8.814549295774645,
      "naive_margin": 0.95,
      "years": 2.0,
-     "train_mae": 7.961178591942464
+     "train_mae": 8.127501327424064
     },
     "observed": {
      "year": 2019,
@@ -2406,15 +2450,18 @@
      "n_test": 71
     },
     "model": {
-     "test_mae": 8.507129772283573,
-     "train_mae": 7.961178591942464,
+     "test_mae": 8.633906362506464,
+     "train_mae": 8.127501327424064,
      "accuracy_beats_naive": false,
      "generalisation_ok": true,
-     "dependency_proxy_rows": 71,
-     "dependency_model_p50": 0.8946426168201597,
-     "dependency_observed_p50": 0.21986334797462176
+     "dependency_proxy_rows": 0,
+     "dependency_measured_rows": 71,
+     "init_measured_rows": 237,
+     "dependency_observed_measured_p50": 0.562039588370916,
+     "dependency_model_p50": null,
+     "dependency_observed_p50": null
     },
-    "suspected": "initial age shares are derived from median age, not measured; a real age/sex table is needed to score dependency directly",
+    "suspected": "initial age shares measured (WPP age5) where fetched, median-age proxy otherwise; dependency scored descriptively only",
     "source_ids": [
      "wpp_2024"
     ],
@@ -2435,7 +2482,7 @@
  "ledger": {
   "version": "h21-v1",
   "clean": true,
-  "sourcing_slices": 16,
+  "sourcing_slices": 17,
   "gate_slices": 30,
   "calibration_slices": 9,
   "sourcing_sources": [
@@ -2487,7 +2534,7 @@
       2020,
       2024
      ],
-     "countries": "all",
+     "countries": 253,
      "use": "sourcing",
      "parameter": "birth_rate",
      "source_range": [
@@ -2522,7 +2569,7 @@
       2015,
       2023
      ],
-     "countries": "all",
+     "countries": 185,
      "use": "sourcing",
      "parameter": "capital_reinvest_rate",
      "source_range": [
@@ -2535,13 +2582,29 @@
      ]
     },
     {
+     "source_id": "pwt_110",
+     "variable": "rgdpna,pop",
+     "years": [
+      1990,
+      2014
+     ],
+     "countries": "split:train",
+     "use": "sourcing",
+     "parameter": "catch_up_saturation",
+     "source_range": [
+      0.0,
+      1.0
+     ],
+     "quantiles": null
+    },
+    {
      "source_id": "wdi_sp_dyn_cdrt_in",
      "variable": "SP.DYN.CDRT.IN",
      "years": [
       2020,
       2024
      ],
-     "countries": "all",
+     "countries": 217,
      "use": "sourcing",
      "parameter": "death_rate",
      "source_range": [
@@ -2576,7 +2639,7 @@
       1990,
       2012
      ],
-     "countries": "all",
+     "countries": 163,
      "use": "sourcing",
      "parameter": "energy_intensity_decline",
      "source_range": [
@@ -2595,7 +2658,7 @@
       2010,
       2024
      ],
-     "countries": "all",
+     "countries": 1,
      "use": "sourcing",
      "parameter": "energy_learning_rate",
      "source_range": [
@@ -2611,7 +2674,7 @@
       2015,
       2024
      ],
-     "countries": "all",
+     "countries": 136,
      "use": "sourcing",
      "parameter": "finance_interest_rate",
      "source_range": [
@@ -2630,7 +2693,7 @@
       2015,
       2023
      ],
-     "countries": "all",
+     "countries": 163,
      "use": "sourcing",
      "parameter": "income_reference",
      "source_range": [
@@ -2649,7 +2712,7 @@
       2015,
       2024
      ],
-     "countries": "all",
+     "countries": 187,
      "use": "sourcing",
      "parameter": "labor_participation",
      "source_range": [
@@ -2668,7 +2731,7 @@
       1990,
       2012
      ],
-     "countries": "all",
+     "countries": 32,
      "use": "sourcing",
      "parameter": "materials_intensity_decline",
      "source_range": [
@@ -2687,7 +2750,7 @@
       2024,
       2024
      ],
-     "countries": "all",
+     "countries": 27,
      "use": "sourcing",
      "parameter": "materials_recycling",
      "source_range": [
@@ -2706,7 +2769,7 @@
       2015,
       2024
      ],
-     "countries": "all",
+     "countries": 170,
      "use": "sourcing",
      "parameter": "savings_rate",
      "source_range": [
@@ -2741,7 +2804,7 @@
       2020,
       2024
      ],
-     "countries": "all",
+     "countries": 217,
      "use": "sourcing",
      "parameter": "transition_urbanization",
      "source_range": [
@@ -2760,7 +2823,7 @@
       2015,
       2023
      ],
-     "countries": "all",
+     "countries": 140,
      "use": "sourcing",
      "parameter": "wage_share",
      "source_range": [
@@ -3868,6 +3931,11 @@
  "headline": {
   "label": "MECHANISTIC_SCENARIO",
   "gates_passed": "3/11",
+  "expected_passes": 3.2,
+  "pass_range": [
+   3,
+   4
+  ],
   "attainability": [
    {
     "parameter_set": "all_widened",
@@ -5141,7 +5209,7 @@
     },
     "initialization": "observed start state at each cutoff year"
    },
-   "detail": "population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 36.3% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 32.1% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away.",
+   "detail": "population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 35.1% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 30.9% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away. GDP legs are deflated to constant-2015 INR with the IND GDP deflator (H68 conversion gdp_deflator_current_to_constant2015; manifests wdi_ny_gdp_mktp_cd/kd), so engine real growth is compared like-for-like.",
    "units": {
     "output": "million 2017 US$ per year (PWT real GDP basis)",
     "population": "people"
@@ -5482,7 +5550,7 @@
     "naive_mae": 8.814549295774645,
     "naive_margin": 0.95,
     "years": 2.0,
-    "train_mae": 7.961178591942464
+    "train_mae": 8.127501327424064
    },
    "split": {
     "by": "country_hash",
@@ -5491,7 +5559,7 @@
     "train": 166,
     "test": 71
    },
-   "detail": "held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored",
+   "detail": "held-out median-age MAE 8.63y vs train 8.13y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored; initial shares measured (WPP age5, H68) for 237 countries where fetched, median-age proxy otherwise",
    "units": {},
    "slices": [
     {

@@ -199,6 +199,20 @@ def iter_agent_events(
                 session_id=session_id or conversation_id or "native-session")
         except Exception:
             pass
+        try:  # H74 post-chat fact harvest: tool-asserted numbers -> file facts
+            if msg_store is not None and session_id:
+                from kernel.session_log import harvest_facts_from_messages
+                harvest_facts_from_messages(
+                    messages=msg_store.get_messages(session_id, limit=200),
+                    session_id=session_id)
+        except Exception:
+            pass
+        try:  # Batch 8 post-chat script census: bespoke /tmp scripts -> fact
+            if session_id:
+                from kernel.session_log import script_census
+                script_census(session_id=session_id)
+        except Exception:
+            pass
         try:
             if msg_store is not None and session_id:
                 from agent_core.config import WORKFLOW_LEARN_SESSION_END, WORKFLOW_LEARN_GRAPH_EVOLVE

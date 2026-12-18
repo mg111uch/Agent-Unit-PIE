@@ -120,6 +120,20 @@ def _close_plan(params: Dict[str, Any]) -> dict:
                 plan["writes"].append(
                     (p, text.replace(marker, body.rstrip() + "\n\n" + marker, 1),
                      "readme-section"))
+    # Steps run AFTER writes (record_iteration/brief/parity): preflight their
+    # required spec keys here or a bad spec fails mid-transaction with writes
+    # already applied (H90 close, 2026-12-17: KeyError 'date').
+    spec = params.get("iteration_spec")
+    if spec:
+        for key in ("iteration", "date"):
+            if key not in spec:
+                plan["errors"].append(
+                    f"iteration_spec missing '{key}' (record_iteration requires it)")
+        if "iteration" in spec:
+            try:
+                int(spec["iteration"])
+            except (TypeError, ValueError):
+                plan["errors"].append("iteration_spec 'iteration' must be an integer")
     # same file written twice in one plan: fold sequentially is caller's problem to avoid;
     # detect and refuse (keeps the transaction honest).
     seen_paths = [str(w[0]) for w in plan["writes"]]
@@ -403,6 +417,48 @@ def context_budget(input_data=None):
         from agent_core.loop.session_state import get_session_state
         st = get_session_state()
         if st is None:
+            # Fallback (CI-speed lesson): budget the largest stored session so
+            # external harnesses (whose live state lives elsewhere) still get a
+            # real history/tool-result breakdown instead of available:false.
+            # Read-only direct sqlite (never MessageStore rw init here).
+            best_id, msgs = None, []
+            try:
+                import sqlite3 as _sq
+                from agent_core.message_store import DB_PATH as _MS_DB
+                con = _sq.connect(f"file:{_MS_DB}?mode=ro", uri=True)
+                try:
+                    row = con.execute(
+                        "SELECT session_id, COUNT(*) n FROM messages "
+                        "GROUP BY session_id ORDER BY n DESC LIMIT 1").fetchone()
+                    if row:
+                        best_id = row[0]
+                        cur = con.execute(
+                            "SELECT role, content, tool_calls, tool_results, "
+                            "created_at, ts FROM messages WHERE session_id=? "
+                            "ORDER BY id ASC LIMIT ?",
+                            (best_id, int(params.get("limit") or 200)))
+                        cols = [d[0] for d in cur.description]
+                        msgs = []
+                        for r in cur.fetchall():
+                            m = dict(zip(cols, r))
+                            for fld in ("tool_calls", "tool_results"):
+                                if isinstance(m.get(fld), str):
+                                    try:
+                                        m[fld] = json.loads(m[fld])
+                                    except ValueError:
+                                        pass
+                            msgs.append(m)
+                finally:
+                    con.close()
+            except Exception:  # noqa: BLE001 - fallback must never crash
+                best_id, msgs = None, []
+            if best_id:
+                from agent_core.context_budget import build_budget
+                return _ok({"available": True, "source": "stored-session-fallback",
+                            "session_id": best_id, "messages": len(msgs),
+                            "budget": build_budget(messages=msgs).to_dict(),
+                            "hint": "largest stored PIE-loop session; harness-native "
+                                    "sessions are not in this store"})
             return _ok({"available": False,
                         "hint": "no active native-loop session state in this process; pass session_id"})
         return _ok({"available": True, "turn_count": st.turn_count,
@@ -540,13 +596,24 @@ def _register_status() -> Dict[str, dict]:
 
 
 def recon_pack(input_data=None):
-    """Handout-driven recon: paths, symbols, criteria, register, CI baseline."""
+    """Handout-driven recon: paths, symbols, criteria, register, CI baseline.
+
+    2026-12-17: free-query mode — pass query="…" (no handout_path) to run the
+    same extraction over arbitrary text (council turns have no handout file).
+    """
     params = input_data if isinstance(input_data, dict) else (input_data or {})
     rel = str(params.get("handout_path") or "")
-    p = _abs(rel)
-    if not p.exists():
-        return _err(f"handout not found: {rel}")
-    text = p.read_text(encoding="utf-8", errors="ignore")
+    query = str(params.get("query") or "")
+    if rel:
+        p = _abs(rel)
+        if not p.exists():
+            return _err(f"handout not found: {rel}")
+        text = p.read_text(encoding="utf-8", errors="ignore")
+    elif query:
+        p = ROOT
+        text = query
+    else:
+        return _err("recon_pack needs handout_path or query")
     paths = sorted(set(re.findall(r"`([^`\n]+\.(?:py|md|json|db|toml|ini|txt))`", text))
                    | set(re.findall(r"(?:^|[\s(])((?:[\w.-]+/)+[\w.-]+\.(?:py|md|json))", text)))
     path_rows = []
@@ -630,16 +697,29 @@ def _candidate_tests(changed: List[str]) -> List[str]:
 
 
 def run_affected(input_data=None):
-    """Map changed files -> affected tests, run them, return failures only."""
+    """Map changed files -> affected tests, run them, return failures only.
+    nodeids=[...] reruns exactly those tests (failed-nodeid fix loop)."""
     params = input_data if isinstance(input_data, dict) else (input_data or {})
+    nodeids = [str(c) for c in (params.get("nodeids") or [])
+               if str(c).startswith("tests/")]
     changed = [str(c) for c in (params.get("paths") or [])]
-    if not changed:
-        return _err("run_affected needs paths=[changed files]")
-    tests = _candidate_tests(changed)
+    if nodeids:
+        tests = nodeids
+        changed = changed or nodeids
+    elif not changed:
+        return _err("run_affected needs paths=[changed files] or nodeids=[tests/...]")
+    else:
+        tests = _candidate_tests(changed)
     if not tests:
         return _ok({"changed": changed, "tests": [], "note": "no candidate tests found"})
     if params.get("run", True) is False:
-        return _ok({"changed": changed, "tests": tests, "ran": False})
+        # Dry-run preview (H74 recommendation): count + breadth warning so a
+        # 250-test mapping can be narrowed to nodeids/smoke before paying for it.
+        return _ok({"changed": changed, "tests": tests, "ran": False,
+                    "count": len(tests),
+                    "broad_warning": (f"{len(tests)} tests mapped — consider "
+                                      "nodeid-level reruns or smoke tier"
+                                      if len(tests) > 150 else None)})
     cmd = [sys.executable, "-m", "pytest", "-q", "--tb=line", "-o", "addopts=",
            "-p", "no:cacheprovider", *tests]
     r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True,
@@ -677,6 +757,59 @@ def run_affected(input_data=None):
 
 
 # ---------------------------------------------------------------- session_delta
+
+def _json_load_source(v):
+    if isinstance(v, (dict, list)):
+        return v
+    text = str(v or "")
+    p = _abs(text)
+    if p.is_file():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return json.loads(text)
+
+
+def _json_diff(a, b, path, out, cap):
+    if len(out) >= cap:
+        return
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in sorted(set(a) | set(b)):
+            if k not in a:
+                out.append({"path": f"{path}.{k}" if path else k,
+                            "before": None, "after": repr(b[k])[:120]})
+            elif k not in b:
+                out.append({"path": f"{path}.{k}" if path else k,
+                            "before": repr(a[k])[:120], "after": None})
+            else:
+                _json_diff(a[k], b[k], f"{path}.{k}" if path else k, out, cap)
+    elif isinstance(a, list) and isinstance(b, list):
+        for i in range(max(len(a), len(b))):
+            if i >= len(a) or i >= len(b):
+                out.append({"path": f"{path}[{i}]",
+                            "before": repr(a[i])[:120] if i < len(a) else None,
+                            "after": repr(b[i])[:120] if i < len(b) else None})
+            else:
+                _json_diff(a[i], b[i], f"{path}[{i}]", out, cap)
+    elif a != b:
+        out.append({"path": path or "$", "before": repr(a)[:120],
+                    "after": repr(b)[:120]})
+
+
+def json_delta(input_data=None):
+    """Changed-paths-only diff of two JSON files/objects (gates/reports):
+    {a, b, max_changes=50} -> {changed, truncated, changes:[{path,before,after}]}.
+    Replaces hand-rolled compare scripts (H68 lesson)."""
+    params = input_data if isinstance(input_data, dict) else (input_data or {})
+    try:
+        a = _json_load_source(params.get("a"))
+        b = _json_load_source(params.get("b"))
+    except Exception as e:  # noqa: BLE001
+        return _err(f"json_delta load failed: {type(e).__name__}: {e}")
+    cap = int(params.get("max_changes") or 50)
+    out: list = []
+    _json_diff(a, b, "", out, cap)
+    return _ok({"changed": len(out), "truncated": len(out) >= cap,
+                "changes": out[:cap]})
+
 
 def session_delta(input_data=None):
     """Since-last-iteration packet: last iteration excerpt + recent rows + CI."""

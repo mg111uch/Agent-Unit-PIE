@@ -1,3 +1,5 @@
+<!-- generated-status: 2026-12-15 -->
+
 # Frontend — status
 
 **As of 2026-11-24.**

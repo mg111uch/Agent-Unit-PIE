@@ -66,10 +66,12 @@ def _fresh_record(ws, age_h=0):
     cci = ci_local._fingerprint(ci_local._input_paths(ci_local.CCI_INPUTS, ws), ws)
     fast = ci_local._fingerprint(ci_local._input_paths(ci_local.FAST_INPUTS, ws), ws)
     at = (datetime.now(timezone.utc) - timedelta(hours=age_h)).isoformat()
+    full = ci_local._fingerprint(ci_local._input_paths(ci_local.FULL_INPUTS, ws), ws)
     steps = [{"name": n, "status": "pass", "fingerprint": f} for n, f in (
         ("CCI report + licence validation (H49 J2/J8)", cci),
         ("CCI v1.1 method + byte check (H53)", cci),
-        ("fast tier (core sim guard suite)", fast))]
+        ("fast tier (core sim guard suite)", fast),
+        ("full not-slow suite", full))]
     rec = ws / "ci.json"
     rec.write_text(_json.dumps({"generated_at": at, "overall": "pass",
                                  "failed": [], "steps": steps}))

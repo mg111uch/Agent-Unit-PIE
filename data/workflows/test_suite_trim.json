@@ -1,0 +1,155 @@
+{
+  "meta": {
+    "id": "test_suite_trim",
+    "goal": "Trim CI test cost without weakening live guards (formalized from the 2026-12-14 demotion): measure per-file counts+durations -> classify Tier A/B/C -> human approval -> apply moves/slow-marks/FAST trim -> verify (slow subset on demand + delta/full timings) -> report before/after. The graph enforces evidence + approval order; which files land in which tier stays agent judgement with written reasons.",
+    "subgraphs": [],
+    "determinism": "LLM supplies measurements/classification/verify artifacts; engine enforces transitions + success tokens. Demotion execution needs a recorded human approval (awaiting_human) — never fake-advance. Drivable via handout_sm.py --graph test_suite_trim.json --key trim:<id>; shell driver is authoritative, pie.handout_step equivalent.",
+    "persistence": "Single SQLite data/kernel.db — workflow_states keyed 'trim:<id>' for this graph.",
+    "token_discipline": "Collect/durations output goes to files and is aggregated (pie.artifact_digest / counters), never dumped raw; pie.file_skeleton before reading candidate test files."
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "goal": "Bind one trim run; record mode + approval state",
+      "inputs": [],
+      "preconditions": [],
+      "actions": ["pie.session_delta({}) for last CI record + iteration state", "record execution mode (stepwise vs silent-until-validate) in produced packet"],
+      "outputs": ["packet"],
+      "success": ["entered"],
+      "failure": ["blocked"],
+      "next": ["measure"],
+      "mdRef": "test_suite_trim.md#start",
+      "color": "#dae8fc", "shape": "ellipse", "x": 0, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "measure",
+      "goal": "Per-file evidence: collected counts, summed durations, FAST membership, slow inventory",
+      "inputs": ["packet"],
+      "preconditions": ["entered"],
+      "actions": [
+        "shell: pytest --collect-only -q > file; aggregate counts per file (never dump raw collect output)",
+        "prefer the ci_local durations artifact (system_devpt_reports/sim_twn/ci_durations.txt, written by fast/full runs) when fresh (<=7d); otherwise shell (background if >2min): pytest -q -o addopts= -n 4 --dist loadfile -m 'not slow' --durations=0 > file; aggregate summed seconds per file from the durations block (or pie.test_profile which does all of this)",
+        "pie.artifact_digest on any oversized output file before reading it",
+        "read ci_local.FAST_TESTS membership + pytest.ini markers; count already-slow tests (usually ~0)"
+      ],
+      "outputs": ["measurements"],
+      "success": ["measured"],
+      "failure": ["insufficient_evidence"],
+      "next": ["classify", "measure"],
+      "mdRef": "test_suite_trim.md#measure",
+      "color": "#dae8fc", "shape": "rect", "x": 200, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "classify",
+      "goal": "Tier every heavy file: A demote whole file, B keep file mark heavy tests slow / drop from FAST, C keep — with a written reason per file",
+      "inputs": ["measurements"],
+      "preconditions": ["measured"],
+      "actions": [
+        "pie.file_skeleton on candidate files: what live code/guard does it still exercise?",
+        "Tier A requires ALL: full-only (not in FAST_TESTS), heavy (top duration share), superseded campaign, live path still covered elsewhere (gates/remaining tests)",
+        "Tier B: still guards live code — mark only the heavy tests slow (named from durations), or remove the file from FAST_TESTS keeping it in full",
+        "Tier C (default for anything unsure): FAST core guards, recent handout files, kernel/economy guards — reason recorded"
+      ],
+      "outputs": ["classification"],
+      "success": ["classified"],
+      "failure": ["insufficient_evidence"],
+      "next": ["awaiting_human", "measure"],
+      "mdRef": "test_suite_trim.md#classify",
+      "color": "#dae8fc", "shape": "rect", "x": 400, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "awaiting_human",
+      "goal": "Human gate: approve the exact demotion list (moves are CI-exvisible; slow marks are not)",
+      "inputs": ["classification"],
+      "preconditions": ["classified"],
+      "actions": ["present Tier A/B list with seconds saved per file; record the decision verbatim — never invent approval"],
+      "outputs": ["human_decision"],
+      "success": ["approved", "deferred"],
+      "failure": ["deferred"],
+      "next": ["apply", "stop"],
+      "mdRef": "test_suite_trim.md#awaiting_human",
+      "color": "#fff2cc", "shape": "rect", "x": 600, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "apply",
+      "goal": "Execute exactly the approved list: moves, slow marks, FAST trim, pin/module updates",
+      "inputs": ["human_decision", "classification"],
+      "preconditions": ["approved"],
+      "actions": [
+        "pie.check_before_edit batches before every existing-file edit (ci_local.py, module.json, test files)",
+        "mv Tier A files to legacy_project_docs/tests/ (check name collisions first; testpaths=tests excludes the legacy dir from collection)",
+        "slow-mark only the measured-heavy tests (@pytest.mark.slow); add fast-step '-m not slow' in ci_local.py if FAST files carry slow marks (marker semantics: slow is excluded from fast tier)",
+        "pie.json_patch_lines for JSON list edits where the header is unique; load/dump python for expanded-format JSON (header-ambiguity pitfall)",
+        "update every pin the move invalidates: units/coverage counts, params budget, module.json tests lists, expectation pins — each with a dated reason"
+      ],
+      "outputs": ["changed_files"],
+      "success": ["applied"],
+      "failure": ["blocked"],
+      "next": ["verify", "awaiting_human"],
+      "mdRef": "test_suite_trim.md#apply",
+      "color": "#dae8fc", "shape": "rect", "x": 800, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "verify",
+      "goal": "Prove nothing live was lost: slow subset passes on demand, remainders green, gates faster",
+      "inputs": ["changed_files"],
+      "preconditions": ["applied"],
+      "actions": [
+        "run the slow-marked subset once (-m slow on touched files) — marks must not break tests",
+        "pie.gate_loop({paths:[touched]}) for affected remainders; pie.gate_triage on CI failure, rerun failed nodeids only",
+        "shell ci_local --tier delta then --tier full; record fast/full counts + wall seconds before vs after from the CI records",
+        "collect-only recount after (total collected, slow inventory, fast-tier count)"
+      ],
+      "outputs": ["verify_report"],
+      "success": ["verified"],
+      "failure": ["criteria_unmet"],
+      "next": ["report", "apply"],
+      "mdRef": "test_suite_trim.md#verify",
+      "color": "#dae8fc", "shape": "rect", "x": 1000, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "report",
+      "goal": "Record before/after numbers + what was demoted and why, where the next agent will look",
+      "inputs": ["verify_report"],
+      "preconditions": ["verified"],
+      "actions": [
+        "update the owning report/docs (combined report section or trim report file) with before/after counts and seconds",
+        "pie.derived_regen({}) if derivatives went stale (as-built/rules/brief) — then rerun only the failed gate step",
+        "if run standalone (not under a handout): one kernel iteration record via record_iteration.py"
+      ],
+      "outputs": ["trim_report"],
+      "success": ["reported"],
+      "failure": ["blocked"],
+      "next": ["stop"],
+      "mdRef": "test_suite_trim.md#report",
+      "color": "#dae8fc", "shape": "rect", "x": 1200, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "stop",
+      "goal": "Terminal",
+      "inputs": [],
+      "preconditions": [],
+      "actions": [],
+      "outputs": [],
+      "success": ["done"],
+      "failure": [],
+      "next": [],
+      "mdRef": "test_suite_trim.md#stop",
+      "color": "#dae8fc", "shape": "ellipse", "x": 1400, "y": 200, "w": 180, "h": 80
+    }
+  ],
+  "edges": [
+    ["start", "measure", "entered", []],
+    ["measure", "classify", "measured", []],
+    ["measure", "measure", "insufficient_evidence", []],
+    ["classify", "awaiting_human", "classified", []],
+    ["classify", "measure", "insufficient_evidence", []],
+    ["awaiting_human", "apply", "approved", []],
+    ["awaiting_human", "stop", "deferred", []],
+    ["apply", "verify", "applied", []],
+    ["apply", "awaiting_human", "blocked", []],
+    ["verify", "report", "verified", []],
+    ["verify", "apply", "criteria_unmet", []],
+    ["report", "stop", "reported", []]
+  ]
+}

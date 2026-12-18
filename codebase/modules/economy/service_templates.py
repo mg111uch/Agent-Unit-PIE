@@ -91,6 +91,19 @@ SEEDS: List[ServiceTemplate] = [
         verification="random 8-row re-check passes >= 6",
         est_cost=1500.0, est_days=5.0,
         required_capabilities=["field_collection"]),
+    make_template(
+        name="catalogue_cleaning_100",
+        objective="Clean and standardise 100 catalogue/data records",
+        deliverable="100-row cleaned catalogue sheet (standardised name, category, specification, issue flags)",
+        workflow=["ingest records", "normalise fields", "de-duplicate",
+                  "flag missing/inconsistent fields", "compile cleaned sheet"],
+        worker_tasks=[
+            _task("Normalise and de-duplicate 50 records", "cleaned rows + issue flags per row"),
+            _task("Normalise and de-duplicate 50 records", "cleaned rows + issue flags per row"),
+        ],
+        verification="random 10-row re-check passes >= 8",
+        est_cost=2000.0, est_days=5.0,
+        required_capabilities=["data_cleaning", "web_research"]),
 ]
 
 

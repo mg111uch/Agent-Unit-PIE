@@ -36,8 +36,11 @@ ROOT = Path(__file__).resolve().parents[2]
 SCRATCH_PREFIX = "pie_scratch_"
 FORBIDDEN = [(ROOT / "data").resolve(), ROOT.resolve()]
 MODES = {"MONEY_MODE": "test", "OUTREACH_MODE": "sink"}
-FF_ROOT = Path(os.environ.get("FIREFLOW_ROOT",
-                              str(ROOT.parent / "reddit-clone"))) / "backend"
+# H66: single resolver (paths.fireflow); fall back to the sibling default
+# only for display when unresolved (the --ff leg reports BLOCKED then).
+sys.path.insert(0, str(ROOT / "codebase"))
+from paths import fireflow as _paths_fireflow  # noqa: E402
+FF_ROOT = (_paths_fireflow() or (ROOT.parent / "reddit-clone")) / "backend"
 FF_MODES = {"NODE_ENV": "test", "OUTREACH_MODE": "sink", "MONEY_MODE": "test"}
 
 

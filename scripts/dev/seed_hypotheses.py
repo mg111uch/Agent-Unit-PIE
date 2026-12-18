@@ -79,7 +79,13 @@ def seed_all(engine=None):
                     category="system_status",
                     metadata=metadata,
                 )
-                h.status = "uncertain"
+                # H87: creation can return a contradiction-blocked dict
+                # instead of a Hypothesis — guard the status assignment.
+                if isinstance(h, dict):
+                    if h.get("blocked"):
+                        stats["gaps_blocked"] = stats.get("gaps_blocked", 0) + 1
+                else:
+                    h.status = "uncertain"
             stats["gaps"] += 1
 
     return stats

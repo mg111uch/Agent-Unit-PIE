@@ -34,22 +34,28 @@ CLASSIFICATION = {
     "G3": ("model structure",
            "density_stress subcheck passes; role_status elasticity has opposite sign "
            "to held-out countries — sign/mechanism error, not a unit issue"),
-    "G5": ("data gap",
-           "GDP/NSDP legs compare engine constant-2017 output to vault current-price "
-           "NSDP (rbi_nsdp_table19) with no declared deflator (gap-constant-current-"
-           "deflator); like-for-like comparison blocked until deflator fetched"),
+    "G5": ("model structure",
+           "H68: deflator declared+applied (IND GDP deflator from vault "
+           "NY.GDP.MKTP.CD/KD; conversion gdp_deflator_current_to_constant2015). "
+           "Deflated MAPEs: gdp_nsdp 35.1% vs baseline 17.1%, per-capita 30.9% "
+           "vs 16.0%, population 6.3% vs 2.1% — data gap closed, remaining "
+           "engine growth-path error dominates"),
     "G6": ("data gap",
-           "energy CAGR outside held-out band while capex-flow->kg_oe stock conversion "
-           "has no sourced energy price (gap-energy-flow-price, INFERRED-NEEDS-REVIEW)"),
+           "energy CAGR outside held-out band; H68 fetched candidate fossil "
+           "fuel price INDEX (owid_fossil_fuel_price_index) but no $/kg_oe "
+           "level for the capex basket exists open (IEA end-use paid/login) — "
+           "conversion still unsourced (gap-energy-flow-price, INFERRED-NEEDS-REVIEW)"),
     "G8": ("real mismatch",
            "structural-change speed beta -0.0067/yr vs held-out -0.0030 [-0.0066,0.0006]; "
            "rates comparable, engine speed outside interval"),
     "G10": ("model structure",
             "engine median growth SD 9.57%/yr vs held-out p90 9.48%; shock-draw "
             "amplitude parameterisation, not a basis artefact"),
-    "G11": ("data gap",
-            "median-age MAE tolerance tight vs naive baseline; WPP carries no age "
-            "distribution in vault, dependency ratio is a derived proxy (finding text)"),
+    "G11": ("model structure",
+            "H68: measured WPP age5 1990 shares applied where fetched; held-out "
+            "MAE 8.63y vs naive 8.81y (fails 95% margin) and train 8.13y — "
+            "init-data gap closed, cohort birth/mortality dynamics are the "
+            "remaining error; dependency now measured-descriptive"),
 }
 
 
@@ -71,17 +77,19 @@ def apply(gaps: dict, classified: dict) -> dict:
         if g.get("id") in by_id:
             g["classification"] = by_id[g["id"]]["class"]
             g["classification_evidence"] = by_id[g["id"]]["evidence"]
-            g["classification_source"] = "H63 h63_classify_gates.py"
+            g["classification_source"] = "h63_classify_gates.py (H63/H68 reruns)"
     return gaps
 
 
 def main(argv=None) -> int:
+    argv = list(argv or sys.argv[1:])
+    out = Path(argv[0]) if argv else OUT
     gates = json.loads(GATES.read_text(encoding="utf-8"))
     gaps = json.loads(GAPS.read_text(encoding="utf-8"))
     classified = classify(gates)
     gaps = apply(gaps, classified)
     GAPS.write_text(json.dumps(gaps, indent=1) + "\n", encoding="utf-8")
-    OUT.write_text(json.dumps(classified, indent=1) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(classified, indent=1) + "\n", encoding="utf-8")
     print(f"stamp={classified['stamp'].get('gates_passed')} counts={classified['counts']}")
     return 0
 

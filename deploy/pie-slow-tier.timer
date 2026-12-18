@@ -1,0 +1,12 @@
+[Unit]
+# H80: weekly slow-tier cadence (Mondays 04:00 local). Disabled by default:
+# shipped for the human to enable with `systemctl enable --now pie-slow-tier.timer`.
+Description=Weekly PIE slow-tier test run
+
+[Timer]
+OnCalendar=Mon 04:00:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

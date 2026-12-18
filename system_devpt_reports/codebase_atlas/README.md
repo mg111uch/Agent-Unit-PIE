@@ -4,6 +4,8 @@
 
 Generate compact, hierarchical documentation that helps LLM agents understand your codebase structure, dependencies, and impact analysis—without reading every file.
 
+- **Generator entry point:** `codebase/modules/codebase_atlas/main.py:generate_atlas()` writes `code_atlas.md`, `children/*.md` and `graphdata.json`.
+
 ---
 
 ## 🎯 Why Codebase Atlas?

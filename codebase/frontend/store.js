@@ -24,6 +24,10 @@ const AgentStore = Vue.reactive({
   savedDraft: '',
   showToolTokenUsage: false,
   sessionTokens: 0,
+  lastPromptTokens: 0,
+  lastCachedTokens: 0,
+  sessionId: null,
+  sessions: [],
   contextWindow: 0,
   activeFile: null,
   tabs: [],
@@ -575,6 +579,12 @@ AgentStore.handleMessage = (msg) => {
             last.usage.completion_tokens = (last.usage.completion_tokens || 0) + (msg.usage.completion_tokens || 0)
             last.usage.estimated_cost = (last.usage.estimated_cost || 0) + (msg.usage.estimated_cost || 0)
             AgentStore.sessionTokens += msg.usage.total_tokens || 0
+            // Context-window usage = prompt size of the LATEST call (incl.
+            // cached), not the cumulative sum across calls.
+            if (msg.usage.prompt_tokens > 0) {
+              AgentStore.lastPromptTokens = msg.usage.prompt_tokens
+              AgentStore.lastCachedTokens = msg.usage.cached_tokens || 0
+            }
           }
           if (msg.latency_seconds != null) last.latency = msg.latency_seconds
           if (msg.retries) last.retries = msg.retries
@@ -594,6 +604,21 @@ AgentStore.handleMessage = (msg) => {
         sm.cacheMisses = msg.cache_misses
       }
       break
+    case 'session':
+      AgentStore.sessionId = msg.session_id || AgentStore.sessionId
+      break
+    case 'session_restored':
+      AgentStore.sessionId = msg.session_id
+      AgentStore.messages = _storedMessagesToUi(msg.messages || [])
+      AgentStore.currentToolCall = null
+      AgentStore.pendingToolCount = 0
+      AgentStore.pendingQuestions = null
+      AgentStore.error = null
+      AgentStore.sessionTokens = Math.round(
+        AgentStore.messages.reduce((n, m) => n + JSON.stringify(m).length, 0) / 4)
+      AgentStore.lastPromptTokens = AgentStore.sessionTokens
+      AgentStore.lastCachedTokens = 0
+      break
     case 'reset':
       AgentStore.messages = []
       AgentStore.currentToolCall = null
@@ -601,8 +626,51 @@ AgentStore.handleMessage = (msg) => {
       AgentStore.pendingQuestions = null
       AgentStore.error = null
       AgentStore.sessionTokens = 0
+      AgentStore.lastPromptTokens = 0
+      AgentStore.lastCachedTokens = 0
+      AgentStore.sessionId = null
       break
   }
+}
+
+// Map msg_store rows ({role, content, tool_calls, tool_results}) to the
+// UI message shape AgentChat renders ({role, content, toolCalls}).
+function _storedMessagesToUi(msgs) {
+  const out = []
+  let lastA = null
+  let step = 0
+  const asList = (v) => v == null ? [] : (Array.isArray(v) ? v : [v])
+  for (const m of msgs || []) {
+    const ts = Date.parse(m.ts || m.created_at || '') || Date.now()
+    if (m.role === 'user') {
+      out.push({ id: 'restored-u' + out.length, role: 'user', content: m.content || '', timestamp: ts })
+      lastA = null
+    } else if (m.role === 'assistant') {
+      step++
+      const tcs = asList(m.tool_calls).map(tc => ({
+        tool: tc.name || tc.tool || 'tool',
+        input: tc.arguments ?? tc.input ?? '',
+        result: null, step, callId: tc.id || null,
+      }))
+      lastA = { id: 'restored-a' + out.length, role: 'assistant', content: m.content || '', timestamp: ts, toolCalls: tcs }
+      out.push(lastA)
+    } else if (m.role === 'tool') {
+      for (const tr of asList(m.tool_results)) {
+        const res = (typeof tr === 'string') ? tr : (tr.result ?? tr.content ?? '')
+        const cid = (typeof tr === 'object' && tr) ? (tr.tool_call_id || tr.id || null) : null
+        let tc = lastA && lastA.toolCalls.find(t => t.callId && t.callId === cid)
+        if (!tc) {
+          tc = { tool: (typeof tr === 'object' && tr && (tr.name || tr.tool)) || 'tool', input: '', result: res, step, callId: cid }
+          if (!lastA) {
+            lastA = { id: 'restored-a' + out.length, role: 'assistant', content: '', timestamp: ts, toolCalls: [] }
+            out.push(lastA)
+          }
+          lastA.toolCalls.push(tc)
+        } else tc.result = res
+      }
+    }
+  }
+  return out
 }
 
 function lastAssistant() {

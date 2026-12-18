@@ -230,3 +230,18 @@ Owner **human/ops**, decided **2026-12-09**, review **2027-01-09** (or earlier i
    green before the changes are accepted.
 2. Approve or reject the semver-major items (`sqlite3`, `tar`/`node-gyp`, Next 16) as separate work.
 3. Confirm the accepted-risk review date (default 2027-01-09).
+
+## H76 remediation (2026-12-14)
+
+Fresh audit 2026-12-14 reproduced H51 exactly (50 + 50, fix-now 30).
+Non-major `npm audit fix` applied in two groups (backend, then frontend;
+jest 87/27 + bun 42 after backend, frontend build after a type-only
+`jest.config.ts` fix): backend 50→26, frontend 50→23, both `package.json`
+unchanged, no major bumps. Applied fix-now 29/30 (backend `minimatch`
+reclassified major-chain deferred). The 2 previously unaccounted items
+(`next`, `postcss`) are now registered. Canonical register is now machine
+readable: `fireflow_accepted_risks.json` (49 entries, owner human/ops,
+expiry 2027-01-14) guarded by `scripts/dev/check_ff_accepted_risks.py`
+(rule SEC-01); snapshot `ff_audit_snapshot.json`; detail and the human
+commit plan in `h76_fireflow_remediation.md`. The H51 table above is
+superseded for remaining advisories.

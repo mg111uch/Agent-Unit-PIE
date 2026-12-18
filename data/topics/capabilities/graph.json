@@ -3,7 +3,7 @@
     {
       "name": "cap:core.package_init",
       "side": "neutral",
-      "premise": "core.package_init: DORMANT; owner=kernel; consumers=none",
+      "premise": "core.package_init: DEPRECATED; owner=kernel; consumers=none",
       "evidence": [],
       "status": "active",
       "examples": [],
@@ -1130,7 +1130,7 @@
     {
       "name": "cap:schemas.hypothesis_schema",
       "side": "neutral",
-      "premise": "schemas.hypothesis_schema: DORMANT; owner=kernel.schemas; consumers=none",
+      "premise": "schemas.hypothesis_schema: DEPRECATED; owner=kernel.schemas; consumers=none",
       "evidence": [],
       "status": "active",
       "examples": [],
@@ -1346,7 +1346,7 @@
     {
       "name": "cap:graph_meta",
       "side": "neutral",
-      "premise": "Capability projection f072ae74838b",
+      "premise": "Capability projection fa2771e11da4",
       "evidence": [],
       "status": "active",
       "examples": [],
@@ -1386,6 +1386,347 @@
       "name": "provider:simulators.popula_dyn.ext.earth",
       "side": "neutral",
       "premise": "Provider module for simulators.popula_dyn.ext.earth",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:economy.approvals",
+      "side": "neutral",
+      "premise": "economy.approvals: PARTIALLY_ACTIVE; owner=modules.economy; consumers=agent_loop,ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:modules.economy",
+      "side": "neutral",
+      "premise": "Provider module for modules.economy",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:economy.integrity_chain",
+      "side": "neutral",
+      "premise": "economy.integrity_chain: PARTIALLY_ACTIVE; owner=modules.economy; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:economy.pilot_ledger",
+      "side": "neutral",
+      "premise": "economy.pilot_ledger: PARTIALLY_ACTIVE; owner=modules.economy; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:economy.outreach_gate",
+      "side": "neutral",
+      "premise": "economy.outreach_gate: PARTIALLY_ACTIVE; owner=modules.economy; consumers=agent_loop,ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:data_vault.ingest",
+      "side": "neutral",
+      "premise": "data_vault.ingest: PARTIALLY_ACTIVE; owner=modules.data_vault; consumers=digital_twins,simulators",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:modules.data_vault",
+      "side": "neutral",
+      "premise": "Provider module for modules.data_vault",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:digital_twins.city_state",
+      "side": "neutral",
+      "premise": "digital_twins.city_state: PARTIALLY_ACTIVE; owner=modules.digital_twins; consumers=simulators,ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:modules.digital_twins",
+      "side": "neutral",
+      "premise": "Provider module for modules.digital_twins",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:digital_twins.city_series",
+      "side": "neutral",
+      "premise": "digital_twins.city_series: PARTIALLY_ACTIVE; owner=modules.digital_twins; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:digital_twins.calibration",
+      "side": "neutral",
+      "premise": "digital_twins.calibration: PARTIALLY_ACTIVE; owner=modules.digital_twins; consumers=simulators",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:hypothesis.claim_strength",
+      "side": "neutral",
+      "premise": "hypothesis.claim_strength: ACTIVE; owner=kernel.hypothesis; consumers=economy,simulators",
+      "evidence": [
+        "cap_kernel_5",
+        "cap_kernel_8"
+      ],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:sim.gate_suite",
+      "side": "neutral",
+      "premise": "sim.gate_suite: ACTIVE; owner=simulators.popula_dyn.ext.gates; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:simulators.popula_dyn.ext.gates",
+      "side": "neutral",
+      "premise": "Provider module for simulators.popula_dyn.ext.gates",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:sim.units_layer",
+      "side": "neutral",
+      "premise": "sim.units_layer: PARTIALLY_ACTIVE; owner=simulators.popula_dyn.ext.units_layer; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:simulators.popula_dyn.ext.units_layer",
+      "side": "neutral",
+      "premise": "Provider module for simulators.popula_dyn.ext.units_layer",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ops.must_be_true_ledger",
+      "side": "neutral",
+      "premise": "ops.must_be_true_ledger: ACTIVE; owner=scripts.dev; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:scripts.dev",
+      "side": "neutral",
+      "premise": "Provider module for scripts.dev",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ops.orchestrator",
+      "side": "neutral",
+      "premise": "ops.orchestrator: ACTIVE; owner=scripts.ops; consumers=ops_tooling,simulators",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "provider:scripts.ops",
+      "side": "neutral",
+      "premise": "Provider module for scripts.ops",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ops.deliverable_audit",
+      "side": "neutral",
+      "premise": "ops.deliverable_audit: ACTIVE; owner=scripts.dev; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ops.state_brief",
+      "side": "neutral",
+      "premise": "ops.state_brief: ACTIVE; owner=scripts.dev; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ops.mission_coverage",
+      "side": "neutral",
+      "premise": "ops.mission_coverage: ACTIVE; owner=scripts.dev; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ops.rules_registry",
+      "side": "neutral",
+      "premise": "ops.rules_registry: ACTIVE; owner=scripts.dev; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:ops.closure_verifier",
+      "side": "neutral",
+      "premise": "ops.closure_verifier: ACTIVE; owner=scripts.dev; consumers=ops_tooling",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "codebase/kernel/capability_registry.yaml"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "cap:economy.privacy_dsar",
+      "side": "neutral",
+      "premise": "economy.privacy_dsar: ACTIVE; owner=modules.economy; consumers=ops_tooling",
       "evidence": [],
       "status": "active",
       "examples": [],
@@ -2350,6 +2691,276 @@
     {
       "source": "provider:simulators.popula_dyn.ext.earth",
       "target": "cap:sim.capability_index",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:extractors.signal_extractor",
+      "target": "cap:hypothesis.confidence_engine",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:hypothesis.hypothesis_engine",
+      "target": "cap:hypothesis.confidence_engine",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:patterns.pattern_engine",
+      "target": "cap:hypothesis.confidence_engine",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:retrieval.pattern_retriever",
+      "target": "cap:hypothesis.confidence_engine",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:signals.belief_signal_handler",
+      "target": "cap:hypothesis.confidence_engine",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:data_vault.ingest",
+      "target": "cap:core.kernel_bus",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:data_vault.ingest",
+      "target": "cap:extractors.signal_extractor",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:data_vault.ingest",
+      "target": "consumer:digital_twins",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:data_vault.ingest",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:digital_twins.calibration",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:digital_twins.city_series",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:digital_twins.city_state",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:digital_twins.city_state",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:economy.approvals",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:economy.approvals",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:economy.integrity_chain",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:economy.outreach_gate",
+      "target": "consumer:agent_loop",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:economy.outreach_gate",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:economy.pilot_ledger",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:modules.data_vault",
+      "target": "cap:data_vault.ingest",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:modules.digital_twins",
+      "target": "cap:digital_twins.calibration",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:modules.digital_twins",
+      "target": "cap:digital_twins.city_series",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:modules.digital_twins",
+      "target": "cap:digital_twins.city_state",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:modules.economy",
+      "target": "cap:economy.approvals",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:modules.economy",
+      "target": "cap:economy.integrity_chain",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:modules.economy",
+      "target": "cap:economy.outreach_gate",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:modules.economy",
+      "target": "cap:economy.pilot_ledger",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:economy.privacy_dsar",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:hypothesis.claim_strength",
+      "target": "consumer:economy",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:hypothesis.claim_strength",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:ops.closure_verifier",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:ops.deliverable_audit",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:ops.mission_coverage",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:ops.must_be_true_ledger",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:ops.orchestrator",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:ops.orchestrator",
+      "target": "consumer:simulators",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:ops.rules_registry",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:ops.state_brief",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:sim.gate_suite",
+      "target": "cap:ops.must_be_true_ledger",
+      "relation": "requires"
+    },
+    {
+      "source": "cap:sim.gate_suite",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "cap:sim.units_layer",
+      "target": "consumer:ops_tooling",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_5",
+      "target": "cap:hypothesis.claim_strength",
+      "relation": "supports"
+    },
+    {
+      "source": "evidence:cap_kernel_8",
+      "target": "cap:hypothesis.claim_strength",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:kernel.hypothesis",
+      "target": "cap:hypothesis.claim_strength",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:modules.economy",
+      "target": "cap:economy.privacy_dsar",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:scripts.dev",
+      "target": "cap:ops.closure_verifier",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:scripts.dev",
+      "target": "cap:ops.deliverable_audit",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:scripts.dev",
+      "target": "cap:ops.mission_coverage",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:scripts.dev",
+      "target": "cap:ops.must_be_true_ledger",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:scripts.dev",
+      "target": "cap:ops.rules_registry",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:scripts.dev",
+      "target": "cap:ops.state_brief",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:scripts.ops",
+      "target": "cap:ops.orchestrator",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:simulators.popula_dyn.ext.gates",
+      "target": "cap:sim.gate_suite",
+      "relation": "supports"
+    },
+    {
+      "source": "provider:simulators.popula_dyn.ext.units_layer",
+      "target": "cap:sim.units_layer",
       "relation": "supports"
     }
   ]

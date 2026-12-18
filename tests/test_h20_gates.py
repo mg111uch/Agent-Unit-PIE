@@ -40,6 +40,7 @@ def test_stamp_and_gaps_are_consistent():
     assert all(g["not_tuned"] for g in gaps)
 
 
+@pytest.mark.slow
 def test_gate_report_is_offline_and_cites_sources():
     if not (ROOT / "data" / "country_accounts.db").is_file():
         pytest.skip("country accounts not built")

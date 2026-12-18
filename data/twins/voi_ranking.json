@@ -1,0 +1,197 @@
+{
+ "coverage_before": {
+  "cities": {
+   "delhi": {
+    "by_field": {
+     "air_quality_pm25": "placeholder",
+     "employment_rate": "placeholder",
+     "energy_reliability": "placeholder",
+     "industrial_capacity": "placeholder",
+     "industrial_units": "observed",
+     "municipal_budget_cr": "observed",
+     "population": "observed",
+     "power_supply_hours": "missing",
+     "road_km": "observed",
+     "water_supply_mld": "placeholder"
+    },
+    "city_id": "city_delhi",
+    "complete": false,
+    "coverage": 0.4,
+    "missing": 1,
+    "observed": 4,
+    "placeholder": 5,
+    "series": 10
+   },
+   "kanpur": {
+    "by_field": {
+     "air_quality_pm25": "placeholder",
+     "employment_rate": "placeholder",
+     "energy_reliability": "placeholder",
+     "industrial_capacity": "placeholder",
+     "industrial_units": "observed",
+     "municipal_budget_cr": "observed",
+     "population": "observed",
+     "power_supply_hours": "missing",
+     "road_km": "missing",
+     "water_supply_mld": "placeholder"
+    },
+    "city_id": "city_kanpur",
+    "complete": false,
+    "coverage": 0.3,
+    "missing": 2,
+    "observed": 3,
+    "placeholder": 5,
+    "series": 10
+   }
+  },
+  "total_missing": 3,
+  "total_observed": 7,
+  "total_placeholder": 10
+ },
+ "method": "documented linkage proxy (see module docstring); not engine sensitivity",
+ "ranking": [
+  {
+   "calibration_linkage": 3,
+   "city": "kanpur",
+   "field": "road_km",
+   "gate_linkage": 2,
+   "missingness_bonus": 1,
+   "policy_linkage": 2,
+   "rationale": "urban-calibration anchor (road_capacity); G2 unscored counterpart beta; road-investment lever state",
+   "score": 8,
+   "status": "missing"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "delhi",
+   "field": "power_supply_hours",
+   "gate_linkage": 1,
+   "missingness_bonus": 1,
+   "policy_linkage": 3,
+   "rationale": "unmapped in calibration; SIM-03 power-capex promotion OUTCOME metric (Kanpur FALSIFICATION_PASSED)",
+   "score": 5,
+   "status": "missing"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "kanpur",
+   "field": "power_supply_hours",
+   "gate_linkage": 1,
+   "missingness_bonus": 1,
+   "policy_linkage": 3,
+   "rationale": "unmapped in calibration; SIM-03 power-capex promotion OUTCOME metric (Kanpur FALSIFICATION_PASSED)",
+   "score": 5,
+   "status": "missing"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "delhi",
+   "field": "industrial_capacity",
+   "gate_linkage": 2,
+   "missingness_bonus": 0,
+   "policy_linkage": 2,
+   "rationale": "unmapped (units observed separately); G1 frontier/G5 growth narrative; industrial-policy lever",
+   "score": 4,
+   "status": "placeholder"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "kanpur",
+   "field": "industrial_capacity",
+   "gate_linkage": 2,
+   "missingness_bonus": 0,
+   "policy_linkage": 2,
+   "rationale": "unmapped (units observed separately); G1 frontier/G5 growth narrative; industrial-policy lever",
+   "score": 4,
+   "status": "placeholder"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "delhi",
+   "field": "employment_rate",
+   "gate_linkage": 2,
+   "missingness_bonus": 0,
+   "policy_linkage": 1,
+   "rationale": "unmapped; G5 labour-input narrative; welfare outcome",
+   "score": 3,
+   "status": "placeholder"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "delhi",
+   "field": "energy_reliability",
+   "gate_linkage": 1,
+   "missingness_bonus": 0,
+   "policy_linkage": 2,
+   "rationale": "unmapped; G6-adjacent energy narrative; overlaps power_supply_hours conceptually (redundancy noted)",
+   "score": 3,
+   "status": "placeholder"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "kanpur",
+   "field": "employment_rate",
+   "gate_linkage": 2,
+   "missingness_bonus": 0,
+   "policy_linkage": 1,
+   "rationale": "unmapped; G5 labour-input narrative; welfare outcome",
+   "score": 3,
+   "status": "placeholder"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "kanpur",
+   "field": "energy_reliability",
+   "gate_linkage": 1,
+   "missingness_bonus": 0,
+   "policy_linkage": 2,
+   "rationale": "unmapped; G6-adjacent energy narrative; overlaps power_supply_hours conceptually (redundancy noted)",
+   "score": 3,
+   "status": "placeholder"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "delhi",
+   "field": "air_quality_pm25",
+   "gate_linkage": 0,
+   "missingness_bonus": 0,
+   "policy_linkage": 1,
+   "rationale": "unmapped; health/environment outcome only; no gate linkage",
+   "score": 1,
+   "status": "placeholder"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "delhi",
+   "field": "water_supply_mld",
+   "gate_linkage": 0,
+   "missingness_bonus": 0,
+   "policy_linkage": 1,
+   "rationale": "unmapped (SIM-03: water/energy/air stay unmapped); municipal-service outcome only",
+   "score": 1,
+   "status": "placeholder"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "kanpur",
+   "field": "air_quality_pm25",
+   "gate_linkage": 0,
+   "missingness_bonus": 0,
+   "policy_linkage": 1,
+   "rationale": "unmapped; health/environment outcome only; no gate linkage",
+   "score": 1,
+   "status": "placeholder"
+  },
+  {
+   "calibration_linkage": 0,
+   "city": "kanpur",
+   "field": "water_supply_mld",
+   "gate_linkage": 0,
+   "missingness_bonus": 0,
+   "policy_linkage": 1,
+   "rationale": "unmapped (SIM-03: water/energy/air stay unmapped); municipal-service outcome only",
+   "score": 1,
+   "status": "placeholder"
+  }
+ ]
+}

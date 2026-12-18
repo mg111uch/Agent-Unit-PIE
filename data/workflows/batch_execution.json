@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "id": "batch_execution",
+    "goal": "Execute a numbered handout batch (H65-H69 pattern, formalized 2026-12-12): approvals -> baseline -> recon -> implement -> affected-verify -> delta/full gate -> close -> combined report. MCP tool calls are named per node so the next agent does not forget the time-saving tools already built; the graph enforces order/outputs, the LLM supplies judgement inside nodes.",
+    "subgraphs": ["handout_implementation.json", "research_development.json", "d8prime_mechanism.json", "test_suite_trim.json"],
+    "determinism": "LLM supplies per-node produced artifacts; engine enforces transitions + success tokens. Human gates are explicit (approvals, new-source, frozen-change, dormant execution) and never fake-advanced. SM advances via pie.handout_step (persist verified live H72-H74 after the kernel thread fix; shell handout_sm.py status read-back once per session as cross-check, full shell fallback always available). Updated 2026-12-13 (H70-H74 session): kickoff/close chains + pitfall guardrails added per node. Batch 8 (2026-12-14): drive known-payload advance bundles via pie.handout_drive; default JSON reads (gates/registry/brief) to structured_read/artifact_digest; specialised sub-loops d8prime_mechanism.json + test_suite_trim.json.",
+    "persistence": "Single SQLite data/kernel.db — workflow_states keyed 'batch:<batch-id>' for this graph; per-handout SM state keyed 'handout:<ID>' in handout_implementation.json.",
+    "token_discipline": "Skeleton/outline before reads (pie.file_skeleton, pie.md_outline, pie.structured_read); tail every shell output; never unbounded grep; pie.compact_history between handouts; fresh session per handout when accumulated tokens pass ~150k."
+  },
+  "nodes": [
+    {
+      "id": "start", "goal": "Entry — bind batch id; state persists under batch:<ID>", "inputs": ["batch_id"],
+      "preconditions": [], "actions": ["record batch id + handout range in the intake packet (next node)"],
+      "outputs": [], "success": ["entered"], "failure": ["no_batch_id"], "next": ["intake"],
+      "mdRef": "batch_execution.md#intake", "color": "#d5e8d4", "shape": "rect", "x": 40, "y": 200, "w": 160, "h": 60
+    },
+    {
+      "id": "intake", "goal": "Approvals + execution mode BEFORE any work; read only the executing handout, its master and the review it cites",
+      "inputs": ["batch_id", "handout_id"],
+      "preconditions": ["entered"],
+      "actions": [
+        "pie.handout_kickoff({handout, handout_path}) FIRST — session_delta + handout_step status + env_probe + handoff + recon_pack in ONE call (replaces ~5 serial calls; validated H70-H74)",
+        "pie.session_delta() — last iteration, CI state, unverified closures (never re-read PLAN_STATE/brief wholesale)",
+        "pie.handout_step({handout, action:'status'}) — resume position (persist verified H72+; shell handout_sm status as read-back cross-check)",
+        "question tool: batch approvals (per-handout or all) + execution mode (stepwise|silent-until-validate, single-session|workers) + report-only vs execute flags (e.g. live-row clean-up)",
+        "pie.md_outline(handout) then pie.file_skeleton on code files >200 lines before any full read",
+        "read master_handout execution-order section + latest review verdict/findings (targeted sections only)"
+      ],
+      "outputs": ["packet", "approvals"], "success": ["packet_ready"], "failure": ["handout_missing", "approval_deferred"],
+      "next": ["baseline", "stop"], "mdRef": "batch_execution.md#intake", "color": "#e0e0ff", "shape": "rect", "x": 240, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "baseline", "goal": "Record CI baseline + env sanity in one probe; kernel doctor only when the task touches kernel/topics/logs",
+      "inputs": ["packet"],
+      "preconditions": ["packet_ready"],
+      "actions": [
+        "pie.env_probe() — myenv imports + handout workflow validate + rules check + kernel doctor, compact verdicts",
+        "pie.handout_step({handout, advance baseline}) primary; shell handout_sm.py advance as fallback/cross-check",
+        "note last CI tier/counts from pie.session_delta excerpt; if record >7d stale, plan a full gate",
+        "PITFALL: per-tier records are separate files (ci_local_run.json=full, .delta/.smoke/.fast) — a stale FULL record does not mean delta is red; check the tier you will gate on"
+      ],
+      "outputs": ["ci_baseline"], "success": ["baseline_recorded"], "failure": ["baseline_red"],
+      "next": ["recon", "awaiting_human"], "mdRef": "batch_execution.md#baseline", "color": "#e0e0ff", "shape": "rect", "x": 460, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "recon", "goal": "Answer the handout's recon questions from code/data evidence (read-only); locate every consumer/producer of the touched substrate",
+      "inputs": ["ci_baseline"],
+      "preconditions": ["baseline_recorded"],
+      "actions": [
+        "pie.recon_pack({handout_path}) — paths/symbols/criteria/register/CI baseline in one call",
+        "pie.file_skeleton([...]) batches before reading code; pie.md_outline for docs; pie.structured_read for JSON (never whole dumps)",
+        "pie.who_imports / pie.tool_anatomy for blast radius before editing shared modules",
+        "targeted shell: grep -c / head / tail first — never unbounded grep or full dumps (token discipline)",
+        "read-only data audits via sqlite mode=ro; instrumented runs (e.g. store-touch plugin) when the handout requires an audit",
+        "pie.check_before_edit for the first edit batch once recon converges",
+        "PITFALL (JSON edits): hand-edited JSON lines break on trailing commas (last array/object element takes NONE) — json.loads the in-memory candidate BEFORE writing; validate with the owning checker (rules_registry --check, capability_graph --check)",
+        "PITFALL (derived docs): editing a source registry/tree requires regenerating derivatives in the same step — capability_graph.py --write after capability_registry.yaml edits, architecture_asbuilt.py --write after module-graph changes, rules_registry.py --write-doc after registry edits, mission_coverage.py regen after descriptor/registry changes; CI parity steps fail otherwise",
+        "PITFALL (H65 guard): tests/probes opening live stores need tmp db_path/PIE_DATA_ROOT by default; live-read audit tests use @pytest.mark.live_read or a justified conftest _ALLOW_READONLY entry (guard forces mode=ro) — probe code itself must open live stores mode=ro to be guard-proof",
+        "MODULE handouts (develop pack enabled 2026-12-13): pie.develop_orient({query, module}) FIRST for module work (native + external descriptors), develop_validate at verify — the research_development loop entry; shell/kernel work stays out-of-loop per HANDOVER scope rule"
+      ],
+      "outputs": ["recon_report"], "success": ["recon_ready"], "failure": ["recon_blocked_missing"],
+      "next": ["prereg", "implement", "awaiting_human"], "mdRef": "batch_execution.md#recon", "color": "#fff2cc", "shape": "rect", "x": 680, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "prereg", "goal": "CONDITIONAL (data-moving handouts): commit qualitative expectations BEFORE any re-run so surprises are visible",
+      "inputs": ["recon_report"],
+      "preconditions": ["recon_ready"],
+      "actions": [
+        "write <handout>_preregistration_note.md: per-gate/per-metric predicted direction, attribution method (input diff only), no-model-change statement",
+        "sha256-hash the note and record the hash in SM produced BEFORE any analysis/re-run code executes (H73 pattern — order verifiable, thresholds uneditable after)",
+        "timestamp/order verifiable via SM history (note produced before the re-run job)",
+        "FLEXIBILITY: skip this node entirely for pure-code handouts (recon -> implement directly); pre-registering everything wastes the breathing room it exists to protect"
+      ],
+      "outputs": ["prereg_note"], "success": ["preregistered"], "failure": ["prereg_skipped"],
+      "next": ["implement"], "mdRef": "batch_execution.md#prereg", "color": "#f8cecc", "shape": "rect", "x": 680, "y": 340, "w": 180, "h": 80
+    },
+    {
+      "id": "implement", "goal": "Smallest correct change in scope; new declarations cite fetched sources; frozen files untouched unless explicitly approved + manifest updated",
+      "inputs": ["recon_report"],
+      "preconditions": ["recon_ready", "preregistered"],
+      "actions": [
+        "pie.check_before_edit({edits:[{path, old_string}]}) before every edit batch (exact-once verified)",
+        "native edit/write for changes; pie.safe_edit for multi-edit batches on one file (check->edit->diff in one call); pie.structured_read to verify JSON edits; keep files ≤500 lines (split early into sibling modules — closure_checks_h71 precedent)",
+        "tests default to scratch stores (tmp db_path / PIE_DATA_ROOT tmp) — never live stores (H65 guard); design-only handouts: record engine tree sha256 BEFORE and re-verify identical AFTER (73-5 pattern)",
+        "fetches only via vault framework (manifest+sha256+licence recorded); new sources need human approval first",
+        "pie.file_skeleton re-check after structural edits"
+      ],
+      "outputs": ["changed_files"], "success": ["implementation_done"], "failure": ["blocked"],
+      "next": ["verify", "recon", "awaiting_human"], "mdRef": "batch_execution.md#implement", "color": "#d5e8d4", "shape": "rect", "x": 900, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "verify", "goal": "Affected tests only; on failure rerun FAILED NODEIDS only (never the whole suite per fix)",
+      "inputs": ["changed_files"],
+      "preconditions": ["implementation_done"],
+      "actions": [
+        "pie.run_affected({paths:[changed], run:true}) or pie.gate_loop({nodeids:[failed]}) for exact reruns; shell pytest nodeids equivalent",
+        "fix at the test/code cause (fix tests, not the guard); rerun only failed nodeids until green",
+        "pie.file_diff spot-checks instead of re-reading edited files",
+        "EXPECTATION-PIN RULE: when behavior intentionally changes counts the tests pin (closure burndown numbers, brief section lists, rule counts), update the pin WITH a dated reason comment — never weaken the guard assertion itself (H71/H72/H74 precedent, all three legs)",
+        "PITFALL (containment): generated files crossing size caps (topic graph.json >256KB) get allow entries WITH reasons in commit_guard.json — never raise the global limit, never shrink history to fit"
+      ],
+      "outputs": ["verify_report"], "success": ["criteria_met"], "failure": ["criteria_unmet"],
+      "next": ["gate", "implement", "awaiting_human"], "mdRef": "batch_execution.md#verify", "color": "#dae8fc", "shape": "rect", "x": 1120, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "gate", "goal": "Risk-based CI gate: delta by default; full only for shared substrate / stale baseline / batch close",
+      "inputs": ["verify_report"],
+      "preconditions": ["criteria_met"],
+      "actions": [
+        "default: conda run -n myenv python scripts/ops/ci_local.py --tier delta --changed <changed paths>  (smoke + affected + as-built, xdist-parallel, fingerprint-cached steps)",
+        "full only if changed paths include tests/conftest.py, codebase/paths.py, codebase/kernel/**, scripts/ops/ci_local.py, scripts/dev/state_brief.py, scripts/dev/rules_registry.py, or baseline >7d: --tier full (fingerprint-cached step; xdist auto)",
+        "byte-checks when report code touched: scripts/sim/earth/h44_capability_index.py --check (+ h53 twin)",
+        "record step durations; a passing re-audit/affected run counts as evidence — do not duplicate with an immediate second full CI",
+        "BATCH ATTRIBUTION: per-handout gate criteria may honestly close PARTIAL on evidence-formality (delta + nodeid reruns) when the full record is superseded at batch close — name it in the criterion, never upgrade it silently (H70-H74 pattern)",
+        "PITFALL (secret scan): a hit on gitignored local .env* (server-required runtime config, e.g. codebase/.env) is environmental, not a regression — check .gitignore + file mtime vs baseline before acting; scan skips .env* since H70 (ratification-visible deviation, test-pinned)",
+        "PITFALL (cached steps): fingerprint-cached CI steps pass WITHOUT running — evidence is the fingerprint match over unchanged inputs; never report them as executed"
+      ],
+      "outputs": ["gate_report"], "success": ["gates_delta", "gates_green"], "failure": ["gates_red"],
+      "next": ["close", "triage"], "mdRef": "batch_execution.md#gate", "color": "#ffe6cc", "shape": "rect", "x": 1340, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "triage", "goal": "Classify gate failures BEFORE any rerun: mine vs pre-existing/environmental vs generated-file growth vs stale derivative",
+      "inputs": ["gate_report"],
+      "preconditions": ["gates_red"],
+      "actions": [
+        "pie.gate_triage({record}) — per-failure class + evidence + exact rerun nodeids from the CI record (H74 tool)",
+        "environmental classes (.env local config, fingerprint-cached steps, generated graph.json growth) are REPORTED, not fixed by rerunning code",
+        "stale_derivative -> pie.derived_regen then rerun only that step; test_failures -> nodeid reruns via pie.gate_loop",
+        "intentional behavior change breaking a pin -> update the pin literal WITH a dated reason (expectation_pin_scan pre-checks this before the gate)"
+      ],
+      "outputs": ["triage_report"], "success": ["classified"], "failure": ["triage_unknown"],
+      "next": ["verify", "awaiting_human"], "mdRef": "batch_execution.md#triage", "color": "#f8cecc", "shape": "rect", "x": 1340, "y": 340, "w": 180, "h": 80
+    },
+    {
+      "id": "close", "goal": "One-call close-out transaction; verify every artifact landed before reporting",
+      "inputs": ["gate_report"],
+      "preconditions": ["gates_delta", "gates_green"],
+      "actions": [
+        "pie.close_handout({handout_path, section10, plan_state_row, plan_state_after, iteration_spec, dry_run:true}) -> draft_token, then pie.close_handout({draft_token})",
+        "verify via grep: PLAN_STATE row, §10 PASS block, iteration in 04_iteration_log.md, brief regenerated (script subprocesses inside close_handout land in workspace kernel.db)",
+        "pie.handout_step advance stop (persist verified H72+); shell handout_sm status read-back once; prune kernel logs if doctor >200 rows (scripts/kernel/prune_kernel_logs.py --keep 200) when kernel was touched",
+        "SM produced-keys gotcha: advancing FROM implement requires changed_files in produced (error message names it) — supply the full changed list at that advance, every handout"
+      ],
+      "outputs": ["close_report"], "success": ["closed"], "failure": ["close_failed"],
+      "next": ["tool_audit", "stop"], "mdRef": "batch_execution.md#close", "color": "#e1d5e7", "shape": "rect", "x": 1560, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "tool_audit", "goal": "CONDITIONAL (batch end): regenerate tool dormancy/utility stats from registry x kernel tool_stats",
+      "inputs": ["close_report"],
+      "preconditions": ["closed"],
+      "actions": [
+        "conda run -n myenv python scripts/dev/tool_dormancy.py — writes system_devpt_reports/agent_core/tool_usage_stats.md (generated, fingerprint-stamped)",
+        "compare never-called counts vs previous report: flag newly dormant packs/tools in the batch synthesis; distinguish dormant-by-design (pack off / deny-listed) from dormant-by-displacement (exposed but unused)",
+        "never gate CI on stats freshness — tool_stats moves every session; this node owns regeneration at batch close only"
+      ],
+      "outputs": ["tool_usage_report"], "success": ["stats_updated"], "failure": ["stats_stale"],
+      "next": ["batch_report"], "mdRef": "batch_execution.md#tool_audit", "color": "#ffe6cc", "shape": "rect", "x": 1560, "y": 340, "w": 180, "h": 80
+    },
+    {
+      "id": "batch_report", "goal": "CONDITIONAL (batch end): combined completion report assembled mechanically from §10 blocks + authored synthesis",
+      "inputs": ["close_report"],
+      "preconditions": ["stats_updated"],
+      "actions": [
+        "extract each handout §10 PASS block verbatim (script over handout files — never retype)",
+        "author: summary table (status/criteria/tests/docs/open), inter-handout changes, deviations, one-line-per-recon-answer facts, decisions + human actions, reprioritisation requests",
+        "run the batch-close FULL gate first (background shell ci_local --tier full; assemble report numbers from its record — never from stale records)",
+        "scripts/dev/safeguard_audit.py — evidence counts per safeguard for the report (RED rows must be explained or cleared by the full run before claiming close)",
+        "regen State Brief AFTER the full record lands (safeguards ci row + burndown reflect it), then embed it in full as the attach section",
+        "record_iteration.py for the batch-close iteration; update HANDOVER batch-track + context-links pointers to the new combined report"
+      ],
+      "outputs": ["combined_report"], "success": ["report_done"], "failure": ["report_incomplete"],
+      "next": ["stop"], "mdRef": "batch_execution.md#batch_report", "color": "#e1d5e7", "shape": "rect", "x": 1780, "y": 200, "w": 180, "h": 80
+    },
+    {
+      "id": "awaiting_human", "goal": "Explicit human gate (approval/new source/frozen change/blocker) — never fake-advanced; resume only on recorded human decision",
+      "inputs": ["packet"],
+      "preconditions": ["packet_ready"],
+      "actions": ["question tool with the specific decision + evidence; record answer verbatim in produced human_decision"],
+      "outputs": ["human_decision"], "success": ["approved", "recon_only", "deferred"], "failure": ["blocked"],
+      "next": ["recon", "implement", "stop"], "mdRef": "batch_execution.md#intake", "color": "#f8cecc", "shape": "rect", "x": 1120, "y": 340, "w": 180, "h": 80
+    },
+    {
+      "id": "stop", "goal": "Terminal — report ≤200 words (status, evidence numbers, deviations, next handout); never start the next handout unprompted",
+      "inputs": ["close_report"],
+      "preconditions": ["closed", "report_done"],
+      "actions": ["final report to user (silent-until-validate mode: this is the only prose report)"],
+      "outputs": [], "success": ["done"], "failure": [],
+      "next": [], "mdRef": "batch_execution.md#close", "color": "#d5e8d4", "shape": "rect", "x": 2000, "y": 200, "w": 160, "h": 60
+    }
+  ],
+  "edges": [
+    ["start", "intake", "entered", []],
+    ["intake", "baseline", "packet_ready", []],
+    ["intake", "stop", "approval_deferred", []],
+    ["baseline", "recon", "baseline_recorded", []],
+    ["baseline", "awaiting_human", "baseline_red", []],
+    ["recon", "prereg", "recon_ready", []],
+    ["recon", "implement", "recon_ready", []],
+    ["recon", "awaiting_human", "recon_blocked_missing", []],
+    ["prereg", "implement", "preregistered", []],
+    ["implement", "verify", "implementation_done", []],
+    ["implement", "recon", "blocked", []],
+    ["implement", "awaiting_human", "blocked", []],
+    ["verify", "gate", "criteria_met", []],
+    ["verify", "implement", "criteria_unmet", []],
+    ["verify", "awaiting_human", "blocked", []],
+    ["gate", "close", "gates_delta", []],
+    ["gate", "close", "gates_green", []],
+    ["gate", "triage", "gates_red", []],
+    ["triage", "verify", "classified", []],
+    ["triage", "awaiting_human", "triage_unknown", []],
+    ["baseline", "awaiting_human", "baseline_red", []],
+    ["recon", "awaiting_human", "recon_blocked_missing", []],
+    ["implement", "awaiting_human", "blocked", []],
+    ["verify", "awaiting_human", "blocked", []],
+    ["awaiting_human", "recon", "recon_only", []],
+    ["awaiting_human", "implement", "approved", []],
+    ["awaiting_human", "stop", "deferred", []],
+    ["close", "tool_audit", "closed", []],
+    ["close", "stop", "closed", []],
+    ["tool_audit", "batch_report", "stats_updated", []],
+    ["batch_report", "stop", "report_done", []]
+  ]
+}

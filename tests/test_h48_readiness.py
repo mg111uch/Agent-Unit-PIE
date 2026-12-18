@@ -20,6 +20,10 @@ def _evidence(**over):
         "pilot_config": {
             "preflight_ok": True,
             "sender_identity": "pilot@example.invalid",
+            # H70: sender well-formedness also needs the postal line, and
+            # capacity needs hours — evidence updated to the stricter rule.
+            "postal_address_line": "1 Example Street",
+            "capacity_hours": "10h/week",
             "agents": ["rehearsal_agent_a"],
             "qc_sla": 0.9,
             "refund_policy": "50% below 90%, 100% below 75%",

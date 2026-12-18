@@ -264,15 +264,24 @@ sudo systemctl enable --now pie-backup.timer   # daily 03:15 — backup + health
 sudo systemctl enable --now pie-drill.timer    # monthly (1st 04:30) — restore drill + healthcheck
 ```
 
-Both read `/etc/pie/pie.env`; set `FIREFLOW_DIR` there so the backup set includes
-FireFlow source/config (it never includes DBs or identity files). The drill reads
-snapshot files only — never a live WAL database.
+Both read `/etc/pie/pie.env`; the FireFlow path resolves through the single
+resolver `paths.fireflow()` (`FIREFLOW_DIR` → `FIREFLOW_ROOT` → sibling
+`reddit-clone/` default; `FIREFLOW_DB` overrides the DB file). An unresolved
+path is **red** in healthcheck/brief, never a silent skip (rule SIG-01, H66).
+Each backup run writes three manifest sets — `data` (`*-manifest.json`),
+`workspace` (`*-workspace-manifest.json`), `fireflow`
+(`*-fireflow-manifest.json`, source archive + `reddit_clone.db` via the
+online backup API; identity/env files still excluded) — and freshness is
+reported **per set**: a fresh workspace manifest never resets a stale data
+set (H66 negative control in `tests/test_h66_durability_signals.py`). The
+drill restores snapshot files only — never a live WAL database — and also
+verifies the FireFlow DB snapshot (sha256 + quick_check) on scratch.
 
 Restore in ≤10 steps (server stopped):
 
 1. `systemctl stop pie` (and any plugin/poller unit).
 2. `python scripts/ops/healthcheck.py --json` — record the failing alert.
-3. Pick the newest `*-manifest.json` in `$BACKUP_DIR`; read `files[].sha256`.
+3. Pick the newest **data-set** `*-manifest.json` in `$BACKUP_DIR` (not `-workspace-`/`-fireflow-` kinds); read `files[].sha256`.
 4. `python scripts/ops/backup.py --restore-drill` — must print `ok=True`.
 5. Copy the chosen snapshot next to the live file as `<store>.restore` (not over it).
 6. `sqlite3 <store>.restore "PRAGMA integrity_check"` → `ok`.

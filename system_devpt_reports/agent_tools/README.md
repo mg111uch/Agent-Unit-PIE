@@ -26,7 +26,7 @@ Per `doc_parity.md` §2:
 |---|---|
 | L0 | Does not produce graphs; consumes `atlas_output/graphdata.json` via `code_rag` tools |
 | L1 | This README |
-| L2 | Generated `atlas_output/children/*.md` (produced by `agent_tools/atlas_tools/run_cmds.py:run_command` → `codebase_atlas.main`, not by this module directly) |
+| L2 | Generated `atlas_output/children/*.md` (produced by `agent_tools/atlas_tools/run_cmds.py:run_command():run_command` → `codebase_atlas.main`, not by this module directly) |
 | L3 | `codebase/agent_tools/**/*.py` — read on demand only |
 
 ## 3. Constraints
@@ -73,39 +73,39 @@ Named commands defined in `project_tools.md`: `Make Codebase_atlas`,
 
 | File | Role (public anchors) |
 |---|---|
-| `run_cmds.py` | Parse `- **Name:** \`cmd\`` blocks and run named commands; `--list`, `--continue-on-error` (`parse_commands_from_md:49`, `run_command:131`, `main:166`) |
-| `init_harness.py` | Scaffold a new project: dirs, `agent_harness.md`, `code_atlas.md`, then `project_tools.md` (`create_directory_structure:78`, `create_agent_harness_md:112`, `run_project_tool_command:184`, `main:233`) |
-| `gen_tools_file.py` | Emit `project_tools.md` from the template embedded in its own docstring (`extract_md_content:42`, `main:49`) |
-| `make_directree.py` | Markdown tree ⇄ directory tree with LOC/token stats; imports `token_count.count_tokens` (`parse_tree:59`, `generate_tree:101`, `write_tree_to_md:159`) |
-| `add_markers.py` | Inject overview/size/FILE_MAP sections between markers in `codefiles_map.md`; supports `--dry-run` (`transform_markdown_file:30`, `main:98`) |
-| `codebase_size.py` | Scan LOC/token/file counts into output MD (`scan_and_process_files:41`) |
-| `token_count.py` | Shared tiktoken counter with local encoding cache (`download_encoding:32`, `count_tokens:99`, `count_tokens_string:132`) |
-| `copyContent.py` | Copy marked sections / dump `[X]`-checked files (`copy_contents:17`, `dump_checked_files:72`) |
-| `whitespace_clean.py` | Blank-line/header normalizer for py/js/ts, with check mode (`simplify_headers:48`, `process_file:270`, `process_dir:342`, `main:392`) |
-| `mini_code_map.py` | Lightweight AST + JSON/YAML mini-atlas; `PIE_ATLAS_PROJECT`/`PIE_ATLAS_OUTPUT` (`AtlasGenerator:17`, `generate:57`) |
-| `codebase_dump.py` | Dump all source files into one text file (`dump_codebase_to_text:4`) |
-| `path_file_exists.py` | `os.path.exists` CLI check (`check_path_exists_os:4`) |
+| `run_cmds.py:parse_commands_from_md()` | Parse `- **Name:** \`cmd\`` blocks and run named commands; `--list`, `--continue-on-error` (`parse_commands_from_md:49`, `run_command:131`, `main:166`) |
+| `init_harness.py:create_directory_structure()` | Scaffold a new project: dirs, `agent_harness.md`, `code_atlas.md`, then `project_tools.md` (`create_directory_structure:78`, `create_agent_harness_md:112`, `run_project_tool_command:184`, `main:233`) |
+| `gen_tools_file.py:extract_md_content()` | Emit `project_tools.md` from the template embedded in its own docstring (`extract_md_content:42`, `main:49`) |
+| `make_directree.py:parse_tree()` | Markdown tree ⇄ directory tree with LOC/token stats; imports `token_count.count_tokens` (`parse_tree:59`, `generate_tree:101`, `write_tree_to_md:159`) |
+| `add_markers.py:transform_markdown_file()` | Inject overview/size/FILE_MAP sections between markers in `codefiles_map.md`; supports `--dry-run` (`transform_markdown_file:30`, `main:98`) |
+| `codebase_size.py:scan_and_process_files()` | Scan LOC/token/file counts into output MD (`scan_and_process_files:41`) |
+| `token_count.py:download_encoding()` | Shared tiktoken counter with local encoding cache (`download_encoding:32`, `count_tokens:99`, `count_tokens_string:132`) |
+| `copyContent.py:copy_contents()` | Copy marked sections / dump `[X]`-checked files (`copy_contents:17`, `dump_checked_files:72`) |
+| `whitespace_clean.py:simplify_headers()` | Blank-line/header normalizer for py/js/ts, with check mode (`simplify_headers:48`, `process_file:270`, `process_dir:342`, `main:392`) |
+| `mini_code_map.py:AtlasGenerator()` | Lightweight AST + JSON/YAML mini-atlas; `PIE_ATLAS_PROJECT`/`PIE_ATLAS_OUTPUT` (`AtlasGenerator:17`, `generate:57`) |
+| `codebase_dump.py:dump_codebase_to_text()` | Dump all source files into one text file (`dump_codebase_to_text:4`) |
+| `path_file_exists.py:check_path_exists_os()` | `os.path.exists` CLI check (`check_path_exists_os:4`) |
 
 ### Root scripts
 
 | File | Role (public anchors) |
 |---|---|
-| `condense_transcript.py` | Lossy-free shrink of coding-agent TUI transcripts (`condense:300`, `main:336`; `cond_*` helpers internal) |
-| `dead_code_detector.py` | Passive AST dead-code candidate report → JSON (`main:261`; `_unused_imports:160`, `_unreachable:173`, `_unused_locals:194`, `_unreferenced:241` internal) |
-| `duplicate_detector.py` | Intra-file near-duplicate block report (`detect_file:163`, `main:229`) |
-| `ask_gemini.py` | Gemini text/image/video reasoning + rate-limit timestamp (`enforce_rate_limit:71`, `main:81`) |
-| `gemini_doc_clean.py` | Strip/list/extract headings from `gemini_update.md` (`clean:29`, `list_headings:42`, `extract:52`) |
-| `gemini_mode_benchmark.py` | Gemini A/B/C modes and per-call token/failure benchmark (`run_p3_benchmark:265`, `main:311`) |
-| `tool_benchmark.py` | Bonsai few-shot/minimal/router tool-classification benchmark (`run_mode:225`, `main:264`) |
-| `token_benchmark.py` | MockProvider current-vs-target token budget report (`report:49`, `main:93`) |
-| `context_economy.py` | Measured tool calls / tokens / bytes for core, atlas and dev; prompt A/B gate + derived JSON report |
-| `system_prompt_report.py` | Measure the deployed system prompt size (`main:32`) |
-| `run_process.py` | Run a command with hard timeout; kills the whole process group (`run_script_with_timeout:25`, `main:177`) |
-| `run_and_record.py` | Run app + record screen concurrently from `project_tools.md` (`extract_command_from_tools:32`, `run_app_command:55`, `main:94`) |
-| `record_screen.py` | `mss`+`cv2` region recorder → AVI (`record_screen:49`) |
-| `record_browser.py` | `pyppeteer` scroll screenshots + `ffmpeg` (`main:23`; top-level execution) |
-| `screenshot_region.py` | `pyautogui` region screenshot CLI (`take_screenshot:6`) |
-| `swapFiles.py` | Swap same-named files across two directory trees (`swap_files_in_directories:6`, `main:41`) |
+| `condense_transcript.py:condense()` | Lossy-free shrink of coding-agent TUI transcripts (`condense:300`, `main:336`; `cond_*` helpers internal) |
+| `dead_code_detector.py:_unused_imports()` | Passive AST dead-code candidate report → JSON (`main:261`; `_unused_imports:160`, `_unreachable:173`, `_unused_locals:194`, `_unreferenced:241` internal) |
+| `duplicate_detector.py:detect_file()` | Intra-file near-duplicate block report (`detect_file:163`, `main:229`) |
+| `ask_gemini.py:enforce_rate_limit()` | Gemini text/image/video reasoning + rate-limit timestamp (`enforce_rate_limit:71`, `main:81`) |
+| `gemini_doc_clean.py:clean()` | Strip/list/extract headings from `gemini_update.md` (`clean:29`, `list_headings:42`, `extract:52`) |
+| `gemini_mode_benchmark.py:run_p3_benchmark()` | Gemini A/B/C modes and per-call token/failure benchmark (`run_p3_benchmark:265`, `main:311`) |
+| `tool_benchmark.py:run_mode()` | Bonsai few-shot/minimal/router tool-classification benchmark (`run_mode:225`, `main:264`) |
+| `token_benchmark.py:report()` | MockProvider current-vs-target token budget report (`report:49`, `main:93`) |
+| `context_economy.py:main()` | Measured tool calls / tokens / bytes for core, atlas and dev; prompt A/B gate + derived JSON report |
+| `system_prompt_report.py:main()` | Measure the deployed system prompt size (`main:32`) |
+| `run_process.py:run_script_with_timeout()` | Run a command with hard timeout; kills the whole process group (`run_script_with_timeout:25`, `main:177`) |
+| `run_and_record.py:extract_command_from_tools()` | Run app + record screen concurrently from `project_tools.md` (`extract_command_from_tools:32`, `run_app_command:55`, `main:94`) |
+| `record_screen.py:record_screen()` | `mss`+`cv2` region recorder → AVI (`record_screen:49`) |
+| `record_browser.py:main()` | `pyppeteer` scroll screenshots + `ffmpeg` (`main:23`; top-level execution) |
+| `screenshot_region.py:take_screenshot()` | `pyautogui` region screenshot CLI (`take_screenshot:6`) |
+| `swapFiles.py:swap_files_in_directories()` | Swap same-named files across two directory trees (`swap_files_in_directories:6`, `main:41`) |
 
 **Top-level-executing / no public API** (import has side effects, avoid importing):
 `play_sound.py`, `screenRecord.py`, `inference_api_hf.py`, `ollama_local.py`,
@@ -132,18 +132,18 @@ benchmarks/* ──import agent_core.{config,llm_orchestrator,loop,prompts,tools
 
 ## 7. Hazards / known drift
 
-- `run_cmds.py:main` docstring claims it continues on error, but default **stops**
+- `run_cmds.py:main():main` docstring claims it continues on error, but default **stops**
   unless `--continue-on-error` is passed (confirmed at `run_cmds.py:245`).
-- `gemini_doc_clean.py:clean` prints "Written to INPUT" but writes OUTPUT.
-- In-place editors: `add_markers.py`, `make_directree.py`, `codebase_size.py`,
+- `gemini_doc_clean.py:clean():clean` prints "Written to INPUT" but writes OUTPUT.
+- In-place editors: `add_markers.py:main()`, `make_directree.py:parse_args()`, `codebase_size.py:count_lines_of_code()`,
   `copyContent.py`, `whitespace_clean.py`, `swapFiles.py` — check modes exist for
   some, not all.
-- `record_browser.py:main` deletes `videos/` and `images/` with `shutil.rmtree`.
-- `run_process.py:run_script_with_timeout` SIGKILLs the whole process group.
+- `record_browser.py:main():main` deletes `videos/` and `images/` with `shutil.rmtree`.
+- `run_process.py:run_script_with_timeout():run_script_with_timeout` SIGKILLs the whole process group.
 - Legacy absolute personal paths (`/home/manigupt/Hello/python/...`) remain in
   `ask_gemini.py`, `inference_api_hf.py`, `codebase_dump.py`, `run_and_record.py`,
   and the `run_cmds.py` header (OPS-06; only `codebase/paths.py` was fixed).
-- `gemini_mode_benchmark.py` needs `GEMINI_API_KEY`; `GEMINI_P3`, `GEMINI_DIAGNOSE`,
+- `gemini_mode_benchmark.py:main()` needs `GEMINI_API_KEY`; `GEMINI_P3`, `GEMINI_DIAGNOSE`,
   `GEMINI_MODEL` toggle benchmark modes.
 
 ## 8. Parity notes

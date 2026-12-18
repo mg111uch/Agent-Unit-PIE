@@ -943,7 +943,71 @@
    "status": "blocked",
    "transport": "curl",
    "url": "https://api.worldbank.org/v2/en/indicator/IP.JNL.ARTS.SC?downloadformat=csv"
+  },
+  {
+   "attempts": 1,
+   "bytes": 25878,
+   "first_seen": "2026-12-12",
+   "format": "csv",
+   "http_status": 200,
+   "last_checked": "2026-12-12T05:29:00.373486+00:00",
+   "license": "Our World in Data, CC BY 4.0 (UNOOSA data via OWID)",
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/owid_space_objects_launched/2026-12-12/owid_space_objects_launched.csv",
+   "retrieved_at": "2026-12-12",
+   "sha256": "0b2c20c41368cd53031b066dcd7242451cf4886b55351d5dfb2695379bd05c53",
+   "source_id": "owid_space_objects_launched",
+   "status": "ok",
+   "transport": "curl",
+   "url": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space.csv"
+  },
+  {
+   "attempts": 1,
+   "bytes": 73433,
+   "first_seen": "2026-12-12",
+   "format": "csv-zip",
+   "http_status": 200,
+   "last_checked": "2026-12-12T05:54:15.564891+00:00",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wdi_pa_nus_ppp/2026-12-12/wdi_pa_nus_ppp.zip",
+   "retrieved_at": "2026-12-12",
+   "sha256": "d9e51d060d88b1d70bf64d9d35b6219a3291417679f17d6455bf6bbd900794cf",
+   "source_id": "wdi_pa_nus_ppp",
+   "status": "ok",
+   "transport": "curl",
+   "url": "https://api.worldbank.org/v2/en/indicator/PA.NUS.PPP?downloadformat=csv"
+  },
+  {
+   "attempts": 1,
+   "bytes": 29948947,
+   "first_seen": "2026-12-12",
+   "format": "csv-gz",
+   "http_status": 200,
+   "last_checked": "2026-12-12T05:54:37.087043+00:00",
+   "license": "UN DESA Population Division (2024), CC BY 3.0 IGO",
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/wpp_2024_age5/2026-12-12/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz",
+   "retrieved_at": "2026-12-12",
+   "sha256": "a04d7d1486a5eb2832cc812d599448f0a71e8ac9e1e7e6fa4066673d6a2487cd",
+   "source_id": "wpp_2024_age5",
+   "status": "ok",
+   "transport": "curl",
+   "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz"
+  },
+  {
+   "attempts": 1,
+   "bytes": 14858,
+   "first_seen": "2026-12-12",
+   "format": "csv",
+   "http_status": 200,
+   "last_checked": "2026-12-12T05:54:43.924490+00:00",
+   "license": "Our World in Data, CC BY 4.0 (Energy Institute / S&P Global Platts via OWID)",
+   "path": "/home/manigupt/Hello/Agentic_Unit_PIE/data/vault/raw/owid_fossil_fuel_price_index/2026-12-12/owid_fossil_fuel_price_index.csv",
+   "retrieved_at": "2026-12-12",
+   "sha256": "402d613c45363e5bc34fdfdfad2710bdee1a03ece0d637cc00bd7a63b7b34075",
+   "source_id": "owid_fossil_fuel_price_index",
+   "status": "ok",
+   "transport": "curl",
+   "url": "https://ourworldindata.org/grapher/fossil-fuel-price-index.csv"
   }
  ],
- "updated_at": "2026-12-11T05:46:28.754623+00:00"
+ "updated_at": "2026-12-12T05:54:43.924942+00:00"
 }

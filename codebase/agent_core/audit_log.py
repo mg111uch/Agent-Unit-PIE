@@ -33,10 +33,49 @@ class AuditLog:
                 "  tool TEXT NOT NULL,"
                 "  input_hash TEXT,"
                 "  status TEXT NOT NULL,"
-                "  created_at TEXT NOT NULL"
+                "  created_at TEXT NOT NULL,"
+                "  prev_hash TEXT DEFAULT '',"
+                "  entry_hash TEXT DEFAULT ''"
                 ")"
             )
+            # H71/OPS-04: additive hash chain (pre-chain rows keep '' and
+            # are reported as legacy_unlinked by verify_chain, never
+            # silently treated as chained).
+            cols = {r[1] for r in self._conn.execute(
+                "PRAGMA table_info(audit_log)").fetchall()}
+            for name in ("prev_hash", "entry_hash"):
+                if name not in cols:
+                    self._conn.execute(
+                        f"ALTER TABLE audit_log ADD COLUMN {name} TEXT DEFAULT ''")
             self._conn.commit()
+
+    @staticmethod
+    def _entry_digest(prev: str, user_id: str, tool: str, input_hash,
+                      status: str, created_at: str) -> str:
+        blob = f"{prev}|{user_id}|{tool}|{input_hash or ''}|{status}|{created_at}"
+        return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+    def verify_chain(self) -> dict:
+        """Recompute the chain. Tampering with any chained row (fields,
+        prev_hash or entry_hash) or deleting a chained row breaks it."""
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT id, user_id, tool, input_hash, status, created_at,"
+                " prev_hash, entry_hash FROM audit_log ORDER BY id").fetchall()
+        chained = [r for r in rows if r[7]]
+        expected_prev = "GENESIS"
+        broken_at = None
+        for (rid, user_id, tool, input_hash, status, created_at,
+             prev_hash, entry_hash) in chained:
+            digest = self._entry_digest(expected_prev, user_id, tool,
+                                        input_hash, status, created_at)
+            if prev_hash != expected_prev or digest != entry_hash:
+                broken_at = rid
+                break
+            expected_prev = entry_hash
+        return {"rows": len(rows), "chained": len(chained),
+                "legacy_unlinked": len(rows) - len(chained),
+                "ok": broken_at is None, "broken_at": broken_at}
 
     def log(
         self,
@@ -48,10 +87,17 @@ class AuditLog:
         now = datetime.now(timezone.utc).isoformat()
         input_hash = hashlib.sha256(input_data.encode("utf-8")).hexdigest()[:16] if input_data else None
         with self._lock:
+            last = self._conn.execute(
+                "SELECT entry_hash FROM audit_log WHERE entry_hash != '' "
+                "ORDER BY id DESC LIMIT 1").fetchone()
+            prev = last[0] if last else "GENESIS"
+            entry_hash = self._entry_digest(prev, user_id, tool, input_hash,
+                                            status, now)
             self._conn.execute(
-                "INSERT INTO audit_log (user_id, tool, input_hash, status, created_at) "
-                "VALUES (?, ?, ?, ?, ?)",
-                (user_id, tool, input_hash, status, now),
+                "INSERT INTO audit_log (user_id, tool, input_hash, status,"
+                " created_at, prev_hash, entry_hash) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (user_id, tool, input_hash, status, now, prev, entry_hash),
             )
             self._conn.commit()
 

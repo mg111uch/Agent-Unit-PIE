@@ -44,6 +44,23 @@ JOB_TYPES: Dict[str, dict] = {
                  "tests/test_h54_rehearsal_boundary.py::test_cross_process_rehearsal_passes_on_scratch"],
         "resource_class": "standard", "timeout_s": 600, "scratch_guard": True,
     },
+    "cross-process-rehearsal": {
+        # H70-8: publishes a FRESH cross_process_result.json (the older
+        # "rehearsal" job writes only to its scratch root). Freshness rule
+        # (readiness, <=7d) lives in readiness._cross_process_item.
+        # Definition only — the orchestrator worker stays disabled.
+        "description": "H54 cross-process rehearsal, published (H70 job definition)",
+        "argv": ["@PY@", "scripts/ops/rehearsal_boundary.py",
+                 "--root", "{root}", "--publish", "--json"],
+        "resource_class": "standard", "timeout_s": 600, "scratch_guard": True,
+        "params": {"root": "/tmp/pie_cross_process_scratch"},
+    },
+    "gate-diagnosis": {
+        # H73: artifact-only decomposition of gate failures (no engine run).
+        "description": "H73 gate structural diagnosis (reads gates/model_gaps/backcast/shocks/frontier artifacts)",
+        "argv": ["@PY@", "scripts/sim/engine/gate_diagnosis.py"],
+        "resource_class": "standard", "timeout_s": 600, "scratch_guard": True,
+    },
     "deep-property": {
         "description": "H56 deep profile (stateful machines, outbox+pilot files)",
         "argv": ["@PY@", "-m", "pytest", "-q", "tests/test_h56_outbox_pilot.py"],
@@ -58,6 +75,13 @@ JOB_TYPES: Dict[str, dict] = {
     "gates": {
         "description": "H20 stylized-fact gates G1-G7 (H63 re-evaluation; writes gates.json + model_gaps merge)",
         "argv": ["@PY@", "scripts/sim/engine/run_gates.py"],
+        "resource_class": "heavy", "timeout_s": 1800,
+    },
+    "slow-tests": {
+        # H80: weekly slow-tier run (restored demoted files + slow-marked
+        # tests); writes ci_slow_run.json evidence; staleness RED >14d in Brief.
+        "description": "H80 slow-tier tests (-m slow, weekly cadence; writes ci_slow_run.json)",
+        "argv": ["@PY@", "scripts/ops/run_slow_tier.py"],
         "resource_class": "heavy", "timeout_s": 1800,
     },
     "sobol": {

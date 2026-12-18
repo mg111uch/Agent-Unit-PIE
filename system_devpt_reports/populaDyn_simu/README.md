@@ -23,7 +23,7 @@
 ## 2. Commands & interfaces
 
 - `/auto "question"` — goal-autonomous research through the shared agent loop (`run_agent_turn()`; same parsing, failure breaker, streaming). No hard kernel dependency (works with file/shell tools if kernel is down); findings go to kernel memory if available; max iterations configurable, default 5.
-- **Game/API server** (`python server.py`, default `http://localhost:8000/game`, docs at `/docs`): `POST /simulation/{start,stop,reset,step,params}`, `GET /simulation/state`, `GET /game`, `ws://localhost:8000/ws/simulation` (broadcast ≈ every 1 s, multi-client sync, parameter sharing, live result comparison).
+- **Game/API server**: historical claim narrowed in H89 — no such entrypoint or `/simulation` routes exist in the current tree (original text preserved in the H89 log; the SIM-05 question below stands).
 - **Game controls:** start / stop / reset / step (one year). Parameters: initial population 100–5000, birth rate 0–0.2, death rate 0–0.1, healers/toolmakers/traders 0–50 each, grid 10×10…100×100. Colors: green land, red farmers, purple healers, orange toolmakers, teal traders.
 - **Live statistics panel:** Year, Population, Total Wealth, Average Skill, Births/Deaths (cumulative), specialist counts. Real-time grid rendering, live dashboard, parameter sliders, responsive layout; grid rendering capped at 100×100 for performance.
 
@@ -51,7 +51,9 @@
 | Single spawn path | `reproduce` returns `{spawn, events}` (no direct `add_unit`/uuid); model assigns deterministic `child-s{step}-{n}` ids; child ids identical across same-seed runs |
 | Deterministic init | model-owned `u00001…` ids (uuid fallback kept) + rng-routed placement; same-seed id sets identical |
 | Behavior error logging | failures log `behavior {name} {unit} failed` instead of silent `pass` |
-| Smoke test | `tests/test_popula_dyn_smoke.py` — same-cell 2 fertile `birth_rate 1.0` → `births_total>=1`; cumulative vs last-step; RNG independence |
+| Smoke test | not present — the historically cited smoke test does not exist in the tree (row narrowed in H89; original text preserved in the H89 log) |
+| Mechanism discipline (D8′/H79) | mechanism changes need a hashed pre-registration before code + an ablation baseline-equality test (rule MECH-01, `tests/test_h79_k3.py:_param_fn()`); `catch_up_saturation` (ext/productivity.py:Productivity()) ships default 1.0 = linear catch-up after the K3 attempt failed its pre-registered G5 falsifier at held-out evaluation (fitted κ=0.523025 retained in the H79 report) |
+| Diagnosis II (H82) | design-only: capital deepening is the dominant G5 per-capita gap component (54% of |gap| on G5 origins) but no accumulation parameter lever moves it (oracle ≈0) — strike 2 held; gate stamp is a distribution (expected 3.2, range [3,4] over seeds; only G10 noisy) |
 
 ### 3.3 Realism mechanics
 | Capability | Description |
@@ -61,30 +63,30 @@
 | Inheritance | 5%-per-parent wealth bequest at birth, conserved via `unit_effects` |
 | Death causes | starvation / old_age / hazard split with counters/columns reconciling to deaths |
 | Environment | per-cell carrying capacity caps regrow; heritable `adaptability`; `prospect` fertility-gradient move (no A*); counters `Prospect_Moves`, `Capacity_Capped`; `Avg_Adaptability` column |
-| Supply–demand | `core/scarcity.py` index (food-per-capita + capacity pressure) damps births / raises deaths; scarcity-priced barter in `trade_ag`/`produce` (price in events); `Scarcity` column |
+| Supply–demand | `core/scarcity.py:food_per_capita()` index (food-per-capita + capacity pressure) damps births / raises deaths; scarcity-priced barter in `trade_ag`/`produce` (price in events); `Scarcity` column |
 | Metrics export | 22-column `data.csv` (14 engine + 8 SocietyState series via cached `society_snapshot`, incl. `Healed_Cumul`); health index uses cumulative healings |
 | Signals & trends | `population_growth`, `mortality_event`, `resource_scarcity`, `prosperity`, `population_decline`, `healthcare_gap`, `trade_gap`, `population_trend_declining`; pattern auto-detection (`population_trends`, `resource_cycles`, `collapse_signals`) closes the simulation→cognition loop |
 
 ### 3.4 Policy & scenario stack
 | Capability | Description |
 |---|---|
-| Policy DSL + SocietyState | `core/policy.py`: 5 mechanisms → deltas + schedule/fiscal; `core/society.py`: gini/age/food/skilled/health |
-| Scenario engine | `core/scenarios.py`: `branch` baseline→policies + `score_policy` welfare vs gini/food/fiscal |
+| Policy DSL + SocietyState | `core/policy.py:policy_id()`: 5 mechanisms → deltas + schedule/fiscal; `core/society.py:_gini()`: gini/age/food/skilled/health |
+| Scenario engine | `core/scenarios.py:score_policy()`: `branch` baseline→policies + `score_policy` welfare vs gini/food/fiscal |
 | Robustness | `effect_chains` side-effect search (direct/secondary/distributional/unintended) + `sensitivity` assumption grid with pass-rate gate |
 | Policy screen | `screen_policy`: registry-hit or static gates pre-simulation (~0.2 ms) |
 | Policy registry | `policy_id` content-hash + JSON memo in `branch()` (dedups identical proposals) |
-| Falsification | `core/falsify.py`: `falsify_run` seed-shift/perturb/halves attacks on passers; parity with stock research |
-| Epoch engine | `core/epoch.py`: 5 regimes, 6 macro vars, constraint gates, multi-scale `run_until_transition`, `compile_epoch` calibration/scenario; `SimulationModel.epoch` |
+| Falsification | `core/falsify.py:falsify_run()`: `falsify_run` seed-shift/perturb/halves attacks on passers; parity with stock research |
+| Epoch engine | `core/epoch.py:run_until_transition()`: 5 regimes, 6 macro vars, constraint gates, multi-scale `run_until_transition`, `compile_epoch` calibration/scenario; `SimulationModel.epoch` |
 | Paradigm search | `ARCHITECTURE` hypothesis + `develop_propose_architecture` gate: `decide_branch→propose_architecture→modify_code` for epoch jumps (behaviours→macro→epoch engine) |
-| Twin-driven scenarios | `digital_twins/calibration_engine.py` maps CityState → sim params (honest fields only; placeholders as ranges); baseline-vs-held-history validation; `policy_experiments.py` + `contrast_lab.py` reuse `core/scenarios.py` with full lineage — sim code unchanged |
-| Domain packs (agrarian \| urban) | `core/domain.py` profile switch on one engine/run-key: urban workers, manufacturing/service firms, zoned parcels, labour market, utilities, congestion, municipal budget; domain-scoped policy table raises on cross-domain levers |
-| Urban calibration + stability | `core/calibration.py`: real series → firms/budget/road ratios, explicit `missing`/`unmapped`, fit report; `scripts/calibrate_urban.py` runs 400/2k/10k, registers findings, writes `data/twins/calibration/urban_fit.{json,md}` |
-| Urban profit share | `behaviours/urban.py`: firms declare `profit_share` (default 0.1) of post-investment profit and `core/urban.py:pay_dividends` pays it at step end; mid-step payout drained the cash that hires the rest of the step |
+| Twin-driven scenarios | `digital_twins/calibration_engine.py:baseline_error()` maps CityState → sim params (honest fields only; placeholders as ranges); baseline-vs-held-history validation; `policy_experiments.py:record_experiment()` + `contrast_lab.py:score_vector()` reuse `core/scenarios.py:score_policy()` with full lineage — sim code unchanged |
+| Domain packs (agrarian \| urban) | `core/domain.py:policy_mechanisms()` profile switch on one engine/run-key: urban workers, manufacturing/service firms, zoned parcels, labour market, utilities, congestion, municipal budget; domain-scoped policy table raises on cross-domain levers |
+| Urban calibration + stability | `core/calibration.py:stability()`: real series → firms/budget/road ratios, explicit `missing`/`unmapped`, fit report; `scripts/sim/twins/calibrate_urban.py:main()` runs 400/2k/10k, registers findings, writes `data/twins/calibration/urban_fit.{json,md}` |
+| Urban profit share | `behaviours/urban.py:_firms()`: firms declare `profit_share` (default 0.1) of post-investment profit and `core/urban.py:pay_dividends():pay_dividends` pays it at step end; mid-step payout drained the cash that hires the rest of the step |
 | Deterministic hiring | `_nearest_firm` picks the true nearest eligible firm with `(distance, unit_id)` tie-break (was `local[0]`, i.e. grid order) — the Kanpur transport inversion was mid-step dividends, not hiring noise |
-| Urban levers | `core/calibration.py` (`stability(seeds=…)`, `regrade`, `claim_evidence`) + `core/falsify.py` (`falsify_policy`) + `scripts/calibrate_urban.py --seeds --falsify --regrade`: Kanpur power capex `FALSIFICATION_PASSED`; Delhi levers ~1% (noise); Kanpur transport fails seed shift |
+| Urban levers | `core/calibration.py:stability()` (`stability(seeds=…)`, `regrade`, `claim_evidence`) + `core/falsify.py:falsify_policy()` (`falsify_policy`) + `scripts/sim/twins/calibrate_urban.py:main() --seeds --falsify --regrade`: Kanpur power capex `FALSIFICATION_PASSED`; Delhi levers ~1% (noise); Kanpur transport fails seed shift |
 | Per-sim isolation & lineage | kernel scopes findings/versions/topics per simulator (`sim@commit`, sharded runs, ACTIVE→HISTORICAL validity) |
-| Scale + regime identity (SIM-01/02) | `core/scale.py`: land/agent held constant, 400/2k/10k baselines 1.774/1.773/1.776, effect +1.5%; `simulation_version.run_key=(sim@commit,param_hash,seed_set)` |
-| Urban domain + promotion gate (SIM-03) | `core/domain.py`/`core/urban.py`/`core/calibration.py`/`core/falsify.py`: Kanpur power capex `FALSIFICATION_PASSED` (3 seeds, n=37,200); other levers stay `HYPOTHESIS` |
+| Scale + regime identity (SIM-01/02) | `core/scale.py:scale_invariance()`: land/agent held constant, 400/2k/10k baselines 1.774/1.773/1.776, effect +1.5%; `simulation_version.run_key=(sim@commit,param_hash,seed_set)` |
+| Urban domain + promotion gate (SIM-03) | `core/domain.py:resolve()`/`core/urban.py:init_urban()`/`core/calibration.py:from_fields()`/`core/falsify.py:falsify_policy()`: Kanpur power capex `FALSIFICATION_PASSED` (3 seeds, n=37,200); other levers stay `HYPOTHESIS` |
 
 ## 4. Layout
 
@@ -143,3 +145,9 @@ resources:
 [SUGGESTION SIM-06 · P2] Hybrid path: epoch-engine macro layer for city scale, ABM for local validation; vectorize hot behaviors. [/SUGGESTION]
 [SUGGESTION SIM-07 · P3] Report seeds, CI width, effect size and falsify pass-rate on every policy finding; nothing above HYPOTHESIS without multi-seed + falsify (KRN-06). [/SUGGESTION]
 [SUGGESTION DOC-06 · P2] `SimDvptPhases.md` mixes game-UI notes and an old design plan. It is **retained as a Level-2 appendix** (per-item data structures, thresholds, per-agent specs); §2 and §5 here are the summary — do not delete the appendix without porting its specs. [/SUGGESTION]
+
+**H73 (2026-12-13, design-only):** structural diagnosis of the 8 failing
+gates (3/11 pass) — see `sim_twn/H73_gate_diagnosis.md` +
+`sim_twn/D8prime_protocol_and_candidates.md`. Shared-cause verdict
+SUPPORT (pre-registered P1+P2); no engine change; claims remain
+MECHANISTIC_SCENARIO.

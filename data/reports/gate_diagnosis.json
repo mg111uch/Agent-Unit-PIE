@@ -1,0 +1,247 @@
+{
+ "g6_note": "G6 (energy price level) remains the sole data gap per H68; no decomposition required by 73-1 (7 structure/mismatch gates).",
+ "gates_stamp": {
+  "distribution": {
+   "artifact": "data/reports/h82_seed_stability.json",
+   "expected_passes": 3.2,
+   "range": [
+    3,
+    4
+   ],
+   "seeds": 20,
+   "stochastic_pass_rates": {
+    "G10": 0.2,
+    "G2": 0.0
+   }
+  },
+  "failed": 8,
+  "failed_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G5",
+   "G6",
+   "G8",
+   "G10",
+   "G11"
+  ],
+  "gates_passed": "3/11",
+  "gates_passed_valid": "3/11",
+  "invalid_gates": [],
+  "n_valid": 11,
+  "passed": 3,
+  "total": 11,
+  "unavailable": 0,
+  "unavailable_gates": [],
+  "version": "h25-v1"
+ },
+ "inputs": {
+  "backcast.json": "f4d6728e0061f1cd7867678c8ae4ccb902b84c0f523b3f9298ca8616ac8fffa4",
+  "gates.json": "d49bd838f5fca6ebbbfe5c1fbae74f45f4c5e0022c58abc2cdb59fc3b94d4ca4",
+  "h25_shocks.json": "275c30a975410d948dc3f5b8b5884d0eaa904b6aa0d14b61a86e9958167a0c59",
+  "h32_frontier.json": "0deadf6a8d12c0d267e54e0f64834a5fa6dd3abbbcb5c84b3f89120e9162f670",
+  "model_gaps.json": "cb78ec05e55ee4011c0db177e5f83a10fad30d66cb959fb825b65558a8a9f0f5"
+ },
+ "label": "MECHANISTIC_SCENARIO (diagnosis only; no mechanism tried)",
+ "per_gate": {
+  "G1": {
+   "artefacts": [
+    "data/reports/h32_frontier.json:rows[0]",
+    "data/reports/gates.json:G1"
+   ],
+   "decomposition": {
+    "gate_detail": "urban adoption 0 is outside the observed test band for at least one horizon; reported, not tuned",
+    "posterior_p90_frontier_growth": 0.02060021457415821,
+    "ratio_required_over_p90": 2.51,
+    "required_frontier_growth": 0.0517888218164444,
+    "required_savings_rate": 1.0,
+    "target": "100.0x in 50y"
+   },
+   "dominant_error_source": "frontier-growth saturation: required sustained growth exceeds posterior range; urban-adoption corner (0) secondary",
+   "sources": [
+    "h32 frontier posterior (H32)",
+    "gates.json headline attainability"
+   ]
+  },
+  "G10": {
+   "artefacts": [
+    "data/reports/gates.json:G10",
+    "data/reports/h25_shocks.json"
+   ],
+   "decomposition": {
+    "engine_median_sd": 9.57,
+    "h25_keys": [
+     "attainability",
+     "base",
+     "delta",
+     "generated_from",
+     "governors",
+     "label",
+     "n",
+     "note",
+     "sampled_parameters",
+     "seed",
+     "transmission",
+     "version"
+    ],
+    "heldout_n": 63,
+    "heldout_p10_median_p90": [
+     2.76,
+     4.73,
+     9.48
+    ],
+    "margin_over_p90_pp": 0.09,
+    "p4": "INCONCLUSIVE (pre-registered): h25_shocks.json stores shocked-path SD only; no no-shock/base SD artifact \u2014 base-vs-shock variance split NOT FEASIBLE WITHOUT D8\u2032"
+   },
+   "dominant_error_source": "shock-library variance at/above held-out p90 (margin +0.09pp over p90); base-path split unavailable in artifacts",
+   "sources": [
+    "held-out country growth SD distribution (gates.json:G10)",
+    "H25 shock library draws"
+   ]
+  },
+  "G11": {
+   "artefacts": [
+    "data/reports/gates.json:G11",
+    "data/reports/model_gaps.json:gate_g11",
+    "system_devpt_reports/sim_twn/PLAN_STATE.md:H68 row"
+   ],
+   "decomposition": {
+    "gap_finding": "G11 fail: held-out median-age MAE 8.63y vs train 8.13y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored; initial shares measured (WPP age5, H68) for 237 countries where fetched,",
+    "mae": 8.63,
+    "mae_before_measured_init": 8.51,
+    "naive": 8.81,
+    "p2": {
+     "dynamics_adds_little": true,
+     "init_shares_worsened": true,
+     "model_minus_naive_y": -0.18,
+     "support": true
+    },
+    "p3": "INCONCLUSIVE (pre-registered): gates.json stores no per-country residuals; correlation leg not computable from artifacts",
+    "train": 8.13
+   },
+   "dominant_error_source": "cohort dynamics (vital-rate paths), not initial shares: measured WPP shares made MAE worse (8.51->8.63y) and model \u2248 naive (+0.18y)",
+   "sources": [
+    "WPP age5 initial shares (vault wpp_2024_age5)",
+    "H68 A/B measurement"
+   ]
+  },
+  "G2": {
+   "artefacts": [
+    "data/reports/gates.json:G2",
+    "codebase/modules/simulators/popula_dyn/ext/productivity.py:87-89"
+   ],
+   "decomposition": {
+    "absent_feedbacks": [
+     "no firm-entry/wage agglomeration feedback generating emergent superlinearity beyond the exponent parameter",
+     "no density-dependent productivity beyond agglomeration term"
+    ],
+    "code": "ext/productivity.py agglomeration level spillover (pop_ratio**exponent); ext/params/registry.json agglomeration_exponent frozen default 0.0 range [0,0.2] unsourced; packs.py futuristic 0.05",
+    "composition_effect_global_minus_india": 0.1,
+    "engine_beta_range": [
+     1.0,
+     1.05
+    ],
+    "exponent_gap_at_best_engine": 0.099,
+    "heldout_beta_global": 1.149,
+    "heldout_ci": [
+     1.115,
+     1.185
+    ],
+    "india_beta": 1.049,
+    "prefactor": "not scored by gate (beta-only); not identifiable from artifacts"
+   },
+   "dominant_error_source": "exponent gap (engine is a parameter, not emergent): global held-out 1.149 vs max engine 1.050; India fold (1.049) inside engine range => composition, not universal physics",
+   "sources": [
+    "GHSL UCDB held-out fold (gates.json:G2 splits)"
+   ]
+  },
+  "G3": {
+   "artefacts": [
+    "data/reports/gates.json:G3",
+    "codebase/modules/simulators/popula_dyn/ext/demography/fertility.py:83-90",
+    "codebase/modules/simulators/popula_dyn/ext/population.py:118-120"
+   ],
+   "decomposition": {
+    "classification": "role_status = sign flip; demographic_transition = slope outside CI; density_stress passes",
+    "code_pointers": [
+     "ext/demography/fertility.py EXPECTED role_status (idx 3, sign -1.0), MECHANISM_KEYS log_job_ratio",
+     "ext/population.py:118 mult *= (1 - role_status_weight * role_scarcity)",
+     "ext/gates/g3_fertility.py proxy fit per mechanism (gate scores proxy elasticity, not engine multiplier directly)"
+    ],
+    "detail": "density_stress: matches sign and slope within the held-out 95% CI; role_status: model elasticity has the opposite sign to the held-out countries; demographic_transition: sign matches but slope is outside the held-out 95% CI; social_withdrawal: tie loss has no observed country counterpart; the mechanism cannot be scored against data. The model point is initialised from vault data and declares output/population units; density comes from WPP 2024 on the same held-out fold. Magnitudes are model scen"
+   },
+   "dominant_error_source": "sign structure of the role_status channel: gate proxy-fit coefficient sign opposes held-out-implied expectation; engine multiplier (1-w*role_scarcity) is a different object from the gate's proxy fit",
+   "sources": [
+    "gates.json:G3 detail (held-out country elasticity)",
+    "country_accounts.db lacks birth-rate indicator (35 indicators, none birth) \u2014 observed slope taken from gate row, recompute not possible from country_year"
+   ]
+  },
+  "G5": {
+   "artefacts": [
+    "data/reports/gates.json:G5",
+    "data/reports/backcast.json"
+   ],
+   "decomposition": {
+    "backcast_summary": {
+     "failing_segments": 5,
+     "fields": 8,
+     "observed_segments": 8,
+     "scored_points": 86,
+     "scored_segments": 11
+    },
+    "gdp_baseline": 17.1,
+    "gdp_mape": 35.1,
+    "level_component": "excluded by construction (scaled to observed cutoff level)",
+    "n": 19,
+    "p1": {
+     "percap_over_gdp": 0.88,
+     "pop_over_gdp": 0.179,
+     "support": true
+    },
+    "percap_baseline": 16.0,
+    "percap_mape": 30.9,
+    "population_baseline": 2.1,
+    "population_mape": 6.3
+   },
+   "dominant_error_source": "output growth-path error (per-capita \u2248 GDP error; population error small)",
+   "sources": [
+    "gates.json gate_rows[G5].detail (rolling-origin, cutoff-scaled)"
+   ]
+  },
+  "G8": {
+   "artefacts": [
+    "data/reports/gates.json:G8"
+   ],
+   "decomposition": {
+    "ci": [
+     -0.0066,
+     0.0006
+    ],
+    "engine_beta": -0.0067,
+    "n": 53,
+    "note": "arithmetic decomposition only (linear in log-gap); no engine run",
+    "observed_beta_per_yr": -0.003,
+    "scale_factor_to_match_observed_at_same_gap": 0.448,
+    "speed_ratio_engine_over_observed": 2.23,
+    "tfp_gap_assumed": 3.0
+   },
+   "dominant_error_source": "catch-up speed magnitude: engine convergence 2.2x observed point estimate at an assumed 3.0x TFP gap; observed CI includes ~0 (weak identification)",
+   "sources": [
+    "held-out country convergence regression (gates.json:G8)"
+   ]
+  }
+ },
+ "preregistration": {
+  "path": "system_devpt_reports/sim_twn/H73_preregistration.md",
+  "sha256": "bb386b084bfc6b218a06dcd5549b89520e9aaa60298433a44e84d46c33fefcde"
+ },
+ "shared_cause": {
+  "P1_G5_growth_dominance": true,
+  "P2_G11_dynamics_dominance": true,
+  "P3_component_correlation": "INCONCLUSIVE (no per-country residuals stored)",
+  "P4_G10_base_split": "INCONCLUSIVE (no no-shock artifact)",
+  "basis": "pre-registered decision rules in H73_preregistration.md; thresholds not edited after hashing",
+  "hypothesis": "cohort/growth dynamics are the shared cause (H68 suspicion)",
+  "verdict": "SUPPORT"
+ }
+}

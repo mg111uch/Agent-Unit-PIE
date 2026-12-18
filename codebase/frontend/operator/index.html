@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PIE — Operator console</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/operator/operator.css">
+</head>
+<body>
+  <header>
+    <h1>Operator console</h1>
+    <span class="meta" id="who">read-only · same-origin extension</span>
+    <span class="spacer"></span>
+    <input id="jwt" placeholder="human JWT (blank in local dev)" size="30" aria-label="JWT token">
+    <button id="saveToken" type="button">Use token</button>
+    <button id="refresh" type="button">Refresh</button>
+  </header>
+  <nav id="tabs" aria-label="Operator console views">
+    <button type="button" data-view="home" class="active">Home</button>
+    <button type="button" data-view="decisions">Decisions</button>
+    <button type="button" data-view="work">Work</button>
+    <button type="button" data-view="system">System</button>
+    <button type="button" data-view="context">Context</button>
+    <button type="button" data-view="council">Council</button>
+  </nav>
+  <div id="msg" role="status"></div>
+  <main>
+    <div id="view" aria-live="polite">Loading…</div>
+  </main>
+  <aside id="drawer" hidden aria-label="Evidence drawer">
+    <div class="drawer-head">
+      <strong id="drawerTitle">Evidence</strong>
+      <button id="drawerClose" type="button" aria-label="Close evidence drawer">Close</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+  <script src="/operator/context.js"></script>
+  <script src="/operator/operator.js"></script>
+</body>
+</html>

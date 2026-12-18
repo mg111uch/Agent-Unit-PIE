@@ -64,6 +64,7 @@ EXT_INDICATORS = {
     "EG.ELC.ACCS.ZS": "Access to electricity (% of population)",
     "SI.POV.GINI": "Gini index (World Bank estimate)",
     "EG.FEC.RNEW.ZS": "Renewable energy consumption (% of total final energy)",
+    "PA.NUS.PPP": "PPP conversion factor, GDP (LCU per international $)",
 }
 
 ALL_INDICATORS = {**INDICATORS, **COUNTRY_INDICATORS, **EXT_INDICATORS}

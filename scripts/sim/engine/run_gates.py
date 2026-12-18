@@ -90,7 +90,10 @@ def headline(stamp: Dict[str, Any]) -> Dict[str, Any]:
             f"dual pass under recession shocks: "
             f"{current['dual_pass_100x']:.1%} at 100x, "
             f"{current['dual_pass_1000x']:.1%} at 1000x (hybrid)")
+    dist = stamp.get("distribution") or {}
     return {"label": "MECHANISTIC_SCENARIO", "gates_passed": stamp["gates_passed"],
+            "expected_passes": dist.get("expected_passes"),
+            "pass_range": dist.get("range"),
             "attainability": rows,
             "shock_adjusted": shock_rows,
             "shock_source": ("data/reports/h25_shocks.json" if shock_rows
@@ -108,8 +111,31 @@ def headline(stamp: Dict[str, Any]) -> Dict[str, Any]:
             "gates_version": stamp.get("version")}
 
 
+def _seed_distribution() -> Dict[str, Any] | None:
+    """H82 seed-set study annotation (reporting only): expected passes +
+    range over seeds from data/reports/h82_seed_stability.json, when present.
+    The single-run stamp stays the operative record; this says how much it
+    wobbles (only G2/G10 consume RNG; G10 pass-rate 0.20, G2 0.0 at study)."""
+    path = ROOT / "data/reports/h82_seed_stability.json"
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    base = doc.get("baseline_stamp") or {}
+    stoch = {g: (doc.get("gates") or {}).get(g, {}).get("pass_rate")
+             for g in ("G2", "G10")}
+    return {"expected_passes": base.get("expected_passes"),
+            "range": base.get("range"),
+            "stochastic_pass_rates": stoch,
+            "artifact": "data/reports/h82_seed_stability.json",
+            "seeds": len(doc.get("seeds") or [])}
+
+
 def build() -> Dict[str, Any]:
     report = run_all()
+    dist = _seed_distribution()
+    if dist is not None:
+        report["stamp"]["distribution"] = dist
     ledger.write(report["ledger"]["document"], LEDGER)
     report["headline"] = headline(report["stamp"])
     report["sources"] = {"h18_sourcing": str(H18.relative_to(ROOT)),
@@ -131,6 +157,13 @@ def render(report: Dict[str, Any]) -> str:
              f"{stamp['gates_passed']} passed "
              f"({stamp['failed']} fail, {stamp['unavailable']} unavailable)",
              ""]
+    dist = stamp.get("distribution") or {}
+    if dist.get("expected_passes") is not None:
+        lines.append(f"  seed distribution (H82 study, {dist.get('seeds')} seeds): "
+                     f"expected {dist['expected_passes']} passes, "
+                     f"range {dist.get('range')} "
+                     f"(stochastic pass-rates: {dist.get('stochastic_pass_rates')})")
+        lines.append("")
     for row in report["rows"]:
         lines.append(f"  {row['name']:3} {row['status']:11} {row['title']}")
         lines.append(f"      {row['detail'][:220]}")

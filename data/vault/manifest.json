@@ -736,8 +736,56 @@
    "source_id": "wdi_ip_tmk_totl",
    "units": "as published",
    "url": "https://api.worldbank.org/v2/en/indicator/IP.TMK.TOTL?downloadformat=csv"
+  },
+  {
+   "geography_level": "country",
+   "kind": "dataset",
+   "license": "Our World in Data, CC BY 4.0 (UNOOSA data via OWID)",
+   "notes": "Annual objects launched into outer space by launching authority (satellites, probes, landers, crewed spacecraft, station elements). Org-attributed joint launches (ESA/EU/operators) carry no ISO code and are excluded from country sums by the country-code filter (H67).",
+   "raw_path": "raw/owid_space_objects_launched/2026-12-12/owid_space_objects_launched.csv",
+   "retrieval_date": "2026-12-12",
+   "sha256": "0b2c20c41368cd53031b066dcd7242451cf4886b55351d5dfb2695379bd05c53",
+   "source_id": "owid_space_objects_launched",
+   "units": "objects launched per year",
+   "url": "https://ourworldindata.org/grapher/yearly-number-of-objects-launched-into-outer-space.csv"
+  },
+  {
+   "geography_level": "country",
+   "kind": "dataset",
+   "license": "World Bank Open Data, CC BY 4.0",
+   "notes": "WDI PA.NUS.PPP: PPP conversion factor, GDP (LCU per international $)",
+   "raw_path": "raw/wdi_pa_nus_ppp/2026-12-12/wdi_pa_nus_ppp.zip",
+   "retrieval_date": "2026-12-12",
+   "sha256": "d9e51d060d88b1d70bf64d9d35b6219a3291417679f17d6455bf6bbd900794cf",
+   "source_id": "wdi_pa_nus_ppp",
+   "units": "as published",
+   "url": "https://api.worldbank.org/v2/en/indicator/PA.NUS.PPP?downloadformat=csv"
+  },
+  {
+   "geography_level": "country",
+   "kind": "dataset",
+   "license": "UN DESA Population Division (2024), CC BY 3.0 IGO",
+   "notes": "Population by 5-year age group and sex, medium variant, 1950-2100 (WPP2024 catalogue entry verified 2026-12-12).",
+   "raw_path": "raw/wpp_2024_age5/2026-12-12/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz",
+   "retrieval_date": "2026-12-12",
+   "sha256": "a04d7d1486a5eb2832cc812d599448f0a71e8ac9e1e7e6fa4066673d6a2487cd",
+   "source_id": "wpp_2024_age5",
+   "units": "persons (thousands as published)",
+   "url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz"
+  },
+  {
+   "geography_level": "country",
+   "kind": "dataset",
+   "license": "Our World in Data, CC BY 4.0 (Energy Institute / S&P Global Platts via OWID)",
+   "notes": "Fossil fuel price indices (2019=100): coal, oil spot crude, gas. Candidate energy-price series held REVIEW in H68: an index, not a $/kg_oe level for the engine capex basket.",
+   "raw_path": "raw/owid_fossil_fuel_price_index/2026-12-12/owid_fossil_fuel_price_index.csv",
+   "retrieval_date": "2026-12-12",
+   "sha256": "402d613c45363e5bc34fdfdfad2710bdee1a03ece0d637cc00bd7a63b7b34075",
+   "source_id": "owid_fossil_fuel_price_index",
+   "units": "index 2019=100",
+   "url": "https://ourworldindata.org/grapher/fossil-fuel-price-index.csv"
   }
  ],
- "updated_at": "2026-12-11T05:46:06.927262+00:00",
+ "updated_at": "2026-12-12T05:54:43.922878+00:00",
  "version": "v0.1.0"
 }

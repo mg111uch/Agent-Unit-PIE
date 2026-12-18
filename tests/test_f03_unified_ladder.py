@@ -80,25 +80,36 @@ class BatchRuleTest(unittest.TestCase):
 
 
 class StoreBatchTest(unittest.TestCase):
+    # H65: scratch db_path per test — the import-time PIE_DATA_ROOT above is
+    # restored after import, so default saves would write the LIVE
+    # economy.db (source of the 72-row contamination, H65 audit).
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.db = str(Path(self._tmp.name) / "economy.db")
+
     def test_store_batch_writes_only_allowed_items(self):
         ids = []
         for action in ("deliverable.assemble", "money.live", "kernel.write"):
             saved = approval_store.save({"action": action, "title": action,
-                                         "requested_by": "agent"})
+                                         "requested_by": "agent"},
+                                        db_path=self.db)
             ids.append(saved["item_id"])
-        out = approval_store.decide_batch(ids, "human:1")
+        out = approval_store.decide_batch(ids, "human:1", db_path=self.db)
         self.assertEqual(len(out["approved"]), 1)
         self.assertEqual(len(out["refused"]), 2)
-        self.assertEqual(approval_store.get(ids[0])["status"], "approved")
-        self.assertEqual(approval_store.get(ids[1])["status"], "pending")
-        self.assertEqual(approval_store.get(ids[2])["status"], "pending")
+        self.assertEqual(approval_store.get(ids[0], db_path=self.db)["status"], "approved")
+        self.assertEqual(approval_store.get(ids[1], db_path=self.db)["status"], "pending")
+        self.assertEqual(approval_store.get(ids[2], db_path=self.db)["status"], "pending")
 
     def test_store_batch_never_writes_when_all_refused(self):
         saved = approval_store.save({"action": "money.live",
-                                     "requested_by": "agent"})
-        out = approval_store.decide_batch([saved["item_id"]], "human:1")
+                                     "requested_by": "agent"},
+                                    db_path=self.db)
+        out = approval_store.decide_batch([saved["item_id"]], "human:1",
+                                          db_path=self.db)
         self.assertEqual(out["approved"], [])
-        self.assertEqual(approval_store.get(saved["item_id"])["status"], "pending")
+        self.assertEqual(approval_store.get(saved["item_id"], db_path=self.db)["status"], "pending")
 
 
 if __name__ == "__main__":

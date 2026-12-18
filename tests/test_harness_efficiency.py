@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+pytestmark = pytest.mark.slow  # H80: restored to slow tier (weekly cadence, never only in legacy)
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "codebase"))
 sys.path.insert(0, str(ROOT / "codebase" / "modules"))
@@ -69,8 +71,8 @@ def test_recon_pack_resolves_bare_names():
     sys.path.insert(0, str(ROOT / "codebase" / "agent_core" / "tools"))
     import harness_tools
     out = harness_tools.recon_pack(
-        {"handout_path": "system_devpt_reports/sim_twn/pie_batch5_handouts/"
-                         "H63_units_gap_resolution_gate_reeval.md"})
+        {"handout_path": "legacy_project_docs/Handouts/pie_batch8_handouts/"
+                         "H79_first_mechanism_oracle_bound.md"})
     payload = _json.loads(out.data)
     paths = {r["path"]: r for r in payload.get("paths", [])}
     assert paths.get("PLAN_STATE.md", {}).get("exists") is True
@@ -83,6 +85,7 @@ def _payload(out):
     return _json.loads(out.data)
 
 
+@pytest.mark.live_read  # reads real handout:H63 workflow state (read-only status) from live kernel.db via the swapped singleton
 def test_handout_step_compact_status():
     sys.path.insert(0, str(ROOT / "codebase" / "agent_core" / "tools"))
     import harness_tools
@@ -110,9 +113,9 @@ def test_close_handout_draft_token_lifecycle():
     sys.path.insert(0, str(ROOT / "codebase" / "agent_core" / "tools"))
     import harness_tools
     dry = harness_tools.close_handout({
-        "handout_path": "system_devpt_reports/sim_twn/pie_batch5_handouts/"
-                        "H63_units_gap_resolution_gate_reeval.md",
-        "section10": "### H63 — TEST — dry only\n", "edits": [], "dry_run": True})
+        "handout_path": "legacy_project_docs/Handouts/pie_batch8_handouts/"
+                        "H78_doc_freshness_kernel_hygiene.md",
+        "section10": "### H78 — TEST — dry only\n", "edits": [], "dry_run": True})
     assert dry.ok is True
     payload = _payload(dry)
     token = payload["draft_token"]

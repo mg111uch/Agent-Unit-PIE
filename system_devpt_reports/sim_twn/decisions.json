@@ -1,27 +1,222 @@
 {
  "schema": "decisions/1",
- "updated_at": "2026-12-06",
+ "updated_at": "2026-12-13",
  "note": "Source of truth for D1-D10 and HA1-HA8. The state brief renders this file; do not put decisions in free text elsewhere.",
  "decisions": {
-  "D1": {"title": "Off-machine backup target + key custody", "state": "DEFERRED", "decided_at": "2026-12-06", "owner": "human", "note": "Premise 'repo = backup' failed; pick one of the three H45 options; key stored offline, separately. Healthcheck keeps OFF_MACHINE unsatisfied until then."},
-  "D2": {"title": "Sender domain/mailbox + counsel review", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Gates any live outreach; stay sink; line up counsel/CA now."},
-  "D3": {"title": "Runner host, schedule, INR cap", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Gates timer enablement; always-on host, one morning IST run, cap = current llm_cost cap."},
-  "D4": {"title": "CCI weighting", "state": "CONFIRMED", "decided_at": "2026-12-06", "owner": "human", "note": "Equal weights over covered pillars."},
-  "D5": {"title": "ICP + three SKUs", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Batch 3; Kanpur-Unnao-Lucknow engineering/export MSMEs."},
-  "D6": {"title": "integration/CONTRACT.md approve or reject", "state": "APPROVED", "decided_at": "2026-11-14", "owner": "human", "note": "§1/§3/§4 approved by user 2026-11-14 (CONTRACT.md header). Applied H61 (amendment B, approved 2026-12-11)."},
-  "D7": {"title": "Test runner", "state": "RESOLVED", "decided_at": "2026-12-07", "owner": "human", "note": "jest is the project runner. Node v26.14.0 LTS + npm 11.21.3 installed user-space on 2026-12-07; jest runs 18/25 suites (7 pre-existing schema-race suites). bun remains for backend/tests/ only."},
-  "D8": {"title": "Freeze new research-engine mechanisms", "state": "PENDING", "decided_at": null, "owner": "human", "note": "Data/units/gates work allowed meanwhile."},
-  "D9": {"title": "What '1000x' means and over what horizon", "state": "OPEN", "decided_at": null, "owner": "human", "note": "Composite vs pillar; 50/100/200y; H49 refines."},
-  "D10": {"title": "Hosting for the first real pilot", "state": "OPEN", "decided_at": null, "owner": "human", "note": "None / local+tunnel / small host; manual-delivery pilot needs no hosting."}
+  "D1": {
+   "title": "Off-machine backup target + key custody",
+   "state": "DEFERRED",
+   "decided_at": "2026-12-06",
+   "owner": "human",
+   "note": "Premise 'repo = backup' failed; pick one of the three H45 options; key stored offline, separately. Healthcheck keeps OFF_MACHINE unsatisfied until then. 2026-12-13 (#12): external disk kept elsewhere + encrypted cloud copy; key on paper, stored separately. Target provisioning still pending."
+  },
+  "D2": {
+   "title": "Sender domain/mailbox + counsel review",
+   "state": "DECIDED-SINK-ONLY",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "Gates any live outreach; stay sink; line up counsel/CA now. (#14) sink-only now, no live outreach; book 1h counsel/CA session (outreach_policy.md). Sign-off itself still pending - item stays NOT_MET by design."
+  },
+  "D3": {
+   "title": "Runner host, schedule, INR cap",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "Gates timer enablement; always-on host, one morning IST run, cap = current llm_cost cap. (#15) this machine, 07:30 IST, current llm_cost cap."
+  },
+  "D4": {
+   "title": "CCI weighting",
+   "state": "CONFIRMED",
+   "decided_at": "2026-12-06",
+   "owner": "human",
+   "note": "Equal weights over covered pillars."
+  },
+  "D5": {
+   "title": "ICP + three SKUs",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "Batch 3; Kanpur-Unnao-Lucknow engineering/export MSMEs. (#16) defaults accepted: Kanpur-Unnao-Lucknow engineering/export MSMEs; supplier discovery, price collection, catalogue cleaning."
+  },
+  "D6": {
+   "title": "integration/CONTRACT.md approve or reject",
+   "state": "APPROVED",
+   "decided_at": "2026-11-14",
+   "owner": "human",
+   "note": "§1/§3/§4 approved by user 2026-11-14 (CONTRACT.md header). Applied H61 (amendment B, approved 2026-12-11)."
+  },
+  "D7": {
+   "title": "Test runner",
+   "state": "RESOLVED",
+   "decided_at": "2026-12-07",
+   "owner": "human",
+   "note": "jest is the project runner. Node v26.14.0 LTS + npm 11.21.3 installed user-space on 2026-12-07; jest runs 18/25 suites (7 pre-existing schema-race suites). bun remains for backend/tests/ only."
+  },
+  "D8": {
+   "title": "Freeze new research-engine mechanisms",
+   "state": "PENDING",
+   "decided_at": null,
+   "owner": "human",
+   "note": "Data/units/gates work allowed meanwhile. D8-prime protocol option (b) approved 2026-12-13 (#11): one mechanism per handout, pre-registered hypothesis, held-out/thresholds unchanged, per-mechanism approval required. H73 supplies first candidate cards."
+  },
+  "D9": {
+   "title": "What '1000x' means and over what horizon",
+   "state": "OPEN",
+   "decided_at": null,
+   "owner": "human",
+   "note": "Composite vs pillar; 50/100/200y; H49 refines. (#13) option (C) accepted: orientation + decade milestones (~x1.65 at 5.16%/yr as 10y checkpoint)."
+  },
+  "D10": {
+   "title": "Hosting for the first real pilot",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "None / local+tunnel / small host; manual-delivery pilot needs no hosting. (#16) manual-delivery pilot, no hosting."
+  },
+  "D11": {
+   "title": "Remote-public format",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#5) option (a) keep remote public, no rewrite - approved format recorded."
+  },
+  "D14": {
+   "title": "Operator unit + prospect backfill",
+   "state": "IMPLEMENTED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#2) unit:pie_operator created; 20 genuine prospects back-filled (H70, reversible, prior values stored)."
+  },
+  "QUARANTINE": {
+   "title": "72 test approvals",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#1) move 72 test_f03 approvals to quarantine_approvals (never delete); executed in H70 close actions."
+  },
+  "FF-PATH": {
+   "title": "FireFlow default path",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#4) paths.py sibling default .../reddit-clone ratified; env override stays."
+  },
+  "FF-DEPS": {
+   "title": "FireFlow dependency remediation",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#17) remediation approved for Batch 8; FireFlow undeployed, exposure latent until hosting decision."
+  },
+  "EMBEDDING": {
+   "title": "Embedding model provisioning",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#10) provide model once (offline cache) approved; provisioning is an open item outside H70 scope."
+  },
+  "BACKUP-TIMER": {
+   "title": "Backup timer enablement",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#8) enable pie-backup.timer approved 2026-12-13."
+  },
+  "COMMIT-PLAN": {
+   "title": "7-group commit plan",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#18) human runs the 7-group commit plan after Batch 7; snapshots cover the gap meanwhile."
+  },
+  "DORMANT": {
+   "title": "Dormant capabilities",
+   "state": "DECIDED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#6) DEPRECATE core.package_init + schemas.hypothesis_schema (mechanical flip in H72). (#7) ACTIVATE ontology.event_types + utils.paths deferred until a consumer is named."
+  },
+  "SD-037": {
+   "title": "SD-037 ratification",
+   "state": "IMPLEMENTED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#3) ratified IMPLEMENTED 2026-12-13 on Batch 6 PASS evidence."
+  },
+  "SD-038": {
+   "title": "SD-038 ratification",
+   "state": "IMPLEMENTED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#3) ratified IMPLEMENTED 2026-12-13 on Batch 6 PASS evidence."
+  },
+  "SD-039": {
+   "title": "SD-039 ratification",
+   "state": "IMPLEMENTED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#3) ratified IMPLEMENTED 2026-12-13 on Batch 6 PASS evidence."
+  },
+  "SD-040": {
+   "title": "SD-040 ratification",
+   "state": "IMPLEMENTED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#3) ratified IMPLEMENTED 2026-12-13 on Batch 6 PASS evidence."
+  },
+  "SD-041": {
+   "title": "SD-041 ratification",
+   "state": "IMPLEMENTED",
+   "decided_at": "2026-12-13",
+   "owner": "human",
+   "note": "(#3) ratified IMPLEMENTED 2026-12-13 on Batch 6 PASS evidence."
+  },
+  "ADR-H83": {
+   "title": "Technology & Industry Requirements Graph ADR (H83, design only)",
+   "state": "PROPOSED",
+   "decided_at": null,
+   "owner": "human",
+   "note": "ADR-H83 at system_devpt_reports/sim_twn/H83_tech_graph_ADR.md; ladder rung 4 stays LOCKED (STR-02). Supersedes: none. Verifying check: scripts/dev/must_be_true_ledger.py --check + tests/test_h83_ledger.py. Approve -> CONFIRMED.",
+   "supersedes": null,
+   "superseded_by": null,
+   "verifying_checks": [
+    "scripts/dev/must_be_true_ledger.py --check"
+   ]
+  }
  },
  "human_actions": {
-  "HA1": {"state": "answered", "at": "2026-12-06", "answer": "Remote stays public for now; switch to private later when needed."},
-  "HA2": {"state": "pending", "answer": "Choose D1 option"},
-  "HA3": {"state": "pending", "answer": "Decide D9"},
-  "HA4": {"state": "pending", "answer": "Start D2/D3, accept or edit D5"},
-  "HA5": {"state": "pending", "answer": "Exercise approvals on the 20 prospects / 3 drafts (sink mode)"},
-  "HA6": {"state": "pending", "answer": "Supply PROJECT_RULES.md, integration/CONTRACT.md, verbatim section-10 blocks of H41-H44"},
-  "HA7": {"state": "pending", "answer": "Decide D8"},
-  "HA8": {"state": "pending", "answer": "Decide D10"}
+  "HA1": {
+   "state": "answered",
+   "at": "2026-12-06",
+   "answer": "Remote stays public for now; switch to private later when needed."
+  },
+  "HA2": {
+   "state": "pending",
+   "answer": "Choose D1 option"
+  },
+  "HA3": {
+   "state": "pending",
+   "answer": "Decide D9"
+  },
+  "HA4": {
+   "state": "pending",
+   "answer": "Start D2/D3, accept or edit D5"
+  },
+  "HA5": {
+   "state": "pending",
+   "answer": "Exercise approvals on the 20 prospects / 3 drafts (sink mode)"
+  },
+  "HA6": {
+   "state": "pending",
+   "answer": "Supply PROJECT_RULES.md, integration/CONTRACT.md, verbatim section-10 blocks of H41-H44"
+  },
+  "HA7": {
+   "state": "pending",
+   "answer": "Decide D8"
+  },
+  "HA8": {
+   "state": "pending",
+   "answer": "Decide D10"
+  }
  }
 }

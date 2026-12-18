@@ -3,7 +3,7 @@
   "baseline_year": 2000,
   "latest_year": 2020,
   "note": "each indicator uses its latest stored year in the window; vintages listed",
-  "retrieved_at": "2026-12-11"
+  "retrieved_at": "2026-12-12"
  },
  "claim_bridge": {
   "claim_tiers": [
@@ -13,7 +13,7 @@
   "conversion": "UNCONVERTED: engine output is a year-50 GDP ratio; the index is a multi-pillar scale ratio",
   "engine_output_label": "economic-output multiple (one pillar proxy)",
   "forecast": false,
-  "index_label": "civilizational capability index v1.1 (Scale Index)"
+  "index_label": "civilizational capability index v1.3 (Scale Index)"
  },
  "claim_tier": {
   "baseline_values": "OBSERVED_AGGREGATE",
@@ -49,6 +49,21 @@
    "proxy_note": "direct adoption measure with natural ceiling",
    "proxy_quality": "strong",
    "unit": "% of population"
+  },
+  {
+   "ambiguous": true,
+   "ceiling": null,
+   "class": "access_adoption",
+   "class_note": "derived: internet_users_share x population; H67 reclassified to access_adoption — derived from a bounded share, inherits the bounded class (saturates at population); access-floor view, never target-bearing scale",
+   "density": 0.812,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "internet_users_total",
+   "observations": 6224,
+   "pillar": "infrastructure",
+   "proxy_note": "derived share x population; inherits share definition",
+   "proxy_quality": "moderate",
+   "unit": "users"
   },
   {
    "ambiguous": true,
@@ -246,10 +261,10 @@
    "unit": "million 2017 US$ (PWT)"
   },
   {
-   "ambiguous": false,
+   "ambiguous": true,
    "ceiling": null,
    "class": "scale",
-   "class_note": "physical generation account (kWh)",
+   "class_note": "physical generation account (kWh); H67 REVIEW — stored series implausible/declining and ends 2012, WDI EG.ELC.PROD.KH archived",
    "density": 0.797,
    "direction": "higher_better",
    "floor": 0,
@@ -354,21 +369,6 @@
    "ambiguous": false,
    "ceiling": null,
    "class": "scale",
-   "class_note": "derived: internet_users_share x population (documented derivation)",
-   "density": 0.812,
-   "direction": "higher_better",
-   "floor": 0,
-   "id": "internet_users_total",
-   "observations": 6224,
-   "pillar": "infrastructure",
-   "proxy_note": "derived share x population; inherits share definition",
-   "proxy_quality": "moderate",
-   "unit": "users"
-  },
-  {
-   "ambiguous": false,
-   "ceiling": null,
-   "class": "scale",
    "class_note": null,
    "density": 0.585,
    "direction": "higher_better",
@@ -456,10 +456,25 @@
    "unit": "articles"
   },
   {
+   "ambiguous": false,
+   "ceiling": null,
+   "class": "scale",
+   "class_note": "annual objects launched (UNOOSA via OWID); weak proxy — counts conflate constellations with capability (H67)",
+   "density": 0.151,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "space_objects_launched",
+   "observations": 1052,
+   "pillar": "space_capability",
+   "proxy_note": "launch counts conflate constellations with capability",
+   "proxy_quality": "weak",
+   "unit": "objects launched per year"
+  },
+  {
    "ambiguous": true,
    "ceiling": null,
    "class": "scale",
-   "class_note": "total trademark applications; counts differ in quality",
+   "class_note": "total trademark applications; counts differ in quality; H67 REVIEW — see REVIEW_INDICATORS (series break ~2015)",
    "density": 0.578,
    "direction": "higher_better",
    "floor": 0,
@@ -472,8 +487,8 @@
   }
  ],
  "coverage_rule": {
-  "coverage_fraction_ind": 0.556,
-  "coverage_fraction_wld": 0.556,
+  "coverage_fraction_ind": 0.333,
+  "coverage_fraction_wld": 0.333,
   "min_indicators_per_pillar": 2,
   "min_pillars": 3,
   "pillars": {
@@ -514,6 +529,10 @@
     "n_indicators": 3
    }
   },
+  "review_excluded": [
+   "electricity_production",
+   "trademark_applications"
+  ],
   "scale_indicators": [
    "real_gdp_pwt",
    "capital_stock",
@@ -524,10 +543,10 @@
    "trademark_applications",
    "scientific_articles",
    "electricity_production",
-   "internet_users_total",
    "manufacturing_va_const",
    "energy_use_pc",
-   "energy_production_pc"
+   "energy_production_pc",
+   "space_objects_launched"
   ],
   "scale_pillars": {
    "civilizational_resilience": {
@@ -551,8 +570,8 @@
     "n_indicators": 1
    },
    "infrastructure": {
-    "computed": true,
-    "n_indicators": 2
+    "computed": false,
+    "n_indicators": 0
    },
    "scientific_capability": {
     "computed": false,
@@ -563,8 +582,8 @@
     "n_indicators": 0
    },
    "technological_capability": {
-    "computed": true,
-    "n_indicators": 2
+    "computed": false,
+    "n_indicators": 1
    }
   },
   "v1_reference_fraction_ind": 0.778,
@@ -572,19 +591,19 @@
  },
  "gaps": [
   {
-   "indicators_held": 0,
-   "label": "Space capability",
-   "method": "zero held series; any launch/payload policy is unmeasurable",
-   "pillar": "space_capability",
-   "unblocks": "space launch and payload-mass comparison",
-   "value_of_information": "high"
-  },
-  {
    "indicators_held": 1,
    "label": "Civilizational resilience",
    "method": "one health series; adaptation and recovery are unmeasured",
    "pillar": "civilizational_resilience",
    "unblocks": "resilience floor and mortality guardrail breadth",
+   "value_of_information": "high"
+  },
+  {
+   "indicators_held": 1,
+   "label": "Space capability",
+   "method": "launches held since H67 (weak proxy); payload mass/budget still unmeasured — pillar cannot compute on one series",
+   "pillar": "space_capability",
+   "unblocks": "space launch and payload-mass comparison",
    "value_of_information": "high"
   },
   {
@@ -606,139 +625,122 @@
  },
  "ind": {
   "admissible": false,
+  "balanced_fallback": false,
   "baseline_sensitivity": [
    {
     "baseline_year": 1990,
-    "cci": 3.969,
+    "cci": 3.388,
     "computed": true,
-    "coverage_fraction": 0.444
+    "coverage_fraction": 0.333
    },
    {
     "baseline_year": 2000,
-    "cci": 3.007,
+    "cci": 2.41,
     "computed": true,
-    "coverage_fraction": 0.556
+    "coverage_fraction": 0.333
    },
    {
     "baseline_year": 2010,
-    "cci": 1.456,
+    "cci": 1.454,
     "computed": true,
-    "coverage_fraction": 0.556
+    "coverage_fraction": 0.333
    }
   ],
   "baseline_year": 2000,
   "code": "IND",
   "composite": {
-   "cci": 3.007,
+   "cci": 2.41,
    "computed": true,
-   "coverage_fraction": 0.556,
-   "pillars_used": 5,
+   "coverage_fraction": 0.333,
+   "pillars_used": 3,
    "weights": {
-    "economic_capacity": 0.2,
-    "energy_and_resources": 0.2,
-    "human_productivity": 0.2,
-    "infrastructure": 0.2,
-    "technological_capability": 0.2
+    "economic_capacity": 0.3333,
+    "energy_and_resources": 0.3333,
+    "human_productivity": 0.3333
+   }
+  },
+  "composite_balanced": {
+   "cci": 2.41,
+   "computed": true,
+   "coverage_fraction": 0.333,
+   "pillars_used": 3,
+   "weights": {
+    "economic_capacity": 0.3333,
+    "energy_and_resources": 0.3333,
+    "human_productivity": 0.3333
+   }
+  },
+  "composite_unbalanced": {
+   "cci": 2.41,
+   "computed": true,
+   "coverage_fraction": 0.333,
+   "pillars_used": 3,
+   "weights": {
+    "economic_capacity": 0.3333,
+    "energy_and_resources": 0.3333,
+    "human_productivity": 0.3333
    }
   },
   "contributions_scale": {
    "indicators": [
     {
-     "indicator": "internet_users_total",
-     "log_contribution": 0.4692,
-     "pillar": "infrastructure",
-     "ratio": 109.0889
-    },
-    {
-     "indicator": "patent_applications",
-     "log_contribution": 0.2289,
-     "pillar": "technological_capability",
-     "ratio": 9.8632
-    },
-    {
      "indicator": "capital_stock",
-     "log_contribution": 0.1427,
+     "log_contribution": 0.2379,
      "pillar": "economic_capacity",
      "ratio": 4.168
     },
     {
      "indicator": "real_gdp_pwt",
-     "log_contribution": 0.1152,
+     "log_contribution": 0.192,
      "pillar": "economic_capacity",
      "ratio": 3.1652
     },
     {
      "indicator": "capital_per_worker",
-     "log_contribution": 0.1133,
+     "log_contribution": 0.1888,
      "pillar": "human_productivity",
      "ratio": 3.1056
     },
     {
      "indicator": "gdp_per_worker",
-     "log_contribution": 0.0858,
+     "log_contribution": 0.143,
      "pillar": "human_productivity",
      "ratio": 2.3584
     },
     {
-     "indicator": "electricity_production",
-     "log_contribution": -0.0636,
-     "pillar": "infrastructure",
-     "ratio": 0.5292
-    },
-    {
-     "indicator": "trademark_applications",
-     "log_contribution": -0.0613,
-     "pillar": "technological_capability",
-     "ratio": 0.5415
-    },
-    {
      "indicator": "energy_use_pc",
-     "log_contribution": 0.0464,
+     "log_contribution": 0.0773,
      "pillar": "energy_and_resources",
      "ratio": 1.5901
     },
     {
      "indicator": "energy_production_pc",
-     "log_contribution": 0.0243,
+     "log_contribution": 0.0405,
      "pillar": "energy_and_resources",
      "ratio": 1.2751
     }
    ],
    "pillars": [
     {
-     "log_contribution": 0.4056,
-     "pillar": "infrastructure",
-     "ratio": 7.598,
-     "share_pct": 36.8,
-     "weight": 0.2
-    },
-    {
-     "log_contribution": 0.258,
+     "log_contribution": 0.4299,
      "pillar": "economic_capacity",
      "ratio": 3.6322,
-     "share_pct": 23.4,
-     "weight": 0.2
+     "share_pct": 48.9,
+     "weight": 0.3333
     },
     {
-     "log_contribution": 0.1991,
+     "log_contribution": 0.3318,
      "pillar": "human_productivity",
      "ratio": 2.7063,
-     "share_pct": 18.1,
-     "weight": 0.2
+     "share_pct": 37.7,
+     "weight": 0.3333
     },
     {
-     "log_contribution": 0.1675,
-     "pillar": "technological_capability",
-     "ratio": 2.311,
-     "share_pct": 15.2,
-     "weight": 0.2
-    },
-    {
-     "log_contribution": 0.0707,
+     "log_contribution": 0.1178,
      "pillar": "energy_and_resources",
      "ratio": 1.4239,
-     "share_pct": 6.4,
-     "weight": 0.2
+     "share_pct": 13.4,
+     "weight": 0.3333
     }
    ]
   },
@@ -924,17 +926,34 @@
    ]
   },
   "coverage_sensitivity": {
-   "base_cci": 3.007,
+   "base_cci": 2.41,
    "gate": "drop-one diagnostic uses min_pillars=2; the index gate is 3",
-   "max_cci": 3.625,
+   "max_cci": 3.135,
    "method": "leave-one-covered-pillar-out (Scale Index)",
-   "min_cci": 2.385,
-   "n_subsets": 5,
+   "min_cci": 1.963,
+   "n_subsets": 3,
    "note": "coverage subset sensitivity; v1 reference is reported separately and is not the target-bearing index",
-   "scale_coverage": 0.556,
+   "scale_coverage": 0.333,
    "v1_reference_coverage": 0.778
   },
   "floors": [
+   {
+    "baseline": 5580885.711771321,
+    "baseline_year": 2000,
+    "ceiling": null,
+    "change_pct": 10808.89,
+    "class": "access_adoption",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": null,
+    "indicator": "internet_users_total",
+    "latest": 608812425.934542,
+    "latest_year": 2020,
+    "milestone": null,
+    "note": "derived: internet_users_share x population; H67 reclassified to access_adoption — derived from a bounded share, inherits the bounded class (saturates at population); access-floor view, never target-bearing scale",
+    "pillar": "infrastructure",
+    "unit": "users"
+   },
    {
     "baseline": 46.9,
     "baseline_year": 2000,
@@ -1440,6 +1459,14 @@
     "latest_year": null,
     "status": "OBSERVED"
    },
+   "space_objects_launched": {
+    "baseline": 1.0,
+    "baseline_year": 2000,
+    "cagr": 0.0565,
+    "latest": 3.0,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
    "trademark_applications": {
     "baseline": 6994825.0,
     "baseline_year": 2000,
@@ -1451,37 +1478,25 @@
   },
   "latest_year": 2020,
   "leave_one_out": {
-   "base_cci": 3.007,
+   "base_cci": 2.41,
    "by_pillar": {
     "economic_capacity": {
-     "cci_without": 2.868,
+     "cci_without": 1.963,
      "computed": true,
-     "coverage_without": 0.444,
-     "delta_pct": -4.6
+     "coverage_without": 0.222,
+     "delta_pct": -18.5
     },
     "energy_and_resources": {
-     "cci_without": 3.625,
+     "cci_without": 3.135,
      "computed": true,
-     "coverage_without": 0.444,
-     "delta_pct": 20.6
+     "coverage_without": 0.222,
+     "delta_pct": 30.1
     },
     "human_productivity": {
-     "cci_without": 3.087,
+     "cci_without": 2.274,
      "computed": true,
-     "coverage_without": 0.444,
-     "delta_pct": 2.7
-    },
-    "infrastructure": {
-     "cci_without": 2.385,
-     "computed": true,
-     "coverage_without": 0.444,
-     "delta_pct": -20.7
-    },
-    "technological_capability": {
-     "cci_without": 3.211,
-     "computed": true,
-     "coverage_without": 0.444,
-     "delta_pct": 6.8
+     "coverage_without": 0.222,
+     "delta_pct": -5.6
     }
    },
    "computed": true
@@ -1489,141 +1504,141 @@
   "pace": {
    "by_window": [
     {
-     "cci": 2.596,
+     "cci": 2.127,
      "end": 2015,
-     "pace": 0.06566,
+     "pace": 0.0516,
      "start": 2000
     },
     {
-     "cci": 2.74,
+     "cci": 2.236,
      "end": 2016,
-     "pace": 0.06502,
+     "pace": 0.05158,
      "start": 2000
     },
     {
-     "cci": 2.755,
+     "cci": 2.353,
      "end": 2017,
-     "pace": 0.06143,
+     "pace": 0.05162,
      "start": 2000
     },
     {
-     "cci": 2.897,
+     "cci": 2.472,
      "end": 2018,
-     "pace": 0.06087,
+     "pace": 0.05156,
      "start": 2000
     },
     {
-     "cci": 2.88,
+     "cci": 2.466,
      "end": 2019,
-     "pace": 0.05725,
+     "pace": 0.04865,
      "start": 2000
     },
     {
-     "cci": 3.007,
+     "cci": 2.41,
      "end": 2020,
-     "pace": 0.05659,
+     "pace": 0.04496,
      "start": 2000
     },
     {
-     "cci": 2.573,
+     "cci": 2.17,
      "end": 2016,
-     "pace": 0.06503,
+     "pace": 0.05301,
      "start": 2001
     },
     {
-     "cci": 2.587,
+     "cci": 2.283,
      "end": 2017,
-     "pace": 0.06121,
+     "pace": 0.05295,
      "start": 2001
     },
     {
-     "cci": 2.721,
+     "cci": 2.398,
      "end": 2018,
-     "pace": 0.06065,
+     "pace": 0.0528,
      "start": 2001
     },
     {
-     "cci": 2.705,
+     "cci": 2.393,
      "end": 2019,
-     "pace": 0.05684,
+     "pace": 0.04967,
      "start": 2001
     },
     {
-     "cci": 2.824,
+     "cci": 2.338,
      "end": 2020,
-     "pace": 0.05616,
+     "pace": 0.04571,
      "start": 2001
     },
     {
-     "cci": 2.299,
+     "cci": 2.223,
      "end": 2017,
-     "pace": 0.05707,
+     "pace": 0.0547,
      "start": 2002
     },
     {
-     "cci": 2.418,
+     "cci": 2.335,
      "end": 2018,
-     "pace": 0.05673,
+     "pace": 0.05443,
      "start": 2002
     },
     {
-     "cci": 2.403,
+     "cci": 2.33,
      "end": 2019,
-     "pace": 0.05292,
+     "pace": 0.05102,
      "start": 2002
     },
     {
-     "cci": 2.509,
+     "cci": 2.277,
      "end": 2020,
-     "pace": 0.05243,
+     "pace": 0.04678,
      "start": 2002
     },
     {
-     "cci": 2.298,
+     "cci": 2.247,
      "end": 2018,
-     "pace": 0.05704,
+     "pace": 0.05546,
      "start": 2003
     },
     {
-     "cci": 2.285,
+     "cci": 2.242,
      "end": 2019,
-     "pace": 0.053,
+     "pace": 0.05176,
      "start": 2003
     },
     {
-     "cci": 2.385,
+     "cci": 2.191,
      "end": 2020,
-     "pace": 0.05246,
+     "pace": 0.04722,
      "start": 2003
     },
     {
-     "cci": 2.136,
+     "cci": 2.132,
      "end": 2019,
-     "pace": 0.0519,
+     "pace": 0.05177,
      "start": 2004
     },
     {
-     "cci": 2.23,
+     "cci": 2.083,
      "end": 2020,
-     "pace": 0.0514,
+     "pace": 0.04693,
      "start": 2004
     },
     {
-     "cci": 2.075,
+     "cci": 1.977,
      "end": 2020,
-     "pace": 0.04987,
+     "pace": 0.04649,
      "start": 2005
     }
    ],
    "computed": true,
    "draws": 1000,
-   "max": 0.06566,
-   "median": 0.05684,
-   "min": 0.04987,
+   "max": 0.05546,
+   "median": 0.05158,
+   "min": 0.04496,
    "min_years": 15,
    "note": "overlapping windows; band reflects window choice, not independent samples",
-   "p05": 0.05555,
-   "p95": 0.05883,
+   "p05": 0.04938,
+   "p95": 0.05151,
    "seed": 42,
    "windows": 21
   },
@@ -1635,6 +1650,15 @@
     "indicators": {
      "death_rate": 1.196
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8.628,
+      "basis": "baseline level",
+      "indicator": "death_rate",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 1,
     "ratio": null
    },
@@ -1647,6 +1671,29 @@
      "investment_share": 1.26,
      "real_gdp_pwt": 3.1652
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 3345035.5,
+      "basis": "baseline level",
+      "indicator": "real_gdp_pwt",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 10228714.0,
+      "basis": "baseline level",
+      "indicator": "capital_stock",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.19812174141407,
+      "basis": "baseline level",
+      "indicator": "investment_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 3,
     "ratio": 2.552106126808881
    },
@@ -1660,6 +1707,36 @@
      "energy_use_pc": 1.5901,
      "renewable_energy_share": 0.7697
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 394.906056511579,
+      "basis": "baseline level",
+      "indicator": "energy_use_pc",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 21.272,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_production_pc",
+      "threshold": null,
+      "verdict": "pass (bounded_exempt documented)"
+     },
+     {
+      "baseline_value": 21.272,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_self_sufficiency",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     },
+     {
+      "baseline_value": 46.9,
+      "basis": "baseline level",
+      "indicator": "renewable_energy_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 4,
     "ratio": 1.0576953344961355
    },
@@ -1672,6 +1749,29 @@
      "gdp_per_worker": 2.3584,
      "labor_share": 0.8967
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8173.604088094962,
+      "basis": "baseline level",
+      "indicator": "gdp_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 24993.892760287352,
+      "basis": "baseline level",
+      "indicator": "capital_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.594913601875305,
+      "basis": "baseline level",
+      "indicator": "labor_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 3,
     "ratio": 1.8727220358021313
    },
@@ -1683,6 +1783,22 @@
      "manufacturing_va_const": 3.6641,
      "manufacturing_va_share": 0.8866
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 109454437182.623,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_const",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 15.9270230184323,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 2,
     "ratio": 1.8023619068929164
    },
@@ -1696,6 +1812,36 @@
      "internet_users_share": 82.2801,
      "internet_users_total": 109.0889
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 60.3,
+      "basis": "baseline level",
+      "indicator": "electricity_access_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.527532449930946,
+      "basis": "baseline level",
+      "indicator": "internet_users_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 21874907029440.0,
+      "basis": "baseline level",
+      "indicator": "electricity_production",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.628,
+      "basis": "underlying bounded input (internet_users_share) smoothed baseline",
+      "indicator": "internet_users_total",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     }
+    ],
     "n_indicators": 4,
     "ratio": 9.337292290049719
    },
@@ -1707,14 +1853,51 @@
      "rd_expenditure_gdp": 0.8528,
      "researchers_per_million": 2.3436
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 0.75699,
+      "basis": "baseline level",
+      "indicator": "rd_expenditure_gdp",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 110.62568,
+      "basis": "baseline level",
+      "indicator": "researchers_per_million",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "scientific_articles",
+      "threshold": null,
+      "verdict": "no observation in window"
+     }
+    ],
     "n_indicators": 2,
     "ratio": 1.4137495065338608
    },
    "space_capability": {
     "cagr": null,
     "computed": false,
-    "excluded_low_base": [],
+    "excluded_low_base": [
+     {
+      "indicator": "space_objects_launched",
+      "reason": "low-base: smoothed baseline 1.75 < minimum 10.0"
+     }
+    ],
     "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 1.75,
+      "basis": "smoothed count baseline",
+      "indicator": "space_objects_launched",
+      "threshold": 10.0,
+      "verdict": "excluded (low-base)"
+     }
+    ],
     "n_indicators": 0,
     "ratio": null
    },
@@ -1727,6 +1910,29 @@
      "patent_applications": 9.8632,
      "trademark_applications": 0.5415
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 9.56909614274288,
+      "basis": "baseline level",
+      "indicator": "high_tech_exports_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 2346.2,
+      "basis": "smoothed count baseline",
+      "indicator": "patent_applications",
+      "threshold": 100.0,
+      "verdict": "pass"
+     },
+     {
+      "baseline_value": 6443506.0,
+      "basis": "smoothed count baseline",
+      "indicator": "trademark_applications",
+      "threshold": 1000.0,
+      "verdict": "pass"
+     }
+    ],
     "n_indicators": 3,
     "ratio": 1.8328999698796016
    }
@@ -1836,13 +2042,13 @@
    }
   ],
   "reality_check": {
-   "cci_latest": 3.007,
+   "cci_latest": 2.41,
    "note": "arithmetic only, not a forecast",
-   "observed_composite_cagr": 0.0566,
+   "observed_composite_cagr": 0.045,
    "observed_pace": {
-    "max": 0.06566,
-    "median": 0.05684,
-    "min": 0.04987
+    "max": 0.05546,
+    "median": 0.05158,
+    "min": 0.04496
    },
    "observed_years": 20,
    "required_cagr": {
@@ -1865,14 +2071,14 @@
    },
    "years_to_target_at_observed": {
     "100": {
-     "max": 72.4,
-     "median": 83.3,
-     "min": 94.6
+     "max": 85.3,
+     "median": 91.6,
+     "min": 104.7
     },
     "1000": {
-     "max": 108.6,
-     "median": 125.0,
-     "min": 141.9
+     "max": 128.0,
+     "median": 137.3,
+     "min": 157.1
     }
    }
   },
@@ -1881,7 +2087,17 @@
     "cagr": null,
     "computed": false,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8.628,
+      "basis": "baseline level",
+      "indicator": "death_rate",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 0,
     "ratio": null
    },
@@ -1889,10 +2105,34 @@
     "cagr": 0.0666,
     "computed": true,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
      "capital_stock": 4.168,
      "real_gdp_pwt": 3.1652
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 3345035.5,
+      "basis": "baseline level",
+      "indicator": "real_gdp_pwt",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 10228714.0,
+      "basis": "baseline level",
+      "indicator": "capital_stock",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.19812174141407,
+      "basis": "baseline level",
+      "indicator": "investment_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 2,
     "ratio": 3.63215550327901
    },
@@ -1900,10 +2140,41 @@
     "cagr": 0.0178,
     "computed": true,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
      "energy_production_pc": 1.2751,
      "energy_use_pc": 1.5901
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 394.906056511579,
+      "basis": "baseline level",
+      "indicator": "energy_use_pc",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 21.272,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_production_pc",
+      "threshold": null,
+      "verdict": "pass (bounded_exempt documented)"
+     },
+     {
+      "baseline_value": 21.272,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_self_sufficiency",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     },
+     {
+      "baseline_value": 46.9,
+      "basis": "baseline level",
+      "indicator": "renewable_energy_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 2,
     "ratio": 1.423915906927091
    },
@@ -1911,10 +2182,34 @@
     "cagr": 0.051,
     "computed": true,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
      "capital_per_worker": 3.1056,
      "gdp_per_worker": 2.3584
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8173.604088094962,
+      "basis": "baseline level",
+      "indicator": "gdp_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 24993.892760287352,
+      "basis": "baseline level",
+      "indicator": "capital_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.594913601875305,
+      "basis": "baseline level",
+      "indicator": "labor_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 2,
     "ratio": 2.7063346134578405
    },
@@ -1922,53 +2217,769 @@
     "cagr": null,
     "computed": false,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
      "manufacturing_va_const": 3.6641
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 109454437182.623,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_const",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 15.9270230184323,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 1,
     "ratio": null
    },
    "infrastructure": {
-    "cagr": 0.1067,
-    "computed": true,
+    "cagr": null,
+    "computed": false,
     "excluded_low_base": [],
-    "indicators": {
-     "electricity_production": 0.5292,
-     "internet_users_total": 109.0889
-    },
-    "n_indicators": 2,
-    "ratio": 7.598015917329997
+    "excluded_review": [
+     {
+      "indicator": "electricity_production",
+      "reason": "stored EG.ELC.PROD.KH series implausible and declining (IND 2.19e13->1.16e13 kWh 2000-2011 while real generation grew; series ends 2012; WDI code now archived/not found) (H67)"
+     }
+    ],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 60.3,
+      "basis": "baseline level",
+      "indicator": "electricity_access_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.527532449930946,
+      "basis": "baseline level",
+      "indicator": "internet_users_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 21874907029440.0,
+      "basis": "baseline level",
+      "indicator": "electricity_production",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.628,
+      "basis": "underlying bounded input (internet_users_share) smoothed baseline",
+      "indicator": "internet_users_total",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
    },
    "scientific_capability": {
     "cagr": null,
     "computed": false,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
      "researchers_per_million": 2.3436
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 0.75699,
+      "basis": "baseline level",
+      "indicator": "rd_expenditure_gdp",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 110.62568,
+      "basis": "baseline level",
+      "indicator": "researchers_per_million",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "scientific_articles",
+      "threshold": null,
+      "verdict": "no observation in window"
+     }
+    ],
     "n_indicators": 1,
     "ratio": null
    },
    "space_capability": {
     "cagr": null,
     "computed": false,
-    "excluded_low_base": [],
+    "excluded_low_base": [
+     {
+      "indicator": "space_objects_launched",
+      "reason": "low-base: smoothed baseline 1.75 < minimum 10.0"
+     }
+    ],
+    "excluded_review": [],
     "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 1.75,
+      "basis": "smoothed count baseline",
+      "indicator": "space_objects_launched",
+      "threshold": 10.0,
+      "verdict": "excluded (low-base)"
+     }
+    ],
     "n_indicators": 0,
     "ratio": null
    },
    "technological_capability": {
-    "cagr": 0.0428,
-    "computed": true,
+    "cagr": null,
+    "computed": false,
     "excluded_low_base": [],
+    "excluded_review": [
+     {
+      "indicator": "trademark_applications",
+      "reason": "series break ~2015 unexplained: fixed-reporter (85 countries, 2000-2019) balanced ratio 0.194 ~= unbalanced 0.204, so not a composition effect; source_id constant (wdi_ip_tmk_totl), reporter count stable, levels implausible as annual applications (H67)"
+     }
+    ],
     "indicators": {
-     "patent_applications": 9.8632,
-     "trademark_applications": 0.5415
+     "patent_applications": 9.8632
     },
-    "n_indicators": 2,
-    "ratio": 2.3110436603404967
+    "low_base_verdicts": [
+     {
+      "baseline_value": 9.56909614274288,
+      "basis": "baseline level",
+      "indicator": "high_tech_exports_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 2346.2,
+      "basis": "smoothed count baseline",
+      "indicator": "patent_applications",
+      "threshold": 100.0,
+      "verdict": "pass"
+     },
+     {
+      "baseline_value": 6443506.0,
+      "basis": "smoothed count baseline",
+      "indicator": "trademark_applications",
+      "threshold": 1000.0,
+      "verdict": "pass"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
    }
   },
+  "scale_pillars_balanced": {
+   "civilizational_resilience": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8.628,
+      "basis": "baseline level",
+      "indicator": "death_rate",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "economic_capacity": {
+    "cagr": 0.0666,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "capital_stock": 4.168,
+     "real_gdp_pwt": 3.1652
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 3345035.5,
+      "basis": "baseline level",
+      "indicator": "real_gdp_pwt",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 10228714.0,
+      "basis": "baseline level",
+      "indicator": "capital_stock",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.19812174141407,
+      "basis": "baseline level",
+      "indicator": "investment_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 3.63215550327901
+   },
+   "energy_and_resources": {
+    "cagr": 0.0178,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "energy_production_pc": 1.2751,
+     "energy_use_pc": 1.5901
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 394.906056511579,
+      "basis": "baseline level",
+      "indicator": "energy_use_pc",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 21.272,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_production_pc",
+      "threshold": null,
+      "verdict": "pass (bounded_exempt documented)"
+     },
+     {
+      "baseline_value": 21.272,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_self_sufficiency",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     },
+     {
+      "baseline_value": 46.9,
+      "basis": "baseline level",
+      "indicator": "renewable_energy_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 1.423915906927091
+   },
+   "human_productivity": {
+    "cagr": 0.051,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "capital_per_worker": 3.1056,
+     "gdp_per_worker": 2.3584
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8173.604088094962,
+      "basis": "baseline level",
+      "indicator": "gdp_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 24993.892760287352,
+      "basis": "baseline level",
+      "indicator": "capital_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.594913601875305,
+      "basis": "baseline level",
+      "indicator": "labor_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 2.7063346134578405
+   },
+   "industrial_capacity": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "manufacturing_va_const": 3.6641
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 109454437182.623,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_const",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 15.9270230184323,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "infrastructure": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [
+     {
+      "indicator": "electricity_production",
+      "reason": "stored EG.ELC.PROD.KH series implausible and declining (IND 2.19e13->1.16e13 kWh 2000-2011 while real generation grew; series ends 2012; WDI code now archived/not found) (H67)"
+     }
+    ],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 60.3,
+      "basis": "baseline level",
+      "indicator": "electricity_access_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.527532449930946,
+      "basis": "baseline level",
+      "indicator": "internet_users_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 21874907029440.0,
+      "basis": "baseline level",
+      "indicator": "electricity_production",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.628,
+      "basis": "underlying bounded input (internet_users_share) smoothed baseline",
+      "indicator": "internet_users_total",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "scientific_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "researchers_per_million": 2.3436
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 0.75699,
+      "basis": "baseline level",
+      "indicator": "rd_expenditure_gdp",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 110.62568,
+      "basis": "baseline level",
+      "indicator": "researchers_per_million",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "scientific_articles",
+      "threshold": null,
+      "verdict": "no observation in window"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "space_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [
+     {
+      "indicator": "space_objects_launched",
+      "reason": "low-base: smoothed baseline 1.75 < minimum 10.0"
+     }
+    ],
+    "excluded_review": [],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 1.75,
+      "basis": "smoothed count baseline",
+      "indicator": "space_objects_launched",
+      "threshold": 10.0,
+      "verdict": "excluded (low-base)"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "technological_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [
+     {
+      "indicator": "trademark_applications",
+      "reason": "series break ~2015 unexplained: fixed-reporter (85 countries, 2000-2019) balanced ratio 0.194 ~= unbalanced 0.204, so not a composition effect; source_id constant (wdi_ip_tmk_totl), reporter count stable, levels implausible as annual applications (H67)"
+     }
+    ],
+    "indicators": {
+     "patent_applications": 9.8632
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 9.56909614274288,
+      "basis": "baseline level",
+      "indicator": "high_tech_exports_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 2346.2,
+      "basis": "smoothed count baseline",
+      "indicator": "patent_applications",
+      "threshold": 100.0,
+      "verdict": "pass"
+     },
+     {
+      "baseline_value": 6443506.0,
+      "basis": "smoothed count baseline",
+      "indicator": "trademark_applications",
+      "threshold": 1000.0,
+      "verdict": "pass"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   }
+  },
+  "scale_pillars_unbalanced": {
+   "civilizational_resilience": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8.628,
+      "basis": "baseline level",
+      "indicator": "death_rate",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "economic_capacity": {
+    "cagr": 0.0666,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "capital_stock": 4.168,
+     "real_gdp_pwt": 3.1652
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 3345035.5,
+      "basis": "baseline level",
+      "indicator": "real_gdp_pwt",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 10228714.0,
+      "basis": "baseline level",
+      "indicator": "capital_stock",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.19812174141407,
+      "basis": "baseline level",
+      "indicator": "investment_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 3.63215550327901
+   },
+   "energy_and_resources": {
+    "cagr": 0.0178,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "energy_production_pc": 1.2751,
+     "energy_use_pc": 1.5901
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 394.906056511579,
+      "basis": "baseline level",
+      "indicator": "energy_use_pc",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 21.272,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_production_pc",
+      "threshold": null,
+      "verdict": "pass (bounded_exempt documented)"
+     },
+     {
+      "baseline_value": 21.272,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_self_sufficiency",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     },
+     {
+      "baseline_value": 46.9,
+      "basis": "baseline level",
+      "indicator": "renewable_energy_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 1.423915906927091
+   },
+   "human_productivity": {
+    "cagr": 0.051,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "capital_per_worker": 3.1056,
+     "gdp_per_worker": 2.3584
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8173.604088094962,
+      "basis": "baseline level",
+      "indicator": "gdp_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 24993.892760287352,
+      "basis": "baseline level",
+      "indicator": "capital_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.594913601875305,
+      "basis": "baseline level",
+      "indicator": "labor_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 2.7063346134578405
+   },
+   "industrial_capacity": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "manufacturing_va_const": 3.6641
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 109454437182.623,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_const",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 15.9270230184323,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "infrastructure": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [
+     {
+      "indicator": "electricity_production",
+      "reason": "stored EG.ELC.PROD.KH series implausible and declining (IND 2.19e13->1.16e13 kWh 2000-2011 while real generation grew; series ends 2012; WDI code now archived/not found) (H67)"
+     }
+    ],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 60.3,
+      "basis": "baseline level",
+      "indicator": "electricity_access_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.527532449930946,
+      "basis": "baseline level",
+      "indicator": "internet_users_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 21874907029440.0,
+      "basis": "baseline level",
+      "indicator": "electricity_production",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.628,
+      "basis": "underlying bounded input (internet_users_share) smoothed baseline",
+      "indicator": "internet_users_total",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "scientific_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "researchers_per_million": 2.3436
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 0.75699,
+      "basis": "baseline level",
+      "indicator": "rd_expenditure_gdp",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 110.62568,
+      "basis": "baseline level",
+      "indicator": "researchers_per_million",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "scientific_articles",
+      "threshold": null,
+      "verdict": "no observation in window"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "space_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [
+     {
+      "indicator": "space_objects_launched",
+      "reason": "low-base: smoothed baseline 1.75 < minimum 10.0"
+     }
+    ],
+    "excluded_review": [],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 1.75,
+      "basis": "smoothed count baseline",
+      "indicator": "space_objects_launched",
+      "threshold": 10.0,
+      "verdict": "excluded (low-base)"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "technological_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [
+     {
+      "indicator": "trademark_applications",
+      "reason": "series break ~2015 unexplained: fixed-reporter (85 countries, 2000-2019) balanced ratio 0.194 ~= unbalanced 0.204, so not a composition effect; source_id constant (wdi_ip_tmk_totl), reporter count stable, levels implausible as annual applications (H67)"
+     }
+    ],
+    "indicators": {
+     "patent_applications": 9.8632
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 9.56909614274288,
+      "basis": "baseline level",
+      "indicator": "high_tech_exports_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 2346.2,
+      "basis": "smoothed count baseline",
+      "indicator": "patent_applications",
+      "threshold": 100.0,
+      "verdict": "pass"
+     },
+     {
+      "baseline_value": 6443506.0,
+      "basis": "smoothed count baseline",
+      "indicator": "trademark_applications",
+      "threshold": 1000.0,
+      "verdict": "pass"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   }
+  },
+  "tech_diagnosis": null,
   "v1_composite": {
    "cci": 2.162,
    "computed": true,
@@ -1986,27 +2997,313 @@
   },
   "weight_sensitivity": {
    "alpha": 1.0,
-   "cci_p05": 2.135,
-   "cci_p50": 2.975,
-   "cci_p95": 4.506,
+   "cci_p05": 1.698,
+   "cci_p50": 2.493,
+   "cci_p95": 3.258,
    "computed": true,
    "dominant_pillar": "economic_capacity",
    "draws": 1000,
-   "equal_weight_top_pillar": "infrastructure",
-   "rank_stability": 0.206,
+   "equal_weight_top_pillar": "economic_capacity",
+   "rank_stability": 0.373,
    "seed": 42,
    "top_pillar_frequency": {
-    "economic_capacity": 0.219,
-    "energy_and_resources": 0.186,
-    "human_productivity": 0.186,
-    "infrastructure": 0.206,
-    "technological_capability": 0.203
+    "economic_capacity": 0.373,
+    "energy_and_resources": 0.317,
+    "human_productivity": 0.31
    }
   }
  },
- "label": "civilizational capability index v1.1 (Scale Index + floors)",
+ "label": "civilizational capability index v1.3 (Scale Index + floors)",
+ "lineage_audit": [
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "real_gdp_pwt",
+   "inputs": [],
+   "pillar": "economic_capacity",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "scale"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "capital_stock",
+   "inputs": [],
+   "pillar": "economic_capacity",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "scale"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "rate_quality",
+   "indicator": "investment_share",
+   "inputs": [],
+   "pillar": "economic_capacity",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "rate_quality (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "gdp_per_worker",
+   "inputs": [
+    "real_gdp_pwt",
+    "employment"
+   ],
+   "pillar": "human_productivity",
+   "review": false,
+   "status": "DERIVED",
+   "verdict": "scale"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "capital_per_worker",
+   "inputs": [
+    "capital_stock",
+    "employment"
+   ],
+   "pillar": "human_productivity",
+   "review": false,
+   "status": "DERIVED",
+   "verdict": "scale"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "rate_quality",
+   "indicator": "labor_share",
+   "inputs": [],
+   "pillar": "human_productivity",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "rate_quality (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "rate_quality",
+   "indicator": "rd_expenditure_gdp",
+   "inputs": [],
+   "pillar": "scientific_capability",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "rate_quality (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "researchers_per_million",
+   "inputs": [],
+   "pillar": "scientific_capability",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "scale"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "scientific_articles",
+   "inputs": [],
+   "pillar": "scientific_capability",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "scale"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "rate_quality",
+   "indicator": "high_tech_exports_share",
+   "inputs": [],
+   "pillar": "technological_capability",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "rate_quality (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "patent_applications",
+   "inputs": [],
+   "pillar": "technological_capability",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "scale"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "trademark_applications",
+   "inputs": [],
+   "pillar": "technological_capability",
+   "review": true,
+   "status": "AVAILABLE",
+   "verdict": "REVIEW (excluded from Scale Index)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "manufacturing_va_const",
+   "inputs": [],
+   "pillar": "industrial_capacity",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "scale"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "rate_quality",
+   "indicator": "manufacturing_va_share",
+   "inputs": [],
+   "pillar": "industrial_capacity",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "rate_quality (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "energy_use_pc",
+   "inputs": [],
+   "pillar": "energy_and_resources",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "scale"
+  },
+  {
+   "bounded_ancestors": [
+    "energy_imports_share"
+   ],
+   "bounded_exempt": true,
+   "class": "scale",
+   "indicator": "energy_production_pc",
+   "inputs": [
+    "energy_production",
+    "population"
+   ],
+   "pillar": "energy_and_resources",
+   "review": false,
+   "status": "DERIVED",
+   "verdict": "scale (bounded ancestor documented exempt)"
+  },
+  {
+   "bounded_ancestors": [
+    "energy_imports_share"
+   ],
+   "bounded_exempt": false,
+   "class": "rate_quality",
+   "indicator": "energy_self_sufficiency",
+   "inputs": [
+    "energy_imports_share"
+   ],
+   "pillar": "energy_and_resources",
+   "review": false,
+   "status": "DERIVED",
+   "verdict": "rate_quality (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "access_adoption",
+   "indicator": "renewable_energy_share",
+   "inputs": [],
+   "pillar": "energy_and_resources",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "access_adoption (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "access_adoption",
+   "indicator": "electricity_access_share",
+   "inputs": [],
+   "pillar": "infrastructure",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "access_adoption (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "access_adoption",
+   "indicator": "internet_users_share",
+   "inputs": [],
+   "pillar": "infrastructure",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "access_adoption (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "electricity_production",
+   "inputs": [],
+   "pillar": "infrastructure",
+   "review": true,
+   "status": "AVAILABLE",
+   "verdict": "REVIEW (excluded from Scale Index)"
+  },
+  {
+   "bounded_ancestors": [
+    "internet_users_share"
+   ],
+   "bounded_exempt": false,
+   "class": "access_adoption",
+   "indicator": "internet_users_total",
+   "inputs": [
+    "internet_users_share",
+    "population"
+   ],
+   "pillar": "infrastructure",
+   "review": false,
+   "status": "DERIVED",
+   "verdict": "access_adoption (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "inverse_risk",
+   "indicator": "death_rate",
+   "inputs": [],
+   "pillar": "civilizational_resilience",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "inverse_risk (not target-bearing)"
+  },
+  {
+   "bounded_ancestors": [],
+   "bounded_exempt": false,
+   "class": "scale",
+   "indicator": "space_objects_launched",
+   "inputs": [],
+   "pillar": "space_capability",
+   "review": false,
+   "status": "AVAILABLE",
+   "verdict": "scale"
+  }
+ ],
  "methodology": {
   "access_rule": "bounded access/adoption is a non-compensatory floor/milestone, never a multiplicative target",
+  "balanced_rule": "H67: WLD headline composite and pace use the balanced (fixed-reporter) panel; available-country aggregates reported alongside; if the balanced panel cannot compute, headline falls back to available-country with balanced_fallback=true",
+  "class_propagation_rule": "H67: an indicator derived from any bounded input (ceiling) inherits the bounded class unless a documented bounded_exempt argument removes the bound; validator fails CI on violations",
   "classes": [
    "scale",
    "access_adoption",
@@ -2015,8 +3312,10 @@
   ],
   "guardrail_rule": "any effective breach → NOT ADMISSIBLE; within-noise breaches are reported but not effective",
   "hold": "no new indicators without a class, ceiling/floor and density; H53 hold recorded in docs",
+  "low_base_rule": "H67: minimum-baseline test on smoothed counts for count indicators, on the smoothed underlying bounded input for share-derived series; verdicts per indicator",
   "pace_rule": "rolling windows of at least 15 years; median/range + window-choice bootstrap band",
   "quality_rule": "bounded rate/quality is reported with a stated direction; excluded from the Scale Index",
+  "review_rule": "H67: REVIEW_INDICATORS are excluded from the Scale Index geometric mean until their stored series is explained/repaired; listed per pillar",
   "scale_index": "geometric mean over covered pillars, scale indicators only; equal pillar weights (D4)"
  },
  "registry": [
@@ -2445,7 +3744,7 @@
    "ambiguous": true,
    "ceiling": null,
    "class": "scale",
-   "class_note": "total trademark applications; counts differ in quality",
+   "class_note": "total trademark applications; counts differ in quality; H67 REVIEW — see REVIEW_INDICATORS (series break ~2015)",
    "concept": "trademark applications",
    "coverage": {
     "entities": 179,
@@ -2793,10 +4092,10 @@
    "unit": "% of population"
   },
   {
-   "ambiguous": false,
+   "ambiguous": true,
    "ceiling": null,
    "class": "scale",
-   "class_note": "physical generation account (kWh)",
+   "class_note": "physical generation account (kWh); H67 REVIEW — stored series implausible/declining and ends 2012, WDI EG.ELC.PROD.KH archived",
    "concept": "electricity production",
    "coverage": {
     "entities": 137,
@@ -2831,10 +4130,10 @@
    "unit": "kWh"
   },
   {
-   "ambiguous": false,
+   "ambiguous": true,
    "ceiling": null,
-   "class": "scale",
-   "class_note": "derived: internet_users_share x population (documented derivation)",
+   "class": "access_adoption",
+   "class_note": "derived: internet_users_share x population; H67 reclassified to access_adoption — derived from a bounded share, inherits the bounded class (saturates at population); access-floor view, never target-bearing scale",
    "concept": "internet users total",
    "coverage": {
     "entities": 213,
@@ -2914,33 +4213,40 @@
   {
    "ambiguous": false,
    "ceiling": null,
-   "class": null,
-   "class_note": "concept, no indicator",
-   "concept": "Space capability",
+   "class": "scale",
+   "class_note": "annual objects launched (UNOOSA via OWID); weak proxy — counts conflate constellations with capability (H67)",
+   "concept": "space objects launched",
    "coverage": {
-    "entities": 0,
+    "entities": 101,
     "years": [
-     null,
-     null
+     1957,
+     2025
     ]
    },
-   "density": 0.0,
-   "direction": null,
-   "floor": null,
-   "id": "space_capability.concept",
-   "licence": null,
-   "license": null,
-   "manifest_id": null,
-   "method_proposal": "Collect launches, payload mass and space-budget share; no defensible open series is held.",
-   "observations": 0,
+   "density": 0.151,
+   "direction": "higher_better",
+   "floor": 0,
+   "id": "space_objects_launched",
+   "licence": {
+    "attribution": "Our World in Data; CO2: Global Carbon Budget",
+    "commercial_use": "permitted with attribution",
+    "name": "Our World in Data",
+    "retrieved_at": "2026-12-12",
+    "source_id": "owid_space_objects_launched",
+    "spdx": "CC-BY-4.0",
+    "url": "https://ourworldindata.org/licences"
+   },
+   "license": "CC-BY-4.0 (Our World in Data)",
+   "manifest_id": "owid_space_objects_launched",
+   "observations": 1052,
    "pillar": "space_capability",
-   "proxy_note": "concept only, no indicator held",
+   "proxy_note": "launch counts conflate constellations with capability",
    "proxy_quality": "weak",
-   "retrieved_at": null,
-   "sha256": null,
-   "source_id": null,
-   "status": "UNAVAILABLE",
-   "unit": ""
+   "retrieved_at": "2026-12-12",
+   "sha256": "0b2c20c41368cd53031b066dcd7242451cf4886b55351d5dfb2695379bd05c53",
+   "source_id": "owid_space_objects_launched",
+   "status": "AVAILABLE",
+   "unit": "objects launched per year"
   },
   {
    "ambiguous": false,
@@ -3065,7 +4371,7 @@
   "ok": true,
   "problems": []
  },
- "version": "cci-v1.2",
+ "version": "cci-v1.3",
  "versions": {
   "change_log": [
    {
@@ -3103,6 +4409,10 @@
    {
     "change": "v1.2 indicators (H64)",
     "detail": "added scientific_articles, trademark_applications, electricity_production (infrastructure scale); low-base smoothed exclusion for count indicators; proxy_quality on every registry row"
+   },
+   {
+    "change": "v1.3 class integrity (H67)",
+    "detail": "class-propagation validator over derived_from (bounded-derived inherits bounded unless documented exempt); internet_users_total reclassified scale->access_adoption; trademark_applications + electricity_production REVIEW-excluded (series break / implausible stored series); balanced fixed-reporter WLD aggregates headline alongside available-country sums; low-base verdicts on underlying quantities; space_objects_launched (UNOOSA via OWID, weak) held as second-series-pending"
    }
   ],
   "retraction_note": "retracted values stay visible and are never used as current",
@@ -3138,6 +4448,19 @@
    {
     "admissible": false,
     "baseline_year": 2000,
+    "cci_ind": 2.41,
+    "cci_wld": 1.489,
+    "coverage_fraction": 0.333,
+    "guardrails": "BREACHED",
+    "latest_year": 2020,
+    "pillars_used": 3,
+    "retracted": [],
+    "source": "H53 v1.1 snapshot (2026-12-10)",
+    "version": "cci-v1.1"
+   },
+   {
+    "admissible": false,
+    "baseline_year": 2000,
     "cci_ind": 3.007,
     "cci_wld": 1.306,
     "coverage_fraction": 0.556,
@@ -3145,8 +4468,25 @@
     "latest_year": 2020,
     "pillars_used": 5,
     "retracted": [],
-    "source": "this report",
+    "source": "H64 v1.2 report (2026-12-11)",
     "version": "cci-v1.2"
+   },
+   {
+    "admissible": false,
+    "baseline_year": 2000,
+    "cci_ind": 2.41,
+    "cci_wld": 1.491,
+    "coverage_fraction": 0.333,
+    "guardrails": "BREACHED",
+    "latest_year": 2020,
+    "pillars_used": 3,
+    "retracted": [
+     "v1.2 IND infrastructure pillar 7.598 and composite 3.007 inflated by internet_users_total (bounded-derived share x population, ratio 109.1) — pillar dropped in v1.3",
+     "v1.2 WLD technological 0.766 relied on trademark_applications series with an unexplained ~2015 break (balanced fixed-reporter ratio 0.194) — indicator REVIEW-excluded in v1.3",
+     "v1.2 IND pace 5.68%/yr and baseline sensitivity inherit the infrastructure artefact — superseded by v1.3 pace/baseline tables"
+    ],
+    "source": "this report",
+    "version": "cci-v1.3"
    }
   ]
  },
@@ -3357,139 +4697,122 @@
  },
  "wld": {
   "admissible": false,
+  "balanced_fallback": false,
   "baseline_sensitivity": [
    {
     "baseline_year": 1990,
-    "cci": 2.609,
+    "cci": 1.691,
     "computed": true,
-    "coverage_fraction": 0.556
+    "coverage_fraction": 0.333
    },
    {
     "baseline_year": 2000,
-    "cci": 1.306,
+    "cci": 1.489,
     "computed": true,
-    "coverage_fraction": 0.556
+    "coverage_fraction": 0.333
    },
    {
     "baseline_year": 2010,
-    "cci": 0.948,
+    "cci": 1.195,
     "computed": true,
-    "coverage_fraction": 0.556
+    "coverage_fraction": 0.333
    }
   ],
   "baseline_year": 2000,
   "code": "WLD",
   "composite": {
-   "cci": 1.306,
+   "cci": 1.491,
    "computed": true,
-   "coverage_fraction": 0.556,
-   "pillars_used": 5,
+   "coverage_fraction": 0.333,
+   "pillars_used": 3,
    "weights": {
-    "economic_capacity": 0.2,
-    "energy_and_resources": 0.2,
-    "human_productivity": 0.2,
-    "infrastructure": 0.2,
-    "technological_capability": 0.2
+    "economic_capacity": 0.3333,
+    "energy_and_resources": 0.3333,
+    "human_productivity": 0.3333
+   }
+  },
+  "composite_balanced": {
+   "cci": 1.491,
+   "computed": true,
+   "coverage_fraction": 0.333,
+   "pillars_used": 3,
+   "weights": {
+    "economic_capacity": 0.3333,
+    "energy_and_resources": 0.3333,
+    "human_productivity": 0.3333
+   }
+  },
+  "composite_unbalanced": {
+   "cci": 1.489,
+   "computed": true,
+   "coverage_fraction": 0.333,
+   "pillars_used": 3,
+   "weights": {
+    "economic_capacity": 0.3333,
+    "energy_and_resources": 0.3333,
+    "human_productivity": 0.3333
    }
   },
   "contributions_scale": {
    "indicators": [
     {
-     "indicator": "internet_users_total",
-     "log_contribution": 0.2425,
-     "pillar": "infrastructure",
-     "ratio": 11.2988
-    },
-    {
-     "indicator": "electricity_production",
-     "log_contribution": -0.1606,
-     "pillar": "infrastructure",
-     "ratio": 0.2006
-    },
-    {
-     "indicator": "trademark_applications",
-     "log_contribution": -0.1588,
-     "pillar": "technological_capability",
-     "ratio": 0.2043
-    },
-    {
-     "indicator": "patent_applications",
-     "log_contribution": 0.1056,
-     "pillar": "technological_capability",
-     "ratio": 2.8738
-    },
-    {
      "indicator": "capital_stock",
-     "log_contribution": 0.0697,
+     "log_contribution": 0.1161,
      "pillar": "economic_capacity",
      "ratio": 2.0073
     },
     {
      "indicator": "real_gdp_pwt",
-     "log_contribution": 0.0637,
+     "log_contribution": 0.1062,
      "pillar": "economic_capacity",
-     "ratio": 1.8914
+     "ratio": 1.8912
     },
     {
      "indicator": "capital_per_worker",
-     "log_contribution": 0.0455,
+     "log_contribution": 0.076,
      "pillar": "human_productivity",
-     "ratio": 1.576
+     "ratio": 1.5777
     },
     {
      "indicator": "gdp_per_worker",
-     "log_contribution": 0.0395,
+     "log_contribution": 0.066,
      "pillar": "human_productivity",
-     "ratio": 1.485
+     "ratio": 1.4862
     },
     {
      "indicator": "energy_production_pc",
-     "log_contribution": 0.0106,
+     "log_contribution": 0.0179,
      "pillar": "energy_and_resources",
-     "ratio": 1.1113
+     "ratio": 1.1137
     },
     {
      "indicator": "energy_use_pc",
-     "log_contribution": 0.0098,
+     "log_contribution": 0.0174,
      "pillar": "energy_and_resources",
-     "ratio": 1.1027
+     "ratio": 1.1098
     }
    ],
    "pillars": [
     {
-     "log_contribution": 0.1334,
+     "log_contribution": 0.2223,
      "pillar": "economic_capacity",
-     "ratio": 1.9485,
-     "share_pct": 49.9,
-     "weight": 0.2
+     "ratio": 1.9484,
+     "share_pct": 55.6,
+     "weight": 0.3333
     },
     {
-     "log_contribution": 0.085,
+     "log_contribution": 0.142,
      "pillar": "human_productivity",
-     "ratio": 1.5298,
-     "share_pct": 31.8,
-     "weight": 0.2
+     "ratio": 1.5313,
+     "share_pct": 35.5,
+     "weight": 0.3333
     },
     {
-     "log_contribution": 0.0818,
-     "pillar": "infrastructure",
-     "ratio": 1.5055,
-     "share_pct": 30.6,
-     "weight": 0.2
-    },
-    {
-     "log_contribution": -0.0533,
-     "pillar": "technological_capability",
-     "ratio": 0.7662,
-     "share_pct": -19.9,
-     "weight": 0.2
-    },
-    {
-     "log_contribution": 0.0203,
+     "log_contribution": 0.0353,
      "pillar": "energy_and_resources",
-     "ratio": 1.107,
-     "share_pct": 7.6,
-     "weight": 0.2
+     "ratio": 1.1117,
+     "share_pct": 8.8,
+     "weight": 0.3333
     }
    ]
   },
@@ -3675,17 +4998,34 @@
    ]
   },
   "coverage_sensitivity": {
-   "base_cci": 1.306,
+   "base_cci": 1.489,
    "gate": "drop-one diagnostic uses min_pillars=2; the index gate is 3",
-   "max_cci": 1.493,
+   "max_cci": 1.727,
    "method": "leave-one-covered-pillar-out (Scale Index)",
-   "min_cci": 1.182,
-   "n_subsets": 5,
+   "min_cci": 1.301,
+   "n_subsets": 3,
    "note": "coverage subset sensitivity; v1 reference is reported separately and is not the target-bearing index",
-   "scale_coverage": 0.556,
+   "scale_coverage": 0.333,
    "v1_reference_coverage": 0.778
   },
   "floors": [
+   {
+    "baseline": 408595519.1117831,
+    "baseline_year": 2000,
+    "ceiling": null,
+    "change_pct": 1029.88,
+    "class": "access_adoption",
+    "direction": "higher_better",
+    "floor": 0,
+    "headroom": null,
+    "indicator": "internet_users_total",
+    "latest": 4616622505.936854,
+    "latest_year": 2020,
+    "milestone": null,
+    "note": "derived: internet_users_share x population; H67 reclassified to access_adoption — derived from a bounded share, inherits the bounded class (saturates at population); access-floor view, never target-bearing scale",
+    "pillar": "infrastructure",
+    "unit": "users"
+   },
    {
     "baseline": 15.426473295628767,
     "baseline_year": 2000,
@@ -4191,6 +5531,14 @@
     "latest_year": null,
     "status": "OBSERVED"
    },
+   "space_objects_launched": {
+    "baseline": 115.0,
+    "baseline_year": 2000,
+    "cagr": 0.1277,
+    "latest": 1272.0,
+    "latest_year": 2020,
+    "status": "OBSERVED"
+   },
    "trademark_applications": {
     "baseline": 209932466.0,
     "baseline_year": 2000,
@@ -4202,37 +5550,25 @@
   },
   "latest_year": 2020,
   "leave_one_out": {
-   "base_cci": 1.306,
+   "base_cci": 1.489,
    "by_pillar": {
     "economic_capacity": {
-     "cci_without": 1.182,
+     "cci_without": 1.301,
      "computed": true,
-     "coverage_without": 0.444,
-     "delta_pct": -9.5
+     "coverage_without": 0.222,
+     "delta_pct": -12.6
     },
     "energy_and_resources": {
-     "cci_without": 1.362,
+     "cci_without": 1.727,
      "computed": true,
-     "coverage_without": 0.444,
-     "delta_pct": 4.3
+     "coverage_without": 0.222,
+     "delta_pct": 16.0
     },
     "human_productivity": {
-     "cci_without": 1.256,
+     "cci_without": 1.469,
      "computed": true,
-     "coverage_without": 0.444,
-     "delta_pct": -3.8
-    },
-    "infrastructure": {
-     "cci_without": 1.261,
-     "computed": true,
-     "coverage_without": 0.444,
-     "delta_pct": -3.4
-    },
-    "technological_capability": {
-     "cci_without": 1.493,
-     "computed": true,
-     "coverage_without": 0.444,
-     "delta_pct": 14.3
+     "coverage_without": 0.222,
+     "delta_pct": -1.3
     }
    },
    "computed": true
@@ -4240,141 +5576,141 @@
   "pace": {
    "by_window": [
     {
-     "cci": 1.301,
+     "cci": 1.381,
      "end": 2015,
-     "pace": 0.0177,
+     "pace": 0.02175,
      "start": 2000
     },
     {
-     "cci": 1.351,
+     "cci": 1.409,
      "end": 2016,
-     "pace": 0.01898,
+     "pace": 0.02166,
      "start": 2000
     },
     {
-     "cci": 1.342,
+     "cci": 1.442,
      "end": 2017,
-     "pace": 0.01745,
+     "pace": 0.02176,
      "start": 2000
     },
     {
-     "cci": 1.366,
+     "cci": 1.48,
      "end": 2018,
-     "pace": 0.01748,
+     "pace": 0.02202,
      "start": 2000
     },
     {
-     "cci": 1.292,
+     "cci": 1.503,
      "end": 2019,
-     "pace": 0.01358,
+     "pace": 0.02168,
      "start": 2000
     },
     {
-     "cci": 1.306,
+     "cci": 1.491,
      "end": 2020,
-     "pace": 0.01344,
+     "pace": 0.02017,
      "start": 2000
     },
     {
-     "cci": 1.309,
+     "cci": 1.394,
      "end": 2016,
-     "pace": 0.01811,
+     "pace": 0.02239,
      "start": 2001
     },
     {
-     "cci": 1.3,
+     "cci": 1.427,
      "end": 2017,
-     "pace": 0.01653,
+     "pace": 0.02247,
      "start": 2001
     },
     {
-     "cci": 1.323,
+     "cci": 1.465,
      "end": 2018,
-     "pace": 0.0166,
+     "pace": 0.02272,
      "start": 2001
     },
     {
-     "cci": 1.252,
+     "cci": 1.487,
      "end": 2019,
-     "pace": 0.01256,
+     "pace": 0.02229,
      "start": 2001
     },
     {
-     "cci": 1.265,
+     "cci": 1.475,
      "end": 2020,
-     "pace": 0.01245,
+     "pace": 0.02067,
      "start": 2001
     },
     {
-     "cci": 1.242,
+     "cci": 1.407,
      "end": 2017,
-     "pace": 0.01455,
+     "pace": 0.02303,
      "start": 2002
     },
     {
-     "cci": 1.264,
+     "cci": 1.444,
      "end": 2018,
-     "pace": 0.01475,
+     "pace": 0.02323,
      "start": 2002
     },
     {
-     "cci": 1.196,
+     "cci": 1.466,
      "end": 2019,
-     "pace": 0.01058,
+     "pace": 0.02276,
      "start": 2002
     },
     {
-     "cci": 1.209,
+     "cci": 1.455,
      "end": 2020,
-     "pace": 0.0106,
+     "pace": 0.02105,
      "start": 2002
     },
     {
-     "cci": 1.22,
+     "cci": 1.408,
      "end": 2018,
-     "pace": 0.01334,
+     "pace": 0.02307,
      "start": 2003
     },
     {
-     "cci": 1.154,
+     "cci": 1.429,
      "end": 2019,
-     "pace": 0.00899,
+     "pace": 0.02256,
      "start": 2003
     },
     {
-     "cci": 1.167,
+     "cci": 1.418,
      "end": 2020,
-     "pace": 0.00913,
+     "pace": 0.02076,
      "start": 2003
     },
     {
-     "cci": 1.104,
+     "cci": 1.388,
      "end": 2019,
-     "pace": 0.00662,
+     "pace": 0.0221,
      "start": 2004
     },
     {
-     "cci": 1.117,
+     "cci": 1.377,
      "end": 2020,
-     "pace": 0.00694,
+     "pace": 0.0202,
      "start": 2004
     },
     {
-     "cci": 1.075,
+     "cci": 1.341,
      "end": 2020,
-     "pace": 0.00483,
+     "pace": 0.01975,
      "start": 2005
     }
    ],
    "computed": true,
    "draws": 1000,
-   "max": 0.01898,
-   "median": 0.01344,
-   "min": 0.00483,
+   "max": 0.02323,
+   "median": 0.02202,
+   "min": 0.01975,
    "min_years": 15,
    "note": "overlapping windows; band reflects window choice, not independent samples",
-   "p05": 0.01158,
-   "p95": 0.01448,
+   "p05": 0.02145,
+   "p95": 0.02214,
    "seed": 42,
    "windows": 21
   },
@@ -4386,6 +5722,15 @@
     "indicators": {
      "death_rate": 1.0633
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8.52178253331747,
+      "basis": "baseline level",
+      "indicator": "death_rate",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 1,
     "ratio": null
    },
@@ -4398,6 +5743,29 @@
      "investment_share": 1.1284,
      "real_gdp_pwt": 1.8914
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 75083503.17849731,
+      "basis": "baseline level",
+      "indicator": "real_gdp_pwt",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 338546344.5638428,
+      "basis": "baseline level",
+      "indicator": "capital_stock",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.24231036929972735,
+      "basis": "baseline level",
+      "indicator": "investment_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 3,
     "ratio": 1.624150110383377
    },
@@ -4411,6 +5779,36 @@
      "energy_use_pc": 1.1027,
      "renewable_energy_share": 1.1501
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 1552.4434535978082,
+      "basis": "baseline level",
+      "indicator": "energy_use_pc",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": -1.455,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_production_pc",
+      "threshold": null,
+      "verdict": "pass (bounded_exempt documented)"
+     },
+     {
+      "baseline_value": -1.455,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_self_sufficiency",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     },
+     {
+      "baseline_value": 15.426473295628767,
+      "basis": "baseline level",
+      "indicator": "renewable_energy_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 4,
     "ratio": 1.089852078896415
    },
@@ -4423,6 +5821,29 @@
      "gdp_per_worker": 1.485,
      "labor_share": 0.9722
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 29057.64652338313,
+      "basis": "baseline level",
+      "indicator": "gdp_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 131018.926870435,
+      "basis": "baseline level",
+      "indicator": "capital_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.5633386304102848,
+      "basis": "baseline level",
+      "indicator": "labor_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 3,
     "ratio": 1.3152628543318923
    },
@@ -4434,6 +5855,22 @@
      "manufacturing_va_const": 1.5562,
      "manufacturing_va_share": 0.9108
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 4587721331780.292,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_const",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 17.098894147302794,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 2,
     "ratio": 1.1905373927379566
    },
@@ -4447,6 +5884,36 @@
      "internet_users_share": 8.8588,
      "internet_users_total": 11.2988
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 78.22496503197199,
+      "basis": "baseline level",
+      "indicator": "electricity_access_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 6.655348236981989,
+      "basis": "baseline level",
+      "indicator": "internet_users_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 590759689954816.0,
+      "basis": "baseline level",
+      "indicator": "electricity_production",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 6.528,
+      "basis": "underlying bounded input (internet_users_share) smoothed baseline",
+      "indicator": "internet_users_total",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     }
+    ],
     "n_indicators": 4,
     "ratio": 2.194669086553468
    },
@@ -4458,6 +5925,29 @@
      "rd_expenditure_gdp": 1.201,
      "researchers_per_million": 1.528
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 2.0450004533269897,
+      "basis": "baseline level",
+      "indicator": "rd_expenditure_gdp",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 1080.9120364404143,
+      "basis": "baseline level",
+      "indicator": "researchers_per_million",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "scientific_articles",
+      "threshold": null,
+      "verdict": "no observation in window"
+     }
+    ],
     "n_indicators": 2,
     "ratio": 1.3546556730150303
    },
@@ -4465,8 +5955,19 @@
     "cagr": null,
     "computed": false,
     "excluded_low_base": [],
-    "indicators": {},
-    "n_indicators": 0,
+    "indicators": {
+     "space_objects_launched": 11.2367
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 113.2,
+      "basis": "smoothed count baseline",
+      "indicator": "space_objects_launched",
+      "threshold": 10.0,
+      "verdict": "pass"
+     }
+    ],
+    "n_indicators": 1,
     "ratio": null
    },
    "technological_capability": {
@@ -4478,6 +5979,29 @@
      "patent_applications": 2.8738,
      "trademark_applications": 0.2043
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 19.841312699358976,
+      "basis": "baseline level",
+      "indicator": "high_tech_exports_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 781664.8,
+      "basis": "smoothed count baseline",
+      "indicator": "patent_applications",
+      "threshold": 100.0,
+      "verdict": "pass"
+     },
+     {
+      "baseline_value": 185491911.4,
+      "basis": "smoothed count baseline",
+      "indicator": "trademark_applications",
+      "threshold": 1000.0,
+      "verdict": "pass"
+     }
+    ],
     "n_indicators": 3,
     "ratio": 0.8689227837394774
    }
@@ -4587,13 +6111,13 @@
    }
   ],
   "reality_check": {
-   "cci_latest": 1.306,
+   "cci_latest": 1.491,
    "note": "arithmetic only, not a forecast",
-   "observed_composite_cagr": 0.0134,
+   "observed_composite_cagr": 0.0202,
    "observed_pace": {
-    "max": 0.01898,
-    "median": 0.01344,
-    "min": 0.00483
+    "max": 0.02323,
+    "median": 0.02202,
+    "min": 0.01975
    },
    "observed_years": 20,
    "required_cagr": {
@@ -4616,14 +6140,14 @@
    },
    "years_to_target_at_observed": {
     "100": {
-     "max": 244.9,
-     "median": 344.9,
-     "min": 955.8
+     "max": 200.5,
+     "median": 211.4,
+     "min": 235.5
     },
     "1000": {
-     "max": 367.4,
-     "median": 517.4,
-     "min": 1433.6
+     "max": 300.8,
+     "median": 317.1,
+     "min": 353.2
     }
    }
   },
@@ -4632,7 +6156,17 @@
     "cagr": null,
     "computed": false,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8.52178253331747,
+      "basis": "baseline level",
+      "indicator": "death_rate",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 0,
     "ratio": null
    },
@@ -4640,63 +6174,211 @@
     "cagr": 0.0339,
     "computed": true,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
      "capital_stock": 2.0073,
-     "real_gdp_pwt": 1.8914
+     "real_gdp_pwt": 1.8912
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 75083503.17849731,
+      "basis": "baseline level",
+      "indicator": "real_gdp_pwt",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 338546344.5638428,
+      "basis": "baseline level",
+      "indicator": "capital_stock",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.24231036929972735,
+      "basis": "baseline level",
+      "indicator": "investment_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 2,
-    "ratio": 1.9484884449233972
+    "ratio": 1.9483854238830671
    },
    "energy_and_resources": {
-    "cagr": 0.0051,
+    "cagr": 0.0053,
     "computed": true,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
-     "energy_production_pc": 1.1113,
-     "energy_use_pc": 1.1027
+     "energy_production_pc": 1.1137,
+     "energy_use_pc": 1.1098
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 1582.0309238753812,
+      "basis": "baseline level",
+      "indicator": "energy_use_pc",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": -1.146,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_production_pc",
+      "threshold": null,
+      "verdict": "pass (bounded_exempt documented)"
+     },
+     {
+      "baseline_value": -1.146,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_self_sufficiency",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     },
+     {
+      "baseline_value": 15.426473295628767,
+      "basis": "baseline level",
+      "indicator": "renewable_energy_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 2,
-    "ratio": 1.1069916485683169
+    "ratio": 1.1117482898570161
    },
    "human_productivity": {
     "cagr": 0.0215,
     "computed": true,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
-     "capital_per_worker": 1.576,
-     "gdp_per_worker": 1.485
+     "capital_per_worker": 1.5777,
+     "gdp_per_worker": 1.4862
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 29057.106422672492,
+      "basis": "baseline level",
+      "indicator": "gdp_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 131095.05144651225,
+      "basis": "baseline level",
+      "indicator": "capital_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.5633386304102848,
+      "basis": "baseline level",
+      "indicator": "labor_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 2,
-    "ratio": 1.5298235192335097
+    "ratio": 1.5312667109292228
    },
    "industrial_capacity": {
     "cagr": null,
     "computed": false,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
-     "manufacturing_va_const": 1.5562
+     "manufacturing_va_const": 1.4644
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 4587721331780.292,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_const",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 17.168955965603825,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 1,
     "ratio": null
    },
    "infrastructure": {
-    "cagr": 0.0207,
-    "computed": true,
+    "cagr": null,
+    "computed": false,
     "excluded_low_base": [],
-    "indicators": {
-     "electricity_production": 0.2006,
-     "internet_users_total": 11.2988
-    },
-    "n_indicators": 2,
-    "ratio": 1.5055029990006663
+    "excluded_review": [],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 78.22496503197199,
+      "basis": "baseline level",
+      "indicator": "electricity_access_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 6.745306586412054,
+      "basis": "baseline level",
+      "indicator": "internet_users_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "electricity_production",
+      "threshold": null,
+      "verdict": "no observation in window"
+     },
+     {
+      "baseline_value": 6.831,
+      "basis": "underlying bounded input (internet_users_share) smoothed baseline",
+      "indicator": "internet_users_total",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
    },
    "scientific_capability": {
     "cagr": null,
     "computed": false,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
-     "researchers_per_million": 1.528
+     "researchers_per_million": 1.6756
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 2.095634882680676,
+      "basis": "baseline level",
+      "indicator": "rd_expenditure_gdp",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 1586.9150946970813,
+      "basis": "baseline level",
+      "indicator": "researchers_per_million",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "scientific_articles",
+      "threshold": null,
+      "verdict": "no observation in window"
+     }
+    ],
     "n_indicators": 1,
     "ratio": null
    },
@@ -4704,21 +6386,873 @@
     "cagr": null,
     "computed": false,
     "excluded_low_base": [],
-    "indicators": {},
-    "n_indicators": 0,
+    "excluded_review": [],
+    "indicators": {
+     "space_objects_launched": 11.7457
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 92.8,
+      "basis": "smoothed count baseline",
+      "indicator": "space_objects_launched",
+      "threshold": 10.0,
+      "verdict": "pass"
+     }
+    ],
+    "n_indicators": 1,
     "ratio": null
    },
    "technological_capability": {
-    "cagr": -0.0132,
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "patent_applications": 2.8519
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "high_tech_exports_share",
+      "threshold": null,
+      "verdict": "no observation in window"
+     },
+     {
+      "baseline_value": 774704.6,
+      "basis": "smoothed count baseline",
+      "indicator": "patent_applications",
+      "threshold": 100.0,
+      "verdict": "pass"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "trademark_applications",
+      "threshold": null,
+      "verdict": "no observation in window"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   }
+  },
+  "scale_pillars_balanced": {
+   "civilizational_resilience": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8.52178253331747,
+      "basis": "baseline level",
+      "indicator": "death_rate",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "economic_capacity": {
+    "cagr": 0.0339,
     "computed": true,
     "excluded_low_base": [],
+    "excluded_review": [],
     "indicators": {
-     "patent_applications": 2.8738,
-     "trademark_applications": 0.2043
+     "capital_stock": 2.0073,
+     "real_gdp_pwt": 1.8912
     },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 75083503.17849731,
+      "basis": "baseline level",
+      "indicator": "real_gdp_pwt",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 338546344.5638428,
+      "basis": "baseline level",
+      "indicator": "capital_stock",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.24231036929972735,
+      "basis": "baseline level",
+      "indicator": "investment_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
     "n_indicators": 2,
-    "ratio": 0.7662358253175063
+    "ratio": 1.9483854238830671
+   },
+   "energy_and_resources": {
+    "cagr": 0.0053,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "energy_production_pc": 1.1137,
+     "energy_use_pc": 1.1098
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 1582.0309238753812,
+      "basis": "baseline level",
+      "indicator": "energy_use_pc",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": -1.146,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_production_pc",
+      "threshold": null,
+      "verdict": "pass (bounded_exempt documented)"
+     },
+     {
+      "baseline_value": -1.146,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_self_sufficiency",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     },
+     {
+      "baseline_value": 15.426473295628767,
+      "basis": "baseline level",
+      "indicator": "renewable_energy_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 1.1117482898570161
+   },
+   "human_productivity": {
+    "cagr": 0.0215,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "capital_per_worker": 1.5777,
+     "gdp_per_worker": 1.4862
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 29057.106422672492,
+      "basis": "baseline level",
+      "indicator": "gdp_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 131095.05144651225,
+      "basis": "baseline level",
+      "indicator": "capital_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.5633386304102848,
+      "basis": "baseline level",
+      "indicator": "labor_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 1.5312667109292228
+   },
+   "industrial_capacity": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "manufacturing_va_const": 1.4644
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 4587721331780.292,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_const",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 17.168955965603825,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "infrastructure": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 78.22496503197199,
+      "basis": "baseline level",
+      "indicator": "electricity_access_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 6.745306586412054,
+      "basis": "baseline level",
+      "indicator": "internet_users_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "electricity_production",
+      "threshold": null,
+      "verdict": "no observation in window"
+     },
+     {
+      "baseline_value": 6.831,
+      "basis": "underlying bounded input (internet_users_share) smoothed baseline",
+      "indicator": "internet_users_total",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "scientific_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "researchers_per_million": 1.6756
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 2.095634882680676,
+      "basis": "baseline level",
+      "indicator": "rd_expenditure_gdp",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 1586.9150946970813,
+      "basis": "baseline level",
+      "indicator": "researchers_per_million",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "scientific_articles",
+      "threshold": null,
+      "verdict": "no observation in window"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "space_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "space_objects_launched": 11.7457
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 92.8,
+      "basis": "smoothed count baseline",
+      "indicator": "space_objects_launched",
+      "threshold": 10.0,
+      "verdict": "pass"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "technological_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "patent_applications": 2.8519
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "high_tech_exports_share",
+      "threshold": null,
+      "verdict": "no observation in window"
+     },
+     {
+      "baseline_value": 774704.6,
+      "basis": "smoothed count baseline",
+      "indicator": "patent_applications",
+      "threshold": 100.0,
+      "verdict": "pass"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "trademark_applications",
+      "threshold": null,
+      "verdict": "no observation in window"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
    }
+  },
+  "scale_pillars_unbalanced": {
+   "civilizational_resilience": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 8.52178253331747,
+      "basis": "baseline level",
+      "indicator": "death_rate",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "economic_capacity": {
+    "cagr": 0.0339,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "capital_stock": 2.0073,
+     "real_gdp_pwt": 1.8914
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 75083503.17849731,
+      "basis": "baseline level",
+      "indicator": "real_gdp_pwt",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 338546344.5638428,
+      "basis": "baseline level",
+      "indicator": "capital_stock",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.24231036929972735,
+      "basis": "baseline level",
+      "indicator": "investment_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 1.9484884449233972
+   },
+   "energy_and_resources": {
+    "cagr": 0.0051,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "energy_production_pc": 1.1113,
+     "energy_use_pc": 1.1027
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 1552.4434535978082,
+      "basis": "baseline level",
+      "indicator": "energy_use_pc",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": -1.455,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_production_pc",
+      "threshold": null,
+      "verdict": "pass (bounded_exempt documented)"
+     },
+     {
+      "baseline_value": -1.455,
+      "basis": "underlying bounded input (energy_imports_share) smoothed baseline",
+      "indicator": "energy_self_sufficiency",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     },
+     {
+      "baseline_value": 15.426473295628767,
+      "basis": "baseline level",
+      "indicator": "renewable_energy_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 1.1069916485683169
+   },
+   "human_productivity": {
+    "cagr": 0.0215,
+    "computed": true,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "capital_per_worker": 1.576,
+     "gdp_per_worker": 1.485
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 29057.64652338313,
+      "basis": "baseline level",
+      "indicator": "gdp_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 131018.926870435,
+      "basis": "baseline level",
+      "indicator": "capital_per_worker",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 0.5633386304102848,
+      "basis": "baseline level",
+      "indicator": "labor_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 2,
+    "ratio": 1.5298235192335097
+   },
+   "industrial_capacity": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "manufacturing_va_const": 1.5562
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 4587721331780.292,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_const",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 17.098894147302794,
+      "basis": "baseline level",
+      "indicator": "manufacturing_va_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "infrastructure": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [
+     {
+      "indicator": "electricity_production",
+      "reason": "stored EG.ELC.PROD.KH series implausible and declining (IND 2.19e13->1.16e13 kWh 2000-2011 while real generation grew; series ends 2012; WDI code now archived/not found) (H67)"
+     }
+    ],
+    "indicators": {},
+    "low_base_verdicts": [
+     {
+      "baseline_value": 78.22496503197199,
+      "basis": "baseline level",
+      "indicator": "electricity_access_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 6.655348236981989,
+      "basis": "baseline level",
+      "indicator": "internet_users_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 590759689954816.0,
+      "basis": "baseline level",
+      "indicator": "electricity_production",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 6.528,
+      "basis": "underlying bounded input (internet_users_share) smoothed baseline",
+      "indicator": "internet_users_total",
+      "threshold": null,
+      "verdict": "access floor — not target-bearing"
+     }
+    ],
+    "n_indicators": 0,
+    "ratio": null
+   },
+   "scientific_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "researchers_per_million": 1.528
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 2.0450004533269897,
+      "basis": "baseline level",
+      "indicator": "rd_expenditure_gdp",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 1080.9120364404143,
+      "basis": "baseline level",
+      "indicator": "researchers_per_million",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": null,
+      "basis": "baseline level",
+      "indicator": "scientific_articles",
+      "threshold": null,
+      "verdict": "no observation in window"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "space_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [],
+    "indicators": {
+     "space_objects_launched": 11.2367
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 113.2,
+      "basis": "smoothed count baseline",
+      "indicator": "space_objects_launched",
+      "threshold": 10.0,
+      "verdict": "pass"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   },
+   "technological_capability": {
+    "cagr": null,
+    "computed": false,
+    "excluded_low_base": [],
+    "excluded_review": [
+     {
+      "indicator": "trademark_applications",
+      "reason": "series break ~2015 unexplained: fixed-reporter (85 countries, 2000-2019) balanced ratio 0.194 ~= unbalanced 0.204, so not a composition effect; source_id constant (wdi_ip_tmk_totl), reporter count stable, levels implausible as annual applications (H67)"
+     }
+    ],
+    "indicators": {
+     "patent_applications": 2.8738
+    },
+    "low_base_verdicts": [
+     {
+      "baseline_value": 19.841312699358976,
+      "basis": "baseline level",
+      "indicator": "high_tech_exports_share",
+      "threshold": null,
+      "verdict": "pass (no minimum defined)"
+     },
+     {
+      "baseline_value": 781664.8,
+      "basis": "smoothed count baseline",
+      "indicator": "patent_applications",
+      "threshold": 100.0,
+      "verdict": "pass"
+     },
+     {
+      "baseline_value": 185491911.4,
+      "basis": "smoothed count baseline",
+      "indicator": "trademark_applications",
+      "threshold": 1000.0,
+      "verdict": "pass"
+     }
+    ],
+    "n_indicators": 1,
+    "ratio": null
+   }
+  },
+  "tech_diagnosis": {
+   "baseline": 2000,
+   "indicators": {
+    "patent_applications": {
+     "max_single_year_change_pct": -6.2,
+     "n_balanced_codes": 63,
+     "ratio_balanced": 2.757,
+     "ratio_unbalanced": 2.762,
+     "verdict": "no decline on either basis",
+     "years": {
+      "2000": {
+       "n_reporting": 94,
+       "sum_balanced": 801486.0,
+       "sum_unbalanced": 813292.0
+      },
+      "2001": {
+       "n_reporting": 88,
+       "sum_balanced": 817639.0,
+       "sum_unbalanced": 822199.0
+      },
+      "2002": {
+       "n_reporting": 93,
+       "sum_balanced": 813519.0,
+       "sum_unbalanced": 818618.0
+      },
+      "2003": {
+       "n_reporting": 94,
+       "sum_balanced": 843990.0,
+       "sum_unbalanced": 849493.0
+      },
+      "2004": {
+       "n_reporting": 94,
+       "sum_balanced": 887248.0,
+       "sum_unbalanced": 894285.0
+      },
+      "2005": {
+       "n_reporting": 99,
+       "sum_balanced": 945680.0,
+       "sum_unbalanced": 960366.0
+      },
+      "2006": {
+       "n_reporting": 96,
+       "sum_balanced": 974215.0,
+       "sum_unbalanced": 990765.0
+      },
+      "2007": {
+       "n_reporting": 99,
+       "sum_balanced": 1014470.0,
+       "sum_unbalanced": 1046076.0
+      },
+      "2008": {
+       "n_reporting": 97,
+       "sum_balanced": 1045696.0,
+       "sum_unbalanced": 1074645.0
+      },
+      "2009": {
+       "n_reporting": 92,
+       "sum_balanced": 1045770.0,
+       "sum_unbalanced": 1079480.0
+      },
+      "2010": {
+       "n_reporting": 99,
+       "sum_balanced": 1133020.0,
+       "sum_unbalanced": 1166791.0
+      },
+      "2011": {
+       "n_reporting": 106,
+       "sum_balanced": 1264226.0,
+       "sum_unbalanced": 1297978.0
+      },
+      "2012": {
+       "n_reporting": 104,
+       "sum_balanced": 1415256.0,
+       "sum_unbalanced": 1445050.0
+      },
+      "2013": {
+       "n_reporting": 116,
+       "sum_balanced": 1603647.0,
+       "sum_unbalanced": 1629587.0
+      },
+      "2014": {
+       "n_reporting": 114,
+       "sum_balanced": 1690994.0,
+       "sum_unbalanced": 1719211.0
+      },
+      "2015": {
+       "n_reporting": 116,
+       "sum_balanced": 1864243.0,
+       "sum_unbalanced": 1871017.0
+      },
+      "2016": {
+       "n_reporting": 123,
+       "sum_balanced": 2105670.0,
+       "sum_unbalanced": 2136427.0
+      },
+      "2017": {
+       "n_reporting": 121,
+       "sum_balanced": 2138923.0,
+       "sum_unbalanced": 2179869.0
+      },
+      "2018": {
+       "n_reporting": 127,
+       "sum_balanced": 2275350.0,
+       "sum_unbalanced": 2312710.0
+      },
+      "2019": {
+       "n_reporting": 115,
+       "sum_balanced": 2133910.0,
+       "sum_unbalanced": 2171346.0
+      },
+      "2020": {
+       "n_reporting": 121,
+       "sum_balanced": 2209378.0,
+       "sum_unbalanced": 2246323.0
+      }
+     }
+    },
+    "trademark_applications": {
+     "max_single_year_change_pct": -47.0,
+     "n_balanced_codes": 85,
+     "ratio_balanced": 0.194,
+     "ratio_unbalanced": 0.181,
+     "verdict": "within-reporter series break (fixed reporters collapse too)",
+     "years": {
+      "2000": {
+       "n_reporting": 129,
+       "sum_balanced": 180292160.0,
+       "sum_unbalanced": 209932466.0
+      },
+      "2001": {
+       "n_reporting": 132,
+       "sum_balanced": 155424222.0,
+       "sum_unbalanced": 189491139.0
+      },
+      "2002": {
+       "n_reporting": 137,
+       "sum_balanced": 149280404.0,
+       "sum_unbalanced": 191506427.0
+      },
+      "2003": {
+       "n_reporting": 134,
+       "sum_balanced": 154758207.0,
+       "sum_unbalanced": 204682963.0
+      },
+      "2004": {
+       "n_reporting": 136,
+       "sum_balanced": 162140032.0,
+       "sum_unbalanced": 225123175.0
+      },
+      "2005": {
+       "n_reporting": 137,
+       "sum_balanced": 174174104.0,
+       "sum_unbalanced": 243920076.0
+      },
+      "2006": {
+       "n_reporting": 138,
+       "sum_balanced": 182005680.0,
+       "sum_unbalanced": 260888935.0
+      },
+      "2007": {
+       "n_reporting": 140,
+       "sum_balanced": 191995603.0,
+       "sum_unbalanced": 265582067.0
+      },
+      "2008": {
+       "n_reporting": 129,
+       "sum_balanced": 188485880.0,
+       "sum_unbalanced": 259506290.0
+      },
+      "2009": {
+       "n_reporting": 127,
+       "sum_balanced": 166925162.0,
+       "sum_unbalanced": 244280438.0
+      },
+      "2010": {
+       "n_reporting": 134,
+       "sum_balanced": 172218745.0,
+       "sum_unbalanced": 267028308.0
+      },
+      "2011": {
+       "n_reporting": 138,
+       "sum_balanced": 167619174.0,
+       "sum_unbalanced": 280103753.0
+      },
+      "2012": {
+       "n_reporting": 148,
+       "sum_balanced": 160752349.0,
+       "sum_unbalanced": 282443183.0
+      },
+      "2013": {
+       "n_reporting": 146,
+       "sum_balanced": 145889215.0,
+       "sum_unbalanced": 267504194.0
+      },
+      "2014": {
+       "n_reporting": 144,
+       "sum_balanced": 135793526.0,
+       "sum_unbalanced": 256531885.0
+      },
+      "2015": {
+       "n_reporting": 141,
+       "sum_balanced": 98128441.0,
+       "sum_unbalanced": 107269001.0
+      },
+      "2016": {
+       "n_reporting": 148,
+       "sum_balanced": 102149348.0,
+       "sum_unbalanced": 112148196.0
+      },
+      "2017": {
+       "n_reporting": 140,
+       "sum_balanced": 74781486.0,
+       "sum_unbalanced": 82924606.0
+      },
+      "2018": {
+       "n_reporting": 135,
+       "sum_balanced": 65938660.0,
+       "sum_unbalanced": 72699300.0
+      },
+      "2019": {
+       "n_reporting": 121,
+       "sum_balanced": 34941780.0,
+       "sum_unbalanced": 37893280.0
+      },
+      "2020": {
+       "n_reporting": 0,
+       "sum_balanced": null,
+       "sum_unbalanced": null
+      }
+     }
+    }
+   },
+   "latest": 2020,
+   "note": "balanced = fixed reporter set present every year in window"
   },
   "v1_composite": {
    "cci": 1.325,
@@ -4737,21 +7271,19 @@
   },
   "weight_sensitivity": {
    "alpha": 1.0,
-   "cci_p05": 1.025,
-   "cci_p50": 1.327,
-   "cci_p95": 1.598,
+   "cci_p05": 1.22,
+   "cci_p50": 1.51,
+   "cci_p95": 1.803,
    "computed": true,
    "dominant_pillar": "economic_capacity",
    "draws": 1000,
    "equal_weight_top_pillar": "economic_capacity",
-   "rank_stability": 0.219,
+   "rank_stability": 0.373,
    "seed": 42,
    "top_pillar_frequency": {
-    "economic_capacity": 0.219,
-    "energy_and_resources": 0.186,
-    "human_productivity": 0.186,
-    "infrastructure": 0.206,
-    "technological_capability": 0.203
+    "economic_capacity": 0.373,
+    "energy_and_resources": 0.317,
+    "human_productivity": 0.31
    }
   }
  }

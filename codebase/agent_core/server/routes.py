@@ -41,6 +41,37 @@ async def get_status():
     }
 
 
+@app.get("/api/sessions")
+async def list_sessions(user: dict = Depends(require_auth)):
+    """Stored chat sessions (newest first) for frontend restore."""
+    sessions = sorted(_srv.msg_store.get_all_sessions() or [],
+                      key=lambda s: s.get("updated_at") or "", reverse=True)
+    out = []
+    for s in sessions[:50]:
+        sid = s.get("id")
+        title = ""
+        for m in _srv.msg_store.get_messages(sid, limit=10):
+            if m.get("role") == "user" and m.get("content"):
+                title = m["content"][:80]
+                break
+        out.append({"id": sid, "created_at": s.get("created_at"),
+                    "updated_at": s.get("updated_at"),
+                    "count": _srv.msg_store.count_messages(sid),
+                    "title": title})
+    return {"sessions": out,
+            "current": _srv.user_sessions.get(str(user.get("id")))}
+
+
+@app.get("/api/sessions/{session_id}/messages")
+async def get_session_messages(session_id: str, limit: int = 500,
+                               user: dict = Depends(require_auth)):
+    known = {s.get("id") for s in (_srv.msg_store.get_all_sessions() or [])}
+    if session_id not in known:
+        raise HTTPException(status_code=404, detail="session not found")
+    return {"session_id": session_id,
+            "messages": _srv.msg_store.get_messages(session_id, limit=limit)}
+
+
 @app.get("/api/providers")
 async def list_providers(user: dict = Depends(require_auth)):
     full = _srv.get_provider_catalog()

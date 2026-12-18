@@ -38,7 +38,7 @@ from mcp.types import (
 )
 
 from agent_core.tools import registry
-from agent_core.tools.registry import CAT_FILE, CAT_KERNEL, CAT_SIM, CAT_META, CAT_SEARCH, CAT_GIT, CAT_CODE_RAG, CAT_OBSERVER, CAT_DEBATE, CAT_CHAIN
+from agent_core.tools.registry import CAT_FILE, CAT_KERNEL, CAT_SIM, CAT_META, CAT_SEARCH, CAT_GIT, CAT_CODE_RAG, CAT_OBSERVER, CAT_DEBATE, CAT_CHAIN, CAT_DEVELOP
 from agent_core.config import resolve_active_tool_packs, resolve_mcp_always_expose
 from agent_core.loop.executor import _normalize_tool_arg
 from agent_core.prompts import FRAGMENT_ORDER, PROMPT_FRAGMENTS_DIR, _filter_mode_block
@@ -91,12 +91,13 @@ def _always_on_categories() -> set[str]:
     cats = {CAT_SEARCH}
     if resolve_mcp_always_expose() == "meta":
         cats.add(CAT_META)
+        cats.add(CAT_CHAIN)  # chains (probe_module/safe_edit/…) are meta composites; exposure lets MCP clients use safe_edit etc.
     return cats
 
 
 def _exposed_categories() -> list[str]:
     active = set(resolve_active_tool_packs())
-    others = {CAT_KERNEL, CAT_SIM, CAT_GIT, CAT_CODE_RAG, CAT_OBSERVER, CAT_DEBATE, CAT_CHAIN} & active
+    others = {CAT_KERNEL, CAT_SIM, CAT_GIT, CAT_CODE_RAG, CAT_OBSERVER, CAT_DEBATE, CAT_CHAIN, CAT_DEVELOP} & active
     return sorted(_always_on_categories() | others)
 
 # Active-pack tool playbooks exposed as MCP resources (pie://playbooks/<cat>).

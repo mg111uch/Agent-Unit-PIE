@@ -1,0 +1,16 @@
+{
+ "schema": "ci_slow_run/1",
+ "generated_at": "2026-12-14T15:37:49.991195+00:00",
+ "command": "pytest -q -o addopts= -n 4 --dist loadfile -m slow",
+ "rc": 0,
+ "overall": "pass",
+ "duration_s": 119.2,
+ "counts": {
+  "failed": 0,
+  "passed": 71,
+  "skipped": 0,
+  "errors": 0
+ },
+ "failed_nodeids": [],
+ "summary_tail": "\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n71 passed, 16 warnings in 118.83s (0:01:58)"
+}

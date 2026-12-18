@@ -1,0 +1,34 @@
+{
+ "class": "SEPARATE-VENTURE",
+ "docs": "codebase/modules/virtual_silicon/tests",
+ "entrypoints": [
+  "UNK"
+ ],
+ "evidence_pointer": "codebase/modules/virtual_silicon/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-13",
+ "long_jobs": false,
+ "mission_level": "C",
+ "mission_pillars": [
+  "technological_capability"
+ ],
+ "name": "virtual_silicon",
+ "owner": "UNK",
+ "pillars": [
+  "standalone"
+ ],
+ "purpose": "Virtual-silicon compute simulator (vse scheduler/resources) with Phase-0 regression tests",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "act"
+ ],
+ "stamps": false,
+ "stores": [],
+ "tests": [],
+ "topic": "virtual_silicon",
+ "units": []
+}

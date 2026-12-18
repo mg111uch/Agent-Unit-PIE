@@ -1,0 +1,46 @@
+{
+ "class": "SUPPORT-TOOL",
+ "docs": "codebase/modules/simulators/popula_dyn/module.json",
+ "entrypoints": [
+  "popula_dyn/main.py"
+ ],
+ "evidence_pointer": "codebase/modules/simulators/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-15",
+ "long_jobs": false,
+ "mission_level": "B",
+ "mission_pillars": [
+  "UNK"
+ ],
+ "mission_role_reason": "umbrella descriptor; pillar claims live on child modules (H84)",
+ "name": "simulators",
+ "owner": "population",
+ "pillars": [
+  "population_lab"
+ ],
+ "purpose": "Container directory for native simulators (popula_dyn); not itself a runnable module",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": true,
+ "stores": [
+  "data/country_accounts.db"
+ ],
+ "tests": [
+  "test_baseline_stability.py",
+  "test_bottleneck.py",
+  "test_frozen_files.py",
+  "test_h17_integrity.py",
+  "test_h18_sourcing.py",
+  "test_h19_accounts.py",
+  "test_h20_gates.py",
+  "test_h21_foundation.py"
+ ],
+ "topic": "simulators",
+ "units": []
+}

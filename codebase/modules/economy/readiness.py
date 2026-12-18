@@ -10,6 +10,13 @@ Sources (all optional, all overridable for tests):
 - backup manifest (daily_digest)
 - `decisions.json` (D1/D2/D3/D5/D10)
 - `data/pilot_config.json` or `PIE_PILOT_CONFIG` (identity, capacity, QC, refund)
+- `data/economy/human_inputs.json` or `PIE_HUMAN_INPUTS` (H70: the filled
+  copy a human writes from `human_inputs.template.json`; never prefilled)
+
+H70 triage: every item also carries `triage` = {kind: probe | human-input |
+decision, needs: exact input/probe/command}. UNKNOWN is never auto-MET:
+a probe-resolvable item flips only when its probe artifact exists, a
+human-input item only when the filled human_inputs file is well-formed.
 """
 from __future__ import annotations
 
@@ -52,6 +59,32 @@ def _pilot_config() -> Dict[str, Any]:
     path = Path(os.environ.get(
         "PIE_PILOT_CONFIG", str(_data_root() / "pilot_config.json")))
     return _read_json(path) or {}
+
+
+_HUMAN_INPUT_MAP = {
+    "sender_identity": "sender_identity",
+    "postal_address_line": "postal_address_line",
+    "delivery_executors": "agents",
+    "capacity_hours": "capacity_hours",
+    "qc_promise": "qc_sla",
+    "refund_dispute_sentence": "refund_policy",
+    "accepted_risks_reviewed": "accepted_risks_reviewed",
+    "hosting_choice": "hosting_mode",
+}
+
+
+def _human_inputs() -> Dict[str, Any]:
+    """Filled human inputs mapped onto pilot_config keys (H70-6).
+
+    Reads only a human-filled file; the shipped template is never read as
+    data (all-empty template flips nothing — enforced by test).
+    """
+    path = Path(os.environ.get(
+        "PIE_HUMAN_INPUTS",
+        str(_data_root() / "economy" / "human_inputs.json")))
+    raw = _read_json(path) or {}
+    return {cfg_key: raw[src] for src, cfg_key in _HUMAN_INPUT_MAP.items()
+            if src in raw}
 
 
 def _suites() -> Dict[str, Any]:
@@ -205,6 +238,59 @@ def _backup_item(backup: Dict[str, Any], d1_state: str = "") -> Dict[str, Any]:
                  reason, "backup manifest")
 
 
+# H70-5: what decides each item, and the exact input/probe needed.
+TRIAGE: Dict[str, Dict[str, str]] = {
+    "rehearsal_inprocess": {"kind": "probe", "needs": "run pilot rehearsal; result <=7d old (data/rehearsal/last_result.json)"},
+    "rehearsal_cross_process": {"kind": "probe", "needs": "run cross-process rehearsal (orchestrator job cross-process-rehearsal); result <=7d old"},
+    "legacy_suites": {"kind": "probe", "needs": "regenerate ff_suite_result.json from FireFlow jest+bun suites"},
+    "off_machine_backup": {"kind": "decision", "needs": "D1: provision the approved off-machine target (external disk + encrypted cloud); backup manifest must record off_machine=true"},
+    "legal_signoff": {"kind": "decision", "needs": "D2: counsel/CA sign-off recorded in decisions.json (sink-only outreach until then)"},
+    "outreach_preflight": {"kind": "probe", "needs": "live FireFlow /api/outreach/preflight run; the H70 scratch preflight deliberately does NOT flip this item"},
+    "sender_identity": {"kind": "human-input", "needs": "human_inputs.json: sender_identity AND postal_address_line (both non-empty)"},
+    "runner_host": {"kind": "decision", "needs": "D3 runner host/schedule recorded in decisions.json"},
+    "icp_skus": {"kind": "decision", "needs": "D5 ICP + SKUs recorded in decisions.json"},
+    "delivery_capacity": {"kind": "human-input", "needs": "human_inputs.json: delivery_executors (named people) AND capacity_hours"},
+    "qc_thresholds": {"kind": "human-input", "needs": "human_inputs.json: qc_promise (QC SLA sentence)"},
+    "refund_policy": {"kind": "human-input", "needs": "human_inputs.json: refund_dispute_sentence"},
+    "accepted_risks": {"kind": "human-input", "needs": "human_inputs.json: accepted_risks_reviewed=true after explicit human review"},
+    "hosting": {"kind": "decision", "needs": "D10 hosting recorded in decisions.json, or manual-delivery pilot (hosting_mode=manual + passing manual rehearsal)"},
+}
+
+
+def _sender_item(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    label = "Sender identity configured"
+    ident = str(cfg.get("sender_identity") or "").strip()
+    postal = str(cfg.get("postal_address_line") or "").strip()
+    if ident and postal:
+        return _item("sender_identity", label, MET,
+                     "sender_identity + postal_address_line configured",
+                     "human_inputs.json/pilot_config.json")
+    if ident:
+        return _item("sender_identity", label, UNKNOWN,
+                     "postal_address_line missing (human input needed)",
+                     "human_inputs.json")
+    return _item("sender_identity", label, UNKNOWN,
+                 "sender identity not configured", "pilot_config.json")
+
+
+def _capacity_item(cfg: Dict[str, Any]) -> Dict[str, Any]:
+    label = "Delivery capacity (named executors)"
+    agents = cfg.get("agents") or []
+    named = [a for a in agents if str(a).strip()] if isinstance(
+        agents, (list, tuple, set)) else []
+    hours = cfg.get("capacity_hours")
+    if named and hours not in (None, "", 0):
+        return _item("delivery_capacity", label, MET,
+                     "named executors + capacity_hours configured",
+                     "human_inputs.json/pilot_config.json")
+    if named:
+        return _item("delivery_capacity", label, UNKNOWN,
+                     "capacity_hours missing (human input needed)",
+                     "human_inputs.json")
+    return _item("delivery_capacity", label, UNKNOWN,
+                 "no named executors in pilot config", "pilot_config.json")
+
+
 def _config_item(key: str, label: str, cfg: Dict[str, Any],
                  field: str, reason_missing: str) -> Dict[str, Any]:
     value = cfg.get(field)
@@ -226,7 +312,8 @@ def compute(evidence: Optional[Dict[str, Any]] = None,
     ev = evidence or {}
     now = now or datetime.now(timezone.utc)
     decisions = {**_decisions(), **(ev.get("decisions") or {})}
-    cfg = {**_pilot_config(), **(ev.get("pilot_config") or {})}
+    # Precedence: test evidence > filled human_inputs > legacy pilot_config.
+    cfg = {**_pilot_config(), **_human_inputs(), **(ev.get("pilot_config") or {})}
     suites = ev.get("suites") or _suites()
     rehearsal = ev.get("rehearsal") or _rehearsal()
     backup = ev.get("backup") or daily_digest._backup_info()
@@ -240,12 +327,10 @@ def compute(evidence: Optional[Dict[str, Any]] = None,
         _decision_item("legal_signoff", "Legal sign-off (D2)", "D2", decisions),
         _config_item("outreach_preflight", "Outreach preflight", cfg,
                      "preflight_ok", "no preflight result recorded"),
-        _config_item("sender_identity", "Sender identity configured", cfg,
-                     "sender_identity", "sender identity not configured"),
+        _sender_item(cfg),
         _decision_item("runner_host", "Runner host chosen (D3)", "D3", decisions),
         _decision_item("icp_skus", "ICP + SKUs chosen (D5)", "D5", decisions),
-        _config_item("delivery_capacity", "Delivery capacity (named executors)",
-                     cfg, "agents", "no named executors in pilot config"),
+        _capacity_item(cfg),
         _config_item("qc_thresholds", "QC thresholds configured", cfg, "qc_sla",
                      "QC SLA left at defaults (not signed off)"),
         _config_item("refund_policy", "Refund/dispute policy recorded", cfg,
@@ -264,10 +349,18 @@ def compute(evidence: Optional[Dict[str, Any]] = None,
                     "pilot_config.json")
     items.append(d10)
 
+    for i in items:  # H70-5: no unexplained UNKNOWN / decision gate
+        i["triage"] = dict(TRIAGE.get(i["id"], {"kind": "probe", "needs": ""}))
     counts = {s: sum(1 for i in items if i["status"] == s)
               for s in (MET, NOT_MET, UNKNOWN)}
+    counts["needs_input"] = sum(
+        1 for i in items if i["status"] == UNKNOWN
+        and i["triage"]["kind"] == "human-input")
+    counts["probe_unknown"] = sum(
+        1 for i in items if i["status"] == UNKNOWN
+        and i["triage"]["kind"] == "probe")
     return {
-        "schema": "g1_readiness/1",
+        "schema": "g1_readiness/2",
         "generated_at": now.isoformat(),
         "items": items,
         "counts": counts,
@@ -279,9 +372,27 @@ def compute(evidence: Optional[Dict[str, Any]] = None,
 def summary(report: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Compact form for the State Brief (no per-item noise)."""
     r = report or compute()
+    from modules.economy import offers as _offers  # H75: pack lines (lazy)
+    sting = _offers.summary()
     return {"met": r["counts"][MET], "not_met": r["counts"][NOT_MET],
             "unknown": r["counts"][UNKNOWN], "total": len(r["items"]),
-            "pilot_ready": r["pilot_ready"]}
+            "needs_input": r["counts"].get("needs_input", 0),
+            "offers_ready": sting["offers_ready"],
+            "offer_skus": sting["skus"],
+            "qc_defined_proposed": sting["qc_defined"],
+            "human_inputs_outstanding": [
+                i["id"] for i in r["items"] if i["status"] != MET
+                and i.get("triage", {}).get("kind") == "human-input"],
+            "pilot_ready": r["pilot_ready"],
+            "steps_remaining": sum(1 for i in r["items"] if i["status"] != MET),
+            "human_only_steps": [
+                i["id"] for i in r["items"] if i["status"] != MET
+                and i.get("triage", {}).get("kind") == "human-input"],
+            "open_items": [
+                {"id": i["id"], "status": i["status"],
+                 "kind": i.get("triage", {}).get("kind", ""),
+                 "needs": i.get("triage", {}).get("needs", "")}
+                for i in r["items"] if i["status"] != MET]}
 
 
 def render(report: Optional[Dict[str, Any]] = None) -> str:

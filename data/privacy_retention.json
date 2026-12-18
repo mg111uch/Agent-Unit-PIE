@@ -1,0 +1,71 @@
+{
+ "schema": "privacy_retention/1",
+ "note": "H86 retention configuration. Every period is a PLACEHOLDER-FOR-COUNSEL until a human records a decision (decided_by/decided_at). Changing a period is a recorded decision: set period_days, decided_by, decided_at. No period here is a legal conclusion.",
+ "classes": {
+  "prospect_without_contact": {
+   "period_days": 365,
+   "status": "PLACEHOLDER-FOR-COUNSEL",
+   "decided_by": null,
+   "decided_at": null,
+   "table": "prospects",
+   "timestamp_col": "source_date",
+   "selector": "no_contact != 0"
+  },
+  "contacted_prospect": {
+   "period_days": 365,
+   "status": "PLACEHOLDER-FOR-COUNSEL",
+   "decided_by": null,
+   "decided_at": null,
+   "table": "prospects",
+   "timestamp_col": "source_date",
+   "selector": "no_contact = 0"
+  },
+  "warm_lead": {
+   "period_days": 730,
+   "status": "PLACEHOLDER-FOR-COUNSEL",
+   "decided_by": null,
+   "decided_at": null,
+   "table": "pilot_leads",
+   "timestamp_col": "created_at",
+   "selector": "erased_at = ''"
+  },
+  "optout_record": {
+   "period_days": null,
+   "status": "PLACEHOLDER-FOR-COUNSEL",
+   "decided_by": null,
+   "decided_at": null,
+   "table": "pilot_optouts",
+   "timestamp_col": "at",
+   "selector": "1=1",
+   "note": "suppression identifiers persist (minimised to hashes) so opt-out keeps being honoured after erasure; period null = until_event=never-expire-by-age"
+  },
+  "approvals_audit": {
+   "period_days": 2555,
+   "status": "PLACEHOLDER-FOR-COUNSEL",
+   "decided_by": null,
+   "decided_at": null,
+   "table": "approvals",
+   "timestamp_col": "created_at",
+   "selector": "1=1"
+  },
+  "drafts_outbox": {
+   "period_days": 90,
+   "status": "PLACEHOLDER-FOR-COUNSEL",
+   "decided_by": null,
+   "decided_at": null,
+   "table": "proposals",
+   "timestamp_col": "created_at",
+   "selector": "status NOT IN ('accepted','paid')"
+  },
+  "derived_analytics": {
+   "period_days": null,
+   "status": "PLACEHOLDER-FOR-COUNSEL",
+   "decided_by": null,
+   "decided_at": null,
+   "table": "pilot_events",
+   "timestamp_col": "occurred_at",
+   "selector": "1=1",
+   "note": "derived/pseudonymous; regenerated from sources, erasure method = payload redaction + regeneration, never age-deleted here"
+  }
+ }
+}

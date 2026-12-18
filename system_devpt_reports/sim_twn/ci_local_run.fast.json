@@ -1,0 +1,146 @@
+{
+ "schema": "ci_local/1",
+ "tier": "fast",
+ "generated_at": "2026-12-14T05:02:39+00:00",
+ "commit": "c088690",
+ "host": "piebook",
+ "overall": "pass",
+ "failed": [],
+ "steps": [
+  {
+   "name": "secret scan (OPS-03)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/secret_scan.py",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 1.0,
+   "summary": "0 hit(s); files_scanned=2168"
+  },
+  {
+   "name": "containment guard (H45)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/commit_guard.py --tracked --baseline",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 1.1,
+   "summary": "5 skipped; commit guard [tracked]: 1717 checked, 0 blocked, 5 skipped (max 262144 B / 500 LOC)"
+  },
+  {
+   "name": "path check (OPS-06)",
+   "cmd": "python inline scan",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.0,
+   "summary": "no personal paths"
+  },
+  {
+   "name": "freeze check (STR-01)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/check_freeze.py",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.0,
+   "summary": "freeze list OK (no frozen feature registered)"
+  },
+  {
+   "name": "db copy guard (H40 A7)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/check_db_copy.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.2,
+   "summary": "0 finding(s); files_scanned=922"
+  },
+  {
+   "name": "store coverage guard (H60)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/store_coverage.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.0,
+   "summary": "ok=True failures=none coverage_pct=100.0 gaps=3"
+  },
+  {
+   "name": "durability self-test (H40 A2/A3/A4)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python -m pytest -q",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 1.3,
+   "summary": "8 passed; ........                                                                 [100%] | 8 passed in 1.04s"
+  },
+  {
+   "name": "doc parity gate (F-05)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/doc_parity_gate.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.1,
+   "summary": "| kernel | VERIFY | 6 | 0 | 89 | 3 | | | kernel_graph | VERIFY | 1 | 0 | 5 | 0 | | | populaDyn_simu | VERIFY | 0 | 0 | 25 | 1 | | | sim_twn | VERIFY | 0 | 0 | 2 | 0 | | | stock_analyser | VERIFY | 0 | 0 | 67 | 0 | | | virtual_silicon | VERIFY | 0 | 0 | 10 | 0 |"
+  },
+  {
+   "name": "capability graph parity (F-04)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/kernel/capability_graph.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.2,
+   "summary": "  \"topic\": \"capabilities\", |   \"expected\": \"f90d0420d88a\", |   \"found\": \"f90d0420d88a\", |   \"capabilities\": 69, |   \"claims\": 37 | }"
+  },
+  {
+   "name": "CCI report + licence validation (H49 J2/J8)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/sim/earth/h44_capability_index.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.0,
+   "summary": "cached fingerprint 4b363075b50dd2013ca28629b72ea62c (record 2026-12-14T04:57:12+00:00)",
+   "fingerprint": "4b363075b50dd2013ca28629b72ea62c",
+   "cached": true
+  },
+  {
+   "name": "CCI v1.1 method + byte check (H53)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/sim/earth/h53_capability_v11.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.0,
+   "summary": "cached fingerprint 4b363075b50dd2013ca28629b72ea62c (record 2026-12-14T04:57:12+00:00)",
+   "fingerprint": "4b363075b50dd2013ca28629b72ea62c",
+   "cached": true
+  },
+  {
+   "name": "rules registry + import contracts (H55)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/rules_registry.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 3.7,
+   "summary": "rules 50 {'ENFORCED': 42, 'PARTIAL': 5, 'MANUAL': 3, 'BROKEN': 0} closures 43/43 checked, 0 unverified; cycles 3; import rc=0"
+  },
+  {
+   "name": "expectation pins (H74)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/expectation_pins.py --check",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.6,
+   "summary": "diness', 'index', 'safeguards', 'tests', 'revenue', 'ops'} live={'work', 'mission', 'kernel', 'rehearsal', 'rules', 'security', 'docs', 'cost', 'readiness', 'index', 'safeguards', 'tests', 'revenue', 'ops'} (tests/test_h46_state_brief.py) | [ok ] h61_partial_subset: pinned={'SIM-01'} live={'SIM-01'} (tests/test_h61_burndown.py) | [ok ] unk_capabilities: pinned=60 live=60 (tests/test_h72_pillars.py) | [ok ] deprecated_capabilities: pinned=11 live=11 (tests/test_h72_pillars.py) | [ok ] twin_coverage_totals: pinned=(9, 9, 2) live=(9, 9, 2) (tests/test_h74_twins.py) | expectation pins: 6/6 current"
+  },
+  {
+   "name": "fast tier (core sim guard suite)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python -m pytest -q",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.0,
+   "summary": "cached fingerprint f4cf4f5507e13a5aacbfbd75fa435802 (record 2026-12-14T04:57:12+00:00)",
+   "fingerprint": "f4cf4f5507e13a5aacbfbd75fa435802",
+   "cached": true
+  },
+  {
+   "name": "fireflow (jest + bun)",
+   "cmd": "npm test + bun test tests/ (backend)",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 4.3,
+   "summary": "jest 87 passed/27 suites; bun 42 pass; 27 passed; Ran all test suites. | bun test v1.4.4 (38afee6c8) |  42 pass |  0 fail |  188 expect() calls | Ran 42 tests across 9 files. [1203.00ms]"
+  },
+  {
+   "name": "kernel smoke",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/kernel/smoke_kernel.py",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.2,
+   "summary": "15 passed; ic node removed: argu__smoke_k_ClaimB | [2026-12-14 10:32:39] [INFO] [agent_unit_pie.semantic_memory] Semantic edge removed: edge_supersedes_RefineB_RefineA | [2026-12-14 10:32:39] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_RefineA | [2026-12-14 10:32:39] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_RefineB | [2026-12-14 10:32:39] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_PlayX | [2026-12-14 10:32:39] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_ClaimC"
+  }
+ ],
+ "skipped": []
+}

@@ -75,6 +75,21 @@ CONVERSIONS = [
      "to": "dimensionless years",
      "method": "same currency scale for capital and output (anchors.json:capital method)",
      "source": "anchors.json:capital (pwt_110 capital-output ratio init)"},
+    # H68 sourced declarations (vault manifests; values never from memory):
+    {"name": "gdp_deflator_current_to_constant2015", "variable": "output",
+     "scale": None, "offset": None, "from": "current-price LCU",
+     "to": "constant-2015 LCU",
+     "method": "divide by deflator index I(y)=100*NY.GDP.MKTP.CD(y)/NY.GDP.MKTP.KD(y) for IND (2015=100); base year is immaterial for growth-ratio scoring",
+     "source": "vault manifests wdi_ny_gdp_mktp_cd + wdi_ny_gdp_mktp_kd (H19 fetch); gap-constant-current-deflator"},
+    {"name": "ppp_conversion_factor", "variable": "output",
+     "scale": None, "offset": None, "from": "current-price LCU",
+     "to": "international dollars (PPP)",
+     "method": "divide by PA.NUS.PPP(y) (LCU per international $); multiply by the same year's market exchange-rate series to return",
+     "source": "vault manifest wdi_pa_nus_ppp (H68 fetch, WDI CC-BY-4.0); gap-ppp-market"},
+    {"name": "labor_persons_from_pwt_emp", "variable": "labor",
+     "scale": 1000000.0, "offset": 0.0, "from": "millions of persons engaged (PWT emp)",
+     "to": "people",
+     "source": "vault pwt_110.xlsx Legend sheet: emp = 'Number of persons engaged (in millions)'; gap-labor-anchor"},
 ]
 
 

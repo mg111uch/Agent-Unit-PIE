@@ -12,6 +12,7 @@ sourcing windows in validation_ledger.md (rates 2015-2024, intensities
 """
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
@@ -108,8 +109,10 @@ def coverage(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
         "source_id": SOURCE_ID, "rows": len(rows), "countries": len(countries),
         "years": [years[0], years[-1]] if years else None,
         "variables": sorted(WPP_VARIABLES),
-        "age_structure": False,
-        "note": "compact demographic indicators; no 0-14/15-64/65+ shares",
+        "age_structure": bool(age_shares()),
+        "note": ("compact indicators plus H68 measured age-band shares "
+                 "(1990/2019) when fetched" if age_shares() else
+                 "compact demographic indicators; no 0-14/15-64/65+ shares"),
     }
 
 
@@ -125,6 +128,18 @@ def availability(rows: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+def age_shares() -> Dict[str, Dict[int, List[float]]]:
+    """H68: measured cohort-band shares [0-14, 15-64, 65+] for 1990/2019
+    derived from WPP2024 PopulationByAge5GroupSex (CC BY 3.0 IGO) by
+    scripts/sim/earth/h68_data_fetch.py. Empty dict when not fetched."""
+    path = _root() / "vault" / "raw" / "wpp_2024" / "age_shares_1990_2019.json"
+    if not path.is_file():
+        return {}
+    raw = json.loads(path.read_text())
+    return {c: {int(y): [float(x) for x in bands] for y, bands in by.items()}
+            for c, by in (raw.get("shares") or {}).items()}
+
+
 __all__ = ["BLOCKED_SOURCES", "FIT_WINDOW", "GATE_YEAR", "SOURCE_ID",
-           "WPP_VARIABLES", "availability", "coverage", "panel", "split_panel",
-           "wpp_path"]
+           "WPP_VARIABLES", "age_shares", "availability", "coverage", "panel",
+           "split_panel", "wpp_path"]

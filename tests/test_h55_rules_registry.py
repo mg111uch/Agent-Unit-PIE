@@ -52,11 +52,12 @@ def summ_total(rows):
 def test_unenforced_and_unverified_report_is_honest():
     data = rr.load_registry()
     summ = rr.summarize(data, with_probes=False, with_cycles=False)
-    assert summ["closures_unverified"]  # known debt, flagged not hidden
+    # H71 burn-down II: the 17 formerly-unverified closures now each have
+    # a named check (43/43). Emptiness must be EARNED — deleting any
+    # closure entry reappears here as UNVERIFIED and fails this test.
+    assert summ["closures_unverified"] == [], summ["closures_unverified"]
+    assert summ["closures_checked"] == summ["closures_s1_s2_total"] == 43
     assert summ["rules_by_status"]["MANUAL"] >= 1
-    known = {"INT-03", "INT-05", "FIN-03", "FIN-05", "FIN-08", "REV-02", "REV-03",
-             "REV-04", "KRN-08", "SIM-01", "TWN-01", "DBT-01", "OPS-02", "OPS-03"}
-    assert known & set(summ["closures_unverified"])
 
 
 def test_import_contracts_pass_on_real_codebase():
@@ -75,9 +76,18 @@ def test_deliberate_scratch_violation_breaks_contract(tmp_path):
                    "    badpkg\n    modules.economy\n\n"
                    "[importlinter:contract:scratch]\nname = scratch forbidden\ntype = forbidden\n"
                    "source_modules =\n    badpkg\nforbidden_modules =\n    modules.economy.ledger\n")
-    env = dict(os.environ, PYTHONPATH=str(ROOT / "codebase") + os.pathsep + str(tmp_path))
-    p = subprocess.run(["lint-imports", "--config", str(cfg)], cwd=tmp_path,
-                       capture_output=True, text=True, env=env, timeout=120)
+    # H65 hermeticity fix: invoke importlinter via sys.executable, not the
+    # PATH-dependent `lint-imports` console script. Root cause of the
+    # large-batch flake: CI/batch runners use the direct myenv binary
+    # without conda activation, so PATH lacks myenv/bin and the console
+    # script raised FileNotFoundError (standalone `conda run` passed).
+    env = dict(os.environ, PYTHONPATH=str(ROOT / "codebase") + os.pathsep + str(tmp_path),
+               PIE_DATA_ROOT=str(tmp_path / "data"))
+    p = subprocess.run([sys.executable, "-c",
+                        "import sys; from importlinter.cli import lint_imports;"
+                        " sys.exit(lint_imports(config_filename=sys.argv[1]))",
+                        str(cfg)],
+                       cwd=tmp_path, capture_output=True, text=True, env=env, timeout=120)
     out = (p.stdout or "") + (p.stderr or "")
     assert p.returncode != 0, out
     assert "BROKEN" in out or "broken" in out.lower()

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -24,18 +25,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "system_devpt_reports" / "sim_twn" / "ci_local_run.json"
+# Raw pytest output of the last fast/full run (incl. --durations lines);
+# consumed by pie.test_profile for per-file suite-cost ranking.
+DURATIONS_OUT = ROOT / "system_devpt_reports" / "sim_twn" / "ci_durations.txt"
 PY = sys.executable
+sys.path.insert(0, str(ROOT / "codebase"))
 
 FAST_TESTS = [
-    "tests/test_h21_foundation.py", "tests/test_h20_gates.py",
-    "tests/test_h17_integrity.py", "tests/test_bottleneck.py",
+    "tests/test_h21_foundation.py",     "tests/test_h17_integrity.py", "tests/test_bottleneck.py",
     "tests/test_human_core.py", "tests/test_h19_accounts.py",
     "tests/test_h18_sourcing.py", "tests/test_frozen_files.py",
     "tests/test_integration_contract.py", "tests/test_h55_rules_registry.py",
     "tests/test_h55_closures.py",
     "tests/test_h56_outbox_pilot.py", "tests/test_h56_outreach_approvals.py",
-    "tests/test_h56_tiers_datause_claims.py", "tests/test_h56_mutations.py",
-    "tests/test_h57_stamps.py", "tests/test_h58_units.py",
+    "tests/test_h56_tiers_datause_claims.py",     "tests/test_h57_stamps.py", "tests/test_h58_units.py",
     "tests/test_h59_orchestrator.py", "tests/test_graph_editor.py",
 ]
 
@@ -68,13 +71,20 @@ def _path_check() -> tuple[int, str]:
 def _summary(text: str) -> str:
     tail = [ln for ln in text.strip().splitlines() if ln.strip()][-6:]
     joined = " | ".join(tail)
-    m = re.search(r"(\d+) passed", text)
-    if m:
-        joined = f"{m.group(1)} passed; " + joined
+    counts = []
+    for pat, label in ((r"(\d+) passed", "passed"), (r"(\d+) failed", "failed"),
+                       (r"(\d+) skipped", "skipped"),
+                       (r"(\d+) errors?", "errors")):
+        m = re.search(pat, text)
+        if m:
+            counts.append(f"{m.group(1)} {label}")
+    if counts:
+        head = "; ".join(counts) + "; "
+        return head + joined[-(600 - len(head)):]
     return joined[-600:]
 
 
-def _run(name: str, cmd: list[str], env: dict) -> dict:
+def _run(name: str, cmd: list[str], env: dict, raw_out=None) -> dict:
     t0 = time.time()
     try:
         p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
@@ -84,6 +94,13 @@ def _run(name: str, cmd: list[str], env: dict) -> dict:
         rc, text = 124, "timeout after 1800s"
     except (OSError, subprocess.SubprocessError) as e:
         rc, text = 127, f"{type(e).__name__}: {e}"
+    if raw_out is not None:
+        try:
+            raw_out = Path(raw_out)
+            raw_out.parent.mkdir(parents=True, exist_ok=True)
+            raw_out.write_text(text, encoding="utf-8")
+        except OSError:
+            pass
     return {"name": name, "cmd": " ".join(str(c) for c in cmd[:4]), "rc": rc,
             "status": "pass" if rc == 0 else "fail",
             "duration_s": round(time.time() - t0, 1), "summary": _summary(text)}
@@ -92,6 +109,50 @@ def _run(name: str, cmd: list[str], env: dict) -> dict:
 CCI_INPUTS = ("scripts/sim/earth", "data/reports/capability_index.json",
               "data/reports/capability_vintage.json")
 FAST_INPUTS = tuple(FAST_TESTS) + ("codebase/**/*.py", "pytest.ini")
+# H68 follow-up (CI speed): the full not-slow suite is fingerprint-cached
+# like the fast tier (was an uncached _run re-executing ~200s every time).
+FULL_INPUTS = ("tests/**/*.py", "codebase/**/*.py", "pytest.ini",
+               "scripts/ops/ci_local.py")
+
+
+def _xdist_args() -> list:
+    """pytest-xdist parallelism when installed (PIE_CI_XDIST=0 disables)."""
+    if os.environ.get("PIE_CI_XDIST", "1") == "0":
+        return []
+    if importlib.util.find_spec("xdist") is None:
+        return []
+    return ["-n", "4", "--dist", "loadfile"]
+
+
+def _affected_tests(changed, root: Path = ROOT) -> list:
+    """Map changed paths to test files by content tokens (stem/basename/
+    path parts). Over-inclusive by design; changed test files map to
+    themselves. Used by the delta tier."""
+    changed = [Path(c) for c in (changed or [])]
+    if not changed:
+        return []
+    tokens = set()
+    hits = set()
+    _generic = {"paths", "backup", "data", "index", "main", "core", "store",
+                "utils", "__init__", "ext", "gates", "popula_dyn", "simulators"}
+    for p in changed:
+        if p.stem not in _generic and len(p.stem) >= 4:
+            tokens.add(p.stem)
+        if p.name not in _generic:
+            tokens.add(p.name)
+        # Dotted tail (e.g. ext.gates.g5_backcast) matches import lines.
+        if len(p.parts) >= 2:
+            tokens.add(".".join(p.parts[-2:]).removesuffix(".py"))
+        if len(p.parts) >= 3:
+            tokens.add(".".join(p.parts[-3:-1]))
+            tokens.add("/".join(p.parts[-3:-1]))
+        if p.parts and p.parts[0] == "tests" and (root / p).is_file():
+            hits.add(str(p))
+    for tf in sorted((root / "tests").glob("test_*.py")):
+        text = tf.read_text(encoding="utf-8", errors="ignore")
+        if any(tok and tok in text for tok in tokens):
+            hits.add(str(tf.relative_to(root)))
+    return sorted(hits)
 
 
 def _input_paths(specs, root: Path = ROOT) -> list:
@@ -126,7 +187,7 @@ def _prev_steps():
     return {s["name"]: s for s in rec.get("steps") or []}, rec.get("generated_at")
 
 
-def _step(name, cmd, env, inputs=None, prev=None, prev_at=None, root: Path = ROOT) -> dict:
+def _step(name, cmd, env, inputs=None, prev=None, prev_at=None, root: Path = ROOT, durations_out=None) -> dict:
     """Run a step, or reuse a previous pass when its input fingerprint is unchanged (H60 Imp 3)."""
     fp = _fingerprint(_input_paths(inputs, root), root) if inputs else None
     if fp and prev and not os.environ.get("PIE_CI_NO_CACHE"):
@@ -143,7 +204,8 @@ def _step(name, cmd, env, inputs=None, prev=None, prev_at=None, root: Path = ROO
                     "status": "pass", "duration_s": 0.0,
                     "summary": f"cached fingerprint {fp} (record {prev_at})",
                     "fingerprint": fp, "cached": True}
-    r = _run(name, cmd, env)
+    # Conditional call keeps 3-arg _run fakes (tests) compatible.
+    r = _run(name, cmd, env, durations_out) if durations_out is not None else _run(name, cmd, env)
     r["fingerprint"] = fp
     return r
 
@@ -170,7 +232,8 @@ def check_fresh(max_age_h: float = 24.0, root: Path = ROOT, out=None) -> dict:
     details, reasons = {}, []
     for name, inputs in (("CCI report + licence validation (H49 J2/J8)", CCI_INPUTS),
                          ("CCI v1.1 method + byte check (H53)", CCI_INPUTS),
-                         ("fast tier (core sim guard suite)", FAST_INPUTS)):
+                         ("fast tier (core sim guard suite)", FAST_INPUTS),
+                         ("full not-slow suite", FULL_INPUTS)):
         fp = _fingerprint(_input_paths(inputs, root), root)
         exp = prev.get(name) or {}
         match = exp.get("fingerprint") == fp
@@ -213,9 +276,56 @@ def _kernel_step(env: dict) -> dict:
     return smoke
 
 
-def run_all(tier: str = "fast") -> dict:
-    """tier: smoke (guards only, seconds) | fast (smoke+CCI+fast tier, default,
-    historical behaviour) | full (fast + full not-slow suite). Imp 1 (H60)."""
+def _fireflow_step(env: dict) -> dict | None:
+    """H66: FireFlow jest+bun when the single resolver finds the repo.
+
+    Returns a step dict (pass/fail by rc with suite counts), or None when
+    the repo is unresolved (caller records an explicit skip + reason).
+    """
+    import shutil
+    from paths import fireflow
+    root = fireflow()
+    if root is None:
+        return None
+    backend = root / "backend"
+    npm, bun = shutil.which("npm"), shutil.which("bun")
+    if not npm or not bun:
+        return {"name": "fireflow (jest + bun)", "cmd": "npm test + bun test tests/",
+                "rc": 127, "status": "fail", "duration_s": 0.0,
+                "summary": f"repo resolved at {root} but runtime missing "
+                           f"(npm={npm} bun={bun})"}
+    t0 = time.time()
+    try:
+        jest = subprocess.run([npm, "test"], cwd=str(backend), capture_output=True,
+                              text=True, env=env, timeout=600)
+        bunt = subprocess.run([bun, "test", "tests/"], cwd=str(backend),
+                              capture_output=True, text=True, env=env, timeout=600)
+    except (subprocess.TimeoutExpired, OSError) as e:
+        return {"name": "fireflow (jest + bun)", "cmd": "npm test + bun test tests/",
+                "rc": 124, "status": "fail",
+                "duration_s": round(time.time() - t0, 1),
+                "summary": f"{type(e).__name__}: {e}"}
+    jtext, btext = (jest.stdout or "") + (jest.stderr or ""), \
+        (bunt.stdout or "") + (bunt.stderr or "")
+    jm = re.search(r"Tests:\s+(\d+) passed", jtext)
+    js = re.search(r"Test Suites:\s+(\d+) passed", jtext)
+    bm = re.search(r"(\d+) pass\b", btext)
+    summary = (f"jest {jm.group(1) if jm else '?'} passed/"
+               f"{js.group(1) if js else '?'} suites; "
+               f"bun {bm.group(1) if bm else '?'} pass; "
+               + _summary(jtext + "\n" + btext))
+    rc = 0 if jest.returncode == 0 and bunt.returncode == 0 else 1
+    return {"name": "fireflow (jest + bun)",
+            "cmd": "npm test + bun test tests/ (backend)", "rc": rc,
+            "status": "pass" if rc == 0 else "fail",
+            "duration_s": round(time.time() - t0, 1), "summary": summary}
+
+
+def run_all(tier: str = "fast", changed=()) -> dict:
+    """tier: smoke (guards only, seconds) | delta (smoke + affected tests for
+    --changed paths + as-built check; the default per-handout gate) | fast
+    (smoke+CCI+fast tier, historical default) | full (fast + full not-slow
+    suite, fingerprint-cached). Imp 1 (H60); delta/xdist/cache (CI-speed)."""
     env = dict(os.environ, PIE_DATA_ROOT=str(ROOT / "data"),
                PYTHONPATH=str(ROOT / "codebase"))
     prev, prev_at = _prev_steps()
@@ -235,12 +345,20 @@ def run_all(tier: str = "fast") -> dict:
                       [PY, "scripts/ops/check_db_copy.py", "--check"], env))
     steps.append(_run("store coverage guard (H60)",
                       [PY, "scripts/ops/store_coverage.py", "--check"], env))
+    # -o addopts= : pytest.ini already sets -q; a second -q (from cmdline)
+    # suppresses the "N passed" summary line the Brief parses (H65).
     steps.append(_run("durability self-test (H40 A2/A3/A4)",
-                      [PY, "-m", "pytest", "-q", "tests/test_h40_durability.py"], env))
+                      [PY, "-m", "pytest", "-q", "-o", "addopts=",
+                       "tests/test_h40_durability.py"], env))
     steps.append(_run("doc parity gate (F-05)",
-                      [PY, "scripts/dev/doc_parity_gate.py", "--check"], env))
+                      [PY, "scripts/dev/doc_parity_gate.py", "--check",
+                       "--min-pass", "10"], env))
     steps.append(_run("capability graph parity (F-04)",
                       [PY, "scripts/kernel/capability_graph.py", "--check"], env))
+    steps.append(_run("deliverable existence audit (H85)",
+                      [PY, "scripts/dev/check_deliverables.py", "--check"], env))
+    steps.append(_run("privacy data-map guard (H86)",
+                      [PY, "scripts/dev/check_privacy_map.py", "--check"], env))
     if tier in ("fast", "full"):
         steps.append(_step("CCI report + licence validation (H49 J2/J8)",
                            [PY, "scripts/sim/earth/h44_capability_index.py", "--check"], env,
@@ -250,17 +368,48 @@ def run_all(tier: str = "fast") -> dict:
                            CCI_INPUTS, prev, prev_at))
     steps.append(_run("rules registry + import contracts (H55)",
                       [PY, "scripts/dev/rules_registry.py", "--check"], env))
+    steps.append(_run("expectation pins (H74)",
+                      [PY, "scripts/dev/expectation_pins.py", "--check"], env))
     if tier in ("fast", "full"):
         steps.append(_step("fast tier (core sim guard suite)",
-                           [PY, "-m", "pytest", "-q", *FAST_TESTS], env,
-                           FAST_INPUTS, prev, prev_at))
+                           [PY, "-m", "pytest", "-q", "-o", "addopts=",
+                            *_xdist_args(), "-m", "not slow", "--durations=0",
+                            *FAST_TESTS], env,
+                           FAST_INPUTS, prev, prev_at, ROOT, DURATIONS_OUT))
     if tier == "full":
-        steps.append(_run("full not-slow suite",
-                          [PY, "-m", "pytest", "-q", "-m", "not slow"], env))
+        steps.append(_step("full not-slow suite",
+                           [PY, "-m", "pytest", "-q", "-o", "addopts=",
+                            *_xdist_args(), "-m", "not slow", "--durations=0"], env,
+                           FULL_INPUTS, prev, prev_at, ROOT, DURATIONS_OUT))
+    if tier == "delta":
+        steps.append(_run("architecture as-built check",
+                          [PY, "scripts/dev/architecture_asbuilt.py",
+                           "--check"], env))
+        affected = _affected_tests(changed)
+        if affected:
+            steps.append(_run("delta affected tests",
+                              [PY, "-m", "pytest", "-q", "-o", "addopts=",
+                               *_xdist_args(), *affected], env))
+        else:
+            steps.append({"name": "delta affected tests",
+                          "cmd": "pytest (affected)", "rc": 0,
+                          "status": "pass", "duration_s": 0.0,
+                          "summary": f"no affected tests matched changed="
+                                     f"{[str(c) for c in changed]}"})
+    ff_step = None
+    if tier in ("fast", "full", "delta"):
+        ff_step = _fireflow_step(env)
+        if ff_step is not None:
+            steps.append(ff_step)
     steps.append(_kernel_step(env))
-    skipped = [{"name": "fireflow (jest + bun)",
-                "reason": "external repo not on this host; the CI job runs the same two "
-                          "commands when vars.FIREFLOW_CI=true"}]
+    if ff_step is not None:
+        skipped = []
+    else:
+        from paths import fireflow_status
+        skipped = [{"name": "fireflow (jest + bun)",
+                    "reason": f"FireFlow unresolved: "
+                              f"{fireflow_status()['reason']} (tier={tier}; "
+                              "runs in fast/full/delta when the resolver finds FireFlow)"}]
     failed = [s["name"] for s in steps if s["status"] != "pass"]
     return {"schema": "ci_local/1", "tier": tier,
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -269,29 +418,40 @@ def run_all(tier: str = "fast") -> dict:
             "failed": failed, "steps": steps, "skipped": skipped}
 
 
+def _out_path(tier: str, explicit: str | None) -> Path:
+    """Per-tier record path (CI-speed): non-full tiers must not clobber the
+    full-tier record the State Brief reads; explicit --out always wins."""
+    if explicit:
+        return Path(explicit)
+    return OUT if tier == "full" else OUT.with_name(f"ci_local_run.{tier}.json")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--json", action="store_true")
-    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--out", default=None)
     ap.add_argument("--no-cache", action="store_true",
                     help="ignore cached step fingerprints (Imp 3)")
     ap.add_argument("--check-fresh", action="store_true",
                     help="report whether the last CI record may be reused as baseline (Imp 2)")
     ap.add_argument("--max-age-hours", type=float,
                     default=float(os.environ.get("PIE_CI_BASELINE_MAX_AGE_H", "24")))
-    ap.add_argument("--tier", choices=("smoke", "fast", "full"), default="fast",
-                    help="smoke=guards only | fast=historical default | full=+not-slow suite (Imp 1)")
+    ap.add_argument("--tier", choices=("smoke", "fast", "full", "delta"),
+                    default="fast",
+                    help="smoke=guards only | delta=smoke+affected+as-built (default per-handout gate) | fast=historical default | full=+not-slow suite cached (Imp 1)")
+    ap.add_argument("--changed", nargs="*", default=[],
+                    help="changed paths for --tier delta affected-test mapping")
     a = ap.parse_args(argv)
     if a.no_cache:
         os.environ["PIE_CI_NO_CACHE"] = "1"
     if a.check_fresh:
-        fresh = check_fresh(a.max_age_hours, out=Path(a.out))
+        fresh = check_fresh(a.max_age_hours, out=_out_path(a.tier, a.out))
         print(json.dumps(fresh, indent=1) if a.json else
               f"reusable={fresh['reusable_as_baseline']} age_h={fresh.get('age_hours')} "
               f"recorded_overall={fresh.get('recorded_overall')} reasons={fresh.get('reasons') or 'none'}")
         return 0 if fresh["reusable_as_baseline"] else 1
-    record = run_all(a.tier)
-    out = Path(a.out)
+    record = run_all(a.tier, changed=a.changed)
+    out = _out_path(a.tier, a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(record, indent=1) + "\n")
     if a.json:

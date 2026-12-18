@@ -19,7 +19,8 @@ def test_ci_record_shape_and_skips():
     rec = json.loads(CI_RECORD.read_text())
     assert rec["schema"] == "ci_local/1"
     assert rec["steps"] and all("status" in s for s in rec["steps"])
-    assert rec["skipped"], "external steps must be listed with a reason"
+    # H66: FireFlow step now RUNS when the resolver finds the repo, so
+    # skipped may be empty; any skipped entries must carry a reason.
     assert all(s.get("reason") for s in rec["skipped"])
 
 
@@ -39,14 +40,16 @@ def test_scratch_doctor_skips_limited_snapshot(tmp_path):
     assert out["status"] == "skipped" and "kernel schema" in out["reason"]
 
 
-def test_ledger_audit_skips_without_fireflow(tmp_path, monkeypatch):
-    monkeypatch.delenv("FIREFLOW_DIR", raising=False)
+def test_ledger_audit_red_without_fireflow(tmp_path, monkeypatch):
+    # H66: explicit-but-missing FIREFLOW_DIR = unresolved = RED (the plain
+    # sibling default would resolve on this host, so point it nowhere).
+    monkeypatch.setenv("FIREFLOW_DIR", "/nonexistent-h66-fireflow")
     out = backup._scratch_ledger_audit(tmp_path)
-    assert out["status"] == "skipped" and "FIREFLOW_DIR" in out["reason"]
+    assert out["status"] == "red" and "FIREFLOW_DIR" in out["reason"]
 
 
 def test_restore_drill_reports_doctor_and_ledger(tmp_path, monkeypatch):
-    monkeypatch.delenv("FIREFLOW_DIR", raising=False)
+    monkeypatch.setenv("FIREFLOW_DIR", "/nonexistent-h66-fireflow")
     out = tmp_path / "bak"
     out.mkdir()
     src = out / "20260101T000000Z-data__kernel.db"
@@ -62,5 +65,9 @@ def test_restore_drill_reports_doctor_and_ledger(tmp_path, monkeypatch):
     (out / "20260101T000000Z-manifest.json").write_text(json.dumps(manifest))
     result = backup.restore_drill(out)
     assert result["doctor"]["status"] == "skipped"
-    assert result["ledger_audit"]["status"] == "skipped"
-    assert result["ok"] is True  # skip with a reason must not fail an otherwise good restore
+    # H66: unresolved FireFlow is RED in the drill sections, but a RED
+    # (not failed) FireFlow leg must not fail an otherwise good PIE restore;
+    # the red is surfaced via durability backup_issues instead.
+    assert result["ledger_audit"]["status"] == "red"
+    assert result["fireflow_db"]["status"] == "red"
+    assert result["ok"] is True

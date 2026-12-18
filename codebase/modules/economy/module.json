@@ -1,0 +1,46 @@
+{
+ "class": "CORE",
+ "docs": "system_devpt_reports/economy/README.md",
+ "entrypoints": [
+  "__init__.py"
+ ],
+ "evidence_pointer": "codebase/modules/economy/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "job_type": "rehearsal",
+ "kind": "module",
+ "last_verified": "2026-12-13",
+ "long_jobs": true,
+ "mission_level": "A",
+ "mission_pillars": [
+  "economic_capacity"
+ ],
+ "name": "economy",
+ "owner": "economy",
+ "pillars": [
+  "economy_execution"
+ ],
+ "purpose": "Moonshot economy: ledger/books, approvals inbox, revenue runner, pilot funnel (FireFlow execution counterpart)",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "act"
+ ],
+ "stamps": true,
+ "stores": [
+  "data/economy.db"
+ ],
+ "tests": [
+  "test_agent_governance.py",
+  "test_cli_contract.py",
+  "test_company_twin_schema.py",
+  "test_context_economy.py",
+  "test_debate_contract.py",
+  "test_economic_provenance.py",
+  "test_economic_tools.py",
+  "test_f03_unified_ladder.py"
+ ],
+ "topic": "economy",
+ "units": []
+}

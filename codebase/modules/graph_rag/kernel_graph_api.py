@@ -142,6 +142,9 @@ def search(request: dict):
             if node_type and node["type"] != node_type:
                 continue
             out.append(node)
+        # H78: restored chronology nodes were re-inserted later in the store;
+        # rank title matches first so a broad query still surfaces them.
+        out.sort(key=lambda n: 0 if query and query in n["name"].lower() else 1)
         return out[:50]
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

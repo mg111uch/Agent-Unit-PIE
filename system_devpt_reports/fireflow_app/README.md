@@ -139,7 +139,7 @@ FireFlow owns: identity, markets, contracts, payments, workforce, compute, data,
 ### 3.9 Loopholes closed on the FireFlow side
 | ID | Evidence |
 |---|---|
-| INT-01 | `database/schema/outbox.js`, `backend/pie/events.js`, PIE `scripts/pie_poller.py`; live test-mode loop proof |
+| INT-01 | `database/schema/outbox.js`, `backend/pie/events.js`, PIE `scripts/kernel/pie_poller.py:main()`; live test-mode loop proof |
 | INT-02 | `pie/agent_account.js` granular scopes, `scripts/provision_pie_agent.js`, scope guards in `pie/gateway.js` |
 | INT-03 | `pie/pipeline_contract.js` version/verdict check + `PIE_CLI_TIMEOUT_MS`; `UNSCORED` instead of 500 |
 | INT-04 | `prospects.pie_prospect_id` + import response `ids[]` |
@@ -199,7 +199,7 @@ FireFlow owns: identity, markets, contracts, payments, workforce, compute, data,
 [SUGGESTION REV-07 · P1] ~~No customer portal~~ — **closed**: `frontend/portal.html|js` + `modules/economy/portal.py` on the PIE side. [/SUGGESTION]
 [SUGGESTION FIN-04 · P1] Treat SQLite durability (WAL, backups, restore drill, Postgres path) as a precondition for `MONEY_MODE=live`. [/SUGGESTION]
 [VERIFY FIN-01] Which payment/payout providers are wired and in what mode? [/VERIFY]
-[VERIFY REV-07] ~~How does a customer accept?~~ — **closed**: `/portal/{token}` accepts the proposal, issues one idempotent invoice, serves the deliverable from the allowed roots; operator payment confirmation writes one ledger tx. [/VERIFY]
+~~How does a customer accept?~~ — **closed**: `/portal/{token}` accepts the proposal, issues one idempotent invoice, serves the deliverable from the allowed roots; operator payment confirmation writes one ledger tx (`codebase/agent_core/server/economy_routes.py:portal_accept()`).
 
 **Carried from `roadmap.md` (same dir) — still open unless marked shipped.** `roadmap.md` remains the single plan of record for FireFlow; this table is the direction-session summary. Unbuilt detail (e.g. the current job-agent slice, funnel snapshot) stays there.
 

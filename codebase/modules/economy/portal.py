@@ -89,7 +89,7 @@ def create(customer: str, title: str, price: float,
         con.commit()
     finally:
         con.close()
-    proposal = get(token) or {}
+    proposal = get(token, db_path=db_path) or {}
     return {"ok": True, "token": token, "proposal_id": pid,
             "accept_url": f"/portal/{token}", "proposal": proposal}
 
@@ -107,11 +107,11 @@ def _token_alive(proposal: Dict[str, Any]) -> bool:
         return False  # malformed expiry must fail closed
 
 
-def get(token: str) -> Optional[Dict[str, Any]]:
+def get(token: str, db_path=None) -> Optional[Dict[str, Any]]:
     """Token lookup; expired/revoked tokens are indistinguishable from unknown."""
     if not token:
         return None
-    con = _connect()
+    con = _connect(db_path)
     try:
         _ensure(con)
         r = con.execute("SELECT * FROM proposals WHERE token_hash=?",
@@ -124,8 +124,8 @@ def get(token: str) -> Optional[Dict[str, Any]]:
         con.close()
 
 
-def get_by_id(proposal_id: str) -> Optional[Dict[str, Any]]:
-    con = _connect()
+def get_by_id(proposal_id: str, db_path=None) -> Optional[Dict[str, Any]]:
+    con = _connect(db_path)
     try:
         _ensure(con)
         r = con.execute("SELECT * FROM proposals WHERE proposal_id=?",
@@ -135,8 +135,8 @@ def get_by_id(proposal_id: str) -> Optional[Dict[str, Any]]:
         con.close()
 
 
-def list_all(limit: int = 100) -> list:
-    con = _connect()
+def list_all(limit: int = 100, db_path=None) -> list:
+    con = _connect(db_path)
     try:
         _ensure(con)
         rows = con.execute("SELECT * FROM proposals ORDER BY created_at DESC "
@@ -147,9 +147,10 @@ def list_all(limit: int = 100) -> list:
 
 
 def accept(token: str, actor: str = "customer",
-           instructions: str = PAYMENT_INSTRUCTIONS) -> Dict[str, Any]:
+           instructions: str = PAYMENT_INSTRUCTIONS,
+           db_path=None) -> Dict[str, Any]:
     """Idempotent: a second accept returns the same invoice."""
-    proposal = get(token)
+    proposal = get(token, db_path=db_path)
     if not proposal:
         return {"error": "unknown or expired link"}
     if proposal["status"] in ("accepted", "paid", "delivered"):
@@ -160,7 +161,7 @@ def accept(token: str, actor: str = "customer",
     invoice = proposal.get("invoice_id") or (
         "INV-" + datetime.now(timezone.utc).strftime("%Y%m%d") + "-"
         + proposal["proposal_id"].split("_")[-1])
-    con = _connect()
+    con = _connect(db_path)
     try:
         _ensure(con)
         con.execute(
@@ -171,12 +172,14 @@ def accept(token: str, actor: str = "customer",
     finally:
         con.close()
     return {"ok": True, "already": False,
-            "proposal": {**get(token), "payment_instructions": instructions}}
+            "proposal": {**(get(token, db_path=db_path) or {}),
+                         "payment_instructions": instructions}}
 
 
-def mark_paid(proposal_id: str, reference: str, actor: str = "human") -> Dict[str, Any]:
+def mark_paid(proposal_id: str, reference: str, actor: str = "human",
+              db_path=None) -> Dict[str, Any]:
     """Operator confirms an external payment; writes exactly one ledger tx."""
-    proposal = get_by_id(proposal_id)
+    proposal = get_by_id(proposal_id, db_path=db_path)
     if not proposal:
         return {"error": "unknown proposal"}
     if proposal["status"] == "paid":
@@ -189,8 +192,9 @@ def mark_paid(proposal_id: str, reference: str, actor: str = "human") -> Dict[st
         "tx_id": tx_id, "from": proposal["customer"], "to": "pie",
         "amount": float(proposal["price"]), "kind": "payment",
         "ts": _now(),
-    }, actor=Actor(actor_id=actor, actor_type="human"))
-    con = _connect()
+    }, db_path=db_path,
+        actor=Actor(actor_id=actor, actor_type="human"))
+    con = _connect(db_path)
     try:
         _ensure(con)
         con.execute(
@@ -200,17 +204,18 @@ def mark_paid(proposal_id: str, reference: str, actor: str = "human") -> Dict[st
     finally:
         con.close()
     return {"ok": True, "already": False, "tx_id": tx_id,
-            "proposal": get_by_id(proposal_id)}
+            "proposal": get_by_id(proposal_id, db_path=db_path)}
 
 
-def revoke(proposal_id: str, actor: str = "human") -> Dict[str, Any]:
+def revoke(proposal_id: str, actor: str = "human",
+           db_path=None) -> Dict[str, Any]:
     """Operator revokes a magic link; later token lookups fail closed."""
-    proposal = get_by_id(proposal_id)
+    proposal = get_by_id(proposal_id, db_path=db_path)
     if not proposal:
         return {"error": "unknown proposal"}
     if proposal["status"] in ("paid", "delivered"):
         return {"error": f"proposal is {proposal['status']}; cannot revoke"}
-    con = _connect()
+    con = _connect(db_path)
     try:
         _ensure(con)
         con.execute(
@@ -219,7 +224,8 @@ def revoke(proposal_id: str, actor: str = "human") -> Dict[str, Any]:
         con.commit()
     finally:
         con.close()
-    return {"ok": True, "by": actor, "proposal": get_by_id(proposal_id)}
+    return {"ok": True, "by": actor,
+            "proposal": get_by_id(proposal_id, db_path=db_path)}
 
 
 def _allowed_roots() -> list:
@@ -230,9 +236,9 @@ def _allowed_roots() -> list:
             (PIE_ROOT / "deliverables").resolve()]
 
 
-def deliverable(token: str) -> Optional[Path]:
+def deliverable(token: str, db_path=None) -> Optional[Path]:
     """Resolve a deliverable inside an allowed root; None if missing/unsafe."""
-    proposal = get(token)
+    proposal = get(token, db_path=db_path)
     if not proposal or not proposal.get("deliverable_path"):
         return None
     p = Path(proposal["deliverable_path"]).expanduser()

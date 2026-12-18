@@ -42,15 +42,33 @@ class EventHydrationTest(unittest.TestCase):
         self.assertTrue(engine._events_hydrated)
 
     def test_query_hydrates_then_fresh_engine_sees_iteration_events(self):
+        # H65 hermetic rewrite: seed a scratch kernel.db with a dev_change
+        # episode and patch DB_PATH (same pattern as the idempotent test
+        # above) instead of reading the LIVE kernel.db event log.
+        import json as _json
         from kernel.events.event_engine import EventEngine
-        engine = EventEngine()
-        self.assertEqual(len(engine.recent_events), 0)
-        events = engine.query_events(event_types=["dev_change"])
-        self.assertTrue(engine._events_hydrated)
-        if events:  # only when the log backfill has been run
-            by_id = {e["event_id"]: e for e in events}
-            self.assertTrue(by_id)
-            self.assertTrue(all("subtype" in e for e in by_id.values()))
+        from kernel.schemas.event_schema import EventSchema
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "kernel.db"
+            seed = EventSchema.create(
+                event_type="dev_change", title="Iteration 1",
+                source_id="agent")
+            with sqlite3.connect(db) as con:
+                con.execute("CREATE TABLE generic_memory "
+                            "(memory_type TEXT, data_json TEXT)")
+                con.execute(
+                    "INSERT INTO generic_memory VALUES ('episodic', ?)",
+                    (_json.dumps(seed.to_dict()),))
+            with patch("kernel.persistence.db.DB_PATH", db):
+                engine = EventEngine()
+                self.assertEqual(len(engine.recent_events), 0)
+                events = engine.query_events(event_types=["dev_change"])
+                self.assertTrue(engine._events_hydrated)
+                self.assertEqual(len(events), 1)
+                self.assertTrue(all("subtype" in e for e in events))
+                fresh = EventEngine()
+                fresh_events = fresh.query_events(event_types=["dev_change"])
+                self.assertEqual(len(fresh_events), 1)
 
 
 if __name__ == "__main__":

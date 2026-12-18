@@ -82,6 +82,15 @@ def reset_limits() -> None:
         limiter.reset()
 
 
+def same_origin_framable(path: str) -> bool:
+    """Static frontend pages may be iframed by the shell (same origin only).
+
+    APIs and customer portal pages keep `X-Frame-Options: DENY`.
+    """
+    return (not path.startswith("/api/")
+            and path != "/portal" and not path.startswith("/portal/"))
+
+
 def install(app) -> None:
     """Attach the guard + headers to a FastAPI app (idempotent per app)."""
 
@@ -101,4 +110,7 @@ def install(app) -> None:
         response = await call_next(request)
         for name, value in SECURITY_HEADERS.items():
             response.headers.setdefault(name, value)
+        if (same_origin_framable(request.url.path)
+                and response.headers.get("content-type", "").startswith("text/html")):
+            response.headers["X-Frame-Options"] = "SAMEORIGIN"
         return response

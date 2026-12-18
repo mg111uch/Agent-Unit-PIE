@@ -74,12 +74,12 @@ Assumed context window of the model, used for token-budget math.
 Maximum characters of a single tool result sent to the model. Larger results
 are truncated in the model-facing payload.
 
-### tool_decision_max_tokens = 512
+### tool_decision_max_tokens = 4096
 
 Output cap for a step that only picks a tool. A tool-decision call needs a
 small JSON envelope, not a long answer.
 
-### final_answer_max_tokens = 1024
+### final_answer_max_tokens = 4096
 
 Output cap for the final answer, which gets room to explain.
 
@@ -150,7 +150,7 @@ Model list offered for Gemini in the UI.
 
 Default OpenRouter model used when no explicit model is chosen.
 
-### providers.openrouter.models = ["nvidia/nemotron-3-ultra-550b-a55b:free","nvidia/nemotron-3-super-120b-a12b:free","nvidia/nemotron-3.5-lightning:free","thinkingmachines/inkling-small:free"]
+### providers.openrouter.models = ["openai/gpt-oss-20b:free","meta/muse-ember-1.1:free","recursive/flint-v1.1:free"]
 
 Model list offered for OpenRouter in the UI. OpenRouter model ids are free to
 change at any time; `:free` suffixes mark no-cost endpoints.
@@ -202,6 +202,14 @@ models usually will not emit tool calls without the schema, so keep this off.
 
 On chained OpenRouter turns, send only the tools already used plus a small
 base set.
+
+### openrouter_reasoning_effort = "low"
+
+Reasoning effort requested via OpenRouter extra_body for reasoning models
+("low"/"medium"/"high", empty = provider default). Reasoning tokens count
+against max_tokens; on reasoning models they can starve large tool-call
+arguments (truncated Write calls, empty replies). "low" keeps budget for
+the visible answer/tool payload.
 
 ### openrouter_retry_skipped_chain = true
 
@@ -300,13 +308,16 @@ Which tools are active: `all` (everything allowed by `tool_packs`), or a
 
 Expose the file operations pack (read, write, edit, list, search, execute).
 
-### tool_packs.meta = false
+### tool_packs.meta = true
 
 Expose the meta/inspection pack (registry and tool introspection).
+Enabled 2026-12-13: meta is always-exposed via MCP anyway; config now
+matches effective behavior (was false-but-exposed, a semantics trap).
 
-### tool_packs.kernel = false
+### tool_packs.kernel = true
 
-Expose the kernel memory pack.
+Expose the kernel memory pack. Enabled 2026-12-13 (was off; kernel
+retrieve/emit tools now MCP-exposed for recon and episode work).
 
 ### tool_packs.debate = false
 
@@ -324,14 +335,30 @@ Expose the git pack (gated together with `git_tools_enabled`).
 
 Expose git-aware tools (they still obey the sandbox allowlist).
 
-### tool_packs.code_rag = false
+### tool_packs.code_rag = true
 
-Expose the codebase-atlas retrieval pack.
+Expose the codebase-atlas retrieval pack. Enabled 2026-12-13 (file_api
+was already the workhorse natively; MCP clients get the full atlas set).
 
-### tool_packs.chain = false
+### tool_packs.chain = true
 
 Expose the tool-chain pack. Learned recipes are only ever hinted to the agent
-when this pack is on.
+when this pack is on. Enabled 2026-12-13 (always-on in meta MCP mode;
+config aligned). NOTE: chain *mining* is OFF (workflow_learn.* below) —
+existing chains remain callable, no new ones are learned.
+
+### tool_packs.observer = true
+
+Expose the observer pack (tool_stats, file_stats, workflow_status,
+hot_reload, user_reading_budget). Enabled 2026-12-13 so MCP clients can
+read their own usage stats and reload tools without a restart.
+
+### tool_packs.develop = true
+
+Expose the research-development pack (develop_orient/experiment/analyze/
+modify_*/validate/commit). Enabled 2026-12-13 and wired into the handout
+loop (batch_execution recon node) so module work runs through it instead
+of ad-hoc shell.
 
 ### subagent_task_enabled = false
 
@@ -428,21 +455,24 @@ How often a tool-call sequence must appear to become a chain candidate.
 
 Longest learned recipe, in number of steps.
 
-### workflow_learn.in_loop = true
+### workflow_learn.in_loop = false
 
-Run lightweight mining mid-session.
+Run lightweight mining mid-session. OFF 2026-12-13 (tool mining disabled;
+existing chains remain callable, no new ones are learned).
 
-### workflow_learn.session_end = true
+### workflow_learn.session_end = false
 
-Run full mining at the end of a session.
+Run full mining at the end of a session. OFF 2026-12-13.
 
-### workflow_learn.graph_evolve = true
+### workflow_learn.graph_evolve = false
 
 Rebuild the workflow graph from chains, candidates, and session usage.
+OFF 2026-12-13.
 
-### workflow_learn.context_hints = true
+### workflow_learn.context_hints = false
 
 Remind the agent of learned recipes and dos/don'ts in its context.
+OFF 2026-12-13.
 
 ### workflow_learn.stale_after_days = 14
 

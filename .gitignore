@@ -35,4 +35,5 @@ data/runs/
 data/units/
 data/vault/
 data/backups/
+data/orchestrator_logs/
 data/chroma_db/6bb1c6cd-e3b1-4e4f-b026-ca31b41bf0d4/

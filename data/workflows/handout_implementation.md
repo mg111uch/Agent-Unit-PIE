@@ -28,6 +28,12 @@ past them; record the decision verbatim in `human_decision`.
 - full_gate: `--tier full` only for substrate/stale baseline, else delta gate.
 - close: `pie.close_handout` dry-run → `draft_token` confirm (no payload resend);
   advance via `pie.handout_step` compact throughout instead of shell+status dumps.
+- Batch 10 additions (node `actions` in the JSON are authoritative): `pie.handout_kickoff`
+  at start; `pie.tree_hash` baselines; hashed preregistration before computation on
+  design-only handouts; orchestrator job quirks (omit `--type`, flag-only args); new-module
+  tax checklist at verify; `pie.gates_run` pin-staleness warning; `pie.derived_regen`
+  before close. Audit-style work inside recon/implement should follow
+  `evidence_sweep.json`. Pitfalls H83–H87: `batch_execution.md` items 23–31.
 
 ## Start
 Bind the handout id. `entered` → `intake`. Resuming: `status` shows the
@@ -57,6 +63,14 @@ red record is still reported red.
 `recon_pack(handout_path)` + targeted reads for the handout's Q1–Qn.
 Produce `recon_report`: answers keyed by question, with file/symbol evidence
 and any tool-choice recommendation (approval needed → `awaiting_human`).
+
+## Prereg
+CONDITIONAL — design-only and data-moving handouts only. Before ANY
+computation: write the pre-registration (hypotheses + confirm/refute
+thresholds), hash it (`sha256sum`), and record the hash + any recon probes
+that already ran in `prereg_report` (`prereg_done`). Mechanical handouts
+skip honestly: `prereg_skipped` with the reason in `prereg_report`.
+Recon reads may precede hashing; computations may not (H82/H87 pattern).
 
 ## Implement
 Inner loop (`research_development` develop.* for module legs; direct edits

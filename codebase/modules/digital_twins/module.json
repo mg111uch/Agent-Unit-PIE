@@ -1,0 +1,40 @@
+{
+ "class": "CORE",
+ "docs": "system_devpt_reports/digital_twins/README.md",
+ "entrypoints": [
+  "UNK"
+ ],
+ "evidence_pointer": "codebase/modules/digital_twins/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-13",
+ "long_jobs": false,
+ "mission_level": "A",
+ "mission_pillars": [
+  "infrastructure"
+ ],
+ "name": "digital_twins",
+ "owner": "sim_twn",
+ "pillars": [
+  "digital_twin_state"
+ ],
+ "purpose": "City/state digital twins: twin objects, sync and claim tiers (integration target)",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "act"
+ ],
+ "stamps": false,
+ "stores": [
+  "kernel.db"
+ ],
+ "tests": [
+  "test_f07_city_relations.py",
+  "test_frozen_files.py",
+  "test_h46_state_brief.py"
+ ],
+ "topic": "digital_twins",
+ "units": []
+}

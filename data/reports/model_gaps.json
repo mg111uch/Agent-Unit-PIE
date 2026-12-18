@@ -161,10 +161,7 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true,
-   "classification": "model structure",
-   "classification_evidence": "urban adoption 0 in calibration run sits outside held-out band at >=1 horizon; adoption mechanism absent/zero in pack, units comparable (multiples)",
-   "classification_source": "H63 h63_classify_gates.py"
+   "not_tuned": true
   },
   {
    "id": "gate_g10",
@@ -246,15 +243,12 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true,
-   "classification": "model structure",
-   "classification_evidence": "engine median growth SD 9.57%/yr vs held-out p90 9.48%; shock-draw amplitude parameterisation, not a basis artefact",
-   "classification_source": "H63 h63_classify_gates.py"
+   "not_tuned": true
   },
   {
    "id": "gate_g11",
    "area": "gates",
-   "finding": "G11 fail: held-out median-age MAE 8.51y vs train 7.96y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored",
+   "finding": "G11 fail: held-out median-age MAE 8.63y vs train 8.13y and naive constant-age 8.81y (tolerance 95% of naive plus 2.0y generalisation gap); dependency ratio is a derived proxy (WPP has no age shares) and is reported, not scored; initial shares measured (WPP age5, H68) for 237 countries where fetched, median-age proxy otherwise",
    "evidence": {
     "metric": "held-out median-age error (years), 1990-2019 cohort projection",
     "tolerance": {
@@ -262,7 +256,7 @@
      "naive_mae": 8.814549295774645,
      "naive_margin": 0.95,
      "years": 2.0,
-     "train_mae": 7.961178591942464
+     "train_mae": 8.127501327424064
     },
     "observed": {
      "year": 2019,
@@ -271,15 +265,18 @@
      "n_test": 71
     },
     "model": {
-     "test_mae": 8.507129772283573,
-     "train_mae": 7.961178591942464,
+     "test_mae": 8.633906362506464,
+     "train_mae": 8.127501327424064,
      "accuracy_beats_naive": false,
      "generalisation_ok": true,
-     "dependency_proxy_rows": 71,
-     "dependency_model_p50": 0.8946426168201597,
-     "dependency_observed_p50": 0.21986334797462176
+     "dependency_proxy_rows": 0,
+     "dependency_measured_rows": 71,
+     "init_measured_rows": 237,
+     "dependency_observed_measured_p50": 0.562039588370916,
+     "dependency_model_p50": null,
+     "dependency_observed_p50": null
     },
-    "suspected": "initial age shares are derived from median age, not measured; a real age/sex table is needed to score dependency directly",
+    "suspected": "initial age shares measured (WPP age5) where fetched, median-age proxy otherwise; dependency scored descriptively only",
     "source_ids": [
      "wpp_2024"
     ],
@@ -294,10 +291,7 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true,
-   "classification": "data gap",
-   "classification_evidence": "median-age MAE tolerance tight vs naive baseline; WPP carries no age distribution in vault, dependency ratio is a derived proxy (finding text)",
-   "classification_source": "H63 h63_classify_gates.py"
+   "not_tuned": true
   },
   {
    "id": "gate_g2",
@@ -385,10 +379,7 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true,
-   "classification": "real mismatch",
-   "classification_evidence": "held-out agglomeration beta 1.149 [1.115,1.185] vs engine 1.000-1.050; dimensionless elasticity on both sides, CI excludes engine",
-   "classification_source": "H63 h63_classify_gates.py"
+   "not_tuned": true
   },
   {
    "id": "gate_g3",
@@ -499,15 +490,12 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true,
-   "classification": "model structure",
-   "classification_evidence": "density_stress subcheck passes; role_status elasticity has opposite sign to held-out countries \u2014 sign/mechanism error, not a unit issue",
-   "classification_source": "H63 h63_classify_gates.py"
+   "not_tuned": true
   },
   {
    "id": "gate_g5",
    "area": "gates",
-   "finding": "G5 fail: population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 36.3% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 32.1% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away.",
+   "finding": "G5 fail: population: engine MAPE 6.3% vs baseline 2.1% on n=19; gdp_nsdp: engine MAPE 35.1% vs baseline 17.1% on n=31; nsdp_per_capita: engine MAPE 30.9% vs baseline 16.0% on n=31. Predictions are scaled to the observed cutoff level, so the score is growth error, not level error; the engine start-up transient is included, not tuned away. GDP legs are deflated to constant-2015 INR with the IND GDP deflator (H68 conversion gdp_deflator_current_to_constant2015; manifests wdi_ny_gdp_mktp_cd/kd), so engine real growth is compared like-for-like.",
    "evidence": {
     "metric": "rolling-origin MAPE of engine growth path vs H12 trend",
     "tolerance": {
@@ -518,6 +506,10 @@
      "area_km2": 421.0,
      "population_years": [
       1981,
+      2025
+     ],
+     "deflator_years": [
+      1960,
       2025
      ],
      "level_anchor": "observed value at each cutoff"
@@ -560,8 +552,8 @@
       ],
       "skipped": []
      },
-     "engine_mape_weighted": 0.2765878490275728,
-     "baseline_mape_weighted": 0.13184193770778835
+     "engine_mape_weighted": 0.26752036842478805,
+     "baseline_mape_weighted": 0.13184193770778838
     },
     "suspected": "the start state is now initialized from observed data at each cutoff (H21 task 3); a remaining gap would be the capital composition and reinvestment loop, not a start-up transient",
     "source_ids": [
@@ -601,10 +593,7 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true,
-   "classification": "data gap",
-   "classification_evidence": "GDP/NSDP legs compare engine constant-2017 output to vault current-price NSDP (rbi_nsdp_table19) with no declared deflator (gap-constant-current-deflator); like-for-like comparison blocked until deflator fetched",
-   "classification_source": "H63 h63_classify_gates.py"
+   "not_tuned": true
   },
   {
    "id": "gate_g6",
@@ -653,10 +642,7 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true,
-   "classification": "data gap",
-   "classification_evidence": "energy CAGR outside held-out band while capex-flow->kg_oe stock conversion has no sourced energy price (gap-energy-flow-price, INFERRED-NEEDS-REVIEW)",
-   "classification_source": "H63 h63_classify_gates.py"
+   "not_tuned": true
   },
   {
    "id": "gate_g8",
@@ -712,10 +698,7 @@
    "status": "open",
    "action": "mechanism is listed, not tuned; a re-fit needs registry provenance",
    "source": "H20 task 3",
-   "not_tuned": true,
-   "classification": "real mismatch",
-   "classification_evidence": "structural-change speed beta -0.0067/yr vs held-out -0.0030 [-0.0066,0.0006]; rates comparable, engine speed outside interval",
-   "classification_source": "H63 h63_classify_gates.py"
+   "not_tuned": true
   },
   {
    "id": "governor_no_gain",

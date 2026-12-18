@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, Optional
 
-VERSION = "cci-v1.2"
+VERSION = "cci-v1.3"
 CLAIM_TIERS = ("OBSERVED_AGGREGATE", "DERIVED")
 #: H53: four classes, kept deliberately small. Only `scale` indicators enter the
 #: target-bearing Scale Index; bounded shares can inflate early ratios and cannot
@@ -45,20 +45,21 @@ CLASS_SPEC: Dict[str, Dict[str, Any]] = {
     "patent_applications": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
                             "note": "resident applications; quality differences not captured"},
     "trademark_applications": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
-                               "note": "total trademark applications; counts differ in quality"},
+                               "note": "total trademark applications; counts differ in quality; H67 REVIEW — see REVIEW_INDICATORS (series break ~2015)"},
     "scientific_articles": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
                             "note": "journal article counts; field/quality mix not captured"},
     "electricity_production": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
-                               "note": "physical generation account (kWh)"},
-    "internet_users_total": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
-                             "note": "derived: internet_users_share x population (documented derivation)"},
+                               "note": "physical generation account (kWh); H67 REVIEW — stored series implausible/declining and ends 2012, WDI EG.ELC.PROD.KH archived"},
+    "internet_users_total": {"class": ACCESS, "floor": 0, "ceiling": None, "direction": "higher_better",
+                             "note": "derived: internet_users_share x population; H67 reclassified to access_adoption — derived from a bounded share, inherits the bounded class (saturates at population); access-floor view, never target-bearing scale"},
     "manufacturing_va_const": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better"},
     "manufacturing_va_share": {"class": QUALITY, "floor": 0, "ceiling": 100.0,
                                "direction": "higher_better",
                                "note": "share of GDP; structural composition, not depth"},
     "energy_use_pc": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "ambiguous",
                       "note": "throughput rises with development but is not welfare; ambiguous"},
-    "energy_production_pc": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better"},
+    "energy_production_pc": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
+                             "bounded_exempt": "derived via energy_production (use_total x self-sufficiency factor): the bounded imports-share ancestor is a ratio of two unbounded levels; result is absolute per-capita production, unbounded as use grows — the share does not cap the level (H67 audit argument)"},
     "energy_self_sufficiency": {"class": QUALITY, "floor": 0, "ceiling": 100.0,
                                 "direction": "higher_better"},
     "energy_imports_share": {"class": QUALITY, "floor": 0, "ceiling": 100.0,
@@ -74,9 +75,28 @@ CLASS_SPEC: Dict[str, Dict[str, Any]] = {
     "population": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "neutral",
                    "note": "denominator helper; not in a pillar"},
     "energy_use_total": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "neutral"},
-    "energy_production": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better"},
+    "energy_production": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
+                          "bounded_exempt": "use_total x (1 - imports_share/100): bounded factor is production/use ratio of two unbounded levels; result is absolute production, unbounded as use grows (H67 audit argument)"},
     "gini": {"class": RISK, "floor": 0, "ceiling": 100.0, "direction": "lower_better"},
     "co2_per_capita": {"class": RISK, "floor": 0, "ceiling": None, "direction": "lower_better"},
+    "space_objects_launched": {"class": SCALE, "floor": 0, "ceiling": None, "direction": "higher_better",
+                               "note": "annual objects launched (UNOOSA via OWID); weak proxy — counts conflate constellations with capability (H67)"},
+}
+
+#: H67 REVIEW exclusions: declared scale but excluded from the Scale Index
+#: geometric mean until the stored series is explained/repaired. Reasons are
+#: evidence-bound (fixed-reporter balanced panels + stored-unit audits), never
+#: tuned to move the composite.
+REVIEW_INDICATORS: Dict[str, str] = {
+    "trademark_applications": (
+        "series break ~2015 unexplained: fixed-reporter (85 countries, "
+        "2000-2019) balanced ratio 0.194 ~= unbalanced 0.204, so not a "
+        "composition effect; source_id constant (wdi_ip_tmk_totl), reporter "
+        "count stable, levels implausible as annual applications (H67)"),
+    "electricity_production": (
+        "stored EG.ELC.PROD.KH series implausible and declining (IND "
+        "2.19e13->1.16e13 kWh 2000-2011 while real generation grew; series "
+        "ends 2012; WDI code now archived/not found) (H67)"),
 }
 #: Indicators whose class or direction is not clean. Listed, never silently
 #: forced into a class.
@@ -90,6 +110,8 @@ AMBIGUOUS = {
     "investment_share": "policy rate, not a capability level",
     "rd_expenditure_gdp": "policy input; 10% ceiling is a planning convention",
     "renewable_energy_share": "transition adoption with a natural ceiling",
+    "electricity_production": "stored series implausible/declining, ends 2012; WDI series archived (H67 REVIEW)",
+    "internet_users_total": "derived from bounded share; saturates at population (H67 access reclass)",
 }
 
 
@@ -159,6 +181,67 @@ def quality_indicators() -> tuple:
 def risk_indicators() -> tuple:
     return tuple(i for i, s in CLASS_SPEC.items() if s["class"] == RISK)
 
+
+def _ancestors(indicator: str) -> set:
+    """Transitive `inputs` closure over the INDICATORS derivation graph."""
+    seen, stack = set(), list(INDICATORS.get(indicator, {}).get("inputs") or [])
+    while stack:
+        cur = stack.pop()
+        if cur in seen:
+            continue
+        seen.add(cur)
+        stack.extend(INDICATORS.get(cur, {}).get("inputs") or [])
+    return seen
+
+
+def lineage_audit() -> list:
+    """H67: derivation lineage + class verdict for every pillar indicator."""
+    rows = []
+    for pid, pillar in PILLARS.items():
+        for iid in pillar["indicators"]:
+            spec = INDICATORS.get(iid, {})
+            cs = CLASS_SPEC.get(iid, {})
+            bounded = sorted(a for a in _ancestors(iid)
+                             if CLASS_SPEC.get(a, {}).get("ceiling") is not None)
+            if iid in REVIEW_INDICATORS:
+                verdict = "REVIEW (excluded from Scale Index)"
+            elif cs.get("class") == SCALE and bounded and not cs.get("bounded_exempt"):
+                verdict = "VIOLATION (bounded-derived declared scale)"
+            elif cs.get("class") == SCALE and cs.get("bounded_exempt"):
+                verdict = "scale (bounded ancestor documented exempt)"
+            elif cs.get("class") == SCALE:
+                verdict = "scale"
+            else:
+                verdict = f"{cs.get('class')} (not target-bearing)"
+            rows.append({"indicator": iid, "pillar": pid,
+                         "class": cs.get("class"), "status": spec.get("status"),
+                         "inputs": list(spec.get("inputs") or []),
+                         "bounded_ancestors": bounded,
+                         "bounded_exempt": bool(cs.get("bounded_exempt")),
+                         "review": iid in REVIEW_INDICATORS,
+                         "verdict": verdict})
+    return rows
+
+
+def validate_class_propagation() -> list:
+    """H67 §4.1: a scale indicator derived from any bounded input (ceiling
+    not None) inherits the bounded class unless a documented exemption
+    argument is recorded in CLASS_SPEC. REVIEW indicators are excluded
+    downstream and do not fail this check."""
+    problems = []
+    for iid, cs in CLASS_SPEC.items():
+        if cs.get("class") != SCALE or iid in REVIEW_INDICATORS:
+            continue
+        if cs.get("ceiling") is not None:
+            problems.append(f"{iid}: bounded indicator (ceiling "
+                            f"{cs['ceiling']}) declared scale")
+        bounded = sorted(a for a in _ancestors(iid)
+                         if CLASS_SPEC.get(a, {}).get("ceiling") is not None)
+        if bounded and not cs.get("bounded_exempt"):
+            problems.append(f"{iid}: scale but derived from bounded "
+                            f"{bounded} without bounded_exempt argument")
+    return problems
+
 #: 2000 is the first year every covered pillar has a non-zero observation;
 #: 1990 and 2010 are still reported as baseline sensitivity.
 DEFAULT_BASELINE = 2000
@@ -191,8 +274,9 @@ PILLARS: Dict[str, Dict[str, Any]] = {
     "civilizational_resilience": {"label": "Civilizational resilience",
                                   "indicators": ["death_rate"],
                                   "method": "Add a second health/adaptation series (e.g. healthy life expectancy) to reach two indicators."},
-    "space_capability": {"label": "Space capability", "indicators": [],
-                         "method": "Collect launches, payload mass and space-budget share; no defensible open series is held."},
+    "space_capability": {"label": "Space capability",
+                         "indicators": ["space_objects_launched"],
+                         "method": "Launches held since H67 (UNOOSA via OWID, weak proxy); a second series (payload mass / space-budget share) is still needed before this pillar can be computed (≥2 scale rule)."},
 }
 
 #: Raw indicators stored in `country_accounts.db`. `status` is the registry
@@ -237,6 +321,8 @@ INDICATORS: Dict[str, Dict[str, Any]] = {
     # Guardrail indicators: not part of any pillar and never in the composite.
     "gini": {"pillar": None, "unit": "Gini index (0-100)", "status": "AVAILABLE", "role": "guardrail"},
     "co2_per_capita": {"pillar": None, "unit": "tonnes CO2 per person", "status": "AVAILABLE", "role": "guardrail"},
+    "space_objects_launched": {"pillar": "space_capability", "unit": "objects launched per year",
+                               "status": "AVAILABLE"},
 }
 
 #: Indicators that determine the latest common year. Guardrails excluded because
@@ -310,9 +396,9 @@ D9_MEMO = "system_devpt_reports/sim_twn/D9_capability_targets_memo.md"
 #: Next data batch candidates (space, resilience, materials). These are gaps,
 #: not indicators: no source is added by H53.
 NEXT_BATCH = (
-    {"id": "space_capability", "label": "Space capability", "indicators_held": 0,
+    {"id": "space_capability", "label": "Space capability", "indicators_held": 1,
      "value_of_information": "high",
-     "why": "zero held series; any launch/payload policy is unmeasurable",
+     "why": "launches held since H67 (weak proxy); payload mass/budget still unmeasured — pillar cannot compute on one series",
      "would_unblock": "space launch and payload-mass comparison"},
     {"id": "civilizational_resilience", "label": "Civilizational resilience",
      "indicators_held": 1, "value_of_information": "high",

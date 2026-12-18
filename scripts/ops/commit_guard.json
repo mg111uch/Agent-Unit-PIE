@@ -68,6 +68,10 @@
     {
       "path": "data/reports/h25_episodes.json",
       "reason": "generated H25 episode library, tracked baseline artefact"
+    },
+    {
+      "path": "data/topics/project_history/graph.json",
+      "reason": "generated derived topic view (topic_store regen; grows with iteration/decision nodes, H72)"
     }
   ],
   "_help": "Deny rules block DB/WAL/SHM/archive/key/credential files. allow entries suppress deny/size/LOC only, never secrets. Baseline is temporary (H45). Env PIE_COMMIT_GUARD_MAX_BYTES / PIE_COMMIT_GUARD_MAX_LOC override for one commit; PIE_COMMIT_GUARD=0 disables the local hook."

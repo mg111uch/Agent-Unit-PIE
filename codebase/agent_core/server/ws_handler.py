@@ -78,10 +78,33 @@ async def websocket_agent(websocket: WebSocket, token: str = Query(default=None)
                         "message": "Rate limited: too many LLM requests. Please wait.",
                     })
                     continue
+                sid = data.get("session_id")
+                if sid and not _srv.bind_session(user_key, str(sid)):
+                    await websocket.send_json({
+                        "type": "error",
+                        "message": f"Session not found: {sid}",
+                    })
+                    continue
                 cancel_event.clear()
                 content = data.get("content", "")
                 conv_id = await handle_chat(websocket, content, conv_id, user_key=user_key, cancel_event=cancel_event, session_state=session_state)
                 _srv.conversations[user_key] = conv_id
+            elif msg_type == "restore_session":
+                sid = str(data.get("session_id") or "")
+                if not _srv.bind_session(user_key, sid):
+                    await websocket.send_json({
+                        "type": "error",
+                        "message": f"Session not found: {sid}",
+                    })
+                    continue
+                conv_id = None
+                session_state = SessionState()
+                _srv.conversations[user_key] = None
+                await websocket.send_json({
+                    "type": "session_restored",
+                    "session_id": sid,
+                    "messages": _srv.msg_store.get_messages(sid, limit=1000),
+                })
             elif msg_type == "reset":
                 cancel_event.set()
                 conv_id = None
@@ -204,6 +227,7 @@ async def handle_chat(
 ) -> Optional[str]:
     conv_id = conversation_id
     session_id = _srv.get_or_create_session(user_key)
+    await websocket.send_json({"type": "session", "session_id": session_id})
     loop = asyncio.get_running_loop()
 
     _srv.msg_store.add_message(

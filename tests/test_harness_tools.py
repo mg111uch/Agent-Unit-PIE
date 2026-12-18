@@ -86,6 +86,16 @@ def test_close_handout_bad_edit_applies_nothing(mini_ws):
     assert "### H60 — PASS" not in (mini_ws / "docs/H60.md").read_text()
 
 
+def test_close_plan_preflights_iteration_spec(mini_ws):
+    # M2: incomplete iteration_spec must fail validation BEFORE writes
+    # (the H90 close applied writes, then record_iteration KeyError'd).
+    bad = ht._close_plan({"iteration_spec": {"iteration": 999, "goal": "g"}})
+    assert any("'date'" in e for e in bad["errors"])
+    good = ht._close_plan({"iteration_spec": {"iteration": 999,
+                                              "date": "2026-12-17"}})
+    assert not any("iteration_spec" in e for e in good["errors"])
+
+
 def test_recon_pack(mini_ws):
     out = ht.recon_pack({"handout_path": "docs/H60.md"})
     assert out.ok

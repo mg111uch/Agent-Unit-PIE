@@ -36,7 +36,8 @@ def store_paths() -> List[Path]:
 
 
 def _connect_ro(path: Path) -> sqlite3.Connection:
-    return sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=5)
+    return sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=5,
+                           check_same_thread=False)
 
 
 def quick_check(path: Path) -> Dict[str, Any]:
@@ -87,51 +88,150 @@ def embedding_status() -> Dict[str, Any]:
         return {"status": f"degraded->jaccard ({type(e).__name__})", "fallbacks": None}
 
 
-def backup_status(outdir: Path | None = None) -> Dict[str, Any]:
-    outdir = Path(outdir or os.environ.get("BACKUP_DIR", str(data_root() / "backups")))
-    manifests = sorted(outdir.glob("*-manifest.json"))
-    if not manifests:
-        return {"outdir": str(outdir), "exists": False, "stale": True,
-                "age_hours": None, "off_machine": "UNSATISFIED (no backup yet)"}
-    newest = manifests[-1]
+def manifest_kind(name: str) -> str:
+    """Backup manifest kind by filename (H66 per-set freshness)."""
+    if name.endswith("-workspace-manifest.json"):
+        return "workspace"
+    if name.endswith("-fireflow-manifest.json"):
+        return "fireflow"
+    return "data"
+
+
+def _fireflow_resolution() -> Dict[str, Any]:
     try:
-        meta = json.loads(newest.read_text())
-    except (OSError, ValueError) as e:
-        return {"outdir": str(outdir), "exists": True, "stale": True, "error": str(e),
-                "off_machine": "UNKNOWN (unreadable manifest)"}
-    age_h = (time.time() - newest.stat().st_mtime) / 3600.0
-    offline = meta.get("off_machine")
-    if isinstance(offline, dict):
-        off = ("SATISFIED " + str(offline.get("target"))) if offline.get("verified") \
-            else "UNSATISFIED (" + str(offline.get("reason", "unverified")) + ")"
-    else:  # legacy boolean flag: never trust it as proof
-        off = "UNSATISFIED (legacy flag, unverified)"
+        from paths import fireflow_status
+        return fireflow_status()
+    except Exception:  # noqa: BLE001 - resolver import must never crash probes
+        env = os.environ.get("FIREFLOW_DIR") or os.environ.get("FIREFLOW_ROOT")
+        return {"resolved": bool(env), "root": env, "db": None,
+                "reason": None if env else "FireFlow path not resolved"}
+
+
+def backup_status(outdir: Path | None = None) -> Dict[str, Any]:
+    """Per-set backup freshness (H66): data/workspace/fireflow each report
+    their OWN latest manifest age — a fresh manifest of one kind never
+    resets another kind's age (the pre-H66 masking bug). Legacy top-level
+    keys mirror the DATA set for existing consumers."""
+    outdir = Path(outdir or os.environ.get("BACKUP_DIR", str(data_root() / "backups")))
+    ff_res = _fireflow_resolution()
+    sets: Dict[str, Any] = {}
+    metas: Dict[str, Any] = {}
+    unreadable_data = False
+    for kind in ("data", "workspace", "fireflow"):
+        cands = [p for p in outdir.glob("*-manifest.json")
+                 if manifest_kind(p.name) == kind] if outdir.exists() else []
+        if not cands:
+            sets[kind] = {"manifest": None, "age_hours": None,
+                          "stale": True, "status": "missing"}
+            continue
+        newest = max(cands, key=lambda p: p.stat().st_mtime)
+        age_h = (time.time() - newest.stat().st_mtime) / 3600.0
+        try:
+            meta = json.loads(newest.read_text())
+        except (OSError, ValueError) as e:
+            if kind == "data":
+                unreadable_data = True
+            sets[kind] = {"manifest": newest.name,
+                          "age_hours": round(age_h, 1), "stale": True,
+                          "status": "unreadable", "error": str(e)}
+            continue
+        metas[kind] = meta
+        entry: Dict[str, Any] = {"manifest": newest.name,
+                                 "age_hours": round(age_h, 1),
+                                 "stale": age_h > BACKUP_MAX_AGE_H}
+        if kind == "data":
+            entry.update({"status": "ok" if meta.get("ok") else "degraded",
+                          "files": len(meta.get("files") or [])})
+        elif kind == "workspace":
+            entry.update({"status": meta.get("status")})
+        else:
+            entry.update({"status": meta.get("status"),
+                          "source_status": (meta.get("source") or {}).get("status"),
+                          "db_status": (meta.get("db") or {}).get("status")})
+        sets[kind] = entry
+    data_meta = metas.get("data") or {}
+    if sets["fireflow"]["status"] == "missing" and data_meta.get("fireflow") is not None:
+        ffm = data_meta.get("fireflow") or {}
+        sets["fireflow"] = {"manifest": sets["data"]["manifest"],
+                            "age_hours": sets["data"]["age_hours"],
+                            "stale": sets["data"]["stale"],
+                            "status": ffm.get("status"),
+                            "source_status": ffm.get("status"),
+                            "db_status": (data_meta.get("fireflow_db") or {}).get("status"),
+                            "legacy": True}
+    if unreadable_data:
+        off = "UNKNOWN (unreadable manifest)"
+    elif data_meta:
+        offline = data_meta.get("off_machine")
+        if isinstance(offline, dict):
+            off = ("SATISFIED " + str(offline.get("target"))) if offline.get("verified") \
+                else "UNSATISFIED (" + str(offline.get("reason", "unverified")) + ")"
+        else:  # legacy boolean flag: never trust it as proof
+            off = "UNSATISFIED (legacy flag, unverified)"
+    else:
+        off = "UNSATISFIED (no data backup manifest)"
     drill = _latest_drill(outdir)
     drill_age_d = (time.time() - drill["at"]) / 86400.0 if drill.get("at") else None
-    return {"outdir": str(outdir), "exists": True, "manifest": newest.name,
-            "age_hours": round(age_h, 1), "stale": age_h > BACKUP_MAX_AGE_H,
-            "files": len(meta.get("files") or []), "off_machine": off,
-            "fireflow": meta.get("fireflow"),
-            "fireflow_configured": bool(os.environ.get("FIREFLOW_DIR")),
+    return {"outdir": str(outdir), "exists": bool(metas) or unreadable_data,
+            "manifest": sets["data"]["manifest"],
+            "age_hours": sets["data"]["age_hours"],
+            "stale": bool(sets["data"]["stale"]),
+            "files": sets["data"].get("files", 0), "off_machine": off,
+            "fireflow": data_meta.get("fireflow"),
+            "fireflow_db": data_meta.get("fireflow_db"),
+            "fireflow_configured": bool(ff_res.get("resolved")),
+            "fireflow_resolution": ff_res,
+            "sets": sets,
             "drill_age_days": round(drill_age_d, 1) if drill_age_d is not None else None,
             "drill_ok": bool(drill.get("ok")),
+            # H71/71-5: the drill aggregate ok=True can hide a red FireFlow
+            # ledger leg (by H66 design); surface the leg itself so the
+            # red is never silent in the brief/healthcheck.
+            "drill_ledger_status": (drill.get("ledger_audit") or {}).get("status"),
             "drill_stale": drill_age_d is None or drill_age_d > DRILL_MAX_AGE_D}
 
 
 def backup_issues(backup: Dict[str, Any]) -> List[str]:
-    """Staleness/coverage issues for one backup_status() result."""
+    """Staleness/coverage issues for one backup_status() result (H66:
+    per-set staleness; unresolved FireFlow path is red, never silent)."""
     issues = []
-    if backup.get("stale"):
-        issues.append(f"backup stale (age={backup.get('age_hours')}h > {BACKUP_MAX_AGE_H}h)")
     if backup.get("drill_stale"):
         issues.append(f"restore drill missing/stale (> {DRILL_MAX_AGE_D}d)")
+    ledger_status = backup.get("drill_ledger_status")
+    if ledger_status != "ok":
+        issues.append(f"restore drill ledger audit not ok "
+                      f"(status={ledger_status or 'not recorded'}; "
+                      f"FireFlow leg not proven by latest drill)")
     if "UNSATISFIED" in str(backup.get("off_machine")):
         issues.append("OFF_MACHINE: UNSATISFIED — D1 deferred (git copies are public/stale, not a backup)")
+    sets = backup.get("sets") or {}
+    if sets:
+        for kind in ("data", "workspace", "fireflow"):
+            e = sets.get(kind) or {}
+            if e.get("stale"):
+                issues.append(f"backup stale: {kind} set age={e.get('age_hours')}h "
+                              f"> {BACKUP_MAX_AGE_H}h")
+        if not backup.get("fireflow_configured"):
+            res = backup.get("fireflow_resolution") or {}
+            issues.append(f"fireflow unresolved: "
+                          f"{res.get('reason') or 'FireFlow path not resolved'}")
+        else:
+            ffset = sets.get("fireflow") or {}
+            if ffset.get("status") != "ok" or ffset.get("db_status") != "ok":
+                reason = (ffset.get("reason") or ffset.get("db_status")
+                          or ffset.get("status") or "not in latest manifest")
+                issues.append(f"fireflow source not backed up: {reason}")
+        return issues
+    if backup.get("stale"):
+        issues.append(f"backup stale (age={backup.get('age_hours')}h > {BACKUP_MAX_AGE_H}h)")
+    ff = backup.get("fireflow") or {}
     if backup.get("fireflow_configured"):
-        ff = backup.get("fireflow") or {}
         if ff.get("status") != "ok":
             reason = ff.get("reason") or ff.get("status") or "not in latest manifest"
             issues.append(f"fireflow source not backed up: {reason}")
+    else:
+        issues.append(f"fireflow unresolved: "
+                      f"{backup.get('fireflow_reason') or 'FireFlow path not resolved'}")
     return issues
 
 

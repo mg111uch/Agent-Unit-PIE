@@ -1,97 +1,1145 @@
 {
-  "schema": "rules_registry/1",
-  "updated_at": "2026-12-10",
-  "note": "Curated single source for H55. scripts/dev/rules_registry.py validates it and derives status; do not edit status by hand.",
-  "dependency": {"package": "import-linter", "version": "2.17", "licence": "BSD-2-Clause", "grimp_version": "3.20", "grimp_licence": "BSD-2-Clause", "python": "3.11.17", "offline_wheel": "/tmp/opencode/il_check/import_linter-2.17-py3-none-any.whl (downloaded 2026-12-10, pip install from index; wheel retained outside repo)"},
-  "rules": [
-    {"id": "PR-01", "text": "Read only the executing handout; check prerequisites, stop if missing.", "source": "PROJECT_RULES §Procedure 1", "cls": "process", "severity": "S3", "enforcement": "manual", "artifact": "system_devpt_reports/sim_twn/PROJECT_RULES.md", "verify": "manual review"},
-    {"id": "PR-02", "text": "Host is 4-core i3, offline after download, vectorized NumPy.", "source": "PROJECT_RULES §Purpose", "cls": "process", "severity": "S3", "enforcement": "manual", "artifact": "system_devpt_reports/sim_twn/PROJECT_RULES.md", "verify": "manual review"},
-    {"id": "PR-03", "text": "FireFlow never modified by SIM/TWN/SMDE handouts (economy/FF-track exception is practice, wording conflict SD-029).", "source": "PROJECT_RULES §Modules; H55 amendment proposal", "cls": "boundary", "severity": "S1", "enforcement": "manual", "artifact": "system_devpt_reports/sim_twn/pie_batch4_handouts/H55_amendment_proposals.md", "verify": "human amendment decision pending"},
-    {"id": "PR-04", "text": "Kernel schemas are the single source for shared envelopes.", "source": "PROJECT_RULES §Modules", "cls": "boundary", "severity": "S2", "enforcement": "manual", "artifact": "codebase/kernel/schemas", "verify": "manual review"},
-    {"id": "PR-05", "text": "Never edit frozen files, digital_twins/, or popula_dyn/ outside ext/.", "source": "PROJECT_RULES §Hard rules", "cls": "boundary", "severity": "S1", "enforcement": "guard", "artifact": "scripts/ops/check_freeze.py", "verify": "conda run -n myenv python scripts/ops/ci_local.py (freeze check)"},
-    {"id": "PR-06", "text": "Missing is missing, never 0; every value carries provenance; tier order observed>derived>imputed>placeholder>missing; imputed/sample never anchor.", "source": "PROJECT_RULES §Hard rules", "cls": "evidence-tier", "severity": "S1", "enforcement": "test", "artifact": "tests/test_h21_foundation.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py"},
-    {"id": "PR-07", "text": "Never type data from memory; numbers come from fetched, checksummed sources.", "source": "PROJECT_RULES §Hard rules", "cls": "data-integrity", "severity": "S1", "enforcement": "manual", "artifact": "data/vault/manifest.json", "verify": "vault manifest checksum review (manual)"},
-    {"id": "PR-08", "text": "Registered models immutable; promotion only by validation; correlation is not causation.", "source": "PROJECT_RULES §Hard rules", "cls": "evidence-tier", "severity": "S2", "enforcement": "test", "artifact": "codebase/modules/model_discovery/registry.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py"},
-    {"id": "PR-09", "text": "SIM output is MECHANISTIC_SCENARIO only and reaches economy scoring as hypothesis, never evidence.", "source": "PROJECT_RULES §Hard rules", "cls": "evidence-tier", "severity": "S1", "enforcement": "test", "artifact": "codebase/modules/simulators/popula_dyn/ext/claim_adapter.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py"},
-    {"id": "PR-10", "text": "Actuation one-way: SIM never calls FF and never writes the money ledger (SIM > economy proposal > FF gateway > human gate).", "source": "PROJECT_RULES §Hard rules", "cls": "boundary", "severity": "S1", "enforcement": "import-contract", "artifact": ".importlinter", "verify": "PYTHONPATH=codebase conda run -n myenv lint-imports; tests/test_integration_contract.py"},
-    {"id": "PR-11", "text": "FF-derived counts are sample-scope lower bounds, never city totals.", "source": "PROJECT_RULES §Hard rules; CONTRACT §4", "cls": "evidence-tier", "severity": "S1", "enforcement": "test", "artifact": "tests/test_h61_guards.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h61_guards.py (converted H61: sample-scope usable_as_anchor=False raises)"},
-    {"id": "PR-12", "text": "Stamp model_version, data_manifest_version, fee_policy_version on every outcome; tag ledger-like rows by owning Unit.", "source": "PROJECT_RULES §Hard rules; CONTRACT §5", "cls": "data-integrity", "severity": "S2", "enforcement": "probe", "artifact": "codebase/modules/economy/provenance.py", "verify": "closure probe INT-06 (H57 owns completeness)"},
-    {"id": "PR-13", "text": "No secrets or shared operator password in code, docs, or logs.", "source": "PROJECT_RULES §Hard rules", "cls": "boundary", "severity": "S1", "enforcement": "guard", "artifact": "scripts/ops/secret_scan.py", "verify": "conda run -n myenv python scripts/ops/ci_local.py (secret scan)"},
-    {"id": "PR-14", "text": "No scraping; no use of the shared operator login by new code.", "source": "PROJECT_RULES §Hard rules", "cls": "boundary", "severity": "S1", "enforcement": "guard", "artifact": "scripts/ops/operator_login_guard.py", "verify": "conda run -n myenv python scripts/ops/operator_login_guard.py --check (converted H61)"},
-    {"id": "PR-15", "text": "Never clip or clamp silently; record clamp contribution and flag it.", "source": "PROJECT_RULES §Output integrity (H17)", "cls": "data-integrity", "severity": "S2", "enforcement": "test", "artifact": "tests/test_h17_integrity.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h17_integrity.py"},
-    {"id": "PR-16", "text": "Validation data never used for tuning; failed validation recorded as model_gap, never hidden or averaged out.", "source": "PROJECT_RULES §Output integrity (H17)", "cls": "data-integrity", "severity": "S2", "enforcement": "test", "artifact": "tests/test_h21_foundation.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py"},
-    {"id": "PR-17", "text": "Data-use ledger: gated slices disjoint from parameter-setting slices; gates declare slices/anchors; deterministic splits; observed-only start state.", "source": "PROJECT_RULES §Validation data-use ledger (H21)", "cls": "data-integrity", "severity": "S2", "enforcement": "test", "artifact": "data/reports/data_use_ledger.json", "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py"},
-    {"id": "PR-18", "text": "Every run stores config, seed, git hash, manifest version.", "source": "PROJECT_RULES §Hard rules", "cls": "data-integrity", "severity": "S2", "enforcement": "test", "artifact": "codebase/modules/common/run_store.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py"},
-    {"id": "C2-1", "text": "Forbidden: SIM -> FF any transport (no HTTP client, no SQL against FF tables).", "source": "CONTRACT §2", "cls": "boundary", "severity": "S1", "enforcement": "test", "artifact": "tests/test_integration_contract.py", "verify": "conda run -n myenv python -m pytest -q tests/test_integration_contract.py"},
-    {"id": "C2-2", "text": "Forbidden: SIM -> money ledger or any economy write that moves money.", "source": "CONTRACT §2", "cls": "money", "severity": "S1", "enforcement": "import-contract", "artifact": ".importlinter", "verify": "PYTHONPATH=codebase conda run -n myenv lint-imports"},
-    {"id": "C2-3", "text": "Forbidden: SIM output used as evidence, anchor, or calibration target.", "source": "CONTRACT §2", "cls": "evidence-tier", "severity": "S1", "enforcement": "test", "artifact": "codebase/modules/data_vault/anchor_guard.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py tests/test_integration_contract.py"},
-    {"id": "C2-4", "text": "Forbidden: FF sample counts reported as city totals.", "source": "CONTRACT §2/§4", "cls": "evidence-tier", "severity": "S1", "enforcement": "manual", "artifact": "system_devpt_reports/sim_twn/integration/CONTRACT.md", "verify": "manual review"},
-    {"id": "C2-5", "text": "Forbidden: promoting an FF-derived tier for convenience, repetition, or high confidence.", "source": "CONTRACT §2/§3", "cls": "evidence-tier", "severity": "S1", "enforcement": "test", "artifact": "tests/test_h61_guards.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h61_guards.py (converted H61: imputed tier promotion raises)"},
-    {"id": "C2-6", "text": "Forbidden: secrets (.pie_operator, .sender_identity) read by new code.", "source": "CONTRACT §2", "cls": "boundary", "severity": "S1", "enforcement": "test", "artifact": "tests/test_integration_contract.py", "verify": "conda run -n myenv python -m pytest -q tests/test_integration_contract.py"},
-    {"id": "C3-1", "text": "FF tier mapping: only independent confirmation promotes to observed; owner metrics keep own tier; profiles cap at derived; aggregates take weakest input tier.", "source": "CONTRACT §3", "cls": "evidence-tier", "severity": "S2", "enforcement": "manual", "artifact": "system_devpt_reports/sim_twn/integration/CONTRACT.md", "verify": "manual review (runtime bridge is H16/H57 territory)"},
-    {"id": "C4-1", "text": "Every FF-derived row: scope=sample, coverage stated or null=unknown; sample rows never anchor or calibrate.", "source": "CONTRACT §4", "cls": "evidence-tier", "severity": "S2", "enforcement": "test", "artifact": "tests/test_h61_guards.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h61_guards.py (converted H61: bare/unprovenanced sample row raises)"},
-    {"id": "C5-1", "text": "Boundary outcomes carry model_version, data_manifest_version, fee_policy_version; ledger-like rows tagged by owning Unit.", "source": "CONTRACT §5", "cls": "data-integrity", "severity": "S2", "enforcement": "probe", "artifact": "codebase/modules/economy/provenance.py", "verify": "closure probe INT-06; gaps tracked to H57"},
-    {"id": "C6-1", "text": "ID map contains only verified entries; unknown ids/regions return unmapped, never guessed.", "source": "CONTRACT §6", "cls": "data-integrity", "severity": "S2", "enforcement": "test", "artifact": "codebase/modules/data_vault/ids.py", "verify": "conda run -n myenv python -m pytest -q tests/test_integration_contract.py"},
-    {"id": "HI-01", "text": "Iteration history lives in kernel; record via record_iteration.py; 04_iteration_log.md and graph.json are generated, never hand-edited.", "source": "HANDOVER §Core Invariants", "cls": "process", "severity": "S2", "enforcement": "test", "artifact": "tests/test_h61_guards.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h61_guards.py (converted H61: generated-header detector + live header)"},
-    {"id": "HI-02", "text": "Git is syntactic lineage (sim@commit, scoped patterns); kernel is semantic validity (ACTIVE->HISTORICAL concept-level).", "source": "HANDOVER §Core Invariants", "cls": "data-integrity", "severity": "S2", "enforcement": "manual", "artifact": "codebase/kernel/git_version.py", "verify": "manual review"},
-    {"id": "HI-03", "text": "Consolidated nodes are a materialized view (<2 remaining -> HISTORICAL, else recomputed avg_delta).", "source": "HANDOVER §Core Invariants", "cls": "data-integrity", "severity": "S3", "enforcement": "manual", "artifact": "codebase/kernel/compression_engine.py", "verify": "manual review"},
-    {"id": "HI-04", "text": "Single persistence: data/kernel.db (SQLite); stock ledger only in data/market.db as domain store.", "source": "HANDOVER §Core Invariants; AGENTS.md", "cls": "boundary", "severity": "S2", "enforcement": "test", "artifact": "tests/test_store_ownership.py", "verify": "conda run -n myenv python -m pytest -q tests/test_store_ownership.py"},
-    {"id": "HI-05", "text": "Research batches auto-register one kernel episode finding; contradictions gate new research.", "source": "HANDOVER §Core Invariants", "cls": "process", "severity": "S3", "enforcement": "manual", "artifact": "codebase/kernel", "verify": "manual review"},
-    {"id": "HI-06", "text": "Closed means an executable check exists and passes (H55 closure rule); otherwise flag UNVERIFIED CLOSURE.", "source": "HANDOVER/batch3 review; H55 §4.3", "cls": "process", "severity": "S1", "enforcement": "guard", "artifact": "scripts/dev/rules_registry.py", "verify": "conda run -n myenv python scripts/dev/rules_registry.py --check"},
-    {"id": "M-01", "text": "Money: MONEY_MODE disabled|test|live, global kill switch, aggregate daily cap at ledger level.", "source": "register FIN-01 (FF lib/money.js)", "cls": "money", "severity": "S1", "enforcement": "probe", "artifact": "closure_checks:FIN-01", "verify": "conda run -n myenv python -m pytest -q tests/test_h55_closures.py"},
-    {"id": "M-02", "text": "No escrow without MONEY_MODE=live plus recorded legal sign-off; default escrow off.", "source": "register FIN-02", "cls": "money", "severity": "S1", "enforcement": "probe", "artifact": "closure_checks:FIN-02", "verify": "conda run -n myenv python -m pytest -q tests/test_h55_closures.py"},
-    {"id": "M-03", "text": "Outreach: sink/disabled by default, live blocked without D2 sign-off and passing preflight; suppression/opt-out enforced.", "source": "register REV-06", "cls": "outreach", "severity": "S1", "enforcement": "probe", "artifact": "closure_checks:REV-06", "verify": "conda run -n myenv python -m pytest -q tests/test_h55_closures.py"},
-    {"id": "M-04", "text": "No contact after opt-out; pilot ledger rejects illegal order, agent money, key reuse, contact-after-opt-out.", "source": "register H52; PROJECT_RULES outreach invariants", "cls": "outreach", "severity": "S1", "enforcement": "test", "artifact": "tests/test_h52_pilot_ledger.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h52_pilot_ledger.py"},
-    {"id": "S-01", "text": "Freeze list explicit and enforced (STR-01): data/workflows/freeze.json + check_freeze.py in CI.", "source": "register STR-01", "cls": "boundary", "severity": "S2", "enforcement": "guard", "artifact": "scripts/ops/check_freeze.py", "verify": "conda run -n myenv python scripts/ops/ci_local.py (freeze check)"},
-    {"id": "U-01", "text": "Every gate declares unit anchors; comparing/combining quantities of incompatible dimensions or bases without a declared conversion raises (H21/H58). Units attach at boundaries only, never in engine inner loops.", "source": "PROJECT_RULES §Validation data-use ledger (H21); H58", "cls": "data-integrity", "severity": "S1", "enforcement": "test", "artifact": "tests/test_h58_units.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h58_units.py"},
-    {"id": "ORC-01", "text": "Long jobs run through the durable orchestrator queue: dedupe on (code, config, manifests, seed), at most one heavy job, heartbeat stale detection, partial results never registered complete (H59).", "source": "H59 design §4; SD-028", "cls": "process", "severity": "S2", "enforcement": "test", "artifact": "tests/test_h59_orchestrator.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h59_orchestrator.py"},
-    {"id": "ORC-02", "text": "No orchestrator job type may send outreach, move money, or call a provider; entrypoints restricted to research-script roots; worker unit ships disabled (human enables).", "source": "H59 §4.10 safety; CONTRACT §2", "cls": "money", "severity": "S1", "enforcement": "test", "artifact": "tests/test_h59_orchestrator.py", "verify": "conda run -n myenv python -m pytest -q tests/test_h59_orchestrator.py (guard + unit-disabled tests)"},
-    {"id": "DUR-01", "text": "Every authoritative store is classified in the store registry with backup + integrity coverage; derived stores declare a rebuild command; unclassified stores fail the guard (H60/SD-031).", "source": "H60 §4.1-4.2; SD-031", "cls": "data-integrity", "severity": "S1", "enforcement": "guard", "artifact": "scripts/ops/store_coverage.py", "verify": "conda run -n myenv python scripts/ops/store_coverage.py --check (CI store coverage guard, healthcheck, State Brief)"}
+ "schema": "rules_registry/1",
+ "updated_at": "2026-12-15",
+ "note": "Curated single source for H55. scripts/dev/rules_registry.py validates it and derives status; do not edit status by hand.",
+ "dependency": {
+  "package": "import-linter",
+  "version": "2.17",
+  "licence": "BSD-2-Clause",
+  "grimp_version": "3.20",
+  "grimp_licence": "BSD-2-Clause",
+  "python": "3.11.17",
+  "offline_wheel": "/tmp/opencode/il_check/import_linter-2.17-py3-none-any.whl (downloaded 2026-12-10, pip install from index; wheel retained outside repo)"
+ },
+ "rules": [
+  {
+   "id": "PR-01",
+   "text": "Read only the executing handout; check prerequisites, stop if missing.",
+   "source": "PROJECT_RULES §Procedure 1",
+   "cls": "process",
+   "severity": "S3",
+   "enforcement": "manual",
+   "artifact": "system_devpt_reports/sim_twn/PROJECT_RULES.md",
+   "verify": "manual review — reason: reading discipline during a handout is not machine-observable without an over-broad session audit (H77); owner: human/harness",
+   "evidence_metric": "manual attestation",
+   "min_evidence": 0,
+   "owner": "human"
+  },
+  {
+   "id": "PR-02",
+   "text": "Host is 4-core i3, offline after download, vectorized NumPy.",
+   "source": "PROJECT_RULES §Purpose",
+   "cls": "process",
+   "severity": "S3",
+   "enforcement": "manual",
+   "artifact": "system_devpt_reports/sim_twn/PROJECT_RULES.md",
+   "verify": "manual review — reason: host capability rule (4-core i3, offline, vectorised NumPy) is an environment constraint, not a code property; a guard would only restate hardware (H77); owner: human",
+   "evidence_metric": "manual attestation",
+   "min_evidence": 0,
+   "owner": "human"
+  },
+  {
+   "id": "PR-03",
+   "text": "FireFlow never modified by SIM/TWN/SMDE handouts (economy/FF-track exception is practice, wording conflict SD-029).",
+   "source": "PROJECT_RULES §Modules; H55 amendment proposal",
+   "cls": "boundary",
+   "severity": "S1",
+   "enforcement": "manual",
+   "artifact": "system_devpt_reports/sim_twn/PROJECT_RULES.md",
+   "verify": "manual review — reason: SIM/TWN-never-touch-FireFlow needs the SD-029 amendment decision before an automatic path-scope guard can be written safely (H77); owner: human",
+   "evidence_metric": "manual attestation",
+   "min_evidence": 0,
+   "owner": "human"
+  },
+  {
+   "id": "PR-04",
+   "text": "Kernel schemas are the single source for shared envelopes.",
+   "source": "PROJECT_RULES §Modules",
+   "cls": "boundary",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "tests/test_h71_guards.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h71_guards.py -k pr04 (converted H71: kernel schemas single-source)",
+   "evidence_metric": "items examined by guard tests/test_h71_guards.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-05",
+   "text": "Never edit frozen files, digital_twins/, or popula_dyn/ outside ext/.",
+   "source": "PROJECT_RULES §Hard rules",
+   "cls": "boundary",
+   "severity": "S1",
+   "enforcement": "guard",
+   "artifact": "scripts/ops/check_freeze.py",
+   "verify": "conda run -n myenv python scripts/ops/ci_local.py (freeze check)",
+   "evidence_metric": "items examined by guard scripts/ops/check_freeze.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-06",
+   "text": "Missing is missing, never 0; every value carries provenance; tier order observed>derived>imputed>placeholder>missing; imputed/sample never anchor.",
+   "source": "PROJECT_RULES §Hard rules",
+   "cls": "evidence-tier",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "tests/test_h21_foundation.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py",
+   "evidence_metric": "test cases collected+run from tests/test_h21_foundation.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-07",
+   "text": "Never type data from memory; numbers come from fetched, checksummed sources.",
+   "source": "PROJECT_RULES §Hard rules",
+   "cls": "data-integrity",
+   "severity": "S1",
+   "enforcement": "guard",
+   "artifact": "tests/test_h71_guards.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h71_guards.py -k pr07 (converted H71: vault manifest sha256 verification)",
+   "evidence_metric": "items examined by guard tests/test_h71_guards.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-08",
+   "text": "Registered models immutable; promotion only by validation; correlation is not causation.",
+   "source": "PROJECT_RULES §Hard rules",
+   "cls": "evidence-tier",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "codebase/modules/model_discovery/registry.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py",
+   "evidence_metric": "test cases collected+run from codebase/modules/model_discovery/registry.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-09",
+   "text": "SIM output is MECHANISTIC_SCENARIO only and reaches economy scoring as hypothesis, never evidence.",
+   "source": "PROJECT_RULES §Hard rules",
+   "cls": "evidence-tier",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "codebase/modules/simulators/popula_dyn/ext/claim_adapter.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py",
+   "evidence_metric": "test cases collected+run from codebase/modules/simulators/popula_dyn/ext/claim_adapter.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-10",
+   "text": "Actuation one-way: SIM never calls FF and never writes the money ledger (SIM > economy proposal > FF gateway > human gate).",
+   "source": "PROJECT_RULES §Hard rules",
+   "cls": "boundary",
+   "severity": "S1",
+   "enforcement": "import-contract",
+   "artifact": ".importlinter",
+   "verify": "PYTHONPATH=codebase conda run -n myenv lint-imports; tests/test_integration_contract.py",
+   "evidence_metric": "import contracts verified (.importlinter sections, rc=0)",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-11",
+   "text": "FF-derived counts are sample-scope lower bounds, never city totals.",
+   "source": "PROJECT_RULES §Hard rules; CONTRACT §4",
+   "cls": "evidence-tier",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "tests/test_h61_guards.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h61_guards.py (converted H61: sample-scope usable_as_anchor=False raises)",
+   "evidence_metric": "test cases collected+run from tests/test_h61_guards.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-12",
+   "text": "Stamp model_version, data_manifest_version, fee_policy_version on every outcome; tag ledger-like rows by owning Unit.",
+   "source": "PROJECT_RULES §Hard rules; CONTRACT §5",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "probe",
+   "artifact": "codebase/modules/economy/provenance.py",
+   "verify": "closure probe INT-06 (H57 owns completeness)",
+   "evidence_metric": "closure probe evidence (codebase/modules/economy/provenance.py)",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-13",
+   "text": "No secrets or shared operator password in code, docs, or logs.",
+   "source": "PROJECT_RULES §Hard rules",
+   "cls": "boundary",
+   "severity": "S1",
+   "enforcement": "guard",
+   "artifact": "scripts/ops/secret_scan.py",
+   "verify": "conda run -n myenv python scripts/ops/ci_local.py (secret scan)",
+   "evidence_metric": "items examined by guard scripts/ops/secret_scan.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-14",
+   "text": "No scraping; no use of the shared operator login by new code.",
+   "source": "PROJECT_RULES §Hard rules",
+   "cls": "boundary",
+   "severity": "S1",
+   "enforcement": "guard",
+   "artifact": "scripts/ops/operator_login_guard.py",
+   "verify": "conda run -n myenv python scripts/ops/operator_login_guard.py --check (converted H61)",
+   "evidence_metric": "items examined by guard scripts/ops/operator_login_guard.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-15",
+   "text": "Never clip or clamp silently; record clamp contribution and flag it.",
+   "source": "PROJECT_RULES §Output integrity (H17)",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "tests/test_h17_integrity.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h17_integrity.py",
+   "evidence_metric": "test cases collected+run from tests/test_h17_integrity.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-16",
+   "text": "Validation data never used for tuning; failed validation recorded as model_gap, never hidden or averaged out.",
+   "source": "PROJECT_RULES §Output integrity (H17)",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "tests/test_h21_foundation.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py",
+   "evidence_metric": "test cases collected+run from tests/test_h21_foundation.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-17",
+   "text": "Data-use ledger: gated slices disjoint from parameter-setting slices; gates declare slices/anchors; deterministic splits; observed-only start state.",
+   "source": "PROJECT_RULES §Validation data-use ledger (H21)",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "data/reports/data_use_ledger.json",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py",
+   "evidence_metric": "test cases collected+run from data/reports/data_use_ledger.json",
+   "min_evidence": 1
+  },
+  {
+   "id": "PR-18",
+   "text": "Every run stores config, seed, git hash, manifest version.",
+   "source": "PROJECT_RULES §Hard rules",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "codebase/modules/common/run_store.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py",
+   "evidence_metric": "test cases collected+run from codebase/modules/common/run_store.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "C2-1",
+   "text": "Forbidden: SIM -> FF any transport (no HTTP client, no SQL against FF tables).",
+   "source": "CONTRACT §2",
+   "cls": "boundary",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "tests/test_integration_contract.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_integration_contract.py",
+   "evidence_metric": "test cases collected+run from tests/test_integration_contract.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "C2-2",
+   "text": "Forbidden: SIM -> money ledger or any economy write that moves money.",
+   "source": "CONTRACT §2",
+   "cls": "money",
+   "severity": "S1",
+   "enforcement": "import-contract",
+   "artifact": ".importlinter",
+   "verify": "PYTHONPATH=codebase conda run -n myenv lint-imports",
+   "evidence_metric": "import contracts verified (.importlinter sections, rc=0)",
+   "min_evidence": 1
+  },
+  {
+   "id": "C2-3",
+   "text": "Forbidden: SIM output used as evidence, anchor, or calibration target.",
+   "source": "CONTRACT §2",
+   "cls": "evidence-tier",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "codebase/modules/data_vault/anchor_guard.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h21_foundation.py tests/test_integration_contract.py",
+   "evidence_metric": "test cases collected+run from codebase/modules/data_vault/anchor_guard.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "C2-4",
+   "text": "Forbidden: FF sample counts reported as city totals.",
+   "source": "CONTRACT §2/§4",
+   "cls": "evidence-tier",
+   "severity": "S1",
+   "enforcement": "guard",
+   "artifact": "tests/test_h77_integrity.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h77_integrity.py -k c24 (H77 conversion; negative control in-test)",
+   "evidence_metric": "test cases collected+run from tests/test_h77_integrity.py (C2-4 FF sample counts are never reported as city totals; sample rows are not anchors)",
+   "min_evidence": 1
+  },
+  {
+   "id": "C2-5",
+   "text": "Forbidden: promoting an FF-derived tier for convenience, repetition, or high confidence.",
+   "source": "CONTRACT §2/§3",
+   "cls": "evidence-tier",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "tests/test_h61_guards.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h61_guards.py (converted H61: imputed tier promotion raises)",
+   "evidence_metric": "test cases collected+run from tests/test_h61_guards.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "C2-6",
+   "text": "Forbidden: secrets (.pie_operator, .sender_identity) read by new code.",
+   "source": "CONTRACT §2",
+   "cls": "boundary",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "tests/test_integration_contract.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_integration_contract.py",
+   "evidence_metric": "test cases collected+run from tests/test_integration_contract.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "C3-1",
+   "text": "FF tier mapping: only independent confirmation promotes to observed; owner metrics keep own tier; profiles cap at derived; aggregates take weakest input tier.",
+   "source": "CONTRACT §3",
+   "cls": "evidence-tier",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "tests/test_h77_integrity.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h77_integrity.py -k c31 (H77 conversion; negative control in-test)",
+   "evidence_metric": "test cases collected+run from tests/test_h77_integrity.py (C3-1 FF tier mapping (independent confirmation promotes to observed; owner metrics keep their tier; profiles cap at derived; aggregates take the weakest input tier))",
+   "min_evidence": 1
+  },
+  {
+   "id": "C4-1",
+   "text": "Every FF-derived row: scope=sample, coverage stated or null=unknown; sample rows never anchor or calibrate.",
+   "source": "CONTRACT §4",
+   "cls": "evidence-tier",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "tests/test_h61_guards.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h61_guards.py (converted H61: bare/unprovenanced sample row raises)",
+   "evidence_metric": "test cases collected+run from tests/test_h61_guards.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "C5-1",
+   "text": "Boundary outcomes carry model_version, data_manifest_version, fee_policy_version; ledger-like rows tagged by owning Unit.",
+   "source": "CONTRACT §5",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "probe",
+   "artifact": "codebase/modules/economy/provenance.py",
+   "verify": "closure probe INT-06; gaps tracked to H57",
+   "evidence_metric": "closure probe evidence (codebase/modules/economy/provenance.py)",
+   "min_evidence": 1
+  },
+  {
+   "id": "C6-1",
+   "text": "ID map contains only verified entries; unknown ids/regions return unmapped, never guessed.",
+   "source": "CONTRACT §6",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "codebase/modules/data_vault/ids.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_integration_contract.py",
+   "evidence_metric": "test cases collected+run from codebase/modules/data_vault/ids.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "HI-01",
+   "text": "Iteration history lives in kernel; record via record_iteration.py; 04_iteration_log.md and graph.json are generated, never hand-edited.",
+   "source": "HANDOVER §Core Invariants",
+   "cls": "process",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "tests/test_h61_guards.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h61_guards.py (converted H61: generated-header detector + live header)",
+   "evidence_metric": "test cases collected+run from tests/test_h61_guards.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "HI-02",
+   "text": "Git is syntactic lineage (sim@commit, scoped patterns); kernel is semantic validity (ACTIVE->HISTORICAL concept-level).",
+   "source": "HANDOVER §Core Invariants",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "tests/test_h77_integrity.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h77_integrity.py -k hi02 (H77 conversion; negative control in-test)",
+   "evidence_metric": "test cases collected+run from tests/test_h77_integrity.py (HI-02 git=syntactic lineage (sim@commit, scoped) vs kernel=semantic validity (concept-level ACTIVE->HISTORICAL))",
+   "min_evidence": 1
+  },
+  {
+   "id": "HI-03",
+   "text": "Consolidated nodes are a materialized view (<2 remaining -> HISTORICAL, else recomputed avg_delta).",
+   "source": "HANDOVER §Core Invariants",
+   "cls": "data-integrity",
+   "severity": "S3",
+   "enforcement": "guard",
+   "artifact": "tests/test_h77_integrity.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h77_integrity.py -k hi03 (H77 conversion; negative control in-test)",
+   "evidence_metric": "test cases collected+run from tests/test_h77_integrity.py (HI-03 consolidated nodes are a materialized view (<2 remaining -> HISTORICAL, else recomputed avg_delta))",
+   "min_evidence": 1
+  },
+  {
+   "id": "HI-04",
+   "text": "Single persistence: data/kernel.db (SQLite); stock ledger only in data/market.db as domain store.",
+   "source": "HANDOVER §Core Invariants; AGENTS.md",
+   "cls": "boundary",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "tests/test_store_ownership.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_store_ownership.py",
+   "evidence_metric": "test cases collected+run from tests/test_store_ownership.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "HI-05",
+   "text": "Research batches auto-register one kernel episode finding; contradictions gate new research.",
+   "source": "HANDOVER §Core Invariants",
+   "cls": "process",
+   "severity": "S3",
+   "enforcement": "guard",
+   "artifact": "tests/test_h71_guards.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h71_guards.py -k hi05 (converted H71: episode finding auto-register, scratch subprocess)",
+   "evidence_metric": "items examined by guard tests/test_h71_guards.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "HI-06",
+   "text": "Closed means an executable check exists and passes (H55 closure rule); otherwise flag UNVERIFIED CLOSURE.",
+   "source": "HANDOVER/batch3 review; H55 §4.3",
+   "cls": "process",
+   "severity": "S1",
+   "enforcement": "guard",
+   "artifact": "scripts/dev/rules_registry.py",
+   "verify": "conda run -n myenv python scripts/dev/rules_registry.py --check",
+   "evidence_metric": "items examined by guard scripts/dev/rules_registry.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "M-01",
+   "text": "Money: MONEY_MODE disabled|test|live, global kill switch, aggregate daily cap at ledger level.",
+   "source": "register FIN-01 (FF lib/money.js)",
+   "cls": "money",
+   "severity": "S1",
+   "enforcement": "probe",
+   "artifact": "closure_checks:FIN-01",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h55_closures.py",
+   "evidence_metric": "closure probe evidence (closure_checks:FIN-01)",
+   "min_evidence": 1
+  },
+  {
+   "id": "M-02",
+   "text": "No escrow without MONEY_MODE=live plus recorded legal sign-off; default escrow off.",
+   "source": "register FIN-02",
+   "cls": "money",
+   "severity": "S1",
+   "enforcement": "probe",
+   "artifact": "closure_checks:FIN-02",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h55_closures.py",
+   "evidence_metric": "closure probe evidence (closure_checks:FIN-02)",
+   "min_evidence": 1
+  },
+  {
+   "id": "M-03",
+   "text": "Outreach: sink/disabled by default, live blocked without D2 sign-off and passing preflight; suppression/opt-out enforced.",
+   "source": "register REV-06",
+   "cls": "outreach",
+   "severity": "S1",
+   "enforcement": "probe",
+   "artifact": "closure_checks:REV-06",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h55_closures.py",
+   "evidence_metric": "closure probe evidence (closure_checks:REV-06)",
+   "min_evidence": 1
+  },
+  {
+   "id": "M-04",
+   "text": "No contact after opt-out; pilot ledger rejects illegal order, agent money, key reuse, contact-after-opt-out.",
+   "source": "register H52; PROJECT_RULES outreach invariants",
+   "cls": "outreach",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "tests/test_h52_pilot_ledger.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h52_pilot_ledger.py",
+   "evidence_metric": "test cases collected+run from tests/test_h52_pilot_ledger.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "S-01",
+   "text": "Freeze list explicit and enforced (STR-01): data/workflows/freeze.json + check_freeze.py in CI.",
+   "source": "register STR-01",
+   "cls": "boundary",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "scripts/ops/check_freeze.py",
+   "verify": "conda run -n myenv python scripts/ops/ci_local.py (freeze check)",
+   "evidence_metric": "items examined by guard scripts/ops/check_freeze.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "U-01",
+   "text": "Every gate declares unit anchors; comparing/combining quantities of incompatible dimensions or bases without a declared conversion raises (H21/H58). Units attach at boundaries only, never in engine inner loops.",
+   "source": "PROJECT_RULES §Validation data-use ledger (H21); H58",
+   "cls": "data-integrity",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "tests/test_h58_units.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h58_units.py",
+   "evidence_metric": "test cases collected+run from tests/test_h58_units.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "ORC-01",
+   "text": "Long jobs run through the durable orchestrator queue: dedupe on (code, config, manifests, seed), at most one heavy job, heartbeat stale detection, partial results never registered complete (H59).",
+   "source": "H59 design §4; SD-028",
+   "cls": "process",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "tests/test_h59_orchestrator.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h59_orchestrator.py",
+   "evidence_metric": "test cases collected+run from tests/test_h59_orchestrator.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "ORC-02",
+   "text": "No orchestrator job type may send outreach, move money, or call a provider; entrypoints restricted to research-script roots; worker unit ships disabled (human enables).",
+   "source": "H59 §4.10 safety; CONTRACT §2",
+   "cls": "money",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "tests/test_h59_orchestrator.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h59_orchestrator.py (guard + unit-disabled tests)",
+   "evidence_metric": "test cases collected+run from tests/test_h59_orchestrator.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "DUR-01",
+   "text": "Every authoritative store is classified in the store registry with backup + integrity coverage; derived stores declare a rebuild command; unclassified stores fail the guard (H60/SD-031).",
+   "source": "H60 §4.1-4.2; SD-031",
+   "cls": "data-integrity",
+   "severity": "S1",
+   "enforcement": "guard",
+   "artifact": "scripts/ops/store_coverage.py",
+   "verify": "conda run -n myenv python scripts/ops/store_coverage.py --check (CI store coverage guard, healthcheck, State Brief)",
+   "evidence_metric": "items examined by guard scripts/ops/store_coverage.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "TST-01",
+   "text": "Tests must not touch live stores: autouse guard fails any connect to a mutable live DB (workspace data/) unless allow-listed read-only with justification; reference stores are forced read-only; the kernel_db singleton is swapped to scratch per test (H65/SD-037).",
+   "source": "H65 §4.1/§4.7; SD-037",
+   "cls": "data-integrity",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "tests/conftest.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h65_store_guard.py (guard + negative control)",
+   "evidence_metric": "test cases collected+run from tests/conftest.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "TST-02",
+   "text": "Enforcement-layer tests must be hermetic: no PATH, cwd, env or shared-state dependence; subprocesses invoked via sys.executable with explicit env (H65 flaky-guard root cause: PATH-dependent lint-imports console script).",
+   "source": "H65 §4.3/§4.7; SD-037",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "tests/test_h55_rules_registry.py",
+   "verify": "50-repetition mixed-batch harness for test_deliberate_scratch_violation_breaks_contract (H65 completion report §10 evidence)",
+   "evidence_metric": "test cases collected+run from tests/test_h55_rules_registry.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "SIG-01",
+   "text": "No safeguard may depend on an unset variable without turning red: unresolved FireFlow path and any stale authoritative backup set (data/workspace/fireflow) surface as issues, never silent skips; per-set freshness is never masked by another set's manifest (H66/SD-038).",
+   "source": "H66 §4.1/§4.2/§4.7; SD-038",
+   "cls": "data-integrity",
+   "severity": "S1",
+   "enforcement": "test",
+   "artifact": "tests/test_h66_durability_signals.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h66_durability_signals.py (negative controls: unresolved=red, fresh workspace does not mask stale data)",
+   "evidence_metric": "test cases collected+run from tests/test_h66_durability_signals.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "MOD-01",
+   "text": "Every module directory carries a mission descriptor (module.json: purpose/class/mission_level/pillars/entrypoints/stores/tests/invariants-or-exemption/stamps/units/owner/last_verified from code/docs, UNK allowed); legacy baseline modules are grandfathered with gaps listed in the State Brief, new modules must be complete or admission fails (H69/SD-041).",
+   "source": "H69 §4.1/§4.7; SD-041",
+   "cls": "process",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "scripts/dev/rules_registry.py",
+   "verify": "conda run -n myenv python scripts/dev/rules_registry.py --check (admission guard + grandfather gaps; negative control tests/test_h69_mission.py)",
+   "evidence_metric": "items examined by guard scripts/dev/rules_registry.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "MOD-02",
+   "text": "Every capability in capability_registry.yaml carries mission attributes (mission_level, pillars, disposition, strategic_value+rationale, evidence_confidence, consumers, last_verified; UNK allowed but counted) with hash-parity CI green (H69/SD-041).",
+   "source": "H69 §4.2/§4.7; SD-041",
+   "cls": "doc",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "tests/test_h69_mission.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h69_mission.py (100% attribute coverage incl UNK counted; capability_graph --check parity)",
+   "evidence_metric": "test cases collected+run from tests/test_h69_mission.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "MOD-03",
+   "text": "Mission attributes use the nine CCI pillars: capability/module mission_pillars subset of capability_spec.PILLARS or UNK; owner_group kept separately; serves_as in {measure, act, support}; non-UNK requires an evidence pointer (H72/SD-045). H84/SD-059: cross_cutting is a first-class value allowed only for infrastructure capabilities (owner_group in INFRA_OWNER_GROUPS) or modules listing >=3 CCI pillars; every UNK carries mission_role_reason.",
+   "source": "H72/SD-045 + H84/SD-059",
+   "cls": "doc",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "tests/test_h72_pillars.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h72_pillars.py tests/test_h84_self_map.py (guards: owner-group value, single-purpose cross_cutting, UNK-without-reason all fail)",
+   "evidence_metric": "items examined by guard tests/test_h72_pillars.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "SEC-01",
+   "text": "Every remaining FireFlow npm advisory has a recorded decision (fixed or accepted with owner/date/expiry/reason) in the accepted-risk register.",
+   "source": "H76 / SD-052",
+   "cls": "boundary",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "scripts/dev/check_ff_accepted_risks.py",
+   "verify": "conda run -n myenv python scripts/dev/check_ff_accepted_risks.py --check",
+   "evidence_metric": "advisories examined by guard scripts/dev/check_ff_accepted_risks.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "SEC-02",
+   "text": "A local `.env*` file is skipped by the secret scan only when it is untracked AND gitignored; a tracked `.env` is scanned (`.env.example` is always scanned).",
+   "source": "H78 / H70 ratification",
+   "cls": "boundary",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "tests/test_h78_docs_hygiene.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h78_docs_hygiene.py -k env_skip",
+   "evidence_metric": "env-skip cases (untracked+ignored, tracked, not-ignored, example) collected and run",
+   "min_evidence": 1
+  },
+  {
+   "id": "MECH-01",
+   "text": "Mechanism changes require a hashed pre-registration recorded before implementation and an ablation baseline-equality test (mechanism off reproduces the pre-mechanism rows exactly).",
+   "source": "D8prime protocol / H79",
+   "cls": "boundary",
+   "severity": "S2",
+   "enforcement": "test",
+   "artifact": "tests/test_h79_k3.py",
+   "verify": "conda run -n myenv python -m pytest -q tests/test_h79_k3.py",
+   "evidence_metric": "test cases collected+run from tests/test_h79_k3.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "TST-03",
+   "text": "No test leaves CI permanently: a test may move to the slow tier (scheduled cadence run, staleness RED) or be retired only with a registry entry (reason, replacement coverage, approver); moving files to legacy folders is not a retirement.",
+   "source": "H80 / SD-055",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "scripts/dev/check_test_tiers.py",
+   "verify": "conda run -n myenv python scripts/dev/check_test_tiers.py --check",
+   "evidence_metric": "tests examined by guard scripts/dev/check_test_tiers.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "CLM-01",
+   "text": "Every deliverable referenced in a handout completion block resolves (EXISTS/MOVED) or is allow-listed in deliverable_resolutions.json as REPLACED/RETIRED/ACCEPTED_MISSING with reason + expiry; an empty reference set is RED (non-vacuity) (H85/SD-060).",
+   "source": "H85 / SD-060",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "scripts/dev/check_deliverables.py",
+   "verify": "conda run -n myenv python scripts/dev/check_deliverables.py --check",
+   "evidence_metric": "references examined by guard scripts/dev/check_deliverables.py",
+   "min_evidence": 1
+  },
+  {
+   "id": "PRIV-01",
+   "text": "Contact-identifying pilot data has a retention class and an erasure path: every economy table with contact-bearing columns appears in the H86 privacy data map (modules.economy.privacy DATA_STORES) with classification + retention class + erasure method; retention periods are PLACEHOLDER-FOR-COUNSEL until a human records decided_by/decided_at; DSAR erase/expire execution requires dry-run, prior-state copy, audit entry and recorded approval (H86/SD-061).",
+   "source": "H86 / SD-061",
+   "cls": "data-integrity",
+   "severity": "S2",
+   "enforcement": "guard",
+   "artifact": "scripts/dev/check_privacy_map.py",
+   "verify": "conda run -n myenv python scripts/dev/check_privacy_map.py --check",
+   "evidence_metric": "mapped stores examined by guard scripts/dev/check_privacy_map.py",
+   "min_evidence": 1
+  }
+ ],
+ "closures": {
+  "INT-01": {
+   "check_id": "closure:INT-01",
+   "probe": "int01_cross_process",
+   "evidence": "H54 cross-process result 26/26 (system_devpt_reports/sim_twn/cross_process_result.json)"
+  },
+  "INT-02": {
+   "check_id": "closure:INT-02",
+   "probe": "int02_agent_identity",
+   "evidence": "PIE agent_identity scopes + FF pie/agent_account.js scope guards"
+  },
+  "INT-04": {
+   "check_id": "closure:INT-04",
+   "probe": "int04_store_ownership",
+   "evidence": "store_ownership.py declaration + ledger default path economy.db; tests/test_store_ownership.py"
+  },
+  "INT-06": {
+   "check_id": "closure:INT-06",
+   "probe": "int06_provenance",
+   "evidence": "economy/provenance.py stamps; fiscal_runs completeness gap tracked to H57"
+  },
+  "FIN-01": {
+   "check_id": "closure:FIN-01",
+   "probe": "fin01_money_switch",
+   "evidence": "FF lib/money.js MONEY_MODE + kill switch + cap symbols (external probe)"
+  },
+  "FIN-02": {
+   "check_id": "closure:FIN-02",
+   "probe": "fin02_escrow_gate",
+   "evidence": "FF money/contracts escrow_mode gate symbols (external probe)"
+  },
+  "FIN-04": {
+   "check_id": "closure:FIN-04",
+   "probe": "fin04_sqlite_durability",
+   "evidence": "ledger WAL+busy_timeout (H61 upgrade) + kernel busy_timeout + backup.py + H40 tests; probe VERIFIED"
+  },
+  "OPS-01": {
+   "check_id": "closure:OPS-01",
+   "probe": "ops01_ops_story",
+   "evidence": "ci_local 12 steps + backup/healthcheck; off-machine D1 still UNSATISFIED (partial)"
+  },
+  "REV-06": {
+   "check_id": "closure:REV-06",
+   "probe": "rev06_outreach_gate",
+   "evidence": "FF outreach_policy OUTREACH_MODE/live gate + PIE funnel sink defaults (partial: D2 open)"
+  },
+  "DBT-02": {
+   "check_id": "closure:DBT-02",
+   "probe": "dbt02_live_paths",
+   "evidence": "storage.live_paths() agrees with topic store"
+  },
+  "DBT-03": {
+   "check_id": "closure:DBT-03",
+   "probe": "dbt03_relation_vocab",
+   "evidence": "relation_vocab.normalize_relation refutes->contradicts"
+  },
+  "REV-02": {
+   "check_id": "closure:REV-02",
+   "probe": "rev02_gem_import",
+   "evidence": "gem_csv.parse on scratch CSV (H61 probe); Udyam/ONDC human-assisted by design"
+  },
+  "REV-03": {
+   "check_id": "closure:REV-03",
+   "probe": "rev03_delivery",
+   "evidence": "delivery.assign_executors/capacity_plan/cost_per_verified_record behavioural (H61 probe)"
+  },
+  "KRN-08": {
+   "check_id": "closure:KRN-08",
+   "probe": "krn08_episodic_persisted",
+   "evidence": "_persisted_episodic reads kernel.db episodic objects across restart (H61 probe)"
+  },
+  "SIM-01": {
+   "check_id": "closure:SIM-01",
+   "probe": "sim01_scale_invariance",
+   "evidence": "scale_invariance API + level_drift on stored baselines; probe PARTIAL (baselines not re-derived)"
+  },
+  "TWN-01": {
+   "check_id": "closure:TWN-01",
+   "probe": "twn01_twin_coverage",
+   "evidence": "twin series cited-row counts vs gaps manifest; probe PARTIAL while field gaps remain (H61 probe)"
+  },
+  "DBT-01": {
+   "check_id": "closure:DBT-01",
+   "probe": "dbt01_graph_instruction",
+   "evidence": "debate README derived-view warning, no hand-create instruction (H61 probe)"
+  },
+  "FIN-03": {
+   "check_id": "closure:FIN-03",
+   "probe": "fin03_tax_invoice",
+   "evidence": "FF lib/tax.js GSTIN/CGST/TDS/buildInvoice/caExport symbols (H61 static probe)"
+  },
+  "FIN-05": {
+   "check_id": "closure:FIN-05",
+   "probe": "fin05_reconciliation",
+   "evidence": "FF lib/reconciliation.js provider_statements + aging (H61 static probe)"
+  },
+  "FIN-08": {
+   "check_id": "closure:FIN-08",
+   "probe": "fin08_state_triggers",
+   "evidence": "FF ledger.js status triggers + idempotency_key (H61 static probe)"
+  },
+  "INT-03": {
+   "check_id": "closure:INT-03",
+   "probe": "int03_cli_contract",
+   "evidence": "PIE cli_contract UNSCORED/version + FF pipeline_contract.js (H61 probe)"
+  },
+  "INT-05": {
+   "check_id": "closure:INT-05",
+   "probe": "int05_economic_tools",
+   "evidence": "economic_ops.py economic_* tool defs >=12 (H61 probe)"
+  },
+  "REV-04": {
+   "check_id": "closure:REV-04",
+   "probe": "rev04_qc",
+   "evidence": "qc.policy() blind/gold/sampling/SLA behavioural (H61 probe)"
+  },
+  "REV-07": {
+   "check_id": "closure:REV-07",
+   "probe": "rev07_portal",
+   "evidence": "PIE portal.py magic-link + economy_routes /api/portal accept->invoice (H61 probe)"
+  },
+  "DUR-01": {
+   "check_id": "closure:DUR-01",
+   "probe": "dur01_no_live_copy",
+   "evidence": "check_db_copy findings=0 + backup.py online API; loophole id distinct from H60 rule DUR-01 (H61 probe)"
+  },
+  "STR-01": {
+   "check_id": "closure:STR-01",
+   "probe": "str01_freeze_enforced",
+   "evidence": "freeze_manifest.check() clean + CI freeze step wired (H61 probe)"
+  },
+  "KRN-01": {
+   "check_id": "closure:KRN-01",
+   "probe": "krn01_activation_debt",
+   "evidence": "capability_registry.report() counts by status + deprecation candidates (69 entries)"
+  },
+  "KRN-02": {
+   "check_id": "closure:KRN-02",
+   "probe": "krn02_relation_retriever",
+   "evidence": "RelationRetriever.explain/city_summary over typed edges (behavioral, fake memory)"
+  },
+  "KRN-03": {
+   "check_id": "closure:KRN-03",
+   "probe": "krn03_contradiction_eval",
+   "evidence": "contradiction_eval.measure() FN/FP on labeled corpus; embedding sidecar-only"
+  },
+  "KRN-04": {
+   "check_id": "closure:KRN-04",
+   "probe": "krn04_write_concurrency",
+   "evidence": "scratch KernelDB PRAGMAs: busy_timeout>=1000 + journal_mode=WAL"
+  },
+  "KRN-05": {
+   "check_id": "closure:KRN-05",
+   "probe": "krn05_manual_restamped",
+   "evidence": "usage.md Last verified date (<=30d) + smoke_kernel.py present"
+  },
+  "KRN-06": {
+   "check_id": "closure:KRN-06",
+   "probe": "krn06_evidence_ladder",
+   "evidence": "claim_strength.check/enforce: overstated downgrades, legit VALIDATED_OOS"
+  },
+  "SIM-02": {
+   "check_id": "closure:SIM-02",
+   "probe": "sim02_param_identity",
+   "evidence": "simulation_version.run_key param/seed sensitivity + same_regime"
+  },
+  "SIM-03": {
+   "check_id": "closure:SIM-03",
+   "probe": "sim03_domain_packs",
+   "evidence": "popula_dyn domain.PROFILES agrarian|urban + urban defaults (firms/power/water)"
+  },
+  "DBT-04": {
+   "check_id": "closure:DBT-04",
+   "probe": "dbt04_topic_compiler",
+   "evidence": "llm_compiler: no stale hardcoded path; build_batch_spec behavioral"
+  },
+  "DBT-05": {
+   "check_id": "closure:DBT-05",
+   "probe": "dbt05_chroma_path",
+   "evidence": "vector_store._persist_dir() absolute, CWD-independent"
+  },
+  "DBT-08": {
+   "check_id": "closure:DBT-08",
+   "probe": "dbt08_challenge_independence",
+   "evidence": "economy/challenge.py zero argu_god imports (AST) + decision in docstring"
+  },
+  "OPS-02": {
+   "check_id": "closure:OPS-02",
+   "probe": "ops02_ci_described",
+   "evidence": ".github/workflows/ci.yml steps: secret/containment/path/freeze/dbcopy/smoke/fast"
+  },
+  "OPS-03": {
+   "check_id": "closure:OPS-03",
+   "probe": "ops03_secrets_handling",
+   "evidence": "secret_scan detects planted key + .env.example clean; FF JWT<32 refusal static"
+  },
+  "OPS-04": {
+   "check_id": "closure:OPS-04",
+   "probe": "ops04_audit_chain",
+   "evidence": "AuditLog SHA-256 hash chain (H71 fix): scratch tamper detected; approvals-table gap PARTIAL"
+  },
+  "OPS-07": {
+   "check_id": "closure:OPS-07",
+   "probe": "ops07_llm_spend",
+   "evidence": "llm_cost Budget.exceeded + CostLog scratch rows (behavioral)"
+  },
+  "DOC-03": {
+   "check_id": "closure:DOC-03",
+   "probe": "doc03_stale_rows",
+   "evidence": "kernel README 'vendoring deferred' absent; usage.md dated"
+  },
+  "STR-05": {
+   "check_id": "closure:STR-05",
+   "probe": "str05_approval_tiers",
+   "evidence": "approvals classify/CHARTER/DEV_LADDER + self-approve refusal (behavioral)"
+  }
+ },
+ "retired_rules": [],
+ "rule_index": [
+  "C2-1",
+  "C2-2",
+  "C2-3",
+  "C2-4",
+  "C2-5",
+  "C2-6",
+  "C3-1",
+  "C4-1",
+  "C5-1",
+  "C6-1",
+  "DUR-01",
+  "HI-01",
+  "HI-02",
+  "HI-03",
+  "HI-04",
+  "HI-05",
+  "HI-06",
+  "M-01",
+  "M-02",
+  "M-03",
+  "M-04",
+  "MOD-01",
+  "MOD-02",
+  "MOD-03",
+  "ORC-01",
+  "ORC-02",
+  "PR-01",
+  "PR-02",
+  "PR-03",
+  "PR-04",
+  "PR-05",
+  "PR-06",
+  "PR-07",
+  "PR-08",
+  "PR-09",
+  "PR-10",
+  "PR-11",
+  "PR-12",
+  "PR-13",
+  "PR-14",
+  "PR-15",
+  "PR-16",
+  "PR-17",
+  "PR-18",
+  "S-01",
+  "SEC-01",
+  "SEC-02",
+  "MECH-01",
+  "TST-03",
+  "SIG-01",
+  "TST-01",
+  "TST-02",
+  "U-01",
+  "CLM-01",
+  "PRIV-01"
+ ],
+ "architecture_baseline": {
+  "sccs": [
+   [
+    "kernel.compression_engine",
+    "kernel.git_version",
+    "kernel.memory.memory_engine",
+    "kernel.memory.semantic_memory",
+    "kernel.persistence.db",
+    "kernel.simulation_version",
+    "kernel.utils.logger",
+    "kernel.validity"
+   ],
+   [
+    "modules.stock_analyser.backtest.validation",
+    "modules.stock_analyser.ml.strategies",
+    "modules.stock_analyser.research.alpha_screen",
+    "modules.stock_analyser.research.falsify",
+    "modules.stock_analyser.research.scoring"
+   ],
+   [
+    "modules.stock_analyser.connector",
+    "modules.stock_analyser.research.dedup",
+    "modules.stock_analyser.research.job"
+   ]
   ],
-  "closures": {
-    "INT-01": {"check_id": "closure:INT-01", "probe": "int01_cross_process", "evidence": "H54 cross-process result 26/26 (system_devpt_reports/sim_twn/cross_process_result.json)"},
-    "INT-02": {"check_id": "closure:INT-02", "probe": "int02_agent_identity", "evidence": "PIE agent_identity scopes + FF pie/agent_account.js scope guards"},
-    "INT-04": {"check_id": "closure:INT-04", "probe": "int04_store_ownership", "evidence": "store_ownership.py declaration + ledger default path economy.db; tests/test_store_ownership.py"},
-    "INT-06": {"check_id": "closure:INT-06", "probe": "int06_provenance", "evidence": "economy/provenance.py stamps; fiscal_runs completeness gap tracked to H57"},
-    "FIN-01": {"check_id": "closure:FIN-01", "probe": "fin01_money_switch", "evidence": "FF lib/money.js MONEY_MODE + kill switch + cap symbols (external probe)"},
-    "FIN-02": {"check_id": "closure:FIN-02", "probe": "fin02_escrow_gate", "evidence": "FF money/contracts escrow_mode gate symbols (external probe)"},
-    "FIN-04": {"check_id": "closure:FIN-04", "probe": "fin04_sqlite_durability", "evidence": "ledger WAL+busy_timeout (H61 upgrade) + kernel busy_timeout + backup.py + H40 tests; probe VERIFIED"},
-    "OPS-01": {"check_id": "closure:OPS-01", "probe": "ops01_ops_story", "evidence": "ci_local 12 steps + backup/healthcheck; off-machine D1 still UNSATISFIED (partial)"},
-    "REV-06": {"check_id": "closure:REV-06", "probe": "rev06_outreach_gate", "evidence": "FF outreach_policy OUTREACH_MODE/live gate + PIE funnel sink defaults (partial: D2 open)"},
-    "DBT-02": {"check_id": "closure:DBT-02", "probe": "dbt02_live_paths", "evidence": "storage.live_paths() agrees with topic store"},
-    "DBT-03": {"check_id": "closure:DBT-03", "probe": "dbt03_relation_vocab", "evidence": "relation_vocab.normalize_relation refutes->contradicts"},
-    "REV-02": {"check_id": "closure:REV-02", "probe": "rev02_gem_import", "evidence": "gem_csv.parse on scratch CSV (H61 probe); Udyam/ONDC human-assisted by design"},
-    "REV-03": {"check_id": "closure:REV-03", "probe": "rev03_delivery", "evidence": "delivery.assign_executors/capacity_plan/cost_per_verified_record behavioural (H61 probe)"},
-    "KRN-08": {"check_id": "closure:KRN-08", "probe": "krn08_episodic_persisted", "evidence": "_persisted_episodic reads kernel.db episodic objects across restart (H61 probe)"},
-    "SIM-01": {"check_id": "closure:SIM-01", "probe": "sim01_scale_invariance", "evidence": "scale_invariance API + level_drift on stored baselines; probe PARTIAL (baselines not re-derived)"},
-    "TWN-01": {"check_id": "closure:TWN-01", "probe": "twn01_twin_coverage", "evidence": "twin series cited-row counts vs gaps manifest; probe PARTIAL while field gaps remain (H61 probe)"},
-    "DBT-01": {"check_id": "closure:DBT-01", "probe": "dbt01_graph_instruction", "evidence": "debate README derived-view warning, no hand-create instruction (H61 probe)"},
-    "FIN-03": {"check_id": "closure:FIN-03", "probe": "fin03_tax_invoice", "evidence": "FF lib/tax.js GSTIN/CGST/TDS/buildInvoice/caExport symbols (H61 static probe)"},
-    "FIN-05": {"check_id": "closure:FIN-05", "probe": "fin05_reconciliation", "evidence": "FF lib/reconciliation.js provider_statements + aging (H61 static probe)"},
-    "FIN-08": {"check_id": "closure:FIN-08", "probe": "fin08_state_triggers", "evidence": "FF ledger.js status triggers + idempotency_key (H61 static probe)"},
-    "INT-03": {"check_id": "closure:INT-03", "probe": "int03_cli_contract", "evidence": "PIE cli_contract UNSCORED/version + FF pipeline_contract.js (H61 probe)"},
-    "INT-05": {"check_id": "closure:INT-05", "probe": "int05_economic_tools", "evidence": "economic_ops.py economic_* tool defs >=12 (H61 probe)"},
-    "REV-04": {"check_id": "closure:REV-04", "probe": "rev04_qc", "evidence": "qc.policy() blind/gold/sampling/SLA behavioural (H61 probe)"},
-    "REV-07": {"check_id": "closure:REV-07", "probe": "rev07_portal", "evidence": "PIE portal.py magic-link + economy_routes /api/portal accept->invoice (H61 probe)"},
-    "DUR-01": {"check_id": "closure:DUR-01", "probe": "dur01_no_live_copy", "evidence": "check_db_copy findings=0 + backup.py online API; loophole id distinct from H60 rule DUR-01 (H61 probe)"},
-    "STR-01": {"check_id": "closure:STR-01", "probe": "str01_freeze_enforced", "evidence": "freeze_manifest.check() clean + CI freeze step wired (H61 probe)"}
-  },
-  "retired_rules": [],
-  "rule_index": ["PR-01", "PR-02", "PR-03", "PR-04", "PR-05", "PR-06", "PR-07", "PR-08", "PR-09", "PR-10", "PR-11", "PR-12", "PR-13", "PR-14", "PR-15", "PR-16", "PR-17", "PR-18", "C2-1", "C2-2", "C2-3", "C2-4", "C2-5", "C2-6", "C3-1", "C4-1", "C5-1", "C6-1", "HI-01", "HI-02", "HI-03", "HI-04", "HI-05", "HI-06", "M-01", "M-02", "M-03", "M-04", "S-01", "U-01", "ORC-01", "ORC-02", "DUR-01"],
-  "architecture_baseline": {"sccs": [["kernel.compression_engine", "kernel.git_version", "kernel.memory.memory_engine", "kernel.memory.semantic_memory", "kernel.persistence.db", "kernel.simulation_version", "kernel.utils.logger", "kernel.validity"], ["modules.stock_analyser.backtest.validation", "modules.stock_analyser.ml.strategies", "modules.stock_analyser.research.alpha_screen", "modules.stock_analyser.research.falsify", "modules.stock_analyser.research.scoring"], ["modules.stock_analyser.connector", "modules.stock_analyser.research.dedup", "modules.stock_analyser.research.job"]], "intra_edges": ["kernel.compression_engine->kernel.memory.memory_engine", "kernel.compression_engine->kernel.memory.semantic_memory", "kernel.compression_engine->kernel.persistence.db", "kernel.compression_engine->kernel.simulation_version", "kernel.compression_engine->kernel.validity", "kernel.git_version->kernel.utils.logger", "kernel.memory.memory_engine->kernel.persistence.db", "kernel.memory.memory_engine->kernel.utils.logger", "kernel.memory.semantic_memory->kernel.memory.memory_engine", "kernel.memory.semantic_memory->kernel.utils.logger", "kernel.persistence.db->kernel.simulation_version", "kernel.persistence.db->kernel.utils.logger", "kernel.simulation_version->kernel.git_version", "kernel.simulation_version->kernel.persistence.db", "kernel.simulation_version->kernel.utils.logger", "kernel.simulation_version->kernel.validity", "kernel.utils.logger->kernel.persistence.db", "kernel.validity->kernel.compression_engine", "kernel.validity->kernel.memory.memory_engine", "kernel.validity->kernel.memory.semantic_memory", "kernel.validity->kernel.persistence.db", "kernel.validity->kernel.simulation_version", "kernel.validity->kernel.utils.logger", "modules.stock_analyser.backtest.validation->modules.stock_analyser.research.falsify", "modules.stock_analyser.backtest.validation->modules.stock_analyser.research.scoring", "modules.stock_analyser.connector->modules.stock_analyser.research.job", "modules.stock_analyser.ml.strategies->modules.stock_analyser.backtest.validation", "modules.stock_analyser.ml.strategies->modules.stock_analyser.research.falsify", "modules.stock_analyser.ml.strategies->modules.stock_analyser.research.scoring", "modules.stock_analyser.research.alpha_screen->modules.stock_analyser.backtest.validation", "modules.stock_analyser.research.dedup->modules.stock_analyser.research.job", "modules.stock_analyser.research.falsify->modules.stock_analyser.backtest.validation", "modules.stock_analyser.research.falsify->modules.stock_analyser.ml.strategies", "modules.stock_analyser.research.job->modules.stock_analyser.connector", "modules.stock_analyser.research.job->modules.stock_analyser.research.dedup", "modules.stock_analyser.research.scoring->modules.stock_analyser.research.alpha_screen"]},
-  "guards": {
-    "unit_baseline_tables": ["approvals", "ff_inbox", "fiscal_runs", "opportunities", "proposals", "prospects", "runner_runs", "tasks", "transactions"],
-    "descriptor_allowlist": [],
-    "admission_baseline_modules": ["argu_god", "astro_chart", "codebase_atlas", "common", "content_planner", "data_vault", "digital_twins", "economy", "graph_editor", "graph_rag", "model_discovery", "orchestrator", "recipie_maker", "simulators", "stock_analyser", "virtual_silicon", "simulators/popula_dyn"]
-  },
-  "import_contracts": {"config": ".importlinter", "enabled": true, "exceptions": [{"import": "modules.simulators.popula_dyn.ext.governance.actions -> modules.economy.pie_protocol", "justification": "CONTRACT §2 allows SIM -> economy proposal via pie_protocol.build_proposal; ledger writers remain forbidden"}]},
-  "invariants": [
-    {"machine": "OutboxMachine", "target": "H56(a) outbox/poller", "rules": ["PR-10", "C2-1", "C2-2"], "file": "tests/test_h56_outbox_pilot.py", "fast": "derandomized 20 ex/25 steps", "deep": "120 ex/60 steps (H56_PROFILE=deep)"},
-    {"machine": "PilotMachine", "target": "H56(b) pilot ledger", "rules": ["M-03", "M-04"], "file": "tests/test_h56_outbox_pilot.py", "fast": "derandomized 20 ex/25 steps", "deep": "120 ex/60 steps"},
-    {"machine": "OutreachMachine", "target": "H56(c) outreach cap/gate", "rules": ["M-03", "M-04"], "file": "tests/test_h56_outreach_approvals.py", "fast": "derandomized 20 ex/25 steps", "deep": "120 ex/60 steps"},
-    {"machine": "ApprovalsMachine", "target": "H56(d) approvals tiers", "rules": ["M-01", "M-02"], "file": "tests/test_h56_outreach_approvals.py", "fast": "derandomized 20 ex/25 steps", "deep": "120 ex/60 steps"},
-    {"machine": "TierMachine", "target": "H56(e) provenance tiers", "rules": ["PR-06", "C2-3", "C3-1", "C4-1"], "file": "tests/test_h56_tiers_datause_claims.py", "fast": "derandomized 20 ex/25 steps", "deep": "120 ex/60 steps"},
-    {"machine": "DataUseMachine", "target": "H56(f) data-use ledger", "rules": ["PR-16", "PR-17"], "file": "tests/test_h56_tiers_datause_claims.py", "fast": "derandomized 20 ex/25 steps", "deep": "120 ex/60 steps"},
-    {"machine": "claim_ladder property", "target": "H56(g) claim ladder (frozen, read-only)", "rules": ["PR-09"], "file": "tests/test_h56_tiers_datause_claims.py", "fast": "@given 150 ex derandomized", "deep": "same @given under deep profile"}
+  "intra_edges": [
+   "kernel.compression_engine->kernel.memory.memory_engine",
+   "kernel.compression_engine->kernel.memory.semantic_memory",
+   "kernel.compression_engine->kernel.persistence.db",
+   "kernel.compression_engine->kernel.simulation_version",
+   "kernel.compression_engine->kernel.validity",
+   "kernel.git_version->kernel.utils.logger",
+   "kernel.memory.memory_engine->kernel.persistence.db",
+   "kernel.memory.memory_engine->kernel.utils.logger",
+   "kernel.memory.semantic_memory->kernel.memory.memory_engine",
+   "kernel.memory.semantic_memory->kernel.utils.logger",
+   "kernel.persistence.db->kernel.simulation_version",
+   "kernel.persistence.db->kernel.utils.logger",
+   "kernel.simulation_version->kernel.git_version",
+   "kernel.simulation_version->kernel.persistence.db",
+   "kernel.simulation_version->kernel.utils.logger",
+   "kernel.simulation_version->kernel.validity",
+   "kernel.utils.logger->kernel.persistence.db",
+   "kernel.validity->kernel.compression_engine",
+   "kernel.validity->kernel.memory.memory_engine",
+   "kernel.validity->kernel.memory.semantic_memory",
+   "kernel.validity->kernel.persistence.db",
+   "kernel.validity->kernel.simulation_version",
+   "kernel.validity->kernel.utils.logger",
+   "modules.stock_analyser.backtest.validation->modules.stock_analyser.research.falsify",
+   "modules.stock_analyser.backtest.validation->modules.stock_analyser.research.scoring",
+   "modules.stock_analyser.connector->modules.stock_analyser.research.job",
+   "modules.stock_analyser.ml.strategies->modules.stock_analyser.backtest.validation",
+   "modules.stock_analyser.ml.strategies->modules.stock_analyser.research.falsify",
+   "modules.stock_analyser.ml.strategies->modules.stock_analyser.research.scoring",
+   "modules.stock_analyser.research.alpha_screen->modules.stock_analyser.backtest.validation",
+   "modules.stock_analyser.research.dedup->modules.stock_analyser.research.job",
+   "modules.stock_analyser.research.falsify->modules.stock_analyser.backtest.validation",
+   "modules.stock_analyser.research.falsify->modules.stock_analyser.ml.strategies",
+   "modules.stock_analyser.research.job->modules.stock_analyser.connector",
+   "modules.stock_analyser.research.job->modules.stock_analyser.research.dedup",
+   "modules.stock_analyser.research.scoring->modules.stock_analyser.research.alpha_screen"
   ]
+ },
+ "guards": {
+  "unit_baseline_tables": [
+   "approvals",
+   "ff_inbox",
+   "fiscal_runs",
+   "opportunities",
+   "pilot_events",
+   "pilot_leads",
+   "pilot_optouts",
+   "proposals",
+   "prospects",
+   "runner_runs",
+   "tasks",
+   "transactions"
+  ],
+  "descriptor_allowlist": [],
+  "admission_baseline_modules": [
+   "argu_god",
+   "astro_chart",
+   "codebase_atlas",
+   "common",
+   "content_planner",
+   "data_vault",
+   "digital_twins",
+   "economy",
+   "graph_editor",
+   "graph_rag",
+   "model_discovery",
+   "orchestrator",
+   "recipie_maker",
+   "simulators",
+   "stock_analyser",
+   "virtual_silicon",
+   "simulators/popula_dyn"
+  ]
+ },
+ "import_contracts": {
+  "config": ".importlinter",
+  "enabled": true,
+  "exceptions": [
+   {
+    "import": "modules.simulators.popula_dyn.ext.governance.actions -> modules.economy.pie_protocol",
+    "justification": "CONTRACT §2 allows SIM -> economy proposal via pie_protocol.build_proposal; ledger writers remain forbidden"
+   }
+  ]
+ },
+ "invariants": [
+  {
+   "machine": "OutboxMachine",
+   "target": "H56(a) outbox/poller",
+   "rules": [
+    "PR-10",
+    "C2-1",
+    "C2-2"
+   ],
+   "file": "tests/test_h56_outbox_pilot.py",
+   "fast": "derandomized 20 ex/25 steps",
+   "deep": "120 ex/60 steps (H56_PROFILE=deep)"
+  },
+  {
+   "machine": "PilotMachine",
+   "target": "H56(b) pilot ledger",
+   "rules": [
+    "M-03",
+    "M-04"
+   ],
+   "file": "tests/test_h56_outbox_pilot.py",
+   "fast": "derandomized 20 ex/25 steps",
+   "deep": "120 ex/60 steps"
+  },
+  {
+   "machine": "OutreachMachine",
+   "target": "H56(c) outreach cap/gate",
+   "rules": [
+    "M-03",
+    "M-04"
+   ],
+   "file": "tests/test_h56_outreach_approvals.py",
+   "fast": "derandomized 20 ex/25 steps",
+   "deep": "120 ex/60 steps"
+  },
+  {
+   "machine": "ApprovalsMachine",
+   "target": "H56(d) approvals tiers",
+   "rules": [
+    "M-01",
+    "M-02"
+   ],
+   "file": "tests/test_h56_outreach_approvals.py",
+   "fast": "derandomized 20 ex/25 steps",
+   "deep": "120 ex/60 steps"
+  },
+  {
+   "machine": "TierMachine",
+   "target": "H56(e) provenance tiers",
+   "rules": [
+    "PR-06",
+    "C2-3",
+    "C3-1",
+    "C4-1"
+   ],
+   "file": "tests/test_h56_tiers_datause_claims.py",
+   "fast": "derandomized 20 ex/25 steps",
+   "deep": "120 ex/60 steps"
+  },
+  {
+   "machine": "DataUseMachine",
+   "target": "H56(f) data-use ledger",
+   "rules": [
+    "PR-16",
+    "PR-17"
+   ],
+   "file": "tests/test_h56_tiers_datause_claims.py",
+   "fast": "derandomized 20 ex/25 steps",
+   "deep": "120 ex/60 steps"
+  },
+  {
+   "machine": "claim_ladder property",
+   "target": "H56(g) claim ladder (frozen, read-only)",
+   "rules": [
+    "PR-09"
+   ],
+   "file": "tests/test_h56_tiers_datause_claims.py",
+   "fast": "@given 150 ex derandomized",
+   "deep": "same @given under deep profile"
+  }
+ ]
 }

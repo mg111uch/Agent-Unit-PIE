@@ -31,8 +31,8 @@ Legend: `READY` · `PARTIAL` · `OPEN` · `BLOCKED` · `N/A`
 | Item | Requirement | Status | Owner |
 |---|---|---|---|
 | Pre-change snapshot | `scripts/ops/backup.py` consistent snapshot before migration | READY | ops |
-| Restore drill | `backup.py --restore-drill` integrity + per-store hashes; `pie-drill.timer` monthly (disabled) | READY (12 stores; ledger audit skipped without FF) | ops |
-| FireFlow source archive | `FIREFLOW_DIR` set → code/config tar.gz + sha256, restore-tested (H50: 336 files, 0 leaked) | READY when `FIREFLOW_DIR` set; wired in `pie-backup.service`; DBs/identity excluded | ops |
+| Restore drill | `backup.py --restore-drill` integrity + per-store hashes; `pie-drill.timer` monthly (disabled) | READY (13 stores + fireflow DB; ledger audit runs when FF resolves — H66) | ops |
+| FireFlow source archive | Single resolver `paths.fireflow()` (`FIREFLOW_DIR`→`FIREFLOW_ROOT`→sibling default; unresolved = red, SIG-01) → code/config tar.gz + sha256 + `reddit_clone.db` online-API copy in `*-fireflow-manifest.json`; restore-tested (H66) | READY; wired in `pie-backup.service` env example; identity/env files excluded from source archive | ops |
 | Backup encryption | `PIE_AGE_RECIPIENT` or `PIE_BACKUP_PASSPHRASE_FILE` | OPEN — **none configured** (reported, not hidden) | human |
 | Off-machine copy + key custody | Survives host loss | OPEN — **D1 deferred** | human |
 | Rollback | Restore snapshot + revert code; no in-place DB rewrite | READY (documented procedure) | ops |

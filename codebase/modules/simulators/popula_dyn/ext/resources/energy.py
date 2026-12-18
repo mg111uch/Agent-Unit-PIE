@@ -41,7 +41,7 @@ def _arr(value: Any, n: int) -> np.ndarray:
     return a
 
 
-def normalize_mode(value: Any, default: str = "demand") -> str:
+def normalize_mode(value: Any, default: str = "legacy") -> str:
     key = str(value or default).strip().lower()
     if key not in MODES:
         raise ValueError(f"unknown resource mode {value!r}; choose {MODES}")

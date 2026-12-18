@@ -28,6 +28,11 @@ def _run(script: str, data: Path, backup: Path, *args: str, remote: Path | None 
          env_extra: dict | None = None) -> dict:
     env = dict(os.environ, PIE_DATA_ROOT=str(data), BACKUP_DIR=str(backup),
                PYTHONPATH=str(ROOT / "codebase"))
+    # H66: isolate FireFlow resolution in subprocess runs (explicit missing
+    # dir = unresolved/red) so tests never archive/audit the real repo.
+    env["FIREFLOW_DIR"] = str(data.parent / "no_fireflow_h66")
+    env.pop("FIREFLOW_ROOT", None)
+    env.pop("FIREFLOW_DB", None)
     env.pop("BACKUP_REMOTE", None)
     env.pop("PIE_BACKUP_PASSPHRASE_FILE", None)
     env.pop("PIE_AGE_RECIPIENT", None)
@@ -132,7 +137,8 @@ def test_report_surfaces_corrupt_store(tmp_path):
     assert out.returncode == 0, out.stderr
     rep = json.loads(out.stdout)
     assert any(i.startswith("integrity:") for i in rep["issues"])
-    assert "OFF_MACHINE: UNSATISFIED" in rep["issues"][-1]
+    # H66: per-set/fireflow issues may follow OFF_MACHINE in the list.
+    assert any(i.startswith("OFF_MACHINE: UNSATISFIED") for i in rep["issues"])
 
 
 def test_db_copy_guard_is_clean_and_catches_patterns():

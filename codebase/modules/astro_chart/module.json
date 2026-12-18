@@ -1,0 +1,35 @@
+{
+ "class": "SUPPORT-TOOL",
+ "docs": "codebase/modules/astro_chart/subsections.json",
+ "entrypoints": [
+  "main.py"
+ ],
+ "evidence_pointer": "codebase/modules/astro_chart/module.json",
+ "invariant_exemption": "legacy module descriptor backfilled H69; invariant coverage tracked as grandfather gap, not asserted complete",
+ "invariants": [],
+ "kind": "module",
+ "last_verified": "2026-12-15",
+ "long_jobs": false,
+ "mission_level": "B",
+ "mission_pillars": [
+  "UNK"
+ ],
+ "mission_role_reason": "standalone chart tooling; no CCI pillar claim sourced (H84)",
+ "name": "astro_chart",
+ "owner": "UNK",
+ "pillars": [
+  "standalone"
+ ],
+ "purpose": "Astrology chart calculation and web UI (FastAPI + static frontend)",
+ "rules": [
+  "MOD-01"
+ ],
+ "serves_as": [
+  "support"
+ ],
+ "stamps": false,
+ "stores": [],
+ "tests": [],
+ "topic": "astro_chart",
+ "units": []
+}

@@ -51,6 +51,13 @@ def build_report(topic_store) -> Dict[str, Any]:
 
     topics_out: List[Dict[str, Any]] = []
     issues: List[str] = []
+    # H78: export_graph() reads the in-memory view; without hydration a fresh
+    # process sees 0 nodes and reports every export stale. Hydrate read-only
+    # first so parity is measured against the real store.
+    try:
+        topic_store.hydrate(use_ro=True)
+    except Exception as e:
+        issues.append(f"topic hydrate failed: {e}")
     if integrity != "ok":
         issues.append(f"db integrity: {integrity}")
     if logs_n > 200:

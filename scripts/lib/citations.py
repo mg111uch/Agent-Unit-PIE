@@ -93,19 +93,27 @@ def resolve_symbol(filename, funcname):
             except ValueError:
                 resolved_path = abs_path
     if not found and funcname:
+        # H84: grep fallback also covers scripts/ (atlas indexes codebase/
+        # only) and class symbols — a hit still means the symbol exists.
         basename = Path(filename).name
-        result = subprocess.run(
-            ["grep", "-rl", f"def {funcname}(", str(CODEBASE_DIR), "--include", basename],
-            capture_output=True, text=True, timeout=30,
-        )
-        stdout = result.stdout.strip()
-        if stdout:
-            found = True
-            abs_path = stdout.splitlines()[0]
-            try:
-                resolved_path = str(Path(abs_path).relative_to(PROJECT_ROOT))
-            except ValueError:
-                resolved_path = abs_path
+        for base_dir in (CODEBASE_DIR, PROJECT_ROOT / "scripts",
+                         PROJECT_ROOT / "tests"):
+            if found:
+                break
+            for pat in (f"def {funcname}(", f"class {funcname}"):
+                result = subprocess.run(
+                    ["grep", "-rl", pat, str(base_dir), "--include", basename],
+                    capture_output=True, text=True, timeout=30,
+                )
+                stdout = result.stdout.strip()
+                if stdout:
+                    found = True
+                    abs_path = stdout.splitlines()[0]
+                    try:
+                        resolved_path = str(Path(abs_path).relative_to(PROJECT_ROOT))
+                    except ValueError:
+                        resolved_path = abs_path
+                    break
     if conn:
         conn.close()
     return found, resolved_path

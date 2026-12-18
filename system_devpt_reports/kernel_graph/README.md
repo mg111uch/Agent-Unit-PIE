@@ -14,11 +14,11 @@ The legacy code-graph trio (`code_graph.db`, `graph_db.py`, `graph_visualizer.py
 | Capability | Evidence |
 |---|---|
 | Extension-bar view | `frontend/plugins/kernel_graph.json` (id `kernel_graph`, port 8011, localhost URL, auto-start command); discovered by `agent_core/server/plugin_routes.py:_manifests()` — no `ExtensionBar.js` edit needed |
-| Read-only graph API | `modules/graph_rag/kernel_graph_api.py` — FastAPI on `127.0.0.1:8011`, fresh per-request read-only SQLite connection via `kernel.persistence.db:DB_PATH` |
+| Read-only graph API | `modules/graph_rag/kernel_graph_api.py:graph()` — FastAPI on `127.0.0.1:8011`, fresh per-request read-only SQLite connection via `kernel.persistence.db:DB_PATH` |
 | Graph endpoints | `GET /graph`, `POST /nodes/search`, `GET /nodes/{id}/neighbors`, `GET /stats`, `GET /api`, `GET /` |
 | Filters | `/graph?topic=&kinds=&module=&limit=&include_historical=`; `topic=` also accepted on `/nodes/search`, `/nodes/{id}/neighbors` and `/stats`; `module` comes from `metadata.module` on distilled facts |
-| Capability view (F-04) | `?topic=capabilities` shows the projected capability graph; node metadata carries `maturity`, `owner` and `capability_id` from `kernel/capability_graph.py` |
-| Module knowledge | `scripts/dev/distill_history.py` writes `module_knowledge` nodes with `fact_kind`/`module`/`evidence`/`confidence`/`claim_strength`/`review_required`; `supports` edges link each fact to its handout/iteration node, `supersedes` edges link restatements |
+| Capability view (F-04) | `?topic=capabilities` shows the projected capability graph; node metadata carries `maturity`, `owner` and `capability_id` from `kernel/capability_graph.py:materialize()` |
+| Module knowledge | The history distiller writes `module_knowledge` nodes with `fact_kind`/`module`/`evidence`/`confidence`/`claim_strength`/`review_required`; `supports` edges link each fact to its handout/iteration node, `supersedes` edges link restatements |
 | Visualization | Shared `static/index.html` (Pixi.js force layout, node colours by type, search, zoom/pan) |
 
 ## 3. Data mapping
@@ -49,7 +49,7 @@ In the frontend, click **Kernel graph** in the extension bar. `GET /stats` repor
 | ID | Status | Note |
 |---|---|---|
 | — | 🟡 | Pixi.js is CDN-loaded; vendor locally for offline use |
-| — | 🟡 | `distill_history.py` extraction is heuristic v1 — refine rules against real handouts |
+| — | 🟡 | The heuristic v1 extractor needs refinement against real handouts |
 | — | ✅ | No second persistence path; API opens a fresh RO connection per request (thread-safe) |
 
 No loophole-register IDs are owned by this module.

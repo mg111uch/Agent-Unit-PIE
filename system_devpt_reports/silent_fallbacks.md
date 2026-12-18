@@ -25,6 +25,7 @@ H46 shared counter: `kernel/utils/fallbacks.py:bump(site, reason)` — counts ar
 | SF-13 | atlas-backed tools | `atlas_output/` missing | empty graph answers | `durability.missing` lists `code_rag.db` | ACCEPT |
 | SF-14 | `kernel/retrieval` relation retriever | graph unavailable | falls back to unit/timeline retrieval | none | ACCEPT (H46: unit/timeline always available; low risk) |
 | SF-15 | `economy/event_adapter.py` | shaped FireFlow payload only | events accepted without live transport | INT-01 open in register | ACCEPT (H46: tracked as INT-01) |
+| SF-16 | `scripts/sim/engine/h87_diagnostics.py` vault init (gate scoring) | PWT capital series ends (2024 G5 origin) | init REFUSED, then silently scored on pack defaults | H87 report only; `data/reports/h87_diagnostics.json` origins[6].init_refused=true | OPEN (AC-G02, 2026-12-16: log + surface; gate-code fix needs unfreeze approval) |
 
 New store rules from H40: `DUR-01` no live-database file copies or sidecar deletes (closed);
 `DUR-02` no database blobs in the public git remote (containment + index-only untracking
