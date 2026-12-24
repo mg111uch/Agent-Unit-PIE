@@ -76,7 +76,7 @@
   "evidence": "archived H10 config replayed on current engine: 0/512 dual-pass, max multiple 74.1 < 100 (H10 era: 5/512, reach100x 76.2%); robust across seeds 0-2 and n=2048 (max 79.9)",
   "artefact": {
    "path": "data/reports/h88_reconciliation.json",
-   "sha256": "f757cef5542d",
+   "sha256": "e5467a12ad45",
    "key": "variants+sensitivity"
   },
   "variants": {
@@ -553,7 +553,7 @@
     },
     {
      "path": "data/reports/h88_reconciliation.json",
-     "sha256": "f757cef5542d",
+     "sha256": "e5467a12ad45",
      "key": "variants[E_widened_s7] (birth/death sampled, 0 dual-pass)"
     }
    ],
@@ -590,7 +590,7 @@
    "source_artefacts": [
     {
      "path": "data/reports/h88_reconciliation.json",
-     "sha256": "f757cef5542d",
+     "sha256": "e5467a12ad45",
      "key": "variants[A_archived_s7].energy_pc_growth.all"
     },
     {

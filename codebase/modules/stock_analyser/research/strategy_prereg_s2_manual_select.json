@@ -1,0 +1,28 @@
+{
+  "id": "manual-select-v1",
+  "status": "draft_forward_only",
+  "created": "2026-12-23",
+  "hypothesis": "Human-approved candidates beat human-rejected candidates from the same scans by >=150bps net46.",
+  "change": "P1-P5 candidates with target >=8% above trigger close. Human labels every one APPROVE/REJECT before the next open, with filter verdict and quality score hidden. No fill if open >= target or <= invalidation, or target <8% above open. Existing target, invalidation and 15-session exits. Portfolio: seeded pick from APPROVE, max 3, equal thirds.",
+  "files": ["research/manual_journal.py", "research/manual_screen.py (output only)",
+            "agent_core/server/paper_routes.py"],
+  "population": "Forward scans after the freeze date only; every eligible candidate, both arms simulated whether or not a slot is free.",
+  "primary_pass": {
+    "stratified_mean_net46_diff_bps_min": 150,
+    "p_one_sided_max": 0.05,
+    "approve_mean_net46_gt0": true,
+    "approve_mean_net92_gt0": true
+  },
+  "min_closed_per_arm": 100,
+  "selection": "10,000 permutations of labels within scan date and pattern",
+  "placebo": "APPROVE entries against 20 random forward-window dates, same symbol, same percentage stop/target; excess > 0",
+  "stop": "evaluate once at n; otherwise stop at 12 months as NOT MET (underpowered)",
+  "falsifier": "difference <150bps, p>=0.05, or APPROVE net <=0",
+  "power_note": "at an assumed 800bps per-trade SD, the SE of the difference at n=100 is about 113bps: only large skill is detectable",
+  "params": {
+    "target_min_pct": 8.0, "time_stop_sessions": 15, "cost_bps": 46,
+    "stress_bps": 92, "max_positions": 3, "risk_pct": 1.0,
+    "entry": "next_open", "guards": ["no_fill", "corp_action"],
+    "permutations": 10000, "placebo_windows": 20
+  }
+}

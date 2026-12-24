@@ -641,7 +641,7 @@
   },
   {
    "id": "TST-03",
-   "text": "No test leaves CI permanently: a test may move to the slow tier (scheduled cadence run, staleness RED) or be retired only with a registry entry (reason, replacement coverage, approver); moving files to legacy folders is not a retirement.",
+   "text": "No test leaves CI permanently: a test may move to the slow tier (scheduled cadence run, staleness RED) or be retired only with a registry entry (reason, replacement coverage, approver); moving files to legacy folders is not a retirement. Demotions/retirements use the guarded dry-run-default CLI `scripts/dev/test_tier_ops.py slow|retire|check` (slow marks `pytestmark = pytest.mark.slow`; retire validates and atomically appends the register entry, deriving live imports); the retained policy is enforced by `scripts/dev/check_test_tiers.py`.",
    "source": "H80 / SD-055",
    "cls": "data-integrity",
    "severity": "S2",

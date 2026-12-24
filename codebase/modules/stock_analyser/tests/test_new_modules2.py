@@ -5,7 +5,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from research.horizon_ic import horizon_scan, newey_west_t
 from research.null_ic import perm_null, power_ic
 from research.events import event_study
-from research.event_prep import adj_price_wide, artifact_days, event_date_from_disclosure, net_bulk_deals
+from research.event_prep import (adj_price_wide, adjusted_price_wide, apply_corp_actions,
+                                 artifact_days, corp_action_days,
+                                 event_date_from_disclosure, load_corp_actions,
+                                 net_bulk_deals)
 from data.nse_bhav import SCHEMA, ingest_text, parse_bhav
 from features.flows import build_flow_features, FLOW_FEATS
 from ml.freeze import freeze_ridge, load_ridge
@@ -122,6 +125,107 @@ def test_event_prep():
     deals = pd.DataFrame({"symbol": ["X"] * 4, "date": ["2026-01-02"] * 4, "client": ["A", "A", "B", "B"],
                           "side": ["BUY", "SELL", "BUY", "BUY"], "qty": [100, 95, 50, 50]})
     nb = net_bulk_deals(deals); assert list(nb["client"]) == ["B"] and nb["side"].iloc[0] == 1
+
+
+def test_corp_action_days_20pct_default():
+    dates = pd.bdate_range("2024-01-01", periods=60)
+    rng = np.random.default_rng(1)
+    px = 100 * np.exp(np.cumsum(0.005 * rng.standard_normal(60)))
+    b = pd.DataFrame({"symbol": "AAA", "date": dates, "close": px,
+                      "prev_close": np.r_[px[0], px[:-1]]})
+    b.loc[30, "close"] = b.loc[29, "close"] * 0.67      # 1:2 bonus-like, -33%
+    b.loc[30, "prev_close"] = b.loc[29, "close"]
+    assert len(artifact_days(b)) == 1                    # new 20% default flags it
+    ca = corp_action_days(b)
+    assert len(ca) == 1
+    assert {"symbol", "date", "close", "prev_close", "abs_ret"} <= set(ca.columns)
+    assert abs(ca["abs_ret"].iloc[0] - 0.33) < 0.01
+
+
+def test_corp_action_table_back_adjusts(tmp_path):
+    """O5: a verified action table makes the raw series continuous."""
+    dates = pd.bdate_range("2024-01-01", periods=5)
+    raw = pd.Series([100.0, 101.0, 102.0, 51.0, 52.0], index=dates)  # 1:2 split on day 3
+    px = pd.DataFrame({"AAA": raw})
+    table = tmp_path / "actions.csv"
+    table.write_text("symbol,ex_date,ratio\nAAA,2024-01-04,0.5\n")
+    actions = load_corp_actions(table)
+    adj = apply_corp_actions(px, actions)
+    assert adj["AAA"].iloc[2] == 51.0 and adj["AAA"].iloc[3] == 51.0
+    assert abs(adj["AAA"].pct_change().iloc[3]) < 0.05     # continuous across ex-date
+    assert px["AAA"].iloc[0] == 100.0                      # input not mutated
+    table.write_text("symbol,ratio\nAAA,0.5\n")
+    try:
+        load_corp_actions(table)
+    except ValueError as exc:
+        assert "missing columns" in str(exc)
+    else:
+        raise AssertionError("malformed action table must raise")
+
+
+def test_adjusted_price_wide_table_before_threshold(tmp_path):
+    """Q1: adjust the raw pivot with the table, then mask leftovers - not both on top."""
+    dates = pd.bdate_range("2024-01-01", periods=6)
+    raw = [100.0, 101.0, 102.0, 51.0, 52.0, 53.0]      # 1:2 split on day 3
+    b = pd.DataFrame({"symbol": "AAA", "date": dates, "close": raw,
+                      "prev_close": [raw[0]] + raw[:-1]})
+    table = tmp_path / "a.csv"
+    table.write_text("symbol,ex_date,ratio\nAAA,2024-01-04,0.5\n")
+    actions = load_corp_actions(table)
+    px = adjusted_price_wide(b, actions)["AAA"]
+    assert abs(px.pct_change().iloc[3]) < 0.05          # continuous across the split
+    # Applying the table to adj_price_wide() output instead (the defect) is
+    # documented in apply_corp_actions(); not asserted here.
+
+
+def test_adj_price_wide_ffill_limit():
+    dates = pd.bdate_range("2024-01-01", periods=30)
+    px = 100 + np.arange(30, dtype=float)
+    a = pd.DataFrame({"symbol": "AAA", "date": dates, "close": px,
+                      "prev_close": np.r_[px[0], px[:-1]]})
+    bb = a.copy(); bb["symbol"] = "BBB"
+    gap = a[~a["date"].isin(dates[10:12])]               # 2 consecutive missing days
+    b = pd.concat([gap, bb]).reset_index(drop=True)
+    full = adj_price_wide(b)["AAA"]
+    limited = adj_price_wide(b, ffill_limit=1)["AAA"]
+    assert full.loc[dates[10:12]].notna().all()
+    assert limited.loc[dates[10:12]].isna().sum() == 1
+
+
+def _event_panel(n=120, ns=4, seed=2):
+    rng = np.random.default_rng(seed)
+    dates = pd.bdate_range("2020-01-01", periods=n)
+    close = pd.DataFrame(100 * np.exp(np.cumsum(0.01 * rng.standard_normal((n, ns)), 0)),
+                         index=dates, columns=[f"S{i}" for i in range(ns)])
+    return dates, close
+
+
+def test_event_study_pre_history_dedupe_cluster():
+    dates, close = _event_panel()
+    pre = pd.DataFrame({"symbol": ["S1"], "date": [dates[0] - pd.Timedelta(days=3)]})
+    ev = pd.concat([pre, pd.DataFrame({"symbol": ["S1", "S1"], "date": [dates[10], dates[10]]})])
+    assert event_study(ev, close, horizons=(5,), min_events=1).loc[5, "n"] == 1
+    clustered = pd.DataFrame({"symbol": ["S1"] * 3, "date": [dates[10], dates[11], dates[12]]})
+    assert event_study(clustered, close, horizons=(5,), min_events=1).loc[5, "n"] == 1
+    split_side = pd.DataFrame({"symbol": ["S1", "S1"], "date": [dates[10], dates[10]],
+                               "side": [1, -1]})
+    assert event_study(split_side, close, horizons=(5,), min_events=1).loc[5, "n"] == 2
+    bad_side = pd.DataFrame({"symbol": ["S1", "S1"], "date": [dates[10], dates[11]],
+                             "side": [1, 0]})
+    assert event_study(bad_side, close, horizons=(5,), min_events=1).loc[5, "n"] == 1
+
+
+def test_event_study_open_entry():
+    n = 60
+    dates = pd.bdate_range("2021-01-01", periods=n)
+    close = pd.DataFrame(100.0, index=dates, columns=["S1", "S2"])
+    close.iloc[16:, 0] = 110.0
+    op = close.copy()
+    op.iloc[11, 0] = 90.0
+    ev = pd.DataFrame({"symbol": ["S1"], "date": [dates[10]]})
+    by_close = event_study(ev, close, horizons=(5,), min_events=1)
+    by_open = event_study(ev, close, horizons=(5,), open_price=op, min_events=1)
+    assert by_open.loc[5, "mean_excess_bps"] > by_close.loc[5, "mean_excess_bps"]
 
 
 def test_ingest_parse_idempotent():

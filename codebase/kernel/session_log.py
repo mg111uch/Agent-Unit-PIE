@@ -16,6 +16,7 @@ from typing import Any, Dict, List, Optional
 
 TYPE_WORKLOG = "session_worklog"
 TYPE_FACTS = "file_facts"
+TYPE_COUNCIL_TURN = "council_turn"
 
 
 def _db(db=None):
@@ -27,8 +28,9 @@ def _db(db=None):
 
 def record_session(db=None, session_id: str = "", files_changed=None,
                    decisions=None, pending=None, blockers=None,
-                   token_estimate: int = 0) -> dict:
+                   token_estimate: int = 0, kind: str = "session") -> dict:
     data = {"ts": time.time(), "session_id": session_id or f"s-{int(time.time())}",
+            "kind": kind or "session",
             "files_changed": list(files_changed or [])[:30],
             "decisions": list(decisions or [])[:10],
             "pending": list(pending or [])[:10],
@@ -47,6 +49,42 @@ def list_sessions(db=None, limit: int = 5) -> List[dict]:
         if row:
             out.append(row.get("data") or {})
     return out
+
+
+def record_council_turn(db=None, member: str = "", module: str = "",
+                        topic: str = "", question_sha: str = "",
+                        pack_id: str = "", run_dir: str = "", output: str = "",
+                        kind: str = "intent", source: str = "manual",
+                        ts: float | None = None) -> dict:
+    """One council-member turn (intent at send time, or filled on reply).
+
+    Append-only generic_memory rows (type council_turn) — the mechanical
+    clock/dedupe ledger behind scripts/dev/council_turn_clock.py. The send
+    itself happens in an external web UI the system cannot observe, so the
+    operator/M records intent right before pasting; backfill rows from run
+    artifacts carry source="backfill-mtime" and approximate timestamps.
+    """
+    data = {"ts": float(ts or time.time()), "member": (member or "").upper(),
+            "module": module or "", "topic": topic or "",
+            "question_sha": question_sha or "", "pack_id": pack_id or "",
+            "run_dir": run_dir or "", "output": output or "",
+            "kind": kind or "intent", "source": source or "manual"}
+    key = (f"council_turn:{time.time_ns()}:{data['member']}:"
+           f"{data['module']}:{data['topic']}")
+    _db(db).save_generic_memory(key, TYPE_COUNCIL_TURN, data)
+    return data
+
+
+def list_council_turns(db=None, limit: int = 500) -> List[dict]:
+    """All council_turn rows, oldest first (ledger order)."""
+    store = _db(db)
+    rows = []
+    for mid in store.list_generic_memory_ids(TYPE_COUNCIL_TURN):
+        row = store.load_generic_memory(mid)
+        if row:
+            rows.append(row.get("data") or {})
+    rows.sort(key=lambda r: float(r.get("ts") or 0))
+    return rows[-limit:] if limit else rows
 
 
 def record_fact(db=None, file: str = "", fact: str = "", session_id: str = "") -> dict:
@@ -172,15 +210,30 @@ def script_census(db=None, session_id: str = "",
     return {"session_id": session_id, "count": len(names), "fact": fact}
 
 
+def _is_probe_session(s) -> bool:
+    kind = (s or {}).get("kind")
+    if kind == "probe":
+        return True
+    if kind:
+        return False
+    changed = (s or {}).get("files_changed") or []
+    if not changed:
+        return False
+    def _path(f):
+        return str(f.get("path", "") if isinstance(f, dict) else f)
+    return all(p.startswith(("temp/", "/tmp/")) or "harness_probe" in p
+               for p in map(_path, changed))
+
+
 def build_handoff(db=None, paths=None, max_chars: int = 1200) -> str:
     """Latest session rendered <=~300 tokens (+ facts for paths if given)."""
     try:
-        sessions = list_sessions(db, limit=1)
+        sessions = list_sessions(db, limit=10)
     except Exception:
         return ""
     if not sessions:
         return ""
-    s = sessions[0]
+    s = next((x for x in sessions if not _is_probe_session(x)), sessions[0])
     parts = [f"Last session {s.get('session_id', '?')}:"]
     changed = s.get("files_changed") or []
     if changed:
@@ -208,7 +261,52 @@ def build_handoff(db=None, paths=None, max_chars: int = 1200) -> str:
     return text[:max_chars] + ("…" if len(text) > max_chars else "")
 
 
-def write_worklog_from_state(db=None, state=None, session_id: str = "") -> Optional[dict]:
+def append_round_resume(db=None, state=None, session_id: str = "",
+                        digest_path: str = "data/reports/round_digest.jsonl") -> Optional[dict]:
+    """Post-chat auto-resume (2026-12-22): append one round-digest entry from
+    SessionState (files edited/touched + pending todos) and record a
+    tmp-scripts-at-risk fact. Fail-silent by contract; never raises."""
+    if state is None:
+        return None
+    try:
+        from pathlib import Path as _P
+        edits = list(getattr(state, "edits_log", []) or [])
+        touched = list(getattr(state, "files_touched", []) or [])
+        files = list(dict.fromkeys([str(f) for f in edits + touched]))[:30]
+        pending = [str(t) for t in (getattr(state, "todo_plan", None) or []) if t]
+        entry = None
+        try:
+            import hashlib as _hl
+            import json as _json
+            from datetime import datetime, timezone as _tz
+            path = _P(digest_path)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            hashed = []
+            for name in files:
+                try:
+                    hashed.append({"path": name,
+                                   "sha16": _hl.sha256(_P(name).read_bytes()).hexdigest()[:16]})
+                except OSError:
+                    hashed.append({"path": name, "sha16": None})
+            entry = {"ts": datetime.now(_tz.utc).isoformat(timespec="seconds"),
+                     "files": hashed, "tests": "",
+                     "threads": ("pending: " + "; ".join(pending[:3])) if pending else "",
+                     "session_id": session_id}
+            with path.open("a", encoding="utf-8") as fh:
+                fh.write(_json.dumps(entry) + "\n")
+        except Exception:
+            entry = None
+        try:
+            script_census(db=db, session_id=session_id)
+        except Exception:
+            pass
+        return entry
+    except Exception:
+        return None
+
+
+def write_worklog_from_state(db=None, state=None, session_id: str = "",
+                             kind: str = "session") -> Optional[dict]:
     """Best-effort extraction from agent_core SessionState; never raises."""
     if state is None:
         return None
@@ -228,6 +326,7 @@ def write_worklog_from_state(db=None, state=None, session_id: str = "") -> Optio
         pending = [t for t in (getattr(state, "todo_plan", None) or []) if t]
         return record_session(db, session_id=session_id or "native-session",
                               files_changed=changed, pending=[str(t) for t in pending],
-                              token_estimate=int(getattr(state, "accumulated_tokens", 0) or 0))
+                              token_estimate=int(getattr(state, "accumulated_tokens", 0) or 0),
+                              kind=kind)
     except Exception:
         return None

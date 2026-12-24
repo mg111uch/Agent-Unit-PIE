@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "id": "file_recovery",
+    "goal": "Recover a source file lost to an accidental overwrite or deletion, without running git commands and without re-deriving what can be restored exactly.",
+    "determinism": "LLM inventories sources; the engine enforces stop-writes -> recover -> verify before any new work resumes.",
+    "persistence": "in-memory by default"
+  },
+  "nodes": [
+    {"id":"start","goal":"Entry - name the lost path(s), the last known good state and the suspected write that destroyed it","inputs":["lost_paths"],"preconditions":[],"actions":["hydrate"],"outputs":[],"success":["entered"],"failure":[],"next":["stop_writes"],"x":250,"y":40,"w":150,"h":60,"color":"#d4f0c0","shape":"ellipse"},
+    {"id":"stop_writes","goal":"Stop all writers: no further edits/imports to the path; note that importing a clobbered module overwrites its last .pyc","inputs":["lost_paths"],"preconditions":["entered"],"actions":["declare freeze"],"outputs":[],"success":["frozen"],"failure":[],"next":["inventory"],"x":250,"y":130,"w":190,"h":70,"color":"#e0e0ff","shape":"rect"},
+    {"id":"inventory","goal":"Inventory every recoverable source, cheapest/exact first: git object store (loose blobs), code_rag.db symbol chunks, harness DB blobs, worktrees, /tmp, editor backups, pyc (LAST resort)","inputs":["lost_paths"],"preconditions":["frozen"],"actions":["scan_git_objects.py","restore_from_rag.py","sqlite blob scan","find copies"],"outputs":["source_inventory"],"success":["candidate_found","nothing_found"],"failure":[],"next":["recover","rebuild"],"x":250,"y":230,"w":210,"h":90,"color":"#fff2cc","shape":"rect"},
+    {"id":"recover","goal":"Restore the newest exact source; when stitching chunks, align by recorded line ranges and keep file order","inputs":["source_inventory"],"preconditions":["candidate_found"],"actions":["restore"],"outputs":["restored_file"],"success":["restored"],"failure":["partial"],"next":["verify","rebuild"],"x":250,"y":350,"w":180,"h":70,"color":"#ffd866","shape":"rect"},
+    {"id":"rebuild","goal":"Only if no source exists: rebuild from tests + registration schemas + docs + bytecode constants, and say so explicitly","inputs":["source_inventory"],"preconditions":["nothing_found"],"actions":["reconstruct"],"outputs":["rebuilt_file"],"success":["rebuilt"],"failure":["blocked"],"next":["verify","stop"],"x":520,"y":350,"w":180,"h":70,"color":"#ffe0b0","shape":"rect"},
+    {"id":"verify","goal":"Prove behaviour: run the file's own test module plus import/compile; diff against the pyc only as a sanity check","inputs":["restored_file","rebuilt_file"],"preconditions":["restored","rebuilt"],"actions":["pytest","py_compile"],"outputs":["verify_report"],"success":["verified"],"failure":["tests_red"],"next":["record","inventory"],"x":250,"y":460,"w":180,"h":70,"color":"#ffffff","shape":"rect"},
+    {"id":"record","goal":"Record the incident and the guard that prevents it (check-before-write rule, source-presence test)","inputs":["verify_report"],"preconditions":["verified"],"actions":["HANDOVER pitfall","regression test"],"outputs":["lesson"],"success":["recorded"],"failure":[],"next":["stop"],"x":250,"y":560,"w":180,"h":70,"color":"#d4f0c0","shape":"rect"},
+    {"id":"stop","goal":"Terminal - report recovered/partial/blocked, the source used and residual inexactness","inputs":[],"preconditions":[],"actions":[],"outputs":[],"success":["done"],"failure":[],"next":[],"x":250,"y":660,"w":150,"h":60,"color":"#f0c0c0","shape":"ellipse"}
+  ],
+  "edges": [
+    ["start","stop_writes","entered",[]],
+    ["stop_writes","inventory","frozen",[]],
+    ["inventory","recover","candidate_found",[]],
+    ["inventory","rebuild","nothing_found",[]],
+    ["recover","verify","restored",[]],
+    ["recover","rebuild","partial",[]],
+    ["rebuild","verify","rebuilt",[]],
+    ["rebuild","stop","blocked",[]],
+    ["verify","record","verified",[]],
+    ["verify","inventory","tests_red",[]],
+    ["record","stop","recorded",[]]
+  ]
+}

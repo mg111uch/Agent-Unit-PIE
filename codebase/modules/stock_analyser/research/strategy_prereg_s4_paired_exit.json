@@ -1,0 +1,25 @@
+{
+  "id": "manual-exit-paired-v1",
+  "status": "draft_forward_only",
+  "created": "2026-12-23",
+  "hypothesis": "Target/invalidation exits beat a plain 15-session hold on identical entries.",
+  "change": "Paired shadow only; no live exit changes.",
+  "files": ["research/manual_journal.py"],
+  "population": "S2 APPROVE fills, same next-open entry.",
+  "primary_pass": {
+    "mean_paired_diff_net46_bps_min": 50,
+    "date_block_bootstrap_lb95_gt0": true,
+    "rule_arm_mean_net46_gt0": true,
+    "rule_arm_mean_net92_gt0": true
+  },
+  "min_pairs": 100,
+  "placebo": "exit on random sessions matching the rule arm's holding-length distribution; rule must beat p<0.05",
+  "selection": "none: pairing uses identical entries; report by pattern, descriptive only",
+  "stop": "one look at n or 12 months (NOT MET)",
+  "falsifier": "difference <50bps or LB95 <= 0",
+  "note": "tests mechanical exits, not discretionary ones",
+  "params": {
+    "time_stop_sessions": 15, "cost_bps": 46, "stress_bps": 92,
+    "bootstrap": 2000, "seed": 20261222
+  }
+}

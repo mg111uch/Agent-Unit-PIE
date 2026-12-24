@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PREREG = ROOT / "system_devpt_reports/sim_twn/H82_preregistration.md"
 PREREG_SHA = "d4daf700fd5d77ba6e2ee48249f18eb5e275b54f14f055b5bc30a6c70c4ac6c1"
-EXT_TREE_SHA = "2ad5c0cc7b11da17ee4ee8c2813d644b49e182442ec694fafa4dfe8f1c78e931"
+EXT_TREE_SHA = "0421bf2bf36071e040e3d8e60b8fe8a9cbc381b9d30f6ab2d99ca5cd40ba875f"
 
 
 def test_preregistration_hash_pinned():
@@ -81,11 +81,12 @@ def test_combine_reports_finds_handouts_not_combined():
         assert "pie_batch9_handouts" in str(p), n
 
 
-def test_report_recommendation_and_amendment_not_applied():
+def test_report_recommendation_and_amendment_adopted():
     text = (ROOT / "system_devpt_reports/sim_twn/H82_diagnosis_ii_report.md") \
         .read_text(encoding="utf-8")
     assert "WAIT" in text and "strike 2" in text.lower()
     assert "NOT applied" in text or "not applied" in text.lower()
     proto = (ROOT / "system_devpt_reports/sim_twn/D8prime_protocol_and_candidates.md") \
         .read_text(encoding="utf-8")
-    assert "NOT applied" in proto
+    assert "ADOPTED 2026-12-19" in proto
+    assert "strike 2 NOT spent" in proto

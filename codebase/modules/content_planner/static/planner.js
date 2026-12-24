@@ -1,6 +1,16 @@
 async function post(url, data) {
-  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data) });
-  if (!r.ok) alert("save failed"); location.reload();
+  try {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(data || {}),
+    });
+    if (!r.ok) throw new Error("save failed");
+    return true;
+  } catch (e) {
+    alert("save failed");
+    return false;
+  }
 }
 
 // one editor box per topic: click item to load, act via bar below box
@@ -14,7 +24,10 @@ function wireTopic(sec) {
   const sel = bar.querySelector(".sel");
   const btns = Object.fromEntries([...bar.querySelectorAll("[data-ib]")].map(b => [b.dataset.ib, b]));
   let cur = null; // {id, status}
+  let orig = ""; // text loaded into the editor (baseline for dirty check)
 
+  const setCount = () => { c.textContent = ta.value.length; };
+  const setDirty = v => { sec._dirty = !!v; };
   const setSel = (id, status) => {
     cur = id ? { id, status } : null;
     sec.querySelectorAll(".it.sel").forEach(x => x.classList.remove("sel"));
@@ -24,36 +37,64 @@ function wireTopic(sec) {
   };
   const loadItem = li => {
     ta.value = li.querySelector(".body").textContent;
-    c.textContent = ta.value.length;
+    orig = ta.value;
+    setCount();
+    setDirty(false);
     setSel(li.dataset.id, li.closest(".lst").dataset.status);
-    ta.focus();
+    ta.focus({ preventScroll: true });
   };
   sec.addEventListener("click", e => {
-    if (e.target.closest("button") || e.target.closest("textarea") || e.target.closest("input")) return;
+    if (e.target.closest("button, textarea, input, summary")) return;
     const li = e.target.closest(".it");
     if (li) loadItem(li);
   });
   ta.addEventListener("input", () => {
-    c.textContent = ta.value.length;
+    setCount();
+    setDirty(ta.value !== orig);
     if (!ta.value.trim()) setSel(null);
   });
-  ta.addEventListener("keydown", e => {
+  ta.addEventListener("keydown", async e => {
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       const v = ta.value.trim(); if (!v) return;
-      if (cur) post(`/items/${cur.id}/edit`, { body: v });
-      else post("/items", { topic_id: tid, body: v, status: "planned" });
+      const ok = cur ? await post(`/items/${cur.id}/edit`, { body: v })
+                     : await post("/items", { topic_id: tid, body: v, status: "planned" });
+      if (ok) reloadTopics();
     }
-    if (e.key === "Escape") { ta.value = ""; c.textContent = "0"; setSel(null); }
+    if (e.key === "Escape") { // cancel edit: restore baseline
+      ta.value = orig;
+      setCount();
+      setDirty(false);
+      if (!cur) { ta.value = ""; setCount(); }
+      ta.focus({ preventScroll: true });
+    }
   });
-  bar.addEventListener("click", e => {
+  bar.addEventListener("click", async e => {
     const b = e.target.closest("[data-ib]"); if (!b || b.disabled) return;
     const v = ta.value.trim();
-    if (b.dataset.ib === "add" && v) post("/items", { topic_id: tid, body: v, status: "planned" });
-    if (b.dataset.ib === "save" && cur && v) post(`/items/${cur.id}/edit`, { body: v });
-    if (b.dataset.ib === "del" && cur && confirm("delete?")) post(`/items/${cur.id}/delete`, {});
-    if (b.dataset.ib === "flip" && cur) { const to = cur.status === "planned" ? "done" : "planned"; forceOpen(tid, to); post(`/items/${cur.id}/move`, { status: to }); }
-    if (b.dataset.ib === "clear") { ta.value = ""; c.textContent = "0"; setSel(null); ta.focus(); }
+    let ok = false;
+    if (b.dataset.ib === "add" && v) {
+      ok = await post("/items", { topic_id: tid, body: v, status: "planned" });
+    }
+    if (b.dataset.ib === "save" && cur && v) {
+      ok = await post(`/items/${cur.id}/edit`, { body: v });
+    }
+    if (b.dataset.ib === "del" && cur) {
+      if (sec._dirty && !confirm("Discard unsaved text in the editor?")) return;
+      if (!confirm("delete?")) return;
+      ok = await post(`/items/${cur.id}/delete`, {});
+    }
+    if (b.dataset.ib === "flip" && cur) {
+      if (sec._dirty && !confirm("Discard unsaved text in the editor?")) return;
+      const to = cur.status === "planned" ? "done" : "planned";
+      forceOpen(tid, to);
+      ok = await post(`/items/${cur.id}/move`, { status: to });
+    }
+    if (b.dataset.ib === "clear") {
+      ta.value = ""; orig = ""; setCount(); setDirty(false); setSel(null);
+      ta.focus({ preventScroll: true });
+    }
+    if (ok) reloadTopics();
   });
 }
 
@@ -70,27 +111,41 @@ const setTopicSel = id => {
   ["save", "del", "clear"].forEach(k => ntBtns[k].disabled = !curTopic);
   ntSel.textContent = curTopic ? `#${curTopic}` : "";
 };
-document.querySelectorAll(".topic > .tsum").forEach(sum => {
-  sum.addEventListener("click", () => {
-    const sec = sum.closest(".topic");
-    ntInput.value = sec.querySelector(".tname").textContent;
-    setTopicSel(sec.dataset.topic);
-    ntInput.focus();
-  });
+document.addEventListener("click", e => {
+  const sum = e.target.closest(".topic > .tsum");
+  if (!sum) return;
+  const sec = sum.closest(".topic");
+  ntInput.value = sec.querySelector(".tname").textContent;
+  setTopicSel(sec.dataset.topic);
 });
 ntInput.addEventListener("input", () => { if (!ntInput.value.trim()) setTopicSel(null); });
-nt.addEventListener("submit", e => {
+nt.addEventListener("submit", async e => {
   e.preventDefault();
   const v = ntInput.value.trim(); if (!v) return;
-  if (curTopic) post(`/topics/${curTopic}/rename`, { name: v }); // Enter saves loaded topic
-  else post("/topics", { name: v });
+  const ok = curTopic ? await post(`/topics/${curTopic}/rename`, { name: v })
+                      : await post("/topics", { name: v });
+  if (ok) {
+    if (!curTopic) { ntInput.value = ""; setTopicSel(null); }
+    reloadTopics();
+  }
 });
-nt.addEventListener("click", e => {
+nt.addEventListener("click", async e => {
   const b = e.target.closest("[data-tt]"); if (!b || b.disabled) return;
   const v = ntInput.value.trim();
-  if (b.dataset.tt === "save" && curTopic && v) post(`/topics/${curTopic}/rename`, { name: v });
-  if (b.dataset.tt === "del" && curTopic && confirm("delete topic?")) post(`/topics/${curTopic}/delete`, {});
-  if (b.dataset.tt === "clear") { ntInput.value = ""; setTopicSel(null); ntInput.focus(); }
+  if (b.dataset.tt === "save" && curTopic && v) {
+    if (await post(`/topics/${curTopic}/rename`, { name: v })) reloadTopics();
+  }
+  if (b.dataset.tt === "del" && curTopic) {
+    const sec = document.querySelector(`.topic[data-topic="${curTopic}"]`);
+    const msg = (sec?._dirty ? "Topic has unsaved text. " : "") + "delete topic?";
+    if (!confirm(msg)) return;
+    if (await post(`/topics/${curTopic}/delete`, {})) {
+      ntInput.value = ""; setTopicSel(null); reloadTopics(null);
+    }
+  }
+  if (b.dataset.tt === "clear") {
+    ntInput.value = ""; setTopicSel(null); ntInput.focus({ preventScroll: true });
+  }
 });
 
 // keep Planned/Done/topic collapse state across reloads
@@ -116,11 +171,22 @@ async function ensureBody(sec) {
   finally { sec._loading = 0; }
 }
 
+function revealTopic(el) { // keep the whole expanded topic container in view
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const pad = 8, vh = window.innerHeight;
+    const r = el.getBoundingClientRect();
+    if (r.top >= pad && r.bottom <= vh - pad) return;
+    const delta = r.height > vh - pad * 2 || r.top < pad ? r.top - pad : r.bottom - (vh - pad);
+    if (delta) window.scrollBy(0, delta);
+  }));
+}
+
 function dropBody(sec) {
   const b = sec.querySelector(".tbody");
   if (!b) return;
   b.querySelectorAll(".lst").forEach(ul => RO && RO.unobserve(ul));
   b.remove();
+  sec._dirty = false;
 }
 
 const setUrl = (v) => {
@@ -131,7 +197,8 @@ const setUrl = (v) => {
 
 const RO = window.ResizeObserver ? new ResizeObserver(es => es.forEach(e => warm(e.target))) : null;
 
-{ // open the topic the last visit used; server already rendered ?topic (or the first one)
+function initTopics() {
+  // open the topic the last visit used; server already rendered ?topic (or the first one)
   const all = [...document.querySelectorAll(".topic")];
   const shown = all.find(s => s.querySelector(".tbody"));
   if (shown) wireTopic(shown);
@@ -140,16 +207,30 @@ const RO = window.ResizeObserver ? new ResizeObserver(es => es.forEach(e => warm
   all.forEach(sec => { applySecState(sec); if (!sec.open) dropBody(sec); });
   saveOpen();
 }
+
 document.addEventListener("toggle", e => {
   const d = e.target;
   if (!(d instanceof HTMLDetailsElement)) return;
   if (d.classList.contains("topic")) {
+    if (d._revert) { d._revert = false; return; }
+    if (!d.open && d._dirty && !confirm("Discard unsaved text in this topic?")) {
+      d._revert = true; d.open = true; return;
+    }
+    const other = [...document.querySelectorAll(".topic[open]")].find(o => o !== d);
+    if (d.open && other?._dirty &&
+        !confirm(`Discard unsaved text in ${other.querySelector(".tname")?.textContent || "topic"}?`)) {
+      d._revert = true; d.open = false; return;
+    }
     openState["t:" + d.dataset.topic] = d.open;
     if (d.open) {
-      ensureBody(d);
-      document.querySelectorAll(".topic").forEach(o => { // accordion: one topic at a time
-        if (o !== d && o.open) { o.open = false; openState["t:" + o.dataset.topic] = false; }
-      });
+      if (other) { // accordion: one topic at a time
+        other.open = false;
+        openState["t:" + other.dataset.topic] = false;
+        dropBody(other); // shrink now so reveal measures final layout
+      }
+      markUsed(d);
+      if (sortSel && sortSel.value === "recent") sortTopics("recent");
+      ensureBody(d).then(() => revealTopic(d));
       setUrl(d.dataset.topic);
     } else {
       dropBody(d);
@@ -239,6 +320,111 @@ function hookListsIn(root) {
   });
 }
 
+// ---- topic ordering: datewise | alphabetically | recently used | total items ----
+const SORT_KEY = "planner_sort", SORTS = ["date", "alpha", "recent", "items"];
+const sortSel = document.getElementById("sortby");
+const filterInput = document.getElementById("filter");
+const tname = el => el.querySelector(".tname")?.textContent || "";
+const topicTotal = sec => {
+  const m = (sec.querySelector(".tcounts")?.textContent || "").split("|");
+  return (+m[0] || 0) + (+m[1] || 0);
+};
+const sorters = {
+  date: (a, b) => (b.dataset.created || "").localeCompare(a.dataset.created || "")
+    || (+b.dataset.topic || 0) - (+a.dataset.topic || 0),
+  alpha: (a, b) => tname(a).localeCompare(tname(b), undefined, { sensitivity: "base" })
+    || (+a.dataset.topic || 0) - (+b.dataset.topic || 0),
+  recent: (a, b) => (b.dataset.used || "").localeCompare(a.dataset.used || "")
+    || (b.dataset.created || "").localeCompare(a.dataset.created || "")
+    || (+b.dataset.topic || 0) - (+a.dataset.topic || 0),
+  items: (a, b) => topicTotal(b) - topicTotal(a)
+    || tname(a).localeCompare(tname(b), undefined, { sensitivity: "base" }),
+};
+function sortTopics(mode) {
+  const box = document.getElementById("topics");
+  if (!box) return;
+  [...box.querySelectorAll(".topic")].sort(sorters[mode] || sorters.date)
+    .forEach(el => box.appendChild(el));
+}
+function nowTs() {
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function markUsed(el) {
+  el.dataset.used = nowTs();
+  const tid = encodeURIComponent(el.dataset.topic);
+  fetch(`/topics/${tid}/used`, { method: "POST" }).catch(() => {});
+}
+
+// ---- client-side filter: topic name matches show all items; else matching items show too ----
+function applyFilter(q) {
+  const needle = (q || "").trim().toLowerCase();
+  document.querySelectorAll(".topic").forEach(sec => {
+    const nameHit = !needle || tname(sec).toLowerCase().includes(needle);
+    let itemHit = false;
+    sec.querySelectorAll(".it").forEach(li => {
+      const hit = nameHit || !needle || li.textContent.toLowerCase().includes(needle);
+      li.style.display = hit ? "" : "none";
+      if (hit && needle && !nameHit) itemHit = true;
+    });
+    sec.style.display = (!needle || nameHit || itemHit) ? "" : "none";
+  });
+}
+
+// ---- in-place refresh after mutations (no full page reload; keeps scroll/sort/filter) ----
+async function reloadTopics(openTid) {
+  const u = new URL(location.href);
+  if (sortSel) u.searchParams.set("sort", sortSel.value);
+  const tid = openTid === undefined
+    ? (document.querySelector(".topic[open]")?.dataset.topic || null) : openTid;
+  if (tid) u.searchParams.set("topic", tid); else u.searchParams.delete("topic");
+  history.replaceState(null, "", u);
+  let html;
+  try {
+    const r = await fetch(u.pathname + u.search, { cache: "no-store" });
+    if (!r.ok) return;
+    html = await r.text();
+  } catch (e) { return; }
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const box = document.getElementById("topics"), newBox = doc.getElementById("topics");
+  if (!box || !newBox) return;
+  box.innerHTML = newBox.innerHTML;
+  const tot = document.getElementById("totals"), newTot = doc.getElementById("totals");
+  if (tot && newTot) tot.textContent = newTot.textContent;
+  initTopics();
+  hookListsIn(box);
+  if (sortSel) sortTopics(sortSel.value);
+  if (filterInput) applyFilter(filterInput.value);
+}
+
+if (sortSel) {
+  const saved = localStorage.getItem(SORT_KEY);
+  const urlSort = new URL(location.href).searchParams.get("sort");
+  const initial = SORTS.includes(urlSort) ? urlSort : (SORTS.includes(saved) ? saved : "date");
+  sortSel.value = initial;
+  localStorage.setItem(SORT_KEY, initial);
+  const syncSortUrl = () => {
+    const u = new URL(location.href);
+    u.searchParams.set("sort", sortSel.value);
+    history.replaceState(null, "", u);
+  };
+  if (urlSort !== initial) syncSortUrl();
+  sortSel.addEventListener("change", () => {
+    localStorage.setItem(SORT_KEY, sortSel.value);
+    syncSortUrl();
+    sortTopics(sortSel.value);
+    applyFilter(filterInput?.value || "");
+  });
+  // The server-rendered open topic counts as used so "Recently used" has a real order.
+  const openT = document.querySelector(".topic[open]");
+  if (openT && !openT.dataset.used) markUsed(openT);
+}
+if (filterInput) filterInput.addEventListener("input", () => applyFilter(filterInput.value));
+
+initTopics();
 hookListsIn(document);
+if (sortSel) sortTopics(sortSel.value);
+if (filterInput && filterInput.value) applyFilter(filterInput.value);
+
 window.addEventListener("resize", relock);
 document.fonts?.ready.then(relock).catch(() => {});

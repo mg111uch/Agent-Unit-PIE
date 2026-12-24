@@ -175,7 +175,7 @@ def test_bundle_one_file_prompt_first(tmp_path):
     from agent_core.server.council_pack import build_bundle
     bundle = build_bundle(
         "review",
-        "system_devpt_reports/sim_twn/batch_authoring/CHATGPT_PROMPT.md")
+        "batch_authoring/CHATGPT_PROMPT.md")
     assert bundle["ok"] and bundle["stats"]["missing"] == 0
     md = bundle["markdown"]
     # Prompt section precedes preset *content* (source filenames in the
@@ -193,12 +193,12 @@ def test_bundle_cli_writes_file_and_rejects_bad_include(tmp_path, capsys):
     spec.loader.exec_module(mod)
     out = tmp_path / "BUNDLE.md"
     rc = mod.main(["bundle", "--preset", "review",
-                   "--prompt", "system_devpt_reports/sim_twn/batch_authoring/CHATGPT_PROMPT.md",
+                   "--prompt", "batch_authoring/CHATGPT_PROMPT.md",
                    "--out", str(out)])
     assert rc == 0 and out.exists()
     assert "## Instructions" in out.read_text(encoding="utf-8")[:4000]
     rc2 = mod.main(["bundle", "--preset", "review",
-                    "--prompt", "system_devpt_reports/sim_twn/batch_authoring/CHATGPT_PROMPT.md",
+                    "--prompt", "batch_authoring/CHATGPT_PROMPT.md",
                     "--include", "nope/missing.md",
                     "--out", str(tmp_path / "X.md")])
     assert rc2 == 1  # unavailable include fails loudly, never silently drops

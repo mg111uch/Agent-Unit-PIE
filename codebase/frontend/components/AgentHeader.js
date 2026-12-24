@@ -17,6 +17,40 @@ AgentComponents.AgentHeader = {
 
     const providerList = Vue.computed(() => catalog.value.catalog || {})
 
+    const activePlugin = Vue.computed(() =>
+      store.plugins.find(p => p.id === store.extensionView) || null)
+    const activeExtension = Vue.computed(() => {
+      if (activePlugin.value) return { id: activePlugin.value.id, label: activePlugin.value.label }
+      const ext = typeof PIE_EXTENSION_BY_ID !== 'undefined' ? PIE_EXTENSION_BY_ID[store.extensionView] : null
+      return { id: store.extensionView, label: ext ? ext.label : store.extensionView }
+    })
+
+    const dismissedNotices = Vue.ref({})
+    const pluginNotices = Vue.computed(() => {
+      const out = []
+      const add = (id, label, msg) => {
+        const text = String(msg || 'Failed')
+        const key = id + ':' + text
+        if (!dismissedNotices.value[key]) out.push({ key, label, msg: text })
+      }
+      if (store.pluginError.discovery) add('discovery', 'Plugin discovery', store.pluginError.discovery)
+      for (const p of store.plugins) {
+        if (store.pluginStatus[p.id] === 'error') add(p.id, p.label, store.pluginError[p.id])
+      }
+      if (store.pluginError['stop-all']) add('stop-all', 'Plugins', store.pluginError['stop-all'])
+      return out
+    })
+
+    function dismissNotice(n) {
+      dismissedNotices.value = { ...dismissedNotices.value, [n.key]: true }
+    }
+
+    function pluginAction(plugin) {
+      return store.pluginStatus[plugin.id] === 'stopped'
+        ? store.startPlugin(plugin)
+        : store.restartPlugin(plugin)
+    }
+
     const canChange = Vue.computed(() => !store.sessionActive && !store.isBusy)
 
     function toggle() { if (canChange.value) { settingsOpen.value = false; open.value = !open.value } }
@@ -91,8 +125,11 @@ AgentComponents.AgentHeader = {
       if (open.value && !e.target.closest('.model-menu')) open.value = false
       if (settingsOpen.value && !e.target.closest('.settings-menu')) settingsOpen.value = false
     }
-    if (typeof document !== 'undefined') document.addEventListener('mousedown', closeDropdown)
+    if (typeof document !== 'undefined') {
+      document.addEventListener('mousedown', closeDropdown)
+      Vue.onBeforeUnmount(() => document.removeEventListener('mousedown', closeDropdown))
+    }
 
-    return { store, catalog, open, settingsOpen, switchError, noProviders, providerList, canChange, toggle, toggleSettings, toggleFileMode, addProject, projectError, isActive, switchModel, exportFiles, exportError, exporting }
+    return { store, catalog, open, settingsOpen, switchError, noProviders, providerList, canChange, activePlugin, activeExtension, pluginNotices, dismissNotice, pluginAction, toggle, toggleSettings, toggleFileMode, addProject, projectError, isActive, switchModel, exportFiles, exportError, exporting }
   }
 }

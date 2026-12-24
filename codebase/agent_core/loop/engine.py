@@ -196,7 +196,8 @@ def iter_agent_events(
             from kernel.session_log import write_worklog_from_state
             write_worklog_from_state(
                 state=state,
-                session_id=session_id or conversation_id or "native-session")
+                session_id=session_id or conversation_id or "native-session",
+                kind="native-loop")
         except Exception:
             pass
         try:  # H74 post-chat fact harvest: tool-asserted numbers -> file facts
@@ -211,6 +212,12 @@ def iter_agent_events(
             if session_id:
                 from kernel.session_log import script_census
                 script_census(session_id=session_id)
+        except Exception:
+            pass
+        try:  # 2026-12-22 post-chat auto-resume: round-digest entry + risk fact
+            from kernel.session_log import append_round_resume
+            append_round_resume(state=state,
+                                session_id=session_id or conversation_id or "native-session")
         except Exception:
             pass
         try:

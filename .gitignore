@@ -23,6 +23,8 @@ data/**/*.sqlite3
 data/chroma_db/
 data/logs/*.db
 data/hypothesis_examples/
+data/filter_verdicts_dump.md
+data/pattern_timeline.json
 .hypothesis/
 codebase/.adk/*.db
 codebase/rag_pipeline/graph_rag/*.db

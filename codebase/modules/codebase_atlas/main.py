@@ -114,6 +114,7 @@ def generate_atlas(
             Path(rag_db_path) if rag_db_path
             else Path(output_dir) / DB_FILENAME
         )
+        code_rag_path.parent.mkdir(parents=True, exist_ok=True)
         rag_conn = sqlite3.connect(str(code_rag_path))
         if init_db:
             init_schema(rag_conn)

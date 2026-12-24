@@ -25,7 +25,7 @@ from agent_core.server import council_pack as pack
 from agent_core.server import council_publish as publish
 
 _WS = Path(__file__).resolve().parents[3]
-_RUNS = _WS / "system_devpt_reports/sim_twn/batch_authoring/runs"
+_RUNS = _WS / "batch_authoring/runs"
 SENTINEL = "<!-- TEMPLATE:BLANK -->"  # keep in sync council_turn_init.py
 
 
@@ -82,7 +82,9 @@ def rotation_payload(batch: str = "batch11") -> dict:
     # Author/failure truth lives in council_cycle outputs (the batch_authoring
     # track is legacy rotation state and went stale when D standby-authored).
     cyc_outputs = _cycle_state(batch).get("outputs") or {}
-    assignment = cyc_outputs.get("author_assignment") or outputs.get("author_assignment") or {}
+    # Single-track (OPT M9): author/failure truth lives ONLY in council_cycle
+    # outputs; the legacy batch_authoring track no longer backfills them.
+    assignment = cyc_outputs.get("author_assignment") or {}
     bundles = []
     names = ["CLAUDE_INPUT.md", "CHATGPT_INPUT.md", "CLAUDE_OUTPUT.md",
              "DEEPSEEK_OUTPUT.md", "D_REVIEW.md", "D_INPUT_PASS.md",
@@ -229,7 +231,7 @@ def rotation_payload(batch: str = "batch11") -> dict:
         "current": current, "history": history,
         "started": bool(st),
         "author": assignment.get("author") or "Claude (default)",
-        "draft_failure": cyc_outputs.get("draft_failure") or outputs.get("draft_failure"),
+        "draft_failure": cyc_outputs.get("draft_failure"),
         "turns": turns, "turns_done": turns_done, "bundles": bundles,
         "stages": stages,
         "skipped_turns": _skipped_turns(sm_outputs),
@@ -280,28 +282,48 @@ def _filled_names(batch: str) -> set:
 _BLIND_MEMBERS = [("M", "M_ARCH_REVIEW.md"), ("G", "G_ARCH_REVIEW.md"),
                   ("X", "X_ARCH_REVIEW.md")]
 
-EDGE_TOKENS = {
-    ("start", "context"): "entered",
-    ("context", "blind_reviews"): "context_ready",
-    ("blind_reviews", "blind_reviews"): "more_blind",
-    ("blind_reviews", "handout_select"): "all_blind_done",
-    ("handout_select", "implement"): "approved",
-    ("handout_select", "blind_reviews"): "rejected",
-    ("implement", "x_blind_review"): "implemented",
-    ("implement", "handout_select"): "blocked_approval",
-    ("x_blind_review", "x_reconcile"): "blind_done",
-    ("x_reconcile", "implement_correct"): "reconciled",
-    ("implement_correct", "consolidate"): "verified",
-    ("implement_correct", "handout_select"): "blocked_approval",
-    ("consolidate", "c_synth"): "consolidated",
-    ("c_synth", "h_author"): "synth_done",
-    ("h_author", "execute"): "draft_ready",
-    ("h_author", "author_fallback"): "output_limit",
-    ("author_fallback", "execute"): "fallback_ready",
-    ("author_fallback", "handout_select"): "author_blocked",
-    ("execute", "close"): "executed",
-    ("close", "done"): "closed",
-}
+def _load_edge_tokens() -> dict:
+    """Graph-canonical edge tokens (ARCH-D07 increment): derived from
+    council_cycle.json edges (first token per (from,to) wins, matching the
+    historical happy-path preferences); static fallback if graph unreadable.
+    Drift vs the synthesizer is caught by scripts/dev/graph_projection_check.py."""
+    try:
+        doc = json.loads((_WS / "data/workflows/council_cycle.json").read_text())
+        tokens: dict = {}
+        for e in doc.get("edges", []):
+            if len(e) >= 3:
+                tokens.setdefault((e[0], e[1]), e[2])
+        if tokens:
+            return tokens
+    except Exception:
+        pass
+    return {
+        ("start", "context"): "entered",
+        ("context", "pre_turn_check"): "context_ready",
+        ("pre_turn_check", "blind_reviews"): "turn_eligible",
+        ("pre_turn_check", "context"): "turn_cooldown",
+        ("blind_reviews", "blind_reviews"): "more_blind",
+        ("blind_reviews", "handout_select"): "all_blind_done",
+        ("handout_select", "implement"): "approved",
+        ("handout_select", "blind_reviews"): "rejected",
+        ("implement", "x_blind_review"): "implemented",
+        ("implement", "handout_select"): "blocked_approval",
+        ("x_blind_review", "x_reconcile"): "blind_done",
+        ("x_reconcile", "implement_correct"): "reconciled",
+        ("implement_correct", "consolidate"): "verified",
+        ("implement_correct", "handout_select"): "blocked_approval",
+        ("consolidate", "c_synth"): "consolidated",
+        ("c_synth", "h_author"): "synth_done",
+        ("h_author", "execute"): "draft_ready",
+        ("h_author", "author_fallback"): "output_limit",
+        ("author_fallback", "execute"): "fallback_ready",
+        ("author_fallback", "handout_select"): "author_blocked",
+        ("execute", "close"): "executed",
+        ("close", "done"): "closed",
+    }
+
+
+EDGE_TOKENS = _load_edge_tokens()
 
 
 def _skipped_turns(outputs: dict) -> list:
@@ -435,9 +457,20 @@ def next_transition(current, outputs: dict, filled: set) -> dict:
         return {"target": "context", "token": "entered", "produced": None,
                 "ready": True, "hint": ""}
     if cur == "context":
-        ctx = outputs.get("context") or {"pack_id": "PIE-CTX-AUTH-45983E9369"}
-        return {"target": "blind_reviews", "token": "context_ready",
+        ctx = outputs.get("context") or {
+            "pack_id": "PIE-CTX-AUTH-45983E9369",
+            # Preflight roster (OPT-D07): every letter assigned or explicitly
+            # skipped at bind; standby order pre-registered for author_fallback.
+            "roster": {"standby_order": ["D", "M", "C"],
+                       "note": "assign or explicitly skip every letter at bind; "
+                               "quota/availability preflight before blind stage"}}
+        return {"target": "pre_turn_check", "token": "context_ready",
                 "produced": {"context": ctx}, "ready": True, "hint": ""}
+    if cur == "pre_turn_check":
+        return {"target": "blind_reviews", "token": "turn_eligible",
+                "produced": {"turn_ledger_row": {"via": "console advance"},
+                             "eligible_at": None},
+                "ready": True, "hint": ""}
     if cur == "blind_reviews":
         keys = _skipped_keys(outputs)
         for member, fname in _BLIND_MEMBERS:
@@ -590,6 +623,28 @@ def context_pack(
     except KeyError:
         raise HTTPException(status_code=404,
                             detail=f"unknown context pack preset: {preset}")
+
+
+@app.get("/api/operator/catalog-stamp")
+def catalog_stamp(_user: dict = Depends(require_auth)):
+    """Catalog version handshake (ARCH-D02 increment): clients compare this
+    hash against their cached MCP catalog to detect staleness instead of
+    silently using outdated tool schemas after code edits."""
+    import hashlib
+    import json as _json
+    from agent_core.tools import registry
+    from agent_core.tools.exposure import exposed_categories
+    tools = registry.to_mcp_tools(categories=sorted(exposed_categories()))
+    digest = hashlib.sha256(
+        _json.dumps(tools, sort_keys=True).encode()).hexdigest()[:16]
+    generation = 0
+    try:
+        from kernel.persistence.db import kernel_db_ro
+        generation = kernel_db_ro.catalog_generation()
+    except Exception:
+        pass
+    return {"ok": True, "hash": digest, "exposed": len(tools),
+            "generation": generation}
 
 
 @app.get("/api/operator/council")

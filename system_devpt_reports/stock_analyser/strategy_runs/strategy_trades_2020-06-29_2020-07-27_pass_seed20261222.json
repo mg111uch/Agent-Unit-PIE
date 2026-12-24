@@ -1,0 +1,71 @@
+{
+  "ts": "2026-12-22T09:22:38+00:00",
+  "window": {
+    "start": "2020-06-29",
+    "end": "2020-07-27",
+    "sessions": 21
+  },
+  "strategy": "timeline-triggered + filter_actual pass + target>=8% + max3 thirds, seed 20261222, no_fill+corp_action guards on",
+  "data_vintage": "pattern_timeline.db 2026-12-22 09:13 (pre-O2 detector)",
+  "candidates": 5,
+  "positions": [
+    {
+      "symbol": "DABUR",
+      "pattern": "P4",
+      "date": "2020-06-29",
+      "target_pct": 11.3,
+      "entry_date": "2020-06-30",
+      "entry": 468.5,
+      "shares": 35,
+      "notional": 16397.5,
+      "status": "CLOSED",
+      "exit_date": "2020-07-20",
+      "exit_reason": "time_stop",
+      "exit_price": 500.95,
+      "pnl": 1045.32
+    },
+    {
+      "symbol": "ATUL",
+      "pattern": "P4",
+      "date": "2020-07-06",
+      "target_pct": 10.12,
+      "entry_date": "2020-07-07",
+      "entry": 4620.0,
+      "shares": 3,
+      "notional": 13860.0,
+      "status": "CLOSED",
+      "exit_date": "2020-07-27",
+      "exit_reason": "target",
+      "exit_price": 5050.0,
+      "pnl": 1211.24
+    },
+    {
+      "symbol": "INDIAMART",
+      "pattern": "P4",
+      "date": "2020-07-07",
+      "target_pct": 18.33,
+      "entry_date": "2020-07-08",
+      "entry": 2200.0,
+      "shares": 4,
+      "notional": 8800.0,
+      "status": "CLOSED",
+      "exit_date": "2020-07-17",
+      "exit_reason": "invalidation",
+      "exit_price": 2050.6,
+      "pnl": -653.08
+    }
+  ],
+  "skipped": {
+    "no_fill": 0,
+    "review_ca": 0,
+    "error": 0,
+    "slots_or_risk": 2,
+    "open_pending": 0
+  },
+  "capital_start": 50000,
+  "capital_realized": 51603.48,
+  "capital_end_marked": 51603.48,
+  "benchmark_capital_equal_weight": 49967.55,
+  "benchmark_return_pct": -0.06,
+  "recorded_to": "/home/manigupt/Hello/Agentic_Unit_PIE/data/reports/strategy_month_runs.jsonl"
+}

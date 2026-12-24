@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PREREG_SHA256 = "d7bb81e7df7f604bf6e669ba624d5725206b463447022a119ee1f0cf153cad38"
-EXT_HASH = "2ad5c0cc7b11da17ee4ee8c2813d644b49e182442ec694fafa4dfe8f1c78e931"
+EXT_HASH = "0421bf2bf36071e040e3d8e60b8fe8a9cbc381b9d30f6ab2d99ca5cd40ba875f"
 
 
 def test_preregistration_hash_pinned():

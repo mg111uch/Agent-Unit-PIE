@@ -7,63 +7,57 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.css"/>
+<style>[v-cloak]{display:none!important}</style>
 <link rel="stylesheet" href="style.css"/>
 </head>
 <body class="bg-zinc-950 text-zinc-100">
-<div id="app" class="flex h-screen flex-col">
+<div id="app" v-cloak class="flex h-screen flex-col">
   <agent-header></agent-header>
   <div class="flex min-h-0 flex-1">
     <extension-bar></extension-bar>
-    <div v-show="store.extensionView === 'editor'" class="flex min-w-0 flex-1 min-h-0">
-      <aside class="shrink-0 border-r border-zinc-800 min-h-0" :style="{ width: store.treeWidth + 'px' }">
+    <div v-show="store.extensionView === 'editor'" class="editor-pane relative flex min-w-0 flex-1 min-h-0">
+      <aside v-show="store.treeVisible" class="editor-tree shrink-0 border-r border-zinc-800 min-h-0" :style="{ width: store.treeWidth + 'px' }">
         <file-tree></file-tree>
       </aside>
-      <div @mousedown="store.startResize('left', $event)"
+      <div v-if="store.treeVisible && !store.isCompact" @mousedown="store.startResize('left', $event)"
         class="shrink-0 w-1 cursor-col-resize bg-zinc-800/40 hover:bg-sky-500/60 transition-colors"></div>
       <main class="flex-1 min-w-0 min-h-0">
         <code-editor></code-editor>
       </main>
-      <div v-show="store.chatVisible" @mousedown="store.startResize('right', $event)"
+      <div v-if="store.chatVisible && !store.isCompact" @mousedown="store.startResize('right', $event)"
         class="shrink-0 w-1 cursor-col-resize bg-zinc-800/40 hover:bg-sky-500/60 transition-colors"></div>
-      <aside v-show="store.chatVisible" class="shrink-0 border-l border-zinc-800 flex flex-col min-h-0" :style="{ width: store.chatWidth + 'px' }">
+      <aside v-show="store.chatVisible" class="editor-chat shrink-0 border-l border-zinc-800 flex flex-col min-h-0" :style="{ width: store.chatWidth + 'px' }">
         <div class="min-h-0 flex-1">
           <agent-chat></agent-chat>
         </div>
         <agent-input></agent-input>
       </aside>
     </div>
-    <div v-show="store.extensionView === 'twin'" class="flex-1 min-w-0 min-h-0 bg-zinc-950">
-      <iframe v-if="store.twinVisited" src="/sim_twin/twin.html" title="Sim twin"
-        class="w-full h-full border-0"></iframe>
-    </div>
-    <div v-show="store.extensionView === 'approvals'" class="flex-1 min-w-0 min-h-0 bg-zinc-950">
-      <iframe v-if="store.approvalsVisited" src="/approvals.html" title="Approval inbox"
-        class="w-full h-full border-0"></iframe>
-    </div>
-    <div v-show="store.extensionView === 'paper'" class="flex-1 min-w-0 min-h-0 bg-zinc-950">
-      <iframe v-if="store.paperVisited" src="/stock_paper/paper.html" title="Paper league"
-        class="w-full h-full border-0"></iframe>
+    <div v-for="ext in builtinViews" :key="ext.id" v-show="store.extensionView === ext.id"
+      class="flex-1 min-w-0 min-h-0 bg-zinc-950">
+      <extension-frame :id="ext.id" :url="ext.url" :title="ext.label"
+        :active="store.extensionView === ext.id"></extension-frame>
     </div>
     <div v-for="p in store.plugins" :key="p.id" v-show="store.extensionView === p.id"
       class="flex-1 min-w-0 min-h-0 flex flex-col bg-zinc-950">
-      <div class="h-9 shrink-0 border-b border-zinc-800/80 flex items-center gap-2 px-3">
-        <span class="text-[10px] font-medium uppercase tracking-wider text-zinc-500 flex-1">{{ p.label }}</span>
-        <button v-if="p.autoStart" @click="store.restartPlugin(p)" :disabled="store.pluginStatus[p.id] === 'starting'"
-          class="text-[11px] text-zinc-400 hover:text-sky-300 px-2 py-1 rounded hover:bg-zinc-800/60 disabled:opacity-40">↻ Restart</button>
-        <button v-if="p.autoStart" @click="store.stopPlugin(p)"
-          :disabled="store.pluginStatus[p.id] === 'starting' || store.pluginStatus[p.id] === 'stopped'"
-          class="text-[11px] text-zinc-400 hover:text-red-300 px-2 py-1 rounded hover:bg-zinc-800/60 disabled:opacity-40">Stop</button>
-      </div>
       <div class="flex-1 min-h-0">
-        <div v-if="store.pluginStatus[p.id] === 'error'"
+        <div v-if="!store.pluginIsEnabled(p.id)"
+          class="h-full flex items-center justify-center text-sm text-zinc-600">Plugin disabled</div>
+        <div v-else-if="store.pluginStatus[p.id] === 'error'"
           class="h-full flex flex-col items-center justify-center gap-2 text-sm text-red-400">
-          <span>Plugin failed to start</span>
-          <span class="text-xs text-zinc-500">{{ store.pluginError[p.id] }}</span>
+          <span>Plugin error</span>
+          <span class="text-xs text-zinc-500">{{ store.pluginError[p.id] || 'Failed to start' }}</span>
+          <button type="button" @click="store.startPlugin(p)"
+            class="text-xs px-3 py-1 rounded border border-zinc-700 text-zinc-300 hover:bg-zinc-800">↻ Retry</button>
         </div>
         <div v-else-if="store.pluginStatus[p.id] === 'stopped'"
-          class="h-full flex items-center justify-center text-sm text-zinc-600">Plugin stopped</div>
-        <iframe v-else-if="store.pluginVisited[p.id]" :src="p.url" :title="p.label"
-          class="w-full h-full border-0"></iframe>
+          class="h-full flex flex-col items-center justify-center gap-2 text-sm text-zinc-600">
+          <span>Plugin stopped</span>
+          <button type="button" @click="store.startPlugin(p)"
+            class="text-xs px-3 py-1 rounded border border-zinc-700 text-zinc-300 hover:bg-zinc-800">Start</button>
+        </div>
+        <extension-frame v-else-if="p.url" :id="p.id" :url="p.url" :title="p.label"
+          :active="store.extensionView === p.id"></extension-frame>
       </div>
     </div>
   </div>
@@ -287,7 +281,7 @@
 
 <template id="agent-header-tmpl">
   <header class="relative z-30 border-b border-zinc-800/80 bg-zinc-950/95 backdrop-blur-md shrink-0">
-    <div class="w-full flex items-center justify-between gap-2 h-12 px-4">
+    <div class="relative w-full flex items-center justify-between gap-2 h-12 px-4">
       <div class="flex items-center gap-2 min-w-0">
         <span :class="['connection-led', store.connected ? 'connected' : 'disconnected']"></span>
         <h1 class="text-sm font-medium shrink-0">Unit-PIE</h1>
@@ -359,7 +353,33 @@
           </div>
         </div>
       </div>
+      <div class="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 max-w-[45%]">
+        <span class="truncate text-xs font-medium text-zinc-400" :title="activeExtension.label">{{ activeExtension.label }}</span>
+        <template v-if="activePlugin && activePlugin.autoStart">
+          <button @click="pluginAction(activePlugin)" :disabled="store.pluginStatus[activePlugin.id] === 'starting'"
+            class="pointer-events-auto text-[11px] text-zinc-400 hover:text-sky-300 px-2 py-1 rounded hover:bg-zinc-800/60 disabled:opacity-40">{{ store.pluginStatus[activePlugin.id] === 'stopped' ? 'Start' : '↻ Restart' }}</button>
+          <button @click="store.stopPlugin(activePlugin)"
+            :disabled="store.pluginStatus[activePlugin.id] === 'starting' || store.pluginStatus[activePlugin.id] === 'stopped'"
+            class="pointer-events-auto text-[11px] text-zinc-400 hover:text-red-300 px-2 py-1 rounded hover:bg-zinc-800/60 disabled:opacity-40">Stop</button>
+        </template>
+      </div>
       <div class="flex items-center gap-1 shrink-0">
+        <template v-if="store.extensionView === 'editor'">
+          <button type="button" @click="store.toggleTreeVisible()" :aria-pressed="store.treeVisible"
+            :title="store.treeVisible ? 'Hide file tree' : 'Show file tree'"
+            :aria-label="store.treeVisible ? 'Hide file tree' : 'Show file tree'"
+            class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors"
+            :class="store.treeVisible ? 'text-sky-400 bg-sky-500/10' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/50'">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path stroke-linecap="round" d="M9 4v16"></path></svg>
+          </button>
+          <button type="button" @click="store.toggleChatVisible()" :aria-pressed="store.chatVisible"
+            :title="store.chatVisible ? 'Hide chat panel' : 'Show chat panel'"
+            :aria-label="store.chatVisible ? 'Hide chat panel' : 'Show chat panel'"
+            class="w-7 h-7 flex items-center justify-center rounded-lg transition-colors"
+            :class="store.chatVisible ? 'text-sky-400 bg-sky-500/10' : 'text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800/50'">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 01-8 8H6l-3 2V12a8 8 0 018-8h2a8 8 0 018 8z"></path></svg>
+          </button>
+        </template>
         <div class="relative model-menu">
           <button @click="toggle" class="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200 transition-colors px-2 py-1 rounded-lg hover:bg-zinc-800/50">
             <span v-if="catalog.active" class="truncate max-w-[11rem]">{{ catalog.active.provider }} · {{ catalog.active.model }}</span>
@@ -384,7 +404,12 @@
         </div>
       </div>
     </div>
-
+    <div v-if="pluginNotices.length" class="border-t border-red-500/20 bg-red-500/10 px-4 py-1.5">
+      <div v-for="n in pluginNotices" :key="n.key" class="flex items-center gap-2 text-[11px] text-red-300">
+        <span class="min-w-0 truncate"><strong class="font-medium">{{ n.label }}</strong>: {{ n.msg }}</span>
+        <button type="button" @click="dismissNotice(n)" class="ml-auto shrink-0 text-red-400 hover:text-red-200" title="Dismiss">×</button>
+      </div>
+    </div>
   </header>
 </template>
 
@@ -614,16 +639,6 @@
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/javascript/javascript.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/xml/xml.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/css/css.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/markdown/markdown.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/yaml/yaml.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/shell/shell.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/clike/clike.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/sql/sql.min.js"></script>
 <script src="store.js"></script>
 <script src="websocket.js"></script>
 <script src="app.js"></script>

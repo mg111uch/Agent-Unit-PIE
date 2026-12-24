@@ -1,0 +1,69 @@
+{
+  "arms": {
+    "none": "all population events",
+    "v1": "evaluate_filter(gates='v1', profile={}) PASS only",
+    "v2": "evaluate_filter(gates='v2', profile={}) PASS only",
+    "v2_profiles": "evaluate_filter(gates='v2') with pattern profiles"
+  },
+  "hypothesis": "On actual next-open entries, Filter v2 (and v2+pattern profiles) improve net46 expectancy vs no filter and vs v1 gates; v1 arm isolates the v2 breakout-quality additions (N5/N6/A5).",
+  "metrics": [
+    "n_closed",
+    "expectancy_net46_bps",
+    "median_net46_bps",
+    "hit_rate",
+    "avg_R_gross"
+  ],
+  "params_sha256": "0e9efd122e3ef23e8b61855f5f43adca3a1fe39842cf18b6e06bffd388e9ad47",
+  "population": "triggered; next-bar entry exists; invalidation < entry < target; target_pct >= 8 (from trigger close)",
+  "prereg_id": "filter-actual-entry-v1",
+  "registered_at": "2026-12-22T05:31:52.991757+00:00",
+  "thresholds_snapshot": {
+    "CLEARANCE_MIN": 0.03,
+    "CLOSE_LOC_MIN": 0.7,
+    "DELIV_TRIGGER_MIN": 30.0,
+    "ENTRY_ABOVE_TRIGGER": 0.05,
+    "FILTER_VERSION": "v1",
+    "FRACTION_ALONG": 0.4,
+    "GAIN10_FAIL": 0.35,
+    "GAIN20_MAX": 0.3,
+    "LOCK_MAX_10": 2,
+    "MEDIAN_TURNOVER_MIN_LACS": 500.0,
+    "NET_RR_MIN": 2.0,
+    "PATTERN_PROFILES": {
+      "P1": {},
+      "P2": {},
+      "P3": {},
+      "P4": {
+        "A1_skip": true,
+        "VOL_RATIO_MAX": 4.0,
+        "VOL_RATIO_MIN": 1.0
+      },
+      "P5": {
+        "A1_skip": true,
+        "CLEARANCE_MIN": null,
+        "VOL_RATIO_MAX": 4.0,
+        "VOL_RATIO_MIN": 1.0
+      }
+    },
+    "REASON_ORDER": [
+      "N1_LOCK",
+      "N2_STRETCH",
+      "N3_CHASE",
+      "N4_ECONOMICS",
+      "N5_MARGINAL",
+      "N6_CHURN",
+      "A1_BASE",
+      "A2_FRESHNESS",
+      "A3_MODERATION",
+      "A4_VOLUME_LIQUIDITY",
+      "A5_CLEARANCE"
+    ],
+    "REMAINING_MIN": 0.08,
+    "SMA20_DIST_MAX": 0.15,
+    "STREAK_FAIL_NEG": 6,
+    "STREAK_MAX_AFF": 4,
+    "TARIFF_PCT": 0.0046,
+    "VOL_RATIO_MAX": 3.0,
+    "VOL_RATIO_MIN": 1.3
+  }
+}

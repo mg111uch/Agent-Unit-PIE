@@ -68,8 +68,9 @@ export function edgeMid(a, b, points) {
 }
 
 export function hitNode(x, y) {
-    for (let i = state.nodes.length - 1; i >= 0; i--) {
-        const n = state.nodes[i];
+    const nodes = state.viewNodes || state.nodes;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+        const n = nodes[i];
         const rx = n.w / 2, ry = n.h / 2;
         const dx = x - n.x, dy = y - n.y;
         let hit = false;

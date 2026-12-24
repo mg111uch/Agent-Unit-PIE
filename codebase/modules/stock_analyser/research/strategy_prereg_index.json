@@ -1,0 +1,19 @@
+{
+  "created": "2026-12-23",
+  "note": "S1-S4 registration index for the manual/event strategy track. Drafts are frozen and hashed before any outcome data is read; S3 is already registered.",
+  "strategies": {
+    "S1": {"id": "insider-buy-event-v1", "file": "research/strategy_prereg_s1_insider.json",
+           "status": "draft_blocked_on_parser"},
+    "S2": {"id": "manual-select-v1", "file": "research/strategy_prereg_s2_manual_select.json",
+           "status": "draft_forward_only",
+           "support": ["research/manual_journal.py:evaluate_s2",
+                        "agent_core/server/paper_routes.py:/api/paper/manual/label"]},
+    "S3": {"id": "bulk-block-forward-v1", "file": "research/strategy_prereg_s3_bulk_block.json",
+           "status": "registered_accumulating",
+           "registered": "research/bulk_trial_prereg.json",
+           "analysis_plan": "research/bulk_trial_analysis_v1.json"},
+    "S4": {"id": "manual-exit-paired-v1", "file": "research/strategy_prereg_s4_paired_exit.json",
+           "status": "draft_forward_only",
+           "support": ["research/manual_journal.py:paired_exits"]}
+  }
+}

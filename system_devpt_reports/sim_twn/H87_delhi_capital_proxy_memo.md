@@ -27,3 +27,9 @@ preregisters Delhi investment paths as an input, with constant-price series
 sourced and terms confirmed, leakage restricted to ≤ origin vintages.
 **Approval requested:** none to ingest anything now; human decision needed only
 if pursuing B/C as new data sources in a later handout.
+
+## Decision record (2026-12-19)
+
+Operator approved the PRO disposition: **D now, A retained** — no Delhi
+capital-proxy ingestion; current national-K/Y × Delhi-output init retained.
+Revisit only via a future preregistered accumulation-rule handout.

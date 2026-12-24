@@ -18,71 +18,29 @@
   <button id="refresh" class="primary">↻ Refresh</button>
 </header>
 <nav class="tabs" id="tabs">
-  <button data-tab="portfolio" class="active">Portfolio</button>
-  <button data-tab="trees">Trees</button>
-  <button data-tab="shadow">Shadow</button>
-  <button data-tab="datasets">Datasets</button>
-  <button data-tab="actions">Actions</button>
+  <button data-tab="league">Future League</button>
+  <button data-tab="datasets" class="active">Backtest Dataset</button>
+  <button data-tab="fooi">F&amp;O OI</button>
 </nav>
 <main>
   <div id="msg"></div>
 
-  <section id="tab-portfolio">
+  <section id="tab-league" hidden>
     <div class="bar">
-      <label class="meta">Tree <select id="tree"></select></label>
-      <label class="meta"><input type="checkbox" id="cached"> cached / offline</label>
+      <label class="meta"><input type="checkbox" id="cached" checked> cached / offline</label>
+      <button type="button" id="fetch-cmp">Fetch CMP</button>
+      <label class="meta">Horizon <input id="shadow-h" type="number" value="21" min="1" style="width:64px"></label>
+      <button id="shadow-go">Run read</button>
     </div>
-    <div id="portfolio"><p class="empty">Loading…</p></div>
-  </section>
-
-  <section id="tab-trees" hidden>
+    <h2>Trees</h2>
     <div id="trees"><p class="empty">Loading…</p></div>
-  </section>
-
-  <section id="tab-shadow" hidden>
-    <div class="bar"><label class="meta">Horizon <input id="shadow-h" type="number" value="21" min="1" style="width:64px"></label>
-      <button id="shadow-go">Run read</button></div>
+    <div id="portfolio"><p class="empty">Loading…</p></div>
+    <h2>Shadow</h2>
     <div id="shadow"><p class="empty">Loading…</p></div>
-  </section>
-
-  <section id="tab-datasets" hidden>
-    <div class="card">
-      <h2>Registered research datasets</h2>
-      <div id="datasets"><p class="empty">Loading…</p></div>
-    </div>
-    <div class="card" id="ds-detail-card" hidden>
-      <h2 id="ds-detail-title">Dataset detail</h2>
-      <div id="ds-detail"></div>
-    </div>
-    <div class="card">
-      <h2>NSE bhav archive · coverage</h2>
-      <div class="grid" id="bhav-summary"><div class="kv"><b>…</b><span>loading</span></div></div>
-    </div>
-    <div class="card">
-      <h2>Daily bars · OHLCV &amp; delivery</h2>
-      <form id="f-series" style="margin-bottom:10px">
-        <label>Symbol <input name="symbol" list="bhav-syms" value="RELIANCE" size="16"></label>
-        <datalist id="bhav-syms"></datalist>
-        <label>Days <select name="days"><option>30</option><option selected>60</option>
-          <option>120</option><option>250</option></select></label>
-        <button type="submit" class="primary">Load series</button>
-      </form>
-      <div id="chart"></div>
-      <div id="series"></div>
-    </div>
-    <div class="card">
-      <h2>Participant-wise F&amp;O open interest</h2>
-      <form id="f-oi" style="margin-bottom:10px">
-        <label>Date (blank = latest) <input name="date" placeholder="YYYY-MM-DD" size="14"></label>
-        <button type="submit">Load OI</button>
-      </form>
-      <div id="oi"></div>
-    </div>
-  </section>
-
-  <section id="tab-actions" hidden>
+    <h2>Actions</h2>
     <p class="meta">Actions mutate the paper ledger. Confirm before each runs. A refresh follows automatically.</p>
     <div class="card">
+      <span class="card-id" title="L1 Step next day">L1</span>
       <h2>Step next day</h2>
       <form id="f-next">
         <label>Trees (space-separated, blank = all)<input name="trees" size="34"></label>
@@ -90,6 +48,7 @@
       </form>
     </div>
     <div class="card">
+      <span class="card-id" title="L2 Rotate / migrate">L2</span>
       <h2>Rotate / migrate</h2>
       <form id="f-migrate">
         <label>From tree<input name="from_tree" required size="22"></label>
@@ -98,6 +57,7 @@
       </form>
     </div>
     <div class="card">
+      <span class="card-id" title="L3 Promote / launch">L3</span>
       <h2>Promote / launch from a COMPLETE run</h2>
       <form id="f-promote">
         <label>Run id<input name="run" required size="30"></label>
@@ -107,6 +67,7 @@
       </form>
     </div>
     <div class="card">
+      <span class="card-id" title="L4 Backfill daily bars">L4</span>
       <h2>Backfill daily bars</h2>
       <form id="f-backfill">
         <label>Universe / symbols<input name="universe" value="MY_UNIVERSE_200" size="24"></label>
@@ -115,6 +76,7 @@
       </form>
     </div>
     <div class="card">
+      <span class="card-id" title="L5 Retire expired trees">L5</span>
       <h2>Retire expired trees</h2>
       <form id="f-retire">
         <label>Window (days)<input name="window_days" type="number" value="21" min="1" style="width:72px"></label>
@@ -124,8 +86,392 @@
     <h2>Output</h2>
     <pre id="out">—</pre>
   </section>
+
+  <section id="tab-datasets">
+    <div class="card" id="ds-detail-card" hidden>
+      <span class="card-id" title="D2 Dataset detail">D2</span>
+      <h2 id="ds-detail-title">Dataset detail</h2>
+      <div id="ds-detail"></div>
+    </div>
+    <div class="card">
+      <span class="card-id" title="D3 NSE bhav archive coverage">D3</span>
+      <h2>NSE bhav archive · coverage</h2>
+      <div class="grid" id="bhav-summary"><div class="kv"><b>…</b><span>loading</span></div></div>
+    </div>
+    <div class="card charts-card">
+      <span class="card-id" title="D4 Daily bars OHLCV">D4</span>
+      <h2>Daily bars · OHLCV &amp; delivery</h2>
+      <form id="f-series" style="margin-bottom:10px">
+        <label>Symbol <input name="symbol" list="bhav-syms" value="RELIANCE" size="16"></label>
+        <datalist id="bhav-syms"></datalist>
+        <label>Days <select name="days"><option>30</option><option>60</option>
+          <option>120</option><option selected>250</option><option>500</option>
+          <option>1000</option><option value="0">All</option></select></label>
+        <label class="meta"><input type="checkbox" name="weekly"> weekly</label>
+        <button type="submit" class="primary">Load series</button>
+        <button type="button" id="tickers-open">All tickers</button>
+      </form>
+      <div class="meta">drag chart to pan · double-click resets view</div>
+      <div class="bar">
+        <span class="meta">Range:</span>
+        <button type="button" data-range="21">1M</button>
+        <button type="button" data-range="63">3M</button>
+        <button type="button" data-range="126">6M</button>
+        <button type="button" data-range="252">1Y</button>
+        <button type="button" data-range="0">All</button>
+      </div>
+      <div class="bar" style="margin-top:6px"><span class="meta">Jump:</span> <button type="button" id="chart-jump-start" title="Jump selected chart to its first bar">⏮ Start</button> <button type="button" id="chart-jump-end" title="Jump selected chart to the latest bar">Latest ⏭</button> <input type="date" id="chart-jump-date" aria-label="Jump selected chart to date"> <button type="button" id="chart-jump-go">Go to date</button> <span class="meta" id="chart-active-label">chart: C1</span> <span class="meta">(click a subchart to select it)</span> <label class="meta"><input type="checkbox" id="chart-sync"> sync pan/zoom</label> <label class="meta"><input type="checkbox" id="chart-future15"> +15 future (C2–C4)</label> <label class="meta"><input type="checkbox" id="timeline-full"> Full timeline</label> <button type="button" id="timeline-generate-full">Generate full</button> <span class="meta" id="timeline-status"></span></div>
+      <div class="chart-grid">
+        <div class="chart-panel selected" data-chart-key="C1">
+          <span class="card-id" title="C1 Main chart">C1</span>
+          <div class="chart-info">
+            <div id="chart-title" class="ci-title">—</div>
+            <div id="chart-ohlc" class="ci-line">hover a bar…</div>
+            <div id="chart-vol" class="ci-line"></div>
+            <div class="ci-range meta" id="chart-range-main"></div>
+          </div>
+          <div id="chart"></div>
+        </div>
+        <div class="chart-panel" data-chart-key="C2">
+          <span class="card-id" title="C2 Position 1 chart">C2</span>
+          <div class="chart-info">
+            <div id="pos-title-0" class="ci-title">Position 1 — start replay</div>
+            <div id="pos-ohlc-0" class="ci-line"></div>
+            <div id="pos-vol-0" class="ci-line"></div>
+            <div class="ci-range meta" id="chart-range-pos0"></div>
+          </div>
+          <div id="chart-pos-0"><p class="empty">Start replay to load position chart</p></div>
+        </div>
+        <div class="chart-panel" data-chart-key="C3">
+          <span class="card-id" title="C3 Position 2 chart">C3</span>
+          <div class="chart-info">
+            <div id="pos-title-1" class="ci-title">Position 2 — start replay</div>
+            <div id="pos-ohlc-1" class="ci-line"></div>
+            <div id="pos-vol-1" class="ci-line"></div>
+            <div class="ci-range meta" id="chart-range-pos1"></div>
+          </div>
+          <div id="chart-pos-1"><p class="empty">Start replay to load position chart</p></div>
+        </div>
+        <div class="chart-panel" data-chart-key="C4">
+          <span class="card-id" title="C4 Position 3 chart">C4</span>
+          <div class="chart-info">
+            <div id="pos-title-2" class="ci-title">Position 3 — start replay</div>
+            <div id="pos-ohlc-2" class="ci-line"></div>
+            <div id="pos-vol-2" class="ci-line"></div>
+            <div class="ci-range meta" id="chart-range-pos2"></div>
+          </div>
+          <div id="chart-pos-2"><p class="empty">Start replay to load position chart</p></div>
+        </div>
+      </div>
+      <div id="series"></div>
+      <div id="ticker-drawer" class="ticker-drawer" aria-hidden="true">
+        <div class="ticker-drawer-head"><strong>All tickers</strong><span id="ticker-count" class="meta"></span><button id="ticker-close" type="button">✕</button></div>
+        <input id="ticker-filter" placeholder="Filter tickers…">
+        <div id="ticker-list" class="ticker-list"></div>
+      </div>
+    </div>
+    <div class="card replay-card">
+      <span class="card-id" title="D6 Replay — step positions forward">D6</span>
+      <h2>Replay — step positions forward</h2>
+      <div class="bar">
+        <button id="replay-start" type="button" class="primary">Start replay (2020)</button>
+        <button id="replay-step-back" type="button" disabled>&lt;&lt; Prev Step</button>
+        <select id="replay-step-back-size" aria-label="Replay back step size">
+          <option value="1" selected>−1 Day</option>
+          <option value="5">−1 Week</option>
+          <option value="21">−1 Month</option>
+          <option value="126">−6 Months</option>
+          <option value="252">−1 Year</option>
+          <option value="first">To first</option>
+        </select>
+        <button id="replay-play" type="button">▶ Play</button>
+        <select id="replay-step-size" aria-label="Replay step size">
+          <option value="1" selected>+1 Day</option>
+          <option value="5">+1 Week</option>
+          <option value="21">+1 Month</option>
+          <option value="126">+6 Months</option>
+          <option value="252">+1 Year</option>
+          <option value="last">To Last</option>
+        </select>
+        <button id="replay-step-next" type="button" disabled>>> Next Step</button>
+        <select id="replay-speed" aria-label="Replay speed">
+          <option value="250">250 ms</option>
+          <option value="500" selected>500 ms</option>
+          <option value="1000">1000 ms</option>
+        </select>
+        <button id="replay-reset" type="button" disabled>Reset</button>
+        <input type="date" id="replay-jump-date" aria-label="Jump replay cursor to date">
+        <button id="replay-jump-go" type="button">Go to date</button>
+        <span class="meta" id="replay-cursor"></span>
+      </div>
+      <div id="replay-msg" class="meta"></div>
+      <label class="meta"><input type="checkbox" id="replay-n500" checked> N500 universe only</label>
+      <label class="meta"><input type="checkbox" id="replay-respect-patterns" checked> Starting book respects pattern selection</label>
+      <label class="meta"><input type="checkbox" id="replay-flatstart" checked> Start flat (timeline only)</label>
+      <label class="meta"><input type="checkbox" id="replay-candlegate"> Candle-pattern rank</label>
+      <label class="meta">Gates <select id="replay-gates">
+        <option value="v3" selected>v3 (all)</option>
+        <option value="v2">v2 (skip N7)</option>
+        <option value="v1">v1 (skip v2 gates)</option>
+        <option value="neg">negations only (skip v1)</option>
+        <option value="none">none (skip all)</option>
+      </select></label>
+      <label class="meta">Next-5d winner X% <input id="fwd-x" type="number" value="5" min="0.5" step="0.5" style="width:64px"></label>
+      <div id="fwd-winners" class="meta"></div>
+      <label class="meta">Sessions <input id="exp-from" type="number" value="120" min="1" style="width:60px">–<input id="exp-to" type="number" value="140" min="1" style="width:60px"></label>
+      <button type="button" id="exp-run">Export trades JSON</button>
+      <button type="button" id="exp-toon">Export TOON</button>
+      <button type="button" id="exp-hde">Export HDE (.yaml)</button>
+      <label class="meta"><input type="checkbox" id="exp-ohlcv"> include OHLCV</label>
+      <div id="exp-out" class="meta"></div>
+      <div id="replay-capital" class="capital-strip"></div>
+      <div id="replay-outcomes" class="capital-strip" style="margin-top:6px"></div>
+      <div id="replay-table"></div>
+      <h2>Why these entries?</h2>
+      <div id="replay-rationale"><p class="empty">Start replay to see entry rationale per position.</p></div>
+      <div id="replay-readout" class="meta"></div>
+      <h2>Filter verdicts <button type="button" id="replay-verdicts-open" class="primary" style="font-size:11px">Open dump</button></h2>
+      <div id="replay-funnel" class="meta"></div>
+      <div id="filter-analytics" class="meta"></div>
+    </div>
+    <div class="patterns-right" id="P0">
+    <span class="card-id" title="P0 Patterns container">P0</span>
+    <h2>Patterns <button type="button" class="pat-sym" disabled title="Reference: pattern ticker button format">TICKER<span class="pat-chip">TP% · qQuality</span></button></h2>
+    <p class="meta">Pattern catalogue from MANUAL_STRATEGY.md §2. Checked patterns are shown in Manual candidates. Candidates only; confirm each on the chart.</p>
+    <div id="patterns-list">
+      <article class="card">
+        <span class="card-id" title="P1 Base breakout">P1</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P1" checked> Consider for trades</label>
+          <span class="badge live">Screener live</span>
+        </div>
+        <h2>P1 · Base breakout</h2>
+        <p>30-session base ≤12% range, close breaks base high on ≥1.5× volume</p>
+        <p class="meta">Target: measured move (base high + range), ≥8% filter · Invalidation: close below base high</p>
+        <div class="pattern-now" data-now="P1"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P2 Bull flag">P2</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P2" checked> Consider for trades</label>
+          <span class="badge">Manual review only</span>
+        </div>
+        <h2>P2 · Bull flag</h2>
+        <p>Impulse ≥15% in ≤10 sessions, then ≤15-session tight drift with contracting volume</p>
+        <p class="meta">Target: impulse projection · Invalidation: flag low close</p>
+        <div class="pattern-now" data-now="P2"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P3 Double bottom">P3</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P3" checked> Consider for trades</label>
+          <span class="badge">Manual review only</span>
+        </div>
+        <h2>P3 · Double bottom (W)</h2>
+        <p>Two swing lows within 3%, ≥10 sessions apart, neckline break</p>
+        <p class="meta">Target: neckline + height · Invalidation: below second low</p>
+        <div class="pattern-now" data-now="P3"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P4 Support bounce">P4</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P4"> Consider for trades</label>
+          <span class="badge">Manual review only</span>
+        </div>
+        <h2>P4 · Support bounce</h2>
+        <p>First test of prior swing low / 50-DMA after ≥4wk base + bullish reversal candle</p>
+        <p class="meta">Target: prior swing high · Invalidation: close &gt;1% below support</p>
+        <div class="pattern-now" data-now="P4"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P5 Gap continuation">P5</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P5"> Consider for trades</label>
+          <span class="badge live">Screener live</span>
+        </div>
+        <h2>P5 · Gap continuation</h2>
+        <p>Gap ≥2%, holds ≥75% day 1, no fill within 3 sessions</p>
+        <p class="meta">Target: gap-day high + gap size · Invalidation: gap reference (prev close)</p>
+        <div class="pattern-now" data-now="P5"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P6 52-week high breakout">P6</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P6"> Consider for trades</label>
+          <span class="badge">Manual review only</span>
+        </div>
+        <h2>P6 · 52-week high breakout</h2>
+        <p>Close clears the prior 250-session high on ≥1.5× 20d volume</p>
+        <p class="meta">Target: measured 20-session range · Invalidation: 10-session low</p>
+        <div class="pattern-now" data-now="P6"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P7 Pullback to 20-DMA">P7</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P7"> Consider for trades</label>
+          <span class="badge">Manual review only</span>
+        </div>
+        <h2>P7 · Pullback to 20-DMA</h2>
+        <p>20-DMA above 50-DMA, price within 1% of the 20-DMA, bullish bar</p>
+        <p class="meta">Target: 20-session high · Invalidation: 3-session low or 20-DMA −2%</p>
+        <div class="pattern-now" data-now="P7"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P8 Squeeze breakout">P8</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P8"> Consider for trades</label>
+          <span class="badge">Manual review only</span>
+        </div>
+        <h2>P8 · Squeeze breakout</h2>
+        <p>Prior bar narrowest of 7 (or inside day), close above its high</p>
+        <p class="meta">Target: 2× squeeze range · Invalidation: squeeze bar low</p>
+        <div class="pattern-now" data-now="P8"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P9 Cup-with-handle">P9</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P9"> Consider for trades</label>
+          <span class="badge">Manual review only</span>
+        </div>
+        <h2>P9 · Cup-with-handle</h2>
+        <p>Rounded base (trough ≥8% under left rim), right rim near left rim, 3–12 bar handle, breakout close</p>
+        <p class="meta">Target: rim + cup depth · Invalidation: handle low</p>
+        <div class="pattern-now" data-now="P9"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P10 Morning star">P10</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P10"> Consider for trades</label>
+          <span class="badge">Manual review only</span>
+        </div>
+        <h2>P10 · Morning star</h2>
+        <p>3-bar bullish reversal: down bar, indecision bar, strong up close above bar-1 midpoint</p>
+        <p class="meta">Confirmation for P4/P7 entries · Invalidation: 3-bar low</p>
+        <div class="pattern-now" data-now="P10"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P11 Three white soldiers">P11</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P11"> Consider for trades</label>
+          <span class="badge">Manual review only</span>
+        </div>
+        <h2>P11 · Three white soldiers</h2>
+        <p>Three strong consecutive bullish closes, each opening inside the prior body</p>
+        <p class="meta">Continuation confirmation · Invalidation: 3-bar low · Target: 2R</p>
+        <div class="pattern-now" data-now="P11"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P12 Bearish reversal">P12</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P12"> Consider for trades</label>
+          <span class="badge neg">Exit review only</span>
+        </div>
+        <h2>P12 · Bearish reversal</h2>
+        <p>Bearish engulfing or shooting star inside a hold window</p>
+        <p class="meta">REVIEW flag, not a long candidate · no target</p>
+        <div class="pattern-now" data-now="P12"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="P13 Rising three methods">P13</span>
+        <div class="bar">
+          <label class="meta"><input type="checkbox" data-pattern="P13"> Consider for trades</label>
+          <span class="badge">Manual review only</span>
+        </div>
+        <h2>P13 · Rising three methods (loose)</h2>
+        <p>Green candle, three falling candles, green candle closing above the first close; middle candles may pierce the first range by ≤2%</p>
+        <p class="meta">Target: 2R · Invalidation: lowest low of the five candles</p>
+        <div class="pattern-now" data-now="P13"><p class="empty">—</p></div>
+      </article>
+      <article class="card">
+        <span class="card-id" title="Unmapped lookahead winners">OTH</span>
+        <h2>Others</h2>
+        <p class="meta">Lookahead winners whose pattern has no card</p>
+        <div class="pattern-now" data-now="OTHER"><p class="empty">—</p></div>
+      </article>
+    </div>
+    </div>
+    <div class="card gap-top">
+      <span class="card-id" title="D1 Registered research datasets">D1</span>
+      <h2>Registered research datasets</h2>
+      <input id="ds-filter" placeholder="Filter datasets…">
+      <div id="datasets"><p class="empty">Loading…</p></div>
+    </div>
+    <div class="card">
+      <span class="card-id" title="D5 Manual candidates">D5</span>
+      <div class="bar">
+        <label class="meta"><input type="checkbox" id="cand-min8" checked> ≥8% target only</label>
+        <input type="date" id="cand-asof" aria-label="Screen as-of date">
+        <select id="cand-universe" aria-label="Screen universe"><option>n500</option><option selected>all</option></select>
+        <button id="cand-run" type="button">Run screen</button>
+        <button id="cand-sync-cursor" type="button">Sync as-of to replay cursor</button>
+        <button id="cand-export" type="button">Export CSV</button>
+        <button id="manual-refresh">↻ Candidates</button>
+        <span class="meta" id="manual-note"></span>
+      </div>
+      <h2>Manual candidates</h2>
+      <div id="manual-readout" class="meta"></div>
+      <div id="manual-cands"><p class="empty">Loading…</p></div>
+    </div>
+    <div class="card">
+      <span class="card-id" title="D7 Journal">D7</span>
+      <h2>Journal</h2>
+      <form id="f-journal">
+        <label>Symbol<input name="symbol" required size="12"></label>
+        <label>Pattern<input name="pattern" required size="16"></label>
+        <label>Decision<select name="decision"><option>take</option><option>reject</option></select></label>
+        <label>Entry<input name="entry" type="number" step="any" required style="width:90px"></label>
+        <label>Invalidation<input name="invalidation" type="number" step="any" required style="width:90px"></label>
+        <label>Target<input name="target" type="number" step="any" required style="width:90px"></label>
+        <label>Size (shares)<input name="size_shares" type="number" step="any" style="width:90px"></label>
+        <label>Risk (INR)<input name="risk_inr" type="number" step="any" style="width:90px"></label>
+        <label>Thesis<input name="thesis" size="30"></label>
+        <label>Reason<input name="reason" size="30"></label>
+        <input type="hidden" name="screen_date">
+        <button type="submit" class="primary">Append journal row</button>
+      </form>
+      <span id="journal-risk-hint" class="meta"></span>
+      <p class="meta">Candidates only; confirm on the chart. Appended to data/manual_journal.csv on server.</p>
+      <div id="manual-msg"></div>
+    </div>
+    <div class="card">
+      <span class="card-id" title="D8 Journal history + close">D8</span>
+      <h2>Journal history</h2>
+      <div id="journal-stats" class="meta"></div>
+      <div id="journal-pnl" class="meta"></div>
+      <input id="journal-filter" placeholder="Filter by symbol / pattern…">
+      <div id="journal-history"><p class="empty">Loading…</p></div>
+      <h2>Close a trade</h2>
+      <form id="f-close">
+        <label>Row<select id="jc-row"></select></label>
+        <label>Exit date<input id="jc-exit-date" type="date"></label>
+        <label>Exit price<input id="jc-exit-price" type="number" step="any" style="width:100px"></label>
+        <label>Reason<select id="jc-exit-reason"><option>target</option><option>manual</option><option>invalidation</option><option>time_stop</option></select></label>
+        <button type="submit" class="primary">Close trade</button>
+      </form>
+      <div id="journal-msg" class="meta"></div>
+    </div>
+  </section>
+
+  <section id="tab-fooi" hidden>
+    <div class="card">
+      <span class="card-id" title="F1 Participant-wise F&amp;O open interest">F1</span>
+      <h2>Participant-wise F&amp;O open interest</h2>
+      <form id="f-oi" style="margin-bottom:10px">
+        <label>Date (blank = latest) <input name="date" placeholder="YYYY-MM-DD" size="14"></label>
+        <button type="submit">Load OI</button>
+      </form>
+      <div id="oi"></div>
+    </div>
+  </section>
 </main>
+<script src="paper_pan.js"></script>
+<script src="paper_chart.js"></script>
 <script src="paper_data.js"></script>
 <script src="paper.js"></script>
+<script src="paper_journal.js"></script>
+<script src="paper_replace.js"></script>
+<script src="paper_replay.js"></script>
+<script src="paper_extra.js"></script>
+<script src="paper_manual.js"></script>
 </body>
 </html>

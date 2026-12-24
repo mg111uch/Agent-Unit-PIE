@@ -66,9 +66,10 @@ def test_coverage_complete_and_unk_counted():
         assert set(c["mission_pillars"]) <= set(mc.CCI_PILLARS) | {"UNK", "cross_cutting"}
     unk_caps = [c["id"] for c in caps if c["mission_pillars"] == ["UNK"]]
     # H84 supersedes the H72/H78 UNK=68 pin: 50 infra caps -> cross_cutting,
-    # 4 economy caps -> economic_capacity; 14 UNK remain, each with
-    # mission_role_reason (11 deprecated + 3 twins). 9 pillar-mapped remain.
-    assert len(unk_caps) == 14, unk_caps
+    # 4 economy caps -> economic_capacity. 2026-12-19 REG-15 mapped the 3
+    # digital_twins caps to infrastructure, leaving 11 UNK (all deprecated);
+    # 9 pillar-mapped remain.
+    assert len(unk_caps) == 11, unk_caps
     assert all(c.get("mission_role_reason") for c in caps
                if c["mission_pillars"] == ["UNK"])
     descs = mc._descriptors()

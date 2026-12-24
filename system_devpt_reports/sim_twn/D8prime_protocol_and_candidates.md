@@ -229,13 +229,18 @@ one under the two-failure stop rule (§1.7); no re-tune was attempted.
 Rule MECH-01 registered (hashed pre-registration + ablation
 baseline-equality test required for any future mechanism).
 
-## 6. Amendment proposal — seed-set pass-rate evaluation (H82, NOT applied)
+## 6. Amendment — seed-set pass-rate evaluation (H82, ADOPTED 2026-12-19)
 
-Proposed by Diagnosis II (`H82_diagnosis_ii_report.md`), pending human
-decision: pre-registrations specify a seed set (or deterministic
-repeat-equality evidence) and a pass-rate criterion — success requires
-primary gates' pass-rate ≥ a pre-registered floor with Wilson lower bound
-above baseline, and G4/G7/G9 not regressing beyond noise. H79
-counterfactual: verdict unchanged (FAILURE) — G8 deterministic pass,
-G5 deterministic regression past its bound. Until decided, the original
-single-run criterion stands; strike count is 1 of 2.
+Adopted by operator approval 2026-12-19 (Batch 9 recommendation; H79
+counterfactual verdict unchanged). Pre-registrations specify a seed set
+(or deterministic repeat-equality evidence) and a pass-rate criterion —
+success requires primary gates' pass-rate ≥ a pre-registered floor with
+Wilson lower bound above baseline, and G4/G7/G9 not regressing beyond
+noise. H79 counterfactual: verdict unchanged (FAILURE) — G8 deterministic
+pass, G5 deterministic regression past its bound. The single-run criterion
+stands only where a pre-registration explicitly invokes it with reasons.
+
+**Strike status (confirmed 2026-12-19):** strike count is 1 of 2;
+strike 2 NOT spent — **WAIT confirmed** (H87 reaffirmed: K0 inert,
+accumulation mechanism undesigned; K6a design-only is the next grounded
+step before any mechanism attempt).

@@ -24,6 +24,13 @@ COPY_RE = re.compile(r"(shutil\.copy(file|2)?|os\.replace|os\.rename)\s*\([^)\n]
 # Touching SQLite sidecars at all is the hazard: deleting/moving them corrupts
 # the database. Allowlisted file above is the only legitimate use (sandbox seed).
 WAL_RE = re.compile(r"[\"']-(wal|shm)[\"']")
+# Filename predicates ("-wal" in low, name.endswith("-shm")) classify names
+# and never touch sidecars; still flag the line if it also performs an action.
+WAL_PREDICATE_RE = re.compile(
+    r"""(?:["']-(?:wal|shm)["']\s+(?:not\s+)?in\b|"""
+    r"""(?:startswith|endswith)\s*\([^)]*["']-(?:wal|shm)["'])""")
+WAL_ACTION_RE = re.compile(
+    r"(?i)\b(?:unlink|remove|rename|replace|rmtree|rmdir|move|delete)\b")
 SKIP_RE = re.compile(r"(tempfile|mkdtemp|scratch|/tmp/|tmp /|dest\b)")
 
 
@@ -43,7 +50,9 @@ def findings(root: Path = ROOT) -> list[dict]:
                     continue
                 if COPY_RE.search(line) and not SKIP_RE.search(line):
                     out.append({"file": rel, "line": i, "rule": "live-db-copy", "text": line.strip()[:120]})
-                elif WAL_RE.search(line):
+                elif WAL_RE.search(line) and not (
+                        WAL_PREDICATE_RE.search(line)
+                        and not WAL_ACTION_RE.search(line)):
                     out.append({"file": rel, "line": i, "rule": "wal-sidecar-delete", "text": line.strip()[:120]})
     return out
 

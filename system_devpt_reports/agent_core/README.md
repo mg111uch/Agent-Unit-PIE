@@ -103,10 +103,15 @@ dropping the full catalog from ~10.8k tokens to roughly the base set (~2.8k).
 Tool schemas from `code_rag` (~3.8k), `kernel` (~1.4k), `sim`/`debate`/`git`/
 `observer` (~2.7k) are only sent when actually retrieved.
 
-- `find_tool(query)` — searches the **enabled-only** catalog (respects
-  `tool_packs` + `tool_mode`) by capability keywords; returns name, category,
-  one-line description, and compact `name:type(req/opt)` params.
-- `get_tool_schema(name)` — returns the full JSON schema for a named tool.
+- `find_tool(query, surface='loop')` — default searches the **enabled-only**
+  catalog (respects `tool_packs` + `tool_mode`) by capability keywords;
+  returns name, category, one-line description, and compact
+  `name:type(req/opt)` params. With `surface='mcp'` (the MCP server's
+  default when dispatching it) only tools callable through MCP exposure
+  (`exposure.exposed_categories()`, never `CAT_FILE`) are returned.
+- `get_tool_schema(name, surface='loop')` — returns the full JSON schema for
+  a named tool; on the `mcp` surface it rejects tools that are not
+  MCP-exposed instead of returning their schema.
 - The model then calls the discovered tool **directly by name**: execution runs
   against the full registry, so no schema re-injection is needed. After a
   `get_tool_schema` step, the discovered tool's schema is appended to the
@@ -115,11 +120,13 @@ Tool schemas from `code_rag` (~3.8k), `kernel` (~1.4k), `sim`/`debate`/`git`/
   either `mcp_always_expose` mode (`meta` = CAT_META + CAT_SEARCH, `search` =
   CAT_SEARCH only); in the loop they are force-included by name
   (`SEARCH_TOOL_NAMES`) independent of pack config.
-- **Scope distinction (verified against OpenCode V2, 2026-12-10):** PIE's
-  `find_tool` searches only this server's internal enabled registry
-  (`tool_packs`/`tool_mode`-filtered `CAT_*`), and several hits (e.g. `Read`,
-  `edit_file`) are loop-internal names that MCP `call_tool` then rejects as
-  unexposed. An external client's **native search** (OpenCode Code Mode
+- **Scope distinction (verified against OpenCode V2, 2026-12-10; MCP-surface
+  alignment after):** PIE's `find_tool` searches only this server's internal
+  registry — loop calls default to the enabled catalog
+  (`tool_packs`/`tool_mode`-filtered `CAT_*`, where hits like `Read` /
+  `edit_file` are loop-internal), while MCP dispatch defaults to
+  `surface='mcp'`, so those unexposed names no longer surface over MCP.
+  An external client's **native search** (OpenCode Code Mode
   `search()`) has the opposite scope: it searches the whole *connected*
   catalog — native tools **plus** every connected MCP server's exposed
   tools (permissions-filtered; denied tools vanish from it), returning
@@ -170,9 +177,10 @@ Tool schemas from `code_rag` (~3.8k), `kernel` (~1.4k), `sim`/`debate`/`git`/
 | `artifact_digest` | Counts-first digest of a big JSON/YAML artifact (sha256, per-key shapes/counts, capped excerpts, optional select subtrees) — learn select-paths without dumping whole files |
 | `json_patch_lines` | Format-safe JSON edits (set_fields by id, set_fields_at dotted path, append_entry to named list, append_object_entry to nested dict; line-mode for compact files, object-mode with detected indent otherwise) with in-memory validation before write — kills the trailing-comma trap of hand-edited registries |
 | `test_profile` | Per-file collected counts + summed durations (from the ci_local `ci_durations.txt` artifact) + FAST membership + slow inventory, ranked — suite-trim decisions without bespoke collect/parse scripts |
+| `test_ledger_status` | Compact test-ledger freshness: ledger path/age/schema, outcome + fresh/stale counts, CI tier history, latest skipped_tests — preflight before rerunning suites (tolerant of missing/corrupt ledger) |
 | `tree_hash` | Sorted-file sha256 manifest hash of a directory tree (glob) — engine-tree/frozen provenance attestations (artifact_digest is single-file) |
 | `external_patch` | Exact-once edit under a registered external root (FireFlow/control-works via the paths resolver), dry-run capable, personal-file deny-list — sanctioned replacement for shell patches to absolute paths |
-| `gates_run` (chain) | Orchestrator gates job: submit (dedupe reported honestly, `force` only for mandated reruns) → worker --once → status → structured gates summary in one call |
+| `gates_run` (chain) | Orchestrator gates job: submit (dedupe reported honestly, `force` only for mandated reruns) → worker --once → status → structured gates summary in one call; includes informational `test_ledger` freshness (model gates are not pytest and are never gated) |
 | `fetch_once` | Download URL once into a sha256-manifested cache (PDFs via pdftotext); repeat calls are network-free cache hits |
 | `harvest_facts` | Post-chat mechanical fact harvest: tool-asserted numbers (sha256, test counts, coverage) from stored messages → session_summary facts keyed by file; numbers only |
 | `structured_read` | JSON projection: `select='a.b[0].c'` (comma-separated) returns only those fields from a JSON file instead of the whole dump (gates/model_gaps/registry/brief) |
@@ -184,18 +192,20 @@ Tool schemas from `code_rag` (~3.8k), `kernel` (~1.4k), `sim`/`debate`/`git`/
 | `compact_history` | Deterministic extractive compaction of a stored session (goal + touched files + recent turns, token before/after) — no LLM call; use as replacement history |
 | `module_profile` | Import-time profile (`-X importtime` subprocess): top-N modules by cumulative/self time, optional baseline-module delta (`delta_us`) |
 | `recon_pack` | Handout-driven recon in one call: backticked paths (existence+LOC), `file:symbol` mentions (AST-verified), criteria ids, loophole-register status, CI baseline — replaces ~15 ad-hoc grep/python probes. Free-query mode (`query=…`, 2026-12-17): same extraction over arbitrary text for non-handout recon (council turns) |
-| `run_affected` | Changed files → candidate tests (content-token scan) → pytest run with failures-only summary (correct counts despite double `-q`, warnings collapsed by message) |
+| `run_affected` | Changed files → candidate tests (content-token scan) → per-test dependency-fingerprint gate skips fresh-green runs, runs the rest with failures-only summary; records results to test_ledger (dry-run includes planned run/skipped) |
 | `session_delta` | Session-start delta packet: last recorded iteration excerpt, newest PLAN_STATE rows, last CI state, top unverified closures — replaces re-reading the static session-start file list |
-| `find_tool` | Lexical search over the enabled tool catalog by capability keywords; returns name, category, one-liner, compact params (`name:type`, req/opt) — used to discover non-base tools |
-| `get_tool_schema` | Full JSON schema (params, types, descriptions, required) for one/many tools by exact name — used after `find_tool` when the precise argument contract is needed |
+| `find_tool` | Lexical search over the enabled tool catalog by capability keywords; returns name, category, one-liner, compact params (`name:type`, req/opt) — used to discover non-base tools. Optional `surface`: `loop` (default) or `mcp` (MCP-exposed only; MCP server default) |
+| `get_tool_schema` | Full JSON schema (params, types, descriptions, required) for one/many tools by exact name — used after `find_tool` when the precise argument contract is needed. Same optional `surface` selector |
 | `job_once` | Generalized orchestrator one-shot: raw entrypoint, harness-owned flag-only argv (no `--type` template override), submit → worker --once → status/log tail, FIFO reported honestly (2026-12-15, `agent_core/tools/harness_tools4.py:job_once()`) |
-| `ci_run` | Execute a ci_local tier (delta/full/fast/smoke); returns overall + failed steps with nodeids and slowest steps only — execution counterpart to `gate_triage` |
+| `ci_run` | Execute a ci_local tier (delta/full/fast/smoke); returns overall + failed steps with nodeids, slowest steps, and gated `skipped_tests` with count/reasons — execution counterpart to `gate_triage` |
 | `symbol_body` | Exact source lines of one symbol from the on-disk file (fresh AST, supports `Class.method`) — `get_symbol` reads the possibly-stale atlas |
 | `db_logical_hash` | Logical-content sha256 of a sqlite store (iterdump) + table counts — store-untouched proofs without WAL byte noise |
 | `graph_validate` | Validate a workflow graph JSON (`development.contracts`) in one call |
 | `handout_close_prep` | Assemble a `close_handout` payload (criteria line + sections, PLAN_STATE row, iteration_spec skeleton) from compact structured fields; all fields declared in schema (undeclared MCP params are stripped live) |
 | `sm_overview` | All active workflow states in one call (handout/council_cycle/batch_authoring/context_pack/auto_improvement): current node, allowed next, last token, produced keys — replaces per-graph `handout_sm status` round-trips (2026-12-17, `agent_core/tools/harness_tools5.py:sm_overview()`) |
 | `rename_refactor` | Literal rename chain: occurrence plan (`dry_run` default) → exact replace-all apply → zero-hit verify over workspace text trees; guards `old` len ≥4 (or scoped `allow_short`), `old`≠`new` (2026-12-17, `agent_core/tools/harness_tools5.py:rename_refactor()`) |
+| `ui_map` | Static frontend map (HTML/Vue/JS/CSS): IDs, templates, custom component tags, event handlers, `store` bindings, functions, local script/link refs — one call replaces repeated shell/component reads (`agent_core/tools/frontend_ops.py:ui_map()`) |
+| `ui_check` (chain) | Static frontend check chain (read-only): `node --check`, duplicate HTML IDs, local refs, component registration, HTML/CSS balance, handler + store-binding existence; returns step statuses + first failure (`agent_core/tools/frontend_ops.py:ui_check()`) |
 
 ### Chain Tools (composite `chain` category registered under `CAT_META`)
 | Tool | Purpose |
@@ -239,7 +249,8 @@ Tool schemas from `code_rag` (~3.8k), `kernel` (~1.4k), `sim`/`debate`/`git`/
   (3rd shell `handout_sm advance` → `handout_drive`; derived-stale before CI;
   websearch dump cap; duplicate-read at 3rd read → `symbol_body`/`md_outline`;
   2nd `python -c` JSON dump → `structured_read`; 2nd shell find/grep →
-  native search tools); session-digest signature card, server-staleness
+  native search tools; 2nd frontend read → `pie.ui_map`; post-edit frontend
+  files auto-run `pie.ui_check` static checks); session-digest signature card, server-staleness
   probe (`/proc` server start vs route/tool source mtimes → "restart once"
   line), and last-session shell-census line (post-chat sidecar
   `data/reports/shell_pattern_census.json`); `context_pack_sm.py bundle`
@@ -250,6 +261,11 @@ Tool schemas from `code_rag` (~3.8k), `kernel` (~1.4k), `sim`/`debate`/`git`/
   (`POST /api/operator/council/ctl`, human JWT). The batch_authoring /
   batch_execution pitfall lists are the adoption contract — read pitfalls
   before new batch work.
+- **Tool visibility (2026-12-19)**: generated tool catalog lists the
+  full registered surface with ground-truth exposure (CAT_FILE never
+  exposed — OpenCode native tools serve file ops); dormancy stats exclude
+  native file tools and use resolver-based exposure; per-run tool cards
+  give delegated subagents shell equivalents for every pie capability.
 
 ### Code RAG Tools (from codebase atlas, separate `code_rag` category)
 | Tool | Purpose |
@@ -385,4 +401,5 @@ routing instead of fine-tuning a slow local model.
 | — | Council-cycle harness (2026-12-16/17) | ✅ done | `council_cycle` SM + operator Council tab (diagram, advance/back/**skip-turn** ctl with standby-author picker; skipped stages render skipped, back-replay truncates `skipped_turns`); context `bundle`/`--verify`; blind→reveal turn protocol (COMMON_INSTRUCTION, turn-init blanks/bundles incl. `D_INPUT_PASS`); `kernel/dev_artifacts.py:is_filled()` filled detection |
 | — | Council round: D standby author + improvements (2026-12-17) | ✅ done | DeepSeek (persistent subagent) standby-authored **D_001–D_005** (H-series reserved for Claude; ids allocated at gate); `check_traceability` gate (26/26 AC ids live); post-handout IMP-D ritual (`IMP_D_R1.md`); canonical `H88_CANONICAL.md` in packs + cited-but-absent section + PLAN_STATE excerpt self-check; `close_handout` iteration_spec preflight + `close_prep` date skeleton-fill; `rename_refactor allow_short` scoped mode. `kernel_reload` route reload verified no-op from MCP host (honest note; route edits need server restart) |
 | — | Session-optimization round 2 (2026-12-17) | ✅ done | `harness_tools5`: sm_overview, rename_refactor; digest server-staleness probe + census line; guard duplicate-read/python-c/find nudges; `kernel_reload` route modules; `recon_pack` query mode. Source: `session_optimization_suggestions_2026-12-17.md` (implemented same-day) |
+| — | Batch 11 optimization round (2026-12-19) | ✅ done | Generated tool catalog (105 registered, ground-truth MCP exposure via `scripts/dev/tool_catalog.py:main()`); dormancy report uses resolver-based exposure + excludes native CAT_FILE tools; `packet_probe` extensions (symbols, ledger-check, status block, require-field census); `council_close_check.py:main()` scripted close check; turn-init kickoff gate + run manifest + tool card; shell wrappers `scripts/dev/sm_overview.py:main()` / `scripts/dev/tree_hash.py:main()` for subagents; kernel `rename-node` (`topic_store.py:rename_node()`) |
 

@@ -65,7 +65,7 @@ const LARGE_GRAPH_THRESHOLD = 200;
 export class GraphViewer {
     constructor(options = {}) {
         this.options = options;
-        this.source = options.source || "unified";
+        this.source = options.source || "modules";
         this.graphData =
             options.graphData;
         this._hadViewportSnapshot = false;

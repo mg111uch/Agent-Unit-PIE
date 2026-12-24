@@ -1,0 +1,13 @@
+[Unit]
+# H80/TST-03: weekly test-ledger prune cadence (Sundays 03:45 local).
+# Disabled by default: shipped for the human to enable with
+# `systemctl enable --now pie-test-ledger-prune.timer`.
+Description=Weekly PIE test-ledger prune
+
+[Timer]
+OnCalendar=Sun 03:45:00
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

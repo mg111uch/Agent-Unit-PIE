@@ -5485,6 +5485,773 @@
       ],
       "discipline": "",
       "confidence": 1.0
+    },
+    {
+      "name": "Iteration 127 \u2014 2026-12-19",
+      "side": "argument",
+      "premise": "Goal: D_008 resources mode fix: absent resources block defaults legacy, archived replay parity restored Outcome: closed PASS \u2014 parity exact, explicit modes respected, ledger untouched",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/04_iteration_log.md#iteration-127"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Iteration 128 \u2014 2026-12-19",
+      "side": "argument",
+      "premise": "Goal: D_009 Packet B implementation: sink-only fixture write/retrieve/cleanup per D_007 design Outcome: closed PASS \u2014 loop observed synthetic, cleanup proven, ledger untouched",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/04_iteration_log.md#iteration-128"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H44 \u2014 Civilizational Capability Index v0",
+      "side": "argument",
+      "premise": "| H44 | Civilizational Capability Index v0 | partial (measurement only) | 2026-12-05 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h44"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H45 \u2014 Public-remote exposure containment (DUR-02)",
+      "side": "argument",
+      "premise": "| H45 | Public-remote exposure containment (DUR-02) | partial (containment + untracking shipped) | 2026-12-06 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h45"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H46 \u2014 Measured state brief + baseline restoration",
+      "side": "argument",
+      "premise": "| H46 | Measured state brief + baseline restoration | pass (all G1-G10; pre-existing path-check red documented) | 2026-12-06 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h46"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H47 \u2014 Deployment-readiness gate",
+      "side": "argument",
+      "premise": "| H47 | Deployment-readiness gate | partial (PIE + scratch recipe + Node; FF suites green; FF scratch start + OPS-06 pending) | 2026-12-07 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h47"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H48 \u2014 Pilot rehearsal completion & computed G1 readiness",
+      "side": "argument",
+      "premise": "| H48 | Pilot rehearsal completion & computed G1 readiness | partial (I1-I9 MET; I10 partial \u2014 CI red only on pre-existing OPS-06) | 2026-12-08 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h48"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H49 \u2014 CCI coverage expansion, guardrails & licence capture",
+      "side": "argument",
+      "premise": "| H49 | CCI coverage expansion, guardrails & licence capture | partial (J1-J8, J10 MET; J9 partial \u2014 CI red only on pre-existing OPS-06) | 2026-12-08 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h49"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H50 \u2014 FireFlow repo containment & commit baseline",
+      "side": "argument",
+      "premise": "| H50 | FireFlow repo containment & commit baseline | complete (K1\u2013K10 MET; rotations/encryption human-pending) | 2026-12-08 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h50"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H51 \u2014 CI-green & operational hygiene pack",
+      "side": "argument",
+      "premise": "| H51 | CI-green & operational hygiene pack | **complete** (L1\u2013L10 MET) | 2026-12-09 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h51"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H52 \u2014 Human-led pilot ledger",
+      "side": "argument",
+      "premise": "| H52 | Human-led pilot ledger | **complete** (M1\u2013M10 MET) | 2026-12-09 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h52"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H53 \u2014 Capability Index v1.1 methodology correction",
+      "side": "argument",
+      "premise": "| H53 | Capability Index v1.1 methodology correction | **complete** (N1\u2013N10 MET) | 2026-12-10 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h53"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H54 \u2014 Rehearsal boundary audit + cross-process upgrade",
+      "side": "argument",
+      "premise": "| H54 | Rehearsal boundary audit + cross-process upgrade | **complete** (O1\u2013O10 MET) | 2026-12-10 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h54"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H59 \u2014 Durable experiment orchestrator (SD-028)",
+      "side": "argument",
+      "premise": "| H59 | Durable experiment orchestrator (SD-028) | **complete** (T1\u2013T10 MET; thin-build decision by human 2026-12-10) | 2026-12-10 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h59"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H60 \u2014 Store-coverage guard & PIE workspace durability",
+      "side": "argument",
+      "premise": "| H60 | Store-coverage guard & PIE workspace durability | **complete*** (U1\u2013U9 MET, U10 PARTIAL \u2014 pre-existing perf guard red; real-key/off-machine still UNSATISFIED (D1)) | 2026-12-11 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h60"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H61 \u2014 Closure burn-down I & rule-artifact meta-guard",
+      "side": "argument",
+      "premise": "| H61 | Closure burn-down I & rule-artifact meta-guard | **complete** (V1\u2013V10 MET; V4 via documented-blocker clause: FIN-04 upgraded, REV-06/D2 + OPS-01/D1 blocked) | 2026-12-11 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h61"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H62 \u2014 Architecture conformance: as-built map, cycle ratchet, module-admission guard",
+      "side": "argument",
+      "premise": "| H62 | Architecture conformance: as-built map, cycle ratchet, module-admission guard | **complete** (W1\u2013W10 MET; D13=C Hybrid decided by human 2026-12-11) | 2026-12-11 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h62"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H63 \u2014 Units gap resolution I & gate re-evaluation (no model changes)",
+      "side": "argument",
+      "premise": "| H63 | Units gap resolution I & gate re-evaluation (no model changes) | **complete** (X1\u2013X10 MET; delta gate per amended workflow) | 2026-12-11 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h63"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H64 \u2014 Scale Index v1.2: pre-registered guardrails, low-base rule, scale-data batch",
+      "side": "argument",
+      "premise": "| H64 | Scale Index v1.2: pre-registered guardrails, low-base rule, scale-data batch | **complete** (Y1\u2013Y10 MET; delta gate) | 2026-12-11 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h64"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H65 \u2014 Test integrity & live-store isolation",
+      "side": "argument",
+      "premise": "| H65 | Test integrity & live-store isolation | **complete** (65-1\u201365-10 MET; clean-up report-only per human decision 2026-12-12) | 2026-12-12 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h65"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H66 \u2014 Durability-signal integrity & FireFlow path unification",
+      "side": "argument",
+      "premise": "| H66 | Durability-signal integrity & FireFlow path unification | **complete** (66-1\u201366-10 MET; D1 remains deferred) | 2026-12-12 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h66"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H67 \u2014 Scale Index v1.3: class-integrity audit",
+      "side": "argument",
+      "premise": "| H67 | Scale Index v1.3: class-integrity audit | **complete** (67-1\u201367-10 MET; coverage honestly 3/9) | 2026-12-12 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h67"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H68 \u2014 Gate recovery II: data-first (no model changes)",
+      "side": "argument",
+      "premise": "| H68 | Gate recovery II: data-first (no model changes) | **complete** (68-1\u201368-10 MET; stamp 3/11 unchanged, attributed to data only) | 2026-12-12 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h68"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H69 \u2014 Mission map, descriptor backfill & kernel decision ledger",
+      "side": "argument",
+      "premise": "| H69 | Mission map, descriptor backfill & kernel decision ledger | **complete** (69-1\u201369-10 MET; Batch 6 complete) | 2026-12-12 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h69"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H72 \u2014 Mission-pillar re-map & Moonshot Readiness Matrix",
+      "side": "argument",
+      "premise": "| H72 | Mission-pillar re-map & Moonshot Readiness Matrix | **complete** (72-1\u201372-9 MET, 72-10 PARTIAL: delta PASS, full at batch close) | 2026-12-13 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h72"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H73 \u2014 Structural diagnosis of gate failures (design-only)",
+      "side": "argument",
+      "premise": "| H73 | Structural diagnosis of gate failures (design-only) | **complete** (73-1\u201373-9 MET, 73-10 PARTIAL: delta PASS) | 2026-12-13 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h73"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H74 \u2014 Twin evidence gaps by value of information",
+      "side": "argument",
+      "premise": "| H74 | Twin evidence gaps by value of information | **complete** (74-1\u201374-9 MET, 74-10 PARTIAL: delta PASS) | 2026-12-13 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h74"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H75 \u2014 Offer productization & pilot kit",
+      "side": "argument",
+      "premise": "| H75 | Offer productization & pilot kit | **complete** (75-1\u201375-10 MET; full PASS) | 2026-12-14 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h75"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H76 \u2014 FireFlow dependency remediation",
+      "side": "argument",
+      "premise": "| H76 | FireFlow dependency remediation | **complete** (76-1\u201376-10 MET; full PASS) | 2026-12-14 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h76"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H77 \u2014 Audit-chain completion, remaining MANUAL rules & partial closures",
+      "side": "argument",
+      "premise": "| H77 | Audit-chain completion, remaining MANUAL rules & partial closures | **complete** (77-1\u201377-10 MET; full PASS) | 2026-12-14 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h77"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H78 \u2014 Doc-freshness by generation, kernel hygiene & twin-tier audit",
+      "side": "argument",
+      "premise": "| H78 | Doc-freshness by generation, kernel hygiene & twin-tier audit | **complete** (78-1\u201378-10 MET; full PASS) | 2026-12-14 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h78"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H79 \u2014 First D8' mechanism by oracle upper bound (K3)",
+      "side": "argument",
+      "premise": "| H79 | First D8' mechanism by oracle upper bound (K3) | **complete** (79-1..79-10 MET as process; mechanism verdict FAILURE per pre-registered falsifier) | 2026-12-14 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h79"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H80 \u2014 Regression-coverage policy & test-tier restoration",
+      "side": "argument",
+      "premise": "| H80 | Regression-coverage policy & test-tier restoration | **complete** (80-1\u201380-10 MET; full PASS) | 2026-12-14 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h80"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H81 \u2014 D2 readiness packet",
+      "side": "argument",
+      "premise": "| H81 | D2 readiness packet | **complete** (81-1\u201381-10 MET; full PASS) | 2026-12-14 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h81"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H82 \u2014 Diagnosis II: per-capita growth path & stamp stability (design-only)",
+      "side": "argument",
+      "premise": "| H82 | Diagnosis II: per-capita growth path & stamp stability (design-only) | **complete** (82-1\u201382-10 MET; full PASS; strike 2 NOT spent, recommendation WAIT) | 2026-12-14 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h82"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H83 \u2014 Must-Be-True Ledger v0 & Technology/Industry Requirements Graph ADR",
+      "side": "argument",
+      "premise": "| H83 | Must-Be-True Ledger v0 & Technology/Industry Requirements Graph ADR | **complete** (83-1\u201383-10 MET; full PASS; ADR node PROPOSED pending human approval) | 2026-12-15 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h83"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H84 \u2014 Self-Map Labelling (cross-cutting) & README Anchoring",
+      "side": "argument",
+      "premise": "| H84 | Self-Map Labelling (cross-cutting) & README Anchoring | **complete** (84-1\u201384-10 MET; full PASS; cross_cutting value pending human ratification) | 2026-12-15 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h84"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H85 \u2014 Deliverable-Existence & Claims Audit (H40\u2013H84)",
+      "side": "argument",
+      "premise": "| H85 | Deliverable-Existence & Claims Audit (H40\u2013H84) | **complete** (85-1\u201385-10 MET; full PASS; CLM-01 guard in CI) | 2026-12-15 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h85"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H86 \u2014 Retention & DSAR Mechanics (configurable)",
+      "side": "argument",
+      "premise": "| H86 | Retention & DSAR Mechanics (configurable) | **complete** (86-1\u201386-10 MET; full PASS; periods PLACEHOLDER-FOR-COUNSEL) | 2026-12-15 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h86"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H87 \u2014 Diagnosis III: Capital Dynamics & Delhi Capital-Proxy Memo (design-only)",
+      "side": "argument",
+      "premise": "| H87 | Diagnosis III: Capital Dynamics & Delhi Capital-Proxy Memo (design-only) | **complete** (87-1\u201387-10 MET; full PASS; strike 2 NOT spent, recommendation WAIT) | 2026-12-15 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h87"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H88 \u2014 Must-Be-True Ledger Completion & H14 Reconciliation",
+      "side": "argument",
+      "premise": "| H88 | Must-Be-True Ledger Completion & H14 Reconciliation | **complete** (88-1\u201388-10 MET; full PASS) | 2026-12-16 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h88"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H89 \u2014 Self-Map Truth II: Register Pillar-Measuring/Acting Capabilities, Fix Doc Conflicts, Anchor Remaining READMEs",
+      "side": "argument",
+      "premise": "| H89 | Self-Map Truth II: Register Pillar-Measuring/Acting Capabilities, Fix Doc Conflicts, Anchor Remaining READMEs | **complete** (89-1\u201389-10 MET; full PASS) | 2026-12-16 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h89"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout D_001 \u2014 Close-prep operational verification",
+      "side": "argument",
+      "premise": "| D_001 | Close-prep operational verification | **complete (AC-C01 MET \u00d74; AC-X08 closed on live MCP evidence)** | 2026-12-17 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#d_001"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout D_002 \u2014 Truth-sync / RIDS residual close-out",
+      "side": "argument",
+      "premise": "| D_002 | Truth-sync / RIDS residual close-out | **complete (AC-C02 safe half MET; AC-G03 remains PARTIAL \u2014 gated rows to D_005)** | 2026-12-17 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#d_002"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout D_003 \u2014 Decision packets: bisection vs reality loop",
+      "side": "argument",
+      "premise": "| D_003 | Decision packets: bisection vs reality loop | **complete (packets authored; PARKED \u2014 awaiting human selection)** | 2026-12-18 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#d_003"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout D_004 \u2014 Gate integrity + human operations gate",
+      "side": "argument",
+      "premise": "| D_004 | Gate integrity + human operations gate | **complete (spec/checklist authored; OPEN/NOT EXECUTED items remain human actions)** | 2026-12-18 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#d_004"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout D_005 \u2014 Governance decision register packet",
+      "side": "argument",
+      "premise": "| D_005 | Governance decision register packet | **complete (REG-01..26 authored; all dispositions remain human/counsel)** | 2026-12-18 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#d_005"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout D_006 \u2014 Packet A execution: read-only bisection",
+      "side": "argument",
+      "premise": "| D_006 | Packet A execution: read-only bisection | **complete (attributed: 787545e demand-mode defaults; envelope loss by default switch)** | 2026-12-18 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#d_006"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout D_007 \u2014 Packet B execution: reality-loop fixture design",
+      "side": "argument",
+      "premise": "| D_007 | Packet B execution: reality-loop fixture design | **complete (design authored+verified; implementation NOT authorized)** | 2026-12-18 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#d_007"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout D_008 \u2014 Resources mode explicitness fix",
+      "side": "argument",
+      "premise": "| D_008 | Resources mode explicitness fix | **complete (absent resources block defaults legacy; archived parity restored)** | 2026-12-19 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#d_008"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout D_009 \u2014 Packet B implementation: sink-only reality-loop fixture",
+      "side": "argument",
+      "premise": "| D_009 | Packet B implementation: sink-only reality-loop fixture | **complete (fixture loop observed synthetic; scratch rows cleaned)** | 2026-12-19 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#d_009"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H70 \u2014 Revenue-readiness data truth",
+      "side": "argument",
+      "premise": "| H70 | Revenue-readiness data truth | **complete** (70-1\u201370-9 MET, 70-10 PARTIAL: delta gate PASS, full record retained-fail with all failures fixed/rerun \u2014 see \u00a710) | 2026-12-13 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h70"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H71 \u2014 Closure burn-down II & safeguard non-vacuity audit",
+      "side": "argument",
+      "premise": "| H71 | Closure burn-down II & safeguard non-vacuity audit | **complete** (71-1\u201371-9 MET, 71-10 PARTIAL: delta PASS, full at batch close) | 2026-12-13 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h71"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H58 \u2014 Units & dimensional-consistency layer (boundary-only)",
+      "side": "argument",
+      "premise": "| H58 | Units & dimensional-consistency layer (boundary-only) | **complete** (S1\u2013S10 MET) | 2026-12-10 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h58"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H57 \u2014 Provenance-stamp completion at the economy boundary",
+      "side": "argument",
+      "premise": "| H57 | Provenance-stamp completion at the economy boundary | **complete** (R1\u2013R10 MET; R2 fee/template values honestly `_UNKNOWN` until human sets file) | 2026-12-10 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h57"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H56 \u2014 Stateful & property-based invariant harness",
+      "side": "argument",
+      "premise": "| H56 | Stateful & property-based invariant harness | **complete** (Q1\u2013Q6, Q8\u2013Q10 MET; Q7 NOT ATTEMPTED \u2014 PIE-only by human choice, FF money-plane leg deferred) | 2026-12-10 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h56"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout H55 \u2014 Policy-as-code: rules registry, boundary contracts, closure verification",
+      "side": "argument",
+      "premise": "| H55 | Policy-as-code: rules registry, boundary contracts, closure verification | **complete** (P1\u2013P10 MET except P7 PARTIAL \u2014 4 of top-11 probes PARTIAL by design/open decisions; see handout \u00a710) | 2026-12-10 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#h55"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Handout D_010 \u2014 Attribution application to h88_reconciliation.json",
+      "side": "argument",
+      "premise": "| D_010 | Attribution application to h88_reconciliation.json | **complete (ATTRIBUTED; metrics sha unchanged)** | 2026-12-19 |",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/sim_twn/PLAN_STATE.md#d_010"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Iteration 129 \u2014 2026-12-24 (stock-manual-track-consolidation)",
+      "side": "argument",
+      "premise": "Goal: Consolidate the stock_analyser manual track and harden the platform: one-source docs, pattern expansion P6-P13, candle-pattern detection and ranking, server-owned replay logic, and recovery of two accidentally overwritten modules. Outcome: PARTIAL - refactor and data-loss recovery are verified; candle ranking ships default-off pending holdout validation; forward evidence is still thin.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/04_iteration_log.md#iteration-129"
+      ],
+      "discipline": "",
+      "confidence": 1.0
     }
   ],
   "edges": [

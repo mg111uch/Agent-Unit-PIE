@@ -17,7 +17,52 @@ from agent_core.tools.types import ToolResult
 
 _exclude_set = set(EXCLUDE_DIRS)
 _CAP = 15
+_JS_CAP = 40
 _DEF_RE = re.compile(r"^\s*(?:def|fn|function|func|class|struct|interface|trait)\s+(\w+)")
+_JS_PATTERNS = [
+    ("classes", re.compile(r"^class\s+([\w$]+)")),
+    ("functions", re.compile(r"^(?:async\s+)?function\s+([\w$]+)\s*\(")),
+    ("functions", re.compile(r"^(?:const|let|var)\s+([\w$]+)\s*=\s*(?:async\s*)?"
+                             r"(?:function\b|\([^)]*\)\s*=>|[\w$]+\s*=>)")),
+    ("state", re.compile(r"^(?:const|let|var)\s+([\w$]+)\s*=")),
+    ("exports", re.compile(r"^(?:module\.exports|export\s+(?:default|const|function|class))")),
+    ("handlers", re.compile(r"^[^\s].*\.(?:onclick|onchange|oninput|onsubmit|onkeydown|onkeyup)\s*=")),
+    ("handlers", re.compile(r"^[^\s].*\.addEventListener\(\s*[\"']([\w-]+)")),
+]
+
+
+def _skeleton_js(source: str, rel: str) -> list[str]:
+    """Regex skeleton for JS/TS: classes, functions, state, exports, handler wiring."""
+    total = len(source.splitlines())
+    groups: dict[str, list[tuple[int, str]]] = {}
+    for lineno, line in enumerate(source.splitlines(), 1):
+        for group, regex in _JS_PATTERNS:
+            match = regex.search(line)
+            if not match:
+                continue
+            if group == "exports":
+                name = re.sub(r"\s+", " ", line.strip())[:60]
+            elif group == "handlers":
+                name = (match.group(1) if match.groups()
+                        else re.sub(r"\s+", "", line.strip())[:60])
+            else:
+                name = match.group(1)
+            groups.setdefault(group, []).append((lineno, name))
+            break
+    lines = [f"--- {rel} ({total} lines, JS skeleton) ---"]
+    for group in ("classes", "functions", "state", "exports", "handlers"):
+        items = groups.get(group) or []
+        if not items:
+            continue
+        lines.append(f"{group} ({len(items)}):")
+        for lineno, name in items[:_JS_CAP]:
+            lines.append(f"  {name}  L{lineno}")
+        if len(items) > _JS_CAP:
+            lines.append(f"  ... (+{len(items) - _JS_CAP} more)")
+    if not groups:
+        lines.append("definitions (0): none detected")
+    return lines
+
 
 
 def _get_paths(params) -> list[str] | None:
@@ -175,6 +220,8 @@ def _skeleton_for(full: str, rel: str) -> list[str]:
         return [f"--- {rel} ---", f"ERROR: {e}"]
     if rel.endswith(".py"):
         return _skeleton_py(source, rel)
+    if rel.endswith((".js", ".jsx", ".ts", ".tsx")):
+        return _skeleton_js(source, rel)
     return _skeleton_other(source, rel)
 
 

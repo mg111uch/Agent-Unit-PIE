@@ -1,0 +1,23 @@
+{
+ "class": "CORE",
+ "docs": "system_devpt_reports/distributed_compute_engine/README.md",
+ "entrypoints": ["coordinator/api.py", "node_agent/main.py"],
+ "invariant_exemption": "DCE alpha descriptor added 2026-12-24 for H62 module admission; invariants tracked via module tests",
+ "invariants": [],
+ "job_type": "worker",
+ "kind": "module",
+ "last_verified": "2026-12-19",
+ "long_jobs": true,
+ "mission_level": "A",
+ "mission_pillars": ["technological_capability", "infrastructure"],
+ "name": "distributed_compute_engine",
+ "owner": "ops",
+ "pillars": ["infrastructure"],
+ "purpose": "Distributed compute engine (alpha): FastAPI coordinator + Pi worker agents; authenticated node registry, scheduler, leased atomic jobs, bounded workloads",
+ "rules": ["MOD-01"],
+ "stamps": true,
+ "stores": ["codebase/modules/distributed_compute_engine/dce.db"],
+ "tests": ["test_registry.py", "test_scheduler.py", "test_jobs.py", "test_auth.py", "test_integration.py", "test_workloads.py", "test_hardware_discovery.py"],
+ "topic": "distributed_compute",
+ "units": []
+}

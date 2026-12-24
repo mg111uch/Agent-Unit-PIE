@@ -1,0 +1,46 @@
+{
+ "at": "2026-12-20T12:20:45+00:00",
+ "session_id": "standalone",
+ "counts": {
+  "handout_sm_shell_advances": 0,
+  "python_c_json_dumps": 0,
+  "sed_range_reads": 0,
+  "orchestrator_shell_cycles": 0,
+  "conda_run_prefixes": 0
+ },
+ "scripts_24h": 29,
+ "top_tools": [
+  {
+   "tool": "Read",
+   "calls": 156
+  },
+  {
+   "tool": "close_handout",
+   "calls": 71
+  },
+  {
+   "tool": "handout_step",
+   "calls": 59
+  },
+  {
+   "tool": "grep_search",
+   "calls": 55
+  },
+  {
+   "tool": "file_api",
+   "calls": 31
+  },
+  {
+   "tool": "handout_kickoff",
+   "calls": 31
+  },
+  {
+   "tool": "handout_drive",
+   "calls": 22
+  },
+  {
+   "tool": "file_skeleton",
+   "calls": 21
+  }
+ ]
+}

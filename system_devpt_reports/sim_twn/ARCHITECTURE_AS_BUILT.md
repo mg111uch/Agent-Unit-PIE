@@ -4,15 +4,15 @@
 
 ## Summary
 
-- Modules (AST nodes): 606 · import edges: 702 · SCCs: 3 · intra-SCC edges: 36
+- Modules (AST nodes): 666 · import edges: 716 · SCCs: 3 · intra-SCC edges: 36
 
 ## Fan-out by top package
 
 | Package | Out-edges |
 |---|---|
-| agent_core | 59 |
+| agent_core | 71 |
 | kernel | 151 |
-| modules | 492 |
+| modules | 494 |
 
 ## SCCs (cycles) with closing edges + drift classification
 

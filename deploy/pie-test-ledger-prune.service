@@ -1,0 +1,21 @@
+[Unit]
+# H80/TST-03: weekly test-ledger pruning via the durable orchestrator queue
+# (test_ledger.json is generated/updated by ci_local/test_ledger; never edited
+# by hand). Disabled by default: enable with
+# `systemctl enable --now pie-test-ledger-prune.timer` once reviewed.
+# Layout follows the shipped units (/srv/pie + pie user) — adapt paths to
+# this host before enabling.
+Description=PIE weekly test-ledger prune (orchestrator job test-ledger-prune)
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=pie
+WorkingDirectory=/srv/pie
+ExecStart=/bin/sh -c "/opt/conda/envs/myenv/bin/python scripts/ops/orchestrator.py submit --type test-ledger-prune && /opt/conda/envs/myenv/bin/python scripts/ops/orchestrator.py worker --once"
+TimeoutStartSec=900
+Nice=10
+IOSchedulingClass=idle
+
+[Install]
+WantedBy=multi-user.target

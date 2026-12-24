@@ -184,8 +184,10 @@ def insert_file_symbols(
     name_to_id: Dict[Tuple[str, str], int],
 ):
     is_python = file_path.endswith(".py")
+    is_js = file_path.lower().endswith((".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"))
 
-    if is_python and file_info.error is None and (file_info.functions or file_info.classes):
+    if (is_python or is_js) and file_info.error is None and (
+            file_info.functions or file_info.classes):
         for func in file_info.functions:
             insert_function(conn, file_path, func, "", name_to_id)
         for cls in file_info.classes:

@@ -35,3 +35,19 @@ reconciliation hashes unchanged. 5. No code/schema/frozen edits
 **Status:** AC-C04 OPEN until this implementation evidence passes;
 design approval ≠ scientific validation (synthetic_fact_below_required
 expected: 0.12 < R-05 required 0.998).
+
+### D_009 — PASS — 2026-12-19
+
+Criteria D_009-1…D_009-5: D_009.1 MET (populadyn query rank1 D007-SYN-FACT-001 score 0.75; control excluded; absent-term empty; type roundtrip pass) · D_009.2 MET (D007_DECISION.json complete (fact_truth synthetic_fixture, ledger R-05, required_100x 0.998, comparison synthetic_fact_below_required)) · D_009.3 MET (sql_post_cleanup=0 and memory absence for both IDs; deletion via remove_node + delete_object) · D_009.4 MET (ledger sha 7b5dce0fed0574ed and reconciliation 5ea8d9b44e2259ab identical pre/post) · D_009.5 MET (No code/schema/frozen edits; only decision+evidence artifacts written (kernel.db scratch rows created then deleted))
+
+Evidence
+
+Implementation evidence: legacy_project_docs/Handouts/pie_batch11_handouts/D_009_implementation_evidence.md (RUN_OK true, assertions, hashes, incident disclosure). Decision: D007_DECISION.json same dir. Runner: /tmp/opencode/d007_fixture_run.py (v2).
+
+Status language
+
+AC-C04 implementation executed sink-only; result FIXTURE_LOOP_OBSERVED_SYNTHETIC (loop mechanics proven, no scientific validation claimed; fact below R-05 required as designed). R-10/R-11/R-12 remain NOT AVAILABLE. Freeze/D8/D2 RETAINED.
+
+Open items: Apply D_006 attribution to h88_reconciliation.json (gated follow-up; pointer exists); REG-01..26 dispositions (D_005); Claude optional review of D-series outputs.
+
+Deviations: First run crashed on singleton-connection close after writes; scratch rows deleted via delete_object (SQL proof 0) before rerun — disclosed in evidence; Control assertion corrected to discrimination property (un-simulated corpus nodes legitimately pass simulator filter; exclusivity was overspecified).

@@ -71,10 +71,10 @@ async function setupSourceSelector(current) {
             option.textContent = source.label;
             select.appendChild(option);
         }
-        select.value = current || data.current || "unified";
+        select.value = current || data.current || "modules";
         select.addEventListener("change", () => {
             const url = new URL(window.location.href);
-            if (select.value === "unified") {
+            if (select.value === "modules") {
                 url.searchParams.delete("graph");
             } else {
                 url.searchParams.set("graph", select.value);
@@ -88,7 +88,7 @@ async function setupSourceSelector(current) {
 
 async function bootstrap() {
     const source =
-        window.GRAPH_CONFIG?.source || "unified";
+        window.GRAPH_CONFIG?.source || "modules";
     await setupSourceSelector(source);
     const graphData = window.GRAPH_DATA;
     if (!graphData) {

@@ -3507,3 +3507,47 @@ Commit hook rejected two stale file+symbol citations in `system_devpt_reports/ag
 
 **Goal:** D_007 Packet B execution: reality-loop fixture design (AC-C04) with named interfaces, negative control, falsification target
 **Outcome:** closed PASS — design verified; implementation NOT authorized
+
+## Iteration 127 — 2026-12-19
+
+**Goal:** D_008 resources mode fix: absent resources block defaults legacy, archived replay parity restored
+**Outcome:** closed PASS — parity exact, explicit modes respected, ledger untouched
+
+## Iteration 128 — 2026-12-19
+
+**Goal:** D_009 Packet B implementation: sink-only fixture write/retrieve/cleanup per D_007 design
+**Outcome:** closed PASS — loop observed synthetic, cleanup proven, ledger untouched
+
+## Iteration 129 — 2026-12-24 (stock-manual-track-consolidation)
+
+**Goal:** Consolidate the stock_analyser manual track and harden the platform: one-source docs, pattern expansion P6-P13, candle-pattern detection and ranking, server-owned replay logic, and recovery of two accidentally overwritten modules.
+**Outcome:** PARTIAL - refactor and data-loss recovery are verified; candle ranking ships default-off pending holdout validation; forward evidence is still thin.
+
+### Changes
+| Item | Detail |
+|---|---|
+| Docs consolidation | PlanFixes3.md + PAPER_TRADING_AND_BACKTEST_PLAN.md -> README (shipped) + roadmap (open), then deleted; H_context.md removed; month runs moved to strategy_runs/ |
+| Patterns P6-P13 | screener detectors + timeline scanners + pattern cards + MANUAL_STRATEGY rows; P12 is review-only, P13 is the loose rising-three |
+| Candle detector | research/candle_patterns.py ported from the council script; select_bullish (strict bullish, q>=80, rel-vol, delivery, context); rank tiebreaker in scan-replace (UI default off); CANDLE_GATE_REPORT.md |
+| Replay logic to server | research/replay_engine.py (compute_position, replay_view, replay_actions, replay_export); /manual/replay/state, /manual/replay/export, /manual/label + manifests, evaluate_s2 with coverage gate; JS reduced to fetch + paint |
+| Harness tools | harness_tools8: db_query_digest, edit_verify, grep_block, json_hash_stamp, prereg_new; tool-guard post-edit syntax gate with revert + sqlite output cap; TOOL_CATALOG regenerated |
+| Workflow graphs | logic_port, pattern_lifecycle, artifact_format, runtime_debug, data_refresh, file_recovery; stock_analyser_dev extended with MCP hints and session pitfalls |
+| Incident recovery | harness_tools5 restored from loose git objects; harness_tools7 rebuilt from code_rag.db symbol chunks after accidental overwrites |
+
+### Tests
+| Item | Detail |
+|---|---|
+| harness tools 5/7/8 + tool-guard + workflow contracts | all green (18 + 2 + source-presence suites) |
+| stock module | manual_screen, pattern_timeline, filter_v1, manual_journal, replay_engine, candle_patterns green |
+| server | py_compile clean; rules_registry --check shows only the pre-existing distributed_compute_engine admission problem |
+
+### Register changes
+- harness_tools8 registered in agent_core/tools/__init__.py; TOOL_CATALOG.md regenerated
+
+### Open at iteration end
+- candle rank holdout validation before enabling
+- S2 forward labels (100 closed per arm) and label coverage in the live flow
+- full timeline regeneration on demand so P6-P13 reach the DB-based consumers
+- filter calibration trial (PASS cohort underperforms REJECT)
+- frontend file splits (paper_manual.js, paper_chart.js >500 lines)
+- restart server.py and browser-verify the replay state/export/max-3 fixes

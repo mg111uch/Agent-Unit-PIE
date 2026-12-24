@@ -6,7 +6,9 @@
    "ref": "Age5GroupSex_Medium.csv",
    "status": "REPLACED",
    "severity": "S2",
-   "handouts": ["H68"],
+   "handouts": [
+    "H68"
+   ],
    "reason": "Actual fetched artefact is data/vault/raw/wpp_2024_age5/2026-12-12/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz (see data/vault/fetch_log.json:987); H68 shorthand name never existed literally.",
    "owner": "agent",
    "expires": null
@@ -15,7 +17,9 @@
    "ref": "downloads.json",
    "status": "RETIRED",
    "severity": "S3",
-   "handouts": ["H68"],
+   "handouts": [
+    "H68"
+   ],
    "reason": "UN WPP catalogue index used transiently at fetch time; retained record is data/vault/fetch_log.json.",
    "owner": "agent",
    "expires": null
@@ -24,16 +28,24 @@
    "ref": "economy_pre_h57_20261210T143142Z.db",
    "status": "ACCEPTED_MISSING",
    "severity": "S2",
-   "handouts": ["H57"],
+   "handouts": [
+    "H57"
+   ],
    "reason": "Pre-H57 fiscal snapshot DB absent from data/backups/ (only -shm/-wal sidecars remain); H57 fiscal migration already completed and verified, snapshot no longer load-bearing.",
    "owner": "human",
-   "expires": "2027-06-15"
+   "expires": "2027-06-15",
+   "acknowledged_by": "operator",
+   "acknowledged_at": "2026-12-19",
+   "acknowledgement": "ACCEPTED_MISSING acknowledged by operator 2026-12-19; no recovery attempt (migration verified done)."
   },
   {
    "ref": "human_inputs.json",
    "status": "ACCEPTED_MISSING",
    "severity": "S1",
-   "handouts": ["H70", "H75"],
+   "handouts": [
+    "H70",
+    "H75"
+   ],
    "reason": "Human-owned HA26 input (pilot human_inputs.json / form v2): deliberately absent until the human completes it; packet importer validates on arrival. Not an agent deliverable failure.",
    "owner": "human",
    "expires": "2027-06-15"

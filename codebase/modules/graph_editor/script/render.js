@@ -2,6 +2,7 @@ import { state, nodesG, edgesG, overlay, nodeById, isSel, drawing, esc } from '.
 import { edgePolyline, polylineD, edgeMid, boundaryPoint } from './geometry.js';
 import { updateRefUI } from './selection.js';
 import { updateMdUI } from './md_link.js';
+import { visibleModel, refreshDerivedControls } from './derived.js';
 
 export function labelTspans(text, lineH) {
     const lines = String(text).split('\n');
@@ -42,7 +43,10 @@ export function nodeText(n) {
 }
 
 export function render() {
-    nodesG.innerHTML = state.nodes.map((n) => {
+    const model = visibleModel();
+    state.viewNodes = model.nodes;
+    state.viewEdges = model.edges;
+    nodesG.innerHTML = model.nodes.map((n) => {
         const rx = n.w / 2, ry = n.h / 2;
         let body;
         if (n.shape === 'rect') body = `<rect x="${-rx}" y="${-ry}" width="${n.w}" height="${n.h}" rx="5" fill="${n.color}"/>`;
@@ -51,7 +55,7 @@ export function render() {
         const hasLabel = String(n.label ?? '').trim() !== '' || !!n.ref || !!n.mdRef;
         const label = hasLabel ? `<text class="label">${nodeText(n)}</text>` : '';
         const sel = isSel('node', n.id);
-        const handle = sel ? `<rect class="resize" x="${rx - 7}" y="${ry - 7}" width="10" height="10"/>` : '';
+        const handle = sel && !state.readOnly ? `<rect class="resize" x="${rx - 7}" y="${ry - 7}" width="10" height="10"/>` : '';
         const refMark = n.ref ? (n.shape === 'rect' ? `<rect class="ref-ring" x="${-rx + 3}" y="${-ry + 3}" width="${n.w - 6}" height="${n.h - 6}" rx="4"/>`
             : n.shape === 'ellipse' ? `<ellipse class="ref-ring" cx="0" cy="0" rx="${rx - 3}" ry="${ry - 3}"/>`
             : `<polygon class="ref-ring" points="${-(rx - 4)},0 0,${-(ry - 4)} ${rx - 4},0 0,${ry - 4}"/>`) : '';
@@ -59,10 +63,11 @@ export function render() {
             : n.shape === 'ellipse' ? `<ellipse class="md-ring" cx="0" cy="0" rx="${rx - 3}" ry="${ry - 3}"/>`
             : `<polygon class="md-ring" points="${-(rx - 4)},0 0,${-(ry - 4)} ${rx - 4},0 0,${ry - 4}"/>`) : '';
         const bothMark = (n.ref && n.mdRef) ? `<circle class="md-ring" cx="${rx - 8}" cy="${-ry + 8}" r="6" fill="#0d1117"/>` : '';
-        return `<g class="node${sel ? ' selected' : ''}" data-id="${n.id}" data-shape="${n.shape}" transform="translate(${n.x},${n.y})">${body}${refMark}${mdMark}${bothMark}${label}${handle}</g>`;
+        const title = n.collapsedGroup ? '<title>Double-click to expand subgraph</title>' : '';
+        return `<g class="node${sel ? ' selected' : ''}${n.collapsedGroup ? ' collapsed-node' : ''}" data-id="${n.id}" data-shape="${n.shape}" transform="translate(${n.x},${n.y})">${title}${body}${refMark}${mdMark}${bothMark}${label}${handle}</g>`;
     }).join('');
 
-    edgesG.innerHTML = state.edges.map((e) => {
+    edgesG.innerHTML = model.edges.map((e) => {
         const a = nodeById(e.from), b = nodeById(e.to);
         if (!a || !b) return '';
         const pts = edgePolyline(a, b, e.points);
@@ -79,12 +84,13 @@ export function render() {
     renderOverlay();
     updateRefUI();
     updateMdUI();
+    refreshDerivedControls();
 }
 
 export function renderOverlay() {
     overlay.innerHTML = '';
     if (!drawing) return;
-    const a = nodeById(drawing.from);
+    const a = (state.viewNodes || state.nodes).find((n) => n.id === drawing.from);
     if (!a) return;
     const c = drawing.cursor || { x: a.x, y: a.y };
     const pts = [];

@@ -72,6 +72,10 @@
     {
       "path": "data/topics/project_history/graph.json",
       "reason": "generated derived topic view (topic_store regen; grows with iteration/decision nodes, H72)"
+    },
+    {
+      "path": "pie_development_intelligence/agent_packets/context/drafts/**",
+      "reason": "generated read-only Council Context Pack drafts for human review (operator console snapshots; never hand-edited)"
     }
   ],
   "_help": "Deny rules block DB/WAL/SHM/archive/key/credential files. allow entries suppress deny/size/LOC only, never secrets. Baseline is temporary (H45). Env PIE_COMMIT_GUARD_MAX_BYTES / PIE_COMMIT_GUARD_MAX_LOC override for one commit; PIE_COMMIT_GUARD=0 disables the local hook."

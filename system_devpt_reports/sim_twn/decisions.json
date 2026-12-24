@@ -182,6 +182,26 @@
    "verifying_checks": [
     "scripts/dev/must_be_true_ledger.py --check"
    ]
+  },
+  "cross_cutting_ratification": {
+   "title": "cross_cutting capability group ratification (incl. sim/ops INFRA groups)",
+   "state": "RATIFIED",
+   "decided_at": "2026-12-19",
+   "owner": "human",
+   "note": "Operator approved 2026-12-19 (Batch 11 REG-14). Guard-enforced since H84; sim/ops groups included. No capability activation implied.",
+   "supersedes": null,
+   "superseded_by": null,
+   "verifying_checks": []
+  },
+  "AC-X03_stance": {
+   "title": "Blueprint/roadmap NO_CHANGE stance (AC-X03)",
+   "state": "RATIFIED",
+   "decided_at": "2026-12-19",
+   "owner": "human",
+   "note": "Operator ratified 2026-12-19 (Batch 11 REG-26): no blueprint/roadmap mutation until an ORG-D item is disposed and a reaching envelope exists. Recorded stance only.",
+   "supersedes": null,
+   "superseded_by": null,
+   "verifying_checks": []
   }
  },
  "human_actions": {

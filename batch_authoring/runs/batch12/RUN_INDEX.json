@@ -1,0 +1,119 @@
+{
+  "generated": true,
+  "run_dir": "batch12",
+  "generated_at": "2026-12-22T08:00:28+00:00",
+  "counts": {
+    "00_context": 1,
+    "20_opinions": 5,
+    "30_reviews": 3,
+    "40_synthesis": 2,
+    "50_impl": 2,
+    "_meta": 2
+  },
+  "groups": {
+    "00_context": [
+      "TOOL_CARD.md"
+    ],
+    "20_opinions": [
+      "CHATGPT_OUTPUT.md",
+      "CLAUDE_OUTPUT.md",
+      "C_BLIND_ASSESSMENT.md",
+      "DEEPSEEK_OUTPUT.md",
+      "X_ARCH_REVIEW.md"
+    ],
+    "30_reviews": [
+      "D_REVIEW.md",
+      "X_REVIEW.md",
+      "X_VERIFY.md"
+    ],
+    "40_synthesis": [
+      "CONSOLIDATED_REVIEW.md",
+      "C_SYNTHESIS.md"
+    ],
+    "50_impl": [
+      "IMP_INDEX.md",
+      "X001_IMPL_REPORT.md"
+    ],
+    "_meta": [
+      "OPEN_ACTIONS.md",
+      "RUN_MANIFEST.md"
+    ]
+  },
+  "files": {
+    "CHATGPT_OUTPUT.md": {
+      "group": "20_opinions",
+      "lines": 8,
+      "sha256_12": "15d43cce56e7"
+    },
+    "CLAUDE_OUTPUT.md": {
+      "group": "20_opinions",
+      "lines": 8,
+      "sha256_12": "2add502a50d7"
+    },
+    "CONSOLIDATED_REVIEW.md": {
+      "group": "40_synthesis",
+      "lines": 8,
+      "sha256_12": "681894c1e3a9"
+    },
+    "C_BLIND_ASSESSMENT.md": {
+      "group": "20_opinions",
+      "lines": 8,
+      "sha256_12": "322d34ce2285"
+    },
+    "C_SYNTHESIS.md": {
+      "group": "40_synthesis",
+      "lines": 8,
+      "sha256_12": "3d596feaaa2d"
+    },
+    "DEEPSEEK_OUTPUT.md": {
+      "group": "20_opinions",
+      "lines": 8,
+      "sha256_12": "023c372553e6"
+    },
+    "D_REVIEW.md": {
+      "group": "30_reviews",
+      "lines": 8,
+      "sha256_12": "93b94405fe9e"
+    },
+    "IMP_INDEX.md": {
+      "group": "50_impl",
+      "lines": 19,
+      "sha256_12": "55aa6bcf06ea"
+    },
+    "OPEN_ACTIONS.md": {
+      "group": "_meta",
+      "lines": 26,
+      "sha256_12": "fe5251c075e1"
+    },
+    "RUN_MANIFEST.md": {
+      "group": "_meta",
+      "lines": 49,
+      "sha256_12": "be806fc3ff53"
+    },
+    "TOOL_CARD.md": {
+      "group": "00_context",
+      "lines": 31,
+      "sha256_12": "753ffb1de426"
+    },
+    "X001_IMPL_REPORT.md": {
+      "group": "50_impl",
+      "lines": 8,
+      "sha256_12": "e3b1df70cfae"
+    },
+    "X_ARCH_REVIEW.md": {
+      "group": "20_opinions",
+      "lines": 8,
+      "sha256_12": "add58f954548"
+    },
+    "X_REVIEW.md": {
+      "group": "30_reviews",
+      "lines": 8,
+      "sha256_12": "33140a3f790e"
+    },
+    "X_VERIFY.md": {
+      "group": "30_reviews",
+      "lines": 8,
+      "sha256_12": "cba161beccc8"
+    }
+  }
+}

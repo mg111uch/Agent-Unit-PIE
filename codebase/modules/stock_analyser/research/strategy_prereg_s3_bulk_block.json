@@ -1,0 +1,16 @@
+{
+  "id": "bulk-block-forward-v1",
+  "status": "registered_accumulating",
+  "created": "2026-12-23",
+  "prereg": "research/bulk_trial_prereg.json",
+  "analysis_plan": "research/bulk_trial_analysis_v1.json",
+  "registered_at": "2026-12-22",
+  "accumulation_start": "2026-12-22",
+  "first_steps": [
+    "A non-implementer reads scripts/dev/fetch_daily_deals.py and checks source and rule against the draft.",
+    "Amend before first use; nothing beyond the registered v1 is added.",
+    "The registered JSON is already on disk: do not re-run --preregister over it (write_or_verify_prereg refuses changed content).",
+    "Snapshot each session into data/raw_nse_events/; log missed days; read no outcomes early."
+  ],
+  "note": "Q1 decision 2026-12-23: keep registered v1 (h40, placebo k=5, next-session close entry); freeze analysis-time choices in the analysis plan instead of superseding."
+}

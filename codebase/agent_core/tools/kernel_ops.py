@@ -313,6 +313,12 @@ def kernel_reload(input_data) -> str:
             importlib.reload(sys.modules[mod_name])
     from agent_core.tools import _register_all
     _register_all()
+    generation = None
+    try:
+        from kernel.persistence.db import kernel_db
+        generation = kernel_db.bump_catalog_generation()
+    except Exception:
+        generation = None
     note = None
     if not route_modules:
         # Live-verified 2026-12-17: pie tools served from the MCP host
@@ -323,4 +329,5 @@ def kernel_reload(input_data) -> str:
                 "reload only applies inside the FastAPI server process — "
                 "restart server.py for route edits")
     return json.dumps({"status": "reloaded", "modules": modules,
-                       "routes_reloaded": reloaded_routes, "note": note})
+                       "routes_reloaded": reloaded_routes, "note": note,
+                       "catalog_generation": generation})

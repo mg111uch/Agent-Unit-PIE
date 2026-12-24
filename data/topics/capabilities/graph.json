@@ -1346,7 +1346,7 @@
     {
       "name": "cap:graph_meta",
       "side": "neutral",
-      "premise": "Capability projection fa2771e11da4",
+      "premise": "Capability projection 6a95f0d31324",
       "evidence": [],
       "status": "active",
       "examples": [],

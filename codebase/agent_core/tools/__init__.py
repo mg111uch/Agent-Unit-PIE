@@ -57,6 +57,7 @@ from agent_core.tools.harness_tools2 import (
 from agent_core.tools.harness_tools3 import (
     external_patch,
     gates_run,
+    test_ledger_status,
     test_profile,
     tree_hash,
 )
@@ -71,6 +72,31 @@ from agent_core.tools.harness_tools4 import (
 from agent_core.tools.harness_tools5 import (
     rename_refactor,
     sm_overview,
+)
+from agent_core.tools.harness_tools6 import (
+    anchor_read,
+    dev_scratch,
+    handout_finish,
+)
+from agent_core.tools.harness_tools7 import (
+    js_probe_tool,
+    kernel_node_check,
+    log_digest,
+    prereg_verify,
+    receipt_sample,
+    timeline_query,
+    ui_round,
+)
+from agent_core.tools.harness_tools8 import (
+    db_query_digest,
+    edit_verify,
+    grep_block,
+    json_hash_stamp,
+    prereg_new,
+)
+from agent_core.tools.frontend_ops import (
+    ui_check,
+    ui_map,
 )
 from agent_core.tools.git_ops import (
     git_status,
@@ -407,14 +433,16 @@ _CODE_RAG_SPECS = [
 
 _SEARCH_SPECS = [
     ("find_tool", find_tool, CAT_SEARCH,
-     "Search the enabled tool catalog by capability keywords. Returns matching tool names with category, one-line description, and compact params (name:type, req/opt). Use to discover tools not in the always-on base set, then call them directly by name. Active-pack playbooks are available as MCP resources: pie://playbooks/<pack>.",
+     "Search the enabled tool catalog by capability keywords. Returns matching tool names with category, one-line description, and compact params (name:type, req/opt). Use to discover tools not in the always-on base set, then call them directly by name. Active-pack playbooks are available as MCP resources: pie://playbooks/<pack>. Via MCP, defaults to surface='mcp' (only MCP-callable tools).",
      {"query": str_p("Free-text keywords describing the capability (e.g. 'callers', 'simulation', 'impact')"),
       "queries": arr_p("string", "Multiple queries searched and merged (deduplicated)"),
-      "max_results": int_p("Max matches to return (default 8)")}),
+      "max_results": int_p("Max matches to return (default 8)"),
+      "surface": str_p("Discovery surface: 'loop' (default; enabled packs) or 'mcp' (only MCP-exposed categories)")}),
     ("get_tool_schema", get_tool_schema, CAT_SEARCH,
-     "Return the full JSON schema (params, types, descriptions, required) for one or more tools by exact name. Use after find_tool when you need the precise argument contract.",
+     "Return the full JSON schema (params, types, descriptions, required) for one or more tools by exact name. Use after find_tool when you need the precise argument contract. Via MCP, defaults to surface='mcp' (rejects non-MCP-exposed tools).",
      {"name": str_p("Exact tool name"),
-      "names": arr_p("string", "Batch: exact tool names to fetch schemas for")}),
+      "names": arr_p("string", "Batch: exact tool names to fetch schemas for"),
+      "surface": str_p("Discovery surface: 'loop' (default; enabled packs) or 'mcp' (only MCP-exposed categories)")}),
 ]
 
 _OBSERVER_SPECS = [
@@ -749,6 +777,11 @@ def _register_all():
          "FAST-tier membership + slow inventory, ranked — suite-trim decisions "
          "without bespoke collect/parse scripts.",
          {"top_n": int_p("Max files in the ranked table (default 20)")}),
+        ("test_ledger_status", test_ledger_status, CAT_META,
+         "Test ledger freshness status: ledger path/age, outcome and "
+         "fresh/stale counts, CI tier history, latest skipped_tests — "
+         "preflight before rerunning tests.",
+         {"max_age_days": int_p("Max test age in days to count fresh (default 7)")}),
         ("tree_hash", tree_hash, CAT_META,
          "Sorted-file sha256 manifest hash of a tree (glob, default *.py) — "
          "engine-tree/frozen provenance attestations.",
@@ -768,6 +801,55 @@ def _register_all():
           "old_string": str_p("Exact existing text (must occur once)", req=True),
           "new_string": str_p("Replacement text", req=True),
           "dry_run": bool_p("Validate only, apply nothing")}),
+        ("db_query_digest", db_query_digest, CAT_META,
+         "Read-only SQL with counts-first digest: columns, row count, sha, "
+         "capped rows (no raw result dumps).",
+         {"db": str_p("SQLite db path", req=True),
+          "sql": str_p("SELECT/WITH/PRAGMA statement"),
+          "schema": bool_p("Return table/column schema instead of rows"),
+          "limit": int_p("Max rows returned (default 20)")}),
+        ("edit_verify", edit_verify, CAT_META,
+         "Atomic multi-edit per file: exact-once preconditions + syntax gate "
+         "(Python/JSON/JS) before writing; nothing is written on failure.",
+         {"path": str_p("File path", req=True),
+          "edits": arr_p("object", "Edits: [{old_string,new_string}]", req=True),
+          "dry_run": bool_p("Validate only")}),
+        ("grep_block", grep_block, CAT_META,
+         "Regex grep returning the enclosing function or markdown section, "
+         "not just matching lines.",
+         {"pattern": str_p("Python regex", req=True),
+          "path": str_p("File or directory (default workspace)"),
+          "max_matches": int_p("Max matches (default 8)"),
+          "max_lines": int_p("Max block lines (default 60)")}),
+        ("json_hash_stamp", json_hash_stamp, CAT_META,
+         "Canonical-JSON hash of a subtree stamped into a field (optionally written).",
+         {"path": str_p("JSON file", req=True),
+          "field": str_p("Field to stamp (default params_sha)"),
+          "subtree": str_p("Dotted subtree to hash (default whole doc)"),
+          "algo": str_p("Hash algorithm (default sha256)"),
+          "write": bool_p("Write the stamped doc back")}),
+        ("prereg_new", prereg_new, CAT_META,
+         "Validate + write a pre-registration JSON with a stamped params_sha.",
+         {"path": str_p("Output JSON path", req=True),
+          "spec": obj_p("Prereg fields (id, hypothesis, population, pass_rule, "
+                        "min_n, stop, falsifier, params)"),
+          "parent": str_p("Optional parent artifact to hash"),
+          "force": bool_p("Overwrite an existing file")}),
+        ("ui_map", ui_map, CAT_META,
+         "Static frontend map for HTML/Vue/JS/CSS (no full reads): IDs, "
+         "templates, custom components, event handlers, store bindings, "
+         "functions, local script/link refs. Defaults to the shell files.",
+         {"paths": arr_p("string", "Frontend file/dir paths (default shell+components)"),
+          "path": str_p("Single frontend file path"),
+          "max_files": int_p("Max files (default 40)"),
+          "max_items": int_p("Max items per list (default 40)")}),
+        ("ui_check", ui_check, CAT_CHAIN,
+         "Static frontend check chain: node --check, duplicate HTML IDs, "
+         "local script/link refs, component registration, tag/CSS balance, "
+         "handler + store binding existence. Read-only; returns checks + first fail.",
+         {"paths": arr_p("string", "Frontend file/dir paths to check (or use path)"),
+          "path": str_p("Single frontend file path"),
+          "node_check": bool_p("Run node --check on JS/Vue scripts (default true)")}),
         ("job_once", job_once, CAT_CHAIN,
          "Generalized orchestrator one-shot: submit raw entrypoint (no --type "
          "template override; harness-owned flag-only argv) -> worker --once -> "
@@ -829,6 +911,87 @@ def _register_all():
           "paths": arr_p("string", "Files/dirs to search (default workspace root)"),
           "dry_run": bool_p("Plan only, no writes (default true)"),
           "allow_short": bool_p("Allow old len<4 (requires explicit paths; scoped short-token mode e.g. id renames)")}),
+        ("handout_finish", handout_finish, CAT_META,
+         "Chain the whole handout close in ONE call: optional handout_drive steps -> "
+         "handout_close_prep -> close_handout dry_run+confirm -> SM stop. Stops at first "
+         "failed phase and names it (confirm failures may have applied writes).",
+         {"handout": str_p("Handout id e.g. H90", req=True),
+          "steps": arr_p("object", "[{target,success,produced}] drive steps"),
+          "steps_file": str_p("JSON steps file alternative"),
+          "criteria": arr_p("object", "[{id, verdict, evidence}]"),
+          "sections": arr_p("object", "[{heading, body}]"),
+          "title": str_p("PLAN_STATE row title"),
+          "status_line": str_p("PLAN_STATE status cell"),
+          "date": str_p("Close date YYYY-MM-DD"),
+          "detail": str_p("PLAN_STATE detail cell"),
+          "plan_state_after": str_p("Preceding PLAN_STATE handout id"),
+          "handout_path": str_p("Handout file path"),
+          "open_items": arr_p("string", "Open items list"),
+          "deviations": arr_p("string", "Deviations list"),
+          "iteration_spec": obj_p("record_iteration spec dict (iteration+date required)", additionalProperties=True)}),
+        ("dev_scratch", dev_scratch, CAT_META,
+         "Persistent dev scripts under scripts/dev/scratch/ (survives /tmp clears and "
+         "restarts): action=write|run|list|hash. Replaces throwaway /tmp probe scripts.",
+         {"action": str_p("write|run|list|hash (default list)"),
+          "name": str_p("Bare *.py filename (no paths)"),
+          "content": str_p("Script source (action=write)"),
+          "args": arr_p("string", "Argv for action=run"),
+          "timeout_s": int_p("Run timeout seconds (default 600)")}),
+        ("anchor_read", anchor_read, CAT_META,
+         "Index-or-slice file reads with hash-validated section cache in kernel.db: "
+         "no selector returns the section index only; section=/symbol= returns that slice.",
+         {"path": str_p("File path relative to workspace", req=True),
+          "section": str_p("Heading substring to slice"),
+          "symbol": str_p("Symbol name (or Class.method) to slice"),
+          "line_start": int_p("Explicit 1-based line range start"),
+          "line_end": int_p("Explicit line range end")}),
+        ("ui_round", ui_round, CAT_CHAIN,
+         "One-call UI round (scripts/dev/ui_round.py): skeleton -> exact edits -> "
+         "node --check -> server_smoke -> doc patches -> round_digest. Stops at first failure.",
+         {"file": str_p("JS file relative to workspace", req=True),
+          "edits": arr_p("object", "[{old,new}] exact-once edits", req=True),
+          "smoke_probes": arr_p("object", "server_smoke probes (optional)"),
+          "doc_patches": arr_p("object", "round_close_doc patches (optional)"),
+          "threads": str_p("Round digest threads note"),
+          "digest_path": str_p("Override round_digest ledger path")}),
+        ("js_probe", js_probe_tool, CAT_CHAIN,
+         "Run pure JS helpers from classic-script files under node vm "
+         "(scripts/dev/js_probe.py): files + stubs + calls -> JSON results.",
+         {"files": arr_p("string", "JS file paths", req=True),
+          "stubs": str_p("JS stub source run after files (optional)"),
+          "calls": arr_p("object", "[{expr,label}] calls to evaluate", req=True)}),
+        ("timeline_query", timeline_query, CAT_META,
+         "Indexed pattern-timeline window query (lazy chunks, then DB/JSON): "
+         "date + symbol/pattern/state filters, counts_only mode; filter_* fields stripped.",
+         {"date": str_p("YYYY-MM-DD (req)", req=True),
+          "source": str_p("lazy|full|auto (default lazy)"),
+          "symbol": str_p("Filter one symbol"),
+          "pattern": str_p("Filter P1..P5"),
+          "state": str_p("triggered|forming"),
+          "counts_only": bool_p("Counts only, no event payloads")}),
+        ("kernel_node_check", kernel_node_check, CAT_META,
+         "Contradiction-gate dry-run for a kernel node (no writes): would_block + "
+         "conflicts with shared-token diagnosis and trim suggestions.",
+         {"topic": str_p("Kernel topic (req)", req=True),
+          "name": str_p("Node name (req)", req=True),
+          "premise": str_p("Node premise (req)", req=True),
+          "metadata": obj_p("Optional node metadata", additionalProperties=True)}),
+        ("log_digest", log_digest, CAT_META,
+         "Markdown-table dump analytics (filter_verdicts_dump style): rows, "
+         "verdict/pattern/reason counts, cursor range, duplicate keys.",
+         {"path": str_p("Dump file relative to workspace (req)", req=True),
+          "columns": arr_p("string", "Column names override (default filter-dump schema)")}),
+        ("prereg_verify", prereg_verify, CAT_META,
+         "Hash-locked trial preregistration check with key-level drift diff "
+         "(filter-actual-entry-v1 / filter-gaprisk-v3 families).",
+         {"prereg_path": str_p("Preregistration JSON path (req)", req=True)}),
+        ("receipt_sample", receipt_sample, CAT_CHAIN,
+         "Sample-verify a subagent report: hash its claimed files + re-run ONE "
+         "claimed check cmd (argv, no shell). Receipt-sampling instead of full re-verification.",
+         {"files": arr_p("string", "Claimed file paths to hash"),
+          "cmd": str_p("One claimed check command (string or argv list)"),
+          "expect_rc": int_p("Expected exit code (default 0)"),
+          "timeout_s": int_p("Rerun timeout seconds (default 300)")}),
         ("derived_regen", derived_regen, CAT_CHAIN,
          "Regenerate derived docs/indexes in dependency order after a "
          "source edit: capability graph, as-built, rules doc, mission "
@@ -897,6 +1060,7 @@ def _register_all():
           "pending": arr_p("string", "Pending todos for record"),
           "blockers": arr_p("string", "Blockers for record"),
           "token_estimate": int_p("Token estimate for record"),
+          "kind": str_p("Session kind for record: session|probe|initialize (default session)"),
           "file": str_p("File path for fact/facts"),
           "fact": str_p("Verified fact text (action=fact)"),
           "paths": arr_p("string", "Files to pull facts/handoff for"),

@@ -20,6 +20,7 @@ Letters: **H**=Claude (author) · **C**=ChatGPT (synthesis) · **G**=Gemini ·
 |---|---|---|---|---|
 | `start` | coordinator | cycle id, pack_id, roster | — | `entered` |
 | `context` | coordinator | Context-tab pack (identical for all) | `context` output (pack_id/hash) | `context_ready` |
+| `pre_turn_check` | coordinator | member cooldown + question ledger (read synthesis outcome first; never re-ask settled topic) | ledger row + `eligible_at` (record intent before sending) | `turn_eligible` / `turn_cooldown` / `duplicate_question` |
 | `blind_reviews` (loop) | M, G, X… | COMMON_INSTRUCTION + pack upload + role delta; **no peer reviews** | `<member>_ARCH_REVIEW.md` each | `more_blind` / `all_blind_done` |
 | `handout_select` | **human** | all blind reviews + items | `selected_work` (+ blocked items w/ approval needed) | `approved` |
 | `implement` | coding agent M/D | selected items + criteria only | `<src>001_IMPL_REPORT.md` (facts: files/tests/evidence/deviations) | `implemented` (or `blocked_approval` → back) |

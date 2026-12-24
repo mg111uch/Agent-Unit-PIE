@@ -52,6 +52,19 @@ def test_explicit_legacy_mode_is_respected():
         {"resources": {"materials_mode": "legacy"}}).mode == "legacy"
 
 
+def test_partial_block_cross_key_resolution():
+    # IMP-D59: shared normalize_mode default applies per-key independently.
+    e = _energy({"resources": {"materials_mode": "demand"}})
+    m = _materials({"resources": {"materials_mode": "demand"}})
+    assert e.mode == "legacy" and m.mode == "demand"
+    e2 = _energy({"resources": {"energy_mode": "demand"}})
+    m2 = _materials({"resources": {"energy_mode": "demand"}})
+    assert e2.mode == "demand" and m2.mode == "legacy"
+    # empty-string mode behaves as absent (falsy -> default legacy)
+    assert _energy({"resources": {"energy_mode": ""}}).mode == "legacy"
+    assert _materials({"resources": {"materials_mode": ""}}).mode == "legacy"
+
+
 def test_invalid_mode_raises():
     with pytest.raises(ValueError):
         _energy({"resources": {"energy_mode": "free_lunch"}})

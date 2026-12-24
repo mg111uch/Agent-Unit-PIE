@@ -117,7 +117,8 @@ def ci_run(input_data=None):
         return _err(f"ci_run tier={tier} timed out after {timeout}s")
     rec_name = "ci_local_run.delta.json" if tier == "delta" else "ci_local_run.json"
     rec_path = ROOT / "system_devpt_reports/sim_twn" / rec_name
-    failed, slowest = [], []
+    failed, slowest, skipped_tests = [], [], []
+    skipped_reasons: Dict[str, int] = {}
     overall = "unknown"
     if rec_path.exists():
         try:
@@ -132,11 +133,20 @@ def ci_run(input_data=None):
                 if st.get("duration_s"):
                     slowest.append({"step": st.get("name"),
                                     "duration_s": st.get("duration_s")})
+                for sk in st.get("skipped_tests") or []:
+                    reason = str(sk.get("reason") or "unknown")
+                    skipped_tests.append({"test": sk.get("test"),
+                                          "reason": reason,
+                                          "step": st.get("name")})
+                    skipped_reasons[reason] = skipped_reasons.get(reason, 0) + 1
             slowest.sort(key=lambda s: -(s["duration_s"] or 0))
         except Exception:
             pass
     return _ok({"tier": tier, "overall": overall, "rc": r.returncode,
                 "failed_steps": failed, "slowest": slowest[:5],
+                "skipped_tests": skipped_tests[:100],
+                "skipped_count": len(skipped_tests),
+                "skipped_reasons": dict(sorted(skipped_reasons.items())),
                 "record": str(rec_path.relative_to(ROOT)) if rec_path.exists() else None})
 
 

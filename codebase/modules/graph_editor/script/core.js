@@ -11,7 +11,13 @@ export const state = {
     seq: 1,
     seqEdge: 0,
     editing: null,
-    readOnly: false,      // contract-format graph loaded: editing disabled
+    readOnly: false,      // contract-format or derived graph loaded: editing disabled
+    derived: false,       // flattened subgraphs view (read-only)
+    viewMode: 'main',     // 'main' | 'subgraphs'
+    hierarchy: [],        // derived subgraph groups (path prefixes)
+    collapsed: new Set(), // collapsed derived group prefixes
+    viewNodes: null,      // filtered display model for derived collapse/expand
+    viewEdges: null,
     baseMtimeNs: null,    // file mtime at load (optimistic concurrency on save)
 };
 
@@ -50,8 +56,8 @@ export function setDrawing(v) { drawing = v; }
 export function setCurrentFile(v) { currentFile = v; }
 
 export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-export const nodeById = (id) => state.nodes.find((n) => n.id === id);
-export const edgeById = (id) => state.edges.find((e) => e.id === id);
+export const nodeById = (id) => (state.viewNodes || state.nodes).find((n) => n.id === id);
+export const edgeById = (id) => (state.viewEdges || state.edges).find((e) => e.id === id);
 export const isSel = (type, id) => state.sel && state.sel.type === type && state.sel.id === id;
 
 export function nextId() {

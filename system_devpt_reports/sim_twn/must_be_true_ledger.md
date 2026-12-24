@@ -156,7 +156,7 @@ Gate stamp: 3/11 (model gates); seed distribution expected 3.2 passes, range [3,
   - `data/reports/h22_required_vs_observed.json` sha256:aab9dca015ee — observed.population_growth_median
   - `codebase/modules/simulators/popula_dyn/ext/params/registry.json` sha256:d317680d83c6 — parameters.birth_rate/death_rate (sourced ranges)
   - `data/reports/h83_regimes_recheck.json` sha256:dac843ed5c87 — what_must_be_true.targets (0 passes)
-  - `data/reports/h88_reconciliation.json` sha256:f757cef5542d — variants[E_widened_s7] (birth/death sampled, 0 dual-pass)
+  - `data/reports/h88_reconciliation.json` sha256:e5467a12ad45 — variants[E_widened_s7] (birth/death sampled, 0 dual-pass)
 
 ### R-11 — energy_per_capita_growth (NOT AVAILABLE)
 
@@ -168,7 +168,7 @@ Gate stamp: 3/11 (model gates); seed distribution expected 3.2 passes, range [3,
 - Run needed: restore a reaching envelope (see R-10), then must_be_true.analyse over re-extracted records carrying energy-pc growth.
 - Notes: H88 re-extraction ran (energy_demand/population trajectories from existing sweep results): observed distribution recorded, but with 0 dual-pass records no required value can be stated.
 - Source artefacts:
-  - `data/reports/h88_reconciliation.json` sha256:f757cef5542d — variants[A_archived_s7].energy_pc_growth.all
+  - `data/reports/h88_reconciliation.json` sha256:e5467a12ad45 — variants[A_archived_s7].energy_pc_growth.all
   - `data/reports/h83_regimes_recheck.json` sha256:dac843ed5c87 — scenario records do not carry energy-pc growth
 
 ### R-12 — institutional_finance_terms (NOT AVAILABLE)

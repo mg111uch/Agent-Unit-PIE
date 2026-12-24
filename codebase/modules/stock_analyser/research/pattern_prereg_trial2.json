@@ -1,0 +1,33 @@
+{
+  "params": {
+    "min_history": 40,
+    "liquidity_lacs": 500,
+    "liquidity_window": 20,
+    "gap_min": 0.02,
+    "hold_frac": 0.25,
+    "confirm_bars": 3,
+    "entry_lag": 3,
+    "time_stop": 15,
+    "cost_bps": 46,
+    "placebo_seed": 7,
+    "timing_twins": 100,
+    "selection_reps": 1000,
+    "bootstrap_reps": 10000,
+    "block_sessions": 20,
+    "base_capital": 50000,
+    "sleeves": 3,
+    "risk_cap_inr": 500,
+    "pass_net46": 10.0
+  },
+  "params_sha": "bfbb82f15be4b259d0ff04563b767b63e1958f867e2b1a5237ec9d12d330e654",
+  "base_params_sha": "d03d1fc72f6b7f535cac36386650911b5450b5111635dad35e88455d9ba32c82",
+  "detector_hashes": {
+    "P1": "6b0bacf8",
+    "P2": "03685042",
+    "P3": "9f038267",
+    "P4": "fc9708a5",
+    "P5": "038b6218",
+    "quality": "e2d87e74"
+  },
+  "created": "2026-12-20T11:30:39.299879+00:00"
+}

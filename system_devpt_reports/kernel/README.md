@@ -22,7 +22,7 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | `codebase/prompt_fragments/kernel_playbook.md` | Rules injected into server-assembled agent prompts. |
 | `codebase/prompt_fragments/onboarding.md` | Cheap-orientation order for agents (`project_history`, capabilities, reports); in `FRAGMENT_ORDER`. |
 | `codebase/development/` | Orchestrator: `workflow_engine.py:WorkflowEngine()`, `contracts.py:validate_node()`, `development_state.py:generate_state()`, `develop_tools.py:develop_state()`, `validation_gate.py:required_level()`, `eval_harness.py:conformance_mini()`. |
-| `scripts/kernel/topic_ops.py:main()` | CLI: `add-node` / `add-edge` / `neighbors` / `batch` / `set-stance` / `check` / `signals` / `list` / `topics` / `doctor`. |
+| `scripts/kernel/topic_ops.py:main()` | CLI: `add-node` / `add-edge` / `neighbors` / `batch` / `set-stance` / `check` / `signals` / `list` / `topics` / `doctor` / `rename-node`. |
 | `scripts/kernel/backfill_topics.py:main()` | One-shot legacy `graph.json` → kernel migration + parity check. |
 | `scripts/kernel/prune_kernel_logs.py:main()` | Trim logs table (`--keep N`, default 200). |
 | `scripts/dev/record_iteration.py:main()` · `render_iteration_log.py:main()` · `import_iteration_log.py:main()` · `import_plan_state.py:main()` · `distill_history.py:distill()` | Write one iteration to kernel; regenerate the derived markdown; legacy backfill; register PLAN_STATE handouts; distill bodies into typed module facts. |
@@ -39,6 +39,7 @@ The kernel owns cognition: schema/ontology, units, memory, retrieval, signals, e
 | Capability | Description |
 |---|---|
 | Topic-graph kernel store | `topic_store.py:_topic_edges()` is the single writer/reader for topic data (SQLite canonical, hydration on boot); every mutation regenerates `graph.json`; generic CLI `topic_ops.py:main()` + one-shot `backfill_topics.py:main()` (idempotent parity check; dangling edges dropped with `WARN`); user manual in `usage.md`. |
+| Node rename | `topic_store.py:rename_node()` + `scripts/kernel/topic_ops.py:main()` rename-node — title-only rename preserving node_id/edges (2026-12-19). |
 | Hypothesis → semantic memory export | `export_to_semantic_memory` uses hypothesis_type as node_type (`capability_claim` / `known_gap`) and stores `status` in metadata; validated capabilities + gaps searchable via `search_semantic_memory`. |
 | Sharded simulations & episodic | `modules/simulators/simulation_connector.py:SimulationConnector():SimulationConnector(simulator)` shards `data/units/simulations/{sim}/{run}` (+ legacy `codebase/units/simulations` fallback/migration), persists `simulation_runs` (per-sim) and `episodic_memory` + `data/memory/episodic/{sim}_{run}.json` (immutable raw). |
 | Citation cache | `citation_cache` table (path+symbol+mtime keyed); `validate_capabilities` re-resolves citations only when cited paths change, else marks “cached (mtime unchanged)”. |

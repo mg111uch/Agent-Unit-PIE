@@ -1,0 +1,71 @@
+{
+  "ts": "2026-12-22T09:57:58+00:00",
+  "window": {
+    "start": "2020-05-07",
+    "end": "2020-06-05",
+    "sessions": 21
+  },
+  "strategy": "timeline-triggered + filter_actual pass + target>=8% + max3 thirds, seed 20261222, no_fill+corp_action guards on",
+  "data_vintage": "pattern_timeline.db 2026-12-22 09:13 (pre-O2 detector)",
+  "candidates": 3,
+  "positions": [
+    {
+      "symbol": "ULTRACEMCO",
+      "pattern": "P4",
+      "date": "2020-05-14",
+      "target_pct": 22.56,
+      "entry_date": "2020-05-15",
+      "entry": 3629.0,
+      "shares": 3,
+      "notional": 10887.0,
+      "status": "CLOSED",
+      "exit_date": "2020-05-18",
+      "exit_reason": "invalidation",
+      "exit_price": 3307.8,
+      "pnl": -1028.68
+    },
+    {
+      "symbol": "METROPOLIS",
+      "pattern": "P4",
+      "date": "2020-06-01",
+      "target_pct": 27.76,
+      "entry_date": "2020-06-02",
+      "entry": 1424.85,
+      "shares": 3,
+      "notional": 4274.55,
+      "status": "OPEN",
+      "exit_date": null,
+      "exit_reason": "",
+      "last_close": 1453.6,
+      "mtm_pnl": 51.59
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "pattern": "P5",
+      "date": "2020-06-03",
+      "target_pct": 15.65,
+      "entry_date": "2020-06-04",
+      "entry": 37.7,
+      "shares": 384,
+      "notional": 14476.8,
+      "status": "OPEN",
+      "exit_date": null,
+      "exit_reason": "",
+      "last_close": 38.9,
+      "mtm_pnl": 379.21
+    }
+  ],
+  "skipped": {
+    "no_fill": 0,
+    "review_ca": 0,
+    "error": 0,
+    "slots_or_risk": 0,
+    "open_pending": 0
+  },
+  "capital_start": 50000,
+  "capital_realized": 48971.32,
+  "capital_end_marked": 49402.12,
+  "benchmark_capital_equal_weight": 57278.23,
+  "benchmark_return_pct": 14.56,
+  "recorded_to": "/home/manigupt/Hello/Agentic_Unit_PIE/system_devpt_reports/stock_analyser/strategy_month_runs.jsonl"
+}

@@ -105,6 +105,24 @@ def parse_handouts(path: Path = PLAN_STATE) -> List[Dict[str, Any]]:
             "metadata": {"kind": "handout_log", "handout": hid, "date": date,
                          "title": title, "body": "\n".join(body).strip()},
         })
+    # Table-row format (current PLAN_STATE): | H85 | Title | status | date | detail |
+    seen = {n["metadata"]["handout"] for n in out}
+    text = path.read_text(encoding="utf-8", errors="ignore") \
+        if hasattr(path, "read_text") else Path(path).read_text(encoding="utf-8", errors="ignore")
+    for m in re.finditer(r"^\| (H\d+|D_\d+) \| ([^|]+) \| ([^|]*) \| ([^|]*) \|", text, flags=re.M):
+        hid, title, _status, date = m.group(1), m.group(2).strip(), m.group(3), m.group(4).strip()
+        if hid in seen:
+            continue
+        seen.add(hid)
+        out.append({
+            "name": f"Handout {hid} — {title}" if title else f"Handout {hid}",
+            "side": "argument", "type": "argument",
+            "premise": _plain(m.group(0))[:500] or f"Handout {hid}",
+            "confidence": 1.0,
+            "sources": [f"system_devpt_reports/sim_twn/PLAN_STATE.md#{hid.lower()}"],
+            "metadata": {"kind": "handout_log", "handout": hid, "date": date,
+                         "title": title, "body": m.group(0).strip()},
+        })
     return out
 
 

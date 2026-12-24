@@ -16,6 +16,22 @@
 | Hard gates before score (cost-stress kill, single-year concentration) | open (score ranks; gates partial) | validation gates |
 | DISCOVERY vs DEPLOYMENT_CANDIDATE statuses | open (single PAPER_READY verdict) | finding/kernel status mapping |
 | OOS isolation hardening (rank/allocate on pre-OOS metrics post-reveal) | open (seal binding exists) | score/allocator rewire |
+| P2/P3/P4 mechanical backtests (pre-registered trials; P1 falsified, P5 net≈0 already recorded) | open | pattern_backtest extension to P2–P4 scans |
+| Manual journal verdict (≥30 closed trades, net expectancy) | open (journal live 2026-12-19) | forward trading sessions |
+| Frontend splits: paper_manual.js (603+) / paper_chart.js (533) over 500-line discipline | open | refactor round (no behaviour change) |
+| Chart split/bonus markers + PNG snapshot export for journal chart_ref | open | bhav prev_close discontinuity flags |
+
+## Next up (migrated from the archived stock run plans, 2026-12-22)
+
+| Item | Status | Depends on |
+|---|---|---|
+| Insider-buy event test (pre-registered; NSE PIT filings → iXBRL parse, forward snapshots) | open (source verified, no parser/prereg yet) | verified disclosure route + action hygiene |
+| Bulk/block deal accumulation: daily snapshots + Q1 prereg field decision (registered h40/k=5/next-open vs h20/k=20/open entry) | accumulating (1 snapshot) | operator decision |
+| Futures cheaper-execution check: rerun `horizon_scan` with `cost_bps=12` + a long-short leg | open (expected fail; 2026-10-04 review lever 1) | one clean panel |
+| Pre-trade checklist completion: earnings-within-5-sessions attest is a placeholder (R:R warn + 1% size hint live) | partial | journal form work |
+| Regime tag per trade (Nifty above/below 50DMA from the equal-weight N500 index) | open | journal schema |
+| Weekly reject-log review (rejects that later moved ≥8%) | open | journal history |
+| Partial/be1r exit rule inside journal/replay as a NEW pre-registered step | open (only if pursued) | operator decision |
 
 ## Deferred (not done)
 

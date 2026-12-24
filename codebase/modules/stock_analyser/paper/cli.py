@@ -53,6 +53,21 @@ def _closes(symbols: List[str], db_path: str | None, n: int = 2) -> Dict[str, li
     return out
 
 
+def cmp_price_guard(cmp_px, last_close, max_dev: float = 0.15) -> bool:
+    """True when a CMP mark is too far from the last closed bar to trust.
+
+    Guards against stale/adjusted/mismapped live prices overriding history;
+    guarded marks are recorded as stale-guarded and never count as live.
+    """
+    try:
+        cmp_px, last_close = float(cmp_px), float(last_close)
+    except (TypeError, ValueError):
+        return True
+    if not last_close or not cmp_px:
+        return True
+    return abs(cmp_px / last_close - 1) > max_dev
+
+
 def portfolio(trees: List[str], db_path: str | None = None,
               use_live: bool = False, tree_id: str | None = None,
               offline: bool = False) -> Dict[str, Any]:
@@ -94,6 +109,7 @@ def portfolio(trees: List[str], db_path: str | None = None,
                 pass
         px = _closes(sorted(syms), db_path)
         cmp_src: Dict[str, str] = {}
+        applied: list[str] = []
         live_mode = "closed"
         try:
             from modules.stock_analyser.config import load_capital as _cap
@@ -115,10 +131,15 @@ def portfolio(trees: List[str], db_path: str | None = None,
                         if "cache" in str(q.get("source", "")) and q_ts and bar_ts \
                                 and q_ts < bar_ts:
                             continue
+                        last_close = float(px[s][-1].get("close") or 0)
+                        if cmp_price_guard(q["px"], last_close):
+                            cmp_src[s] = "stale-guarded"
+                            continue
                         px[s][-1] = dict(px[s][-1], close=float(q["px"]))
                         cmp_src[s] = str(q.get("source", "?"))
-                live_mode = ("live" if any("cache" not in str(v.get("source", ""))
-                             for v in fresh.values()) else "cache") if fresh else "closed"
+                        applied.append(str(q.get("source", "")))
+                live_mode = ("live" if any("cache" not in src for src in applied)
+                             else "cache") if applied else "closed"
         except Exception:
             pass
         today = max((b[-1]["ts"][:10] for b in px.values()), default="")

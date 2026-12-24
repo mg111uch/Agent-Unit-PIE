@@ -37,6 +37,15 @@
                 <button id="btn-open-ref" title="Load the linked graph into the editor">↳ Open</button>
                 <button id="btn-nav-back" title="Go back to the parent graph">↑ Back</button>
             </div>
+            <h2 class="subhead">View</h2>
+            <div class="row view-toggle" id="view-toggle" title="Main = stored graph; Subgraphs = recursively stitched derived view">
+                <button data-view="main" class="view active">Main</button>
+                <button data-view="subgraphs" class="view">Subgraphs</button>
+            </div>
+            <div class="row derived-controls" id="derived-controls" hidden>
+                <button id="btn-collapse-all" title="Collapse all derived subgraphs">Collapse all</button>
+                <button id="btn-expand-all" title="Expand all derived subgraphs">Expand all</button>
+            </div>
         </section>
 
         <section>
@@ -111,7 +120,9 @@
         </div>
     </div>
 
+    <div id="minimap" aria-label="All workflow graphs minimap"></div>
+
     <input type="file" id="file-input" accept=".json,application/json" hidden>
-    <script type="module" src="/static/script/main.js?v=3"></script>
+    <script type="module" src="/static/script/main.js?v=5"></script>
 </body>
 </html>

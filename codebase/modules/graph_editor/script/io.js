@@ -31,14 +31,19 @@ export function hideModal() { modal.hidden = true; }
 
 function refreshReadOnlyUI() {
     const banner = document.getElementById('readonly-banner');
-    if (banner) banner.hidden = !state.readOnly;
+    if (banner) {
+        banner.hidden = !state.readOnly;
+        banner.textContent = state.derived
+            ? '🔒 Derived Subgraphs view — read-only (switch to Main to edit)'
+            : '🔒 Read-only contract graph — editing & saving disabled';
+    }
     const saveBtn = document.getElementById('btn-save');
     if (saveBtn) saveBtn.disabled = state.readOnly;
     const newBtn = document.getElementById('btn-new');
     if (newBtn) newBtn.disabled = state.readOnly;
 }
 
-export function importData(text) {
+export function importData(text, options = {}) {
     let data;
     try { data = JSON.parse(text); } catch (err) { alert('Invalid JSON: ' + err.message); return; }
     if (!Array.isArray(data.nodes) || !Array.isArray(data.edges)) { alert('Expected {"nodes":[...],"edges":[...]}'); return; }
@@ -50,7 +55,13 @@ export function importData(text) {
     // Contract-format (dict) graphs render read-only: convert goal/next
     // shape into display tuples; saving is blocked client- and server-side.
     const isDict = data.nodes.length > 0 && data.nodes[0] && typeof data.nodes[0] === 'object' && !Array.isArray(data.nodes[0]);
-    state.readOnly = !!isDict;
+    const derived = options.derived === true;
+    state.readOnly = !!isDict || derived;
+    state.derived = derived;
+    state.hierarchy = derived && Array.isArray(data.meta && data.meta.hierarchy) ? data.meta.hierarchy : [];
+    state.collapsed = new Set();
+    state.viewNodes = null;
+    state.viewEdges = null;
     state.baseMtimeNs = null;
     let gridCol = 0, gridRow = 0;
     data.nodes.forEach((t) => {
@@ -82,7 +93,7 @@ export function importData(text) {
     state.sel = null;
     render();
     refreshReadOnlyUI();
-    setStatus((state.readOnly ? 'READ-ONLY contract graph — ' : 'Imported ')
+    setStatus((derived ? 'DERIVED subgraphs view — ' : state.readOnly ? 'READ-ONLY contract graph — ' : 'Imported ')
         + state.nodes.length + ' nodes, ' + state.edges.length + ' edges');
 }
 
@@ -94,6 +105,7 @@ export function save() {
 
 export async function saveCurrentFile() {
     if (!currentFile) return;
+    if (state.derived) { setStatus('Derived Subgraphs view — switch to Main to edit/save'); return; }
     if (state.readOnly) { setStatus('Read-only contract graph — saving disabled'); return; }
     save();
     try {

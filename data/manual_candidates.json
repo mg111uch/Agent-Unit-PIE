@@ -1,0 +1,151 @@
+[
+  {
+    "symbol": "ANANDRATHI",
+    "pattern": "P1_base_breakout",
+    "trigger_date": "2026-12-18",
+    "close": 2540.0,
+    "base_high": 2514.0,
+    "base_range_pct": 0.0914,
+    "vol_ratio": 2.8639,
+    "invalidation": 2514.0,
+    "target": 2769.0,
+    "target_pct": 9.0157
+  },
+  {
+    "symbol": "BBOX",
+    "pattern": "P5_gap_continuation",
+    "trigger_date": "2026-12-18",
+    "close": 1101.55,
+    "gap_ref": 1025.45,
+    "gap_pct": 0.0239,
+    "invalidation": 1025.45,
+    "target": 1165.05,
+    "target_pct": 5.7646
+  },
+  {
+    "symbol": "BLS",
+    "pattern": "P5_gap_continuation",
+    "trigger_date": "2026-12-17",
+    "close": 290.2,
+    "gap_ref": 248.37,
+    "gap_pct": 0.0265,
+    "invalidation": 248.37,
+    "target": 295.58,
+    "target_pct": 1.8539
+  },
+  {
+    "symbol": "BSE",
+    "pattern": "P5_gap_continuation",
+    "trigger_date": "2026-12-18",
+    "close": 4317.1,
+    "gap_ref": 3953.0,
+    "gap_pct": 0.0561,
+    "invalidation": 3953.0,
+    "target": 4549.9,
+    "target_pct": 5.3925
+  },
+  {
+    "symbol": "CHOICEIN",
+    "pattern": "P1_base_breakout",
+    "trigger_date": "2026-12-16",
+    "close": 789.85,
+    "base_high": 785.0,
+    "base_range_pct": 0.097,
+    "vol_ratio": 2.8757,
+    "invalidation": 785.0,
+    "target": 865.35,
+    "target_pct": 9.5588
+  },
+  {
+    "symbol": "CIPLA",
+    "pattern": "P1_base_breakout",
+    "trigger_date": "2026-12-18",
+    "close": 1589.5,
+    "base_high": 1535.8,
+    "base_range_pct": 0.1016,
+    "vol_ratio": 2.4404,
+    "invalidation": 1535.8,
+    "target": 1744.0,
+    "target_pct": 9.72
+  },
+  {
+    "symbol": "ENDURANCE",
+    "pattern": "P5_gap_continuation",
+    "trigger_date": "2026-12-14",
+    "close": 2925.3,
+    "gap_ref": 2757.8,
+    "gap_pct": 0.057,
+    "invalidation": 2757.8,
+    "target": 3224.6,
+    "target_pct": 10.2314
+  },
+  {
+    "symbol": "GRAPHITE",
+    "pattern": "P5_gap_continuation",
+    "trigger_date": "2026-12-17",
+    "close": 868.35,
+    "gap_ref": 774.7,
+    "gap_pct": 0.0223,
+    "invalidation": 774.7,
+    "target": 829.2,
+    "target_pct": -4.5086
+  },
+  {
+    "symbol": "LT",
+    "pattern": "P1_base_breakout",
+    "trigger_date": "2026-12-16",
+    "close": 4290.0,
+    "base_high": 4270.0,
+    "base_range_pct": 0.0938,
+    "vol_ratio": 2.3274,
+    "invalidation": 4270.0,
+    "target": 4689.7,
+    "target_pct": 9.317
+  },
+  {
+    "symbol": "LTFOODS",
+    "pattern": "P5_gap_continuation",
+    "trigger_date": "2026-12-15",
+    "close": 438.2,
+    "gap_ref": 414.6,
+    "gap_pct": 0.0251,
+    "invalidation": 414.6,
+    "target": 449.1,
+    "target_pct": 2.4874
+  },
+  {
+    "symbol": "LUPIN",
+    "pattern": "P1_base_breakout",
+    "trigger_date": "2026-12-18",
+    "close": 2285.0,
+    "base_high": 2208.0,
+    "base_range_pct": 0.1198,
+    "vol_ratio": 2.0865,
+    "invalidation": 2208.0,
+    "target": 2548.9,
+    "target_pct": 11.5492
+  },
+  {
+    "symbol": "STLTECH",
+    "pattern": "P5_gap_continuation",
+    "trigger_date": "2026-05-11",
+    "close": 405.15,
+    "gap_ref": 375.95,
+    "gap_pct": 0.0499,
+    "invalidation": 375.95,
+    "target": 413.45,
+    "target_pct": 2.0486
+  },
+  {
+    "symbol": "ZYDUSLIFE",
+    "pattern": "P1_base_breakout",
+    "trigger_date": "2026-12-17",
+    "close": 1333.5,
+    "base_high": 1274.3,
+    "base_range_pct": 0.0975,
+    "vol_ratio": 4.6291,
+    "invalidation": 1274.3,
+    "target": 1455.7,
+    "target_pct": 9.1639
+  }
+]

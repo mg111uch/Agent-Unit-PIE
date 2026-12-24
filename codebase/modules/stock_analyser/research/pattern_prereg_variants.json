@@ -1,0 +1,39 @@
+{
+  "variants": {
+    "be1r": {
+      "patterns": [
+        "P5"
+      ],
+      "description": "breakeven stop (entry*1.0046) after +1R"
+    },
+    "partial": {
+      "patterns": [
+        "P5"
+      ],
+      "description": "book 50% at +1R, remainder breakeven-stopped"
+    },
+    "resistcap": {
+      "patterns": [
+        "P1",
+        "P5"
+      ],
+      "description": "target capped at prior 250-bar high"
+    },
+    "time5": {
+      "patterns": [
+        "P5"
+      ],
+      "description": "time-stop 5 sessions"
+    },
+    "r2filter": {
+      "patterns": [
+        "P1",
+        "P5"
+      ],
+      "description": "entry only if reward:risk >= 2"
+    }
+  },
+  "base_params_sha": "d03d1fc72f6b7f535cac36386650911b5450b5111635dad35e88455d9ba32c82",
+  "variants_sha": "bf792a009390084802a1e451bb8128728735de02f2ba6eeb06264152cea8136a",
+  "created": "2026-12-20T11:26:07.384394+00:00"
+}

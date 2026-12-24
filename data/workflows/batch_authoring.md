@@ -45,7 +45,7 @@ Human gates are hard: only an explicit `human_decision` artifact moves the run.
 
 ## 2. Inputs for the first run (Batch 11)
 
-Use `system_devpt_reports/sim_twn/batch_authoring/INPUT_FILES.md`.
+Use `batch_authoring/INPUT_FILES.md`.
 The two prompt templates live beside it:
 
 - `CLAUDE_PROMPT.md` — one-turn authoring (review + architecture + PDI + H90–H94)

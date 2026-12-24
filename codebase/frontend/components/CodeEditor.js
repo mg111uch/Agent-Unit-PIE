@@ -18,6 +18,49 @@ function cmModeFor(path) {
   return CM_MODE_BY_EXT[ext] || null
 }
 
+// Modes are fetched on demand; htmlmixed requires its dependencies first.
+const CM_BASE = 'https://cdn.jsdelivr.net/npm/codemirror@5.65.16'
+const CM_MODE_SCRIPTS = {
+  python: ['mode/python/python.min.js'],
+  javascript: ['mode/javascript/javascript.min.js'],
+  xml: ['mode/xml/xml.min.js'],
+  css: ['mode/css/css.min.js'],
+  htmlmixed: [
+    'mode/xml/xml.min.js',
+    'mode/javascript/javascript.min.js',
+    'mode/css/css.min.js',
+    'mode/htmlmixed/htmlmixed.min.js',
+  ],
+  markdown: ['mode/markdown/markdown.min.js'],
+  yaml: ['mode/yaml/yaml.min.js'],
+  shell: ['mode/shell/shell.min.js'],
+  clike: ['mode/clike/clike.min.js'],
+  sql: ['mode/sql/sql.min.js'],
+}
+const cmModeLoads = new Map()
+function loadCmScript(file) {
+  if (cmModeLoads.has(file)) return cmModeLoads.get(file)
+  const promise = new Promise((resolve, reject) => {
+    const s = document.createElement('script')
+    s.src = `${CM_BASE}/${file}`
+    s.async = false
+    s.dataset.cmMode = file
+    s.onload = resolve
+    s.onerror = () => {
+      cmModeLoads.delete(file)
+      s.remove()
+      reject(new Error(`Could not load ${file.split('/').pop()}`))
+    }
+    document.head.appendChild(s)
+  })
+  cmModeLoads.set(file, promise)
+  return promise
+}
+async function ensureCmMode(mode) {
+  if (!mode || window.CodeMirror?.modes?.[mode]) return
+  for (const file of CM_MODE_SCRIPTS[mode] || []) await loadCmScript(file)
+}
+
 // Markdown gets VS Code-like rich highlighting: separate spans for the
 // markers (`#`, `**`, `>`) instead of one flat token per line.
 function cmModeOption(path) {
@@ -125,6 +168,23 @@ AgentComponents.CodeEditor = {
       requestAnimationFrame(attempt)
     }
 
+    function applyMode(path) {
+      if (!cm) return
+      const mode = cmModeOption(path)
+      if (!mode) { cm.setOption('mode', null); return }
+      const name = typeof mode === 'string' ? mode : mode.name
+      if (window.CodeMirror?.modes?.[name]) { cm.setOption('mode', mode); return }
+      cm.setOption('mode', null)
+      ensureCmMode(name).then(() => {
+        if (!cm || currentPath !== path) return
+        cm.setOption('mode', cmModeOption(path))
+        cm.refresh()
+      }).catch((e) => {
+        if (!cm || currentPath !== path) return
+        store.editorError = String(e.message || e)
+      })
+    }
+
     function create() {
       if (cm || !hostRef.value || !window.CodeMirror) return
       cm = window.CodeMirror(hostRef.value, {
@@ -181,7 +241,7 @@ AgentComponents.CodeEditor = {
           applying = false
         }
       }
-      cm.setOption('mode', cmModeOption(currentPath))
+      applyMode(currentPath)
       cm.refresh()
       const goto = store.pendingGoto
       if (goto && goto.path === currentPath) {

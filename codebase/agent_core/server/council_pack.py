@@ -21,14 +21,20 @@ ROOTS = (
     "organism_architecture",
     "pie_development_intelligence",
     "data/workflows",
+    "batch_authoring",  # authoring kit moved to project root 2026-12-22
     "legacy_project_docs",  # archived handout batches (density references)
 )
 MAX_FILE_BYTES = 2_000_000
 STALE_AFTER_HOURS = 24.0
 
 
-def _resolve(rel: str) -> tuple[Path | None, str | None]:
-    """Resolve a workspace-relative path inside the documentation allowlist."""
+def _resolve(rel: str, extra_roots: tuple[str, ...] = ()) -> tuple[Path | None, str | None]:
+    """Resolve a workspace-relative path inside the documentation allowlist.
+
+    `extra_roots` (2026-12-22 module-question packs): additional workspace
+    roots a trusted repo config may read (e.g. codebase/modules/<mod> for
+    code). Empty by default — preset behaviour is unchanged.
+    """
     if not isinstance(rel, str) or not rel.strip() or "\x00" in rel:
         return None, "invalid path"
     rel = rel.strip()
@@ -44,7 +50,7 @@ def _resolve(rel: str) -> tuple[Path | None, str | None]:
         if resolved.parent == WS:
             return resolved, None
         return None, "root file resolved outside the workspace"
-    for root in ROOTS:
+    for root in (*ROOTS, *extra_roots):
         base = (WS / root).resolve()
         if resolved == base or base in resolved.parents:
             return resolved, None
@@ -55,9 +61,9 @@ def _iso(epoch: float) -> str:
     return datetime.fromtimestamp(epoch, timezone.utc).isoformat(timespec="seconds")
 
 
-def _read_spec(spec: dict) -> dict:
+def _read_spec(spec: dict, extra_roots: tuple[str, ...] = ()) -> dict:
     rel = spec["path"]
-    path, err = _resolve(rel)
+    path, err = _resolve(rel, extra_roots=extra_roots)
     if err:
         return {"path": rel, "ok": False, "error": err}
     try:

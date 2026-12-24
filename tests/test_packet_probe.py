@@ -104,6 +104,19 @@ def test_unresolved_symbols(tmp_path):
     assert mod.unresolved_symbols(art, tmp_path) == ["missing_fn"]
 
 
+def test_ledger_check_json_paths(tmp_path):
+    mod = _mod()
+    (tmp_path / "led.json").write_text(
+        '{"rows": [{"id": "R-05", "required": {"100x": 0.998}},'
+        ' {"id": "R-10", "required": {"100x": null}}]}')
+    r = mod.check_ledger(tmp_path, [
+        "led.json#rows[id=R-05].required.100x=0.998",
+        "led.json#rows[id=R-10].required.100x=0.5",
+    ])
+    assert r[0]["ok"] is True and r[0]["actual"] == 0.998
+    assert r[1]["ok"] is False  # null required never matches a number
+
+
 def test_snapshot_manifest_roundtrip(tmp_path, monkeypatch):
     spec = importlib.util.spec_from_file_location(
         "council_turn_init", ROOT / "scripts/dev/council_turn_init.py")

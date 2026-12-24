@@ -1,0 +1,36 @@
+@meta:
+  generated: 2026-12-23T13:40:07.043Z
+  window: [2020-06-29,2020-06-30,121,122]
+  universe: n500
+  patterns: [P10,P13]
+
+@schema:
+  trade: [symbol,pattern,trigger_date,entry_date,entry_price,status,exit_date,exit_reason,exit_price,pnl]
+  step: [session,date]
+  triggered: [symbol,pattern,target_pct,quality_score]
+  lookahead: [symbol,pattern,gain_pct,entry_date,entry]
+
+trades:
+  ANANTRAJ,1,2020-06-26,2020-06-29,23.1,INVALIDATED,2020-06-29,invalidation,22.35,-608
+  BANKINDIA,0,2020-06-26,2020-06-29,51.65,INVALIDATED,2020-06-29,invalidation,49.65,-711
+  ZENTEC,0,2020-06-26,2020-06-29,52.05,INVALIDATED,2020-06-30,gap_invalidation,50,-723
+
+steps:
+  121,2020-06-29:
+    triggered:
+      AAVAS,1,18.6058,63.6
+      ABBOTINDIA,0,9.0191,25.1
+    lookahead:
+      ITI,0,24.7,2020-06-30,107.7
+      APLAPOLLO,0,18.7,2020-06-30,1540
+      ECLERX,0,18.63,2020-06-30,445
+      BHARATFORG,0,17.46,2020-06-30,315
+
+  122,2020-06-30:
+    triggered:
+      ACC,0,8,54.6
+      BAJAJ-AUTO,0,8,58.7
+    lookahead:
+      ITI,0,37.81,2020-07-01,104.6
+      BANDHANBNK,0,25.14,2020-07-01,321.25
+      NBCC,0,19.15,2020-07-01,23.5

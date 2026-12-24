@@ -43,6 +43,10 @@ def _get_model():
     from pathlib import Path
     cache_path = Path(__file__).resolve().parents[2] / "encoding_cache" / "all-MiniLM-L6-v2"
     try:
+        # NOV-4 (2026-12-19): quiet model load — progress banners cost
+        # tokens/time in every subprocess probe that embeds.
+        os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+        os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
         from sentence_transformers import SentenceTransformer
         if cache_path.exists():
             return SentenceTransformer(str(cache_path), local_files_only=True)

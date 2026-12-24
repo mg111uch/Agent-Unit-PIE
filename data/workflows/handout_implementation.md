@@ -25,6 +25,13 @@ past them; record the decision verbatim in `human_decision`.
   for JSON (never `python -c` dumps), `pie.md_outline` for large markdown.
 - implement/verify: `pie.check_before_edit` before multi-edits, `pie.run_affected`
   for checks (never full suites mid-work), `pie.session_summary(record)` at verify.
+- frontend shell/UI: `pie.ui_map` before reading templates/components, then
+  `pie.ui_check` chain after each edit (node --check, local refs, components,
+  duplicate IDs, tag/CSS balance, handlers/store bindings — static only).
+- agent tooling: `pie.tool_anatomy`/`pie.find_tool` + catalog + existing
+  graphs before adding anything; validate modified workflow JSON via
+  `graph_validate`/`handout_sm.py validate`; regen `TOOL_CATALOG.md` when
+  registered tools change.
 - full_gate: `--tier full` only for substrate/stale baseline, else delta gate.
 - close: `pie.close_handout` dry-run → `draft_token` confirm (no payload resend);
   advance via `pie.handout_step` compact throughout instead of shell+status dumps.
@@ -108,3 +115,46 @@ all-or-nothing before applying). Produce `close_report` from its summary.
 ## Stop
 Terminal. Report ≤200 words: verdict, criteria table pointer, evidence
 files, open human decisions.
+
+## Frontend static
+CONDITIONAL — frontend/UI shell edits only; non-UI handouts skip honestly
+(`static_skipped` with reason in `frontend_static_report`). Run
+`pie.ui_map` on touched shell/component files, then `pie.ui_check` after
+edits. Record the first failed check verbatim; fix and re-run only
+`ui_check` (no frontend/playwright test suites).
+
+## Agent tooling
+CONDITIONAL — adding/changing agent tools, tool-guard hooks, workflow graphs,
+docs/catalog, or their MCP exposure. Non-tooling handouts skip honestly
+(`tooling_skipped` with reason in `agent_tooling_report`). First check
+`TOOL_CATALOG.md`, `pie.tool_anatomy`/`pie.find_tool`, and existing
+`data/workflows/*.json` — extend an existing tool/node/edge instead of
+duplicating one. For a novel read-only tool wire the full chain: pure helper
+module → `tools/__init__.py` schema+category → `mcp_server` cache/exposure if
+visible → optional tool-guard hook → workflow JSON + `.md` (validate +
+EXPECTED test) → module README/catalog regen → focused tests. Hook code must
+degrade to no-op on errors; do not block prompt admission.
+
+## Session pitfalls (advisory, stay flexible)
+- **Duplicate before discovering:** search catalog + graph files first; only
+  add a new tool/graph/node when no existing surface covers it. Prefer
+  optional conditional nodes with honest `*_skipped:<reason>` tokens.
+- **Half-wired integration:** a new tool without schema/registration,
+  exposure/cache, hook, docs/catalog, or tests is incomplete. Update only the
+  consumers the change actually touches.
+- **Frontend boundary:** static checks (`ui_map`/`ui_check`, `node --check`)
+  only; do not invent frontend or Playwright suites. Verify component tags
+  against registered components/locations (some live inside other JS files).
+- **Conda/shell traps:** no heredoc under `conda run`; write scripts to repo
+  scratch (keepable) or `/tmp/opencode` (throwaway). Direct tool-script runs
+  can hit `agent_core/tools/types.py` shadowing stdlib `types` — guard
+  `sys.path` or invoke via `PYTHONPATH=codebase`. No git commands.
+- **Long CI vs progress:** delta affected mapping can widen to near-full.
+  Run heavy CI in background, never start a second heavy job, don't poll;
+  do non-overlapping work meanwhile. On failure rerun only failed nodeids.
+- **Stale drift:** a failing test may predate this change (e.g. live JS
+  symbol assertion after a rename). Triage before editing; fix drift
+  separately and report it honestly.
+- **Server staleness:** route/tool-schema/plugin changes may need one
+  `opencode`/server restart before hooks/routes reflect code; don't burn
+  turns debugging a stale process.

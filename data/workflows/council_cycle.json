@@ -1,711 +1,816 @@
 {
- "meta": {
-  "id": "council_cycle",
-  "goal": "One development cycle: blind reviews -> approved handout items -> implementation -> blind verification (X) -> reconcile -> correct -> consolidate -> C synthesis -> H authors final handouts -> execute. Author != implementer != verifier per item; every verdict is two-pass (blind frozen, then reveal).",
-  "determinism": "Node order fixed; artifacts are files under runs/batch<N>/ (ARCH_REVIEW_<member>.md, IMPLEMENTATION_REPORT_*.md, X_BLIND_REVIEW.md, X_REVIEW.md, CONSOLIDATED_REVIEW.md). Human gates at handout_select only; no auto-approval.",
-  "persistence": "Single SQLite data/kernel.db — workflow_states keyed 'council_cycle:<cycle-id>'.",
-  "inputs": "Versioned context pack (Context tab, PIE-CTX-…), COMMON_INSTRUCTION.md, per-stage turn templates in runs/batch<N>/.",
-  "letters": "H=Claude (author), C=ChatGPT (synthesis), G=Gemini, X=Grok, D=DeepSeek, M=Muse (coding/review). Handout id namespaces: H-series = Claude-authored only; D_### = DeepSeek-authored (standby author uses own series, never H ids).",
-  "diagram": "Operator console Council tab renders these stages live from artifact existence + this state."
- },
- "nodes": [
-  {
-   "id": "start",
-   "goal": "Bind cycle id, context pack_id/hash, roster (blind reviewers, coders, verifier, synthesizer, author)",
-   "inputs": [
-    "cycle_id",
-    "pack_id",
-    "roster"
-   ],
-   "preconditions": [],
-   "actions": [
-    "bind_cycle",
-    "record_pack_hash"
-   ],
-   "outputs": [],
-   "success": [
-    "entered"
-   ],
-   "failure": [
-    "error"
-   ],
-   "next": [
-    "context"
-   ],
-   "x": 250,
-   "y": 30,
-   "w": 180,
-   "h": 64,
-   "color": "#d4f0c0",
-   "shape": "ellipse",
-   "mdRef": "council_cycle.md#start"
+  "meta": {
+    "id": "council_cycle",
+    "goal": "One development cycle: blind reviews -> approved handout items -> implementation -> blind verification (X) -> reconcile -> correct -> consolidate -> C synthesis -> H authors final handouts -> execute. Author != implementer != verifier per item; every verdict is two-pass (blind frozen, then reveal).",
+    "determinism": "Node order fixed; artifacts are files under runs/batch<N>/ (ARCH_REVIEW_<member>.md, IMPLEMENTATION_REPORT_*.md, X_BLIND_REVIEW.md, X_REVIEW.md, CONSOLIDATED_REVIEW.md). Human gates at handout_select only; no auto-approval. Roster bound at context: every letter assigned or explicitly skipped, standby order pre-registered; independent packets dispatch parallel by default, serial only on declared dependency (OPT 2026-12-19).",
+    "persistence": "Single SQLite data/kernel.db \u2014 workflow_states keyed 'council_cycle:<cycle-id>'.",
+    "inputs": "Versioned context pack (Context tab, PIE-CTX-\u2026), COMMON_INSTRUCTION.md, per-stage turn templates in runs/batch<N>/.",
+    "letters": "H=Claude (author), C=ChatGPT (synthesis), G=Gemini, X=Grok, D=DeepSeek, M=Muse (coding/review). Handout id namespaces: H-series = Claude-authored only; D_### = DeepSeek-authored (standby author uses own series, never H ids).",
+    "diagram": "Operator console Council tab renders these stages live from artifact existence + this state."
   },
-  {
-   "id": "context",
-   "goal": "Freeze the exact context snapshot every member receives (same pack_id); record roster + blind assignments",
-   "inputs": [
-    "pack_id"
-   ],
-   "preconditions": [
-    "entered"
-   ],
-   "actions": [
-    "freeze_context_snapshot",
-    "assign_blind_reviewers",
-    "record_same_pack_id_for_all_members"
-   ],
-   "outputs": [
-    "context"
-   ],
-   "success": [
-    "context_ready"
-   ],
-   "failure": [
-    "pack_unavailable"
-   ],
-   "next": [
-    "blind_reviews"
-   ],
-   "x": 250,
-   "y": 130,
-   "w": 200,
-   "h": 74,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#context"
-  },
-  {
-   "id": "blind_reviews",
-   "goal": "Each roster reviewer independently reviews from the pack alone (no peer reviews shown); save ARCH_REVIEW_<member>.md per member, frozen",
-   "inputs": [
-    "context",
-    "review_round"
-   ],
-   "preconditions": [
-    "context_ready"
-   ],
-   "actions": [
-    "paste_common_instruction",
-    "upload_pack",
-    "record_review_artifact",
-    "check_blindness_inputs_contain_no_peer_artifacts",
-    "record_skipped_turn_unavailable"
-   ],
-   "outputs": [
-    "review_round"
-   ],
-   "success": [
-    "more_blind",
-    "all_blind_done",
-    "no_review_needed",
-    "member_unavailable"
-   ],
-   "failure": [
-    "review_failed"
-   ],
-   "next": [
-    "blind_reviews",
-    "handout_select"
-   ],
-   "x": 250,
-   "y": 240,
-   "w": 210,
-   "h": 84,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#blind_reviews"
-  },
-  {
-   "id": "handout_select",
-   "goal": "HUMAN GATE: select a subset of blind-review items to implement (consolidate duplicates, preserve dissent); blocked items recorded with approval needed",
-   "inputs": [
-    "review_round"
-   ],
-   "preconditions": [
-    "all_blind_done"
-   ],
-   "actions": [
-    "human_select",
-    "record_blocked_items"
-   ],
-   "outputs": [
-    "selected_work"
-   ],
-   "success": [
-    "approved",
-    "rejected"
-   ],
-   "failure": [],
-   "next": [
-    "implement",
-    "blind_reviews"
-   ],
-   "x": 250,
-   "y": 360,
-   "w": 200,
-   "h": 80,
-   "color": "#ffe0b0",
-   "shape": "diamond",
-   "mdRef": "council_cycle.md#handout_select"
-  },
-  {
-   "id": "implement",
-   "goal": "Coding agent (M/D) implements ONLY selected items; writes factual IMPLEMENTATION_REPORT (changed files, tests, evidence, deviations)",
-   "inputs": [
-    "selected_work"
-   ],
-   "preconditions": [
-    "approved"
-   ],
-   "actions": [
-    "implement_selected",
-    "write_implementation_report",
-    "confirm_filled_detection_sentinel_gone_or_marker_tail"
-   ],
-   "outputs": [
-    "implementation_report"
-   ],
-   "success": [
-    "implemented",
-    "no_change"
-   ],
-   "failure": [
-    "blocked_approval"
-   ],
-   "next": [
-    "x_blind_review",
-    "handout_select"
-   ],
-   "x": 250,
-   "y": 480,
-   "w": 210,
-   "h": 80,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#implement"
-  },
-  {
-   "id": "x_blind_review",
-   "goal": "X blind pass: judge handout criteria vs raw implementation evidence WITHOUT seeing M/G conclusions; freeze X_BLIND_REVIEW.md",
-   "inputs": [
-    "selected_work",
-    "implementation_report"
-   ],
-   "preconditions": [
-    "implemented"
-   ],
-   "actions": [
-    "blind_criteria_check",
-    "freeze_blind_assessment",
-    "freeze_assessment_before_any_reveal_input",
-    "record_skipped_turn_unavailable"
-   ],
-   "outputs": [
-    "blind_assessment"
-   ],
-   "success": [
-    "blind_done",
-    "blind_unavailable"
-   ],
-   "failure": [
-    "review_failed"
-   ],
-   "next": [
-    "x_reconcile"
-   ],
-   "x": 250,
-   "y": 600,
-   "w": 210,
-   "h": 84,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#x_blind_review"
-  },
-  {
-   "id": "x_reconcile",
-   "goal": "X reveal pass: compare blind findings with M/G reviews + impl narrative; emit corrective handout items AC-Xxx or NO_CHANGE_REQUIRED",
-   "inputs": [
-    "blind_assessment",
-    "review_round",
-    "implementation_report"
-   ],
-   "preconditions": [
-    "blind_done"
-   ],
-   "actions": [
-    "reconcile_findings",
-    "emit_x_handout_or_no_change",
-    "record_skipped_turn_unavailable"
-   ],
-   "outputs": [
-    "x_handout"
-   ],
-   "success": [
-    "reconciled",
-    "reconcile_unavailable"
-   ],
-   "failure": [
-    "review_failed"
-   ],
-   "next": [
-    "implement_correct"
-   ],
-   "x": 250,
-   "y": 720,
-   "w": 210,
-   "h": 84,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#x_reconcile"
-  },
-  {
-   "id": "implement_correct",
-   "goal": "Coding agent implements X items (or records NO_CHANGE); a DIFFERENT agent verifies — verifier != implementer, sign-off recorded",
-   "inputs": [
-    "x_handout"
-   ],
-   "preconditions": [
-    "reconciled"
-   ],
-   "actions": [
-    "implement_x_items",
-    "independent_verification"
-   ],
-   "outputs": [
-    "implementation_report",
-    "verification"
-   ],
-   "success": [
-    "verified"
-   ],
-   "failure": [
-    "blocked_approval"
-   ],
-   "next": [
-    "consolidate",
-    "handout_select"
-   ],
-   "x": 250,
-   "y": 840,
-   "w": 220,
-   "h": 90,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#implement_correct"
-  },
-  {
-   "id": "consolidate",
-   "goal": "Synthesize M+G+X blind reviews + implementation evidence; blind convergence = high confidence, dissent preserved verbatim",
-   "inputs": [
-    "review_round",
-    "blind_assessment",
-    "x_handout",
-    "implementation_report"
-   ],
-   "preconditions": [
-    "verified"
-   ],
-   "actions": [
-    "merge_blind_weighted",
-    "preserve_dissent",
-    "record_skipped_turn_unavailable"
-   ],
-   "outputs": [
-    "consolidated_review"
-   ],
-   "success": [
-    "consolidated",
-    "consolidate_unavailable"
-   ],
-   "failure": [
-    "conflict"
-   ],
-   "next": [
-    "c_synth"
-   ],
-   "x": 250,
-   "y": 960,
-   "w": 210,
-   "h": 84,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#consolidate"
-  },
-  {
-   "id": "c_synth",
-   "goal": "C (ChatGPT) two-pass: blind assessment from evidence, then reconcile with M/G/X reviews; emit synthesis brief for H",
-   "inputs": [
-    "consolidated_review"
-   ],
-   "preconditions": [
-    "consolidated"
-   ],
-   "actions": [
-    "blind_assessment",
-    "reconcile_reviews",
-    "write_synthesis_brief",
-    "record_skipped_turn_unavailable"
-   ],
-   "outputs": [
-    "synthesis"
-   ],
-   "success": [
-    "synth_done",
-    "synth_unavailable"
-   ],
-   "failure": [
-    "review_failed"
-   ],
-   "next": [
-    "h_author"
-   ],
-   "x": 250,
-   "y": 1080,
-   "w": 210,
-   "h": 84,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#c_synth"
-  },
-  {
-   "id": "h_author",
-   "goal": "H (Claude) authors final batch handouts (H-series) from C synthesis brief; standby author (e.g. D) authors own D_### series on output_limit",
-   "inputs": [
-    "synthesis"
-   ],
-   "preconditions": [
-    "synth_done"
-   ],
-   "actions": [
-    "author_final_handouts",
-    "respect_output_budget_le2000_words_free_tier"
-   ],
-   "outputs": [
-    "draft"
-   ],
-   "success": [
-    "draft_ready"
-   ],
-   "failure": [
-    "output_limit",
-    "incomplete"
-   ],
-   "next": [
-    "execute",
-    "author_fallback"
-   ],
-   "x": 250,
-   "y": 1200,
-   "w": 200,
-   "h": 80,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#h_author"
-  },
-  {
-   "id": "author_fallback",
-   "goal": "Author hit output/usage limit: standby council member authors the remainder; record assignment",
-   "inputs": [
-    "draft_failure"
-   ],
-   "preconditions": [
-    "output_limit"
-   ],
-   "actions": [
-    "reassign_standby_author",
-    "record_assignment"
-   ],
-   "outputs": [
-    "draft",
-    "author_assignment"
-   ],
-   "success": [
-    "fallback_ready"
-   ],
-   "failure": [
-    "author_blocked"
-   ],
-   "next": [
-    "execute",
-    "handout_select"
-   ],
-   "x": 560,
-   "y": 1200,
-   "w": 210,
-   "h": 84,
-   "color": "#ffd9d9",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#author_fallback"
-  },
-  {
-   "id": "execute",
-   "goal": "Dispatch final handouts one at a time via handout_implementation; record each completion",
-   "inputs": [
-    "draft"
-   ],
-   "preconditions": [
-    "draft_ready"
-   ],
-   "actions": [
-    "dispatch_sequentially"
-   ],
-   "outputs": [
-    "execution_state"
-   ],
-   "success": [
-    "executed"
-   ],
-   "failure": [
-    "blocked"
-   ],
-   "next": [
-    "close"
-   ],
-   "x": 250,
-   "y": 1320,
-   "w": 200,
-   "h": 74,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#execute"
-  },
-  {
-   "id": "close",
-   "goal": "Write cycle report; update PLAN_STATE, NEXT_TURN, registries; record next-cycle state delta",
-   "inputs": [
-    "execution_state"
-   ],
-   "preconditions": [
-    "executed"
-   ],
-   "actions": [
-    "write_cycle_report",
-    "update_registries"
-   ],
-   "outputs": [
-    "cycle_report"
-   ],
-   "success": [
-    "closed"
-   ],
-   "failure": [
-    "report_incomplete"
-   ],
-   "next": [
-    "done"
-   ],
-   "x": 250,
-   "y": 1420,
-   "w": 200,
-   "h": 74,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "council_cycle.md#close"
-  },
-  {
-   "id": "done",
-   "goal": "Terminal — cycle closed or abandoned by human decision",
-   "inputs": [],
-   "preconditions": [],
-   "actions": [],
-   "outputs": [],
-   "success": [
-    "done"
-   ],
-   "failure": [],
-   "next": [],
-   "x": 250,
-   "y": 1520,
-   "w": 160,
-   "h": 60,
-   "color": "#d4f0c0",
-   "shape": "ellipse",
-   "mdRef": "council_cycle.md#done"
-  }
- ],
- "edges": [
-  [
-   "start",
-   "context",
-   "entered",
-   [
-    "tool:pie.session_delta"
-   ]
+  "nodes": [
+    {
+      "id": "start",
+      "goal": "Bind cycle id, context pack_id/hash, roster (blind reviewers, coders, verifier, synthesizer, author)",
+      "inputs": [
+        "cycle_id",
+        "pack_id",
+        "roster"
+      ],
+      "preconditions": [],
+      "actions": [
+        "bind_cycle",
+        "record_pack_hash",
+        "kickoff_gate: council_turn_init --kickoff-gate (OPEN_ACTIONS ack + IMP index + TOOL_CARD) before binding"
+      ],
+      "outputs": [],
+      "success": [
+        "entered"
+      ],
+      "failure": [
+        "error"
+      ],
+      "next": [
+        "context"
+      ],
+      "x": 250,
+      "y": 30,
+      "w": 180,
+      "h": 64,
+      "color": "#d4f0c0",
+      "shape": "ellipse",
+      "mdRef": "council_cycle.md#start"
+    },
+    {
+      "id": "context",
+      "goal": "Freeze the exact context snapshot every member receives (same pack_id); record roster + blind assignments",
+      "inputs": [
+        "pack_id"
+      ],
+      "preconditions": [
+        "entered"
+      ],
+      "actions": [
+        "freeze_context_snapshot",
+        "assign_blind_reviewers",
+        "record_same_pack_id_for_all_members",
+        "record_roster_with_standby_order_and_availability_preflight",
+        "quota_or_availability_preflight_per_member_before_blind_stage"
+      ],
+      "outputs": [
+        "context"
+      ],
+      "success": [
+        "context_ready"
+      ],
+      "failure": [
+        "pack_unavailable"
+      ],
+      "next": [
+        "pre_turn_check"
+      ],
+      "x": 250,
+      "y": 130,
+      "w": 200,
+      "h": 74,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#context"
+    },
+    {
+      "id": "blind_reviews",
+      "goal": "Each roster reviewer independently reviews from the pack alone (no peer reviews shown); save ARCH_REVIEW_<member>.md per member, frozen",
+      "inputs": [
+        "context",
+        "review_round"
+      ],
+      "preconditions": [
+        "context_ready"
+      ],
+      "actions": [
+        "paste_common_instruction",
+        "upload_pack",
+        "record_review_artifact",
+        "check_blindness_inputs_contain_no_peer_artifacts",
+        "record_skipped_turn_unavailable",
+        "kernel/stock topics: query facets first (scripts/dev/kernel_query.py --topic sim_stock --kind strategy_result) before reading prose docs"
+      ],
+      "outputs": [
+        "review_round"
+      ],
+      "success": [
+        "more_blind",
+        "all_blind_done",
+        "no_review_needed",
+        "member_unavailable"
+      ],
+      "failure": [
+        "review_failed"
+      ],
+      "next": [
+        "blind_reviews",
+        "handout_select"
+      ],
+      "x": 250,
+      "y": 240,
+      "w": 210,
+      "h": 84,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#blind_reviews"
+    },
+    {
+      "id": "handout_select",
+      "goal": "HUMAN GATE: select a subset of blind-review items to implement (consolidate duplicates, preserve dissent); blocked items recorded with approval needed",
+      "inputs": [
+        "review_round"
+      ],
+      "preconditions": [
+        "all_blind_done"
+      ],
+      "actions": [
+        "human_select",
+        "record_blocked_items",
+        "selection_sets_sequencing_only_never_authorization; require separate recorded authorization entry"
+      ],
+      "outputs": [
+        "selected_work"
+      ],
+      "success": [
+        "approved",
+        "rejected"
+      ],
+      "failure": [],
+      "next": [
+        "implement",
+        "blind_reviews"
+      ],
+      "x": 250,
+      "y": 360,
+      "w": 200,
+      "h": 80,
+      "color": "#ffe0b0",
+      "shape": "diamond",
+      "mdRef": "council_cycle.md#handout_select"
+    },
+    {
+      "id": "implement",
+      "goal": "Coding agent (M/D) implements ONLY selected items; writes factual IMPLEMENTATION_REPORT (changed files, tests, evidence, deviations)",
+      "inputs": [
+        "selected_work"
+      ],
+      "preconditions": [
+        "approved"
+      ],
+      "actions": [
+        "implement_selected",
+        "write_implementation_report",
+        "confirm_filled_detection_sentinel_gone_or_marker_tail",
+        "pre_delegation_changed_paths_snapshot (council_turn_init --manifest-out)",
+        "heading_per_field_template_for_delegated_authoring",
+        "post_delegation_manifest_check_plus_packet_probe"
+      ],
+      "outputs": [
+        "implementation_report"
+      ],
+      "success": [
+        "implemented",
+        "no_change"
+      ],
+      "failure": [
+        "blocked_approval"
+      ],
+      "next": [
+        "x_blind_review",
+        "handout_select"
+      ],
+      "x": 250,
+      "y": 480,
+      "w": 210,
+      "h": 80,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#implement"
+    },
+    {
+      "id": "x_blind_review",
+      "goal": "X blind pass: judge handout criteria vs raw implementation evidence WITHOUT seeing M/G conclusions; freeze X_BLIND_REVIEW.md",
+      "inputs": [
+        "selected_work",
+        "implementation_report"
+      ],
+      "preconditions": [
+        "implemented"
+      ],
+      "actions": [
+        "blind_criteria_check",
+        "freeze_blind_assessment",
+        "freeze_assessment_before_any_reveal_input",
+        "record_skipped_turn_unavailable"
+      ],
+      "outputs": [
+        "blind_assessment"
+      ],
+      "success": [
+        "blind_done",
+        "blind_unavailable"
+      ],
+      "failure": [
+        "review_failed"
+      ],
+      "next": [
+        "x_reconcile"
+      ],
+      "x": 250,
+      "y": 600,
+      "w": 210,
+      "h": 84,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#x_blind_review"
+    },
+    {
+      "id": "x_reconcile",
+      "goal": "X reveal pass: compare blind findings with M/G reviews + impl narrative; emit corrective handout items AC-Xxx or NO_CHANGE_REQUIRED",
+      "inputs": [
+        "blind_assessment",
+        "review_round",
+        "implementation_report"
+      ],
+      "preconditions": [
+        "blind_done"
+      ],
+      "actions": [
+        "reconcile_findings",
+        "emit_x_handout_or_no_change",
+        "record_skipped_turn_unavailable"
+      ],
+      "outputs": [
+        "x_handout"
+      ],
+      "success": [
+        "reconciled",
+        "reconcile_unavailable"
+      ],
+      "failure": [
+        "review_failed"
+      ],
+      "next": [
+        "implement_correct"
+      ],
+      "x": 250,
+      "y": 720,
+      "w": 210,
+      "h": 84,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#x_reconcile"
+    },
+    {
+      "id": "implement_correct",
+      "goal": "Coding agent implements X items (or records NO_CHANGE); a DIFFERENT agent verifies \u2014 verifier != implementer, sign-off recorded",
+      "inputs": [
+        "x_handout"
+      ],
+      "preconditions": [
+        "reconciled"
+      ],
+      "actions": [
+        "implement_x_items",
+        "independent_verification",
+        "pre_delegation_changed_paths_snapshot (council_turn_init --manifest-out)",
+        "heading_per_field_template_for_delegated_authoring",
+        "post_delegation_manifest_check_plus_packet_probe"
+      ],
+      "outputs": [
+        "implementation_report",
+        "verification"
+      ],
+      "success": [
+        "verified"
+      ],
+      "failure": [
+        "blocked_approval"
+      ],
+      "next": [
+        "consolidate",
+        "handout_select"
+      ],
+      "x": 250,
+      "y": 840,
+      "w": 220,
+      "h": 90,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#implement_correct"
+    },
+    {
+      "id": "consolidate",
+      "goal": "Synthesize M+G+X blind reviews + implementation evidence; blind convergence = high confidence, dissent preserved verbatim",
+      "inputs": [
+        "review_round",
+        "blind_assessment",
+        "x_handout",
+        "implementation_report"
+      ],
+      "preconditions": [
+        "verified"
+      ],
+      "actions": [
+        "merge_blind_weighted",
+        "preserve_dissent",
+        "record_skipped_turn_unavailable"
+      ],
+      "outputs": [
+        "consolidated_review"
+      ],
+      "success": [
+        "consolidated",
+        "consolidate_unavailable"
+      ],
+      "failure": [
+        "conflict"
+      ],
+      "next": [
+        "c_synth"
+      ],
+      "x": 250,
+      "y": 960,
+      "w": 210,
+      "h": 84,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#consolidate"
+    },
+    {
+      "id": "c_synth",
+      "goal": "C (ChatGPT) two-pass: blind assessment from evidence, then reconcile with M/G/X reviews; emit synthesis brief for H",
+      "inputs": [
+        "consolidated_review"
+      ],
+      "preconditions": [
+        "consolidated"
+      ],
+      "actions": [
+        "blind_assessment",
+        "reconcile_reviews",
+        "write_synthesis_brief",
+        "record_skipped_turn_unavailable"
+      ],
+      "outputs": [
+        "synthesis"
+      ],
+      "success": [
+        "synth_done",
+        "synth_unavailable"
+      ],
+      "failure": [
+        "review_failed"
+      ],
+      "next": [
+        "h_author"
+      ],
+      "x": 250,
+      "y": 1080,
+      "w": 210,
+      "h": 84,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#c_synth"
+    },
+    {
+      "id": "h_author",
+      "goal": "H (Claude) authors final batch handouts (H-series) from C synthesis brief; standby author (e.g. D) authors own D_### series on output_limit",
+      "inputs": [
+        "synthesis"
+      ],
+      "preconditions": [
+        "synth_done"
+      ],
+      "actions": [
+        "author_final_handouts",
+        "respect_output_budget_le2000_words_free_tier",
+        "record_member_unavailable_skip_if_author_blocked (console skip; never silent stall)"
+      ],
+      "outputs": [
+        "draft"
+      ],
+      "success": [
+        "draft_ready",
+        "member_unavailable"
+      ],
+      "failure": [
+        "output_limit",
+        "incomplete"
+      ],
+      "next": [
+        "execute",
+        "author_fallback"
+      ],
+      "x": 250,
+      "y": 1200,
+      "w": 200,
+      "h": 80,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#h_author"
+    },
+    {
+      "id": "author_fallback",
+      "goal": "Author hit output/usage limit: standby council member authors the remainder; record assignment",
+      "inputs": [
+        "draft_failure"
+      ],
+      "preconditions": [
+        "output_limit"
+      ],
+      "actions": [
+        "reassign_standby_author",
+        "record_assignment",
+        "standby_authors_own_id_series_never_absent_members_series",
+        "record_assignment_author_name_model_session"
+      ],
+      "outputs": [
+        "draft",
+        "author_assignment"
+      ],
+      "success": [
+        "fallback_ready"
+      ],
+      "failure": [
+        "author_blocked"
+      ],
+      "next": [
+        "execute",
+        "handout_select"
+      ],
+      "x": 560,
+      "y": 1200,
+      "w": 210,
+      "h": 84,
+      "color": "#ffd9d9",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#author_fallback"
+    },
+    {
+      "id": "execute",
+      "goal": "Dispatch final handouts one at a time via handout_implementation; record each completion",
+      "inputs": [
+        "draft"
+      ],
+      "preconditions": [
+        "draft_ready"
+      ],
+      "actions": [
+        "dispatch_sequentially"
+      ],
+      "outputs": [
+        "execution_state"
+      ],
+      "success": [
+        "executed"
+      ],
+      "failure": [
+        "blocked"
+      ],
+      "next": [
+        "close"
+      ],
+      "x": 250,
+      "y": 1320,
+      "w": 200,
+      "h": 74,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#execute"
+    },
+    {
+      "id": "close",
+      "goal": "Write cycle report; update PLAN_STATE, NEXT_TURN, registries; record next-cycle state delta",
+      "inputs": [
+        "execution_state"
+      ],
+      "preconditions": [
+        "executed"
+      ],
+      "actions": [
+        "write_cycle_report",
+        "update_registries",
+        "run_council_close_check (traceability + probes + status consistency + manifest)",
+        "ask_D_imp_ritual_round_before_finalizing_cycle_report",
+        "publish_open_human_actions_table_owner_blocked_by",
+        "council_close_check --run-dir <run> --synthesis <C_SYNTHESIS.md> --combined <report>; fail on missing expectations"
+      ],
+      "outputs": [
+        "cycle_report"
+      ],
+      "success": [
+        "closed"
+      ],
+      "failure": [
+        "report_incomplete"
+      ],
+      "next": [
+        "done"
+      ],
+      "x": 250,
+      "y": 1420,
+      "w": 200,
+      "h": 74,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#close"
+    },
+    {
+      "id": "done",
+      "goal": "Terminal \u2014 cycle closed or abandoned by human decision",
+      "inputs": [],
+      "preconditions": [],
+      "actions": [],
+      "outputs": [],
+      "success": [
+        "done"
+      ],
+      "failure": [],
+      "next": [],
+      "x": 250,
+      "y": 1520,
+      "w": 160,
+      "h": 60,
+      "color": "#d4f0c0",
+      "shape": "ellipse",
+      "mdRef": "council_cycle.md#done"
+    },
+    {
+      "id": "pre_turn_check",
+      "goal": "Gate every external council turn: member cooldown elapsed and question not already asked (ledger check + record intent before sending)",
+      "inputs": [
+        "member",
+        "module",
+        "topic",
+        "question_path"
+      ],
+      "preconditions": [
+        "context_ready"
+      ],
+      "actions": [
+        "council_turn_clock.py check --member <M> --module <mod> --topic <topic> --question <QUESTION.md> (exit 0 ready / 2 cooldown / 3 duplicate / 4 unknown)",
+        "on READY: council_turn_clock.py record --member <M> ... --kind intent BEFORE pasting into the web UI",
+        "on filled reply: record --kind filled (or backfill from output mtime+marker)",
+        "duplicate or cooldown: wait for eligible_at or re-scope the topic; never re-ask a settled (module, topic) \u2014 read the synthesis/kernel outcome node first"
+      ],
+      "outputs": [
+        "turn_ledger_row",
+        "eligible_at"
+      ],
+      "success": [
+        "turn_eligible"
+      ],
+      "failure": [
+        "turn_cooldown",
+        "duplicate_question"
+      ],
+      "next": [
+        "blind_reviews",
+        "context"
+      ],
+      "pitfall": "recording after sending (clock then measures the reply, not the send); treating eligible_at as exact (web walls reset opaquely \u2014 confirm in UI); inventing windows for members with null limits",
+      "skip": "pre_turn_check_skipped:<reason> \u2014 internal subagent turns (no external wall) may skip with reason recorded",
+      "x": 250,
+      "y": 300,
+      "w": 190,
+      "h": 80,
+      "color": "#fff2cc",
+      "shape": "rect",
+      "mdRef": "council_cycle.md#pre_turn_check",
+      "mcp": [
+        "council_turn_clock"
+      ]
+    }
   ],
-  [
-   "context",
-   "blind_reviews",
-   "context_ready",
-   [
-    "run:scripts/dev/council_turn_init.py --cycle <id> (blanks + one-file bundles)"
-   ]
-  ],
-  [
-   "blind_reviews",
-   "blind_reviews",
-   "more_blind",
-   [
-    "ui:operator console Council tab (diagram)"
-   ]
-  ],
-  [
-   "blind_reviews",
-   "handout_select",
-   "all_blind_done",
-   []
-  ],
-  [
-   "handout_select",
-   "implement",
-   "approved",
-   [
-    "tool:pie.handout_step"
-   ]
-  ],
-  [
-   "handout_select",
-   "blind_reviews",
-   "rejected",
-   []
-  ],
-  [
-   "implement",
-   "x_blind_review",
-   "implemented",
-   [
-    "tool:pie.run_affected"
-   ]
-  ],
-  [
-   "implement",
-   "handout_select",
-   "blocked_approval",
-   []
-  ],
-  [
-   "x_blind_review",
-   "x_reconcile",
-   "blind_done",
-   []
-  ],
-  [
-   "x_reconcile",
-   "implement_correct",
-   "reconciled",
-   [
-    "tool:pie.handout_step"
-   ]
-  ],
-  [
-   "implement_correct",
-   "consolidate",
-   "verified",
-   [
-    "tool:pie.run_affected"
-   ]
-  ],
-  [
-   "implement_correct",
-   "handout_select",
-   "blocked_approval",
-   []
-  ],
-  [
-   "consolidate",
-   "c_synth",
-   "consolidated",
-   []
-  ],
-  [
-   "c_synth",
-   "h_author",
-   "synth_done",
-   []
-  ],
-  [
-   "h_author",
-   "execute",
-   "draft_ready",
-   [
-    "tool:pie.handout_drive"
-   ]
-  ],
-  [
-   "h_author",
-   "author_fallback",
-   "output_limit",
-   [
-    "ui:POST /api/operator/council/ctl"
-   ]
-  ],
-  [
-   "author_fallback",
-   "execute",
-   "fallback_ready",
-   []
-  ],
-  [
-   "author_fallback",
-   "handout_select",
-   "author_blocked",
-   []
-  ],
-  [
-   "execute",
-   "close",
-   "executed",
-   [
-    "tool:pie.ci_run",
-    "tool:pie.derived_regen"
-   ]
-  ],
-  [
-   "close",
-   "done",
-   "closed",
-   [
-    "tool:pie.close_handout"
-   ]
-  ],
-  [
-   "blind_reviews",
-   "blind_reviews",
-   "member_unavailable",
-   [
-    "ui:POST /api/operator/council/ctl action=skip (agent unavailable)"
-   ]
-  ],
-  [
-   "x_blind_review",
-   "x_reconcile",
-   "blind_unavailable",
-   [
-    "ui:POST /api/operator/council/ctl action=skip (agent unavailable)"
-   ]
-  ],
-  [
-   "x_reconcile",
-   "implement_correct",
-   "reconcile_unavailable",
-   [
-    "ui:POST /api/operator/council/ctl action=skip (agent unavailable)"
-   ]
-  ],
-  [
-   "consolidate",
-   "c_synth",
-   "consolidate_unavailable",
-   [
-    "ui:POST /api/operator/council/ctl action=skip (agent unavailable)"
-   ]
-  ],
-  [
-   "c_synth",
-   "h_author",
-   "synth_unavailable",
-   [
-    "ui:POST /api/operator/council/ctl action=skip (agent unavailable)"
-   ]
+  "edges": [
+    [
+      "start",
+      "context",
+      "entered",
+      [
+        "tool:pie.session_delta"
+      ]
+    ],
+    [
+      "blind_reviews",
+      "blind_reviews",
+      "more_blind",
+      [
+        "ui:operator console Council tab (diagram)"
+      ]
+    ],
+    [
+      "blind_reviews",
+      "handout_select",
+      "all_blind_done",
+      []
+    ],
+    [
+      "handout_select",
+      "implement",
+      "approved",
+      [
+        "tool:pie.handout_step"
+      ]
+    ],
+    [
+      "handout_select",
+      "blind_reviews",
+      "rejected",
+      []
+    ],
+    [
+      "implement",
+      "x_blind_review",
+      "implemented",
+      [
+        "tool:pie.run_affected",
+        "run:scripts/dev/packet_probe.py + council_turn_init --manifest-check"
+      ]
+    ],
+    [
+      "implement",
+      "handout_select",
+      "blocked_approval",
+      []
+    ],
+    [
+      "x_blind_review",
+      "x_reconcile",
+      "blind_done",
+      []
+    ],
+    [
+      "x_reconcile",
+      "implement_correct",
+      "reconciled",
+      [
+        "tool:pie.handout_step"
+      ]
+    ],
+    [
+      "implement_correct",
+      "consolidate",
+      "verified",
+      [
+        "tool:pie.run_affected"
+      ]
+    ],
+    [
+      "implement_correct",
+      "handout_select",
+      "blocked_approval",
+      []
+    ],
+    [
+      "consolidate",
+      "c_synth",
+      "consolidated",
+      [
+        "run:scripts/dev/council_turn_init.py --check-traceability"
+      ]
+    ],
+    [
+      "c_synth",
+      "h_author",
+      "synth_done",
+      [
+        "tool:pie.sm_overview"
+      ]
+    ],
+    [
+      "h_author",
+      "execute",
+      "draft_ready",
+      [
+        "tool:pie.handout_drive"
+      ]
+    ],
+    [
+      "h_author",
+      "author_fallback",
+      "output_limit",
+      [
+        "ui:POST /api/operator/council/ctl"
+      ]
+    ],
+    [
+      "author_fallback",
+      "execute",
+      "fallback_ready",
+      []
+    ],
+    [
+      "author_fallback",
+      "handout_select",
+      "author_blocked",
+      []
+    ],
+    [
+      "execute",
+      "close",
+      "executed",
+      [
+        "tool:pie.ci_run",
+        "tool:pie.derived_regen",
+        "tool:pie.handout_drive (per handout)",
+        "tool:pie.ci_run delta when handout mandates",
+        "verify: receipt-sample subagent test receipts (full rerun only on sample failure)"
+      ]
+    ],
+    [
+      "close",
+      "done",
+      "closed",
+      [
+        "tool:pie.close_handout",
+        "run:scripts/dev/council_close_check.py",
+        "tool:pie.derived_regen"
+      ]
+    ],
+    [
+      "blind_reviews",
+      "blind_reviews",
+      "member_unavailable",
+      [
+        "ui:POST /api/operator/council/ctl action=skip (agent unavailable)"
+      ]
+    ],
+    [
+      "x_blind_review",
+      "x_reconcile",
+      "blind_unavailable",
+      [
+        "ui:POST /api/operator/council/ctl action=skip (agent unavailable)"
+      ]
+    ],
+    [
+      "x_reconcile",
+      "implement_correct",
+      "reconcile_unavailable",
+      [
+        "ui:POST /api/operator/council/ctl action=skip (agent unavailable)"
+      ]
+    ],
+    [
+      "consolidate",
+      "c_synth",
+      "consolidate_unavailable",
+      [
+        "ui:POST /api/operator/council/ctl action=skip (agent unavailable)"
+      ]
+    ],
+    [
+      "c_synth",
+      "h_author",
+      "synth_unavailable",
+      [
+        "ui:POST /api/operator/council/ctl action=skip (agent unavailable)"
+      ]
+    ],
+    [
+      "h_author",
+      "author_fallback",
+      "member_unavailable",
+      [
+        "ui:POST /api/operator/council/ctl action=skip (author unavailable)"
+      ]
+    ],
+    [
+      "context",
+      "pre_turn_check",
+      "context_ready",
+      []
+    ],
+    [
+      "pre_turn_check",
+      "blind_reviews",
+      "turn_eligible",
+      [
+        "tool:council_turn_clock check (exit 0)"
+      ]
+    ],
+    [
+      "pre_turn_check",
+      "context",
+      "turn_cooldown",
+      [
+        "tool:council_turn_clock check (exit 2, eligible_at in output)"
+      ]
+    ],
+    [
+      "pre_turn_check",
+      "context",
+      "duplicate_question",
+      [
+        "tool:council_turn_clock check (exit 3, duplicates listed)"
+      ]
+    ]
   ]
- ]
 }

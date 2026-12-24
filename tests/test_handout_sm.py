@@ -21,7 +21,8 @@ GRAPH = ROOT / "data/workflows/handout_implementation.json"
 DRIVER = ROOT / "scripts/dev/handout_sm.py"
 
 EXPECTED = {"start", "intake", "awaiting_human", "baseline", "recon",
-            "prereg", "implement", "verify", "full_gate", "close", "stop"}
+            "prereg", "implement", "verify", "full_gate", "close", "stop",
+            "iterative_round", "frontend_static", "agent_tooling"}
 
 
 def test_graph_validates_and_covers_lifecycle():
@@ -56,7 +57,9 @@ def test_engine_happy_path_and_deferred_path():
     eng.advance("prereg", {"recon_report": {"q1": "done"}}, "recon_ready")
     eng.advance("implement", {"prereg_report": {"skipped": "mechanical handout"}},
                 "prereg_skipped")
-    eng.advance("verify", {"changed_files": ["a.py"]}, "implementation_done")
+    eng.advance("frontend_static", {"changed_files": ["a.py"]}, "implementation_done")
+    eng.advance("verify", {"frontend_static_report": {"skipped": "non-UI"}},
+                "static_skipped")
     eng.advance("full_gate", {"verify_report": {"criteria": "MET"}}, "criteria_met")
     eng.advance("close", {"gate_report": {"ci": "13/13"}}, "gates_green")
     step = eng.advance("stop", {"close_report": {"parity_fail": 0}}, "closed")
@@ -67,6 +70,19 @@ def test_engine_happy_path_and_deferred_path():
     eng2.advance("awaiting_human", {"packet": {}}, "packet_ready")
     eng2.advance("stop", {"human_decision": {"decision": "deferred"}}, "deferred")
     assert eng2.current == "stop"
+
+    eng3 = _engine()
+    eng3.advance("intake", {}, "entered")
+    eng3.advance("awaiting_human", {"packet": {}}, "packet_ready")
+    eng3.advance("baseline", {"human_decision": {"decision": "approved"}}, "approved")
+    eng3.advance("recon", {"ci_baseline": {"overall": "pass"}}, "baseline_recorded")
+    eng3.advance("prereg", {"recon_report": {"q1": "done"}}, "recon_ready")
+    eng3.advance("implement", {"prereg_report": {"skipped": "mechanical"}},
+                 "prereg_skipped")
+    eng3.advance("agent_tooling", {"changed_files": ["a.py"]}, "implementation_done")
+    eng3.advance("verify", {"agent_tooling_report": {"skipped": "non-tooling"}},
+                 "tooling_skipped")
+    assert eng3.current == "verify"
 
 
 def _cli(tmp_path, *args, expect=0):

@@ -1,0 +1,30 @@
+{
+  "params": {
+    "min_history": 20,
+    "liquidity_lacs": 500,
+    "liquidity_window": 20,
+    "p1_base_sessions": 30,
+    "p1_max_range": 0.12,
+    "p1_vol_mult": 1.5,
+    "p1_vol_window": 20,
+    "p5_gap_min": 0.02,
+    "p5_hold_frac": 0.25,
+    "p5_confirm_bars": 3,
+    "p5_entry_lag": 3,
+    "time_stop_sessions": 15,
+    "cost_bps": 46,
+    "stress_bps": 92,
+    "placebo_seed": 7,
+    "placebo_twins": 100
+  },
+  "params_sha": "d03d1fc72f6b7f535cac36386650911b5450b5111635dad35e88455d9ba32c82",
+  "detector_sha": "71b30ebc1e705da5",
+  "detector_hashes": {
+    "P1": "6b0bacf8",
+    "P2": "03685042",
+    "P3": "9f038267",
+    "P4": "fc9708a5",
+    "P5": "038b6218"
+  },
+  "created": "2026-12-20T10:45:47.328993+00:00"
+}

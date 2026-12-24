@@ -379,7 +379,8 @@ def session_summary(input_data=None):
                 decisions=params.get("decisions") or [],
                 pending=params.get("pending") or [],
                 blockers=params.get("blockers") or [],
-                token_estimate=int(params.get("token_estimate") or 0))
+                token_estimate=int(params.get("token_estimate") or 0),
+                kind=str(params.get("kind") or "session"))
             return _ok({"recorded": data})
         if action == "fact":
             return _ok({"facts": sl.record_fact(
@@ -696,8 +697,51 @@ def _candidate_tests(changed: List[str]) -> List[str]:
     return sorted(chosen)[:16]
 
 
+def _ops_test_modules():
+    ops = ROOT / "scripts" / "ops"
+    if str(ops) not in sys.path:
+        sys.path.insert(0, str(ops))
+    import test_gate
+    import test_ledger
+    return test_gate, test_ledger
+
+
+def _plan_affected(tests):
+    """Per-test dependency-fingerprint gate against ROOT's test ledger."""
+    tgate, tled = _ops_test_modules()
+    ledger_path = ROOT / "system_devpt_reports" / "sim_twn" / "test_ledger.json"
+    try:
+        max_age = float(os.environ.get("PIE_CI_TEST_MAX_AGE_D", "7"))
+    except ValueError:
+        max_age = 7.0
+    force = bool(os.environ.get("PIE_CI_NO_CACHE"))
+    plan = tgate.plan_tests(
+        tests, tled.load(ledger_path),
+        run_fingerprint=lambda c: tgate.dependency_fingerprint(c, root=ROOT),
+        max_age_days=max_age, force=force)
+    return plan, ledger_path
+
+
+def _record_affected_junit(junit_path, ledger_path):
+    try:
+        if not junit_path.is_file():
+            return
+        tgate, tled = _ops_test_modules()
+        results = tled.parse_junit(junit_path, root=ROOT)
+        if not results:
+            return
+        led = tled.load(ledger_path)
+        tled.record_results(
+            led, results, tier="affected",
+            input_fingerprint=lambda nid: tgate.dependency_fingerprint(
+                nid, root=ROOT))
+        tled.save(led, ledger_path)
+    except Exception:
+        pass
+
+
 def run_affected(input_data=None):
-    """Map changed files -> affected tests, run them, return failures only.
+    """Map changed files -> affected tests, gate fresh-green ones, run rest.
     nodeids=[...] reruns exactly those tests (failed-nodeid fix loop)."""
     params = input_data if isinstance(input_data, dict) else (input_data or {})
     nodeids = [str(c) for c in (params.get("nodeids") or [])
@@ -712,18 +756,33 @@ def run_affected(input_data=None):
         tests = _candidate_tests(changed)
     if not tests:
         return _ok({"changed": changed, "tests": [], "note": "no candidate tests found"})
+    plan, ledger_path = _plan_affected(tests)
     if params.get("run", True) is False:
         # Dry-run preview (H74 recommendation): count + breadth warning so a
         # 250-test mapping can be narrowed to nodeids/smoke before paying for it.
         return _ok({"changed": changed, "tests": tests, "ran": False,
                     "count": len(tests),
+                    "planned_run": plan["run"],
+                    "run_reasons": plan["run_reasons"],
+                    "skipped_tests": plan["skipped"],
                     "broad_warning": (f"{len(tests)} tests mapped — consider "
                                       "nodeid-level reruns or smoke tier"
                                       if len(tests) > 150 else None)})
-    cmd = [sys.executable, "-m", "pytest", "-q", "--tb=line", "-o", "addopts=",
-           "-p", "no:cacheprovider", *tests]
-    r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True,
-                       timeout=int(params.get("timeout_s") or 900))
+    run_list, skipped = plan["run"], plan["skipped"]
+    if not run_list:
+        return _ok({
+            "changed": changed, "tests_run": [], "skipped_tests": skipped,
+            "rc": 0,
+            "summary": f"{len(skipped)} fresh-green test(s) skipped by gate",
+            "failed": [], "failure_details": [], "warnings_collapsed": {},
+        })
+    with tempfile.TemporaryDirectory(prefix="pie_run_affected_") as td:
+        junit = Path(td) / "junit.xml"
+        cmd = [sys.executable, "-m", "pytest", "-q", "--tb=line", "-o", "addopts=",
+               "-p", "no:cacheprovider", f"--junitxml={junit}", *run_list]
+        r = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True,
+                           timeout=int(params.get("timeout_s") or 900))
+        _record_affected_junit(junit, ledger_path)
     out = (r.stdout or "") + (r.stderr or "")
     summary = ""
     for line in reversed(out.splitlines()):
@@ -748,8 +807,9 @@ def run_affected(input_data=None):
         if in_warn and ":" in line and len(line.strip()) > 20:
             warn_msgs[line.strip()[:70]] += 1
     return _ok({
-        "changed": changed, "tests_run": tests, "rc": r.returncode,
+        "changed": changed, "tests_run": run_list, "rc": r.returncode,
         "summary": summary,
+        "skipped_tests": skipped,
         "failed": failed_ids,
         "failure_details": failures[:10],
         "warnings_collapsed": dict(list(warn_msgs.items())[:8]),
@@ -813,47 +873,5 @@ def json_delta(input_data=None):
 
 def session_delta(input_data=None):
     """Since-last-iteration packet: last iteration excerpt + recent rows + CI."""
-    log_p = _abs("system_devpt_reports/04_iteration_log.md")
-    last_n, last_excerpt = None, ""
-    if log_p.exists():
-        text = log_p.read_text(encoding="utf-8", errors="ignore")
-        heads = [(m.start(), int(m.group(1))) for m in re.finditer(r"^## Iteration (\d+)", text, re.M)]
-        if heads:
-            start, last_n = heads[-1]
-            end = heads[-1][0] + len(text) if len(heads) == 1 else heads[-1][0]
-            seg = text[start:start + 4000]
-            nxt = seg.find("\n## ", 10)
-            last_excerpt = (seg[:nxt] if nxt > 0 else seg)[:1500]
-    plan_rows = []
-    plan_p = _abs("system_devpt_reports/sim_twn/PLAN_STATE.md")
-    if plan_p.exists():
-        rows = [ln for ln in plan_p.read_text(encoding="utf-8", errors="ignore").splitlines()
-                if re.match(r"^\| H\d+ \|", ln)]
-        plan_rows = rows[-3:]
-    rules_unverified = []
-    try:
-        reg_data = json.loads(_abs("system_devpt_reports/sim_twn/rules_registry.json").read_text())
-        done = _register_status()
-        checked = set((reg_data.get("closures") or {}).keys())
-        rules_unverified = [i for i, v in done.items()
-                            if v["done"] and v["severity"] in ("S1", "S2") and i not in checked][:5]
-    except Exception:
-        pass
-    ci = {}
-    ci_path = _abs("system_devpt_reports/sim_twn/ci_local_run.json")
-    if ci_path.exists():
-        try:
-            d = json.loads(ci_path.read_text())
-            ci = {"at": d.get("generated_at"), "overall": d.get("overall"),
-                  "failed": d.get("failed")}
-        except ValueError:
-            pass
-    return _ok({
-        "last_iteration": last_n,
-        "last_iteration_excerpt": last_excerpt,
-        "recent_plan_state_rows": plan_rows,
-        "ci_last": ci,
-        "top_unverified_closures": rules_unverified,
-        "note": "delta = last recorded iteration + newest PLAN_STATE rows; "
-                "read those files directly for anything deeper",
-    })
+    from kernel.session_packet import build_session_packet
+    return _ok(build_session_packet(root=ROOT))

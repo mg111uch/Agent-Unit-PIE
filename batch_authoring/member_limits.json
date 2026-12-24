@@ -1,0 +1,11 @@
+{
+  "H": {
+    "window_h": 5,
+    "note": "Claude web usage wall ~5h (operator-observed 2026-12-22); advisory only — confirm eligibility in the UI before sending"
+  },
+  "C": {"window_h": null, "note": "ChatGPT web; limit unknown — record turns manually"},
+  "G": {"window_h": null, "note": "Gemini web; limit unknown — record turns manually"},
+  "X": {"window_h": null, "note": "Grok web; limit unknown — record turns manually"},
+  "D": {"window_h": null, "note": "DeepSeek web/subagent; no known wall — record turns manually"},
+  "M": {"window_h": null, "note": "internal (operator/main agent); no external limit"}
+}

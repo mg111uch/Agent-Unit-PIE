@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "id": "artifact_format",
+    "goal": "Ship a new data format or export safely: spec, encoder, decoder round-trip, endpoint, UI, registry.",
+    "determinism": "LLM designs the format; the engine enforces a decoder round-trip before any consumer ships.",
+    "persistence": "in-memory by default"
+  },
+  "nodes": [
+    {"id":"start","goal":"Entry - name the format, its consumer and the payload shape","inputs":["format"],"preconditions":[],"actions":["hydrate"],"outputs":[],"success":["entered"],"failure":[],"next":["spec"],"x":250,"y":40,"w":150,"h":60,"color":"#d4f0c0","shape":"ellipse"},
+    {"id":"spec","goal":"Write the grammar and the field types (no field invented at encode time)","inputs":["format"],"preconditions":["entered"],"actions":["spec doc"],"outputs":["spec"],"success":["spec_frozen"],"failure":["ambiguous"],"next":["encoder","stop"],"x":250,"y":130,"w":170,"h":70,"color":"#e0e0ff","shape":"rect"},
+    {"id":"encoder","goal":"Implement encode() strictly from the spec","inputs":["spec"],"preconditions":["spec_frozen"],"actions":["write_module"],"outputs":["encoder"],"success":["encoded"],"failure":["bad_input"],"next":["roundtrip"],"x":250,"y":230,"w":170,"h":70,"color":"#fff2cc","shape":"rect"},
+    {"id":"roundtrip","goal":"Implement decode() and prove decode(encode(x)) == x on the real payload shape + edge cases (commas, unicode, nulls, ragged rows rejected)","inputs":["encoder"],"preconditions":["encoded"],"actions":["pytest"],"outputs":["roundtrip"],"success":["lossless"],"failure":["lossy"],"next":["endpoint","encoder"],"x":250,"y":330,"w":170,"h":70,"color":"#ffffff","shape":"rect"},
+    {"id":"endpoint","goal":"Expose the format server-side and keep one source for encoding","inputs":["roundtrip"],"preconditions":["lossless"],"actions":["paper_routes endpoint","pytest"],"outputs":["endpoint"],"success":["endpoint_green"],"failure":["endpoint_red"],"next":["ui","encoder"],"x":250,"y":430,"w":170,"h":70,"color":"#ffe0b0","shape":"rect"},
+    {"id":"ui","goal":"Wire the consumer UI (download button, status line) with a matching extension and mime type","inputs":["endpoint"],"preconditions":["endpoint_green"],"actions":["edit_verify","node --check"],"outputs":["ui"],"success":["ui_green"],"failure":["ui_red"],"next":["registry","ui"],"x":250,"y":530,"w":170,"h":70,"color":"#ffd866","shape":"rect"},
+    {"id":"registry","goal":"Register generated files / docs pointers (DATA_PARAM registry, README) and check doc parity","inputs":["ui"],"preconditions":["ui_green"],"actions":["registry update","derived_regen"],"outputs":["registry"],"success":["registered"],"failure":["parity_red"],"next":["stop","registry"],"x":250,"y":630,"w":170,"h":70,"color":"#ffffff","shape":"rect"},
+    {"id":"stop","goal":"Terminal - report the format version, tests and where the spec lives","inputs":[],"preconditions":[],"actions":[],"outputs":[],"success":["done"],"failure":[],"next":[],"x":250,"y":730,"w":150,"h":60,"color":"#f0c0c0","shape":"ellipse"}
+  ],
+  "edges": [
+    ["start","spec","entered",[]],
+    ["spec","encoder","spec_frozen",[]],
+    ["spec","stop","ambiguous",[]],
+    ["encoder","roundtrip","encoded",[]],
+    ["roundtrip","endpoint","lossless",[]],
+    ["roundtrip","encoder","lossy",[]],
+    ["endpoint","ui","endpoint_green",[]],
+    ["endpoint","encoder","endpoint_red",[]],
+    ["ui","registry","ui_green",[]],
+    ["ui","ui","ui_red",[]],
+    ["registry","stop","registered",[]],
+    ["registry","registry","parity_red",[]]
+  ]
+}

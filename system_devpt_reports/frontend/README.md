@@ -84,14 +84,30 @@ the server package before the static mount):
 | `POST /api/plugins/{id}/stop` | Terminates the plugin's process group |
 | `POST /api/plugins/{id}/restart` | Stop, wait for the port to free, relaunch |
 
-Frontend wiring: `app.js` fetches plugins before mounting; `store.js` holds
-`plugins`, `pluginVisited`, `pluginStatus`, `pluginError` and the
-`startPlugin` / `stopPlugin` / `restartPlugin` actions; `ExtensionBar.js`
-appends plugins via a computed list; `index.html` renders a generic iframe view
-with a Restart/Stop toolbar.
+Frontend wiring: `extensions.js` is the single registry for built-in views
+(used by the extension bar, header label and root shell); `app.js` mounts the
+shell first and then calls `store.js:loadPlugins()`, which hydrates `plugins`
+and `pluginStatus` from `GET /api/plugins`. `index.html` renders built-in and
+plugin views through the shared `components/ExtensionFrame.js` iframe host
+(sandbox, loading, timeout/error + retry, lazy mount and idle unload when
+inactive). `store.js` also holds `startPlugin` / `stopPlugin` / `restartPlugin`,
+right-click enable flags, header plugin-error notices and responsive
+tree/chat collapse with header visibility toggles. CodeMirror syntax modes
+load on demand from `CodeEditor.js` instead of eagerly in `index.html`.
+
+Static frontend help: `pie.ui_map` summarizes HTML/Vue/JS/CSS structure
+(IDs, templates, handlers, store bindings, components, local refs) and
+`pie.ui_check` runs read-only static checks (`node --check`, duplicate IDs,
+refs/components, tag/CSS balance, handler/store bindings). Tool-guard nudges
+on a 2nd frontend read and runs the same check after frontend edits;
+`handout_implementation` has an optional `frontend_static` node.
 
 Plugins start **lazily on icon click** (amber pulse while starting, red dot on
-failure). The iframe mounts only after readiness and is discarded on Stop;
+failure, error banner in the header). Disabling a plugin via right-click stops
+any running process and unloads its iframe; disabled plugins cannot be opened
+from the bar or via `pie:extension` postMessages. Plugin frames and built-in
+views are rendered through the shared sandboxed iframe host; plugin Stop/Start
+controls are in the top header, with Restart relabelled Start while stopped.
 Restart forces a reload. A FastAPI shutdown handler terminates every tracked
 plugin process (SIGTERM then SIGKILL), so closing/restarting the main server
 cleans up its plugins. Caveat: servers spawned by a *previous* main-server

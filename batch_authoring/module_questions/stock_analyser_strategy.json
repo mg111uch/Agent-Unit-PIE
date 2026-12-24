@@ -1,0 +1,57 @@
+{
+  "module": "stock_analyser",
+  "prefix": "STKQ",
+  "label": "Stock analyser strategy-improvement question",
+  "audience": "H (Claude), council member",
+  "purpose": "Ask for ranked, pre-registrable strategy and module improvements for stock_analyser.",
+  "reading_order": "Evidence documents first, then the live strategy code; read the evidence summary before either.",
+  "question": "Given the annexed evidence and the minimal live-strategy code, rank concrete stock_analyser strategy improvements (each with a falsifiable hypothesis and a complete new preregistration) and other module improvements, and name the top 3 files you still need by exact name.",
+  "allow_roots": [
+    "codebase/modules/stock_analyser",
+    "system_devpt_reports/stock_analyser"
+  ],
+  "evidence_summary_path": "batch_authoring/module_questions/stock_analyser_strategy.summary.md",
+  "groups": [
+    {
+      "title": "Evidence documents",
+      "files": [
+        "system_devpt_reports/stock_analyser/closure_memo.md",
+        "system_devpt_reports/stock_analyser/MANUAL_STRATEGY.md",
+        "system_devpt_reports/stock_analyser/FALSE_NEGATIVE_REPORT.md"
+      ]
+    },
+    {
+      "title": "Live strategy code (absolute minimum)",
+      "files": [
+        "codebase/modules/stock_analyser/research/manual_screen.py",
+        "codebase/modules/stock_analyser/research/filter_v1.py",
+        "codebase/modules/stock_analyser/research/manual_journal.py",
+        "codebase/modules/stock_analyser/research/events.py",
+        "codebase/modules/stock_analyser/research/event_prep.py"
+      ]
+    }
+  ],
+  "name_only": {
+    "roots": ["codebase/modules/stock_analyser"],
+    "extensions": [".py"],
+    "extra_names": [
+      "README.md",
+      "TIMELINE_USAGE.md",
+      "roadmap.md",
+      "status.md",
+      "scripts/dev/fetch_daily_deals.py (bulk/block forward snapshots + prereg writer; built, never run)",
+      "scripts/dev/evening_loop.py (daily loop; bulk accumulation not live-run)",
+      "codebase/agent_core/server/paper_routes.py (timeline serving + server-side scan-replace; filter_* stripped from timeline payloads)",
+      "codebase/frontend/stock_paper/paper_replace.js (posts to /api/paper/manual/scan-replace; no JS filter mirror — server is authoritative)",
+      "codebase/frontend/stock_paper/paper_manual.js (D6 replay controls / auto-replace wiring)",
+      "codebase/frontend/stock_paper/paper_replay.js (stepper, capital/charges, journal UI)",
+      "data/manual_journal.csv (forward journal rows; deduped 2026-12-22)",
+      "data/filter_verdicts_dump.md (persistent per-scan verdict dump, server-deduped)"
+    ]
+  },
+  "absent": [
+    "Trial-harness code (pattern_trial2.py, filter_backtest*.py, horizon_scan paths): not included; their results are summarized in the evidence summary and the annexed docs.",
+    "Verified corporate-action table (symbol, ex_date, ratio): not on disk; event_prep.load_corp_actions()/apply_corp_actions() support one.",
+    "NSE insider iXBRL parser: not implemented (source route verified, parser/prereg still open)."
+  ]
+}

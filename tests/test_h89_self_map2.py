@@ -73,7 +73,8 @@ def test_matrix_measure_act_accounting():
 def test_unk_unchanged_with_reasons():
     caps = _caps()
     unk = [c for c in caps if (c.get("mission_pillars") or []) == ["UNK"]]
-    assert len(unk) == 14
+    # 2026-12-19 REG-15 mapped the 3 digital_twins caps to infrastructure.
+    assert len(unk) == 11
     assert all(c.get("mission_role_reason") for c in unk)
 
 

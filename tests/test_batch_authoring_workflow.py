@@ -84,6 +84,6 @@ def test_author_limit_falls_back_to_standby():
 
 
 def test_prompt_templates_exist():
-    base = ROOT / "system_devpt_reports/sim_twn/batch_authoring"
+    base = ROOT / "batch_authoring"
     for name in ("CLAUDE_PROMPT.md", "CHATGPT_PROMPT.md", "INPUT_FILES.md"):
         assert (base / name).is_file(), name

@@ -6,7 +6,10 @@ Usage:
 
     - --directory: The root directory to scan for files.
     - --extensions: Optional list of file extensions to include (e.g., .py .js .ts).
-                    Defaults to ['.py'] if not specified.
+                    Defaults to ['.py'] if not specified. Output includes a
+                    per-extension LOC/file-count breakup. Markdown (.md) files
+                    are always reported separately (file count + lines) and are
+                    never included in total LOC, even if listed here.
     - --output-file: Optional path to output file to write the results between the start and end markers.
     - --start-marker: Optional start marker string (default: "### Codebase Size ###").
     - --end-marker: Optional end marker string (default: "### End Codebase Size ###").
@@ -79,24 +82,57 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     directory = args.directory
-    extensions = args.extensions
+    # Normalize extensions (leading dot, lowercase); .md is always reported
+    # separately and never counted in LOC, even if explicitly listed.
+    extensions = []
+    for _e in args.extensions:
+        _e = _e.lower() if _e.startswith(".") else "." + _e.lower()
+        if _e != ".md" and _e not in extensions:
+            extensions.append(_e)
 
     total_loc = [0]
     total_tokens = [0]
     total_files = [0]
+    by_ext: dict = {}  # ext -> [loc, files]
 
     def process_file(file_path: str) -> None:
-        total_loc[0] += count_lines_of_code(file_path)
+        ext = next((e for e in extensions if file_path.lower().endswith(e)), "?")
+        loc = count_lines_of_code(file_path)
+        total_loc[0] += loc
         total_tokens[0] += count_tokens(file_path)
         total_files[0] += 1
+        stats = by_ext.setdefault(ext, [0, 0])
+        stats[0] += loc
+        stats[1] += 1
+
+    # Markdown tracked separately: reported, but excluded from total LOC.
+    md_lines = [0]
+    md_files = [0]
+
+    def process_md(file_path: str) -> None:
+        md_lines[0] += count_lines_of_code(file_path)
+        md_files[0] += 1
 
     scan_and_process_files(directory, extensions, process_file, args.ignore_dir, args.ignore_files)
-    print(f"Total files processed: {total_files[0]}")
-    print(f"Total lines of code: {total_loc[0]}")
-    print(f"Total tokens: {total_tokens[0]}")
+    scan_and_process_files(directory, [".md"], process_md, args.ignore_dir, args.ignore_files)
+
+    lines = [
+        f"Total files processed: {total_files[0]}",
+        "Lines of code by extension:",
+    ]
+    for ext in extensions:
+        loc, nfiles = by_ext.get(ext, [0, 0])
+        lines.append(f"  {ext}: {loc} lines ({nfiles} files)")
+    lines += [
+        f"Total lines of code: {total_loc[0]}",
+        f"Total tokens: {total_tokens[0]}",
+        f"Markdown files (not in LOC): {md_files[0]}",
+        f"Markdown lines (not in LOC): {md_lines[0]}",
+    ]
+    output = "\n".join(lines) + "\n"
+    print(output, end="")
 
     if args.output_file:
-        output = f"Total files processed: {total_files[0]}\nTotal lines of code: {total_loc[0]}\nTotal tokens: {total_tokens[0]}\n"
         try:
             with open(args.output_file, 'r', encoding='utf-8') as f:
                 content = f.read()

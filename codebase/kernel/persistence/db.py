@@ -202,25 +202,30 @@ CREATE TABLE IF NOT EXISTS workflow_states (
     outputs_json TEXT DEFAULT '{}',
     updated_at REAL NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS catalog_meta (
+    key TEXT PRIMARY KEY,
+    value TEXT
+);
 """
 
 
 class KernelDB:
     def __init__(self, db_path: str | Path = DB_PATH, read_only: bool = False):
+        # Lazy (ARCH-D05): no filesystem/DB touch at construction or import;
+        # schema init happens on first conn access.
         self.db_path = Path(db_path)
         self.read_only = read_only
-        if not read_only:
-            self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._conn: sqlite3.Connection | None = None
         self._ro_conn: sqlite3.Connection | None = None
-        if not read_only:
-            self._init_db()
+        self._initialized = False
 
     @property
     def conn(self) -> sqlite3.Connection:
         if self.read_only:
             return self.ro_conn
         if self._conn is None:
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
             # check_same_thread=False: MCP server calls tools from worker
             # threads while this singleton was created on the main thread
             # (H65/H69 lesson: ProgrammingError silently broke pie persist).
@@ -229,16 +234,39 @@ class KernelDB:
             self._conn.execute("PRAGMA journal_mode=WAL")
             self._conn.execute(f"PRAGMA busy_timeout={BUSY_TIMEOUT_MS}")
             self._conn.execute("PRAGMA foreign_keys=ON")
+            if not self._initialized:
+                self._init_db()
+                self._initialized = True
         return self._conn
+
+    def catalog_generation(self) -> int:
+        """Monotonic catalog generation (ARCH-D02): bumped by kernel_reload
+        in ANY process via kernel.db, read by catalog-stamp endpoints so
+        MCP/FastAPI catalog staleness is detectable across processes."""
+        try:
+            row = self.ro_conn.execute(
+                "SELECT value FROM catalog_meta WHERE key='generation'").fetchone()
+            return int(row[0]) if row else 0
+        except Exception:
+            return 0
+
+    def bump_catalog_generation(self) -> int:
+        cur = self.catalog_generation() + 1
+        self.conn.execute(
+            "INSERT INTO catalog_meta(key, value) VALUES('generation', ?) "
+            "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (str(cur),))
+        self.conn.commit()
+        return cur
 
     @property
     def ro_conn(self) -> sqlite3.Connection:
         if self._ro_conn is None:
             if not self.db_path.exists():
-                # open in-memory empty DB for inspection when file missing
-                self._ro_conn = sqlite3.connect(":memory:")
-                self._ro_conn.row_factory = sqlite3.Row
-                return self._ro_conn
+                # Ephemeral empty handle: do not cache, so the real file is
+                # picked up once a writer creates it (catalog generation).
+                mem = sqlite3.connect(":memory:")
+                mem.row_factory = sqlite3.Row
+                return mem
             uri = f"file:{self.db_path}?mode=ro"
             self._ro_conn = sqlite3.connect(uri, uri=True, check_same_thread=False)
             self._ro_conn.row_factory = sqlite3.Row

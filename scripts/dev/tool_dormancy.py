@@ -76,8 +76,40 @@ def delta_lines(prev_never, cur_never, prev_totals, cur_totals) -> list[str]:
     return out
 
 
+def reconcile_counts(pie_registered: int, native_file_n: int, called: int,
+                     never_n: int, exposed_registered: int,
+                     stale_ghosts: int, catalog_registered=None,
+                     catalog_exposed=None) -> dict:
+    """OPT-G01: one denominator truth. Guards: called+never == pie
+    registered; total == pie + native-file; catalog headline (if given)
+    must match computed total/exposed. Ghost rows are counted apart,
+    never silently folded into any denominator."""
+    total = pie_registered + native_file_n
+    checks = {
+        "called_plus_never_eq_pie": called + never_n == pie_registered,
+        "total_eq_pie_plus_native": total == pie_registered + native_file_n,
+    }
+    if catalog_registered is not None:
+        checks["catalog_registered_matches"] = catalog_registered == total
+    if catalog_exposed is not None:
+        checks["catalog_exposed_matches"] = catalog_exposed == exposed_registered
+    return {"total_registered": total, "pie_registered": pie_registered,
+            "native_file": native_file_n, "called": called,
+            "never": never_n, "exposed_registered": exposed_registered,
+            "stale_ghosts": stale_ghosts, "checks": checks,
+            "ok": all(checks.values())}
+
+
+def _catalog_headline(text: str):
+    import re
+    m = re.search(r"Registered tools:\s*(\d+).*?MCP-exposed here:\s*(\d+)",
+                  text or "")
+    return (int(m.group(1)), int(m.group(2))) if m else (None, None)
+
+
 def build_report(tools: dict, cats: dict, stats: dict, packs: dict,
-                 prev_text: str = "", exposed: set | None = None) -> str:
+                 prev_text: str = "", exposed: set | None = None,
+                 catalog_text: str = "") -> str:
     """Pure report builder (unit-testable with synthetic inputs).
 
     CAT_FILE tools are excluded from dormancy denominators: the file pack
@@ -125,6 +157,24 @@ def build_report(tools: dict, cats: dict, stats: dict, packs: dict,
                       "OpenCode serves file ops natively via MCP, so their "
                       "stats are not a pie-adoption signal: "
                       + ", ".join(f"`{n}`" for n in native_file) + ".", ""]
+    # OPT-G01 denominator reconciliation (kills 93/96/105 drift)
+    ghosts = sorted(set(stats) - set(tools) - set(native_file))
+    exposed_registered = sum(len(by_cat[c]) for c in exposed if c in by_cat)
+    cat_reg, cat_exp = _catalog_headline(catalog_text)
+    rec = reconcile_counts(len(tools), len(native_file),
+                           len(tools) - len(never), len(never),
+                           exposed_registered, len(ghosts),
+                           cat_reg, cat_exp)
+    lines += ["", "## Denominator reconciliation (OPT-G01)", "",
+              f"- total_registered(incl. native file): {rec['total_registered']} "
+              f"= pie_registered {rec['pie_registered']} + native_file "
+              f"{rec['native_file']} · called {rec['called']} + never "
+              f"{rec['never']} == pie_registered · MCP-exposed_registered: "
+              f"{rec['exposed_registered']} · stale_ghost_rows: "
+              f"{rec['stale_ghosts']} ({', '.join(ghosts) or 'none'}).",
+              f"- catalog_headline: registered={cat_reg} exposed={cat_exp} "
+              f"· reconciliation_ok: {str(rec['ok']).lower()} "
+              f"(checks: {rec['checks']}).", ""]
     prev_never, prev_totals = _parse_prev(prev_text)
     retired = sorted(set(prev_never) - set(tools))
     still_registered_prev_never = {n for n in prev_never if n in tools}
@@ -182,16 +232,11 @@ def build_report(tools: dict, cats: dict, stats: dict, packs: dict,
 
 
 def exposed_categories() -> set:
-    """Ground-truth MCP exposure (mirrors mcp_server._exposed_categories
-    without importing the server): always-on search(+meta+chain) plus
-    active packs; CAT_FILE never."""
-    from agent_core.config import resolve_active_tool_packs, resolve_mcp_always_expose
-    cats = {"search"}
-    if resolve_mcp_always_expose() == "meta":
-        cats |= {"meta", "chain"}
-    others = {"kernel", "sim", "git", "code_rag", "observer", "debate",
-              "chain", "develop"} & set(resolve_active_tool_packs())
-    return cats | others
+    """Ground-truth MCP exposure via the single source in tools.exposure
+    (ARCH-D04; was a hand-mirrored copy here that drifted)."""
+    sys.path.insert(0, str(ROOT / "codebase"))
+    from agent_core.tools.exposure import exposed_categories as _exposed
+    return _exposed()
 
 
 def _live_inputs():
@@ -224,8 +269,12 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     tools, cats, stats, packs = _live_inputs()
     prev_text = OUT.read_text() if OUT.is_file() else ""
+    catalog_path = ROOT / "system_devpt_reports/agent_core/TOOL_CATALOG.md"
+    catalog_text = catalog_path.read_text(encoding="utf-8", errors="ignore") \
+        if catalog_path.is_file() else ""
     report = build_report(tools, cats, stats, packs, prev_text=prev_text,
-                          exposed=exposed_categories())
+                          exposed=exposed_categories(),
+                          catalog_text=catalog_text)
     if a.check:
         current = OUT.read_text() if OUT.is_file() else ""
         m = re_fp(current)

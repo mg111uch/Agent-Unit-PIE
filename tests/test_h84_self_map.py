@@ -52,8 +52,10 @@ def test_live_registry_labels_and_statuses_unchanged():
     for c in cc:
         assert set(c["owner_group"]) & mc.INFRA_OWNER_GROUPS, c["id"]
         assert c.get("evidence_pointer"), c["id"]
+    # 2026-12-19 REG-15 mapped the 3 digital_twins caps to infrastructure:
+    # 11 UNK remain (all deprecated).
     unk = [c for c in caps if (c.get("mission_pillars") or []) == ["UNK"]]
-    assert len(unk) == 14
+    assert len(unk) == 11
     for c in unk:
         assert c.get("mission_role_reason"), c["id"]
     econ = [c for c in caps if c["id"].startswith("economy.")]
@@ -69,7 +71,7 @@ def test_matrices_separate_cross_cutting():
     import mission_coverage as mc
     cov = mc.mission_coverage()
     assert len(cov["cross_cutting_capabilities"]) == 60  # H89: +10 governance caps
-    assert len(cov["unk_capabilities"]) == 14
+    assert len(cov["unk_capabilities"]) == 11  # REG-15 mapped 3 twins
     assert all(u["reason"] != "MISSING" for u in cov["unk_capabilities"])
     # pillars lacking pillar-specific ACTIVE capability named (cross_cutting
     # does not satisfy a pillar).

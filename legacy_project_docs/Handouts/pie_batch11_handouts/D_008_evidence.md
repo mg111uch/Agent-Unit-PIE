@@ -84,3 +84,29 @@ git mutation was run (read-only `git diff`/`status` only); attribution
 application remains a separate gated step.
 
 TURN COMPLETE D-008-IMPL
+
+## Addendum 2026-12-19 (IMP-D58/D62 corrections, post-close)
+
+- **Wording correction (IMP-D58):** the fix touched
+  `codebase/modules/simulators/popula_dyn/ext/resources/energy.py` — an
+  approved one-line `ext/` edit. `ext/` is outside `frozen_manifest`
+  scope (freeze covers `digital_twins/` + `popula_dyn/` except `ext/`),
+  so "no frozen path touched" holds for the manifest, but the earlier
+  phrasing understated the edit. Recorded here precisely.
+- **Pre/post hashes (M-measured):** ext tree hash pre-fix
+  `2ad5c0cc7b11da17ee4ee8c2813d644b49e182442ec694fafa4dfe8f1c78e931`
+  (143 files) → post-fix
+  `0421bf2bf36071e040e3d8e60b8fe8a9cbc381b9d30f6ab2d99ca5cd40ba875f`
+  (143 files; delta = the one-line default change, reviewed).
+  Frozen manifest sha unchanged `0c6577c8a22c990a…`.
+- **Independent reviewer sign-off (M):** tests rerun (6 passed),
+  parity replay on fixed tree exact vs anchor masks, 2×2 reproduced.
+- **Acceptance status (IMP-D62):** D_008 closed as *fix verified*;
+  spec acceptance item 4 (resolve `attribution_pending` ledger pointer)
+  is explicitly DEFERRED to the gated attribution-application step
+  (draft: `D_010_attribution_application.md`) — not implied complete.
+  Any further `ext/` diff needs separate approval. (Superseded in part:
+  D_010 executed 2026-12-18, attribution applied with metrics unchanged.)
+- **Test-count sync (IMP-D67):** `tests/test_resources_mode_defaults.py`
+  now contains 7 tests (IMP-D59 cross-key additions); 6 passed at D_008
+  close, 7 passed at 2026-12-19 rerun.

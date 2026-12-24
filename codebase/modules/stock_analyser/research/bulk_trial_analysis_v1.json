@@ -1,0 +1,19 @@
+{
+  "id": "bulk_trial_analysis_v1",
+  "status": "analysis-plan-draft",
+  "created": "2026-12-23",
+  "parent": "research/bulk_trial_prereg.json",
+  "parent_sha256": "98a70775fbb4b63fba53b20c802bf3e2465e907e01125457b2d2e0cbadcc206e",
+  "note": "Analysis-time choices frozen in a NEW file without touching the registered prereg (write_or_verify_prereg refuses changed content).",
+  "event_unit": "One per (symbol, deal date) with >=1 directional BUY client after bulk and block are netted; side=+1 only.",
+  "overlap": "No second event for a symbol within 40 sessions.",
+  "entry_price": {
+    "primary": "close of the first session after the deal date (existing events.event_study)",
+    "sensitivity": "next open"
+  },
+  "promotion_guard": "Forward journal admission also needs next-open mean net92 > 0; the v1 pass rule is unchanged.",
+  "price_panel": "adj_price_wide(artifact_thresh=0.20); do NOT apply apply_corp_actions on top (it would double-adjust masked actions); entries need a real EQ bar; placebo_k=5, seed=0.",
+  "positive_years": "Calendar-year buckets with >=30 events; >=0.7 positive.",
+  "look_rule": "One evaluation when the 300th eligible event matures; if not dated by 2028-06-30, NOT MET.",
+  "missing_sessions": "Publish the gap list; MET unavailable if >10% of sessions are missing."
+}

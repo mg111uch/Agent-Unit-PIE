@@ -156,7 +156,8 @@
    "actions": [
     "pie.json_patch_lines for JSON list edits; pie.external_patch for out-of-tree sibling-repo files",
     "orchestrator jobs for heavy re-extraction: omit --type for custom entrypoints, flag-only args, --force on dedupe reruns, one heavy job at a time",
-    "live stores: mode=ro reads, logical-hash before/after; erase/expire execute only with recorded approval"
+    "live stores: mode=ro reads, logical-hash before/after; erase/expire execute only with recorded approval",
+    "attribution_store: pre-approval field-level diff; record pre/post + metrics-subset hashes unchanged; retain rollback copy or exact reconstruction; undocumented fields only via gated edit"
    ],
    "outputs": [
     "change_log"
@@ -191,7 +192,9 @@
     "pie.run_affected surgical reruns; pie.test_profile for timing claims",
     "pie.gates_run({force}) / pie.derived_regen({}) when gate or derived artefacts regenerated — expect downstream pins to stale",
     "symbol/choice refinement pass when picks were heuristic (named > filename-class > overlap > public)",
-    "filled-check via sentinel+end-marker tail, never existence alone (kernel.dev_artifacts.is_filled)"
+    "filled-check via sentinel+end-marker tail, never existence alone (kernel.dev_artifacts.is_filled)",
+    "bisection: joint ablation at first BAD commit (full factorial over candidate subsystems) before ranking single symbols",
+    "restoration claims require per-scenario mask equality at same n, not matching counts"
    ],
    "outputs": [
     "verify_report"

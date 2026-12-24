@@ -11,7 +11,7 @@
 // tries both hook name shapes so an unknown runtime API degrades to no-op.
 import { Plugin } from "@opencode/plugin"
 import { execFileSync } from "node:child_process"
-import { readFileSync } from "node:fs"
+import { readFileSync, writeFileSync } from "node:fs"
 
 // H74 mid-chat post-edit guard: warn (never block) when an edit pushes a
 // file past the 500-LOC discipline (AGENTS.md) — split or justify.
@@ -68,6 +68,19 @@ export function dupReadNote(count: number, path: string): string | null {
   )
 }
 
+// Frontend adoption nudge: a 2nd read of a shell/component file is usually
+// template/handler/store archaeology — ui_map answers it in one small call.
+export function frontendMapNote(count: number, path: string): string | null {
+  if (count !== 2) return null
+  const norm = path.replace(/\\/g, "/")
+  if (!/codebase\/frontend\/.*\.(html|htm|vue|js)$/i.test(norm)) return null
+  return (
+    `[tool-guard] FRONTEND-MAP: 2nd read of ${norm} — call ` +
+    `pie.ui_map({paths:['${norm}']}) for IDs/handlers/store bindings ` +
+    `instead of re-reading the file.`
+  )
+}
+
 export function pyDumpNote(count: number): string | null {
   if (count !== 2) return null
   return (
@@ -85,6 +98,79 @@ export function shellSearchNote(count: number): string | null {
   )
 }
 
+// 2026-12-22 second-strike escalation: at the 3rd repeat the nudge becomes a
+// block (the alternative is one call away; continuing to pay the shell tax
+// after two warnings is drift, not exploration).
+export function pyDumpBlock(count: number): string | null {
+  if (count < 3) return null
+  return `[tool-guard] BLOCKED: ${count}rd 'python -c' JSON dump this session — ` +
+    `use pie.structured_read (projection) or pie.artifact_digest (counts-first) instead.`
+}
+
+export function shellSearchBlock(count: number): string | null {
+  if (count < 3) return null
+  return `[tool-guard] BLOCKED: ${count}rd shell find/grep location search this session — ` +
+    `use native glob_search / grep_search tools instead.`
+}
+
+// 2026-12-22 long-command guard: known minutes-long entrypoints run via
+// pie.job_once (background worker) instead of blocking the turn foreground.
+const HEAVY_RE = /(research\.pattern_timeline\b|pattern_timeline\.py\b|research\.filter_(backtest|shadow)\b|filter_(backtest|shadow)\.py\b|annotate_actual|ci_local\.py[^|;&\n]*--tier\s+full)/
+
+export function heavyCommandNote(cmd: string): string | null {
+  if (!HEAVY_RE.test(cmd)) return null
+  if (/job_once/.test(cmd) || /\bnohup\b/.test(cmd) || /(^|[^&])&\s*$/.test(cmd)) return null
+  return `[tool-guard] HEAVY: minutes-long command in foreground — prefer ` +
+    `pie.job_once (background worker, returns a handle) or nohup ... & and poll.`
+}
+
+export function serverEditNote(path: string): string | null {
+  const norm = path.replace(/\\/g, "/")
+  if (!/^codebase\/agent_core\/server\/[^/]+\.py$/.test(norm)) return null
+  return `[tool-guard] SERVER-EDIT: ${norm} changed — the running backend ` +
+    `loads routes once at start; restart server.py for this to go live.`
+}
+
+// 2026-12-19 NOV-7: mid-chat token budget watchdog. Fires once per session
+// when cumulative tool-result characters cross the threshold.
+export const BUDGET_WARN_CHARS = 600_000
+
+export function budgetNote(totalChars: number, warned: boolean): string | null {
+  if (warned || totalChars < BUDGET_WARN_CHARS) return null
+  return (
+    `[tool-guard] BUDGET: tool results >${BUDGET_WARN_CHARS / 1000}k chars this session — ` +
+    `consider pie.compact_history or a fresh session; batch remaining probes into single calls.`
+  )
+}
+
+// 2026-12-19 NOV-5: drop repeated harness banners and collapse 3+ identical
+// consecutive lines before compression/slicing.
+export function stripBanners(text: string): string {
+  const kept: string[] = []
+  let condaWrapped = false
+  for (const line of text.split("\n")) {
+    if (/Loading weights:/.test(line)) continue
+    if (/^\[Server\] Active provider/.test(line)) continue
+    if (/^\[plugins\]/.test(line)) continue
+    if (/^ERROR conda\.cli/.test(line) || /^conda\.run.*failed/.test(line)) {
+      condaWrapped = true
+      continue
+    }
+    kept.push(line)
+  }
+  if (condaWrapped) kept.push("[...conda wrapper lines suppressed...]")
+  const out: string[] = []
+  for (let i = 0; i < kept.length;) {
+    let j = i + 1
+    while (j < kept.length && kept[j] === kept[i]) j++
+    const run = j - i
+    if (run >= 3) out.push(`${kept[i]}  ×${run}`)
+    else for (let k = 0; k < run; k++) out.push(kept[i])
+    i = j
+  }
+  return out.join("\n")
+}
+
 // Session-scoped adoption state (warn-once semantics).
 let smAdvanceSeen = 0
 let smNotePending = false
@@ -95,6 +181,22 @@ let pyDumpSeen = 0
 let pyDumpNotePending = false
 let shellSearchSeen = 0
 let shellSearchNotePending = false
+let heavyNotePending = false
+let repeatedTestPending = ""
+const testRuns = new Map<string, number>()
+let serverEditNoted = false
+let toolResultChars = 0
+let budgetWarned = false
+
+export function probeStampNote(path: string): string | null {
+  const norm = path.replace(/\\/g, "/")
+  if (!/\.md$/i.test(norm)) return null
+  if (!/(^|\/)runs\/batch[^/]*\//.test(norm)) return null
+  return (
+    "[probe-stamp] artifact edited — re-stamp with " +
+    "scripts/dev/probe_stamp.py --stamp before close"
+  )
+}
 
 function findTextHolder(value: unknown, minLen: number, depth = 0): Record<string, unknown> | null {
   if (depth > 6 || value === null || typeof value !== "object") return null
@@ -125,6 +227,69 @@ function appendNote(event: any, note: string): void {
   const target = holder ?? event
   const k = Object.keys(target).find((key) => typeof target[key] === "string")
   if (k) target[k] = `${target[k]}\n${note}`
+}
+
+// 2026-12-20 truncation guard: an edit that replaces many lines with a bare
+// header (or a lone declaration line) usually means the body was dropped.
+export function truncationWarn(oldString: string, newString: string): string | null {
+  const oldLines = String(oldString ?? "").split("\n").length
+  if (oldLines <= 8) return null
+  const next = String(newString ?? "").trimEnd()
+  const headerOnly = next.endsWith(":") || next.endsWith("{")
+  const singleDecl = !next.includes("\n")
+    && /^\s*(function|class|const|let|var|def)\s+[\w$]/.test(next)
+  if (!headerOnly && !singleDecl) return null
+  return `[tool-guard] TRUNCATION-WARN: replacing ${oldLines} lines with a header-only `
+    + `fragment — keep the body or split deliberately.`
+}
+
+// Post-edit syntax gate (2026-12-24): a bad edit is reverted before the next
+// tool call instead of being discovered several edits later.
+const preEdit = new Map<string, string>()
+
+export function syntaxCheck(path: string): { ok: boolean; error: string } {
+  const p = path.replace(/\\/g, "/")
+  try {
+    if (p.endsWith(".py")) {
+      execFileSync("python", ["-m", "py_compile", path], { encoding: "utf8", timeout: 120000 })
+    } else if (p.endsWith(".js")) {
+      execFileSync("node", ["--check", path], { encoding: "utf8", timeout: 120000 })
+    } else if (p.endsWith(".json")) {
+      JSON.parse(readFileSync(path, "utf8"))
+    } else {
+      return { ok: true, error: "" }
+    }
+    return { ok: true, error: "" }
+  } catch (err: any) {
+    const msg = String(err?.stderr ?? err?.message ?? "").trim().split("\n").slice(-6).join("\n")
+    return { ok: false, error: msg }
+  }
+}
+
+// Post-edit static frontend check (same code path as pie.ui_check): local
+// refs, component registration, handler/store bindings, tag/CSS balance.
+export function frontendCheck(path: string): string | null {
+  const norm = path.replace(/\\/g, "/")
+  if (!/codebase\/frontend\/.*\.(html|htm|vue|js|css)$/i.test(norm)) return null
+  try {
+    execFileSync("conda", ["run", "-n", "myenv", "python",
+      "codebase/agent_core/tools/frontend_ops.py", "--check", path],
+      { cwd: process.cwd(), encoding: "utf8", timeout: 45000 })
+    return null
+  } catch (err: any) {
+    const out = String(err?.stdout ?? err?.message ?? "")
+    const line = out.split("\n").reverse().find((l) => l.trim().startsWith("{"))
+    const detail = (line ? line.trim() : out.trim()).slice(-320)
+    return `[tool-guard] UI-CHECK-FAIL: ${norm} — ${detail} ` +
+      `(run pie.ui_check({paths:['${norm}']}) for step details).`
+  }
+}
+
+function editStringsOf(e: any): { oldString: string; newString: string } {  const a = e?.input?.args ?? e?.args ?? e?.input ?? {}
+  return {
+    oldString: String(a.oldString ?? a.old_string ?? ""),
+    newString: String(a.newString ?? a.new_string ?? ""),
+  }
 }
 
 export function commandOf(e: any): string {
@@ -187,9 +352,21 @@ export function skeletonHeader(text: string): string {
   return out.join("\n")
 }
 
-export function compressShell(text: string): string {
-  if (text.length <= 6000) return text
+export function sqliteDumpCap(text: string, maxLines = 60): string {
   const lines = text.split("\n")
+  if (lines.length <= maxLines) return text
+  const head = lines.slice(0, 40)
+  const tail = lines.slice(-10)
+  return [...head,
+    `[... ${lines.length - 50} sqlite rows suppressed by tool-guard: aggregate with GROUP BY/COUNT, or use pie.db_query_digest ...]`,
+    ...tail].join("\n")
+}
+
+export function compressShell(text: string, cmd = ""): string {
+  let cleaned = stripBanners(text)
+  if (/\bsqlite3\b/.test(cmd)) cleaned = sqliteDumpCap(cleaned)
+  if (cleaned.length <= 6000) return cleaned
+  const lines = cleaned.split("\n")
   const deduped: string[] = []
   let run = 1
   for (let i = 0; i < lines.length; i++) {
@@ -202,7 +379,7 @@ export function compressShell(text: string): string {
   if (body.length > 6000) {
     body = body.slice(0, 4000) + "\n[... compressed middle ...]\n" + body.slice(-1500)
   }
-  return body + `\n[... shell output compressed by tool-guard: ${text.length} chars -> ${body.length} ...]`
+  return body + `\n[... shell output compressed by tool-guard: ${cleaned.length} chars -> ${body.length} ...]`
 }
 
 function findBigText(value: unknown, depth = 0): Record<string, unknown> | null {
@@ -257,6 +434,24 @@ function handleAfter(event: any) {
         appendNote(event, shellSearchNote(shellSearchSeen) ?? "")
         shellSearchNotePending = false
       }
+      if (heavyNotePending) {
+        appendNote(event, "[tool-guard] HEAVY: that command class runs for minutes — prefer pie.job_once (background) next time.")
+        heavyNotePending = false
+      }
+      if (repeatedTestPending) {
+        appendNote(event, `[tool-guard] ADOPT: 3rd pytest run of ${repeatedTestPending} this session — rerun only failed nodeids (pie.run_affected / pie.gate_triage) instead of the whole file.`)
+        repeatedTestPending = ""
+      }
+      const resultHolder = findTextHolder(event?.result ?? event?.output ?? event, 0)
+      if (resultHolder) {
+        const rk = Object.keys(resultHolder).find((key) => typeof resultHolder[key] === "string")
+        if (rk) toolResultChars += String(resultHolder[rk]).length
+      }
+      const bNote = budgetNote(toolResultChars, budgetWarned)
+      if (bNote) {
+        budgetWarned = true
+        appendNote(event, bNote)
+      }
       if (["read", "Read"].includes(tool)) {
         const p = pathOf(event)
         if (p) {
@@ -264,6 +459,8 @@ function handleAfter(event: any) {
           readCounts.set(p, n)
           const note = dupReadNote(n, p)
           if (note) appendNote(event, note)
+          const fnote = frontendMapNote(n, p)
+          if (fnote) appendNote(event, fnote)
         }
       }
       if (/ci_local/.test(cmd) && derivedStalePaths.size > 0 && !derivedRegenSeen) {
@@ -297,6 +494,15 @@ function handleAfter(event: any) {
               (key) => typeof target[key] === "string")
             if (k) target[k] = `${target[k]}\n${regNote}`
           }
+          const stampNote = probeStampNote(p)
+          if (stampNote) appendNote(event, stampNote)
+          if (!serverEditNoted) {
+            const srvNote = serverEditNote(p)
+            if (srvNote) { appendNote(event, srvNote); serverEditNoted = true }
+          }
+          const { oldString, newString } = editStringsOf(event)
+          const truncWarn = truncationWarn(oldString, newString)
+          if (truncWarn) appendNote(event, truncWarn)
           const warn = locWarning(p, readFileSync(p, "utf8").split("\n").length)
           if (warn) {
             const anyHolder = findBigText(event?.result ?? event?.output ?? event)
@@ -305,8 +511,38 @@ function handleAfter(event: any) {
               (key) => typeof target[key] === "string")
             if (k) target[k] = `${target[k]}\n${warn}`
           }
+          const chk = syntaxCheck(p)
+          if (!chk.ok) {
+            const prev = preEdit.get(p)
+            if (prev != null) {
+              try {
+                writeFileSync(p, prev)
+                appendNote(event, `[tool-guard] SYNTAX-FAIL: ${p} reverted to the ` +
+                  `pre-edit content.\n${chk.error}`)
+              } catch {
+                appendNote(event, `[tool-guard] SYNTAX-FAIL: ${p} (revert failed).\n${chk.error}`)
+              }
+            } else {
+              appendNote(event, `[tool-guard] SYNTAX-FAIL: ${p}\n${chk.error}`)
+            }
+          } else {
+            const uiNote = frontendCheck(p)
+            if (uiNote) appendNote(event, uiNote)
+          }
+          preEdit.delete(p)
         }
       } catch { /* never break the tool call */ }
+    }
+    if (tool === "shell" || tool === "execute_command" || tool === "bash") {
+      // Always run the shell compressor: banners/dedupe are free, the sqlite
+      // cap matters even below the 6000-char threshold, and the long-output
+      // head+tail only engages when oversized.
+      const shellHolder = findTextHolder(event?.result ?? event?.output ?? event, 0)
+      if (shellHolder) {
+        const sk = Object.keys(shellHolder).find((k) => typeof shellHolder[k] === "string")
+        if (sk) shellHolder[sk] = compressShell(String(shellHolder[sk]), commandOf(event))
+      }
+      return
     }
     const holder = findBigText(event?.result ?? event?.output ?? event)
     if (!holder) return
@@ -322,8 +558,6 @@ function handleAfter(event: any) {
         const header = skeletonHeader(text)
         if (header) holder[key] = `[skeleton ${path}]\n${header}\n--- full content follows ---\n${text}`
       }
-    } else if (tool === "shell" || tool === "execute_command" || tool === "bash") {
-      holder[key] = compressShell(text)
     }
   } catch {
     // Hook must never break the host tool call.
@@ -345,11 +579,23 @@ function handleBefore(event: any) {
       }
       if (/python3?\s+-c\b[^|;&\n]*(json\.dumps|print\(json)/.test(cmd)) {
         pyDumpSeen++
+        const blk = pyDumpBlock(pyDumpSeen)
+        if (blk) throw new Error(blk)
         if (pyDumpNote(pyDumpSeen)) pyDumpNotePending = true
       }
       if (/(^|\|\s*|;\s*)(find\s+\S|grep\s+-[a-z]*r|rg\s+-n)\b/.test(cmd)) {
         shellSearchSeen++
+        const blk = shellSearchBlock(shellSearchSeen)
+        if (blk) throw new Error(blk)
         if (shellSearchNote(shellSearchSeen)) shellSearchNotePending = true
+      }
+      if (heavyCommandNote(cmd)) heavyNotePending = true
+      if (/\bpytest\b/.test(cmd)) {
+        const m = cmd.match(/pytest[^|;&\n]*?([\w./-]+\.py)/)
+        const key = m ? m[1] : cmd.slice(0, 40)
+        const n = (testRuns.get(key) ?? 0) + 1
+        testRuns.set(key, n)
+        if (n === 3) repeatedTestPending = key
       }
     } catch { /* adoption tracking must never break commands */ }
     if (cmd && heredocViolation(cmd)) {
@@ -370,6 +616,9 @@ function handleBefore(event: any) {
       `the freeze manifest explicitly (scripts/ops/freeze_manifest.py) only ` +
       `after the change is approved, or move the change under ext/.`,
     )
+  }
+  if (path) {
+    try { preEdit.set(path, readFileSync(path, "utf8")) } catch { /* new file */ }
   }
 }
 

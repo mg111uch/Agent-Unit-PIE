@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "id": "logic_port",
+    "goal": "Move decision/calculation logic out of frontend JS into backend Python without changing behaviour, then delete the JS logic.",
+    "determinism": "LLM writes the port; the engine enforces order. JS logic is deleted only after Python fixtures and the endpoint are green.",
+    "persistence": "in-memory by default; optional kernel workflow_states key 'logic_port:<id>'"
+  },
+  "nodes": [
+    {"id":"start","goal":"Entry - name the target logic and its JS owners","inputs":["target"],"preconditions":[],"actions":["hydrate"],"outputs":[],"success":["entered"],"failure":[],"next":["inventory"],"x":250,"y":40,"w":150,"h":60,"color":"#d4f0c0","shape":"ellipse"},
+    {"id":"inventory","goal":"List every JS function/side effect that computes state for the target; mark pure vs DOM-coupled","inputs":["target"],"preconditions":["entered"],"actions":["file_skeleton","grep_block"],"outputs":["inventory"],"success":["inventory_ready"],"failure":["not_found"],"next":["port","stop"],"x":250,"y":130,"w":170,"h":70,"color":"#e0e0ff","shape":"rect"},
+    {"id":"port","goal":"Port the pure core to a Python module mirroring exact semantics (including known quirks)","inputs":["inventory"],"preconditions":["inventory_ready"],"actions":["write_module"],"outputs":["python_module"],"success":["ported"],"failure":["blocked"],"next":["fixtures"],"x":250,"y":230,"w":170,"h":70,"color":"#fff2cc","shape":"rect"},
+    {"id":"fixtures","goal":"Hand-computed fixtures lock the port to the JS behaviour before anything consumes it","inputs":["python_module"],"preconditions":["ported"],"actions":["pytest"],"outputs":["fixtures"],"success":["fixtures_green"],"failure":["fixtures_red"],"next":["endpoint","port"],"x":250,"y":330,"w":170,"h":70,"color":"#ffffff","shape":"rect"},
+    {"id":"endpoint","goal":"Expose one server call per cursor/step returning the whole view model (no per-row round trips)","inputs":["fixtures"],"preconditions":["fixtures_green"],"actions":["paper_routes endpoint","pytest"],"outputs":["endpoint"],"success":["endpoint_green"],"failure":["endpoint_red"],"next":["js_fetch","port"],"x":250,"y":430,"w":170,"h":70,"color":"#ffe0b0","shape":"rect"},
+    {"id":"js_fetch","goal":"Replace JS computation with a fetch + paint; keep only DOM rendering and input handling","inputs":["endpoint"],"success":["wired"],"preconditions":["endpoint_green"],"actions":["edit_verify","node --check"],"outputs":["js_thin"],"failure":["js_red"],"next":["delete_js","js_fetch"],"x":250,"y":530,"w":170,"h":70,"color":"#ffd866","shape":"rect"},
+    {"id":"delete_js","goal":"Delete the superseded JS functions and dead helpers; grep proves zero references","inputs":["js_thin"],"preconditions":["wired"],"actions":["grep","node --check"],"outputs":["removed"],"success":["deleted"],"failure":["still_referenced"],"next":["parity","js_fetch"],"x":250,"y":630,"w":170,"h":70,"color":"#ffd866","shape":"rect"},
+    {"id":"parity","goal":"Parity check: Python fixtures + endpoint tests + the UI smoke pass on the same window","inputs":["removed"],"preconditions":["deleted"],"actions":["pytest","smoke"],"outputs":["parity_report"],"success":["parity_green"],"failure":["parity_red"],"next":["stop","port"],"x":250,"y":730,"w":170,"h":70,"color":"#ffffff","shape":"rect"},
+    {"id":"stop","goal":"Terminal - report files moved, tests, and what JS logic remains (if any)","inputs":[],"preconditions":[],"actions":[],"outputs":[],"success":["done"],"failure":[],"next":[],"x":250,"y":830,"w":150,"h":60,"color":"#f0c0c0","shape":"ellipse"}
+  ],
+  "edges": [
+    ["start","inventory","entered",[]],
+    ["inventory","port","inventory_ready",[]],
+    ["inventory","stop","not_found",[]],
+    ["port","fixtures","ported",[]],
+    ["fixtures","endpoint","fixtures_green",[]],
+    ["fixtures","port","fixtures_red",[]],
+    ["endpoint","js_fetch","endpoint_green",[]],
+    ["endpoint","port","endpoint_red",[]],
+    ["js_fetch","delete_js","wired",[]],
+    ["js_fetch","js_fetch","js_red",[]],
+    ["delete_js","parity","deleted",[]],
+    ["delete_js","js_fetch","still_referenced",[]],
+    ["parity","stop","parity_green",[]],
+    ["parity","port","parity_red",[]]
+  ]
+}

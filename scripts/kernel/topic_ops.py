@@ -102,8 +102,10 @@ def build_parser():
                     choices=["agree", "disagree", "neutral"])
     ps.add_argument("--confidence", type=float, default=0.9)
 
-    sub.add_parser("doctor", parents=[common],
-                   help="kernel health report (integrity, topics, logs)")
+    pd = sub.add_parser("doctor", parents=[common],
+                        help="kernel health report (integrity, topics, logs)")
+    pd.add_argument("--fix", action="store_true",
+                    help="auto-prune logs >200 before reporting")
 
     pc = sub.add_parser("check", parents=[common],
                         help="check contradictions for claims (CLI wrapper for debate detector)")
@@ -118,6 +120,12 @@ def build_parser():
     topic_arg(pd)
     pd.add_argument("--name", help="node name to delete")
     pd.add_argument("--node-id", help="node_id to delete")
+
+    pr = sub.add_parser("rename-node", parents=[common],
+                        help="rename a node's title in place (node_id/edges preserved)")
+    topic_arg(pr)
+    pr.add_argument("--name", required=True, help="current node name")
+    pr.add_argument("--new-name", required=True, help="new node name")
 
     pe2 = sub.add_parser("delete-edge", parents=[common],
                          help="delete an edge by edge-id")
@@ -143,9 +151,42 @@ def _run_batch(args):
         raise TopicStoreError(f"Invalid batch file: {e}")
     default_topic = getattr(args, "topic", None) or spec.get("topic")
     if _g(args, "dry_run"):
+        # K-COG-08 (D finding): batch dry-run must predict the real gate
+        # per node, not just count ops. Read-only: check_topic_contradiction
+        # + claim-strength check; writes nothing.
+        preview = []
+        for item in spec.get("nodes", []):
+            t = item.get("topic") or default_topic or ""
+            kind_m = (item.get("metadata") or {}).get("kind")
+            entry = {"name": item.get("name"), "topic": t,
+                     "would_block": False, "conflicts": [], "gate_error": None,
+                     "claim_strength_effective": None}
+            if kind_m in ("iteration_log", "handout_log"):
+                entry["gate_skipped"] = f"chronology_kind:{kind_m}"
+            elif t:
+                try:
+                    from kernel.hypothesis.contradiction_gate import check_topic_contradiction
+                    wb, confs = check_topic_contradiction(
+                        t, item.get("name", ""), item.get("premise", ""),
+                        item.get("metadata"))
+                    entry["would_block"] = bool(wb)
+                    entry["conflicts"] = [
+                        {k: c.get(k) for k in ("node_id", "title", "similarity", "symbolic", "duplicate_hint")}
+                        for c in confs]
+                except Exception as exc:
+                    entry["gate_error"] = f"{type(exc).__name__}:{exc}"
+            cs = (item.get("metadata") or {}).get("claim_strength")
+            if cs:
+                try:
+                    from kernel.hypothesis import claim_strength as _ladder
+                    entry["claim_strength_effective"] = _ladder.check(
+                        item["metadata"])["effective"]
+                except Exception as exc:
+                    entry["gate_error"] = f"claim_strength:{type(exc).__name__}"
+            preview.append(entry)
         n = len(spec.get("nodes", [])) + len(spec.get("edges", []))
         return [{"kind": "batch_dry_run", "topic": default_topic or "",
-                 "ops": n}]
+                 "ops": n, "gate_preview": preview}]
     changes, touched = [], set()
     for item in spec.get("nodes", []):
         t = item.get("topic") or default_topic
@@ -246,7 +287,7 @@ def run(args):
         if _g(args, "dry_run"):
             exists = ts.find_node(args.topic, args.name) is not None
             # run the gate so dry-run predicts the real verdict (would-block)
-            would_block, gate_conflicts = False, []
+            would_block, gate_conflicts, gate_error = False, [], None
             if not exists:
                 try:
                     from kernel.hypothesis.contradiction_gate import check_topic_contradiction
@@ -255,11 +296,12 @@ def run(args):
                     gate_conflicts = [
                         {k: c.get(k) for k in ("node_id", "title", "similarity", "symbolic", "duplicate_hint")}
                         for c in gate_conflicts]
-                except Exception:
-                    pass
+                except Exception as exc:
+                    gate_error = f"{type(exc).__name__}:{exc}"  # K-COG-08: never silent
             return [], [{"kind": "node_skipped" if exists else "node_added",
                           "name": args.name, "would_block": would_block,
-                          "conflicts": gate_conflicts}]
+                          "conflicts": gate_conflicts,
+                          "gate_error": gate_error if not exists else None}]
         res = ts.add_node(args.topic, node, force=getattr(args, "force", False))
         if res.get("kind") == "blocked_contradiction":
             print(f"BLOCKED: {res['reason']}\nconflicts: {res['conflicts']}\nHint: resolve prior claim(s) or re-run with --force after user approval.", file=sys.stderr)
@@ -306,6 +348,17 @@ def run(args):
             return [], [{"kind": "node_dry_run", "node_id": node_id,
                          "topic": args.topic, "edges_to_delete": counts["edges"]}]
         result = ts.delete_node(args.topic, node_id)
+        return [], [result]
+
+    if args.cmd == "rename-node":
+        node = ts.find_node(args.topic, args.name)
+        if node is None:
+            raise TopicStoreError(f"Node not found in topic {args.topic}: {args.name}")
+        if _g(args, "dry_run"):
+            return [], [{"kind": "node_rename_dry_run", "node_id": node.node_id,
+                         "topic": args.topic, "old_name": args.name,
+                         "new_name": args.new_name}]
+        result = ts.rename_node(args.topic, args.name, args.new_name)
         return [], [result]
 
     if args.cmd == "delete-edge":
@@ -376,14 +429,28 @@ def report(args, changes, contradictions):
     for pair in contradictions:
         sid = ts.emit_contradiction_signal(pair, args.topic)
         signals.append(sid)
+    # NOV-8: summary first — counts by verdict before per-item lines, so
+    # clipped output still carries the outcome (batch apply lesson).
+    _kinds = [str(c.get("kind", "")) for c in changes]
+    _summary = {
+        "total": len(_kinds),
+        "added": sum(1 for k in _kinds if k.endswith("_added")),
+        "blocked": sum(1 for k in _kinds if "blocked" in k),
+        "skipped": sum(1 for k in _kinds if "skipped" in k),
+        "dry_run": sum(1 for k in _kinds if "dry_run" in k),
+    }
     if _g(args, "json"):
         print(json.dumps({"graph": str(path) if path else None,
                           "dry_run": _g(args, "dry_run"),
+                          "summary": _summary,
                           "changes": changes,
                           "contradictions": [list(c) for c in contradictions],
                           "signal_ids": signals}, separators=(",", ":")))
         return
     if not _g(args, "quiet"):
+        print(f"  summary     : added={_summary['added']} "
+              f"blocked={_summary['blocked']} skipped={_summary['skipped']} "
+              f"dry_run={_summary['dry_run']} total={_summary['total']}")
         for c in changes:
             kind = c.get("kind", "")
             if kind == "node_dry_run":
@@ -450,19 +517,54 @@ def run_doctor(args) -> int:
     ts.hydrate(use_ro=True)
     from kernel.doctor import build_report
     report = build_report(ts)
+    try:  # K-COG-04 pins lineage (both text and JSON doctor output)
+        from kernel.validity import lineage_pins
+        report["default_pins"] = lineage_pins()
+    except Exception:
+        report["default_pins"] = {"default_pins_sha": "", "pin_count": 0}
+    fixed = None
+    if _g(args, "fix") and (report.get("log_rows") or 0) > 200:
+        before = report["log_rows"]
+        try:
+            from kernel.persistence.db import kernel_db
+            conn = kernel_db.conn
+            conn.execute("DELETE FROM logs WHERE id NOT IN "
+                         "(SELECT id FROM logs ORDER BY id DESC LIMIT 200)")
+            conn.commit()
+            after = conn.execute("SELECT COUNT(*) FROM logs").fetchone()[0]
+            report["log_rows"] = after
+            report["issues"] = [i for i in report.get("issues") or []
+                                if not str(i).startswith("logs table has")]
+            if "actionable_issues" in report:
+                report["actionable_issues"] = [
+                    i for i in report["actionable_issues"]
+                    if not str(i).startswith("logs table has")]
+            if "issue_details" in report:
+                report["issue_details"] = [
+                    d for d in report["issue_details"]
+                    if d.get("code") != "LOGS_OVER_LIMIT"]
+            fixed = f"{before}->{after}"
+        except Exception as e:
+            fixed = f"error: {type(e).__name__}: {e}"
     journal = report["db_journal_mode"]
     busy_ms = report["db_busy_timeout_ms"]
     lock_probe = report["db_write_probe"]
     issues = report["issues"]
+    actionable = report.get("actionable_issues", issues)
+    deferred = report.get("deferred_issues", [])
     integrity, logs_n = report["db_integrity"], report["log_rows"]
     signals, topics_out = report["contradiction_signals"], report["topics"]
     if _g(args, "json"):
+        if fixed is not None:
+            report["log_prune"] = fixed
         print(json.dumps(report, separators=(",", ":")))
     else:
         print("KERNEL DOCTOR")
         print(f"  db integrity : {integrity}")
         print(f"  log rows     : {logs_n}"
               f"{'  (>200: prune suggested)' if logs_n > 200 else ''}")
+        if fixed is not None:
+            print(f"  log prune    : {fixed}")
         print(f"  signals      : {signals} contradiction_detected_*")
         print(f"  db           : journal={journal} busy_timeout={busy_ms}ms "
               f"write_probe={lock_probe}")
@@ -476,14 +578,25 @@ def run_doctor(args) -> int:
                   f"{rcounts.get('DEPRECATED', 0)})")
             print(f"  deprecate    : {len(reg.get('deprecation_candidates', []))} "
                   f"DORMANT entries with no consumer")
+        _stale = report.get("registry_stale") or {}
+        if _stale.get("unverified_over_90d"):
+            print(f"  registry stale: {_stale['unverified_over_90d']} entr(ies) "
+                  f"unverified >90d (oldest: {', '.join(_stale.get('oldest_ids') or [])})")
+        _pins = report.get("default_pins") or {}
+        print(f"  default pins : sha={_pins.get('default_pins_sha') or '(none)'} "
+              f"pins={_pins.get('pin_count', 0)}")
         for t in topics_out:
             print(f"  topic {t['topic']}: {t['nodes']}n/{t['edges']}e | "
                   f"export={t['export']} | dangling={t['dangling']}")
-        for i in issues:
+        for i in actionable:
             print(f"  ISSUE: {i}")
+        for i in deferred:
+            print(f"  DEFERRED (human gate): {i}")
         print(f"  {_DOCS_HINT}")
-        print(f"overall: {'ISSUES' if issues else 'OK'}")
-    return 1 if issues else 0
+        overall = ("ISSUES" if actionable else
+                   f"OK (deferred: {len(deferred)})" if deferred else "OK")
+        print(f"overall: {overall}")
+    return 1 if report.get("actionable_issues", actionable) else 0
 
 
 def main():

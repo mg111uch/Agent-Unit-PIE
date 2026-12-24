@@ -20,6 +20,14 @@ function skeleton(text: string): string {
   return out.join("\n")
 }
 
+const _hashByPath = new Map<string, number>()
+
+export function contentHash(text: string): number {
+  let h = 5381
+  for (let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) >>> 0
+  return h
+}
+
 function findBigText(value: unknown, depth: number): Record<string, unknown> | null {
   if (depth > 6 || value === null || typeof value !== "object") return null
   if (Array.isArray(value)) {
@@ -57,7 +65,13 @@ export default Plugin.define({
         const text = holder[key] as string
         const header = skeleton(text)
         if (!header) return
-        holder[key] = `[skeleton ${path}]\n${header}\n--- full content follows ---\n${text}`
+        const h = contentHash(text)
+        const prev = _hashByPath.get(path)
+        _hashByPath.set(path, h)
+        const changed = prev !== undefined && prev !== h
+          ? `\n[skeleton] ${path} changed since your last read this session — section lines above are current.`
+          : ""
+        holder[key] = `[skeleton ${path}]\n${header}${changed}\n--- full content follows ---\n${text}`
       } catch {
         // Hook must never break the host tool call.
       }

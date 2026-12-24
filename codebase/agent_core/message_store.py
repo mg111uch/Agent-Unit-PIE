@@ -49,13 +49,25 @@ DB_PATH = str(_PROJECT_ROOT / "data" / "logs" / "agent_sessions.db")
 
 class MessageStore:
     def __init__(self, db_path: str = DB_PATH):
+        # Lazy connection (ARCH-D05): constructing/importing the store must
+        # not open the live DB — opening happens on first use via _conn.
         self._db_path = db_path
-        self._lock = threading.Lock()
-        os.makedirs(os.path.dirname(db_path) or ".", exist_ok=True)
-        self._conn = sqlite3.connect(db_path, check_same_thread=False)
-        self._conn.execute("PRAGMA journal_mode=WAL")
-        self._conn.execute("PRAGMA foreign_keys=ON")
-        self._init_db()
+        self._lock = threading.RLock()
+        self._conn_impl = None
+
+    @property
+    def _conn(self):
+        if self._conn_impl is None:
+            os.makedirs(os.path.dirname(self._db_path) or ".", exist_ok=True)
+            self._conn_impl = sqlite3.connect(self._db_path, check_same_thread=False)
+            self._conn_impl.execute("PRAGMA journal_mode=WAL")
+            self._conn_impl.execute("PRAGMA foreign_keys=ON")
+            self._init_db()
+        return self._conn_impl
+
+    @_conn.setter
+    def _conn(self, value):
+        self._conn_impl = value
 
     def _init_db(self):
         with self._lock:

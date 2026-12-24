@@ -99,7 +99,7 @@ Import contracts **cannot see**: HTTP/SQL strings, dynamic `__import__`/importli
 | KRN-02 | S2 | closure:KRN-02 | VERIFIED | explain(factory_1) paths=1 city_summary={'requires': 1, 'serves': 1} |
 | KRN-03 | S2 | closure:KRN-03 | VERIFIED | corpus=10 pos=7 neg=3 fn_rate=0.571 fp_rate=0.0 sidecar_only=True |
 | KRN-04 | S2 | closure:KRN-04 | VERIFIED | scratch KernelDB busy_timeout=5000 journal_mode=wal |
-| KRN-05 | S2 | closure:KRN-05 | VERIFIED | usage.md Last verified=2026-12-04 age_days=13 smoke_kernel.py present=True |
+| KRN-05 | S2 | closure:KRN-05 | VERIFIED | usage.md Last verified=2026-12-04 age_days=20 smoke_kernel.py present=True |
 | KRN-06 | S2 | closure:KRN-06 | VERIFIED | overstated -> HYPOTHESIS (downgraded=True); legit -> VALIDATED_OOS ok=True |
 | KRN-08 | S1 | closure:KRN-08 | VERIFIED | episodic retrieval reads kernel.db across restart {'persisted_fallback': True, 'kernel_list_ro': True, 'kernel_load_ro': True} |
 | SIM-01 | S1 | closure:SIM-01 | PARTIAL | scale_invariance API + level_drift([1.774, 1.773, 1.776]) ratio=1.001 ok=True; stored baselines not re-derived (sim rerun out of probe scope) |
@@ -118,7 +118,7 @@ Import contracts **cannot see**: HTTP/SQL strings, dynamic `__import__`/importli
 | OPS-03 | S2 | closure:OPS-03 | VERIFIED | scan detects planted key=True .env.example hits=[] FF JWT<32 refusal present=True |
 | OPS-04 | S2 | closure:OPS-04 | VERIFIED | hash-chain machinery verified=True (scratch tamper detected at row 2); live audit rows=471 chained=0 legacy_unlinked=471; H77 decision stores scratch_ok=True ta |
 | OPS-07 | S2 | closure:OPS-07 | VERIFIED | Budget(10 tok).add(20).exceeded=True; CostLog scratch task_totals={'task_id': 'task_h71', 'calls': 1, 'tokens': 12, 'input_tokens': 5, 'output_tokens': 7, 'inr' |
-| DOC-03 | S2 | closure:DOC-03 | VERIFIED | 'vendoring deferred' present=False; usage Last verified=2026-12-04 (age 13d) |
+| DOC-03 | S2 | closure:DOC-03 | VERIFIED | 'vendoring deferred' present=False; usage Last verified=2026-12-04 (age 20d) |
 | STR-01 | S2 | closure:STR-01 | VERIFIED | freeze check changed=[] missing=[] extra_allowed=1 ci_wired=True |
 | STR-05 | S2 | closure:STR-05 | VERIFIED | money.live tier=3 draft tier=1 self-approve refused=True |
 

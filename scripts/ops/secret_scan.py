@@ -115,6 +115,10 @@ def scan(path: Path, root: Path) -> List[dict]:
             if not m:
                 continue
             value = m.group(1) if m.groups() else m.group(0)
+            # Code expressions (`token = path.read_text().strip()`) are calls,
+            # not literal credentials; the capture stops right before `(`.
+            if name == "assignment" and line[m.end():m.end() + 1] == "(":
+                continue
             if len(value) < min_len or _looks_placeholder(value):
                 continue
             hits.append({"file": str(path.relative_to(root)),

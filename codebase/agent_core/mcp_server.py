@@ -41,6 +41,7 @@ from agent_core.tools import registry
 from agent_core.tools.registry import CAT_FILE, CAT_KERNEL, CAT_SIM, CAT_META, CAT_SEARCH, CAT_GIT, CAT_CODE_RAG, CAT_OBSERVER, CAT_DEBATE, CAT_CHAIN, CAT_DEVELOP
 from agent_core.config import resolve_active_tool_packs, resolve_mcp_always_expose
 from agent_core.loop.executor import _normalize_tool_arg
+from agent_core.tools.tool_catalog import SEARCH_TOOL_NAMES
 from agent_core.prompts import FRAGMENT_ORDER, PROMPT_FRAGMENTS_DIR, _filter_mode_block
 
 # MCP exposure policy:
@@ -57,6 +58,7 @@ _RESULT_MAX_CHARS = int(os.environ.get("PIE_TOOL_RESULT_MAX_CHARS", "8000"))
 _RESULT_CACHE_TTL_S = float(os.environ.get("PIE_TOOL_CACHE_TTL_S", "60"))
 _CACHEABLE_TOOLS = {"session_delta", "env_probe", "structured_read", "md_outline",
                     "recon_pack", "file_skeleton", "who_imports", "tool_anatomy",
+                    "ui_map",
                     "context_budget", "compact_history", "module_profile",
                     "get_symbol", "get_symbols_meta", "search_symbols",
                     "get_callers_callees", "file_api", "atlas_status"}
@@ -88,17 +90,15 @@ def _bound_result_text(text: str, reg_name: str) -> str:
 
 
 def _always_on_categories() -> set[str]:
-    cats = {CAT_SEARCH}
-    if resolve_mcp_always_expose() == "meta":
-        cats.add(CAT_META)
-        cats.add(CAT_CHAIN)  # chains (probe_module/safe_edit/…) are meta composites; exposure lets MCP clients use safe_edit etc.
-    return cats
+    # ARCH-D04: single source in tools.exposure (was duplicated here,
+    # tool_introspect and tool_dormancy, and had drifted).
+    from agent_core.tools.exposure import always_on_categories
+    return always_on_categories()
 
 
 def _exposed_categories() -> list[str]:
-    active = set(resolve_active_tool_packs())
-    others = {CAT_KERNEL, CAT_SIM, CAT_GIT, CAT_CODE_RAG, CAT_OBSERVER, CAT_DEBATE, CAT_CHAIN, CAT_DEVELOP} & active
-    return sorted(_always_on_categories() | others)
+    from agent_core.tools.exposure import exposed_categories
+    return sorted(exposed_categories())
 
 # Active-pack tool playbooks exposed as MCP resources (pie://playbooks/<cat>).
 # Clients fetch once per session (e.g. auto-loaded into context at startup);
@@ -253,6 +253,11 @@ async def call_mcp_tool(name: str, arguments: dict[str, Any] | None) -> CallTool
             result_text, is_error = _hit[1], _hit[2]
         else:
             fn = tools[reg_name]
+            if reg_name in SEARCH_TOOL_NAMES:
+                # Discovery via MCP must only surface MCP-callable tools
+                # (exposure.py); loop-internal calls keep the enabled catalog.
+                arguments = {**(arguments or {})}
+                arguments.setdefault("surface", "mcp")
             arg = _normalize_tool_arg(reg_name, arguments or {})
             # Tools are synchronous and may run long (sims, kernel queries):
             # keep the event loop responsive (pings, other calls) via a thread.

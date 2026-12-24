@@ -39,18 +39,16 @@ const AgentStore = Vue.reactive({
   saving: false,
   treeWidth: 240,
   chatWidth: 416,
+  treeVisible: true,
   chatVisible: true,
+  viewportWidth: typeof window !== 'undefined' ? window.innerWidth : 1280,
   wordWrap: false,
   mdPreview: false,
   fileSelectMode: false,
   selectedFiles: [],
   activeProjectId: '',
   extensionView: 'editor',
-  twinVisited: false,
-  approvalsVisited: false,
-  paperVisited: false,
   plugins: [],
-  pluginVisited: {},
   pluginStatus: {},
   pluginError: {},
   pluginEnabled: {},
@@ -61,7 +59,27 @@ const _savedTree = parseInt(localStorage.getItem('agent_tree_width'), 10)
 if (_savedTree >= 120) AgentStore.treeWidth = _savedTree
 const _savedChat = parseInt(localStorage.getItem('agent_chat_width'), 10)
 if (_savedChat >= 280) AgentStore.chatWidth = _savedChat
+AgentStore.treeVisible = localStorage.getItem('agent_tree_visible') !== '0'
 AgentStore.chatVisible = localStorage.getItem('agent_chat_visible') !== '0'
+const COMPACT_BREAKPOINT = 960
+const NARROW_BREAKPOINT = 720
+AgentStore.isCompact = Vue.computed(() => AgentStore.viewportWidth < COMPACT_BREAKPOINT)
+if (AgentStore.viewportWidth < COMPACT_BREAKPOINT) AgentStore.chatVisible = false
+if (AgentStore.viewportWidth < NARROW_BREAKPOINT) AgentStore.treeVisible = false
+let wasCompact = AgentStore.viewportWidth < COMPACT_BREAKPOINT
+let wasNarrow = AgentStore.viewportWidth < NARROW_BREAKPOINT
+if (typeof window !== 'undefined') {
+  window.addEventListener('resize', () => {
+    const w = window.innerWidth
+    AgentStore.viewportWidth = w
+    const compact = w < COMPACT_BREAKPOINT
+    const narrow = w < NARROW_BREAKPOINT
+    if (compact && !wasCompact) AgentStore.chatVisible = false
+    if (narrow && !wasNarrow) AgentStore.treeVisible = false
+    wasCompact = compact
+    wasNarrow = narrow
+  })
+}
 AgentStore.wordWrap = localStorage.getItem('agent_word_wrap') === '1'
 AgentStore.mdPreview = localStorage.getItem('agent_md_preview') === '1'
 try {
@@ -71,23 +89,56 @@ try {
 }
 
 AgentStore.pluginIsEnabled = (id) => AgentStore.pluginEnabled[id] !== false
-AgentStore.setPluginEnabled = (id, on) => {
+AgentStore.setPluginEnabled = async (id, on) => {
   AgentStore.pluginEnabled[id] = !!on
   localStorage.setItem('pie_plugin_enabled', JSON.stringify(AgentStore.pluginEnabled))
+  const plugin = AgentStore.plugins.find(p => p.id === id)
+  if (!on) {
+    delete AgentStore.pluginError[id]
+    if (plugin && (plugin.autoStart || plugin.running || plugin.managed)) {
+      await AgentStore.stopPlugin(plugin)
+      if (!plugin.autoStart) delete AgentStore.pluginStatus[id]
+    }
+    if (AgentStore.extensionView === id) AgentStore.extensionView = 'editor'
+  } else if (plugin && !plugin.autoStart && AgentStore.pluginStatus[id] === 'stopped') {
+    delete AgentStore.pluginStatus[id]
+  }
+  return !!on
 }
 AgentStore.stopAllPlugins = async () => {
+  delete AgentStore.pluginError['stop-all']
   try {
     const res = await fetch('/api/plugins/stop-all', { method: 'POST' })
     const data = await res.json().catch(() => ({}))
     if (!res.ok || data.ok === false) throw new Error(data.detail || 'Could not stop plugins')
+    Object.keys(AgentStore.pluginError).forEach(k => delete AgentStore.pluginError[k])
     AgentStore.plugins.forEach(p => {
-      AgentStore.pluginStatus[p.id] = 'stopped'
-      delete AgentStore.pluginVisited[p.id]
+      if (p.autoStart) AgentStore.pluginStatus[p.id] = 'stopped'
+      else delete AgentStore.pluginStatus[p.id]
     })
     return data
   } catch (e) {
     AgentStore.pluginError['stop-all'] = String(e.message || e)
     return null
+  }
+}
+AgentStore.loadPlugins = async () => {
+  delete AgentStore.pluginError.discovery
+  try {
+    const res = await fetch('/api/plugins')
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error(data.detail || 'Could not load plugins')
+    const list = data.plugins || []
+    AgentStore.plugins = list
+    list.forEach(p => {
+      if (!p.autoStart) return
+      if (p.running) AgentStore.pluginStatus[p.id] = 'ready'
+      else if (!AgentStore.pluginStatus[p.id] || AgentStore.pluginStatus[p.id] === 'ready') {
+        AgentStore.pluginStatus[p.id] = 'stopped'
+      }
+    })
+  } catch (e) {
+    AgentStore.pluginError.discovery = String(e.message || e)
   }
 }
 
@@ -150,6 +201,11 @@ AgentStore.toggleChatVisible = () => {
   localStorage.setItem('agent_chat_visible', AgentStore.chatVisible ? '1' : '0')
 }
 
+AgentStore.toggleTreeVisible = () => {
+  AgentStore.treeVisible = !AgentStore.treeVisible
+  localStorage.setItem('agent_tree_visible', AgentStore.treeVisible ? '1' : '0')
+}
+
 AgentStore.setMdPreview = (on) => {
   AgentStore.mdPreview = !!on
   localStorage.setItem('agent_md_preview', AgentStore.mdPreview ? '1' : '0')
@@ -181,7 +237,6 @@ AgentStore.stopPlugin = async (plugin) => {
     const data = await res.json().catch(() => ({}))
     if (!res.ok || data.ok === false) throw new Error(data.detail || 'Could not stop plugin')
     AgentStore.pluginStatus[plugin.id] = 'stopped'
-    delete AgentStore.pluginVisited[plugin.id]
     return true
   } catch (e) {
     AgentStore.pluginError[plugin.id] = String(e.message || e)
@@ -193,14 +248,12 @@ AgentStore.stopPlugin = async (plugin) => {
 AgentStore.restartPlugin = async (plugin) => {
   AgentStore.pluginStatus[plugin.id] = 'starting'
   delete AgentStore.pluginError[plugin.id]
-  delete AgentStore.pluginVisited[plugin.id]
   try {
     const res = await fetch('/api/plugins/' + encodeURIComponent(plugin.id) + '/restart',
       { method: 'POST' })
     const data = await res.json().catch(() => ({}))
     if (!res.ok || data.ok === false) throw new Error(data.detail || 'Could not restart plugin')
     AgentStore.pluginStatus[plugin.id] = 'ready'
-    AgentStore.pluginVisited[plugin.id] = true
     return true
   } catch (e) {
     AgentStore.pluginStatus[plugin.id] = 'error'
@@ -209,17 +262,20 @@ AgentStore.restartPlugin = async (plugin) => {
   }
 }
 
-AgentStore.setExtensionView = async (view) => {
+AgentStore.isExtensionViewAvailable = (view) => {
   const plugin = AgentStore.plugins.find(p => p.id === view)
-  if (plugin && plugin.autoStart && AgentStore.pluginIsEnabled(view)
-      && AgentStore.pluginStatus[view] !== 'ready') {
-    if (!(await AgentStore.startPlugin(plugin))) return
+  if (plugin) return AgentStore.pluginIsEnabled(view)
+  return typeof PIE_EXTENSION_BY_ID !== 'undefined' && !!PIE_EXTENSION_BY_ID[view]
+}
+
+AgentStore.setExtensionView = async (view) => {
+  if (!AgentStore.isExtensionViewAvailable(view)) return false
+  const plugin = AgentStore.plugins.find(p => p.id === view)
+  if (plugin && plugin.autoStart && AgentStore.pluginStatus[view] !== 'ready') {
+    if (!(await AgentStore.startPlugin(plugin))) return false
   }
-  if (view === 'twin') AgentStore.twinVisited = true
-  if (view === 'approvals') AgentStore.approvalsVisited = true
-  if (view === 'paper') AgentStore.paperVisited = true
-  if (plugin) AgentStore.pluginVisited[view] = true
   AgentStore.extensionView = view
+  return true
 }
 
 // File export mode: pick several tree files and download their contents as

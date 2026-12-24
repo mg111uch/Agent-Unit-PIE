@@ -27,6 +27,9 @@ def _embed(text: str):
         return None
     if _ST_MODEL is None:
         try:
+            # NOV-4: quiet load (see vector_store._get_model).
+            os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
+            os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
             from sentence_transformers import SentenceTransformer
             _ST_MODEL = SentenceTransformer(_CACHE_PATH, local_files_only=True)
         except Exception:

@@ -21,8 +21,8 @@ in order, then report readiness (≤200 words) and wait for the task:
      diagnose in order: `mcp` SDK installed in myenv (`requirements.txt`:
      `mcp==1.30.0`)? server entry `mcp.servers.pie` in `opencode.json`
      (V2 shape, `protocol: legacy`)? one cheap live call (e.g.
-     `pie.session_delta`) proves end-to-end — verify its row incremented in
-      kernel.db `tool_stats` (input+output chars recorded since 2026-12-11).
+     `pie.session_delta`) proves end-to-end — verify via `pie.tool_stats`
+     (call_count incremented; no sqlite probe needed).
       A stale failure snapshot after
      an install fix needs a service restart (`opencode service restart`).
    - **Clash scan:** compare PIE-exposed tools against native equivalents.
@@ -36,7 +36,10 @@ in order, then report readiness (≤200 words) and wait for the task:
      `run_affected`, `session_delta`, plus Batch A–E efficiency tools
      (2026-12-11): `handout_step`, `structured_read`, `md_outline`, `env_probe`,
      `session_summary`, `context_budget`, `compact_history`, `module_profile`
-     (19 pie tools total; `structured_read` reviewed — JSON projection has no
+     (live catalog: 102 pie tools as of 2026-12-24 — enumerate via tool
+     search / `pie.tool_stats`, don't trust a fixed count; new near-overlaps
+     to flag before double-calling: `grep_block`, `safe_edit`/`edit_verify`,
+     `rename_refactor`; `structured_read` reviewed — JSON projection has no
      native equivalent, no clash). Flag any NEW clash (same capability,
      different name), any catalog tool that errors, and any denied tool
      still visible (stale catalog) to the user BEFORE proceeding — never
@@ -57,10 +60,12 @@ in order, then report readiness (≤200 words) and wait for the task:
    `PLAN_STATE.md` handout-sequence head + `decisions.json` D-states.
    Read `AGENTS.md` rules already in your context; do not re-read
    `state_brief.py`/`PLAN_STATE.md` wholesale.
-3. **Environment sanity (one probe):** direct myenv python imports
-   (`mcp`, `pint`, `hypothesis`, `importlinter`) + `scripts/dev/handout_sm.py validate`
-   + `scripts/dev/rules_registry.py --check --no-imports`. Kernel integrity
-   (`topic_ops.py doctor`) only when the task touches kernel/topics/logs.
+3. **Environment sanity (one probe):** one call `pie.env_probe` runs myenv
+   imports + `scripts/dev/handout_sm.py validate` + `scripts/dev/rules_registry.py
+   --check --no-imports` + doctor; CLI equivalent `python
+   scripts/dev/initialize_check.py` (prunes logs >200, summarizes latest
+   iteration + per-tier CI, records completion when `--record`); direct
+   myenv python only as fallback.
 4. **Workflow binding:** handout task → `handout_sm.py --handout <ID> status`
    (resume or start at `intake`; prefer `pie.handout_step` compact over shell
    status dumps); module task → research_development loop
@@ -86,12 +91,34 @@ That session accumulated **641.8k tokens**; fixed catalog/system overhead was ~3
 - **Gates:** delta tier by default (above); full only shared substrate/>7d/batch-close (fingerprint-cached + xdist). Per-tier CI records: delta/smoke/fast write `ci_local_run.<tier>.json`, full record untouched.
 - **Known defects (fixed in repo, may need host restart to take effect):** KernelDB `check_same_thread=False` (MCP worker threads previously broke `pie.handout_step` persist + `session_summary` silently — shell `handout_sm.py` remains the authoritative SM writer until the MCP service restarts); `pie.context_budget` falls back to the largest stored PIE-loop session when no live state exists (harness sessions still aren't in that store). `.opencode/plugins/tool-guard/` (skeleton-on-read, shell-output compression, freeze pre-edit block) is mock-validated only — verify it actually fires after the next harness restart; the older `read-skeleton` plugin's hook never fired for harness-direct reads.
 - **Compaction:** `pie.compact_history` between handouts; fresh session per handout past ~150k accumulated tokens. The `batch_execution` graph (Context Links #1) encodes this loop — drive it instead of re-deriving the process.
+- **Script placement (2026-12-22):** reusable analysis/probe/harness scripts belong in the repo (`scripts/dev/scratch/` for keepable one-offs, owning module dir for permanent tools), never only in `/tmp/opencode/` — tmp is wiped on reboot and future sessions lose work (this session re-created several `/tmp` harnesses: replay-stepper, fut15, annotate-run). `/tmp` is for true one-time throwaways only; promote useful tmp scripts into the repo and register them (DATA_POLICY generated-file registry / module README).
+
+## Patterns to avoid (2026-12-22 token/time audit — read before burning tokens)
+
+- **Whole-file rereads:** never read a 300+ line file whole to change 5 lines — `pie.file_skeleton` / `pie.symbol_body` / `anchor_read` (hash-cached slices) first; repeat reads return slices, not dumps.
+- **Rebuilt harnesses:** page/script probes go through registered `ui_round` / `js_probe` / `dev_scratch` (repo-persistent), not fresh `/tmp` concat harnesses re-derived from memory.
+- **Per-candidate HTTP loops:** any loop fetching per-item data (the `days=0` scan storm) belongs server-side as one request — if a log shows N similar GETs, that loop is the bug.
+- **Foreground heavy jobs:** timeline/backtest/CI-full runs go through `pie.job_once` or background + poll; a blocking shell call is a design smell.
+- **Double verification:** sample subagent receipts (hash + one rerun probe) instead of re-running full suites the subagent already ran.
+- **Long kernel premises:** dry-run with `pie.kernel_node_check` (shared-token diagnosis) before writing; shorten premises, never force past the gate silently.
+- **Shell probing tax:** 3rd `python -c` JSON dump or shell grep search is **blocked** by tool-guard — use `pie.structured_read` / `artifact_digest` / native search tools.
+- **Compliance ≠ expectancy:** never present gate PASS rates, council numbers, or shadow cohorts as edge evidence — only pre-registered actual-entry trials count, and locked trials are never retuned in place.
 - **Non-vacuity (H71/SD-043):** a safeguard that examines nothing is RED, never skip-as-pass; a skip is AMBER-visible with reason, and dependent closures degrade instead of counting as verified. Declared per rule as `evidence_metric` + `min_evidence` (meta-guard enforced); inventory + live counts in `scripts/dev/safeguard_audit.py` and Brief §safeguards. Standing rule 19 in master handout v6.
 - **Session-optimization tools (2026-12-13, iteration 103):** `pie.handout_drive` (multi-node SM advance), `pie.gate_triage` (CI failure classification + rerun nodeids), `pie.artifact_digest` (counts-first caps for big artifacts), `pie.json_patch_lines` (validated JSON list edits), `pie.derived_regen` (derivative regen chain), `pie.fetch_once` (sha256 download cache + PDF text), `pie.harvest_facts` (mechanical post-chat fact extraction); `run_affected` dry-run preview (count + broad warning); `expectation pins` CI smoke step (pins checked pre-gate); hooks: session-digest pre-chat plugin (fires live), tool-guard post-edit LOC warn, loop finally fact harvest. MCP catalog needs a service reload to expose the new pie.* tools (native registry verified). Pitfalls + patterns: `batch_execution.md` §Pitfalls encountered H70–H74. Batch 8 additions (2026-12-14): `pie.test_profile`/`tree_hash`/`gates_run`/`external_patch`, `json_patch_lines` v2 (expanded/nested JSON), ci durations artifact, heredoc-blocker + registry-consumer + pitfall-retrieval hooks — see `system_devpt_reports/agent_core/batch8_session_optimization_suggestions_2026-12-14.md` §8 status.
 
-## Modules (co-development — task source is each module's status.md, not here)
+- **Full timeline regeneration is operator-triggered:** after adding patterns/indicators, do NOT kick a full timeline regeneration on your own. Lazy 60-session chunks serve the replay UI; the full JSON+DB rebuild (7–10 min, ~300MB) runs only when the operator asks (`/api/paper/manual/timeline/generate-full` or `scripts/dev/scratch/regen_pattern_timeline.sh`).
+- **Raw DB dumps:** never `sqlite3 ... SELECT ...` a large result set into the chat. Aggregate first (`GROUP BY`, counts) or cap rows; a 400-row timeline dump was the session's biggest single token sink.
+- **Whole-file reads for small edits:** >300-line files go `md_outline`/`file_skeleton` → `anchor_read`; after an edit use `file_diff`, never a full re-read.
+- **Retrying a big edit after an interrupted tool call** without first checking file state (grep/compile): this session deleted two `def` lines by blind retry.
+- **`sed` by line numbers** for structural edits; splice by anchored text or a validated script.
+- **Full test files after trivial edits:** run affected nodeids only (`run_affected`/`gate_triage`).
+- **Chained noisy shell** (`cmd1; cmd2; echo`) and repeated `conda run` startups: one purpose per call.
+- **Ad-hoc data formats without a decoder test** (HDE2's lossy pattern column): round-trip before shipping.
+- **Starting a second heavy job** while one is running, or a heavy job without operator ask.
+- **Writing to a numbered module file without checking it exists:** `ls` the exact path first. Assuming the next number is free destroyed `harness_tools5.py` and `harness_tools7.py` in one session (recovered from `code_rag.db` + loose git objects, but only after a long detour). Overwrites are silent; write tool does not warn.
+- **Trusting a `.pyc` as a backup:** importing the clobbered module overwrote the only compiled copy of the original.
 
-| Module | Simulator | Task source (Next) | Roadmap | Shipped docs |
+## Modules (co-development — task source is each module's status.md, not here)| Module | Simulator | Task source (Next) | Roadmap | Shipped docs |
 |---|---|---|---|---|
 | Population sim | `popula_dyn` | `system_devpt_reports/populaDyn_simu/status.md` → Next | `system_devpt_reports/populaDyn_simu/roadmap.md` | `.../populaDyn_simu/README.md` |
 | Stock analyser | `stock_analyser` | `system_devpt_reports/stock_analyser/status.md` → Next | `system_devpt_reports/stock_analyser/roadmap.md` | `.../stock_analyser/README.md` |
@@ -144,7 +171,7 @@ State: **`council_cycle:batch11` SM at `h_author`**; diagram (operator console
 **Council** tab) done through `c_synth`, current = H authors final handouts.
 Blind M/G/X arch reviews, G+X implementations, X verify/reconcile, and C's
 two-pass synthesis are all complete and frozen in
-`system_devpt_reports/sim_twn/batch_authoring/runs/batch11/` (start with
+`batch_authoring/runs/batch11/` (start with
 `CONSOLIDATED_REVIEW.md` + `C_SYNTHESIS.md` §6 statuses). New-agent path:
 `data/workflows/council_cycle.md` → SM status → your node's section.
 
@@ -194,9 +221,57 @@ attribution NOT applied to `h88_reconciliation.json` (pointer key added
 IMP-D48; mask-equality proof IMP-D47). **Packet B design complete (D_007,
 iteration 126)** — named KernelDB/retrieval interfaces, negative control,
 R-05 scoreable, falsification target; implementation NOT authorized.
-Next decisions (operator): Packet B implementation approval (separate
-entry in D_003 Operator records), fix-direction handout
-(legacy-by-default vs explicit modes, IMP-D50 constraints).
+**Packet B implemented (D_009, iteration 128)** — sink-only fixture loop
+observed synthetic (score 0.75 rank1, control discrimination, cleanup SQL
+proof; decision `D007_DECISION.json`). **Fix implemented (D_008, iteration
+127)** — absent `resources` block now defaults legacy (one-line
+`normalize_mode` default); archived parity masks exact (M-verified);
+attribution application to `h88_reconciliation.json` still gated.
+Next decisions (operator): attribution application, REG-01..26
+dispositions, Claude optional review.
+**Update 2026-12-19:** D_010 attribution APPLIED to
+`h88_reconciliation.json` (metrics unchanged asserted; pointer resolved;
+D sign-off requested IMP-D63). Remaining: REG-01..26 dispositions,
+Claude optional review, Batch 12 kickoff gated on open-actions index
+(IMP-D45; copy index + open IMP items to batch12 run dir).
+**Update 2026-12-19 (Batch 11 optimization round applied):** merged
+M+D optimization list (`runs/batch11/OPTIMIZATION_B11.md`) implemented —
+scripted close-check (`council_close_check.py`), kickoff gate
+(`council_turn_init --kickoff-gate`, live-verified rc=1 on batch12 pending
+operator ack), run manifest + tool card generation, shell wrappers
+(`sm_overview.py`, `tree_hash.py` — hashes match MCP exactly), IMP append
+helper, roster/standby preflight + `member_unavailable` edge in
+`council_cycle`, single-track rotation reads, ledger-check probe,
+kernel `rename-node` (topic_store + CLI, tested). Batch 12 prep files in
+`runs/batch12/` (OPEN_ACTIONS + IMP_INDEX; ack blank by design).
+Remaining: REG dispositions deferred/operator-led (see register),
+Claude review held, Batch 12 kickoff after operator ack.
+**Update 2026-12-19 (Batch 11 remainders dispositioned):** operator
+approvals applied — REG-01 precedence corrected in 00_README (CONTRACT
+§1), REG-02 owner confirmed (economy/world-accounts, no edit), REG-04
+blueprint count 55, REG-14 cross_cutting RATIFIED (decisions.json entry),
+REG-15 CCI mapped (city_state/city_series/calibration → infrastructure,
+yaml + MISSION_MAP regenerated), REG-25 AC-M06 map authored
+(`decision_rights_map.md`), REG-26 stance RATIFIED (decisions.json).
+Deferred by decision: REG-03 snapshot, REG-13 ADR-H83, REG-16 AC-M04,
+REG-05..12 ORG-D dispositions, REG-17..22 C4 owner answers (operator-led),
+REG-23 retention (counsel, operator-led), REG-24 ORG-02 bypass (undisposed).
+Batch 10 decisions also recorded 2026-12-19 (protocol amendment ADOPTED,
+strike-2 WAIT confirmed, Delhi PRO D-now/A-retained, H42 external cite,
+snapshot loss acknowledged). Claude Batch 11 review + Batch 12: HELD
+per operator. Next: Batch 11 optimization round, then Batch 12 kickoff
+gated on open-actions index.
+**Update 2026-12-19 (optimization round applied, M+D parallel):** merged
+M+D optimization lists implemented — MCP tools `handout_finish`,
+`dev_scratch`, `anchor_read`; scripts `council_close_check.py`,
+`evidence_run.py`, `probe_stamp.py`, `delegated_ro.py`,
+`consistency_ledger.py`, `bisect_replay.py`, `md_section_patch.py`,
+`register_table.py`, `handover_rollup.py` (dry-run); turn-init kickoff
+gate (live rc=1 on batch12 pending operator ack), run manifest, tool card,
+imp-append, emit-prompt, scope snapshot/check; tool-guard probe-stamp hook;
+council graph roster preflight + member_unavailable edge; kernel
+`rename-node`. 36 targeted tests pass. Batch 12 remains HELD pending
+operator ack in `runs/batch12/OPEN_ACTIONS.md`.
 
 **Update 2026-12-17 (improvements round applied):** both agents' improvement
 lists implemented (`runs/batch11/IMP_D_R1.md` has per-item status): close
@@ -207,6 +282,68 @@ enum. Restart `server.py` + `opencode service restart` to expose today's
 route/schema edits live (console picker, `allow_short`). Post-close ritual:
 ask D (persistent session `ses_d7dbf240af…`) for delta IMP suggestions after
 every handout close.
+**Update 2026-12-19 (architecture phase 1 +NOV applied, M+D parallel):**
+single exposure source (`tools/exposure.py`); lazy MessageStore/KernelDB
+handles; replay-parity CI gate (`replay_parity_check.py` in ci_local);
+catalog-stamp endpoint; ledger parity strict 88=88 (PLAN_STATE↔kernel
+sync via extended `parse_handouts`); graph-projection drift checker
+(live ok); data inventory (`data/backups` = 4.1 GiB of 5.5 GiB);
+NOV-D01..D08 (evidence_run, probe_stamp+hook, delegated_ro bridge,
+consistency_ledger, bisect_replay, turn scope, md_section_patch,
+register_table) + turn-init emit-prompt/manifest/kickoff-gate.
+36+21 targeted tests pass. Remaining: Phase-2 larges (ledger-generated
+PLAN_STATE migration, MCP/FastAPI unification, data split execution),
+REG dispositions, Claude review + Batch 12 held.
+**Update 2026-12-19 (Gemini ARCH-OPT follow-up implemented, M+D):**
+Gemini return checked in `runs/batch11/G_HELIUM_CHECK.md` (sound; Q1
+AC-M01 gates interpretation not plumbing, Q2 keep CCI PARTIALLY_ACTIVE,
+Q3 force ORG-D01/D02). Implemented in Gemini rank order: NOV-G01 pack
+`manifest` subcommand (context_pack_sm: per-section sha, excerpt flags,
+omitted IDs, highest IDs; live-flagged old pack excerpt [300,1756]);
+NOV-G02 packet_probe `--digest` (<2KiB key|val|path|sha|delta block);
+OPT-G01 tool_dormancy denominator reconciliation (live 108=99+9,
+catalog regenerated 105->108/96->99, reconciliation_ok true; ghosts 4
+separated); OPT-G02 `force_ro_probe.py` (mode=ro + schema hash, live
+kernel.db unchanged); NOV-G03 `default_guard.py` AST default pins
+(22 files scanned, 3 pinned, falsifier-tested); OPT-G03 council_close
+`classify_records` RECEIPTS vs IMP_QUEUE split; OPT-G04
+`backup_eviction_plan.py` (--no-delete: 146 candidates, 3.39 GiB
+reclaimable, 39 UNSAFE_TO_EVICT, deleted=0). PLUS Gemini's 2 catches:
+D_010 PLAN_STATE row added + kernel synced (ledger parity strict
+89=89 rc0); ci_local now wires graph_projection_check +
+ledger_parity --strict (joining replay_parity). Combined context +
+prompt: `runs/batch11/PIE-GEMINI-OPT-2026-12-19.md`,
+`GEMINI_ARCH_OPT_PROMPT.md`. 43 targeted tests pass. Still held:
+Claude Batch-11 review, Batch 12, REG-23 counsel items.
+**Update 2026-12-19 (kernel cognition wave, Savant+D consulted):**
+proposal + both returns in `system_devpt_reports/kernel/
+COGNITION_AND_COUNCIL_KERNEL_INTEGRATION.md` +
+`COUNCIL_CONSULTATION_COG.md` (persistent sessions: D
+`ses_d7dbf240af…`, Savant `ses_d7290447…` on subq-savant-1.4-free —
+reuse both). **Subagent roster constraint (operator, 2026-12-19):
+keep exactly these two persistent; do NOT summon a third subagent
+without explicit operator ask first.** Done: F-04 capability projection repaired (parity ok:true);
+logs pruned 402→200; K-COG-08 claim_strength enforced on topic writes +
+loud gate (topic_store) + batch dry-run gate_preview (topic_ops);
+fact metadata repaired live (202/202, 145 review_required queue,
+backup in /tmp/opencode/kernel_pre_repair_20261219.db);
+`kernel_topic_pack.py` exporter + `proposal_validate.py` (Savant,
+pilot dry-run DB-unchanged proven 995→995). Next wave by merged rank:
+council-verdict pilot on ≤5 review_required facts, K-COG-04 defaults
+lineage, K-COG-02 hierarchy wiring (module exists, DORMANT), K-COG-03
+gate corpus, responsibility→capability mapping (organism seam),
+K-COG-07/05 gated. 13 cog tests pass. Backup timer/OFF_MACHINE still
+operator-held (doctor ISSUES remain there by design).
+**Update 2026-12-19 (queryable memory slice 1):** design in
+`system_devpt_reports/kernel/QUERYABLE_MEMORY.md`; `kernel_query.py`
+(Savant) live — topic/kind/module/contains/review-required/
+handout-id/neighbors filters + features/unverified presets over 995
+nodes, facets explicit-UNK where metadata absent (370 empties remain
+the L1 backfill tail). Council pilot applied: blind Savant+D agreement
+5/5, 2 facts cleared review (145→143), record in
+`kernel/PILOT_VERDICTS.md`. K-COG-04 done (validity pins stamp +
+doctor line). K-COG-02 PAUSED by Savant smoke gate (hierarchy flat:
+0 parent links — needs semantics design, D/M).
 
 **Human decisions pending (full list `CONSOLIDATED_REVIEW.md` §4):** git
 bisection authorization (AC-G01 PARKED), gate-unfreeze for INIT_REFUSED
@@ -232,12 +369,20 @@ Status commands:
 | Kernel graph UI | `kernel_graph/README.md` | `modules/graph_rag/kernel_graph_api.py` (port 8011); `frontend/plugins/kernel_graph.json` |
 | Extension plugins | `frontend/plugins/*.json` | `agent_core/server/plugin_routes.py` (`/api/plugins` list/start/stop/stop-all; guarded startup reap of owned PIDs) |
 | Docs freshness / capability claims | each module `status.md`; `scripts/dev/render_status.py` | `validate_capabilities.py`; `report_freshness_tool` / `report_schema_check_tool` via `develop_validate` |
-| Tests & gates | `scripts/ops/run_tests.py`, `tests/` | pytest fast tier; `smoke_kernel.py`; FireFlow backend **jest** (`cd backend && npm test`) plus bun-only pure suites (`bun test tests/`); no frontend/Playwright tests. **Test-tier policy (TST-03/H80):** no test leaves CI permanently — demote to `slow` tier (weekly orchestrator job `slow-tests`, Brief RED-stale >14d, guard `scripts/dev/check_test_tiers.py`) or retire only via `test_retirements.json` entry; `legacy_project_docs/tests/` is not retirement |
+| Tests & gates | `scripts/ops/run_tests.py`, `tests/` | pytest fast tier; `smoke_kernel.py`; FireFlow backend **jest** (`cd backend && npm test`) plus bun-only pure suites (`bun test tests/`); no frontend/Playwright tests. **Test-tier policy (TST-03/H80):** no test leaves CI permanently — demote to `slow` tier (weekly orchestrator job `slow-tests`, Brief RED-stale >14d, guard `scripts/dev/check_test_tiers.py`) or retire only via `test_retirements.json` entry; `legacy_project_docs/tests/` is not retirement. **Ledger/ops:** canonical test ledger `scripts/ops/test_ledger.py` → `system_devpt_reports/sim_twn/test_ledger.json` (never hand-edit), gate `scripts/ops/test_gate.py`, MCP `test_ledger_status`, `ci_local` delta skips/recording; guarded tier CLI `scripts/dev/test_tier_ops.py slow\|retire\|check` (dry-run default); weekly prune job `test-ledger-prune` + `deploy/pie-test-ledger-prune.{service,timer}` (disabled/operator-gated) |
 | Handout lifecycle | `data/workflows/handout_implementation.md`, `scripts/dev/handout_sm.py` | state-machine driver (`status/advance/reset/validate`, key `handout:<ID>`); close-out via `pie.close_handout`; long jobs via orchestrator queue (above) |
 | Fresh-session initialize | §Initialize protocol above | MCP/native tool audit + clash flagging, `pie.session_delta` hydration, env sanity probes |
 | Ops / safety | `scripts/ops/healthcheck.py`, `secret_scan.py`, `check_freeze.py` + `data/workflows/freeze.json`, `backup.py`, `check_db_copy.py`, `commit_guard.py` + `commit_guard.json` (`install_commit_guard.py` installs the local hook) | Durability/containment: online backups + sha256 + restore drill shipped (H40/H45/H50); per-set freshness (data/workspace/fireflow) + single FireFlow resolver `paths.fireflow()` with unresolved=red (H66/SIG-01); **off-machine UNSATISFIED (D1 deferred)** — git is not a backup, remote public by decision (DUR-02 loophole). Full runbook + archaeology: `kernel/usage.md` §Durability (this cell intentionally carries no history). |
 | Master maps | `00_README_master.md`, `02_roadmap_master.md`, `03_loopholes_and_suggestions.md`, `04_iteration_log.md`, `05_implementation_plan.md` | status/next-task lookup only |
 | External modules | §5–15 descriptors above | FireFlow / control-works use their in-repo `roadmap.md` `Now` marker and descriptor commands |
+
+### Test ledger, gate & guarded demotion (TST-03/H80, 2026-12-24)
+
+- **Canonical ledger:** `scripts/ops/test_ledger.py` (`show|record|prune`) writes `system_devpt_reports/sim_twn/test_ledger.json` (schema `test_ledger/1`); missing must be created via script, never hand-edited (generated-file registry `DATA_POLICY.md`).
+- **Gate & status:** `scripts/ops/test_gate.py` gates redundant test runs from the ledger; MCP `test_ledger_status` reports status; `ci_local` delta tier skips ledger-fresh affected tests via `test_gate` and records per-test/per-CI history (`--no-record` opts out).
+- **Guarded tier CLI:** `scripts/dev/test_tier_ops.py slow <paths>|retire <paths> --reason --replacement --approver [--date]|check` is dry-run by default; `--apply` executes. `slow` inserts module-level `pytestmark = pytest.mark.slow`; `retire` requires a live-under-`tests/` source, moves it to `legacy_project_docs/tests/`, and atomically appends a validated `test_retirements.json` entry (with `live_imports`). `check` calls `scripts/dev/check_test_tiers.py`.
+- **Scheduled pruning:** orchestrator job `test-ledger-prune` (`test_ledger.py prune --max-age-days 90`, resource_class `light`, timeout 300s) driven by weekly `deploy/pie-test-ledger-prune.timer` (Sun 03:45 local, persistent, jitter 600s) + service (submit then worker `--once`). Both units ship **disabled/operator-gated** (comments in unit files).
+- **Demotion criteria (applied today):** proven slow (>15s measured in `system_devpt_reports/sim_twn/ci_durations.txt`), not in `ci_local.FAST_TESTS`, not already slow/demoted, and non-critical to the fast tier. Evidence (`test_profile`): `test_h85_audit.py` 32.2s / 6 tests (fast=false, slow=0); `test_ci_tiers.py` 17.1s / 5 tests (fast=false, slow=0). Applied via `conda run -n myenv python scripts/dev/test_tier_ops.py slow tests/test_h85_audit.py tests/test_ci_tiers.py --apply`.
 
 ## Module READMEs & loophole closure map
 

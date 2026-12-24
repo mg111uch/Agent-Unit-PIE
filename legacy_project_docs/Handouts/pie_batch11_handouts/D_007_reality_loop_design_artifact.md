@@ -146,6 +146,13 @@ fixture node, the negative control fails (non-compliant). Missing
 filtering would not discriminate. Implementation must record both result IDs
 and pass/fail in `D007_DECISION.json`.
 
+**Discrimination framing (IMP-D60, corrected after D_009 execution):** the
+control property is *discrimination*, not corpus-wide exclusivity —
+un-simulated corpus nodes (no `observation.simulator`) legitimately pass
+`_valid_for_retrieval` and may also return. Pass condition: fixture node
+present AND control absent under `popula_dyn` query; control present AND
+fixture absent under `control_engine` query; absent-term query empty.
+
 **Extended assertions (IMP-D55):** the decision record must assert
 `fact_truth=="synthetic_fixture"`; ledger + reconciliation file sha256
 recorded before/after the run and asserted unchanged; post-run cleanup

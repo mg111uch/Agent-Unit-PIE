@@ -1,11 +1,11 @@
 {
- "attribution_pending": {
+ "attribution": {
   "commit": "787545e",
   "diff_analysis": "legacy_project_docs/Handouts/pie_batch11_handouts/D_006_diff_analysis.md",
   "evidence": "legacy_project_docs/Handouts/pie_batch11_handouts/D_006_evidence.md",
   "mechanism": "Energy+Material systems default demand mode when config has no resources block (archived config) at 787545e; both-legacy ablation restores anchor masks exactly",
   "preregistration_sha256": "a8b1c7aaa43cf2ede493955d6e5bd723967544aeba6d2beb9619b92b2f4c9736",
-  "status": "PENDING-ATTRIBUTION (IMP-D48, added 2026-12-18; metrics above unchanged)"
+  "status": "ATTRIBUTED (D_006, iteration 125)"
  },
  "handout": "H88",
  "preregistration": "system_devpt_reports/sim_twn/H88_preregistration.md",

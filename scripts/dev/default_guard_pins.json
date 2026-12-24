@@ -1,0 +1,31 @@
+{
+  "defaults": {
+    "gates/ledger.py::gate_slices:get(countries)": {
+      "file": "gates/ledger.py",
+      "key": "gates/ledger.py::gate_slices:get(countries)",
+      "kind": "get",
+      "name": "countries",
+      "symbol": "gates/ledger.py::gate_slices:get(countries)",
+      "value": "all"
+    },
+    "gates/ledger.py::sourcing_slices:get(countries)": {
+      "file": "gates/ledger.py",
+      "key": "gates/ledger.py::sourcing_slices:get(countries)",
+      "kind": "get",
+      "name": "countries",
+      "symbol": "gates/ledger.py::sourcing_slices:get(countries)",
+      "value": "all"
+    },
+    "resources/energy.py::normalize_mode(default)": {
+      "file": "resources/energy.py",
+      "key": "resources/energy.py::normalize_mode(default)",
+      "kind": "param",
+      "name": "default",
+      "symbol": "resources/energy.py::normalize_mode(default)",
+      "value": "legacy"
+    }
+  },
+  "generated_by": "scripts/dev/default_guard.py",
+  "root": "codebase/modules/simulators/popula_dyn/ext",
+  "schema": "pie-default-guard/1"
+}

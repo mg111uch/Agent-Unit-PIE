@@ -390,6 +390,41 @@ $('saveToken').onclick = () => {
   loadView(state.view);
 };
 $('refresh').onclick = () => loadView(state.view);
+$('restartServer').onclick = async () => {
+  if (!confirm('Restart the backend server? In-flight requests will drop for a few seconds.')) return;
+  const btn = $('restartServer');
+  btn.disabled = true;
+  let before = null;
+  try { before = await api('/api/operator/catalog-stamp'); } catch (e) { /* stamp is best-effort */ }
+  let mode = '?';
+  try {
+    const out = await api('/api/operator/server/restart', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ confirm: true }),
+    });
+    mode = out.mode || '?';
+    if (out.note) $('msg').textContent = out.note;
+  } catch (e) {
+    // exec mode can drop the connection after the response is sent: keep polling.
+    mode = 'unknown (connection dropped)';
+  }
+  $('msg').className = '';
+  $('msg').textContent = 'Restarting… waiting for the server to come back.';
+  for (let i = 0; i < 20; i++) {
+    await new Promise((r) => setTimeout(r, 1000));
+    try {
+      const s = await api('/api/operator/catalog-stamp');
+      $('msg').textContent = `Server restarted · mode ${mode} · generation ${before?.generation ?? '?'} → ${s.generation} · catalog ${s.hash}`;
+      loadView(state.view);
+      btn.disabled = false;
+      return;
+    } catch (e) { /* not back yet */ }
+  }
+  $('msg').className = 'error';
+  $('msg').textContent = 'Server did not come back within 20s — check manually (python codebase/server.py or systemctl status pie).';
+  btn.disabled = false;
+};
 $('drawerClose').onclick = () => { $('drawer').hidden = true; };
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !$('drawer').hidden) $('drawer').hidden = true;

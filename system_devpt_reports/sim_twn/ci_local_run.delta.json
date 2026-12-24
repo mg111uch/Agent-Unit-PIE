@@ -1,29 +1,27 @@
 {
  "schema": "ci_local/1",
  "tier": "delta",
- "generated_at": "2026-12-17T05:53:48+00:00",
- "commit": "c088690",
+ "generated_at": "2026-12-24T07:36:29+00:00",
+ "commit": "200a53c",
  "host": "piebook",
- "overall": "fail",
- "failed": [
-  "delta affected tests"
- ],
+ "overall": "pass",
+ "failed": [],
  "steps": [
   {
    "name": "secret scan (OPS-03)",
    "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/secret_scan.py",
    "rc": 0,
    "status": "pass",
-   "duration_s": 1.4,
-   "summary": "0 hit(s); files_scanned=2380"
+   "duration_s": 1.5,
+   "summary": "0 hit(s); files_scanned=2822"
   },
   {
    "name": "containment guard (H45)",
    "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/ops/commit_guard.py --tracked --baseline",
    "rc": 0,
    "status": "pass",
-   "duration_s": 1.1,
-   "summary": "5 skipped; commit guard [tracked]: 1717 checked, 0 blocked, 5 skipped (max 262144 B / 500 LOC)"
+   "duration_s": 1.4,
+   "summary": "6 skipped; commit guard [tracked]: 2061 checked, 0 blocked, 6 skipped (max 262144 B / 500 LOC)"
   },
   {
    "name": "path check (OPS-06)",
@@ -47,7 +45,7 @@
    "rc": 0,
    "status": "pass",
    "duration_s": 0.2,
-   "summary": "0 finding(s); files_scanned=949"
+   "summary": "0 finding(s); files_scanned=1090"
   },
   {
    "name": "store coverage guard (H60)",
@@ -62,16 +60,40 @@
    "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python -m pytest -q",
    "rc": 0,
    "status": "pass",
-   "duration_s": 6.4,
-   "summary": "8 passed; ........                                                                 [100%] | 8 passed in 6.15s"
+   "duration_s": 5.6,
+   "summary": "8 passed; ........                                                                 [100%] | 8 passed in 5.34s"
   },
   {
    "name": "doc parity gate (F-05)",
-   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/doc_parity_gate.py --check",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/doc_parity_gate.py --check --min-pass",
    "rc": 0,
    "status": "pass",
-   "duration_s": 1.0,
-   "summary": "| kernel | VERIFY | 91 | 0 | 0 | 1 | | | kernel_graph | PASS | 3 | 0 | 0 | 0 | | | populaDyn_simu | VERIFY | 25 | 0 | 0 | 1 | | | sim_twn | PASS | 2 | 0 | 0 | 0 | | | stock_analyser | PASS | 67 | 0 | 0 | 0 | | | virtual_silicon | PASS | 10 | 0 | 0 | 0 |"
+   "duration_s": 0.2,
+   "summary": "| kernel | VERIFY | 93 | 0 | 0 | 1 | | | kernel_graph | PASS | 3 | 0 | 0 | 0 | | | populaDyn_simu | VERIFY | 25 | 0 | 0 | 1 | | | sim_twn | PASS | 10 | 0 | 0 | 0 | | | stock_analyser | PASS | 77 | 0 | 0 | 0 | | | virtual_silicon | PASS | 10 | 0 | 0 | 0 |"
+  },
+  {
+   "name": "archived replay parity (D_006)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/replay_parity_check.py",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.8,
+   "summary": "   \"count\": 390, |    \"mask_sha256_16\": \"101cbfe82d3d57e1\" |   }, |   \"final_multiple_sha256_16\": \"5a45ecc216985bd0\" |  } | }"
+  },
+  {
+   "name": "graph projection drift (ARCH-D07)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/graph_projection_check.py --graph data/workflows/council_cycle.json",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.7,
+   "summary": "{ |   \"invalid_tokens\": [], |   \"missing_edges\": [], |   \"ok\": true, |   \"unreachable\": [] | }"
+  },
+  {
+   "name": "ledger parity PLAN_STATE/kernel (ARCH-D01)",
+   "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/ledger_parity_check.py --strict",
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 0.0,
+   "summary": " \"plan_state_count\": 89, |  \"kernel_handout_log_count\": 89, |  \"missing_in_kernel\": [], |  \"missing_in_plan_state\": [], |  \"ok\": true | }"
   },
   {
    "name": "capability graph parity (F-04)",
@@ -79,14 +101,14 @@
    "rc": 0,
    "status": "pass",
    "duration_s": 0.2,
-   "summary": "  \"topic\": \"capabilities\", |   \"expected\": \"fa2771e11da4\", |   \"found\": \"fa2771e11da4\", |   \"capabilities\": 88, |   \"claims\": 37 | }"
+   "summary": "  \"topic\": \"capabilities\", |   \"expected\": \"6a95f0d31324\", |   \"found\": \"6a95f0d31324\", |   \"capabilities\": 88, |   \"claims\": 37 | }"
   },
   {
    "name": "deliverable existence audit (H85)",
    "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/check_deliverables.py --check",
    "rc": 0,
    "status": "pass",
-   "duration_s": 19.9,
+   "duration_s": 18.4,
    "summary": "deliverable audit guard: PASS"
   },
   {
@@ -102,40 +124,41 @@
    "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/rules_registry.py --check",
    "rc": 0,
    "status": "pass",
-   "duration_s": 8.3,
-   "summary": "rules 55 {'ENFORCED': 47, 'PARTIAL': 5, 'MANUAL': 3, 'BROKEN': 0} closures 43/43 checked, 0 unverified; cycles 3; import rc=0 | Loading weights:   0%|          | 0/103 [00:00<?, ?it/s] | Loading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 11345.19it/s]"
+   "duration_s": 9.2,
+   "summary": "rules 55 {'ENFORCED': 47, 'PARTIAL': 5, 'MANUAL': 3, 'BROKEN': 0} closures 43/43 checked, 0 unverified; cycles 3; import rc=0"
   },
   {
    "name": "expectation pins (H74)",
    "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/expectation_pins.py --check",
    "rc": 0,
    "status": "pass",
-   "duration_s": 4.9,
-   "summary": "[ok ] unk_capabilities: pinned=14 live=14 (tests/test_h72_pillars.py) | [ok ] deprecated_capabilities: pinned=11 live=11 (tests/test_h72_pillars.py) | [ok ] twin_coverage_totals: pinned=(9, 9, 2) live=(9, 9, 2) (tests/test_h74_twins.py) | expectation pins: 6/6 current | Loading weights:   0%|          | 0/103 [00:00<?, ?it/s] | Loading weights: 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 103/103 [00:00<00:00, 11027.50it/s]"
+   "duration_s": 5.3,
+   "summary": " 'security', 'mission', 'work', 'cost', 'kernel', 'index'} live={'safeguards', 'ops', 'revenue', 'tests', 'rehearsal', 'readiness', 'docs', 'rules', 'security', 'mission', 'work', 'cost', 'kernel', 'index'} (tests/test_h46_state_brief.py) | [ok ] h61_partial_subset: pinned={'SIM-01'} live={'SIM-01'} (tests/test_h61_burndown.py) | [ok ] unk_capabilities: pinned=11 live=11 (tests/test_h72_pillars.py) | [ok ] deprecated_capabilities: pinned=11 live=11 (tests/test_h72_pillars.py) | [ok ] twin_coverage_totals: pinned=(9, 9, 2) live=(9, 9, 2) (tests/test_h74_twins.py) | expectation pins: 6/6 current"
   },
   {
    "name": "architecture as-built check",
    "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python scripts/dev/architecture_asbuilt.py --check",
    "rc": 0,
    "status": "pass",
-   "duration_s": 1.1,
+   "duration_s": 1.2,
    "summary": "as-built doc current"
   },
   {
    "name": "delta affected tests",
    "cmd": "/home/manigupt/miniconda3/envs/myenv/bin/python -m pytest -q",
-   "rc": 1,
-   "status": "fail",
-   "duration_s": 45.4,
-   "summary": "327 passed; 1 failed; entic_Unit_PIE/codebase/modules/economy/pie_protocol.py:41: UserWarning: provenance stamp data_manifest_version is unversioned (unset): set it in data/economy/provenance.json (file primary) or env; outcomes stamped now carry an unknown data_manifest_version |     \"provenance\": _prov.stamp(), | -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html | =========================== short test summary info ============================ | FAILED tests/test_h89_self_map2.py::test_doc_parity_pass_increased - Assertio... | 1 failed, 327 passed, 24 warnings in 45.15s"
+   "rc": 0,
+   "status": "pass",
+   "duration_s": 2.4,
+   "summary": "7 passed; bringing up nodes... | bringing up nodes... | .......                                                                  [100%] | 7 passed in 2.11s",
+   "fingerprint": "47caf67425cafcf25e40d451c9a9ce1c"
   },
   {
    "name": "fireflow (jest + bun)",
    "cmd": "npm test + bun test tests/ (backend)",
    "rc": 0,
    "status": "pass",
-   "duration_s": 6.3,
-   "summary": "jest 87 passed/27 suites; bun 42 pass; 27 passed; (pass) SMTP blocks a remote host without the explicit opt-in [0.09ms] | (pass) rendered message carries identity, postal address and unsubscribe [0.05ms] |  42 pass |  0 fail |  188 expect() calls | Ran 42 tests across 9 files. [1324.00ms]"
+   "duration_s": 5.1,
+   "summary": "jest 87 passed/27 suites; bun 42 pass; 27 passed; (pass) SMTP blocks a remote host without the explicit opt-in [0.10ms] | (pass) rendered message carries identity, postal address and unsubscribe [0.06ms] |  42 pass |  0 fail |  188 expect() calls | Ran 42 tests across 9 files. [1223.00ms]"
   },
   {
    "name": "kernel smoke",
@@ -143,7 +166,7 @@
    "rc": 0,
    "status": "pass",
    "duration_s": 4.6,
-   "summary": "15 passed; ic node removed: argu__smoke_k_ClaimB | [2026-12-17 11:23:47] [INFO] [agent_unit_pie.semantic_memory] Semantic edge removed: edge_supersedes_RefineB_RefineA | [2026-12-17 11:23:47] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_RefineA | [2026-12-17 11:23:47] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_RefineB | [2026-12-17 11:23:47] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_PlayX | [2026-12-17 11:23:47] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_ClaimC"
+   "summary": "15 passed; ic node removed: argu__smoke_k_ClaimB | [2026-12-24 13:06:29] [INFO] [agent_unit_pie.semantic_memory] Semantic edge removed: edge_supersedes_RefineB_RefineA | [2026-12-24 13:06:29] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_RefineA | [2026-12-24 13:06:29] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_RefineB | [2026-12-24 13:06:29] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_PlayX | [2026-12-24 13:06:29] [INFO] [agent_unit_pie.semantic_memory] Semantic node removed: argu__smoke_k_ClaimC"
   }
  ],
  "skipped": []

@@ -1,7 +1,7 @@
 # Agent Sessions
 grok --resume 01a06170-e581-7360-b166-0688bfda701e
 hermes --resume 20260913_124456_cc385a
-opencode -s ses_d8d6a1a3effec6VpEosriAHV4M
+opencode -s ses_d59f729b0ffezi2KFP0PweHF1A
 
 - Control_Works docs
 
@@ -60,4 +60,11 @@ opencode -s ses_d8d6a1a3effec6VpEosriAHV4M
 - **Git commit line** 
 - iter1: MODEL hyp_pop_collapse_08 + run_policy_birth10 + infra: workflow_states persist + hypothesis hydrate + data/units/simulations migration
 
-# Develop stock analyzer
+# AI Providers
+- CrowLLM
+- Token Harbour
+- OpenKodo
+- RuncomputerAI
+
+
+

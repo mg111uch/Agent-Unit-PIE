@@ -16,6 +16,32 @@ export interface DigestInputs {
   pitfalls?: string[]
   staleServer?: string
   censusLine?: string
+  dupAppendLine?: string
+  tmpScriptsLine?: string
+}
+
+// 2026-12-22: journal duplicate rows (re-stepped auto-replace appends before
+// server dedupe) + tmp scripts at risk of vanishing on reboot.
+export function journalDupLine(csvText: string): string | undefined {
+  try {
+    const lines = csvText.split("\n").filter((l) => l.trim() && !l.startsWith("recorded_at,"))
+    if (!lines.length) return undefined
+    const seen = new Set<string>()
+    let dups = 0
+    for (const ln of lines) {
+      const c = ln.split(",")
+      const thesis = (c[9] ?? "").split(" [run:")[0].trim()
+      const key = [c[1], c[2], c[3], c[4], c[5], c[6], thesis].join("|")
+      if (seen.has(key)) dups++
+      else seen.add(key)
+    }
+    return dups ? `journal dup rows: ${dups}/${lines.length} (dedupe clean now; old rows remain)` : undefined
+  } catch { return undefined }
+}
+
+export function tmpScriptsLine(names: string[]): string | undefined {
+  const py = names.filter((n) => n.endsWith(".py"))
+  return py.length ? `tmp scripts at risk: ${py.length} in /tmp/opencode — promote reusable ones to scripts/dev/scratch/` : undefined
 }
 
 // 2026-12-17 H-a: server-staleness probe. The PIE server (server.py) loads
@@ -69,6 +95,12 @@ export function censusLine(census: any): string | undefined {
 
 const STOP = new Set(["the", "and", "with", "from", "that", "this", "please", "make", "implement", "change", "changes", "file", "files"])
 
+// 2026-12-19 NOV-6: fixed subagent roster (operator-set) + limit-awareness.
+export const SUBAGENT_ROSTER =
+  "Subagents: D ses_d7dbf240affeV9O529szn91C4m · Savant(ses_d72904472ffe5PfkuoH9aHKh6n, subq-savant-1.4-free) — roster fixed 2026-12-19, no third w/o operator ask."
+export const SUBAGENT_LIMIT =
+  "limit: if a subagent returns free-limit error, M continues solo and records it in HANDOVER"
+
 // Batch 8 pre-chat addition: retrieve the pitfalls whose text matches the
 // first prompt's keywords (static text search over the numbered pitfall
 // lists in batch_execution.md) so documented lessons fire at relevance time.
@@ -99,7 +131,11 @@ export function buildDigest(inputs: DigestInputs): string {
   if (s) lines.push(`safeguards: PASS=${s.PASS ?? "?"} RED=${s.RED ?? "?"} AMBER=${s.AMBER ?? "?"}${s.red_names?.length ? ` red=${s.red_names.join(",")}` : ""}`)
   if (inputs.staleServer) lines.push(`⚠ ${inputs.staleServer}`)
   if (inputs.censusLine) lines.push(inputs.censusLine)
+  if (inputs.dupAppendLine) lines.push(inputs.dupAppendLine)
+  if (inputs.tmpScriptsLine) lines.push(inputs.tmpScriptsLine)
   if (inputs.planTail.length) lines.push(`latest handouts: ${inputs.planTail.join(" · ")}`)
+  lines.push(SUBAGENT_ROSTER)
+  if (lines.join("\n").length + SUBAGENT_LIMIT.length + 1 <= 1400) lines.push(SUBAGENT_LIMIT)
   lines.push("tools: pie.handout_kickoff{handout,handout_path} · pie.handout_drive (batch SM advances) · pie.job_once · pie.ci_run · pie.close_handout dry-run->confirm · pie.derived_regen · pie.gate_triage")
   for (const p of inputs.pitfalls ?? []) lines.push(`pitfall: ${p}`)
   lines.push("next: pie.handout_kickoff for the active handout; pie.gate_triage on any CI failure; close via pie.close_handout")
@@ -146,8 +182,17 @@ function collectDigest(root: string, promptText = ""): string {
   } catch { /* optional */ }
   const staleServer = serverStaleNote(root)
   const census = readJson(join(root, "data/reports/shell_pattern_census.json"))
+  let dupLine: string | undefined
+  let tmpLine: string | undefined
+  try {
+    dupLine = journalDupLine(readFileSync(join(root, "data/manual_journal.csv"), "utf8"))
+  } catch { /* optional */ }
+  try {
+    tmpLine = tmpScriptsLine(readdirSync("/tmp/opencode"))
+  } catch { /* optional */ }
   return buildDigest({ ciRecords, burndown, safeguardsSummary, planTail, pitfalls,
-                       staleServer, censusLine: censusLine(census) })
+                       staleServer, censusLine: censusLine(census),
+                       dupAppendLine: dupLine, tmpScriptsLine: tmpLine })
 }
 
 export default Plugin.define({

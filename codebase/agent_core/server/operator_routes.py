@@ -1,15 +1,23 @@
-"""Operator Console read-only API.
+"""Operator Console API.
 
-Composes views from canonical documentation artefacts on request. No writes,
-no new persistence, no live-store access. Every endpoint requires auth via the
-existing `require_auth` helper; the action slice is not implemented here.
+Composes views from canonical documentation artefacts on request. Read
+endpoints are read-only; the single exception is POST
+/api/operator/server/restart (B+C hybrid self-restart, admin-only,
+operator-approved 2026-12-19). Every endpoint requires auth via the
+existing `require_auth`/`require_role` helpers.
 """
 from __future__ import annotations
 
-from fastapi import Depends, HTTPException, Query
+import os
+import subprocess
+import sys
+import threading
+import time
+
+from fastapi import Body, Depends, HTTPException, Query
 
 from agent_core.server import app
-from agent_core.server.auth import require_auth
+from agent_core.server.auth import require_auth, require_role
 from agent_core.server import operator_docs as docs
 
 STATE_BRIEF = "generated_reports/state_brief.json"
@@ -289,3 +297,52 @@ def operator_evidence(path: str = Query(..., min_length=1),
         return out
     out["evidence_label"] = "DOCUMENTED"
     return out
+
+
+# --- Server restart: B+C hybrid (operator-approved 2026-12-19) ---
+# exec (default, manual/dev runs): respond, then os.execv the same
+# interpreter+argv -> same PID/port, all modules re-import (picks up
+# code changes). systemd: delegate to systemctl (healthcheck-gated
+# unit). Mode via PIE_RESTART_MODE=exec|systemd|off; unit name via
+# PIE_SYSTEMD_UNIT (default "pie"). Admin-only + confirm + cooldown.
+_RESTART_LAST = [0.0]
+
+
+@app.post("/api/operator/server/restart")
+def operator_server_restart(body: dict = Body(...),
+                            _user: dict = Depends(require_role("admin"))):
+    if not (body or {}).get("confirm"):
+        raise HTTPException(status_code=422,
+                            detail="restart requires {\"confirm\": true}")
+    mode = os.environ.get("PIE_RESTART_MODE", "exec").strip().lower()
+    if mode == "off":
+        raise HTTPException(status_code=403,
+                            detail="server restart disabled (PIE_RESTART_MODE=off)")
+    now = time.time()
+    if now - _RESTART_LAST[0] < 10:
+        raise HTTPException(status_code=429,
+                            detail="restart cooldown: wait 10s between restarts")
+    _RESTART_LAST[0] = now
+    if mode == "systemd":
+        unit = os.environ.get("PIE_SYSTEMD_UNIT", "pie")
+        proc = subprocess.run(["systemctl", "restart", unit],
+                              capture_output=True, text=True, timeout=60)
+        if proc.returncode != 0:
+            raise HTTPException(status_code=500,
+                                detail=f"systemctl restart {unit} failed: "
+                                       f"{(proc.stderr or proc.stdout)[-300:]}")
+        return {"ok": True, "mode": "systemd", "unit": unit,
+                "note": "poll /api/operator/catalog-stamp until it responds"}
+    if mode != "exec":
+        raise HTTPException(status_code=422,
+                            detail=f"unknown PIE_RESTART_MODE: {mode!r}")
+
+    def _exec_self() -> None:
+        time.sleep(0.5)  # let the response flush before replacing the process
+        os.execv(sys.executable, [sys.executable] + sys.argv)
+
+    threading.Thread(target=_exec_self, daemon=True,
+                     name="server-self-exec").start()
+    return {"ok": True, "mode": "exec",
+            "note": "restarting via self-exec; poll "
+                    "/api/operator/catalog-stamp until it responds"}

@@ -32,6 +32,13 @@ Module contracts live next to the code:
 
 Master doc set remains `system_devpt_reports/00_README_master.md`. The H01 frozen-file guard (`scripts/ops/freeze_manifest.py`) is complemented by the STR-01 freeze guard (`data/workflows/freeze.json` + `scripts/ops/check_freeze.py`) in CI.
 
+## Test ledger & guarded demotion (TST-03/H80)
+
+- **Canonical ledger:** `system_devpt_reports/sim_twn/test_ledger.json` (schema `test_ledger/1`), written by `scripts/ops/ci_local.py:run_all()` / `scripts/ops/test_ledger.py:main()` (`record`/`show`/`prune`); never hand-edit. Consumers: `scripts/ops/test_gate.py:plan_tests()` (redundant-run gate), MCP `test_ledger_status`, and the delta tier (skips/records per-test history).
+- **Scheduled pruning:** orchestrator job `test-ledger-prune` (`scripts/ops/test_ledger.py:prune()`, light, timeout 300s, `--max-age-days 90`) driven by `deploy/pie-test-ledger-prune.{service,timer}` (weekly Sun 03:45 local, disabled by default; operator enables).
+- **Guarded tier CLI:** `scripts/dev/test_tier_ops.py:main()` `slow|retire|check` is dry-run by default; `--apply` executes. `slow` inserts `pytestmark = pytest.mark.slow`; `retire` moves a test to `legacy_project_docs/tests/` and atomically appends a validated `test_retirements.json` entry with live imports; `check` runs `scripts/dev/check_test_tiers.py:check()`.
+- **Demotion criteria (applied):** proven slow (>15s measured in `ci_durations.txt`), not in `ci_local.FAST_TESTS`, not already slow/demoted, and non-critical to the fast tier. Applied 2026-12-24: `tests/test_h85_audit.py:test_guard_passes_live()` (32.2s, 6 tests, fast=false, slow=0) and `tests/test_ci_tiers.py:test_smoke_tier_excludes_slow_steps()` (17.1s, 5 tests, fast=false, slow=0).
+
 
 **H60 (2026-12-11)** — Store-coverage guard & workspace durability: 17-store registry, CI/health/Brief guard (90.9%, gaps flagged), no-git hashed workspace snapshot (218 files, restore 218/218), commit plan, test-key encryption proof; U1–U9 MET, U10 PARTIAL (pre-existing perf guard). See `pie_batch5_handouts/H60_store_coverage_workspace_durability.md` §10 + `H60_commit_plan.md`.
 

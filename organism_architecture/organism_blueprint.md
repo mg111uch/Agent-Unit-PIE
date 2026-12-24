@@ -451,7 +451,7 @@ Checked against these canonical pointers at finalization:
 - `generated_reports/state_brief.md` — measured state (kernel DB integrity ok; registry ACTIVE 18 / PARTIALLY_ACTIVE 29 / DORMANT 19 / DEPRECATED 11; fireflow_connected false; revenue 0; outreach sink).
 - `system_devpt_reports/sim_twn/PLAN_STATE.md` + `Handouts_completion_review/` — H40–H85 history.
 - `system_devpt_reports/sim_twn/deliverable_audit.md` + `deliverable_resolutions.json` — H85 reference audit (650 refs examined; 4 unique MISSING dispositioned).
-- `system_devpt_reports/sim_twn/rules_registry.json` — 54 rules, 0 BROKEN; closures 43/43 checked.
+- `system_devpt_reports/sim_twn/rules_registry.json` — 55 rules, 0 BROKEN; closures 43/43 checked.
 - Module descriptors `codebase/modules/<name>/module.json` and module docs `system_devpt_reports/<module>/README.md`; FireFlow docs live in the external repo (`$FIREFLOW_ROOT`).
 
 These are evidence pointers for Phase 0 reconciliation, not claims of independent source-code verification. Evidence statuses remain DOCUMENTED unless supported by coding-agent evidence; unresolved items remain in §10.

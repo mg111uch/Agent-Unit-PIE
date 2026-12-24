@@ -2,6 +2,8 @@
 // bhav archive (bhav_copy.db). Helpers ($/api/esc/num/kv) come from paper.js.
 
 let _dsWired = false;
+let _allTickers = null;
+let _registryItems = [];
 
 function table(cols, rows) {
   if (!rows.length) return '<p class="empty">No rows.</p>';
@@ -20,19 +22,24 @@ function showDetail(item) {
   $("ds-detail-card").hidden = false;
 }
 
-async function loadRegistry() {
-  try {
-    const d = await api("/api/paper/datasets");
-    const rows = d.items.map((x) => `<tr>
+function renderDatasets(items) {
+  const rows = items.map((x) => `<tr>
       <td class="mono">${esc(x.id)}</td><td>${esc(x.name)}</td>
       <td class="mono">${esc(x.universe)}</td><td class="mono">${esc(x.timeframe)}</td>
       <td class="mono dim">${esc(x.start_ts || "—")} → ${esc(x.end_ts || "—")}</td>
       <td class="mono">${x.members.length}</td>
       <td><button data-ds="${esc(x.id)}">Details</button></td></tr>`);
-    $("datasets").innerHTML = table(["Id", "Name", "Universe", "Timeframe", "Window", "Members", ""], rows);
-    $("datasets").querySelectorAll("button[data-ds]").forEach((b) => {
-      b.onclick = () => showDetail(d.items.find((x) => x.id === b.dataset.ds));
-    });
+  $("datasets").innerHTML = table(["Id", "Name", "Universe", "Timeframe", "Window", "Members", ""], rows);
+  $("datasets").querySelectorAll("button[data-ds]").forEach((b) => {
+    b.onclick = () => showDetail(items.find((x) => x.id === b.dataset.ds));
+  });
+}
+
+async function loadRegistry() {
+  try {
+    const d = await api("/api/paper/datasets");
+    _registryItems = d.items || [];
+    renderDatasets(_registryItems);
   } catch (e) { $("datasets").innerHTML = `<p class="empty">${esc(e.message)}</p>`; }
 }
 
@@ -57,62 +64,58 @@ async function loadSymbols() {
   } catch (_) { /* optional convenience list */ }
 }
 
-function candleChart(rows) {
-  const bars = rows.filter((r) => Number.isFinite(Number(r.open))
-    && Number.isFinite(Number(r.close)));
-  if (bars.length < 2) return '<p class="empty">Need at least 2 bars to chart.</p>';
-  const W = 640, H = 360, top = 20, bot = 280, vTop = 292, vBot = 346;
-  const hi = Math.max(...bars.map((r) => Number(r.high ?? r.close)));
-  const lo = Math.min(...bars.map((r) => Number(r.low ?? r.close)));
-  const span = (hi - lo) || 1;
-  const y = (v) => bot - (Number(v) - lo) / span * (bot - top);
-  const step = W / bars.length;
-  const bw = Math.max(1, Math.min(10, step * 0.62));
-  const maxVol = Math.max(...bars.map((r) => Number(r.qty) || 0)) || 1;
-  const parts = bars.map((r, i) => {
-    const x = (i + 0.5) * step;
-    const o = Number(r.open), c = Number(r.close);
-    const h = Number(r.high ?? c), l = Number(r.low ?? c);
-    const up = c >= o;
-    const color = up ? "#3fae77" : "#d9616a";
-    const bodyTop = Math.min(y(o), y(c));
-    const bodyH = Math.max(1, Math.abs(y(o) - y(c)));
-    const volH = (Number(r.qty) || 0) / maxVol * (vBot - vTop);
-    return `<line x1="${x.toFixed(1)}" y1="${y(Math.max(o, c, h)).toFixed(1)}" x2="${x.toFixed(1)}"`
-      + ` y2="${y(Math.min(o, c, l)).toFixed(1)}" stroke="${color}" stroke-width="1"`
-      + ` vector-effect="non-scaling-stroke"/>`
-      + `<rect x="${(x - bw / 2).toFixed(1)}" y="${bodyTop.toFixed(1)}" width="${bw.toFixed(1)}"`
-      + ` height="${bodyH.toFixed(1)}" fill="${color}"/>`
-      + `<rect x="${(x - bw / 2).toFixed(1)}" y="${(vBot - volH).toFixed(1)}" width="${bw.toFixed(1)}"`
-      + ` height="${volH.toFixed(1)}" fill="${color}" opacity="0.4"/>`;
-  }).join("");
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="none"
-    style="aspect-ratio:16/9;background:#0b0e13;border:1px solid #222733;border-radius:6px;margin-bottom:10px">
-    <line x1="0" y1="${bot}" x2="${W}" y2="${bot}" stroke="#2a2f3a" stroke-width="1"
-      vector-effect="non-scaling-stroke"/>
-    <line x1="0" y1="${vBot}" x2="${W}" y2="${vBot}" stroke="#2a2f3a" stroke-width="1"
-      vector-effect="non-scaling-stroke"/>
-    ${parts}
-    <text x="4" y="12" fill="#6b7482" font-size="10">${num(hi, 2)}</text>
-    <text x="4" y="${bot - 3}" fill="#6b7482" font-size="10">${num(lo, 2)}</text>
-    <text x="4" y="${H - 3}" fill="#6b7482" font-size="10">${esc(bars[0].date)}</text>
-    <text x="${W - 4}" y="${H - 3}" fill="#6b7482" font-size="10" text-anchor="end">${esc(bars[bars.length - 1].date)}</text>
-    <text x="${W - 4}" y="12" fill="#6b7482" font-size="10" text-anchor="end">green up · red down · volume</text>
-    </svg>`;
+async function loadAllTickers() {
+  if (_allTickers) return;
+  const d = await api("/api/paper/datasets/bhav/symbols?limit=5000");
+  _allTickers = d.items || [];
+  renderTickerList("");
+}
+
+function renderTickerList(q) {
+  if (!_allTickers) return;
+  const query = String(q || "").trim().toUpperCase();
+  const filtered = query
+    ? _allTickers.filter((s) => String(s).toUpperCase().includes(query))
+    : _allTickers;
+  $("ticker-count").textContent = `${filtered.length} / ${_allTickers.length}`;
+  $("ticker-list").innerHTML = filtered.length
+    ? filtered.map((s) => `<button type="button" data-sym="${esc(s)}">${esc(s)}</button>`).join("")
+    : '<p class="empty">No matching tickers.</p>';
+}
+
+async function openTickerDrawer() {
+  const drawer = $("ticker-drawer");
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  try { await loadAllTickers(); }
+  catch (e) { $("ticker-list").innerHTML = `<p class="empty">${esc(e.message)}</p>`; }
+  $("ticker-filter").focus();
+}
+
+function closeTickerDrawer() {
+  $("ticker-drawer").classList.remove("open");
+  $("ticker-drawer").setAttribute("aria-hidden", "true");
 }
 
 async function loadSeries(symbol, days) {
   $("series").innerHTML = '<p class="empty">Loading…</p>';
   try {
-    const d = await api(`/api/paper/datasets/bhav/series?symbol=${encodeURIComponent(symbol)}&days=${days}`);
-    const rows = d.rows.map((r) => `<tr>
-      <td class="mono">${esc(r.date)}</td><td class="mono">${num(r.open, 2)}</td>
-      <td class="mono">${num(r.high, 2)}</td><td class="mono">${num(r.low, 2)}</td>
-      <td class="mono">${num(r.close, 2)}</td><td class="mono">${num(r.qty)}</td>
-      <td class="mono">${num(r.deliv_per, 1)}%</td><td class="mono">${num(r.turnover_lacs, 1)}</td></tr>`);
-    $("chart").innerHTML = candleChart(d.rows);
-    $("series").innerHTML = `<p class="meta">${esc(d.symbol)} · ${d.rows.length} daily bars</p>`
-      + table(["Date", "Open", "High", "Low", "Close", "Qty", "Deliv", "Turnover (lac)"], rows);
+    // Fetch full history (days=0): backend caps at 2000 rows and symbols have
+    // <=1725 days, so this is complete. `days` only sizes the initial window.
+    const d = await api(`/api/paper/datasets/bhav/series?symbol=${encodeURIComponent(symbol)}&days=0`);
+    const weeklyBox = document.querySelector('#f-series [name="weekly"]');
+    const weekly = !!(weeklyBox && weeklyBox.checked);
+    const aggLen = weekly ? aggregateWeekly(d.rows).length : d.rows.length;
+    const requested = Number(days);
+    const base = Number.isFinite(requested) ? requested : 60;
+    const initialCount = base === 0
+      ? aggLen
+      : weekly
+        ? Math.min(aggLen, Math.max(10, Math.round(base / 5)))
+        : Math.min(base, aggLen);
+    $("chart-title").textContent = `${d.symbol} · ${d.rows.length} bars${weekly ? " · weekly" : ""}`;
+    showMainDaily(d.rows, { symbol: d.symbol, weekly, initialCount });
+    $("series").innerHTML = `<p class="meta">${esc(d.symbol)} · ${d.rows.length} daily bars · OHLCV in chart (hover for values)</p>`;
   } catch (e) { $("series").innerHTML = `<p class="empty">${esc(e.message)}</p>`; }
 }
 
@@ -132,11 +135,56 @@ function wireDatasets() {
   $("f-series").onsubmit = (e) => {
     e.preventDefault();
     const f = new FormData(e.target);
-    loadSeries(String(f.get("symbol") || "").trim(), Number(f.get("days")) || 60);
+    const days = Number(f.get("days"));
+    loadSeries(String(f.get("symbol") || "").trim(), Number.isFinite(days) ? days : 60);
   };
   $("f-oi").onsubmit = (e) => {
     e.preventDefault();
     loadOI(String(new FormData(e.target).get("date") || "").trim());
+  };
+  $("tickers-open").onclick = openTickerDrawer;
+  $("ticker-close").onclick = closeTickerDrawer;
+  document.querySelectorAll("[data-range]").forEach((btn) => {
+    btn.onclick = () => window.setMainRange(Number(btn.dataset.range));
+  });
+  const jumpActive = (mode) => {
+    const key = window._activeChartKey || "C1";
+    const date = $("chart-jump-date") ? $("chart-jump-date").value : "";
+    if (key === "C1") {
+      if (typeof window.jumpMainChart === "function") window.jumpMainChart(mode, date);
+    } else if (typeof window.jumpPosChart === "function") {
+      window.jumpPosChart(Number(key[1]) - 2, mode, date);
+    }
+  };
+  if ($("chart-jump-start")) $("chart-jump-start").onclick = () => jumpActive("start");
+  if ($("chart-jump-end")) $("chart-jump-end").onclick = () => jumpActive("end");
+  if ($("chart-jump-go")) $("chart-jump-go").onclick = () => jumpActive("date");
+  if ($("chart-jump-date")) {
+    $("chart-jump-date").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); jumpActive("date"); }
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target && e.target.tagName) || "";
+    if (["INPUT", "SELECT", "TEXTAREA"].includes(tag)) return;
+    if (e.key === "Home") { e.preventDefault(); jumpActive("start"); }
+    else if (e.key === "End") { e.preventDefault(); jumpActive("end"); }
+  });
+  if ($("chart-sync")) $("chart-sync").onchange = (e) => { _viewSync.on = e.target.checked; };
+  if ($("ds-filter")) $("ds-filter").oninput = (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    renderDatasets(_registryItems.filter((x) =>
+      !q || `${x.id} ${x.name}`.toLowerCase().includes(q)));
+  };
+  $("ticker-filter").oninput = (e) => renderTickerList(e.target.value);
+  $("ticker-list").onclick = (e) => {
+    const b = e.target.closest("button[data-sym]");
+    if (!b) return;
+    const sym = b.dataset.sym;
+    $("f-series").elements.namedItem("symbol").value = sym;
+    $("f-series").elements.namedItem("days").value = "250";
+    loadSeries(sym, 250);
+    closeTickerDrawer();
   };
 }
 
@@ -144,7 +192,7 @@ window.loadDatasets = function () {
   if (!_dsWired) {
     wireDatasets();
     _dsWired = true;
-    loadSeries("RELIANCE", 60);
+    loadSeries("RELIANCE", 250);
     loadOI("");
   }
   return Promise.all([loadRegistry(), loadBhavSummary(), loadSymbols()]);

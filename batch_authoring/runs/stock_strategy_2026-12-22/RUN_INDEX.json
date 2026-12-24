@@ -1,0 +1,125 @@
+{
+  "generated": true,
+  "run_dir": "stock_strategy_2026-12-22",
+  "generated_at": "2026-12-23T03:08:37+00:00",
+  "counts": {
+    "00_context": 5,
+    "10_views": 2,
+    "20_opinions": 1,
+    "40_synthesis": 1,
+    "_meta": 1,
+    "prior_artifacts": 6
+  },
+  "groups": {
+    "00_context": [
+      "00_context/PIE-CTX-STKQ-F98DCE0DF9.MANIFEST.json",
+      "00_context/PIE-CTX-STKQ-F98DCE0DF9.md",
+      "00_context/QUESTION.md",
+      "00_context/QUESTION2.md",
+      "00_context/S1_insider_source_check.md"
+    ],
+    "10_views": [
+      "10_views/BUNDLE-H-TURN2-DELTA.md",
+      "10_views/BUNDLE-H-TURN2.md"
+    ],
+    "20_opinions": [
+      "20_opinions/H_OUTPUT.md"
+    ],
+    "40_synthesis": [
+      "40_synthesis/SYNTHESIS.md"
+    ],
+    "_meta": [
+      "RUN_MANIFEST.json"
+    ],
+    "prior_artifacts": [
+      "C_2MO_STRATEGY_PROMPT.md",
+      "C_Review.md",
+      "C_TRIAL_CRITIQUE.md",
+      "FRONTEND_MANUAL_TRADING.md",
+      "IMPROVEMENT_SUGGESTIONS_2026-12-20.md",
+      "council_packet_2mo_strategy.md"
+    ]
+  },
+  "files": {
+    "00_context/PIE-CTX-STKQ-F98DCE0DF9.MANIFEST.json": {
+      "group": "00_context",
+      "lines": 148,
+      "sha256_12": "9d165434101c"
+    },
+    "00_context/PIE-CTX-STKQ-F98DCE0DF9.md": {
+      "group": "00_context",
+      "lines": 2111,
+      "sha256_12": "e3256fbb95a1"
+    },
+    "00_context/QUESTION.md": {
+      "group": "00_context",
+      "lines": 43,
+      "sha256_12": "a16abd83347b"
+    },
+    "00_context/QUESTION2.md": {
+      "group": "00_context",
+      "lines": 62,
+      "sha256_12": "dc05561f201e"
+    },
+    "00_context/S1_insider_source_check.md": {
+      "group": "00_context",
+      "lines": 46,
+      "sha256_12": "22d8be7117ae"
+    },
+    "10_views/BUNDLE-H-TURN2-DELTA.md": {
+      "group": "10_views",
+      "lines": 3374,
+      "sha256_12": "24ff9f0200ca"
+    },
+    "10_views/BUNDLE-H-TURN2.md": {
+      "group": "10_views",
+      "lines": 4462,
+      "sha256_12": "7813b05f1ebd"
+    },
+    "20_opinions/H_OUTPUT.md": {
+      "group": "20_opinions",
+      "lines": 248,
+      "sha256_12": "bf8251aafa93"
+    },
+    "40_synthesis/SYNTHESIS.md": {
+      "group": "40_synthesis",
+      "lines": 65,
+      "sha256_12": "4dfd86ac07f9"
+    },
+    "C_2MO_STRATEGY_PROMPT.md": {
+      "group": "prior_artifacts",
+      "lines": 48,
+      "sha256_12": "c467ab7f74f0"
+    },
+    "C_Review.md": {
+      "group": "prior_artifacts",
+      "lines": 77,
+      "sha256_12": "8fef8dec11c5"
+    },
+    "C_TRIAL_CRITIQUE.md": {
+      "group": "prior_artifacts",
+      "lines": 100,
+      "sha256_12": "858ff89da059"
+    },
+    "FRONTEND_MANUAL_TRADING.md": {
+      "group": "prior_artifacts",
+      "lines": 65,
+      "sha256_12": "a26ea1ad6fbd"
+    },
+    "IMPROVEMENT_SUGGESTIONS_2026-12-20.md": {
+      "group": "prior_artifacts",
+      "lines": 75,
+      "sha256_12": "9d315f9b4856"
+    },
+    "RUN_MANIFEST.json": {
+      "group": "_meta",
+      "lines": 13,
+      "sha256_12": "3ebeb980282c"
+    },
+    "council_packet_2mo_strategy.md": {
+      "group": "prior_artifacts",
+      "lines": 462,
+      "sha256_12": "0ad8a146feca"
+    }
+  }
+}

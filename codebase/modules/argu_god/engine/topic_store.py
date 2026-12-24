@@ -129,7 +129,9 @@ def hydrate(force: bool = False, use_ro: bool = False):
         pass
     # backfill missing embeddings for existing nodes (use DB source, not just memory)
     # keep persistent for writes even in RO hydrate (best effort, no-op if ro)
-    if not use_ro:
+    # NOV-4: PIE_SKIP_EMBED_BACKFILL=1 opts read-mostly probes out of the
+    # per-process model-load tax (gate embeds on demand still loads once).
+    if not use_ro and not os.environ.get("PIE_SKIP_EMBED_BACKFILL"):
         try:
             from kernel.persistence.db import kernel_db
             for row in kernel_db.load_all_semantic_nodes():
@@ -186,6 +188,24 @@ def update_node(topic: str, name: str, metadata: dict | None = None,
     if write:
         write_export(topic)
     return {"kind": "node_updated", "name": name}
+
+
+def rename_node(topic: str, old_name: str, new_name: str, write: bool = True) -> dict:
+    """Rename a node's title in place. node_id is stable, so edges
+    (keyed by node_id) are preserved; only the title changes. This is the
+    cheap alternative to delete+re-add used for iteration-log retagging
+    (D_001 rename, IMP kernel proposal 2026-12-19)."""
+    node = find_node(topic, old_name)
+    if node is None:
+        raise TopicStoreError(f"Unknown node in topic {topic!r}: {old_name!r}")
+    if find_node(topic, new_name) is not None:
+        raise TopicStoreError(f"Target name already exists in topic {topic!r}: {new_name!r}")
+    node.title = new_name
+    memory_engine.save_object("semantic", node.node_id, node.to_dict())
+    if write:
+        write_export(topic)
+    return {"kind": "node_renamed", "name": new_name,
+            "old_name": old_name, "node_id": node.node_id}
 
 
 def mark_superseded(topic: str, name: str, write: bool = True) -> dict:
@@ -366,6 +386,10 @@ def add_node(topic: str, node: dict, write: bool = True, force: bool = False) ->
     # started blocking every new log entry against older ones.
     _kind = (node.get("metadata") or {}).get("kind")
     _chronology = _kind in ("iteration_log", "handout_log")
+    if _chronology and not force and not supersedes:
+        # K-COG-08 follow-up (D finding): chronology skip stays (H78) but
+        # is never silent — recorded in the result warnings.
+        warnings.append(f"gate_skipped_chronology_kind:{_kind}")
     if not force and not supersedes and not _chronology and topic not in ("_smoke_k",):
         try:
             from kernel.hypothesis.contradiction_gate import check_topic_contradiction
@@ -381,8 +405,10 @@ def add_node(topic: str, node: dict, write: bool = True, force: bool = False) ->
                     return {"kind": "blocked_contradiction", "name": name,
                             "reason": "New claim contradicts existing claim. Resolve prior claim (add-node --supersedes NAME) or re-run with force=True after user approval.",
                             "conflicts": conflicts}
-        except Exception:
-            pass
+        except Exception as exc:
+            # K-COG-08 (D finding): gate crash must not be silent. Fail-open
+            # (legacy behaviour) but loud in the result warnings.
+            warnings.append(f"gate_error:{type(exc).__name__}:{exc}")
     node_id = f"argu_{topic}_{_slug(name)}"
     meta = node.get("metadata") or {}
     # normalize wrapped observation
@@ -391,6 +417,19 @@ def add_node(topic: str, node: dict, write: bool = True, force: bool = False) ->
     if evidence:
         meta = dict(meta)
         meta["evidence"] = evidence
+    # K-COG-08: claim-strength ladder on topic writes (was enforced only
+    # in kernel_bus.publish_observation). Overstated strength downgrades
+    # via enforce(); the checked effective level is stamped on metadata.
+    if isinstance(meta, dict) and meta.get("claim_strength"):
+        try:
+            from kernel.hypothesis import claim_strength as _ladder
+            meta = dict(meta)
+            verdict = _ladder.check(meta)
+            if not verdict["ok"]:
+                meta = _ladder.enforce(meta)
+            meta["claim_strength_checked"] = verdict["effective"]
+        except Exception as exc:
+            warnings.append(f"claim_strength_check_error:{type(exc).__name__}")
     semantic_memory.create_node(
         node_id=node_id,
         node_type=node.get("type") or ("observation" if node.get("metadata") else "argument"),

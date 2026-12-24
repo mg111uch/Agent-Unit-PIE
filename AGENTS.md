@@ -30,6 +30,7 @@ cd /home/manigupt/Hello/Agentic_Unit_PIE/codebase/agent_tools/atlas_tools && pyt
 - **Handout id namespaces** — `H##` = Claude-authored only; `D_###` = DeepSeek-authored. A standby author (e.g. D covering for H) uses its own letter series, never H ids.
 - Do not `Read` `atlas_output/children/` for routine work — check real code or use code_rag tools instead if available.
 - All output to user must be ≤200 words.
+- **Script placement:** reusable/one-off analysis, probe, and harness scripts go **in the repo** (`scripts/dev/scratch/` for throwaway-but-keepable, or the owning module dir for permanent tools) so later sessions can reuse them. `/tmp/opencode/` (or any `/tmp`) is for truly one-time throwaway probes that are worthless after the current task — never park a script there if a future session might need it again. When a `/tmp` script proves useful beyond its first run, copy it into the repo and register it (e.g. `DATA_POLICY.md` generated-file registry / module README pointer).
 
 ## Kernel & Topic Graphs (lazy-load only when relevant)
 If — and only if — the task touches kernel memory, topics, signals or logs

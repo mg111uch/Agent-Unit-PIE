@@ -7,6 +7,11 @@ from pathlib import Path
 from development.contracts import validate_workflow
 from development.workflow_engine import WorkflowEngine
 
+# Collection-time import (repo pattern, cf. test_council_pack): importing the
+# server at module level avoids the H65 guard tripping on first import inside
+# a test body when this file runs standalone.
+from agent_core.server.council_routes import next_transition, skip_transition  # noqa: E402,F401
+
 ROOT = Path(__file__).resolve().parents[1]
 GRAPH = ROOT / "data/workflows/council_cycle.json"
 
@@ -22,7 +27,7 @@ def test_graph_valid_and_blind_before_reveal():
     ok, errs = validate_workflow(data)
     assert ok, errs
     nodes = {n["id"]: n for n in data["nodes"]}
-    assert len(nodes) == 15
+    assert len(nodes) == 16
     # X can only reconcile after its frozen blind assessment exists.
     assert "blind_assessment" in nodes["x_reconcile"]["inputs"]
     assert "blind_assessment" in nodes["x_blind_review"]["outputs"]
@@ -49,7 +54,8 @@ def test_edges_carry_mcp_annotations_and_skip_tokens():
 def test_happy_path_reaches_done():
     eng = _engine()
     eng.advance("context", None, "entered")
-    eng.advance("blind_reviews", {"context": {"pack_id": "PIE-CTX-X"}}, "context_ready")
+    eng.advance("pre_turn_check", {"context": {"pack_id": "PIE-CTX-X"}}, "context_ready")
+    eng.advance("blind_reviews", {"turn_ledger_row": {}, "eligible_at": None}, "turn_eligible")
     eng.advance("blind_reviews", {"review_round": {"member": "M"}}, "more_blind")
     eng.advance("handout_select", {"review_round": {"member": "G"}}, "all_blind_done")
     eng.advance("implement", {"selected_work": {"items": ["AC-G02"]}}, "approved")
@@ -81,7 +87,7 @@ def test_skip_tokens_and_edges_in_graph():
     assert ("blind_reviews", "blind_reviews", "member_unavailable") in edge_tokens
 
 
-def test_skip_transition_blind_members():
+def test_skip_transition_blind_members(tmp_data_root):
     from agent_core.server.council_routes import next_transition, skip_transition
     sk = skip_transition("blind_reviews", {}, set())
     assert sk["ready"] and sk["member"] == "M" and sk["token"] == "member_unavailable"
@@ -99,7 +105,7 @@ def test_skip_transition_blind_members():
     assert nxt["token"] == "all_blind_done" and nxt["target"] == "handout_select"
 
 
-def test_skip_transition_h_author_and_disabled_states():
+def test_skip_transition_h_author_and_disabled_states(tmp_data_root):
     from agent_core.server.council_routes import skip_transition
     sk = skip_transition("h_author", {}, set())
     assert sk["ready"] and sk["target"] == "author_fallback"
@@ -112,7 +118,7 @@ def test_skip_transition_h_author_and_disabled_states():
     assert not skip_transition("implement", {}, set())["ready"]
 
 
-def test_skip_transition_standby_author_picker():
+def test_skip_transition_standby_author_picker(tmp_data_root):
     from agent_core.server.council_routes import skip_transition
     sk = skip_transition("h_author", {}, set(), standby_author="D (DeepSeek)")
     assert sk["produced"]["author_assignment"]["author"].startswith("D (DeepSeek)")
@@ -124,7 +130,8 @@ def test_skip_transition_standby_author_picker():
 def test_skip_engine_path_blind_and_h_author():
     eng = _engine()
     eng.advance("context", None, "entered")
-    eng.advance("blind_reviews", {"context": {}}, "context_ready")
+    eng.advance("pre_turn_check", {"context": {}}, "context_ready")
+    eng.advance("blind_reviews", {"turn_ledger_row": {}, "eligible_at": None}, "turn_eligible")
     eng.advance("blind_reviews",
                 {"review_round": {"member": "M", "skipped": True},
                  "skipped_turns": [{"key": "M:blind_arch", "member": "M",
@@ -152,7 +159,8 @@ def test_skip_engine_path_blind_and_h_author():
 def test_author_output_limit_routes_to_fallback():
     eng = _engine()
     eng.advance("context", None, "entered")
-    eng.advance("blind_reviews", {"context": {}}, "context_ready")
+    eng.advance("pre_turn_check", {"context": {}}, "context_ready")
+    eng.advance("blind_reviews", {"turn_ledger_row": {}, "eligible_at": None}, "turn_eligible")
     eng.advance("handout_select", {"review_round": {"member": "G"}}, "all_blind_done")
     eng.advance("implement", {"selected_work": {}}, "approved")
     eng.advance("x_blind_review", {"implementation_report": {}}, "implemented")

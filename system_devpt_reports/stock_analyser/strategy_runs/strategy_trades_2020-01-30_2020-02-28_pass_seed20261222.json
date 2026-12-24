@@ -1,0 +1,56 @@
+{
+  "ts": "2026-12-22T09:57:53+00:00",
+  "window": {
+    "start": "2020-01-30",
+    "end": "2020-02-28",
+    "sessions": 21
+  },
+  "strategy": "timeline-triggered + filter_actual pass + target>=8% + max3 thirds, seed 20261222, no_fill+corp_action guards on",
+  "data_vintage": "pattern_timeline.db 2026-12-22 09:13 (pre-O2 detector)",
+  "candidates": 2,
+  "positions": [
+    {
+      "symbol": "TV18BRDCST",
+      "pattern": "P5",
+      "date": "2020-02-20",
+      "target_pct": 20.86,
+      "entry_date": "2020-02-24",
+      "entry": 26.4,
+      "shares": 370,
+      "notional": 9768.0,
+      "status": "CLOSED",
+      "exit_date": "2020-02-25",
+      "exit_reason": "invalidation",
+      "exit_price": 25.0,
+      "pnl": -577.93
+    },
+    {
+      "symbol": "GMRINFRA",
+      "pattern": "P5",
+      "date": "2020-02-26",
+      "target_pct": 18.24,
+      "entry_date": "2020-02-27",
+      "entry": 24.5,
+      "shares": 588,
+      "notional": 14406.0,
+      "status": "CLOSED",
+      "exit_date": "2020-02-27",
+      "exit_reason": "invalidation",
+      "exit_price": 22.8,
+      "pnl": -1080.87
+    }
+  ],
+  "skipped": {
+    "no_fill": 0,
+    "review_ca": 0,
+    "error": 0,
+    "slots_or_risk": 0,
+    "open_pending": 0
+  },
+  "capital_start": 50000,
+  "capital_realized": 48341.2,
+  "capital_end_marked": 48341.2,
+  "benchmark_capital_equal_weight": 44546.38,
+  "benchmark_return_pct": -10.91,
+  "recorded_to": "/home/manigupt/Hello/Agentic_Unit_PIE/system_devpt_reports/stock_analyser/strategy_month_runs.jsonl"
+}

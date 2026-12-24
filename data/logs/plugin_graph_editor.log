@@ -221,3 +221,40 @@ INFO:     Shutting down
 INFO:     Waiting for application shutdown.
 INFO:     Application shutdown complete.
 INFO:     Finished server process [24530]
+GraphEditor server starting at http://localhost:8004
+INFO:     Started server process [44857]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8004 (Press CTRL+C to quit)
+INFO:     127.0.0.1:35390 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35390 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35392 - "GET /static/script/main.js?v=4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35392 - "GET /static/script/core.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35396 - "GET /static/script/subgraph.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35434 - "GET /static/script/md_link.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35402 - "GET /static/script/minimap.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35390 - "GET /static/script/render.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35418 - "GET /static/script/selection.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35392 - "GET /static/script/interactions.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35418 - "GET /static/script/io.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35402 - "GET /static/script/geometry.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35392 - "GET /static/script/mutations.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35402 - "GET /api/md_files HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35392 - "GET /api/graphs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35418 - "GET /api/graph_index HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35402 - "GET /api/graph?path=main_agent.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57204 - "GET /api/graph?path=Agent_graph.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57204 - "GET /api/graph?path=agent_sub_graph.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57204 - "GET /api/graph?path=artifact_format.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53364 - "GET /api/graph?path=auto_improvement.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44420 - "GET /api/graph?path=d8prime_mechanism.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44420 - "GET /api/graph?path=data_refresh.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52276 - "GET /api/graph?path=research_development.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46754 - "GET /api/graph?path=runtime_debug.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57636 - "GET /api/graph?path=Agent_graph.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38624 - "GET /api/graph?path=stock_analyser_dev.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60090 - "GET /api/graph?path=sm_graph_authoring.json HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [44857]

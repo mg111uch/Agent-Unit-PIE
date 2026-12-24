@@ -1,7 +1,7 @@
 # Graph Editor — workflow graph authoring tool (Level 1)
 
 > **For future agents:** read this before editing `modules/graph_editor` or the plugin manifest. Code is the source of truth; cite file + symbol, no line numbers. Unlike the read-only kernel graph, this tool **reads and writes** the canonical workflow JSON in `data/workflows/` — it invents no second store.
-> **Code:** `modules/graph_editor/main.py:graph_kind()`, `index.html`, `style.css`, `script/*.js` · **Store:** `data/workflows/*.json` (graphs) + `*.md` (docs) · **Manifest:** `codebase/frontend/plugins/graph_editor.json` · **Master:** `00_README_master.md` · **Frontend:** `frontend/README.md`
+> **Code:** `modules/graph_editor/workflow_common.py:graph_kind()`, `workflow_index.py`, `workflow_validate.py`, `workflow_migrate.py`, `workflow_derive.py`, `main.py`, `index.html`, `style.css`, `script/*.js` · **Store:** `data/workflows/*.json` (graphs) + `*.md` (docs) · **Manifest:** `codebase/frontend/plugins/graph_editor.json` · **Master:** `00_README_master.md` · **Frontend:** `frontend/README.md`
 
 ## 1. Role
 
@@ -15,7 +15,7 @@ This is distinct from the read-only kernel graph (port 8011, `data/kernel.db`) a
 |---|---|
 | Extension-bar view | `frontend/plugins/graph_editor.json` (id `graph_editor`, port 8004, localhost URL, auto-start command `modules/graph_editor/main.py:graph_kind()`, 15s readiness); discovered by `agent_core/server/plugin_routes.py:_manifests()` — no `ExtensionBar.js` edit needed |
 | FastAPI backend | `modules/graph_editor/main.py:NoCacheStaticFiles():app`; `/static` mounted through `NoCacheStaticFiles` (no-store headers), `root()` serves `index.html`; standalone run uses uvicorn on `0.0.0.0:8004` |
-| Graph endpoints | `GET /api/graphs` (lists `data/workflows/*.json` + per-file schema `kinds`: tuple/dict/other), `GET /api/graph?path=` (returns `X-Graph-Mtime-Ns` header), `POST /api/save` (`{"path":…, "data":{nodes,edges}, "base_mtime_ns":…}`, `indent=2`) |
+| Graph endpoints | `GET /api/graphs` (lists `data/workflows/*.json` + per-file schema `kinds`: tuple/dict/other), `GET /api/graph?path=` (returns `X-Graph-Mtime-Ns` header), `GET /api/graph_index` (link graph + validation + macro layout), `GET /api/graph_derived?path=&mode=subgraphs\|main`, `POST /api/save` (`{"path":…, "data":{nodes,edges}, "base_mtime_ns":…}`, `indent=2`). `/api/graphs` and `/api/graph_index` return `ETag` and answer matching `If-None-Match` with 304 |
 | Save safety | `main.py:get_graph():validate_tuple_graph` (unique ids, shapes, dangling edges, ref/mdRef targets incl. anchor slugs), contract-format guard (dict graphs refuse save), optimistic concurrency (409 on stale `base_mtime_ns`), timestamped `.bak-<UTC>` backup before every overwrite |
 | Read-only contract graphs | Dict-format graphs render read-only (`io.js:importData` converts goal/next/subgraph/mdRef to display tuples; editing gestures, keyboard, undo/delete/new/save all guarded; banner + disabled Save). Ref dropdown badges non-tuple kinds |
 | Path resolution | `main.py:list_topics():find_save_target` — absolute → existing basename in workspace (preferring `data/workflows/`, then `data/`) → CWD-relative → fallback; skip-list walk avoids `.git`, caches, env dirs |
@@ -24,6 +24,10 @@ This is distinct from the read-only kernel graph (port 8011, `data/kernel.db`) a
 | Colour & undo | `script/core.js:PALETTE` swatches; `script/mutations.js:snapshot/pushUndo/undo/redo` (60-snapshot cap), Delete, Clear, dirty dot on Save |
 | Import / export | `script/io.js:exportData/importData/showModal/saveCurrentFile` — modal copy + download, file import, paste JSON, Save back to the imported file, localStorage autosave (`core.js:LS_KEY`) |
 | Subgraph navigation | `script/subgraph.js:importFromUrl/openRefNode/goBack` — node `ref` (9th tuple) opens another graph; `navStack` powers Back; `render.js` draws a `ref-ring` |
+| Graph-link index | `main.py:graph_index()` / `workflow_index.py:build_graph_index` scans `ref`, `subgraph` and `meta.subgraphs`; returns links, entry/exit boundaries, root/unlinked classification, deterministic macro layout and validation (`/api/graph_index`; `/api/graphs` also embeds it). Index is cached by workflow-directory snapshot (`cached_graph_index`), served with `ETag`/304, and invalidated after saves. `workflow_validate.py:validate_graph_index` adds stale-ref, unreachable-node, cannot-reach-end, duplicate-edge and cycle warnings with per-graph details (reachability/cycles warn rather than fail) |
+| Derived subgraph view | `workflow_derive.py:derive_stitched_graph` + `GET /api/graph_derived` recursively replace ref/subgraph nodes (`parent incoming → child start`, `child end → parent outgoing`), producing a read-only tuple graph with `meta.hierarchy` group prefixes. Sidebar **Main / Subgraphs** toggle switches views and persists mode; derived view cannot save. Derived Subgraphs view has Collapse all / Expand all, renders synthetic `__collapsed__` placeholders and redirects crossing edges; double-click a placeholder to expand one group |
+| Macro minimap | `script/minimap.js` fixed SVG panel showing all 28 workflow graphs as macro boxes + cross-graph edges from the index; active graph highlighted, root dashed, unlinked lane when needed, click/keyboard opens a graph. Hover tooltips show per-graph warnings; wheel zoom + content pan, viewport rectangle, reset, collapse toggle, draggable/resizable panel with localStorage persistence |
+| Boundary migration | `scripts/dev/migrate_workflow_graphs.py` (also `workflow_migrate.py:migrate_workflows`) idempotently adds missing `start`/`end` boundary nodes, normalizes dict contract fields, detaches catalogue refs in `Agent_graph.json`, and recognizes existing semantic boundaries (e.g. `n13`/`n1` "Session START/STOP") without renaming original ids; `--check` validates the link index |
 | Docs linking | `script/md_link.js` — node `mdRef` (10th tuple, `file.md#slug`) chosen from `/api/md_files` + headings, previewed in the export modal; `md-ring` / both-link marker |
 
 ## 3. `data/workflows/` catalogue
@@ -36,7 +40,7 @@ The folder holds two distinct kinds of JSON; only the first is editor-compatible
 |---|---|---|
 | `main_agent.json` | 4 / 3 | Startup canvas: session START/STOP, a subgraph hook, a doc-section node → `node_sections.md#rectangle-task` |
 | `agent_sub_graph.json` | 3 / 2 | Small demo subgraph reached from `main_agent.json` via a node `ref` |
-| `Agent_graph.json` | 35 / 42 | Full tool-use recipe: tool selection by scenario, token-saving rules, atlas miss/sync → `Agent_graph.md`; bottom band (y≥2000) is the master loop: 8 ref nodes (`g_*`, tuple[8] = subgraph filename, ref-ring + Open/Back drill-down) linking handout/research/kernel/implement/population/docs/minimal-context/auto-improve graphs into the spine `rules → g_handout → g_research → g_kernel → g_implement → operating` |
+| `Agent_graph.json` | 54 / 42 | Full tool-use recipe: tool selection by scenario, token-saving rules, atlas miss/sync → `Agent_graph.md`; meaningful refs connect through the flow (8 flow ref nodes), while the remaining 19 catalogue refs sit in a detached non-flow bottom lane (`g_cat_*`) so they never imply flow edges; all subgraphs remain ref-linked; ref-ring + Open/Back drill-down |
 | `implement_fix.json` | 19 / 23 | Fix recipe: trace data flow, impact check, root cause first + defence in depth, batch edits, validate, document |
 | `kernel_ops.json` | 19 / 22 | Kernel recipe: retrieve before exploring, version sync, prior decisions, topic-graph CLI, doctor, contradiction edges → `kernel_ops.md` |
 | `minimal_context.json` | 18 / 20 | Build a minimal symbol/file context dump with atlas freshness and token-budget checks |
@@ -48,8 +52,8 @@ The folder holds two distinct kinds of JSON; only the first is editor-compatible
 | File | Shape | Purpose |
 |---|---|---|
 | `research_development.json` | 14 nodes / 17 edges | Unified development loop with engine-enforced transitions; subgraphs = kernel_ops / popu_sim_dev / stock_analyser_dev / economic_loop → `research_development.md` |
-| `economic_loop.json` | 12 / 12 | Moonshot opportunity → money → twin → learning loop (Phase 6) |
-| `stock_analyser_dev.json` | 5 nodes | Domain subgraph: ingest → features → backtest → robustness → register |
+| `economic_loop.json` | 14 / 14 | Moonshot opportunity → money → twin → learning loop (Phase 6); explicit `start`/`end` boundaries on the loop |
+| `stock_analyser_dev.json` | 21 / 30 | Domain subgraph: ingest → features → backtest → robustness → register (plus manual/trap/gate/trial branches); explicit `start`/`end` boundaries, dict node contracts normalized and exact duplicate edges removed |
 | `freeze.json` | token/path lists | Not a graph — CI freeze guard for forbidden surfaces (`00_README_master.md` §14) |
 | `sm_graph_authoring.json` | 8 nodes / 8 edges | Meta-FSM for authoring SM graphs (`development/sm_graph.py:main()`, doc `sm_graph_authoring.md`); dict contract nodes, not editor-loadable |
 | `handout_implementation.json` | 10 nodes / 20 edges | Handout lifecycle FSM wrapping the research loop (`scripts/dev/handout_sm.py:main()`, doc `handout_implementation.md`); dict contract nodes, not editor-loadable |
@@ -90,7 +94,11 @@ curl -s http://localhost:8004/api/graphs
 curl -s 'http://localhost:8004/api/md_sections?path=kernel_ops.md'
 ```
 
-In the frontend, click **Graph editor** in the extension bar. Confirm `main_agent.json` loads, then select the "Sub graph here" node → **Open** → **Back**, and preview a linked doc section.
+In the frontend, click **Graph editor** in the extension bar. Confirm `main_agent.json` loads with original ids (`n13`/`n1`, subgraph `n2`/`n4`), then select the "Sub graph here" node → **Open** → **Back**, and preview a linked doc section. Toggle **Subgraphs** (persisted across reloads) to inspect the recursively stitched derived view, collapse/expand subgraph groups, and use the **Graph map** minimap (zoom/pan/collapse/drag/resize) to jump to any of the 28 workflow graphs. For maintenance run:
+
+```bash
+conda run -n myenv python scripts/dev/migrate_workflow_graphs.py --check
+```
 
 ## 6. Loopholes / open items
 
@@ -102,6 +110,7 @@ In the frontend, click **Graph editor** in the extension bar. Confirm `main_agen
 | — | 🟡 | `POST /api/save` has no path allow-list — it writes wherever the process user can reach. Acceptable behind the local agent server only |
 | — | ✅ | Backup-on-save shipped: timestamped `.bak-<UTC>` sibling before every overwrite (`main.py:get_graph():save_graph`) |
 | — | ✅ | Save-time validation shipped: `validate_tuple_graph` rejects duplicate ids, unknown shapes, dangling edges, missing ref files and broken mdRef anchors before writing; optimistic concurrency via `base_mtime_ns` → HTTP 409 on stale saves |
+| — | ✅ | Index validation shipped: stale refs/missing boundaries fail `/api/graph_index`; unreachable nodes, cannot-reach-end, duplicate edges and cycles report per-graph warnings while preserving intentionally cyclic dict graphs |
 | — | ✅ | Contract-format graphs render read-only (goal labels, `next` edges, subgraph→ref, mdRef preserved); all mutation paths guarded client-side and save refused server-side (`readonly` flag) |
 | — | ✅ | No SQLite/store invention; reads and writes canonical workflow JSON/MD under `data/workflows/` |
 | — | ✅ | Static assets served `no-store` via `NoCacheStaticFiles`, so edits are never masked by browser caching |

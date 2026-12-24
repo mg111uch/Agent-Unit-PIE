@@ -238,6 +238,88 @@ def check_requirements(root: Path, pairs: list[tuple[str, str]]) -> dict:
             "duplicate_warnings": dup_warnings}
 
 
+def _resolve_json_path(doc, expr: str):
+    cur = doc
+    for tok in re.findall(r"[A-Za-z0-9_]+|\[[^\]]+\]", expr):
+        if tok.startswith("["):
+            inner = tok[1:-1]
+            if inner.isdigit():
+                cur = cur[int(inner)]
+            elif "=" in inner:
+                k, v = inner.split("=", 1)
+                cur = next((it for it in cur
+                            if isinstance(it, dict) and str(it.get(k)) == v), None)
+                if cur is None:
+                    return None
+            else:
+                cur = cur[inner.strip("\"'")]
+        elif isinstance(cur, dict):
+            cur = cur.get(tok)
+        elif isinstance(cur, list):
+            cur = next((it for it in cur
+                        if isinstance(it, dict) and str(it.get("id")) == tok), None)
+        if cur is None:
+            return None
+    return cur
+
+
+def check_ledger(root: Path, specs: list[str]) -> list[dict]:
+    """OPT: --ledger-check FILE#path.expr=expected (numeric-tolerant)."""
+    out = []
+    for spec in specs:
+        target, _, expected = spec.rpartition("=")
+        fpath, _, expr = target.partition("#")
+        try:
+            doc = json.loads((root / fpath).read_text(encoding="utf-8", errors="ignore"))
+            actual = _resolve_json_path(doc, expr)
+        except Exception as exc:
+            out.append({"spec": spec, "ok": False, "error": str(exc)})
+            continue
+        try:
+            ok = actual is not None and abs(float(actual) - float(expected)) < 1e-12
+        except (TypeError, ValueError):
+            ok = str(actual) == expected
+        out.append({"spec": spec, "ok": bool(ok), "actual": actual})
+    return out
+
+
+def build_digest(root: Path, specs: list[str],
+                 prev_root: Path | None = None) -> dict:
+    """NOV-G02: compact DIGEST block (<2 KiB) for web agents without repo
+    access — key | value | path | sha[:12] | delta_vs_prev per spec.
+    Spec format FILE#path.expr (same grammar as --ledger-check)."""
+    import hashlib
+    rows, md = [], ["| Key | Value | Path | Sha[:12] | Delta vs prev |",
+                    "|---|---|---|---|---|"]
+    for spec in specs:
+        fpath, _, expr = spec.partition("#")
+        target = root / fpath
+        try:
+            raw = target.read_bytes()
+            doc = json.loads(raw.decode("utf-8", errors="ignore"))
+            value = _resolve_json_path(doc, expr)
+            sha12 = hashlib.sha256(raw).hexdigest()[:12]
+            err = None
+        except Exception as exc:
+            value, sha12, err = None, "", str(exc)
+        status = "NO_PREV"
+        if prev_root is not None and err is None:
+            prev = prev_root / fpath
+            if prev.exists():
+                try:
+                    pdoc = json.loads(prev.read_text(encoding="utf-8", errors="ignore"))
+                    pval = _resolve_json_path(pdoc, expr)
+                    status = "SAME" if pval == value else f"CHANGED {pval!r} -> {value!r}"
+                except Exception:
+                    status = "NO_PREV"
+        rows.append({"spec": spec, "path": fpath, "expr": expr,
+                     "value": value, "sha12": sha12, "delta": status,
+                     "error": err})
+        md.append(f"| {expr} | {value} | {fpath} | {sha12} | {status} |")
+    return {"rows": rows, "markdown": "\n".join(md),
+            "ok": all(r["error"] is None for r in rows)}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--artifact", required=True)
@@ -250,6 +332,14 @@ def main(argv=None) -> int:
                     metavar="ID=PATH", help="register row requirement (IMP-D34)")
     ap.add_argument("--check-symbols", action="store_true",
                     help="resolve dotted symbol claims against codebase defs (IMP-D56)")
+    ap.add_argument("--ledger-check", action="append", default=[],
+                    metavar="FILE#PATH=VALUE",
+                    help="JSON-path value assertion e.g. rows[id=R-05].required.100x=0.998")
+    ap.add_argument("--digest", action="append", default=[],
+                    metavar="FILE#PATH",
+                    help="NOV-G02 compact digest row(s) for web agents (repeatable)")
+    ap.add_argument("--digest-prev-root",
+                    help="prev snapshot root for delta_vs_prev (same rel paths)")
     a = ap.parse_args(argv)
     root = Path(a.root)
 
@@ -269,6 +359,14 @@ def main(argv=None) -> int:
         result["unresolved_symbols"] = unresolved_symbols(
             art.read_text(encoding="utf-8", errors="ignore"), root)
         result["ok"] = result["ok"] and not result["unresolved_symbols"]
+    if a.ledger_check:
+        result["ledger_checks"] = check_ledger(root, a.ledger_check)
+        result["ok"] = result["ok"] and all(c["ok"] for c in result["ledger_checks"])
+    if a.digest:
+        result["digest"] = build_digest(
+            root, a.digest,
+            Path(a.digest_prev_root) if a.digest_prev_root else None)
+        result["ok"] = result["ok"] and result["digest"]["ok"]
     if a.require_field:
         pairs = []
         for item in a.require_field:

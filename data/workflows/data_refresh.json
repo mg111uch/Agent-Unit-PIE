@@ -1,0 +1,30 @@
+{
+  "meta": {
+    "id": "data_refresh",
+    "goal": "Refresh a heavy generated artifact only when needed and only with operator consent; record its vintage.",
+    "determinism": "LLM checks staleness; the engine enforces operator ack before regeneration and a parity check before adoption.",
+    "persistence": "in-memory by default"
+  },
+  "nodes": [
+    {"id":"start","goal":"Entry - name the artifact and its consumers","inputs":["artifact"],"preconditions":[],"actions":["hydrate"],"outputs":[],"success":["entered"],"failure":[],"next":["detect"],"x":250,"y":40,"w":150,"h":60,"color":"#d4f0c0","shape":"ellipse"},
+    {"id":"detect","goal":"Compare artifact mtime/hash/pattern set with its sources; list which consumers would read stale data","inputs":["artifact"],"preconditions":["entered"],"actions":["stat","manifest --check","grep consumers"],"outputs":["staleness"],"success":["stale","fresh"],"failure":["unreadable"],"next":["await_operator","stop","stop"],"x":250,"y":130,"w":190,"h":80,"color":"#e0e0ff","shape":"diamond"},
+    {"id":"await_operator","goal":"Operator ack is mandatory for heavy regeneration: present cost (time/CPU/disk), what changes and what stays stale","inputs":["staleness"],"preconditions":["stale"],"actions":["ask_user"],"outputs":["decision"],"success":["approved","deferred"],"failure":[],"next":["regenerate","stop"],"x":520,"y":130,"w":190,"h":80,"color":"#ffe0b0","shape":"diamond"},
+    {"id":"regenerate","goal":"Run the generator in the background (one heavy job at a time); write temp siblings, never the live artifact in place","inputs":["decision"],"preconditions":["approved"],"actions":["background job","job status"],"outputs":["temp_artifact"],"success":["generated"],"failure":["job_failed"],"next":["verify","stop"],"x":250,"y":250,"w":180,"h":80,"color":"#fff2cc","shape":"rect"},
+    {"id":"verify","goal":"Parity check the temp artifact against its sources (counts, spot hashes); then atomic replace","inputs":["temp_artifact"],"preconditions":["generated"],"actions":["verify","mv"],"outputs":["artifact"],"success":["adopted"],"failure":["parity_red"],"next":["record","regenerate"],"x":250,"y":360,"w":170,"h":70,"color":"#ffffff","shape":"rect"},
+    {"id":"record","goal":"Record the vintage (mtime/hash/pattern version) where consumers read it; update docs if behaviour changed","inputs":["artifact"],"preconditions":["adopted"],"actions":["doc edit","derived_regen"],"outputs":["vintage"],"success":["recorded"],"failure":[],"next":["stop"],"x":250,"y":460,"w":170,"h":70,"color":"#d4f0c0","shape":"rect"},
+    {"id":"stop","goal":"Terminal - report refreshed/deferred and the recorded vintage","inputs":[],"preconditions":[],"actions":[],"outputs":[],"success":["done"],"failure":[],"next":[],"x":250,"y":560,"w":150,"h":60,"color":"#f0c0c0","shape":"ellipse"}
+  ],
+  "edges": [
+    ["start","detect","entered",[]],
+    ["detect","await_operator","stale",[]],
+    ["detect","stop","fresh",[]],
+    ["detect","stop","unreadable",[]],
+    ["await_operator","regenerate","approved",[]],
+    ["await_operator","stop","deferred",[]],
+    ["regenerate","verify","generated",[]],
+    ["regenerate","stop","job_failed",[]],
+    ["verify","record","adopted",[]],
+    ["verify","regenerate","parity_red",[]],
+    ["record","stop","recorded",[]]
+  ]
+}

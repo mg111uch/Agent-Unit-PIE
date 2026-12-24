@@ -93,7 +93,7 @@ class AtlasConfig:
 
 PYTHON_EXTENSIONS = {'.py'}
 JAVASCRIPT_EXTENSIONS = {'.js', '.jsx', '.ts', '.tsx'}
-HTML_EXTENSIONS = {'.html', '.htm'}
+HTML_EXTENSIONS = {'.html', '.htm', '.vue'}
 CONFIG_EXTENSIONS = {'.json', '.yaml', '.yml'}
 
 ALL_EXTENSIONS = (

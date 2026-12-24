@@ -21,6 +21,7 @@ import re
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -122,6 +123,114 @@ def test_profile(input_data=None):
     })
 
 
+# ---------------------------------------------------------------- test ledger status
+
+def _age_hours(ts, now: datetime):
+    if not ts:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+        if not dt.tzinfo:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return round((now - dt).total_seconds() / 3600.0, 2)
+    except (TypeError, ValueError):
+        return None
+
+
+def _ledger_status_payload(max_age_days: float = 7.0) -> Dict[str, Any]:
+    """Compact, bounded test_ledger + latest ci_local skipped_tests summary."""
+    now = datetime.now(timezone.utc)
+    sim = ROOT / "system_devpt_reports" / "sim_twn"
+    ledger_path = sim / "test_ledger.json"
+    try:
+        ops = ROOT / "scripts" / "ops"
+        if str(ops) not in sys.path:
+            sys.path.insert(0, str(ops))
+        import test_ledger
+        led = test_ledger.load(ledger_path)
+    except Exception:
+        led = {"schema": None, "updated_at": None, "tests": {}, "ci": {}}
+    tests = led.get("tests") or {}
+    outcomes = {"passed": 0, "failed": 0, "skipped": 0}
+    fresh = stale = 0
+    for rec in tests.values():
+        out = str((rec or {}).get("outcome") or "unknown")
+        outcomes[out] = outcomes.get(out, 0) + 1
+        age = _age_hours((rec or {}).get("last_run_at"), now)
+        if age is not None and age <= max_age_days * 24.0:
+            fresh += 1
+        else:
+            stale += 1
+    ci_tiers = {}
+    for tier, rec in list((led.get("ci") or {}).items())[:12]:
+        rec = rec or {}
+        skip_steps = {}
+        for sname, step in (rec.get("steps") or {}).items():
+            sk = (step or {}).get("skipped_tests") or []
+            if sk:
+                skip_steps[sname] = len(sk)
+        ci_tiers[tier] = {
+            "last_run_at": rec.get("last_run_at"),
+            "age_hours": _age_hours(rec.get("last_run_at"), now),
+            "overall": rec.get("overall"),
+            "skipped_tests": sum(skip_steps.values()),
+            "step_skips": skip_steps,
+        }
+    latest_items: List[Dict[str, Any]] = []
+    latest_meta: Dict[str, Any] = {"record": None}
+    records = sorted(sim.glob("ci_local_run*.json"),
+                     key=lambda p: p.stat().st_mtime, reverse=True) \
+        if sim.is_dir() else []
+    for rp in records[:8]:
+        try:
+            rec = json.loads(rp.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        items = []
+        for step in rec.get("steps") or []:
+            for sk in (step or {}).get("skipped_tests") or []:
+                items.append({"test": str(sk.get("test")),
+                              "reason": str(sk.get("reason"))})
+        latest_meta = {"record": _rel(rp),
+                       "generated_at": rec.get("generated_at"),
+                       "tier": rec.get("tier"),
+                       "count": len(items)}
+        latest_items = items[:25]
+        break
+    return {
+        "ledger": {
+            "path": _rel(ledger_path),
+            "exists": ledger_path.is_file(),
+            "schema": led.get("schema"),
+            "updated_at": led.get("updated_at"),
+            "age_hours": _age_hours(led.get("updated_at"), now),
+        },
+        "max_age_days": max_age_days,
+        "total_tests": len(tests),
+        "outcomes": outcomes,
+        "fresh": fresh,
+        "stale": stale,
+        "ci_tiers": ci_tiers,
+        "latest_ci_record": latest_meta,
+        "latest_skipped_tests": latest_items,
+    }
+
+
+def test_ledger_status(input_data=None):
+    """Compact freshness status of test_ledger.json + latest skipped tests.
+
+    Preflight before rerunning suites: per-test outcome/age counts, CI tier
+    history, and the latest ci_local skipped_tests list (bounded). Tolerant of
+    a missing or corrupt ledger.
+    """
+    p = _params(input_data)
+    try:
+        max_age = float(p.get("max_age_days", 7))
+    except (TypeError, ValueError):
+        max_age = 7.0
+    return _ok(_ledger_status_payload(max_age))
+
+
 # ---------------------------------------------------------------- tree_hash
 
 def tree_hash(input_data=None):
@@ -192,10 +301,14 @@ def gates_run(input_data=None):
     the ablation control). One heavy job at a time on this host.
     """
     p = _params(input_data)
+    note = ("simulation model gates execute via orchestrator, not pytest; "
+            "test_gate never skips them")
     if p.get("dry_run"):
         return _ok({"plan": ["submit gates job (dedupe unless force)",
                              "worker --once", "status", "summarize gates.json"],
-                    "force": bool(p.get("force"))})
+                    "force": bool(p.get("force")),
+                    "model_gates_note": note,
+                    "test_ledger": _ledger_status_payload()})
     orch = [sys.executable, "scripts/ops/orchestrator.py"]
     submit = orch + ["submit", "--type", "gates", "--entrypoint",
                      "scripts/sim/engine/run_gates.py", "--arg", "@PY@",
@@ -223,7 +336,9 @@ def gates_run(input_data=None):
         winfo = {"state": "succeeded", "deduped": True}
     return _ok({"job_id": job_id, "deduped": bool(info.get("deduped")),
                 "worker_ran": ran, "worker": winfo,
-                "gates": _gates_summary()})
+                "gates": _gates_summary(),
+                "model_gates_note": note,
+                "test_ledger": _ledger_status_payload()})
 
 
 # ---------------------------------------------------------------- external_patch

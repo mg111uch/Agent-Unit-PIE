@@ -1,0 +1,26 @@
+{
+  "hypothesis": "Net directional bulk/block BUY clients (net_bulk_deals min_directional=0.5) earn positive excess vs placebo over 40 sessions, entry next session after deal date, exit h40 close, costs 46bps round-trip (itemised book_cost in study).",
+  "universe": "symbols present in bhav_copy.db panel at event time (all-EQ); report N500-restricted variant secondary",
+  "entry_lag_sessions": 1,
+  "horizons_primary": 40,
+  "horizons_secondary": [
+    5,
+    20,
+    60
+  ],
+  "placebo": "existing events.event_study placebo_k=5 same-symbol random dates, monthly t-test",
+  "pass_rule": {
+    "min_events": 300,
+    "min_excess_vs_placebo_bps_h40": 150,
+    "min_monthly_t": 3.0,
+    "min_positive_years_frac": 0.7,
+    "robust_ex_top5pct": true,
+    "robust_ex_mar_jun_2020": "n/a forward-only sample (accumulation starts 2026-12-22)"
+  },
+  "accumulation_start": "2026-12-22",
+  "source_urls": [
+    "https://nsearchives.nseindia.com/content/equities/bulk.csv",
+    "https://nsearchives.nseindia.com/content/equities/block.csv"
+  ],
+  "registered_at": "2026-12-22"
+}

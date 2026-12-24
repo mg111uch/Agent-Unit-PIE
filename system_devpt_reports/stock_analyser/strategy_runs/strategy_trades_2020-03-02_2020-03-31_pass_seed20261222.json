@@ -1,0 +1,41 @@
+{
+  "ts": "2026-12-22T09:57:55+00:00",
+  "window": {
+    "start": "2020-03-02",
+    "end": "2020-03-31",
+    "sessions": 21
+  },
+  "strategy": "timeline-triggered + filter_actual pass + target>=8% + max3 thirds, seed 20261222, no_fill+corp_action guards on",
+  "data_vintage": "pattern_timeline.db 2026-12-22 09:13 (pre-O2 detector)",
+  "candidates": 1,
+  "positions": [
+    {
+      "symbol": "PIDILITIND",
+      "pattern": "P4",
+      "date": "2020-03-13",
+      "target_pct": 12.21,
+      "entry_date": "2020-03-16",
+      "entry": 1502.0,
+      "shares": 11,
+      "notional": 16522.0,
+      "status": "CLOSED",
+      "exit_date": "2020-03-16",
+      "exit_reason": "invalidation",
+      "exit_price": 1480.6,
+      "pnl": -326.4
+    }
+  ],
+  "skipped": {
+    "no_fill": 0,
+    "review_ca": 0,
+    "error": 0,
+    "slots_or_risk": 0,
+    "open_pending": 0
+  },
+  "capital_start": 50000,
+  "capital_realized": 49673.6,
+  "capital_end_marked": 49673.6,
+  "benchmark_capital_equal_weight": 34976.24,
+  "benchmark_return_pct": -30.05,
+  "recorded_to": "/home/manigupt/Hello/Agentic_Unit_PIE/system_devpt_reports/stock_analyser/strategy_month_runs.jsonl"
+}

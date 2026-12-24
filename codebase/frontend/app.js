@@ -1,9 +1,11 @@
 const AgentComponents = {}
 
 const scripts = [
+  'extensions.js',
   'components/Markdown.js',
   'components/AgentHeader.js',
   'components/ExtensionBar.js',
+  'components/ExtensionFrame.js',
   'components/FileTree.js',
   'components/MarkdownPreview.js',
   'components/CodeEditor.js',
@@ -16,30 +18,31 @@ let loaded = 0
 scripts.forEach(src => {
   const s = document.createElement('script')
   s.src = src
-  s.onload = () => {
+  const done = () => {
     loaded++
     if (loaded === scripts.length) mountApp()
   }
+  s.onload = done
+  s.onerror = () => { console.error('[app] failed to load', src); done() }
   document.body.appendChild(s)
 })
 
 async function mountApp() {
-  // Plugins are discovered from frontend/plugins/*.json via the server.
-  try {
-    const res = await fetch('/api/plugins')
-    if (res.ok) AgentStore.plugins = (await res.json()).plugins || []
-  } catch (e) {
-    console.warn('[app] plugin discovery failed:', e)
-  }
+  // Mount the shell immediately; plugin discovery hydrates statuses afterwards.
   try {
     const app = Vue.createApp({
       setup() {
-        return { store: AgentStore }
+        return {
+          store: AgentStore,
+          builtinViews: PIE_BUILTIN_EXTENSIONS.filter(e => e.url),
+        }
       }
     })
     Object.entries(AgentComponents).forEach(([name, comp]) => app.component(name, comp))
     app.mount('#app')
   } catch (e) {
     console.error('[app] mount failed:', e)
+    return
   }
+  AgentStore.loadPlugins()
 }

@@ -147,7 +147,7 @@ def shadow_ic(db_path: str | None = None, horizon: int = 21,
         except Exception:
             primary = None
     px: Dict[str, Dict[str, float]] = {}
-    for _, s, _, _ in rows:
+    for _strat, s, _ts, _sc, _mo in rows:
         if s not in px:
             for b in query_equity(f"NSE:{s}", "1D", db_path=db_path):
                 if b.get("close"):

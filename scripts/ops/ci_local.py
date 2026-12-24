@@ -17,13 +17,21 @@ import importlib.util
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+OPS_DIR = Path(__file__).resolve().parent
+if str(OPS_DIR) not in sys.path:
+    sys.path.insert(0, str(OPS_DIR))
+import test_gate  # noqa: E402
+import test_ledger  # noqa: E402
+
 OUT = ROOT / "system_devpt_reports" / "sim_twn" / "ci_local_run.json"
 # Raw pytest output of the last fast/full run (incl. --durations lines);
 # consumed by pie.test_profile for per-file suite-cost ranking.
@@ -113,6 +121,7 @@ FAST_INPUTS = tuple(FAST_TESTS) + ("codebase/**/*.py", "pytest.ini")
 # like the fast tier (was an uncached _run re-executing ~200s every time).
 FULL_INPUTS = ("tests/**/*.py", "codebase/**/*.py", "pytest.ini",
                "scripts/ops/ci_local.py")
+DELTA_INPUTS = tuple(dict.fromkeys(FULL_INPUTS + ("scripts/**/*.py",)))
 
 
 def _xdist_args() -> list:
@@ -187,9 +196,17 @@ def _prev_steps():
     return {s["name"]: s for s in rec.get("steps") or []}, rec.get("generated_at")
 
 
-def _step(name, cmd, env, inputs=None, prev=None, prev_at=None, root: Path = ROOT, durations_out=None) -> dict:
+def _step_fingerprint(inputs, root: Path = ROOT, extra_key: str = "") -> str:
+    fp = _fingerprint(_input_paths(inputs, root), root)
+    if extra_key:
+        fp = hashlib.sha256(f"{fp}|{extra_key}".encode()).hexdigest()[:32]
+    return fp
+
+
+def _step(name, cmd, env, inputs=None, prev=None, prev_at=None, root: Path = ROOT, durations_out=None,
+          extra_key: str = "") -> dict:
     """Run a step, or reuse a previous pass when its input fingerprint is unchanged (H60 Imp 3)."""
-    fp = _fingerprint(_input_paths(inputs, root), root) if inputs else None
+    fp = _step_fingerprint(inputs, root, extra_key) if inputs else None
     if fp and prev and not os.environ.get("PIE_CI_NO_CACHE"):
         old = prev.get(name) or {}
         try:
@@ -321,14 +338,18 @@ def _fireflow_step(env: dict) -> dict | None:
             "duration_s": round(time.time() - t0, 1), "summary": summary}
 
 
-def run_all(tier: str = "fast", changed=()) -> dict:
+def run_all(tier: str = "fast", changed=(), record: bool = False,
+            ledger_path=None) -> dict:
     """tier: smoke (guards only, seconds) | delta (smoke + affected tests for
     --changed paths + as-built check; the default per-handout gate) | fast
     (smoke+CCI+fast tier, historical default) | full (fast + full not-slow
-    suite, fingerprint-cached). Imp 1 (H60); delta/xdist/cache (CI-speed)."""
+    suite, fingerprint-cached). Imp 1 (H60); delta/xdist/cache (CI-speed).
+    record=True persists per-test/JUnit and per-CI-step history to test_ledger."""
     env = dict(os.environ, PIE_DATA_ROOT=str(ROOT / "data"),
                PYTHONPATH=str(ROOT / "codebase"))
     prev, prev_at = _prev_steps()
+    junit_dir = Path(tempfile.mkdtemp(prefix="pie_ci_junit_")) if record else None
+    junit_jobs = []  # (path, tier_label, fingerprint)
     steps = []
     steps.append(_run("secret scan (OPS-03)",
                       [PY, "scripts/ops/secret_scan.py"], env))
@@ -353,6 +374,13 @@ def run_all(tier: str = "fast", changed=()) -> dict:
     steps.append(_run("doc parity gate (F-05)",
                       [PY, "scripts/dev/doc_parity_gate.py", "--check",
                        "--min-pass", "10"], env))
+    steps.append(_run("archived replay parity (D_006)",
+                      [PY, "scripts/dev/replay_parity_check.py"], env))
+    steps.append(_run("graph projection drift (ARCH-D07)",
+                      [PY, "scripts/dev/graph_projection_check.py",
+                       "--graph", "data/workflows/council_cycle.json"], env))
+    steps.append(_run("ledger parity PLAN_STATE/kernel (ARCH-D01)",
+                      [PY, "scripts/dev/ledger_parity_check.py", "--strict"], env))
     steps.append(_run("capability graph parity (F-04)",
                       [PY, "scripts/kernel/capability_graph.py", "--check"], env))
     steps.append(_run("deliverable existence audit (H85)",
@@ -371,25 +399,70 @@ def run_all(tier: str = "fast", changed=()) -> dict:
     steps.append(_run("expectation pins (H74)",
                       [PY, "scripts/dev/expectation_pins.py", "--check"], env))
     if tier in ("fast", "full"):
-        steps.append(_step("fast tier (core sim guard suite)",
-                           [PY, "-m", "pytest", "-q", "-o", "addopts=",
-                            *_xdist_args(), "-m", "not slow", "--durations=0",
-                            *FAST_TESTS], env,
-                           FAST_INPUTS, prev, prev_at, ROOT, DURATIONS_OUT))
+        fast_cmd = [PY, "-m", "pytest", "-q", "-o", "addopts=",
+                    *_xdist_args(), "-m", "not slow", "--durations=0",
+                    *FAST_TESTS]
+        fast_junit = None
+        if record:
+            fast_junit = junit_dir / "fast.xml"
+            fast_cmd += ["--junitxml", str(fast_junit)]
+        fast_step = _step("fast tier (core sim guard suite)", fast_cmd, env,
+                          FAST_INPUTS, prev, prev_at, ROOT, DURATIONS_OUT)
+        steps.append(fast_step)
+        if fast_junit is not None and fast_junit.exists():
+            junit_jobs.append((fast_junit, "fast", fast_step.get("fingerprint")))
     if tier == "full":
-        steps.append(_step("full not-slow suite",
-                           [PY, "-m", "pytest", "-q", "-o", "addopts=",
-                            *_xdist_args(), "-m", "not slow", "--durations=0"], env,
-                           FULL_INPUTS, prev, prev_at, ROOT, DURATIONS_OUT))
+        full_cmd = [PY, "-m", "pytest", "-q", "-o", "addopts=",
+                    *_xdist_args(), "-m", "not slow", "--durations=0"]
+        full_junit = None
+        if record:
+            full_junit = junit_dir / "full.xml"
+            full_cmd += ["--junitxml", str(full_junit)]
+        full_step = _step("full not-slow suite", full_cmd, env,
+                          FULL_INPUTS, prev, prev_at, ROOT, DURATIONS_OUT)
+        steps.append(full_step)
+        if full_junit is not None and full_junit.exists():
+            junit_jobs.append((full_junit, "full", full_step.get("fingerprint")))
     if tier == "delta":
         steps.append(_run("architecture as-built check",
                           [PY, "scripts/dev/architecture_asbuilt.py",
                            "--check"], env))
         affected = _affected_tests(changed)
         if affected:
-            steps.append(_run("delta affected tests",
-                              [PY, "-m", "pytest", "-q", "-o", "addopts=",
-                               *_xdist_args(), *affected], env))
+            extra = (test_gate.changed_fingerprint(changed, ROOT)
+                     + "|" + "|".join(affected))
+            test_fp = _step_fingerprint(DELTA_INPUTS, ROOT, extra)
+            run_list, gate_skipped = affected, []
+            if record and not os.environ.get("PIE_CI_NO_CACHE"):
+                plan = test_gate.plan_tests(
+                    affected, test_ledger.load(ledger_path or test_ledger.LEDGER),
+                    run_fingerprint=lambda c: test_gate.dependency_fingerprint(
+                        c, root=ROOT),
+                    max_age_days=float(os.environ.get("PIE_CI_TEST_MAX_AGE_D", "7")))
+                run_list, gate_skipped = plan["run"], plan["skipped"]
+            if not run_list:
+                steps.append({
+                    "name": "delta affected tests", "cmd": "pytest (gated)",
+                    "rc": 0, "status": "pass", "duration_s": 0.0,
+                    "summary": (f"test_gate skipped {len(gate_skipped)} fresh-green "
+                                f"affected file(s); fingerprint {test_fp}"),
+                    "fingerprint": test_fp, "skipped_tests": gate_skipped})
+            else:
+                delta_cmd = [PY, "-m", "pytest", "-q", "-o", "addopts=",
+                             *_xdist_args(), *run_list]
+                delta_junit = None
+                if record:
+                    delta_junit = junit_dir / "delta.xml"
+                    delta_cmd += ["--junitxml", str(delta_junit)]
+                step_extra = extra + "|run=" + "|".join(run_list)
+                delta_step = _step("delta affected tests", delta_cmd, env,
+                                   DELTA_INPUTS, prev, prev_at, ROOT, None,
+                                   step_extra)
+                if gate_skipped:
+                    delta_step["skipped_tests"] = gate_skipped
+                steps.append(delta_step)
+                if delta_junit is not None and delta_junit.exists():
+                    junit_jobs.append((delta_junit, "delta", test_fp))
         else:
             steps.append({"name": "delta affected tests",
                           "cmd": "pytest (affected)", "rc": 0,
@@ -411,10 +484,30 @@ def run_all(tier: str = "fast", changed=()) -> dict:
                               f"{fireflow_status()['reason']} (tier={tier}; "
                               "runs in fast/full/delta when the resolver finds FireFlow)"}]
     failed = [s["name"] for s in steps if s["status"] != "pass"]
+    overall = "fail" if failed else "pass"
+    generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    commit = _commit()
+    if record:
+        ledger = test_ledger.load(ledger_path or test_ledger.LEDGER)
+        for jp, tier_label, fp in junit_jobs:
+            try:
+                results = test_ledger.parse_junit(jp)
+            except Exception:
+                continue
+            test_ledger.record_results(
+                ledger, results, run_at=generated_at, tier=tier_label,
+                commit=commit,
+                input_fingerprint=lambda nodeid: test_gate.dependency_fingerprint(
+                    nodeid, root=ROOT))
+        test_ledger.record_ci(ledger, steps, tier=tier, run_at=generated_at,
+                              commit=commit, overall=overall)
+        test_ledger.save(ledger, ledger_path or test_ledger.LEDGER)
+        if junit_dir is not None:
+            shutil.rmtree(junit_dir, ignore_errors=True)
     return {"schema": "ci_local/1", "tier": tier,
-            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "commit": _commit(), "host": os.uname().nodename,
-            "overall": "fail" if failed else "pass",
+            "generated_at": generated_at,
+            "commit": commit, "host": os.uname().nodename,
+            "overall": overall,
             "failed": failed, "steps": steps, "skipped": skipped}
 
 
@@ -441,6 +534,10 @@ def main(argv=None) -> int:
                     help="smoke=guards only | delta=smoke+affected+as-built (default per-handout gate) | fast=historical default | full=+not-slow suite cached (Imp 1)")
     ap.add_argument("--changed", nargs="*", default=[],
                     help="changed paths for --tier delta affected-test mapping")
+    ap.add_argument("--no-record", action="store_true",
+                    help="do not update test_ledger.json (per-test/CI history)")
+    ap.add_argument("--ledger", default=str(test_ledger.LEDGER),
+                    help="test ledger JSON path")
     a = ap.parse_args(argv)
     if a.no_cache:
         os.environ["PIE_CI_NO_CACHE"] = "1"
@@ -450,7 +547,8 @@ def main(argv=None) -> int:
               f"reusable={fresh['reusable_as_baseline']} age_h={fresh.get('age_hours')} "
               f"recorded_overall={fresh.get('recorded_overall')} reasons={fresh.get('reasons') or 'none'}")
         return 0 if fresh["reusable_as_baseline"] else 1
-    record = run_all(a.tier, changed=a.changed)
+    record = run_all(a.tier, changed=a.changed, record=not a.no_record,
+                     ledger_path=Path(a.ledger))
     out = _out_path(a.tier, a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(record, indent=1) + "\n")

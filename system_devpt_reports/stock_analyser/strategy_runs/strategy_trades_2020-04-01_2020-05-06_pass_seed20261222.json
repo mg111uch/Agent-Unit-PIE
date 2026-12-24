@@ -1,0 +1,71 @@
+{
+  "ts": "2026-12-22T09:57:57+00:00",
+  "window": {
+    "start": "2020-04-01",
+    "end": "2020-05-06",
+    "sessions": 21
+  },
+  "strategy": "timeline-triggered + filter_actual pass + target>=8% + max3 thirds, seed 20261222, no_fill+corp_action guards on",
+  "data_vintage": "pattern_timeline.db 2026-12-22 09:13 (pre-O2 detector)",
+  "candidates": 3,
+  "positions": [
+    {
+      "symbol": "FEDERALBNK",
+      "pattern": "P5",
+      "date": "2020-04-09",
+      "target_pct": 10.26,
+      "entry_date": "2020-04-13",
+      "entry": 40.9,
+      "shares": 407,
+      "notional": 16646.3,
+      "status": "CLOSED",
+      "exit_date": "2020-04-17",
+      "exit_reason": "target",
+      "exit_price": 45.15,
+      "pnl": 1638.18
+    },
+    {
+      "symbol": "IPCALAB",
+      "pattern": "P5",
+      "date": "2020-04-13",
+      "target_pct": 22.94,
+      "entry_date": "2020-04-15",
+      "entry": 1554.0,
+      "shares": 10,
+      "notional": 15540.0,
+      "status": "CLOSED",
+      "exit_date": "2020-04-15",
+      "exit_reason": "invalidation",
+      "exit_price": 1518.55,
+      "pnl": -440.98
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "pattern": "P5",
+      "date": "2020-04-15",
+      "target_pct": 10.2,
+      "entry_date": "2020-04-16",
+      "entry": 2330.0,
+      "shares": 5,
+      "notional": 11650.0,
+      "status": "CLOSED",
+      "exit_date": "2020-04-30",
+      "exit_reason": "target",
+      "exit_price": 2573.25,
+      "pnl": 1147.66
+    }
+  ],
+  "skipped": {
+    "no_fill": 0,
+    "review_ca": 0,
+    "error": 0,
+    "slots_or_risk": 0,
+    "open_pending": 0
+  },
+  "capital_start": 50000,
+  "capital_realized": 52344.86,
+  "capital_end_marked": 52344.86,
+  "benchmark_capital_equal_weight": 58065.56,
+  "benchmark_return_pct": 16.13,
+  "recorded_to": "/home/manigupt/Hello/Agentic_Unit_PIE/system_devpt_reports/stock_analyser/strategy_month_runs.jsonl"
+}

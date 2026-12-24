@@ -25,8 +25,13 @@ def conn():
 def init_db():
     with conn() as c:
         c.execute("""CREATE TABLE IF NOT EXISTS topics(
-          id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL)""")
-        # no pos column: order comes from created_at
+          id INTEGER PRIMARY KEY, name TEXT UNIQUE NOT NULL,
+          created_at TEXT NOT NULL DEFAULT '',
+          last_used_at TEXT NOT NULL DEFAULT '')""")
+        tcols = [r["name"] for r in c.execute("PRAGMA table_info(topics)")]
+        for col in ("created_at", "last_used_at"):
+            if col not in tcols:
+                c.execute(f"ALTER TABLE topics ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
         c.execute("""CREATE TABLE IF NOT EXISTS items(
           id INTEGER PRIMARY KEY, topic_id INTEGER NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
           body TEXT NOT NULL, status TEXT NOT NULL CHECK(status IN ('planned','done')),
@@ -34,6 +39,12 @@ def init_db():
         cols = [r["name"] for r in c.execute("PRAGMA table_info(items)")]
         if "created_at" not in cols:  # migrate: old rows keep '' -> treated as oldest
             c.execute("ALTER TABLE items ADD COLUMN created_at TEXT NOT NULL DEFAULT ''")
+        base = (datetime.fromtimestamp(DB_PATH.stat().st_mtime).strftime(TS)
+                if DB_PATH.exists() else now())
+        c.execute("""UPDATE topics SET created_at = COALESCE(
+            (SELECT MIN(created_at) FROM items
+             WHERE items.topic_id = topics.id AND created_at != ''), ?)
+            WHERE created_at = ''""", (base,))
 
 
 def list_topics():
@@ -43,8 +54,34 @@ def list_topics():
 
 def create_topic(name: str) -> int:
     with conn() as c:
-        cur = c.execute("INSERT INTO topics(name) VALUES(?)", (name.strip(),))
+        cur = c.execute("INSERT INTO topics(name, created_at) VALUES(?, ?)",
+                        (name.strip(), now()))
         return cur.lastrowid
+
+
+def touch_topic(tid: int):
+    """Record last use time (drives 'Recently used' ordering)."""
+    with conn() as c:
+        c.execute("UPDATE topics SET last_used_at=? WHERE id=?", (now(), tid))
+
+
+def _total(t: dict) -> int:
+    return (t.get("planned_total") or 0) + (t.get("done_total") or 0)
+
+
+def sort_topics(topics, mode: str = "date"):
+    """Order topics: date (newest), alpha, recent (last used), items (most total)."""
+    ts = list(topics)
+    if mode == "alpha":
+        ts.sort(key=lambda t: ((t.get("name") or "").casefold(), t.get("id", 0)))
+    elif mode == "items":
+        ts.sort(key=lambda t: (-_total(t), (t.get("name") or "").casefold(), t.get("id", 0)))
+    elif mode == "recent":
+        ts.sort(key=lambda t: (t.get("last_used_at") or "", t.get("created_at") or "",
+                               t.get("id", 0)), reverse=True)
+    else:  # date
+        ts.sort(key=lambda t: (t.get("created_at") or "", t.get("id", 0)), reverse=True)
+    return ts
 
 
 def rename_topic(tid: int, name: str):
@@ -145,6 +182,8 @@ def full_state(rows_for: set | None = None) -> dict:
         want = rows_for is None or tid in rows_for
         out["topics"].append({
             "id": tid, "name": t["name"],
+            "created_at": t.get("created_at", ""),
+            "last_used_at": t.get("last_used_at", ""),
             "planned": get_items(tid, "planned", 0, PAGE) if want else [],
             "planned_total": count_items(tid, "planned"),
             "done": get_items(tid, "done", 0, PAGE) if want else [],

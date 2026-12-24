@@ -86,7 +86,7 @@
 | `strategies/genome.py:mutate()` | mutate symbolic + ML (incl. model choice); clears oos_seal (new lineage) |
 | `backtest/engine.py:run_backtest()` | date-aligned union panel; <60-bar symbols excluded+reported; no lookahead |
 | `backtest/validation.py:run_locked_oos()` | shared-date train/OOS split; eligibility gate on full history |
-| `backtest/costs.py:roundtrip_cost()` | fees, slippage |
+| `backtest/costs.py:roundtrip_cost()` | fees, slippage; `realistic_breakdown()` = STT 20bps + stamp 1.5 + exch 0.65 + SEBI 0.01 + slip 5 + impact 8×√ + DP ₹15 flat (capital.yaml knobs) |
 | `backtest/validation.py:seal()` | hard OOS seal (hash+cut; MUTATED_AFTER_SEAL); cost stress, perturbation, walk-forward, locked OOS, falsification gate |
 | `research/alpha_screen.py:expr_nodes()` | cheap pre-sim gate (freq/turnover/stability/complexity; ML max-IC) |
 | `research/scoring.py:score()` | multi-objective ResearchScore (eco/stab/rob − DD/cx/gap); elites rank by score |
@@ -122,7 +122,16 @@
 | `data/live.py:load_cmps()` | live CMP (NSE → Yahoo-1m, 60s proc cache); `save/load_cmps` in `live_prices` for no-network portfolio |
 | `tests/test_capital.py:test_engine_tracks_net_of_flat_costs()` | flat costs, config, net tracking, paper ledger |
 | `tests/test_stock_analyser_smoke.py:test_smoke()` | synthetic → backtest → finding |
-| `data/workflows/stock_analyser_dev.json` | subgraph for research_development |
+| `data/workflows/stock_analyser_dev.json` | subgraph for research_development (+ manual branch: manual_screen→manual_backtest→manual_review→paper_mtm→register) |
+| `research/manual_screen.py:screen()` | manual chart-pattern screener P1–P5 (candidates only, human confirms); rs_pct20/weekly_pass/quality_score; `--json-out` for frontend |
+| `research/manual_journal.py:main()` | journal close-out + MTM engine (next-open entry; target/invalidation/15-session exits; net46/stress92 bps, R, MAE/MFE) |
+| `research/pattern_backtest.py:main()` | pre-registered P1/P5 mechanical backtest + placebo (params hash-locked; trials logged to `pattern_trials.jsonl`) |
+| `research/events.py:event_study()` | event-study harness: same-symbol placebo dates, tradable mask, month-clustered t on excess-vs-placebo, per-horizon event clustering |
+| `research/event_prep.py:adjusted_price_wide()` | event data hygiene: split-safe adjusted prices, artifact/corp-action-day flags, disclosure→tradable date, bulk-deal netting, verified action-table load/back-adjust |
+| `research/pattern_timeline.py:main()` | precomputed pattern-event timeline for Nifty-200 (forming + triggered episodes, visibility windows) → `data/pattern_timeline.json` |
+| `data/nse_bhav.py:backfill()` | NSE bhav archive → `data/bhav_copy.db` (zip + XLSX payload decode; resumable; BAD-quarantine) |
+| `agent_core/server/paper_routes.py:paper_manual_scan_entry()` (manual endpoints) | `/api/paper/manual/{candidates,replay,timeline,journal,journal/close,screen}` + bhav series/symbols/summary |
+| `frontend/stock_paper/` (paper.html/js, paper_data.js, paper_chart.js, paper_manual.js) | Paper League UI: League/Datasets/F&O OI tabs; 4-panel chart grid (pan/zoom/sync), ticker drawer (all tickers), candidates, replay stepper with capital/book, journal |
 
 ### Kernel / development edits
 
@@ -260,6 +269,78 @@ conda run -n myenv python codebase/modules/stock_analyser/research/horizon_cli.p
 ```
 
 Panel cache: `codebase/utils_files/hscan_panel_200sym_2016-2026.pkl` (200 syms, 2423 dates, bars as of 2026-10-03). Do NOT rebuild after restarts — `scan` loads the cache. Rebuild only when fresh trailing bars matter. 2026-10-03 result: no horizon net-positive (h=5 real but net −49bps) → search stays parked.
+
+## Manual chart-pattern track + data assets (2026-12-19)
+
+Separate from the algo search above (CLOSED per `closure_memo.md` — no
+validated algo edge at 46bps tariff; do not reopen by tuning).
+Design: `MANUAL_STRATEGY.md`; frontend:
+`batch_authoring/runs/stock_strategy_2026-12-22/FRONTEND_MANUAL_TRADING.md`.
+
+- **Protocol (two tracks, never mixed)**: the forward journal is the ONLY
+  track allowed to claim the manual strategy works (≥30 closed trades,
+  net expectancy > 0). Backtests only falsify; every variant or parameter
+  peeked at is a logged trial (no halo re-mining).
+- **Backtest honesty rules**: confirm at close t → enter open t+1; as-of
+  liquid all-EQ universe (today's N500 list = labelled survivorship
+  variant); 46bps base + 92bps stress net; placebo date-shuffle and
+  block-null; ≥100 occurrences before any read; exits identical to the
+  journal; split/bonus windows excluded; params hashed and pre-registered
+  before running.
+
+- **Data**: `data/bhav_copy.db` — NSE daily OHLCV+delivery, all-EQ,
+  2020-01-01→2026-12-18 (1,725 dates, 3,239,577 rows, 3,512 symbols);
+  raw files in `data/raw_nse/`; `data/ind_nifty500list.csv` (501);
+  `data/nifty200_review.txt` (200 official names — replay universe).
+- **Patterns P1–P5** (base breakout / bull flag / double bottom /
+  support bounce / gap continuation): detectors in
+  `research/manual_screen.py` (candidates only); selection state in
+  frontend Patterns tab (localStorage `pie_manual_patterns`).
+- **Mechanical backtest (pre-registered, placebo-controlled)**: P1
+  falsified (net46 −54bps, placebo p=1.0, n=5,097); P5 timing real
+  (placebo p=0.0099, gross +42bps) but net46 ≈ −4bps ≈ zero after
+  tariff (avg R 0.09). Params hash + trials log in
+  `research/pattern_prereg.json` / `pattern_trials.jsonl`. Variants
+  require NEW pre-registered trials — no tuning on these results.
+- **Variant trials (2026-12-20)**: P5 exit variants be1r / partial-50% /
+  resistance-cap move net46 from −3.8 to +3…+6bps (best: partial), still
+  negative at 92bps stress; 5-session stop hurts; R≥2 entry filter does
+  not rescue P1 or P5. No variant promotes anything.
+- **Trial 2 (2026-12-20, merged spec)**: FAIL on every pass criterion
+  (n_closed 902, net46 −30.9bps, bootstrap LB95 −64.6) — no mechanical P5
+  variant clears the bar; the journal stays discretionary.
+- **min_history addendum**: backtest warm-up lowered 60→20 bars and
+  re-registered (old prereg preserved as `*_min60_superseded_*`). P5 moved
+  −3.8→+4.8bps, but that rerun also included the corp-action guard, so the
+  swing cannot be attributed to min_history alone.
+- **Event-study harness** (`research/events.py:event_study()`, `research/event_prep.py:adjusted_price_wide()`):
+  same-symbol placebo dates, tradable mask, month-clustered t on
+  excess-vs-placebo, per-horizon clustering; split-safe adjusted prices,
+  artifact/corp-action-day flags, disclosure-time→first tradable date,
+  bulk-deal netting, verified action-table load/back-adjust. Built for the
+  event-door preregistrations; the closing verdict is `closure_memo.md`.
+- **Screener/journal hardening (2026-12-22)**: P2 `breakout_confirmed` +
+  detector version on every candidate; stale/delisted symbols excluded;
+  screen cache key hashes detector + filter sources; versioned
+  `NO_FILL` / `REVIEW_CA` journal guards (legacy default preserved);
+  verified corporate-action table back-adjusts prices; blind
+  APPROVE/REJECT capture hides quality/filter verdict until the label is
+  recorded; auto-replace rows can never carry a human label.
+- **Journal**: `data/manual_journal.csv` via frontend Journal form
+  (take/reject), close-out engine `manual_journal.py`, history/close/
+  stats in frontend. Promotion rule: ≥30 closed trades net-positive.
+- **Kernel record**: tested-and-failed strategies recorded as
+  `kind=strategy_result` nodes in topic `sim_stock` (9 entries:
+  7 closure-memo families + P1/P5 mechanical) — fetch via
+  `scripts/dev/kernel_query.py --topic sim_stock --kind strategy_result`.
+- **Replay**: Manual/Datasets replay stepper (2020 start session in
+  `data/manual_replay.json`: BHEL/HUDCO P5, INFY P1) with ₹50,000 base
+  split in thirds, Paper-League-shaped charges (book_cost formula incl.
+  ₹15 DP), Book-at-close per position, pattern-event boxes fed by
+  `data/pattern_timeline.json` via `/api/paper/manual/timeline`.
+- **Capital model** (algo paper + manual replay mirror): base ₹50,000
+  (`capital.yaml`/`config.py:load_capital()`), whole shares only,
+  realistic drag above, scale steps ₹25k gated on ≥10 closed trades.
 
 ## Next
 

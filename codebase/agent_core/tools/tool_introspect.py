@@ -35,8 +35,10 @@ _CATEGORY_LABELS = {
     CAT_CODE_RAG: "CAT_CODE_RAG", CAT_OBSERVER: "CAT_OBSERVER", CAT_DEBATE: "CAT_DEBATE",
 }
 
-_MCP_ALWAYS = {CAT_SEARCH} | ({CAT_META} if resolve_mcp_always_expose() == "meta" else set())
-_MCP_NEVER = {CAT_FILE}
+from agent_core.tools.exposure import NEVER_EXPOSED as _MCP_NEVER  # noqa: E402
+from agent_core.tools.exposure import always_on_categories as _always_on  # noqa: E402
+
+_MCP_ALWAYS = _always_on()
 _CAT_ORDER = [CAT_FILE, CAT_META, CAT_SEARCH, CAT_KERNEL, CAT_GIT, CAT_CODE_RAG, CAT_OBSERVER, CAT_SIM, CAT_DEBATE]
 
 _GROUP_CAPS = {
@@ -190,11 +192,8 @@ def _enabled_now(name: str) -> str:
 
 
 def _is_exposed(category: str) -> bool:
-    if category in _MCP_ALWAYS:
-        return True
-    if category in _MCP_NEVER:
-        return False
-    return category in set(resolve_active_tool_packs())
+    from agent_core.tools.exposure import is_exposed
+    return is_exposed(category)
 
 
 def _is_enabled(name: str) -> bool:

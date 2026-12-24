@@ -98,6 +98,19 @@ JOB_TYPES: Dict[str, dict] = {
                  "--sizes", "10000", "--json", "--no-store"],
         "resource_class": "standard", "timeout_s": 600,
     },
+    "backup": {
+        "description": "Durability snapshot + verify (scripts/ops/backup.py; timer disabled/operator-gated)",
+        "argv": ["@PY@", "scripts/ops/backup.py"],
+        "resource_class": "light", "timeout_s": 600,
+    },
+    "test-ledger-prune": {
+        # TST-03/H80: prune old test-ledger entries (scheduled weekly timer
+        # disabled/operator-gated; canonical ledger never hand-edited).
+        "description": "Prune old test ledger entries (scheduled/disabled; max-age 90d)",
+        "argv": ["@PY@", "scripts/ops/test_ledger.py", "prune",
+                 "--max-age-days", "90"],
+        "resource_class": "light", "timeout_s": 300,
+    },
     "resumable-demo": {
         "description": "Checkpoint/resume protocol example job",
         "argv": ["@PY@", "codebase/modules/orchestrator/examples/resumable_demo.py",

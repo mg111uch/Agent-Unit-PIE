@@ -1,0 +1,308 @@
+{
+  "generated": true,
+  "run_dir": "batch11",
+  "generated_at": "2026-12-22T08:00:27+00:00",
+  "counts": {
+    "00_context": 2,
+    "10_views": 11,
+    "20_opinions": 15,
+    "30_reviews": 3,
+    "40_synthesis": 2,
+    "50_impl": 12,
+    "_meta": 1
+  },
+  "groups": {
+    "00_context": [
+      "DATA_INVENTORY.md",
+      "TOOL_CARD.md"
+    ],
+    "10_views": [
+      "C_INPUT_PASS1.md",
+      "C_INPUT_PASS2.md",
+      "C_TURN.md",
+      "D_INPUT_PASS.md",
+      "GEMINI_ARCH_OPT_PROMPT.md",
+      "G_TURN.md",
+      "REVEAL_TURN.md",
+      "X_INPUT_PASS1.md",
+      "X_INPUT_PASS2.md",
+      "X_INPUT_PASS2B.md",
+      "X_TURN.md"
+    ],
+    "20_opinions": [
+      "ARCH_D.md",
+      "CHATGPT_OUTPUT.md",
+      "CLAUDE_OUTPUT.md",
+      "C_BLIND_ASSESSMENT.md",
+      "DEEPSEEK_OUTPUT.md",
+      "FORM_D.md",
+      "G_ARCH_REVIEW.md",
+      "G_HELIUM_CHECK.md",
+      "G_Helium_arch_opt_review.md",
+      "MCP_UNDERUSE_ANALYSIS.md",
+      "M_ARCH_REVIEW.md",
+      "NOV_D.md",
+      "OPTIMIZATION_B11.md",
+      "PIE-GEMINI-OPT-2026-12-19.md",
+      "X_ARCH_REVIEW.md"
+    ],
+    "30_reviews": [
+      "D_REVIEW.md",
+      "X_REVIEW.md",
+      "X_VERIFY.md"
+    ],
+    "40_synthesis": [
+      "CONSOLIDATED_REVIEW.md",
+      "C_SYNTHESIS.md"
+    ],
+    "50_impl": [
+      "G001_IMPL_REPORT.md",
+      "IMP_D_R1.md",
+      "IMP_D_R10.md",
+      "IMP_D_R2.md",
+      "IMP_D_R3.md",
+      "IMP_D_R4.md",
+      "IMP_D_R5.md",
+      "IMP_D_R6.md",
+      "IMP_D_R7.md",
+      "IMP_D_R8.md",
+      "IMP_D_R9.md",
+      "X001_IMPL_REPORT.md"
+    ],
+    "_meta": [
+      ".probe_stamp.json"
+    ]
+  },
+  "files": {
+    ".probe_stamp.json": {
+      "group": "_meta",
+      "lines": 224,
+      "sha256_12": "0be47c134a6b"
+    },
+    "ARCH_D.md": {
+      "group": "20_opinions",
+      "lines": 17,
+      "sha256_12": "270f2e3e441f"
+    },
+    "CHATGPT_OUTPUT.md": {
+      "group": "20_opinions",
+      "lines": 8,
+      "sha256_12": "15d43cce56e7"
+    },
+    "CLAUDE_OUTPUT.md": {
+      "group": "20_opinions",
+      "lines": 8,
+      "sha256_12": "2add502a50d7"
+    },
+    "CONSOLIDATED_REVIEW.md": {
+      "group": "40_synthesis",
+      "lines": 60,
+      "sha256_12": "2d134d01320e"
+    },
+    "C_BLIND_ASSESSMENT.md": {
+      "group": "20_opinions",
+      "lines": 65,
+      "sha256_12": "9a8247fdb96f"
+    },
+    "C_INPUT_PASS1.md": {
+      "group": "10_views",
+      "lines": 286,
+      "sha256_12": "c3960a17d40d"
+    },
+    "C_INPUT_PASS2.md": {
+      "group": "10_views",
+      "lines": 387,
+      "sha256_12": "aaecbddb7bb0"
+    },
+    "C_SYNTHESIS.md": {
+      "group": "40_synthesis",
+      "lines": 103,
+      "sha256_12": "97da80288d78"
+    },
+    "C_TURN.md": {
+      "group": "10_views",
+      "lines": 31,
+      "sha256_12": "5c2fef630952"
+    },
+    "DATA_INVENTORY.md": {
+      "group": "00_context",
+      "lines": 49,
+      "sha256_12": "8b2858cca908"
+    },
+    "DEEPSEEK_OUTPUT.md": {
+      "group": "20_opinions",
+      "lines": 250,
+      "sha256_12": "5b1e6beaba25"
+    },
+    "D_INPUT_PASS.md": {
+      "group": "10_views",
+      "lines": 731,
+      "sha256_12": "5357eb30153d"
+    },
+    "D_REVIEW.md": {
+      "group": "30_reviews",
+      "lines": 132,
+      "sha256_12": "a10c263ae45f"
+    },
+    "FORM_D.md": {
+      "group": "20_opinions",
+      "lines": 21,
+      "sha256_12": "2ed032da15e9"
+    },
+    "G001_IMPL_REPORT.md": {
+      "group": "50_impl",
+      "lines": 80,
+      "sha256_12": "7325cb1e6fac"
+    },
+    "GEMINI_ARCH_OPT_PROMPT.md": {
+      "group": "10_views",
+      "lines": 102,
+      "sha256_12": "0ae5240fc6cd"
+    },
+    "G_ARCH_REVIEW.md": {
+      "group": "20_opinions",
+      "lines": 102,
+      "sha256_12": "0171cf9d088a"
+    },
+    "G_HELIUM_CHECK.md": {
+      "group": "20_opinions",
+      "lines": 78,
+      "sha256_12": "485b985c4864"
+    },
+    "G_Helium_arch_opt_review.md": {
+      "group": "20_opinions",
+      "lines": 94,
+      "sha256_12": "187d156ec76b"
+    },
+    "G_TURN.md": {
+      "group": "10_views",
+      "lines": 30,
+      "sha256_12": "c21c6a9e7316"
+    },
+    "IMP_D_R1.md": {
+      "group": "50_impl",
+      "lines": 43,
+      "sha256_12": "5e18de87cc75"
+    },
+    "IMP_D_R10.md": {
+      "group": "50_impl",
+      "lines": 28,
+      "sha256_12": "a62e180f24c8"
+    },
+    "IMP_D_R2.md": {
+      "group": "50_impl",
+      "lines": 25,
+      "sha256_12": "f186f1731494"
+    },
+    "IMP_D_R3.md": {
+      "group": "50_impl",
+      "lines": 15,
+      "sha256_12": "190680fa9fd2"
+    },
+    "IMP_D_R4.md": {
+      "group": "50_impl",
+      "lines": 24,
+      "sha256_12": "417181f75ebe"
+    },
+    "IMP_D_R5.md": {
+      "group": "50_impl",
+      "lines": 24,
+      "sha256_12": "a93e5b10c181"
+    },
+    "IMP_D_R6.md": {
+      "group": "50_impl",
+      "lines": 14,
+      "sha256_12": "c9ea3ad0416d"
+    },
+    "IMP_D_R7.md": {
+      "group": "50_impl",
+      "lines": 24,
+      "sha256_12": "88472f15d085"
+    },
+    "IMP_D_R8.md": {
+      "group": "50_impl",
+      "lines": 24,
+      "sha256_12": "1faab12d174f"
+    },
+    "IMP_D_R9.md": {
+      "group": "50_impl",
+      "lines": 24,
+      "sha256_12": "407bd149d5c5"
+    },
+    "MCP_UNDERUSE_ANALYSIS.md": {
+      "group": "20_opinions",
+      "lines": 45,
+      "sha256_12": "fb0f6b3ff400"
+    },
+    "M_ARCH_REVIEW.md": {
+      "group": "20_opinions",
+      "lines": 76,
+      "sha256_12": "8c72c0ed6ea1"
+    },
+    "NOV_D.md": {
+      "group": "20_opinions",
+      "lines": 22,
+      "sha256_12": "68b2faa5fd92"
+    },
+    "OPTIMIZATION_B11.md": {
+      "group": "20_opinions",
+      "lines": 41,
+      "sha256_12": "516a7cdc309c"
+    },
+    "PIE-GEMINI-OPT-2026-12-19.md": {
+      "group": "20_opinions",
+      "lines": 4666,
+      "sha256_12": "1d482222eeba"
+    },
+    "REVEAL_TURN.md": {
+      "group": "10_views",
+      "lines": 16,
+      "sha256_12": "31d5e2632ca3"
+    },
+    "TOOL_CARD.md": {
+      "group": "00_context",
+      "lines": 31,
+      "sha256_12": "753ffb1de426"
+    },
+    "X001_IMPL_REPORT.md": {
+      "group": "50_impl",
+      "lines": 23,
+      "sha256_12": "200c88de50e3"
+    },
+    "X_ARCH_REVIEW.md": {
+      "group": "20_opinions",
+      "lines": 65,
+      "sha256_12": "6fe120f57b02"
+    },
+    "X_INPUT_PASS1.md": {
+      "group": "10_views",
+      "lines": 6251,
+      "sha256_12": "b735434a9723"
+    },
+    "X_INPUT_PASS2.md": {
+      "group": "10_views",
+      "lines": 973,
+      "sha256_12": "3e3ab846223c"
+    },
+    "X_INPUT_PASS2B.md": {
+      "group": "10_views",
+      "lines": 187,
+      "sha256_12": "0ca112687625"
+    },
+    "X_REVIEW.md": {
+      "group": "30_reviews",
+      "lines": 66,
+      "sha256_12": "0f7314d7276e"
+    },
+    "X_TURN.md": {
+      "group": "10_views",
+      "lines": 32,
+      "sha256_12": "0a0a9b037413"
+    },
+    "X_VERIFY.md": {
+      "group": "30_reviews",
+      "lines": 58,
+      "sha256_12": "0d0eb9245715"
+    }
+  }
+}

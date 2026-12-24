@@ -360,6 +360,126 @@
       "stance": "agree",
       "confidence": 0.9,
       "last_updated": "2026-12-04T14:01:53.068390"
+    },
+    "Manual portfolio rule max3 seeded-random (2026-12-20)": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-20T15:26:05.127927"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-20T15:26:05.127927"
+    },
+    "Manual candidate filter v1 negation/affirmation gates (2026-12-21)": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-21T14:17:28.515573"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-21T14:17:28.515573"
+    },
+    "Manual candidate filter v2 breakout-quality gates (2026-12-21)": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-21T15:03:53.045315"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-21T15:03:53.045315"
+    },
+    "Manual candidate universe widened to all DB symbols (2026-12-21)": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-21T15:55:53.932057"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-21T15:55:53.932057"
+    },
+    "Timeline SQLite index + filter analytics + dump hygiene (2026-12-21)": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-21T18:01:11.938032"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-21T18:01:11.938032"
+    },
+    "Lazy chunked timeline with full-generation toggle (2026-12-22)": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-22T09:54:43.581573"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-22T09:54:43.581573"
+    },
+    "Filter gates actual-entry backtest 2026-12-22": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-22T09:55:16.964932"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-22T09:55:16.964932"
+    },
+    "Replacement floor fallback 8-5-3-0 with JS profiles (2026-12-22)": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-22T10:16:23.093710"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-22T10:16:23.093710"
+    },
+    "Filter v3 gap-risk gate N7 (2026-12-22)": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-22T11:05:11.129851"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-22T11:05:11.129851"
+    },
+    "H council advice stock strategy 2026-12-22": {
+      "history": [
+        {
+          "stance": "agree",
+          "confidence": 0.9,
+          "timestamp": "2026-12-22T14:40:28.678474"
+        }
+      ],
+      "stance": "agree",
+      "confidence": 0.9,
+      "last_updated": "2026-12-22T14:40:28.678474"
     }
   }
 }

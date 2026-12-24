@@ -157,8 +157,9 @@ $FIREFLOW_ROOT/                   (repo: reddit-clone → FireFlow)
 | Topic views | `data/topics/<topic>/graph.json` | derived | **nothing** — regenerated view | never hand-edit |
 | Belief state | `…/mindmaps/local_user/belief_state.json` | debate | user stances | **path conflict between docs** — DBT-02 |
 | Vector index | `./chroma_db` (CWD-relative) | debate | semantic dedup/counter-args | **launch-dir dependent** — DBT-05 |
-| Domain DB | `data/market.db` (SQLite) | economy (PIE side) | prospects, fiscal_runs, capital books, PIE-side ledger | "domain store; kernel.db stays cognition-only" |
-| FireFlow DB | SQLite inside `backend/` (path ❓) | FireFlow | **system-of-record for money, tasks, CRM state** | see INT-04 for ownership overlap with market.db |
+| Economy DB | `data/economy.db` (SQLite) | economy (PIE side) | prospects, fiscal_runs, ff_inbox, economy object model | per CONTRACT §1 (INT-04 resolved 2026-11-14); kernel.db stays cognition-only |
+| Market DB | `data/market.db` (SQLite) | stock_analyser | market bars only | never opened by economy/FF code (CONTRACT §1) |
+| FireFlow DB | SQLite inside `backend/` (path ❓) | FireFlow | **system-of-record for money, tasks, CRM state** | INT-04 resolved per CONTRACT §1 |
 | Twin stores | per-city JSON/SQLite, versioned (path ❓) | digital_twins | city state w/ provenance | v1 of Kanpur retired HISTORICAL by design |
 | Workflows | `data/workflows/*.json` + `.md` + `workflow_graph.html` | dev loop | allowed transitions | engine-enforced |
 | Local secrets | `backend/.pie_operator`, `backend/.sender_identity`, candidate `resume.md` | operator | credentials / signature / master resume | never in docs; chmod 600 |

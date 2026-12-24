@@ -2,32 +2,27 @@
 from __future__ import annotations
 import html
 import json
-from http.server import BaseHTTPRequestHandler, HTTPServer
-from urllib.parse import urlparse, parse_qs
-import store as _s  # fallback
-try:
-    from codebase.modules.content_planner import store
-except ImportError:
-    store = _s
-
-E = html.escape
-PORT = 8765
-
-
-import html
-import json
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import urlparse, parse_qs
-import store as _s  # fallback
+try:
+    import store as _s  # fallback when run as a script
+except ImportError:
+    _s = None
 try:
     from codebase.modules.content_planner import store
 except ImportError:
-    store = _s
+    try:
+        from modules.content_planner import store
+    except ImportError:
+        store = _s
 
 E = html.escape
 PORT = 8765
 TS = "%Y-%m-%d %H:%M"
+SORTS = ("date", "alpha", "recent", "items")
+SORT_LABELS = (("date", "Datewise"), ("alpha", "Alphabetically"),
+               ("recent", "Recently used"), ("items", "Total items"))
 
 
 def fmt_ts(s):
@@ -86,27 +81,36 @@ def topic_body(t):
 
 def topic_html(t, open_=False):
     o = " open" if open_ else ""
-    return (f'<details class="topic"{o} data-topic="{t["id"]}">'
+    created = t.get("created_at", "")
+    short = fmt_ts(created)[0]
+    return (f'<details class="topic"{o} data-topic="{t["id"]}" '
+            f'data-created="{E(created)}" data-used="{E(t.get("last_used_at", ""))}">'
             f'<summary class="tsum" title="click to load in topic box">'
-            f'<span class="tname">{E(t["name"])}</span>{dot_html(t)}'
+            f'<span class="tname">{E(t["name"])}</span>'
+            f'<span class="tdate" title="created {E(created)}">{E(short)}</span>'
+            f'{dot_html(t)}'
             f'<span class="tcounts">{t["planned_total"]} | {t["done_total"]}</span></summary>'
             + (topic_body(t) if open_ else "")
             + "</details>")
 
 
-def page(open_tid=None):
+def page(open_tid=None, sort="date"):
+    sort = sort if sort in SORTS else "date"
     tids = [t["id"] for t in store.list_topics()]
     if open_tid not in tids:
         open_tid = tids[0] if tids else None
     st = store.full_state({open_tid} if open_tid else set())
+    st["topics"] = store.sort_topics(st["topics"], sort)
     topics = "\n".join(topic_html(t, t["id"] == open_tid) for t in st["topics"])
     tp = sum(t["planned_total"] for t in st["topics"])
     td = sum(t["done_total"] for t in st["topics"])
+    opts = "".join(f'<option value="{v}"{" selected" if v == sort else ""}>{lab}</option>'
+                   for v, lab in SORT_LABELS)
     return f"""<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>Content Planner</title>
-<style>:root{{color-scheme:dark}}.topbar{{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}}.topbar strong{{font-size:1.1em;color:#4da3ff}}.topbar span{{font-weight:700}}#newtopic{{display:flex;gap:6px;align-items:center;flex-wrap:wrap}}#newtopic input{{flex:1;min-width:140px}}#newtopic .tsel{{font-size:11px;opacity:.65}}.topic.tsel{{outline:1px solid #555}}body{{font-family:system-ui;max-width:760px;margin:auto;padding:12px;background:#121214;color:#e8e8ea}}.topic{{border:1px solid #333;background:#1b1b1f;border-radius:8px;padding:8px;margin:10px 0}}.tsum{{font-size:1.2em;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:space-between}}.tsum .tcounts{{margin-left:auto;font-size:.8em;font-weight:400;opacity:.75;white-space:nowrap}}.dot{{width:8px;height:8px;flex:0 0 auto;border-radius:50%}}.dot.on{{background:#33d17a;box-shadow:0 0 6px rgba(51,209,122,.6)}}.topic>details,.tbody>details{{margin-top:12px}}.lst{{box-sizing:border-box;min-height:30px;padding:8px;margin:8px 0 2px;border:1px dashed #444;background:#141417;border-radius:6px;list-style:none}}.lst.scroll{{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a42 #141417}}.lst.scroll::-webkit-scrollbar{{width:8px}}.lst.scroll::-webkit-scrollbar-thumb{{background:#3a3a42;border-radius:4px}}.more{{font-size:11px;opacity:.55;text-align:center;padding:2px 0 4px;cursor:pointer;user-select:none}}.more:hover{{opacity:.9;text-decoration:underline}}
-.it{{display:flex;gap:6px;padding:4px;border-bottom:1px solid #2a2a2e;align-items:flex-start;cursor:pointer}}.it.sel{{background:#2c2c38;outline:1px solid #555;border-radius:4px}}.ibar{{display:flex;gap:6px;align-items:center;margin:0 0 10px;flex-wrap:wrap}}.ibar .sel{{font-size:11px;opacity:.65}}button:disabled{{opacity:.4}}.it .body{{flex:1;white-space:pre-wrap}}input,button,textarea{{background:#26262b;color:#e8e8ea;border:1px solid #444;border-radius:6px;padding:4px 8px}}summary{{cursor:pointer}}.addbox{{position:relative;margin:6px 0 10px}}.addinput{{width:100%;box-sizing:border-box;resize:vertical}}.count{{position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.6;pointer-events:none}}.ebox{{width:100%;box-sizing:border-box}}</style>
-<div class="topbar"><strong>Content Planner</strong><span>Planned: {tp} | Done: {td}</span></div>
+<style>:root{{color-scheme:dark}}.topbar{{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}}.topbar strong{{font-size:1.1em;color:#4da3ff}}.topbar span{{font-weight:700}}#newtopic{{display:flex;gap:6px;align-items:center;flex-wrap:wrap}}#newtopic input{{flex:1;min-width:140px}}#newtopic .tsel{{font-size:11px;opacity:.65}}.topic.tsel{{outline:1px solid #555}}body{{font-family:system-ui;max-width:760px;margin:auto;padding:12px;background:#121214;color:#e8e8ea}}.topic{{border:1px solid #333;background:#1b1b1f;border-radius:8px;padding:8px;margin:10px 0}}.tsum{{font-size:1.2em;font-weight:700;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:space-between}}.tsum .tcounts{{margin-left:auto;font-size:.8em;font-weight:400;opacity:.75;white-space:nowrap}}.tdate{{font-size:.62em;font-weight:400;opacity:.5;margin-left:4px;white-space:nowrap}}#filter{{min-width:140px}}.dot{{width:8px;height:8px;flex:0 0 auto;border-radius:50%}}.dot.on{{background:#33d17a;box-shadow:0 0 6px rgba(51,209,122,.6)}}.topic>details,.tbody>details{{margin-top:12px}}.lst{{box-sizing:border-box;min-height:30px;padding:8px;margin:8px 0 2px;border:1px dashed #444;background:#141417;border-radius:6px;list-style:none}}.lst.scroll{{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a42 #141417}}.lst.scroll::-webkit-scrollbar{{width:8px}}.lst.scroll::-webkit-scrollbar-thumb{{background:#3a3a42;border-radius:4px}}.more{{font-size:11px;opacity:.55;text-align:center;padding:2px 0 4px;cursor:pointer;user-select:none}}.more:hover{{opacity:.9;text-decoration:underline}}
+.it{{display:flex;gap:6px;padding:4px;border-bottom:1px solid #2a2a2e;align-items:flex-start;cursor:pointer}}.it.sel{{background:#2c2c38;outline:1px solid #555;border-radius:4px}}.ibar{{display:flex;gap:6px;align-items:center;margin:0 0 10px;flex-wrap:wrap}}.ibar .sel{{font-size:11px;opacity:.65}}button:disabled{{opacity:.4}}.it .body{{flex:1;white-space:pre-wrap}}input,button,textarea,select{{background:#26262b;color:#e8e8ea;border:1px solid #444;border-radius:6px;padding:4px 8px}}summary{{cursor:pointer}}.sortctl{{display:flex;gap:6px;align-items:center;font-size:12px;opacity:.85}}.addbox{{position:relative;margin:6px 0 10px}}.addinput{{width:100%;box-sizing:border-box;resize:vertical}}.count{{position:absolute;right:10px;bottom:8px;font-size:11px;opacity:.6;pointer-events:none}}.ebox{{width:100%;box-sizing:border-box}}summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{{outline:2px solid #4da3ff;outline-offset:2px}}</style>
+<div class="topbar"><strong>Content Planner</strong><label class="sortctl">Sort <select id="sortby">{opts}</select></label><input id="filter" type="search" placeholder="Filter topics/items" aria-label="Filter topics and items" autocomplete="off"><span id="totals">Planned: {tp} | Done: {td}</span></div>
 <form id="newtopic"><input name="name" placeholder="New topic — click a topic to load it here" required><button type="submit">Add</button><button type="button" data-tt="save" disabled>Save</button><button type="button" data-tt="del" disabled>Del</button><button type="button" data-tt="clear" disabled>Clear</button><span class="tsel"></span></form>
 <div id=topics>{topics}</div>
 <script src="/static/planner.js"></script>"""
@@ -131,7 +135,12 @@ class H(BaseHTTPRequestHandler):
             p = pathlib.Path(__file__).parent / "static" / "planner.js"
             return self._send(p.read_bytes(), "text/javascript")
         if u.path == "/api/state":
-            return self._send(json.dumps(store.full_state()), "application/json")
+            s = parse_qs(u.query).get("sort", ["date"])[0]
+            s = s if s in SORTS else "date"
+            d = store.full_state()
+            d["topics"] = store.sort_topics(d["topics"], s)
+            d["sort"] = s
+            return self._send(json.dumps(d), "application/json")
         if u.path == "/api/items":  # lazy slice: ?topic=&status=&offset=&limit=
             q = parse_qs(u.query)
             try:
@@ -152,11 +161,13 @@ class H(BaseHTTPRequestHandler):
             t = next((x for x in store.full_state({tid})["topics"] if x["id"] == tid), None)
             return self._send(topic_body(t) if t else "nf", code=200 if t else 404)
         if u.path in ("/", "/planner"):
+            q = parse_qs(u.query)
             try:
-                want = int(parse_qs(u.query).get("topic", ["0"])[0])
+                want = int(q.get("topic", ["0"])[0])
             except ValueError:
                 want = 0
-            return self._send(page(want or None))
+            sort = q.get("sort", ["date"])[0]
+            return self._send(page(want or None, sort))
         return self._send("nf", code=404)
 
     def body(self):
@@ -170,6 +181,8 @@ class H(BaseHTTPRequestHandler):
         p = u.path
         if p == "/topics" and g("name"):
             store.create_topic(g("name"))
+        elif p.startswith("/topics/") and p.endswith("/used"):
+            store.touch_topic(int(p.split("/")[2]))
         elif p.startswith("/topics/") and p.endswith("/delete"):
             store.delete_topic(int(p.split("/")[2]))
         elif p.startswith("/topics/") and p.endswith("/rename"):

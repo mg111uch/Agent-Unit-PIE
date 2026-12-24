@@ -1,0 +1,340 @@
+{
+  "meta": {
+    "id": "consult_trial",
+    "goal": "Single-question strategy governance: packet -> council review -> D/Savant critique -> merged frozen spec -> pre-registered trial -> kernel-registered verdict. Lighter than council_cycle (no batch authoring); the trial gate is the point.",
+    "determinism": "LLM supplies per-node produced artefacts; engine enforces transitions. Advisory nodes carry skip tokens with recorded reasons; preregistration and verdict-registration are gating nodes."
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "goal": "Bind one question + constraints (universe, capital, charges, history mandate) verbatim from operator",
+      "inputs": [
+        "question"
+      ],
+      "preconditions": [],
+      "actions": [
+        "record question + hard constraints in packet header",
+        "pie.context_budget (packet size check)"
+      ],
+      "mcp": [
+        "pie.context_budget"
+      ],
+      "outputs": [],
+      "success": [
+        "entered"
+      ],
+      "failure": [],
+      "next": [
+        "packet"
+      ],
+      "x": 250,
+      "y": 40,
+      "w": 190,
+      "h": 60,
+      "color": "#d4f0c0",
+      "shape": "ellipse"
+    },
+    {
+      "id": "packet",
+      "goal": "Build ONE curated packet file (falsified registry + measured results + current rules + candidates + data dictionary) \u2014 never dump all docs",
+      "inputs": [
+        "entered"
+      ],
+      "preconditions": [
+        "entered"
+      ],
+      "actions": [
+        "kernel_query --kind strategy_result (falsified registry extract)",
+        "scripts/dev/context_pack_sm.py verify (drift/excerpt check)",
+        "pie.artifact_digest on source docs before inclusion"
+      ],
+      "mcp": [
+        "pie.artifact_digest",
+        "pie.structured_read"
+      ],
+      "pitfall": "all-docs dump truncates silently and re-imports stale contradictions (Batch-11 lesson); excerpt slicers can hide newest rows \u2014 manifest-check the packet",
+      "skip": "packet_skipped:<reason>",
+      "outputs": [
+        "packet_md"
+      ],
+      "success": [
+        "packet_ready"
+      ],
+      "failure": [
+        "packet_stale"
+      ],
+      "next": [
+        "council_review"
+      ]
+    },
+    {
+      "id": "council_review",
+      "goal": "ONE external council member (C/G/X) answers from packet alone; verdict + frozen trial proposal expected",
+      "inputs": [
+        "packet_md"
+      ],
+      "preconditions": [
+        "packet_ready"
+      ],
+      "actions": [
+        "paste COMMON_INSTRUCTION + role delta, upload packet",
+        "record review artifact verbatim (note truncation if file ends mid-rule)"
+      ],
+      "mcp": [
+        "pie.sm_overview (council state)"
+      ],
+      "pitfall": "treating council numbers as measured truth \u2014 verify every cited statistic against packet/code before critique rounds",
+      "skip": "council_unavailable:<member>",
+      "outputs": [
+        "council_review"
+      ],
+      "success": [
+        "review_received"
+      ],
+      "failure": [
+        "review_failed"
+      ],
+      "next": [
+        "critique"
+      ]
+    },
+    {
+      "id": "critique",
+      "goal": "D + Savant independently critique the council review (deviations from measured code, cost honesty, hash scoping, sample feasibility)",
+      "inputs": [
+        "council_review"
+      ],
+      "preconditions": [
+        "review_received"
+      ],
+      "actions": [
+        "blind parallel critiques (existing persistent sessions only \u2014 roster in HANDOVER)",
+        "M verifies load-bearing claims locally (counts, hashes, code paths)"
+      ],
+      "mcp": [
+        "pie.sm_overview"
+      ],
+      "pitfall": "majority vote \u2014 resolve by evidence; preserve dissent verbatim",
+      "skip": "single_reviewer_ok:<reason>",
+      "outputs": [
+        "critiques"
+      ],
+      "success": [
+        "critiqued"
+      ],
+      "failure": [],
+      "next": [
+        "merge_spec"
+      ]
+    },
+    {
+      "id": "merge_spec",
+      "goal": "M merges council + critiques into ONE frozen trial spec (deltas only from measured base; every added filter is a new variant, not a replication)",
+      "inputs": [
+        "critiques"
+      ],
+      "preconditions": [
+        "critiqued"
+      ],
+      "actions": [
+        "write merged spec doc (changes vs measured base listed explicitly)",
+        "operator approves spec before preregistration"
+      ],
+      "pitfall": "composite creep: signal change + selection layer + new placebo in one trial confounds attribution",
+      "outputs": [
+        "trial_spec"
+      ],
+      "success": [
+        "spec_ready"
+      ],
+      "failure": [
+        "spec_rejected"
+      ],
+      "next": [
+        "preregister"
+      ]
+    },
+    {
+      "id": "preregister",
+      "goal": "Hash-lock params + detector hashes + universe rule BEFORE running; trials ledger append-only, duplicates skipped unless --repro",
+      "inputs": [
+        "trial_spec"
+      ],
+      "preconditions": [
+        "spec_ready"
+      ],
+      "actions": [
+        "run harness --preregister (refuse overwrite on mismatch; supersede-copy preserved)",
+        "detector hash must cover quality_score source too"
+      ],
+      "mcp": [
+        "pie.check_before_edit (freeze guard)"
+      ],
+      "pitfall": "tuning after seeing results; silently overwriting an old preregistration",
+      "outputs": [
+        "prereg_doc"
+      ],
+      "success": [
+        "registered"
+      ],
+      "failure": [
+        "prereg_mismatch"
+      ],
+      "next": [
+        "run_trial"
+      ]
+    },
+    {
+      "id": "run_trial",
+      "goal": "Execute frozen trial exactly as registered (placebos + bootstrap per spec); report pass/fail per pre-stated criterion, however negative",
+      "inputs": [
+        "registered"
+      ],
+      "preconditions": [
+        "registered"
+      ],
+      "actions": [
+        "run harness --run (no param edits; failures recorded, not repaired mid-run)",
+        "M independently reproduces headline numbers (rerun or receipt-sample)"
+      ],
+      "pitfall": "quiet mid-trial fixes that become unregistered variants",
+      "skip": "trial_skipped:<reason>",
+      "outputs": [
+        "trial_report"
+      ],
+      "success": [
+        "trial_complete"
+      ],
+      "failure": [
+        "trial_error"
+      ],
+      "next": [
+        "register_verdict"
+      ]
+    },
+    {
+      "id": "register_verdict",
+      "goal": "Record verdict in kernel topic (strategy_result/decision node) + docs; downstream agents fetch it instead of re-testing",
+      "inputs": [
+        "trial_complete"
+      ],
+      "preconditions": [
+        "trial_complete"
+      ],
+      "actions": [
+        "topic_ops batch add strategy_result node (dry-run gate preview first; force only with recorded reason)",
+        "kernel_query verify fetchable",
+        "docs_update loop (docs_update.json)"
+      ],
+      "mcp": [
+        "pie.kernel_retrieve"
+      ],
+      "pitfall": "verdict only in chat/docs \u2014 next agent re-runs the falsified trial",
+      "outputs": [
+        "verdict_node"
+      ],
+      "success": [
+        "registered"
+      ],
+      "failure": [],
+      "next": [
+        "stop"
+      ]
+    },
+    {
+      "id": "stop",
+      "goal": "Verdict registered and fetchable; question closed or new trial registered as a new preregistration",
+      "inputs": [
+        "registered"
+      ],
+      "preconditions": [
+        "registered"
+      ],
+      "actions": [],
+      "outputs": [],
+      "success": [
+        "closed"
+      ],
+      "failure": [],
+      "next": [],
+      "x": 250,
+      "y": 700,
+      "w": 170,
+      "h": 60,
+      "color": "#d4f0c0",
+      "shape": "ellipse"
+    }
+  ],
+  "edges": [
+    [
+      "start",
+      "packet",
+      "entered",
+      []
+    ],
+    [
+      "packet",
+      "council_review",
+      "packet_ready",
+      [
+        "run:scripts/dev/context_pack_sm.py manifest --check (excerpt/omission guard)"
+      ]
+    ],
+    [
+      "packet",
+      "critique",
+      "packet_skipped",
+      [
+        "skip token: record reason in packet header"
+      ]
+    ],
+    [
+      "council_review",
+      "critique",
+      "review_received",
+      []
+    ],
+    [
+      "council_review",
+      "merge_spec",
+      "council_unavailable",
+      [
+        "critique node may be entered directly with M-only review"
+      ]
+    ],
+    [
+      "critique",
+      "merge_spec",
+      "critiqued",
+      []
+    ],
+    [
+      "merge_spec",
+      "preregister",
+      "spec_ready",
+      [
+        "gate: operator approval of merged spec"
+      ]
+    ],
+    [
+      "preregister",
+      "run_trial",
+      "registered",
+      [
+        "gate: params/detector hash match enforced by harness --preregister/require"
+      ]
+    ],
+    [
+      "run_trial",
+      "register_verdict",
+      "trial_complete",
+      []
+    ],
+    [
+      "register_verdict",
+      "stop",
+      "registered",
+      []
+    ]
+  ]
+}

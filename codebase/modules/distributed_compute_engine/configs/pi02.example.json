@@ -1,0 +1,13 @@
+{
+  "node_id": "pie-dce-pi02",
+  "coordinator_url": "http://TAILSCALE_COORDINATOR_IP:8787",
+  "node_token_file": "/etc/pie-dce/node-token",
+  "heartbeat_seconds": 15,
+  "poll_seconds": 3,
+  "max_concurrent_jobs": 1,
+  "min_available_memory_mb": 128,
+  "capabilities": [
+    "cpu_compute",
+    "prime_count"
+  ]
+}

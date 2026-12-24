@@ -235,6 +235,13 @@ def backup_issues(backup: Dict[str, Any]) -> List[str]:
     return issues
 
 
+def due_jobs(backup: Dict[str, Any]) -> List[str]:
+    sets = (backup or {}).get("sets") or {}
+    stale = (any((e or {}).get("stale") for e in sets.values()) if sets
+             else bool((backup or {}).get("stale")))
+    return ["backup"] if stale else []
+
+
 def _latest_drill(outdir: Path) -> Dict[str, Any]:
     drills = sorted(outdir.glob("*-drill.json"))
     if not drills:
@@ -258,6 +265,7 @@ def report(outdir: Path | None = None) -> Dict[str, Any]:
                       f"{(fallbacks.get('reasons') or {}).get(site, 'no reason')}")
     issues.extend(backup_issues(backup))
     return {"stores": stores, "missing": missing, "backup": backup,
+            "due_jobs": due_jobs(backup),
             "embedding": embedding_status(),
             "fallbacks": fallbacks, "issues": issues,
             "thresholds": {"backup_max_age_h": BACKUP_MAX_AGE_H,

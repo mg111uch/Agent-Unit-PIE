@@ -1,0 +1,28 @@
+{
+  "id": "p2p3_n500_forward_v1",
+  "status": "registered_forward_only",
+  "created": "2026-12-22T16:31:10Z",
+  "hypothesis": "Forward N500 P2/P3 candidates that pass the filter and the 8% target floor have positive net46 expectancy under the journal exit rules.",
+  "exploratory_disclosure": "Registered AFTER an exploratory read of 23 historical month windows (P2+P3, N500: 10 positions, 7 closed, +174 bps, +2117 INR). Those windows are NOT evidence for this registration; only data after the registration date counts.",
+  "population": "Forward-only N500 symbols; P2/P3 triggered events with filter_actual PASS and target_pct >= 8; entry at next open; max 3 positions, equal thirds, 1% risk cap.",
+  "exits": "Journal rules: target / invalidation / 15-session time stop / gap-through at open; no_fill + corp_action guards on.",
+  "primary_metric": "mean net46 bps of closed trades",
+  "pass_rule": ">=30 closed trades AND mean net46 > 0 (manual promotion rule). Report median, hit rate, avg R and net92 stress alongside; no threshold relaxation.",
+  "min_n": 30,
+  "stop_rule": "12 months after registration with <30 closed = NOT MET (underpowered).",
+  "comparison_arm": "Filter REJECT candidates simulated identically (simulate_rejects); no placebo for the forward journal.",
+  "universe_file": "data/ind_nifty500list.csv",
+  "params": {
+    "patterns": ["P2", "P3"],
+    "universe": "n500",
+    "target_min_pct": 8.0,
+    "time_stop_sessions": 15,
+    "cost_bps": 46,
+    "stress_bps": 92,
+    "max_positions": 3,
+    "risk_pct": 1.0,
+    "entry": "next_open",
+    "guards": ["no_fill", "corp_action"]
+  },
+  "params_sha": "39ee784871f800ef64d73f689ab033c0dd32ec4119bc3ebc00801eb5cb4c55c2"
+}

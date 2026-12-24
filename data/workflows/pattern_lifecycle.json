@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "id": "pattern_lifecycle",
+    "goal": "Add, evidence-gate or retire a chart/candle pattern with one source of truth across screener, timeline, docs and trials.",
+    "determinism": "LLM defines the rule; the engine enforces detector -> timeline -> fixtures -> docs before any trial read.",
+    "persistence": "in-memory by default; optional kernel workflow_states key 'pattern_lifecycle:<P#> '"
+  },
+  "nodes": [
+    {"id":"start","goal":"Entry - name the pattern and its mechanical rule","inputs":["pattern"],"preconditions":[],"actions":["hydrate"],"outputs":[],"success":["entered"],"failure":[],"next":["define"],"x":250,"y":40,"w":150,"h":60,"color":"#d4f0c0","shape":"ellipse"},
+    {"id":"define","goal":"Write the exact rule (trigger, invalidation, target, loose tolerances) before code","inputs":["pattern"],"preconditions":["entered"],"actions":["MANUAL_STRATEGY.md row"],"outputs":["rule"],"success":["rule_frozen"],"failure":["ambiguous"],"next":["detector","stop"],"x":250,"y":130,"w":170,"h":70,"color":"#e0e0ff","shape":"rect"},
+    {"id":"detector","goal":"Implement the screener detector (manual_screen.detect_p#) and register it","inputs":["rule"],"preconditions":["rule_frozen"],"actions":["edit_verify"],"outputs":["detector"],"success":["detector_green"],"failure":["detector_red"],"next":["timeline","detector"],"x":250,"y":230,"w":170,"h":70,"color":"#fff2cc","shape":"rect"},
+    {"id":"timeline","goal":"Implement the timeline scanner (_scan_p#) and register in PATTERNS/SCANNERS (lazy cache version derives from PATTERNS)","inputs":["detector"],"preconditions":["detector_green"],"actions":["edit_verify"],"outputs":["scanner"],"success":["timeline_green"],"failure":["timeline_red"],"next":["fixtures","detector"],"x":250,"y":330,"w":170,"h":70,"color":"#fff2cc","shape":"rect"},
+    {"id":"fixtures","goal":"Add trigger-field fixtures for screener and timeline; run the module test files","inputs":["scanner"],"preconditions":["timeline_green"],"actions":["pytest"],"outputs":["fixtures"],"success":["fixtures_green"],"failure":["fixtures_red"],"next":["docs","timeline"],"x":250,"y":430,"w":170,"h":70,"color":"#ffffff","shape":"rect"},
+    {"id":"docs","goal":"Update README/roadmap/status and the pattern-card UI so one source lists the pattern","inputs":["fixtures"],"preconditions":["fixtures_green"],"actions":["doc edits","paper.html card"],"outputs":["docs"],"success":["docs_green"],"failure":["docs_red"],"next":["evidence","docs"],"x":250,"y":530,"w":170,"h":70,"color":"#ffe0b0","shape":"rect"},
+    {"id":"evidence","goal":"Optional: pre-register and evaluate a trial; no promotion from a backtest alone (forward journal is the only promotion path)","inputs":["docs"],"preconditions":["docs_green"],"actions":["prereg_new","evaluate once"],"outputs":["verdict"],"success":["accepted","retired","deferred"],"failure":["not_met"],"next":["stop","stop","stop","stop"],"x":250,"y":630,"w":170,"h":70,"color":"#ffe0b0","shape":"diamond"},
+    {"id":"stop","goal":"Terminal - report the pattern state (accepted / retired / deferred) and the evidence","inputs":[],"preconditions":[],"actions":[],"outputs":[],"success":["done"],"failure":[],"next":[],"x":250,"y":730,"w":150,"h":60,"color":"#f0c0c0","shape":"ellipse"}
+  ],
+  "edges": [
+    ["start","define","entered",[]],
+    ["define","detector","rule_frozen",[]],
+    ["define","stop","ambiguous",[]],
+    ["detector","timeline","detector_green",[]],
+    ["detector","detector","detector_red",[]],
+    ["timeline","fixtures","timeline_green",[]],
+    ["timeline","detector","timeline_red",[]],
+    ["fixtures","docs","fixtures_green",[]],
+    ["fixtures","timeline","fixtures_red",[]],
+    ["docs","evidence","docs_green",[]],
+    ["docs","docs","docs_red",[]],
+    ["evidence","stop","accepted",[]],
+    ["evidence","stop","retired",[]],
+    ["evidence","stop","deferred",[]],
+    ["evidence","stop","not_met",[]]
+  ]
+}

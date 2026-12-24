@@ -6,6 +6,7 @@ import { hitNode, hitResize, hitEdge, edgeMid } from './geometry.js';
 import { render, renderOverlay } from './render.js';
 import { pushUndo, undo, redo, deleteSel, clearAll, addNode, addEdge, setFill } from './mutations.js';
 import { updateSelectionUI } from './selection.js';
+import { expandGroup } from './derived.js';
 
 // ---------- tool selection ----------
 export function setTool(tool) {
@@ -190,8 +191,19 @@ svg.addEventListener('contextmenu', (e) => {
 });
 
 svg.addEventListener('dblclick', (e) => {
-    if (state.readOnly || state.tool === 'edge' || state.editing) return;
+    if (state.tool === 'edge' || state.editing) return;
     const w = toWorld(e.clientX, e.clientY);
+    if (state.readOnly) {
+        if (state.derived) {
+            const node = hitNode(w.x, w.y);
+            if (node && node.collapsedGroup && expandGroup(node.collapsedGroup)) {
+                state.sel = null;
+                render();
+                setStatus('Expanded subgraph ' + node.collapsedGroup);
+            }
+        }
+        return;
+    }
     const node = hitNode(w.x, w.y);
     if (node) { state.sel = { type: 'node', id: node.id }; render(); openLabelEditor('node', node.id); return; }
     const edge = hitEdge(w.x, w.y);
@@ -228,10 +240,11 @@ document.addEventListener('keydown', (e) => {
 document.getElementById('zoom-in').addEventListener('click', () => { view.k *= 1.25; applyView(); });
 document.getElementById('zoom-out').addEventListener('click', () => { view.k = Math.max(0.15, view.k / 1.25); applyView(); });
 document.getElementById('zoom-fit').addEventListener('click', () => {
-    if (!state.nodes.length) { view.x = 0; view.y = 0; view.k = 1; applyView(); return; }
+    const fitNodes = state.viewNodes || state.nodes;
+    if (!fitNodes.length) { view.x = 0; view.y = 0; view.k = 1; applyView(); return; }
     const r = svg.getBoundingClientRect();
-    const xs = state.nodes.map((n) => [n.x - n.w / 2, n.x + n.w / 2]).flat();
-    const ys = state.nodes.map((n) => [n.y - n.h / 2, n.y + n.h / 2]).flat();
+    const xs = fitNodes.map((n) => [n.x - n.w / 2, n.x + n.w / 2]).flat();
+    const ys = fitNodes.map((n) => [n.y - n.h / 2, n.y + n.h / 2]).flat();
     const minX = Math.min(...xs), maxX = Math.max(...xs);
     const minY = Math.min(...ys), maxY = Math.max(...ys);
     const k = Math.min(r.width / (maxX - minX + 120), r.height / (maxY - minY + 120));

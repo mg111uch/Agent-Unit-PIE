@@ -129,3 +129,14 @@ textarea::-webkit-scrollbar-thumb { background:#52525b; border-radius:3px; }
 .cm-md .cm-image { color:#4ec9b0; }
 .cm-md .cm-meta { color:#d7ba7d; }
 .cm-md .cm-property { color:#6a9955; }
+
+/* Responsive extension shell: collapsible side panels and compact overlays */
+.editor-tree, .editor-chat { background:#09090b; }
+@media (max-width: 959px) {
+  .editor-tree, .editor-chat {
+    position:absolute; top:0; bottom:0; z-index:20;
+    box-shadow:0 0 28px rgba(0,0,0,.55);
+  }
+  .editor-tree { left:0; max-width:80vw; }
+  .editor-chat { right:0; max-width:94vw; }
+}

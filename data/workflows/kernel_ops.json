@@ -12,7 +12,7 @@
     ],
     [
       "orient",
-      "ORIENT:\nkernel_retrieve(query, simulator)\nBEFORE exploring\npie.session_summary(handoff) first",
+      "ORIENT:\nkernel_retrieve(query, simulator)\nBEFORE exploring\npie.session_summary(handoff) first\nkernel_query facets/census before ad-hoc SQL (scripts/dev/kernel_query.py)",
       "rect",
       "#e0e0ff",
       250,
@@ -102,7 +102,7 @@
     ],
     [
       "doctor",
-      "DOCTOR:\ndoctor --json\nintegrity | locks | logs\nregistry counts | parity",
+      "DOCTOR:\ndoctor --json\nintegrity | locks | logs\nregistry counts | parity\n+ registry ageing >90d + default-pins sha lines",
       "rect",
       "#e0e0ff",
       480,

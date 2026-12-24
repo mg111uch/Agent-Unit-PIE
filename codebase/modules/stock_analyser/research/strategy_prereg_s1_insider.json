@@ -1,0 +1,30 @@
+{
+  "id": "insider-buy-event-v1",
+  "status": "draft_blocked_on_parser",
+  "created": "2026-12-23",
+  "hypothesis": "Open-market insider purchases earn >=150bps over same-symbol placebo at h40.",
+  "change": "New event door (no P#): buy at open after public disclosure; exit at close of session 40; no target or stop.",
+  "files": ["research/events.py", "research/event_prep.py"],
+  "population": "N500 purchases from the verified NSE PIT disclosure route; one event per symbol per 40 sessions; untradable entries dropped; today's N500 list is a survivorship caveat.",
+  "entry": "first open strictly after the disclosure timestamp",
+  "primary_pass": {
+    "excess_vs_placebo_bps_h40_min": 150,
+    "t_vs_placebo_min": 3.0,
+    "positive_years_frac_min": 0.7,
+    "robust_ex_top5pct": true,
+    "robust_ex_mar_jun_2020": true,
+    "mean_net46_gt0": true,
+    "mean_net92_gt0": true
+  },
+  "min_events": 300,
+  "placebo": {"k": 20, "same_symbol": true, "seed": 0},
+  "selection": "each event against random liquidity-matched names on the same date; difference > 0",
+  "stop": "n<300 after full extraction = NOT MET, no threshold relaxation; h5/20/60 descriptive only",
+  "falsifier": "any pass condition fails",
+  "prerequisite": "O5 action hygiene + a verified iXBRL parser",
+  "params": {
+    "horizon": 40, "cost_bps": 46, "stress_bps": 92,
+    "entry": "first_open_after_disclosure", "dedupe_sessions": 40,
+    "universe": "n500", "placebo_k": 20, "seed": 0
+  }
+}

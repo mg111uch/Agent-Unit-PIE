@@ -1,41 +1,31 @@
-// Left activity bar. Built-in views are listed here; extension plugins are
-// discovered from /api/plugins and appended (see frontend/plugins/*.json).
+// Left activity bar. Built-in extensions come from the shared registry;
+// extension plugins are discovered from /api/plugins.
 AgentComponents.ExtensionBar = {
   template: '#extension-bar-tmpl',
   setup() {
     const store = AgentStore
-    const extensions = [
-      {
-        id: 'editor',
-        label: 'Code editor',
-        icon: 'M8 6l-5 6 5 6M16 6l5 6-5 6',
-      },
-      {
-        id: 'twin',
-        label: 'Sim twin',
-        icon: 'M12 3a9 9 0 100 18 9 9 0 000-18zm0 0c2.5 2.4 4 5.4 4 9s-1.5 6.6-4 9m0-18c-2.5 2.4-4 5.4-4 9s1.5 6.6 4 9M3.5 9h17M3.5 15h17',
-      },
-      {
-        id: 'approvals',
-        label: 'Approval inbox',
-        icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
-      },
-      {
-        id: 'paper',
-        label: 'Paper league',
-        icon: 'M3 3v18h18M7 15l4-5 3 3 5-7',
-      },
-    ]
     const items = Vue.computed(() => [
-      ...extensions,
+      ...PIE_BUILTIN_EXTENSIONS,
       ...store.plugins.map(p => ({ ...p, plugin: true })),
     ])
 
+    function trustedFrame(source) {
+      if (!source) return false
+      return [...document.querySelectorAll('iframe')].some(f => f.contentWindow === source)
+    }
+    function allowedView(view) {
+      if (typeof view !== 'string' || !view) return false
+      if (PIE_EXTENSION_BY_ID[view]) return true
+      const plugin = store.plugins.find(p => p.id === view)
+      return !!(plugin && store.pluginIsEnabled(view))
+    }
     // Embedded views (twin iframe) can ask the shell to switch views.
     function onMessage(e) {
-      if (e.origin !== window.location.origin) return
+      if (!trustedFrame(e.source)) return
       const data = e.data || {}
-      if (data.type === 'pie:extension' && data.view) store.setExtensionView(data.view)
+      if (data.type === 'pie:extension' && allowedView(data.view)) {
+        store.setExtensionView(data.view)
+      }
     }
     // Alt+Shift+P stops every plugin owned by this server (F-09).
     function onKeydown(e) {

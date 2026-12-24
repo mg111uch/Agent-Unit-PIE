@@ -263,7 +263,7 @@ AUTHORING_GROUPS = BATCH10_GROUPS + [
         "intro": "Pinned numbers every author/reviewer must quote verbatim "
                  "(IMP-D07) — never paraphrase or mix runs.",
         "files": [
-            _f("system_devpt_reports/sim_twn/batch_authoring/H88_CANONICAL.md"),
+            _f("batch_authoring/H88_CANONICAL.md"),
         ],
     },
 ]
@@ -306,7 +306,7 @@ REVIEW_GROUPS = [
         "files": [
             _f("system_devpt_reports/sim_twn/decisions.json"),
             _f("organism_architecture/decision_backlog.md"),
-            _f("system_devpt_reports/sim_twn/batch_authoring/H88_CANONICAL.md"),
+            _f("batch_authoring/H88_CANONICAL.md"),
         ],
     },
 ]
@@ -338,7 +338,7 @@ COUNCIL_TURN_GROUPS = [
         "files": [
             _f("system_devpt_reports/sim_twn/rules_registry.md"),
             _f("system_devpt_reports/sim_twn/decisions.json"),
-            _f("system_devpt_reports/sim_twn/batch_authoring/H88_CANONICAL.md"),
+            _f("batch_authoring/H88_CANONICAL.md"),
         ],
     },
 ]

@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "id": "runtime_debug",
+    "goal": "Trace a runtime failure (traceback / silent wrong state) to a minimal verified fix without blind retries.",
+    "determinism": "LLM diagnoses; the engine enforces state-check before retry and an endpoint/runtime test before close.",
+    "persistence": "in-memory by default"
+  },
+  "nodes": [
+    {"id":"start","goal":"Entry - capture the exact failing command/request and its output","inputs":["failure"],"preconditions":[],"actions":["hydrate"],"outputs":[],"success":["entered"],"failure":[],"next":["reproduce"],"x":250,"y":40,"w":150,"h":60,"color":"#d4f0c0","shape":"ellipse"},
+    {"id":"reproduce","goal":"Reproduce locally with the smallest command (test, endpoint call, script); never guess from memory","inputs":["failure"],"preconditions":["entered"],"actions":["run"],"outputs":["traceback"],"success":["reproduced"],"failure":["cannot_repro"],"next":["locate","stop"],"x":250,"y":130,"w":170,"h":70,"color":"#e0e0ff","shape":"rect"},
+    {"id":"locate","goal":"Read the exact file:line from the traceback plus the enclosing block; verify the current file state before editing (an earlier retry may have half-applied)","inputs":["traceback"],"preconditions":["reproduced"],"actions":["anchor_read","grep_block","py_compile"],"outputs":["defect"],"success":["located"],"failure":["unclear"],"next":["fix","stop"],"x":250,"y":230,"w":190,"h":80,"color":"#fff2cc","shape":"rect"},
+    {"id":"fix","goal":"Apply the minimal fix with a syntax gate; no unrelated refactors in the same edit","inputs":["defect"],"preconditions":["located"],"actions":["edit_verify","py_compile"],"outputs":["patch"],"success":["patched"],"failure":["edit_red"],"next":["verify","locate"],"x":250,"y":340,"w":170,"h":70,"color":"#ffd866","shape":"rect"},
+    {"id":"verify","goal":"Re-run the original reproducer and one automated test covering the path","inputs":["patch"],"preconditions":["patched"],"actions":["run","pytest"],"outputs":["verify_report"],"success":["verified"],"failure":["still_failing"],"next":["cause_note","locate"],"x":250,"y":440,"w":170,"h":70,"color":"#ffffff","shape":"rect"},
+    {"id":"cause_note","goal":"Write the root cause (not the symptom) and the check that would catch it next time","inputs":["verify_report"],"preconditions":["verified"],"actions":["record"],"outputs":["note"],"success":["noted"],"failure":[],"next":["stop"],"x":250,"y":540,"w":170,"h":70,"color":"#d4f0c0","shape":"rect"},
+    {"id":"stop","goal":"Terminal - report cause, fix, tests and residual risk","inputs":[],"preconditions":[],"actions":[],"outputs":[],"success":["done"],"failure":[],"next":[],"x":250,"y":640,"w":150,"h":60,"color":"#f0c0c0","shape":"ellipse"}
+  ],
+  "edges": [
+    ["start","reproduce","entered",[]],
+    ["reproduce","locate","reproduced",[]],
+    ["reproduce","stop","cannot_repro",[]],
+    ["locate","fix","located",[]],
+    ["locate","stop","unclear",[]],
+    ["fix","verify","patched",[]],
+    ["fix","locate","edit_red",[]],
+    ["verify","cause_note","verified",[]],
+    ["verify","locate","still_failing",[]],
+    ["cause_note","stop","noted",[]]
+  ]
+}

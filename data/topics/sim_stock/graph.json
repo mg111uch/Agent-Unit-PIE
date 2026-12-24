@@ -1814,7 +1814,312 @@
       "sources": [],
       "discipline": "",
       "confidence": 1.0
+    },
+    {
+      "name": "StrategyResult OHLCV ridge h5 \u2014 FALSIFIED",
+      "side": "argument",
+      "premise": "OHLCV ridge, h5: gross +3bps/hold, net -42.7bps @46bps tariff. Best honest read of the OHLCV family; still uneconomic. Source: closure_memo.md gross-per-hold ceiling table (6y data).",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/stock_analyser/closure_memo.md"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "StrategyResult Delivery dlv_z60 h5 \u2014 UNECONOMIC",
+      "side": "argument",
+      "premise": "Delivery dlv_z60 h5: signal real (IC 0.0386, block-null p 0.002) but top-5 gross -19bps, net -65bps @46bps. Real-but-uneconomic. Source: closure_memo.md.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/stock_analyser/closure_memo.md"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "StrategyResult Delivery extremes z>=4 \u2014 FALSIFIED",
+      "side": "argument",
+      "premise": "Delivery extremes (z>=4, 97/yr): gross -199bps, net -245bps @46bps. Extreme delivery spikes mark adverse selection, monotonically worse with rarity. Source: closure_memo.md.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/stock_analyser/closure_memo.md"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "StrategyResult Breadth rescue N500 dlv_ret5 h20 \u2014 NULL",
+      "side": "argument",
+      "premise": "Breadth rescue attempt: N500 dlv_ret5 h20 IC = 0.001. Edge lived in illiquids; liquid universe has none. Survivorship caveat: today's N500 list on history. Source: closure_memo.md.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/stock_analyser/closure_memo.md"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "StrategyResult P5 gap continuation mechanical \u2014 UNECONOMIC",
+      "side": "argument",
+      "premise": "Manual-pattern P5 (gap>=2%, day1 hold, no fill 3 sessions, entry open t+3) mechanical backtest 2020-2026: n=12714 trades, gross +42.2bps, net46 -3.8bps (approx zero), median net46 +93.6, win 59.0%, avg R 0.09, placebo p=0.0099 (timing real gross, tariff eats it; adverse tails dominate mean). 5254 events skipped entry-above-target. Pre-registered params_sha 00412a866024cf48. Source: pattern_backtest PAPER_TRADING_AND_BACKTEST_PLAN.md sec.6.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/stock_analyser/PAPER_TRADING_AND_BACKTEST_PLAN.md",
+        "codebase/modules/stock_analyser/research/pattern_prereg.json"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "StrategyResult Delivery h20 top5 \u2014 NOT SIGNIFICANT",
+      "side": "argument",
+      "premise": "Delivery h20 top-5: +48bps gross once, net +2.3bps, t=0.63 (noise). Single-horizon fluke read, do not trade. Source: closure_memo.md.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/stock_analyser/closure_memo.md"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "StrategyResult Pre-registered ridge finalist \u2014 SCREENED NEGATIVE",
+      "side": "argument",
+      "premise": "Pre-registered ridge finalist (rank-gauss, 999/999 time-exits, top-5): SCREENED -38.44 under corrected tariff, 1 audited trial, no halo. Override consumed; do not re-run without new cost regime. Source: closure_memo.md + status.md Round-4.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/stock_analyser/closure_memo.md",
+        "system_devpt_reports/stock_analyser/status.md"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "StrategyResult OI positioning timing \u2014 NULL",
+      "side": "argument",
+      "premise": "Participant OI positioning as timing signal: |rho| <= 0.08, null. OI is market-wide only (no per-symbol breadth). Source: closure_memo.md.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/stock_analyser/closure_memo.md"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "StrategyResult P1 base breakout mechanical \u2014 FALSIFIED",
+      "side": "argument",
+      "premise": "Manual-pattern P1 (30-session base <=12% range, breakout close, vol>=1.5x) mechanical backtest 2020-2026 liquid universe, entry next open: n=5097 trades, gross -8.2bps, net46 -54.2bps, median net46 -197.9, win 29.1%, placebo p=1.0 (no edge over random entries), negative net in 5 of 7 years. Pre-registered params_sha 00412a866024cf48. Source: pattern_backtest PAPER_TRADING_AND_BACKTEST_PLAN.md sec.6.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/stock_analyser/PAPER_TRADING_AND_BACKTEST_PLAN.md",
+        "codebase/modules/stock_analyser/research/pattern_prereg.json"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Manual portfolio rule max3 seeded-random (2026-12-20)",
+      "side": "decision",
+      "premise": "Manual portfolio construction rule (operator decision 2026-12-20): hold MAX 3 open manual positions, equal thirds of the Rs50,000 base capital (sleeve Rs16,667). Select the 3 by seeded random draw (seed 20261220) from the >=8%-target P1/P5 candidate pool \u2014 NOT by taking every candidate. Why: each extra position pays a full round-trip charge (~Rs55-66 at these notionals incl. Rs15 DP/scrip per book_cost) for marginal diversification the evidence does not support; the 7-lot manual tree created 2026-12-20 was cut to 3 before any charges booked. Selected 2026-12-20: ANANDRATHI (6 @2540), LT (3 @4290), ZYDUSLIFE (12 @1333.5). Future manual entries follow this rule; deviations need a recorded reason here. Source: MANUAL_STRATEGY.md sec.3; session 2026-12-20.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "system_devpt_reports/stock_analyser/MANUAL_STRATEGY.md"
+      ],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Manual candidate filter v1 negation/affirmation gates (2026-12-21)",
+      "side": "decision",
+      "premise": "Filter v1 consideration gate for manual-pattern candidates (approved 2026-12-21, HYPOTHESIS, unvalidated). Negate on locked-session runs, 10-session stretch, chase along inv->target at actual entry, or net reward:risk <2 after tariff. Require a tradeable contracting base, trigger age <=1 session, moderate 20-session extension, and liquid volume. Screener shows rejects flagged; D6 auto-buy requires PASS at actual entry. Derived from CGPOWER Jul-2020 trap (locked bars, +51% in 10 sessions, filled 71% along span). Full thresholds: MANUAL_STRATEGY.md sec.3.1; code research/filter_v1.py.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Manual candidate filter v2 breakout-quality gates (2026-12-21)",
+      "side": "decision",
+      "premise": "Filter v1 plus breakout-quality gates (approved 2026-12-21, HYPOTHESIS, unvalidated). N5_MARGINAL: trigger close <3% above pattern level (P1 base high / P2 flag high / P3 neckline; P4/P5 skip) negates. N6_CHURN: trigger-day delivery <30% negates. A5_CLEARANCE: require >=3% clearance and close-location >=0.70 on the trigger bar when a level exists. Derived from AMBUJACEM Jul-2020 fake breakout (+1.53% above base high, 21.6% delivery, filled next open, invalidated same session) which v1 passed at 3.87R. Code research/filter_v1.py + JS mirror; timeline census at trigger-close basis 190 PASS / 19088 REJECT of 19278.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Manual candidate universe widened to all DB symbols (2026-12-21)",
+      "side": "decision",
+      "premise": "Operator decision 2026-12-21: manual-pattern consideration pool = ALL 3512 symbols in bhav_copy.db (was Nifty500). Timeline regenerated with --symbols-file ALL (288151 events). D5 universe select defaults to all; D6 auto-replace scans every >=8% triggered candidate (filter decides; first PASS fills). Consideration pool only -- buys still require Filter v1/v2 PASS at actual entry; forward journal adjudicates. Code: research/pattern_timeline.py.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Timeline SQLite index + filter analytics + dump hygiene (2026-12-21)",
+      "side": "decision",
+      "premise": "Server performance and observability batch (approved 2026-12-21). pattern_timeline gains a SQLite sidecar (data/pattern_timeline.db, 160MB from the 117MB JSON; meta max_to/rows + events payload + 4 indexes) written atomically by write_timeline_index and preferred by the timeline endpoint when fresher than the JSON (JSON scan fallback intact; 2020-07-06 visible count matched 777=777). New GET /api/paper/manual/filter-analytics returns the Filter v1/v2 trigger-close census (pass/reject, pass_rate, by_pattern, reason histogram; all-symbols census 305 PASS of 93360). D6 shows the census line under Filter verdicts. Dump hygiene: 5MB rotation to .1 backup, POST .../filter-dump/clear, GET .../filter-dump/file attachment, plus an Open dump button in D6. D6 also gains jump-to-date (lands on last session <= date, snapshot-safe both directions). Parity golden tests (tests/test_filter_parity.py) run identical fixtures through Python evaluate_filter and the extracted JS evaluateFilterV1 with exact verdict/reasons/metrics equality (7 cases).",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Lazy chunked timeline with full-generation toggle (2026-12-22)",
+      "side": "decision",
+      "premise": "Timeline serving is lazy-first: 60-session chunks (65-session per-symbol tail buffer) computed on demand and cached in data/pattern_timeline_chunks.db; visible counts match the full JSON at sampled dates (849/539/608/468). A persisted Full timeline toggle in D4 switches fetchTimeline to source=full (DB/JSON only, full_missing when absent); Generate full runs the existing build in a background thread with atomic tmp->replace and status polling. Detector changes require a manual CACHE_VERSION bump. Code: research/pattern_timeline_lazy.py, paper_routes timeline endpoints.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Filter gates actual-entry backtest 2026-12-22",
+      "side": "decision",
+      "premise": "Trial 0e9efd122e3e, 40011 events: unfiltered +44.4, v1 -53.5, v2 +2.3, v2+profiles -29.8. Shadow PASS -24 vs REJECT +4. Gates retained for trap avoidance only. Ledger: research/filter_trials.jsonl.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Replacement floor fallback 8-5-3-0 with JS profiles (2026-12-22)",
+      "side": "decision",
+      "premise": "D6 fills a vacant slot by scanning distance floors 8, 5, 3, 0 percent in order; first candidate passing every gate at that floor wins. JS mirror implements pattern profiles. Funnel and journal record the filling floor. Sub-8 fills are operator policy; the locked trial measured only the >=8 population.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "Filter v3 gap-risk gate N7 (2026-12-22)",
+      "side": "decision",
+      "premise": "N7 negates when ATR14 exceeds 4% or worst 60-bar overnight gap is below -5% (SKFINDIA gap case). gates=v3 Python+JS, server scan on v3. Preregistration filter-gaprisk-v3 sha 1ff05c3e; full trial running, ledger research/filter_gaprisk_trials.jsonl.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [],
+      "discipline": "",
+      "confidence": 1.0
+    },
+    {
+      "name": "H council advice stock strategy 2026-12-22",
+      "side": "decision",
+      "premise": "Process record: Claude H advisory pack PIE-CTX-STKQ-903FA72B0E run stock_strategy_2026-12-22 delivered S1-S4 draft preregistrations and O1-O11 items; wave1 and wave2 O-items landed in code 2026-12-22; S-items remain drafts pending operator gates; bulk accumulation start pending operator go; insider route UNK. Evidence in run dir 20_opinions/H_OUTPUT.md and 40_synthesis/SYNTHESIS.md.",
+      "evidence": [],
+      "status": "active",
+      "examples": [],
+      "sources": [
+        "batch_authoring/runs/stock_strategy_2026-12-22/20_opinions/H_OUTPUT.md"
+      ],
+      "discipline": "",
+      "confidence": 0.9
     }
   ],
-  "edges": []
+  "edges": [
+    {
+      "source": "Manual candidate filter v1 negation/affirmation gates (2026-12-21)",
+      "target": "Manual portfolio rule max3 seeded-random (2026-12-20)",
+      "relation": "supports"
+    },
+    {
+      "source": "Manual candidate filter v2 breakout-quality gates (2026-12-21)",
+      "target": "Manual candidate filter v1 negation/affirmation gates (2026-12-21)",
+      "relation": "supports"
+    },
+    {
+      "source": "Manual candidate filter v2 breakout-quality gates (2026-12-21)",
+      "target": "Manual portfolio rule max3 seeded-random (2026-12-20)",
+      "relation": "supports"
+    },
+    {
+      "source": "Manual candidate universe widened to all DB symbols (2026-12-21)",
+      "target": "Manual candidate filter v2 breakout-quality gates (2026-12-21)",
+      "relation": "supports"
+    },
+    {
+      "source": "Manual candidate universe widened to all DB symbols (2026-12-21)",
+      "target": "Manual portfolio rule max3 seeded-random (2026-12-20)",
+      "relation": "supports"
+    },
+    {
+      "source": "Timeline SQLite index + filter analytics + dump hygiene (2026-12-21)",
+      "target": "Manual candidate filter v2 breakout-quality gates (2026-12-21)",
+      "relation": "supports"
+    },
+    {
+      "source": "Timeline SQLite index + filter analytics + dump hygiene (2026-12-21)",
+      "target": "Manual candidate universe widened to all DB symbols (2026-12-21)",
+      "relation": "supports"
+    },
+    {
+      "source": "Lazy chunked timeline with full-generation toggle (2026-12-22)",
+      "target": "Timeline SQLite index + filter analytics + dump hygiene (2026-12-21)",
+      "relation": "supports"
+    },
+    {
+      "source": "Lazy chunked timeline with full-generation toggle (2026-12-22)",
+      "target": "Manual candidate universe widened to all DB symbols (2026-12-21)",
+      "relation": "supports"
+    },
+    {
+      "source": "Filter gates actual-entry backtest 2026-12-22",
+      "target": "Manual candidate filter v2 breakout-quality gates (2026-12-21)",
+      "relation": "supports"
+    },
+    {
+      "source": "Replacement floor fallback 8-5-3-0 with JS profiles (2026-12-22)",
+      "target": "Manual candidate filter v2 breakout-quality gates (2026-12-21)",
+      "relation": "supports"
+    },
+    {
+      "source": "Replacement floor fallback 8-5-3-0 with JS profiles (2026-12-22)",
+      "target": "Filter gates actual-entry backtest 2026-12-22",
+      "relation": "supports"
+    },
+    {
+      "source": "Filter v3 gap-risk gate N7 (2026-12-22)",
+      "target": "Manual candidate filter v2 breakout-quality gates (2026-12-21)",
+      "relation": "supports"
+    },
+    {
+      "source": "Filter v3 gap-risk gate N7 (2026-12-22)",
+      "target": "Filter gates actual-entry backtest 2026-12-22",
+      "relation": "supports"
+    }
+  ]
 }

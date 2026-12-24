@@ -1,0 +1,24 @@
+{
+ "fixture_id": "D007-SYN-001",
+ "fixture_hash": "7baeae2780435d0e682716ef9a709cdd320e8cd749849cfb0e03451bb5155b2a",
+ "retrieved_node_id": "D007-SYN-FACT-001",
+ "retrieval_score": 0.75,
+ "fact_variable": "materials_recycling",
+ "fact_value": 0.12,
+ "fact_unit": "share",
+ "fact_truth": "synthetic_fixture",
+ "ledger_row": "R-05",
+ "required_100x": 0.998,
+ "comparison": "synthetic_fact_below_required",
+ "decision": "FIXTURE_LOOP_OBSERVED_SYNTHETIC",
+ "negative_control": {
+  "fixture_rank1": true,
+  "control_excluded_populadyn": true,
+  "control_only_in_control_query": true,
+  "absent_term_empty": true,
+  "type_roundtrip": true
+ },
+ "timestamp": "2026-12-19",
+ "implementer": "M (coordinator)",
+ "approver": "operator (D_009 approval 2026-12-18)"
+}

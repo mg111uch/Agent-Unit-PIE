@@ -23,8 +23,14 @@ import argparse
 
 my_start_marker = '# START'
 my_end_marker = '# END'
-ignore_dir = ['.git','.pytest_cache','assets']
+ignore_dir = ['.git','.pytest_cache','assets','data','node_modules','.venv','venv','__pycache__']
 ignore_files = ['__init__.py']
+
+# Stats are only computed for text-like files up to this size (the full-tree
+# walk stays cheap on huge/binary trees such as data/ — see IMP 2026-12-19:
+# the previous version read + tokenized every file, stalling on data/).
+STATS_EXTENSIONS = {'.py', '.js', '.ts', '.tsx', '.jsx', '.html', '.css', '.md', '.json', '.yaml', '.yml', '.txt'}
+MAX_STATS_BYTES = 1_000_000
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Create directory structure from MD file")
@@ -99,16 +105,35 @@ def create_structure(base_path, tree):
             create_structure(path, subtree)
 
 def generate_tree(directory, ignored_dirs=[], ignored_files=[], show_stats=True):
-    from token_count import count_tokens
-
-    def count_lines(path):
+    # Load the tokenizer ONCE (per-file load_encoding_locally was a major
+    # cost); fall back to no token counts if unavailable offline.
+    enc = None
+    if show_stats:
         try:
-            with open(path, 'r', errors='ignore') as f:
-                return len(f.readlines())
+            from token_count import load_encoding_locally
+            enc = load_encoding_locally("cl100k_base")
         except Exception:
-            return 0
+            enc = None
+
+    def file_stats(path):
+        """(loc, tokens) in ONE streamed read; (0, 0) for non-stat files."""
+        ext = os.path.splitext(path)[1].lower()
+        if ext not in STATS_EXTENSIONS:
+            return 0, 0
+        try:
+            if os.path.getsize(path) > MAX_STATS_BYTES:
+                return 0, 0
+            with open(path, 'r', errors='ignore') as fh:
+                content = fh.read()
+        except Exception:
+            return 0, 0
+        loc = content.count("\n") + (1 if content and not content.endswith("\n") else 0)
+        tokens = len(enc.encode(content)) if enc is not None else 0
+        return loc, tokens
 
     tree = {}
+    seen_files = 0
+    last_top = None
     for root, dirs, files in os.walk(directory):
         dirs[:] = [d for d in dirs if d not in ignored_dirs and d != "__pycache__"]
         files = [f for f in files if f not in ignored_files]
@@ -120,13 +145,16 @@ def generate_tree(directory, ignored_dirs=[], ignored_files=[], show_stats=True)
             current = tree
             for part in parts:
                 current = current[part]
+            if parts[0] != last_top:
+                last_top = parts[0]
+                print(f"  scanning {parts[0]}/ ({seen_files} files so far)...")
         for d in dirs:
             current[d] = {}
         for f in files:
+            seen_files += 1
             full_path = os.path.join(root, f)
             if show_stats:
-                loc = count_lines(full_path)
-                tokens = count_tokens(full_path)
+                loc, tokens = file_stats(full_path)
                 current[f] = {'loc': loc, 'tokens': tokens}
             else:
                 current[f] = None

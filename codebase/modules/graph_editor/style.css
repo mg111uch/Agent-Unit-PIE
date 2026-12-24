@@ -99,6 +99,11 @@ button:active { background: #3d444d; }
 #node-ref option { background: #0d1117; color: #e6edf3; }
 #btn-open-ref:disabled, #btn-nav-back:disabled { opacity: 0.4; cursor: not-allowed; }
 
+.subhead { margin-top: 12px !important; }
+.view-toggle { gap: 6px; }
+.view-toggle .view { flex: 1; }
+.view-toggle .view.active { background: #1f6feb; border-color: #388bfd; color: #fff; }
+
 /* Subgraph-linked nodes (9th tuple element = ref) */
 .node .ref-ring { fill: none; stroke: #2ea043; stroke-width: 2; stroke-dasharray: 5 3; pointer-events: none; }
 .node .ref-caption { font-size: 9px; fill: #2ea043; font-style: italic; }
@@ -283,3 +288,75 @@ button:active { background: #3d444d; }
 }
 
 #modal-text:focus { outline: 1px solid #388bfd; }
+/* ---------- Fixed macro minimap ---------- */
+#minimap {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    width: min(380px, 34vw);
+    max-height: 42vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: rgba(22, 27, 34, 0.96);
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    z-index: 30;
+    padding: 8px;
+}
+#minimap.collapsed { height: auto !important; max-height: none; }
+#minimap.collapsed .mini-body, #minimap.collapsed #mini-resize { display: none; }
+.mini-body { overflow: auto; flex: 1 1 auto; min-height: 0; }
+.mini-body[hidden], .derived-controls[hidden] { display: none !important; }
+.mini-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #8b949e;
+    cursor: grab;
+    user-select: none;
+    flex: 0 0 auto;
+}
+.mini-head:active { cursor: grabbing; }
+.mini-head span { color: #58a6ff; font-weight: 600; }
+.mini-meta { display: flex; align-items: center; gap: 4px; letter-spacing: 0; font-size: 9px; }
+.mini-warn { color: #d29922; }
+.mini-head button { padding: 1px 5px; font-size: 10px; line-height: 1.2; }
+#minimap svg { display: block; width: 100%; height: auto; }
+.mini-empty { font-size: 11px; color: #8b949e; padding: 6px; }
+.mini-box { cursor: pointer; }
+.mini-box rect { fill: #0d1117; stroke: #30363d; stroke-width: 1; }
+.mini-box text { font-size: 11px; fill: #c9d1d9; pointer-events: none; font-family: "Segoe UI", Arial, sans-serif; }
+.mini-box:hover rect { stroke: #58a6ff; }
+.mini-box.root rect { stroke: #8b949e; stroke-dasharray: 3 2; }
+.mini-box.warn rect { stroke: #d29922; }
+.mini-box.error rect { stroke: #f85149; stroke-width: 1.5; }
+.mini-box.active rect { fill: #1f6feb; stroke: #79c0ff; stroke-width: 2; }
+.mini-box.active text { fill: #ffffff; font-weight: 600; }
+.mini-box .mini-badge { fill: #d29922; pointer-events: none; }
+.mini-box .mini-badge.error { fill: #f85149; }
+.mini-box .mini-bang { font-size: 9px; fill: #0d1117; pointer-events: none; font-weight: 700; }
+.mini-edge { stroke: #30363d; stroke-width: 1; fill: none; }
+.mini-edge.hot { stroke: #58a6ff; stroke-width: 1.5; }
+.mini-lane { font-size: 10px; fill: #8b949e; text-transform: uppercase; letter-spacing: 1px; }
+.mini-viewport { fill: rgba(88, 166, 255, 0.08); stroke: #58a6ff; stroke-width: 1.5; stroke-dasharray: 5 3; pointer-events: none; }
+.mini-issues { margin-top: 5px; font-size: 9px; color: #d29922; border-top: 1px solid #30363d; padding-top: 4px; }
+#mini-resize {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 13px;
+    height: 13px;
+    cursor: nwse-resize;
+    background: linear-gradient(135deg, transparent 45%, #8b949e 45%, #8b949e 55%, transparent 55%,
+                transparent 65%, #8b949e 65%, #8b949e 75%, transparent 75%);
+    border-bottom-right-radius: 7px;
+}
+.derived-controls { margin-top: 6px; }
+.derived-controls button { flex: 1; }
+.node.collapsed-node rect { stroke: #8b949e; stroke-dasharray: 4 2; }

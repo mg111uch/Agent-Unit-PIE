@@ -30,10 +30,24 @@ def test_handout_implementation_validates_with_session_tools():
                    "self-reference", "OMIT --type"):
         assert needle.lower() in actions.lower(), needle
     # W1: conditional prereg node + edge tool annotations (Batch 10).
-    assert "prereg" in {n["id"] for n in data["nodes"]}
+    assert {"prereg", "frontend_static", "agent_tooling"} <= {
+        n["id"] for n in data["nodes"]}
+    assert "pie.ui_map" in actions and "pie.ui_check" in actions
+    assert "pie.tool_anatomy" in actions and "pie.find_tool" in actions
     edge_tools = " ".join(str(e[3]) for e in data["edges"] if len(e) > 3)
     assert "tool:pie.handout_drive" in edge_tools
     assert "tool:pie.close_handout" in edge_tools
+    assert "tool:pie.ui_check" in edge_tools
+    assert "tool:pie.tool_anatomy" in edge_tools
+    # MCP tool hints are attached near nodes (not only in prose).
+    mcp_nodes = {n["id"]: n.get("mcp", []) for n in data["nodes"]}
+    assert "pie.ui_map" in mcp_nodes["implement"]
+    assert "pie.ui_check" in mcp_nodes["frontend_static"]
+    assert "pie.tool_anatomy" in mcp_nodes["agent_tooling"]
+    md = (ROOT / "data/workflows/handout_implementation.md").read_text()
+    for needle in ("## Agent tooling", "## Session pitfalls",
+                   "no heredoc under", "Stale drift"):
+        assert needle in md, needle
 
 
 def test_evidence_sweep_validates_and_covers_pattern():

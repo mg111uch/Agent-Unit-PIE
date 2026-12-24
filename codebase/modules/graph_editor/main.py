@@ -2,17 +2,34 @@ import json
 import os
 import re
 import shutil
+import sys
 from datetime import datetime, timezone
 
-from fastapi import FastAPI
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 BASE_PATH = os.path.dirname(os.path.abspath(__file__))
+if BASE_PATH not in sys.path:
+    sys.path.insert(0, BASE_PATH)
+from workflow_index import (cached_graph_index, derive_stitched_graph,  # noqa: E402
+                            invalidate_graph_index)
+from workflow_common import graph_kind  # noqa: E402
+
 WORKSPACE_ROOT = os.path.abspath(os.path.join(BASE_PATH, "..", "..", ".."))
 WORKFLOWS_DIR = os.path.join(WORKSPACE_ROOT, "data", "workflows")
 
-app = FastAPI(title="GraphEditor")
+
+def _etag_matches(header: str, etag: str) -> bool:
+    if not header:
+        return False
+    for part in header.split(","):
+        tag = part.strip()
+        if tag == "*":
+            return True
+        if tag.removeprefix("W/").strip('"') == etag.strip('"'):
+            return True
+    return False
 
 
 class NoCacheStaticFiles(StaticFiles):
@@ -22,6 +39,7 @@ class NoCacheStaticFiles(StaticFiles):
         return resp
 
 
+app = FastAPI(title="GraphEditor")
 app.mount("/static", NoCacheStaticFiles(directory=BASE_PATH), name="static")
 
 
@@ -69,18 +87,6 @@ def find_save_target(name: str) -> str:
     return rel
 
 
-def graph_kind(data) -> str:
-    """'tuple' (editor format), 'dict' (engine contract format), or 'other'."""
-    nodes = data.get("nodes") if isinstance(data, dict) else None
-    if isinstance(nodes, list) and nodes:
-        first = nodes[0]
-        if isinstance(first, list):
-            return "tuple"
-        if isinstance(first, dict):
-            return "dict"
-    return "other"
-
-
 def _file_kind(path: str) -> str:
     try:
         with open(path) as f:
@@ -90,12 +96,48 @@ def _file_kind(path: str) -> str:
 
 
 @app.get("/api/graphs")
-async def list_graphs():
+async def list_graphs(request: Request):
     try:
         files = sorted(f for f in os.listdir(WORKFLOWS_DIR) if f.endswith(".json"))
-        kinds = {f: _file_kind(os.path.join(WORKFLOWS_DIR, f)) for f in files}
-        return JSONResponse(content={"ok": True, "graphs": files, "kinds": kinds},
-                            headers={"Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"})
+        index, etag = cached_graph_index(WORKFLOWS_DIR)
+        headers = {"ETag": etag, "Cache-Control": "no-cache"}
+        if _etag_matches(request.headers.get("if-none-match", ""), etag):
+            return Response(status_code=304, headers=headers)
+        kinds = {f: (index["graphs"][f]["kind"] if f in index["graphs"] else "other")
+                 for f in files}
+        return JSONResponse(content={"ok": True, "graphs": files, "kinds": kinds,
+                                     "links": index["links"], "index": index},
+                            headers=headers)
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
+
+
+@app.get("/api/graph_index")
+async def graph_index(request: Request):
+    try:
+        index, etag = cached_graph_index(WORKFLOWS_DIR)
+        headers = {"ETag": etag, "Cache-Control": "no-cache"}
+        if _etag_matches(request.headers.get("if-none-match", ""), etag):
+            return Response(status_code=304, headers=headers)
+        return JSONResponse(content={"ok": True, **index}, headers=headers)
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
+
+
+@app.get("/api/graph_derived")
+async def graph_derived(path: str = "", mode: str = "subgraphs"):
+    name = str(path).strip()
+    if not name:
+        return {"ok": False, "error": "No graph path provided"}
+    try:
+        target = find_save_target(name)
+        if not os.path.isfile(target):
+            return {"ok": False, "error": f"Not found: {name}"}
+        data = derive_stitched_graph(WORKFLOWS_DIR, os.path.basename(target),
+                                     recursive=mode != "main")
+        return JSONResponse(content=data, headers={
+            "X-Graph-Derived": "1",
+            "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0"})
     except Exception as e:
         return {"ok": False, "error": str(e)}
 
@@ -313,6 +355,8 @@ async def save_graph(body: dict):
             shutil.copy2(target, backup)
         with open(target, "w") as f:
             json.dump(data, f, indent=2)
+        if os.path.realpath(target).startswith(os.path.realpath(WORKFLOWS_DIR) + os.sep):
+            invalidate_graph_index(WORKFLOWS_DIR)
         return {"ok": True, "path": target, "backup": backup,
                 "mtime_ns": os.stat(target).st_mtime_ns}
     except Exception as e:

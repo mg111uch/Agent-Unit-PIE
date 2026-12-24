@@ -1,564 +1,866 @@
 {
- "meta": {
-  "id": "handout_implementation",
-  "goal": "Complete handout lifecycle — LLM thinks inside workflow, engine enforces transitions; outer wrapper around the research_development inner loop",
-  "subgraphs": [
-   "research_development.json",
-   "kernel_ops.json"
-  ],
-  "determinism": "LLM supplies per-node produced artifacts; engine enforces order, required outputs, success tokens. Human gates are explicit awaiting_human states, never fake-advanced.",
-  "persistence": "Single SQLite data/kernel.db — workflow_states keyed 'handout:<ID>' (current/history/outputs per handout)"
- },
- "nodes": [
-  {
-   "id": "start",
-   "goal": "Entry — bind one handout id; state persists under handout:<ID> so any session can resume mid-handout",
-   "inputs": [
-    "handout_id"
-   ],
-   "preconditions": [],
-   "actions": [
-    "hydrate",
-    "pie.handout_kickoff({handout, handout_path}) — one call replaces session_delta+handout_step+env_probe+recon_pack (~5 serial calls)"
-   ],
-   "outputs": [],
-   "success": [
-    "entered"
-   ],
-   "failure": [
-    "error"
-   ],
-   "next": [
-    "intake"
-   ],
-   "x": 250,
-   "y": 40,
-   "w": 150,
-   "h": 60,
-   "color": "#d4f0c0",
-   "shape": "ellipse",
-   "mdRef": "handout_implementation.md#start"
+  "meta": {
+    "id": "handout_implementation",
+    "goal": "Complete handout lifecycle \u2014 LLM thinks inside workflow, engine enforces transitions; outer wrapper around the research_development inner loop",
+    "subgraphs": [
+      "research_development.json",
+      "kernel_ops.json"
+    ],
+    "determinism": "LLM supplies per-node produced artifacts; engine enforces order, required outputs, success tokens. Human gates are explicit awaiting_human states, never fake-advanced.",
+    "persistence": "Single SQLite data/kernel.db \u2014 workflow_states keyed 'handout:<ID>' (current/history/outputs per handout)"
   },
-  {
-   "id": "intake",
-   "goal": "Session-start packet: session_delta + read only the executing handout (PROJECT_RULES §1); record execution mode",
-   "inputs": [
-    "handout_id"
-   ],
-   "preconditions": [
-    "entered"
-   ],
-   "actions": [
-    "pie.session_delta",
-    "pie.handout_step(compact)",
-    "read_handout (pie.file_skeleton first if >200 lines)",
-    "pie.session_summary(handoff)",
-    "pie.handout_drive to batch known intake/baseline advances in one call"
-   ],
-   "outputs": [
-    "packet"
-   ],
-   "success": [
-    "packet_ready"
-   ],
-   "failure": [
-    "handout_missing"
-   ],
-   "next": [
-    "awaiting_human"
-   ],
-   "x": 250,
-   "y": 130,
-   "w": 180,
-   "h": 80,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "handout_implementation.md#intake"
-  },
-  {
-   "id": "awaiting_human",
-   "goal": "Human gate: project approval, dependency installs, tool choices, execution mode. Record the decision verbatim; never invent approval",
-   "inputs": [
-    "packet"
-   ],
-   "preconditions": [],
-   "actions": [
-    "ask_user (batch all decisions in ONE question call)"
-   ],
-   "outputs": [
-    "human_decision"
-   ],
-   "success": [
-    "approved",
-    "recon_only",
-    "deferred"
-   ],
-   "failure": [],
-   "next": [
-    "baseline",
-    "recon",
-    "implement",
-    "verify",
-    "full_gate",
-    "stop"
-   ],
-   "x": 520,
-   "y": 300,
-   "w": 190,
-   "h": 80,
-   "color": "#ffe0b0",
-   "shape": "diamond",
-   "mdRef": "handout_implementation.md#awaiting_human"
-  },
-  {
-   "id": "baseline",
-   "goal": "Confirm measured baseline before changing anything (local CI once, or reuse a --check-fresh record <=24h with matching fingerprints; record steps/durations)",
-   "inputs": [
-    "human_decision"
-   ],
-   "preconditions": [
-    "approved"
-   ],
-   "actions": [
-    "ci_local.py --check-fresh (reuse if reusable_as_baseline)",
-    "ci_local.py --tier fast (only if not reusable)",
-    "pie.tree_hash({path: ext dir, glob: *.py}) snapshot whenever the handout must prove no-engine-change; record hash in recon_report"
-   ],
-   "outputs": [
-    "ci_baseline"
-   ],
-   "success": [
-    "baseline_recorded"
-   ],
-   "failure": [
-    "baseline_red"
-   ],
-   "next": [
-    "recon",
-    "awaiting_human"
-   ],
-   "x": 250,
-   "y": 240,
-   "w": 180,
-   "h": 80,
-   "color": "#e0e0ff",
-   "shape": "rect",
-   "mdRef": "handout_implementation.md#baseline"
-  },
-  {
-   "id": "recon",
-   "goal": "Answer handout recon questions with evidence (recon_pack + targeted reads); decide approach/tool choices",
-   "inputs": [
-    "packet",
-    "ci_baseline"
-   ],
-   "preconditions": [
-    "packet_ready"
-   ],
-   "actions": [
-    "pie.recon_pack",
-    "pie.file_skeleton before reads",
-    "pie.structured_read for JSON (no python -c dumps)",
-    "pie.md_outline for large .md",
-    "targeted_reads",
-    "verify handout-quoted statistics LIVE before trusting them (counts drift: 69->77 caps between handout writing and execution)",
-    "design-only/data-moving handouts: hashed preregistration BEFORE any computation (sha256sum the file; recon reads ok, disclose any probe runs)",
-    "check tool blindness before trusting a verifier: can it actually see this artefact class (scripts/, tests/, class symbols)?"
-   ],
-   "outputs": [
-    "recon_report"
-   ],
-   "success": [
-    "recon_ready"
-   ],
-   "failure": [
-    "recon_blocked_missing"
-   ],
-   "next": [
-    "prereg",
-    "awaiting_human"
-   ],
-   "x": 250,
-   "y": 350,
-   "w": 180,
-   "h": 80,
-   "color": "#fff2cc",
-   "shape": "rect",
-   "mdRef": "handout_implementation.md#recon"
-  },
-  {
-   "id": "prereg",
-   "goal": "CONDITIONAL (design-only/data-moving handouts): hashed preregistration BEFORE any computation; mechanical handouts skip honestly (prereg_skipped + reason in prereg_report)",
-   "inputs": [
-    "recon_report"
-   ],
-   "preconditions": [
-    "recon_ready"
-   ],
-   "actions": [
-    "write preregistration file; sha256sum it; record hash in prereg_report",
-    "pie.tree_hash baseline snapshot when a no-change proof will be needed",
-    "disclose any recon probes/computations that ran before hashing"
-   ],
-   "outputs": [
-    "prereg_report"
-   ],
-   "success": [
-    "prereg_done",
-    "prereg_skipped"
-   ],
-   "failure": [
-    "prereg_blocked"
-   ],
-   "next": [
-    "implement",
-    "awaiting_human"
-   ],
-   "x": 250,
-   "y": 405,
-   "w": 180,
-   "h": 80,
-   "color": "#dae8fc",
-   "shape": "rect",
-   "mdRef": "handout_implementation.md#prereg"
-  },
-  {
-   "id": "implement",
-   "goal": "Implement in scope (inner loop: research_development develop.* for module legs); new files only in frozen vicinities; tests alongside",
-   "inputs": [
-    "recon_report"
-   ],
-   "preconditions": [
-    "recon_ready"
-   ],
-   "actions": [
-    "code_edit (pie.check_before_edit before multi-edits)",
-    "pie.run_affected for intermediate checks",
-    "pie.structured_read for JSON queries",
-    "pie.handout_step advance (compact)",
-    "orchestrator custom jobs: OMIT --type (named templates override entrypoint+args), flag-only --arg values (worker prepends entrypoint; @PY@ duplication breaks argv), --force on dedupe reruns; worker --once is FIFO and may run an older queued job first",
-    "analysis copies: deepcopy configs in memory only, never merge; if a step needs an engine edit mark NOT FEASIBLE WITHOUT MECHANISM APPROVAL",
-    "live stores: sqlite mode=ro reads; logical-hash (iterdump sha256) before/after; destructive ops dry-run by default + prior-state copy + audit entry + recorded approval",
-    "pie.json_patch_lines for validated JSON list edits; pie.external_patch for out-of-tree sibling-repo files"
-   ],
-   "outputs": [
-    "changed_files"
-   ],
-   "success": [
-    "implementation_done"
-   ],
-   "failure": [
-    "blocked"
-   ],
-   "next": [
-    "verify",
-    "awaiting_human"
-   ],
-   "x": 250,
-   "y": 515,
-   "w": 180,
-   "h": 80,
-   "color": "#ffd866",
-   "shape": "rect",
-   "mdRef": "handout_implementation.md#implement",
-   "subgraph": "research_development.json"
-  },
-  {
-   "id": "verify",
-   "goal": "Criteria self-check: run affected tests, mutation/failure-injection checks where the handout demands them; honest MET/PARTIAL per criterion",
-   "inputs": [
-    "changed_files"
-   ],
-   "preconditions": [
-    "implementation_done"
-   ],
-   "actions": [
-    "pie.run_affected",
-    "criteria_check (honest tri-state)",
-    "pie.session_summary(record worklog delta)",
-    "pie.test_profile for before/after timing claims; pie.run_affected surgical reruns (never full suite per fix)",
-    "pie.gates_run({force}) when gate artefacts must regenerate — expect downstream pins (diagnosis artefacts) to stale and regenerate them",
-    "NEW-MODULE TAX checklist: ARCHITECTURE_AS_BUILT --write; rules_registry entry (ENFORCED needs artifact+verify+evidence_metric); CI step in ci_local; State Brief probe; status.md freshness bump; unit/capability baselines; capability_graph --write + --check",
-    "generator self-reference: outputs must be excluded from own inputs (combined reports/audits) + regression test",
-    "brief/probe side effects: probes via pilot_ledger._con CREATE live tables — prefer mode=ro probes; prove untouched via logical hash"
-   ],
-   "outputs": [
-    "verify_report"
-   ],
-   "success": [
-    "criteria_met"
-   ],
-   "failure": [
-    "criteria_unmet"
-   ],
-   "next": [
-    "full_gate",
-    "implement",
-    "awaiting_human"
-   ],
-   "x": 250,
-   "y": 625,
-   "w": 180,
-   "h": 80,
-   "color": "#ffe0b0",
-   "shape": "diamond",
-   "mdRef": "handout_implementation.md#verify"
-  },
-  {
-   "id": "full_gate",
-   "goal": "Gate at close: --tier full when shared substrate touched (kernel/, rules_registry/closure_checks, ci_local, state_brief, economy ledger, agent_core, .importlinter, workflow JSONs) or baseline stale >7d; otherwise recorded delta gate (smoke + affected + cached/fresh steps) justified in gate_report; record counts/timings (one heavy job at a time)",
-   "inputs": [
-    "verify_report"
-   ],
-   "preconditions": [
-    "criteria_met"
-   ],
-   "actions": [
-    "ci_local.py --tier full (substrate touched or baseline stale)",
-    "delta: ci_local.py --tier smoke + pie.run_affected + cached/fresh steps (gates_delta)",
-    "pie.handout_step advance",
-    "pie.gate_triage on any CI failure (nodeid reruns, never whole-suite reruns)"
-   ],
-   "outputs": [
-    "gate_report"
-   ],
-   "success": [
-    "gates_green",
-    "gates_delta"
-   ],
-   "failure": [
-    "gates_red"
-   ],
-   "next": [
-    "close",
-    "implement"
-   ],
-   "x": 250,
-   "y": 735,
-   "w": 180,
-   "h": 80,
-   "color": "#ffffff",
-   "shape": "rect",
-   "mdRef": "handout_implementation.md#full_gate"
-  },
-  {
-   "id": "close",
-   "goal": "Close-out transaction: section-10 block, PLAN_STATE row, README handout-history, status flips, iteration record, Brief regen, doc parity (close_handout tool)",
-   "inputs": [
-    "gate_report"
-   ],
-   "preconditions": [],
-   "actions": [
-    "pie.close_handout dry_run -> draft_token",
-    "pie.close_handout({draft_token}) confirm (no payload resend)",
-    "pie.handout_step stop (compact)",
-    "pie.derived_regen({}) before close when derived docs were touched (packet/as-built/status/mission map)",
-    "pie.close_handout dry-run -> draft_token confirm (never resend payload)",
-    "verify every close_prep/tool field used is declared in the MCP registration schema (undeclared params are stripped live -> empty PLAN_STATE row; pitfall batch_execution #33)",
-    "post-close ritual: solicit D-subagent improvement suggestions (persistent session; files visited + context; delta-only, IMP-D##); triage, never auto-apply",
-    "close-report honesty: criterion amendments record approver+reason; per-check sub-results with run ids + rerun scope behind any MET; pack ids labelled pre-close snapshot; Artifacts header line present"
-   ],
-   "outputs": [
-    "close_report"
-   ],
-   "success": [
-    "closed"
-   ],
-   "failure": [
-    "close_failed"
-   ],
-   "next": [
-    "stop"
-   ],
-   "x": 250,
-   "y": 845,
-   "w": 180,
-   "h": 70,
-   "color": "#d4f0c0",
-   "shape": "rect",
-   "mdRef": "handout_implementation.md#close"
-  },
-  {
-   "id": "stop",
-   "goal": "Terminal — handout complete (or deferred at awaiting_human); report <=200 words with evidence pointers",
-   "inputs": [],
-   "preconditions": [],
-   "actions": [],
-   "outputs": [],
-   "success": [
-    "done"
-   ],
-   "failure": [],
-   "next": [],
-   "x": 250,
-   "y": 945,
-   "w": 150,
-   "h": 60,
-   "color": "#f0c0c0",
-   "shape": "ellipse",
-   "mdRef": "handout_implementation.md#stop"
-  }
- ],
- "edges": [
-  [
-   "start",
-   "intake",
-   "entered",
-   []
+  "nodes": [
+    {
+      "id": "start",
+      "goal": "Entry \u2014 bind one handout id; state persists under handout:<ID> so any session can resume mid-handout",
+      "inputs": [
+        "handout_id"
+      ],
+      "preconditions": [],
+      "actions": [
+        "hydrate",
+        "pie.handout_kickoff({handout, handout_path}) \u2014 one call replaces session_delta+handout_step+env_probe+recon_pack (~5 serial calls)"
+      ],
+      "outputs": [],
+      "success": [
+        "entered"
+      ],
+      "failure": [
+        "error"
+      ],
+      "next": [
+        "intake"
+      ],
+      "x": 250,
+      "y": 40,
+      "w": 150,
+      "h": 60,
+      "color": "#d4f0c0",
+      "shape": "ellipse",
+      "mdRef": "handout_implementation.md#start",
+      "mcp": [
+        "pie.handout_kickoff",
+        "pie.handout_step",
+        "pie.session_delta"
+      ]
+    },
+    {
+      "id": "intake",
+      "goal": "Session-start packet: session_delta + read only the executing handout (PROJECT_RULES \u00a71); record execution mode",
+      "inputs": [
+        "handout_id"
+      ],
+      "preconditions": [
+        "entered"
+      ],
+      "actions": [
+        "pie.session_delta",
+        "pie.handout_step(compact)",
+        "read_handout (pie.file_skeleton first if >200 lines)",
+        "pie.session_summary(handoff)",
+        "pie.handout_drive to batch known intake/baseline advances in one call"
+      ],
+      "outputs": [
+        "packet"
+      ],
+      "success": [
+        "packet_ready"
+      ],
+      "failure": [
+        "handout_missing"
+      ],
+      "next": [
+        "awaiting_human"
+      ],
+      "x": 250,
+      "y": 130,
+      "w": 180,
+      "h": 80,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "handout_implementation.md#intake",
+      "mcp": [
+        "pie.session_delta",
+        "pie.handout_step",
+        "pie.session_summary",
+        "pie.file_skeleton"
+      ]
+    },
+    {
+      "id": "awaiting_human",
+      "goal": "Human gate: project approval, dependency installs, tool choices, execution mode. Record the decision verbatim; never invent approval",
+      "inputs": [
+        "packet"
+      ],
+      "preconditions": [],
+      "actions": [
+        "ask_user (batch all decisions in ONE question call)"
+      ],
+      "outputs": [
+        "human_decision"
+      ],
+      "success": [
+        "approved",
+        "recon_only",
+        "deferred"
+      ],
+      "failure": [],
+      "next": [
+        "baseline",
+        "recon",
+        "implement",
+        "verify",
+        "full_gate",
+        "stop"
+      ],
+      "x": 520,
+      "y": 300,
+      "w": 190,
+      "h": 80,
+      "color": "#ffe0b0",
+      "shape": "diamond",
+      "mdRef": "handout_implementation.md#awaiting_human"
+    },
+    {
+      "id": "baseline",
+      "goal": "Confirm measured baseline before changing anything (local CI once, or reuse a --check-fresh record <=24h with matching fingerprints; record steps/durations)",
+      "inputs": [
+        "human_decision"
+      ],
+      "preconditions": [
+        "approved"
+      ],
+      "actions": [
+        "ci_local.py --check-fresh (reuse if reusable_as_baseline)",
+        "ci_local.py --tier fast (only if not reusable)",
+        "pie.tree_hash({path: ext dir, glob: *.py}) snapshot whenever the handout must prove no-engine-change; record hash in recon_report"
+      ],
+      "outputs": [
+        "ci_baseline"
+      ],
+      "success": [
+        "baseline_recorded"
+      ],
+      "failure": [
+        "baseline_red"
+      ],
+      "next": [
+        "recon",
+        "awaiting_human"
+      ],
+      "x": 250,
+      "y": 240,
+      "w": 180,
+      "h": 80,
+      "color": "#e0e0ff",
+      "shape": "rect",
+      "mdRef": "handout_implementation.md#baseline",
+      "mcp": [
+        "pie.env_probe",
+        "pie.ci_run",
+        "pie.tree_hash"
+      ]
+    },
+    {
+      "id": "recon",
+      "goal": "Answer handout recon questions with evidence (recon_pack + targeted reads); decide approach/tool choices",
+      "inputs": [
+        "packet",
+        "ci_baseline"
+      ],
+      "preconditions": [
+        "packet_ready"
+      ],
+      "actions": [
+        "pie.recon_pack",
+        "pie.file_skeleton before reads",
+        "pie.structured_read for JSON (no python -c dumps)",
+        "pie.md_outline for large .md",
+        "targeted_reads",
+        "verify handout-quoted statistics LIVE before trusting them (counts drift: 69->77 caps between handout writing and execution)",
+        "design-only/data-moving handouts: hashed preregistration BEFORE any computation (sha256sum the file; recon reads ok, disclose any probe runs)",
+        "check tool blindness before trusting a verifier: can it actually see this artefact class (scripts/, tests/, class symbols)?",
+        "bisection: joint ablation at first BAD commit before ranking single symbols; same-n mask equality + explicit denominators"
+      ],
+      "outputs": [
+        "recon_report"
+      ],
+      "success": [
+        "recon_ready"
+      ],
+      "failure": [
+        "recon_blocked_missing"
+      ],
+      "next": [
+        "prereg",
+        "awaiting_human"
+      ],
+      "x": 250,
+      "y": 350,
+      "w": 180,
+      "h": 80,
+      "color": "#fff2cc",
+      "shape": "rect",
+      "mdRef": "handout_implementation.md#recon",
+      "mcp": [
+        "pie.recon_pack",
+        "pie.file_skeleton",
+        "pie.who_imports",
+        "pie.structured_read",
+        "pie.md_outline"
+      ]
+    },
+    {
+      "id": "prereg",
+      "goal": "CONDITIONAL (design-only/data-moving handouts): hashed preregistration BEFORE any computation; mechanical handouts skip honestly (prereg_skipped + reason in prereg_report)",
+      "inputs": [
+        "recon_report"
+      ],
+      "preconditions": [
+        "recon_ready"
+      ],
+      "actions": [
+        "write preregistration file; sha256sum it; record hash in prereg_report",
+        "pie.tree_hash baseline snapshot when a no-change proof will be needed",
+        "disclose any recon probes/computations that ran before hashing"
+      ],
+      "outputs": [
+        "prereg_report"
+      ],
+      "success": [
+        "prereg_done",
+        "prereg_skipped"
+      ],
+      "failure": [
+        "prereg_blocked"
+      ],
+      "next": [
+        "implement",
+        "awaiting_human"
+      ],
+      "x": 250,
+      "y": 405,
+      "w": 180,
+      "h": 80,
+      "color": "#dae8fc",
+      "shape": "rect",
+      "mdRef": "handout_implementation.md#prereg",
+      "mcp": [
+        "pie.tree_hash",
+        "pie.handout_step"
+      ]
+    },
+    {
+      "id": "implement",
+      "goal": "Implement in scope (inner loop: research_development develop.* for module legs); new files only in frozen vicinities; tests alongside",
+      "inputs": [
+        "recon_report"
+      ],
+      "preconditions": [
+        "recon_ready"
+      ],
+      "actions": [
+        "code_edit (pie.check_before_edit before multi-edits)",
+        "pie.run_affected for intermediate checks",
+        "pie.structured_read for JSON queries",
+        "pie.handout_step advance (compact)",
+        "orchestrator custom jobs: OMIT --type (named templates override entrypoint+args), flag-only --arg values (worker prepends entrypoint; @PY@ duplication breaks argv), --force on dedupe reruns; worker --once is FIFO and may run an older queued job first",
+        "analysis copies: deepcopy configs in memory only, never merge; if a step needs an engine edit mark NOT FEASIBLE WITHOUT MECHANISM APPROVAL",
+        "live stores: sqlite mode=ro reads; logical-hash (iterdump sha256) before/after; destructive ops dry-run by default + prior-state copy + audit entry + recorded approval",
+        "pie.json_patch_lines for validated JSON list edits; pie.external_patch for out-of-tree sibling-repo files",
+        "delegated_authoring: fixed field headings + pre/post changed-paths manifest; disclose deviations",
+        "frontend/UI shell work: pie.ui_map before reading templates; pie.ui_check chain after edits (refs/components/handlers/store bindings)",
+        "agent tool/hook/workflow changes: inspect catalog + existing graphs first, extend existing (agent_tooling node carries the cross-surface checklist)",
+        "environment guards: no heredoc under conda (write script to /tmp/opencode or repo scratch then run); no git commands; restart once after route/tool schema changes if server is stale"
+      ],
+      "outputs": [
+        "changed_files"
+      ],
+      "success": [
+        "implementation_done"
+      ],
+      "failure": [
+        "blocked"
+      ],
+      "next": [
+        "verify",
+        "awaiting_human",
+        "iterative_round",
+        "frontend_static",
+        "agent_tooling"
+      ],
+      "pitfall": "duplicate tool/workflow or half-wired integration: search catalog+graphs first; new tool needs module+schema+registration (+exposure/cache if MCP-visible), hook, docs/catalog, tests; don't add a new graph when an existing node/edge can carry the behavior; long scripts stay repo-persistent",
+      "x": 250,
+      "y": 515,
+      "w": 180,
+      "h": 80,
+      "color": "#ffd866",
+      "shape": "rect",
+      "mdRef": "handout_implementation.md#implement",
+      "mcp": [
+        "pie.check_before_edit",
+        "pie.run_affected",
+        "pie.structured_read",
+        "pie.json_patch_lines",
+        "pie.ui_map",
+        "pie.ui_check"
+      ],
+      "subgraph": "research_development.json"
+    },
+    {
+      "id": "verify",
+      "goal": "Criteria self-check: run affected tests, mutation/failure-injection checks where the handout demands them; honest MET/PARTIAL per criterion",
+      "inputs": [
+        "changed_files"
+      ],
+      "preconditions": [
+        "implementation_done"
+      ],
+      "actions": [
+        "pie.run_affected",
+        "criteria_check (honest tri-state)",
+        "pie.session_summary(record worklog delta)",
+        "pie.test_profile for before/after timing claims; pie.run_affected surgical reruns (never full suite per fix)",
+        "pie.gates_run({force}) when gate artefacts must regenerate \u2014 expect downstream pins (diagnosis artefacts) to stale and regenerate them",
+        "NEW-MODULE TAX checklist: ARCHITECTURE_AS_BUILT --write; rules_registry entry (ENFORCED needs artifact+verify+evidence_metric); CI step in ci_local; State Brief probe; status.md freshness bump; unit/capability baselines; capability_graph --write + --check",
+        "generator self-reference: outputs must be excluded from own inputs (combined reports/audits) + regression test",
+        "brief/probe side effects: probes via pilot_ledger._con CREATE live tables \u2014 prefer mode=ro probes; prove untouched via logical hash",
+        "packet_probe: canonical fractions + citation/section resolution + status block (scripts/dev/packet_probe.py)",
+        "ledger_check_json_path_values_when_cited (packet_probe --ledger-check)",
+        "probe every filled artifact (packet_probe --status-source/--require-field/--check-symbols); record rc; re-probe after edits",
+        "verify_mode: receipt-sample first (probe_stamp/evidence_run receipts, hash-check + re-run ONE sampled probe); full rerun only on sample failure or auth/security-critical changes [pitfall: double-verification of subagent test runs \u2014 audit 2026-12-19 sink #1]"
+      ],
+      "outputs": [
+        "verify_report"
+      ],
+      "success": [
+        "criteria_met"
+      ],
+      "failure": [
+        "criteria_unmet"
+      ],
+      "next": [
+        "full_gate",
+        "implement",
+        "awaiting_human"
+      ],
+      "x": 250,
+      "y": 625,
+      "w": 180,
+      "h": 80,
+      "color": "#ffe0b0",
+      "shape": "diamond",
+      "mdRef": "handout_implementation.md#verify",
+      "mcp": [
+        "pie.handout_step(compact)",
+        "pie.gate_triage",
+        "pie.check_before_edit",
+        "pie.run_affected",
+        "pie.session_summary",
+        "pie.test_profile",
+        "pie.gates_run",
+        "probe_stamp check_run"
+      ]
+    },
+    {
+      "id": "full_gate",
+      "goal": "Gate at close: --tier full when shared substrate touched (kernel/, rules_registry/closure_checks, ci_local, state_brief, economy ledger, agent_core, .importlinter, workflow JSONs) or baseline stale >7d; otherwise recorded delta gate (smoke + affected + cached/fresh steps) justified in gate_report; record counts/timings (one heavy job at a time)",
+      "inputs": [
+        "verify_report"
+      ],
+      "preconditions": [
+        "criteria_met"
+      ],
+      "actions": [
+        "ci_local.py --tier full (substrate touched or baseline stale)",
+        "delta: ci_local.py --tier smoke + pie.run_affected + cached/fresh steps (gates_delta)",
+        "pie.handout_step advance",
+        "pie.gate_triage on any CI failure (nodeid reruns, never whole-suite reruns)"
+      ],
+      "outputs": [
+        "gate_report"
+      ],
+      "success": [
+        "gates_green",
+        "gates_delta"
+      ],
+      "failure": [
+        "gates_red"
+      ],
+      "next": [
+        "close",
+        "implement"
+      ],
+      "pitfall": "delta affected mapping can widen to near-full: run CI in background, continue only non-overlapping work, never start a second heavy job or poll; on red rerun failed nodeids only; pre-existing stale test drift is tagged separately from regressions",
+      "x": 250,
+      "y": 735,
+      "w": 180,
+      "h": 80,
+      "color": "#ffffff",
+      "shape": "rect",
+      "mdRef": "handout_implementation.md#full_gate",
+      "mcp": [
+        "pie.ci_run",
+        "pie.gate_triage",
+        "pie.run_affected"
+      ]
+    },
+    {
+      "id": "close",
+      "goal": "Close-out transaction: section-10 block, PLAN_STATE row, README handout-history, status flips, iteration record, Brief regen, doc parity (close_handout tool)",
+      "inputs": [
+        "gate_report"
+      ],
+      "preconditions": [],
+      "actions": [
+        "pie.close_handout dry_run -> draft_token",
+        "pie.close_handout({draft_token}) confirm (no payload resend)",
+        "pie.handout_step stop (compact)",
+        "pie.derived_regen({}) before close when derived docs were touched (packet/as-built/status/mission map)",
+        "pie.close_handout dry-run -> draft_token confirm (never resend payload)",
+        "verify every close_prep/tool field used is declared in the MCP registration schema (undeclared params are stripped live -> empty PLAN_STATE row; pitfall batch_execution #33)",
+        "post-close ritual: solicit D-subagent improvement suggestions (persistent session; files visited + context; delta-only, IMP-D##); triage, never auto-apply",
+        "close-report honesty: criterion amendments record approver+reason; per-check sub-results with run ids + rerun scope behind any MET; pack ids labelled pre-close snapshot; Artifacts header line present"
+      ],
+      "outputs": [
+        "close_report"
+      ],
+      "success": [
+        "closed"
+      ],
+      "failure": [
+        "close_failed"
+      ],
+      "next": [
+        "stop"
+      ],
+      "x": 250,
+      "y": 845,
+      "w": 180,
+      "h": 70,
+      "color": "#d4f0c0",
+      "shape": "rect",
+      "mdRef": "handout_implementation.md#close",
+      "mcp": [
+        "pie.close_handout",
+        "pie.derived_regen",
+        "pie.handout_step",
+        "pie.session_summary"
+      ]
+    },
+    {
+      "id": "stop",
+      "goal": "Terminal \u2014 handout complete (or deferred at awaiting_human); report <=200 words with evidence pointers",
+      "inputs": [],
+      "preconditions": [],
+      "actions": [],
+      "outputs": [],
+      "success": [
+        "done"
+      ],
+      "failure": [],
+      "next": [],
+      "x": 250,
+      "y": 945,
+      "w": 150,
+      "h": 60,
+      "color": "#f0c0c0",
+      "shape": "ellipse",
+      "mdRef": "handout_implementation.md#stop",
+      "mcp": []
+    },
+    {
+      "id": "iterative_round",
+      "goal": "Iterative frontend/UI round loop (skeleton -> edit -> page harness -> smoke -> digest), capped; carry state = files touched + last diff; smoke-fail exits back to implement",
+      "inputs": [
+        "changed_files"
+      ],
+      "preconditions": [
+        "implementation_done"
+      ],
+      "actions": [
+        "pie.file_skeleton on the target file first (never whole-file read to change 5 lines)",
+        "pie.dev_scratch for harness scripts (repo-persistent; /tmp only for true throwaways)",
+        "ui_round chain: skeleton -> exact edits -> node --check -> server_smoke -> round_digest",
+        "pie.ui_map for template IDs/handlers/store bindings; pie.ui_check chain after every frontend edit",
+        "page harness (concat scripts in load order + DOMContentLoaded): assert the user-visible behaviour, not just syntax",
+        "round cap: max 3 rounds per slice, then escalate to awaiting_human with the failing assertion verbatim"
+      ],
+      "outputs": [
+        "round_report"
+      ],
+      "success": [
+        "round_pass",
+        "round_skipped"
+      ],
+      "failure": [
+        "round_fail"
+      ],
+      "next": [
+        "verify",
+        "implement"
+      ],
+      "pitfall": "double verification (re-running subagent tests in full); re-deriving harnesses from memory; tmp-only scripts lost on reboot",
+      "skip": "iterative_round_skipped:<reason> \u2014 non-UI handouts skip honestly",
+      "x": 250,
+      "y": 570,
+      "w": 190,
+      "h": 80,
+      "color": "#fff2cc",
+      "shape": "rect",
+      "mdRef": "handout_implementation.md#iterative_round",
+      "mcp": [
+        "pie.run_affected",
+        "pie.file_skeleton",
+        "pie.dev_scratch",
+        "pie.ui_map",
+        "pie.ui_check",
+        "server_smoke"
+      ]
+    },
+    {
+      "id": "frontend_static",
+      "goal": "CONDITIONAL frontend/static gate: ui_map + ui_check (node --check, local refs/components, duplicate IDs, tag/CSS balance, handler/store bindings); non-UI handouts skip honestly",
+      "inputs": [
+        "changed_files"
+      ],
+      "preconditions": [
+        "implementation_done"
+      ],
+      "actions": [
+        "pie.ui_map on touched shell/component files before edits",
+        "pie.ui_check chain after edits (static only; no frontend/playwright test suite)",
+        "report failed check + file verbatim; fix and re-run ui_check only"
+      ],
+      "outputs": [
+        "frontend_static_report"
+      ],
+      "success": [
+        "static_pass",
+        "static_skipped"
+      ],
+      "failure": [
+        "static_fail"
+      ],
+      "next": [
+        "verify",
+        "implement"
+      ],
+      "skip": "static_skipped:<reason> \u2014 non-UI handouts skip honestly",
+      "x": 520,
+      "y": 570,
+      "w": 190,
+      "h": 80,
+      "color": "#dae8fc",
+      "shape": "rect",
+      "mdRef": "handout_implementation.md#frontend_static",
+      "mcp": [
+        "pie.ui_map",
+        "pie.ui_check",
+        "pie.run_affected"
+      ]
+    },
+    {
+      "id": "agent_tooling",
+      "goal": "CONDITIONAL agent-tool/hook/workflow integration: discover existing catalog+graphs first, extend instead of duplicating, wire new capability end-to-end; non-tooling handouts skip honestly",
+      "inputs": [
+        "changed_files"
+      ],
+      "preconditions": [
+        "implementation_done"
+      ],
+      "actions": [
+        "pie.tool_anatomy / pie.find_tool + TOOL_CATALOG.md + data/workflows/*.json first: existing tool or node? extend existing graph rather than add a duplicate",
+        "novel read-only tool: pure helper module -> tools/__init__.py schema+category -> MCP cache/exposure if visible -> focused tests",
+        "guardrail change: tool-guard hook source + source-presence test; hooks must fail silent/no-op, never block prompt admission",
+        "workflow change: update graph JSON + counterpart .md + EXPECTED/validation test; run graph_validate before advancing",
+        "docs/catalog: owning README + scripts/dev/tool_catalog.py regen; update only touched module docs",
+        "frontend static work: pie.ui_map before template/component reads, pie.ui_check after every edit; static checks only (no frontend/playwright tests)"
+      ],
+      "outputs": [
+        "agent_tooling_report"
+      ],
+      "success": [
+        "tooling_pass",
+        "tooling_skipped"
+      ],
+      "failure": [
+        "tooling_fail"
+      ],
+      "next": [
+        "verify",
+        "implement"
+      ],
+      "pitfall": "duplicate tool/workflow: catalog+graphs first; half-wired capability missing registry/schema/exposure/cache/hook/docs/tests; keep optional nodes skippable instead of forcing every handout through them",
+      "skip": "tooling_skipped:<reason> \u2014 non-tooling handouts skip honestly",
+      "x": 520,
+      "y": 700,
+      "w": 190,
+      "h": 80,
+      "color": "#dae8fc",
+      "shape": "rect",
+      "mdRef": "handout_implementation.md#agent_tooling",
+      "mcp": [
+        "pie.tool_anatomy",
+        "pie.find_tool",
+        "pie.ui_map",
+        "pie.ui_check",
+        "pie.run_affected"
+      ]
+    }
   ],
-  [
-   "intake",
-   "awaiting_human",
-   "packet_ready",
-   []
-  ],
-  [
-   "awaiting_human",
-   "baseline",
-   "approved",
-   []
-  ],
-  [
-   "awaiting_human",
-   "recon",
-   "recon_only",
-   []
-  ],
-  [
-   "awaiting_human",
-   "implement",
-   "approved",
-   []
-  ],
-  [
-   "awaiting_human",
-   "verify",
-   "approved",
-   []
-  ],
-  [
-   "awaiting_human",
-   "full_gate",
-   "approved",
-   []
-  ],
-  [
-   "awaiting_human",
-   "stop",
-   "deferred",
-   []
-  ],
-  [
-   "baseline",
-   "recon",
-   "baseline_recorded",
-   [
-    "tool:pie.handout_drive"
-   ]
-  ],
-  [
-   "baseline",
-   "awaiting_human",
-   "baseline_red",
-   []
-  ],
-  [
-   "recon",
-   "prereg",
-   "recon_ready",
-   [
-    "tool:pie.recon_pack"
-   ]
-  ],
-  [
-   "prereg",
-   "implement",
-   "prereg_done",
-   [
-    "tool:pie.tree_hash"
-   ]
-  ],
-  [
-   "prereg",
-   "implement",
-   "prereg_skipped",
-   []
-  ],
-  [
-   "prereg",
-   "awaiting_human",
-   "prereg_blocked",
-   []
-  ],
-  [
-   "recon",
-   "awaiting_human",
-   "recon_blocked_missing",
-   []
-  ],
-  [
-   "implement",
-   "verify",
-   "implementation_done",
-   [
-    "tool:pie.run_affected"
-   ]
-  ],
-  [
-   "implement",
-   "awaiting_human",
-   "blocked",
-   []
-  ],
-  [
-   "verify",
-   "full_gate",
-   "criteria_met",
-   [
-    "tool:pie.gate_triage"
-   ]
-  ],
-  [
-   "verify",
-   "implement",
-   "criteria_unmet",
-   []
-  ],
-  [
-   "verify",
-   "awaiting_human",
-   "blocked",
-   []
-  ],
-  [
-   "full_gate",
-   "close",
-   "gates_green",
-   [
-    "tool:pie.derived_regen"
-   ]
-  ],
-  [
-   "full_gate",
-   "close",
-   "gates_delta",
-   [
-    "tool:pie.derived_regen"
-   ]
-  ],
-  [
-   "full_gate",
-   "implement",
-   "gates_red",
-   []
-  ],
-  [
-   "close",
-   "stop",
-   "closed",
-   [
-    "tool:pie.close_handout"
-   ]
+  "edges": [
+    [
+      "start",
+      "intake",
+      "entered",
+      []
+    ],
+    [
+      "intake",
+      "awaiting_human",
+      "packet_ready",
+      []
+    ],
+    [
+      "awaiting_human",
+      "baseline",
+      "approved",
+      []
+    ],
+    [
+      "awaiting_human",
+      "recon",
+      "recon_only",
+      []
+    ],
+    [
+      "awaiting_human",
+      "implement",
+      "approved",
+      []
+    ],
+    [
+      "awaiting_human",
+      "verify",
+      "approved",
+      []
+    ],
+    [
+      "awaiting_human",
+      "full_gate",
+      "approved",
+      []
+    ],
+    [
+      "awaiting_human",
+      "stop",
+      "deferred",
+      []
+    ],
+    [
+      "baseline",
+      "recon",
+      "baseline_recorded",
+      [
+        "tool:pie.handout_drive"
+      ]
+    ],
+    [
+      "baseline",
+      "awaiting_human",
+      "baseline_red",
+      []
+    ],
+    [
+      "recon",
+      "prereg",
+      "recon_ready",
+      [
+        "tool:pie.recon_pack"
+      ]
+    ],
+    [
+      "prereg",
+      "implement",
+      "prereg_done",
+      [
+        "tool:pie.tree_hash"
+      ]
+    ],
+    [
+      "prereg",
+      "implement",
+      "prereg_skipped",
+      []
+    ],
+    [
+      "prereg",
+      "awaiting_human",
+      "prereg_blocked",
+      []
+    ],
+    [
+      "recon",
+      "awaiting_human",
+      "recon_blocked_missing",
+      []
+    ],
+    [
+      "implement",
+      "verify",
+      "implementation_done",
+      [
+        "tool:pie.run_affected",
+        "tool:server_smoke \u2014 ephemeral boot+probe+kill for server-touching handouts (skip with recorded reason if server untouched)"
+      ]
+    ],
+    [
+      "implement",
+      "awaiting_human",
+      "blocked",
+      []
+    ],
+    [
+      "verify",
+      "full_gate",
+      "criteria_met",
+      [
+        "tool:pie.gate_triage"
+      ]
+    ],
+    [
+      "verify",
+      "implement",
+      "criteria_unmet",
+      []
+    ],
+    [
+      "verify",
+      "awaiting_human",
+      "blocked",
+      []
+    ],
+    [
+      "full_gate",
+      "close",
+      "gates_green",
+      [
+        "tool:pie.derived_regen"
+      ]
+    ],
+    [
+      "full_gate",
+      "close",
+      "gates_delta",
+      [
+        "tool:pie.derived_regen"
+      ]
+    ],
+    [
+      "full_gate",
+      "implement",
+      "gates_red",
+      []
+    ],
+    [
+      "close",
+      "stop",
+      "closed",
+      [
+        "tool:pie.close_handout"
+      ]
+    ],
+    [
+      "implement",
+      "iterative_round",
+      "implementation_done",
+      [
+        "tool:server_smoke \u2014 ephemeral boot+probe+kill for server-touching handouts"
+      ]
+    ],
+    [
+      "iterative_round",
+      "verify",
+      "round_pass",
+      [
+        "tool:pie.run_affected"
+      ]
+    ],
+    [
+      "iterative_round",
+      "implement",
+      "round_fail",
+      [
+        "tool:pie.file_skeleton"
+      ]
+    ],
+    [
+      "iterative_round",
+      "verify",
+      "round_skipped",
+      []
+    ],
+    [
+      "implement",
+      "frontend_static",
+      "implementation_done",
+      [
+        "tool:pie.ui_check"
+      ]
+    ],
+    [
+      "frontend_static",
+      "verify",
+      "static_pass",
+      [
+        "tool:pie.run_affected"
+      ]
+    ],
+    [
+      "frontend_static",
+      "verify",
+      "static_skipped",
+      []
+    ],
+    [
+      "frontend_static",
+      "implement",
+      "static_fail",
+      [
+        "tool:pie.ui_check"
+      ]
+    ],
+    [
+      "implement",
+      "agent_tooling",
+      "implementation_done",
+      [
+        "tool:pie.tool_anatomy",
+        "tool:pie.ui_map"
+      ]
+    ],
+    [
+      "agent_tooling",
+      "verify",
+      "tooling_pass",
+      [
+        "tool:pie.run_affected"
+      ]
+    ],
+    [
+      "agent_tooling",
+      "verify",
+      "tooling_skipped",
+      []
+    ],
+    [
+      "agent_tooling",
+      "implement",
+      "tooling_fail",
+      [
+        "tool:pie.tool_anatomy"
+      ]
+    ]
   ]
- ]
 }

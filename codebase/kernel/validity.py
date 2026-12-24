@@ -4,11 +4,43 @@ Strictly isolated per simulator, selective by affected_concepts.
 """
 from __future__ import annotations
 
-from typing import List, Dict, Any
+import hashlib
+import json
+from pathlib import Path
+from typing import Any, List, Dict
 
 from kernel.utils.logger import get_child_logger
 
 logger = get_child_logger("validity")
+
+PINS_PATH = (Path(__file__).resolve().parents[2]
+             / "scripts/dev/default_guard_pins.json")
+
+
+def default_pins_sha(pins_path: str | Path | None = None) -> str:
+    """Canonical pins-file sha256[:16]; missing/invalid file -> '' (no crash)."""
+    path = Path(pins_path) if pins_path is not None else PINS_PATH
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        canon = json.dumps(data, sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=False)
+        return hashlib.sha256(canon.encode("utf-8")).hexdigest()[:16]
+    except Exception:
+        return ""
+
+
+def lineage_pins(pins_path: str | Path | None = None) -> Dict[str, Any]:
+    """Doctor-facing lineage summary: pins sha + number of pinned defaults."""
+    path = Path(pins_path) if pins_path is not None else PINS_PATH
+    count = 0
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        defaults = data.get("defaults") if isinstance(data, dict) else None
+        if isinstance(defaults, dict):
+            count = len(defaults)
+    except Exception:
+        pass
+    return {"default_pins_sha": default_pins_sha(path), "pin_count": count}
 
 def _find_concepts_for_node(node) -> List[str]:
     md = getattr(node, "metadata", {}) or {}
@@ -55,11 +87,19 @@ def _find_concepts_for_node(node) -> List[str]:
         return ["population_growth"]
 
 
-def mark_stale_findings(simulator: str, new_version_id: str) -> List[str]:
+def mark_stale_findings(simulator: str, new_version_id: str,
+                        with_report: bool = False) -> Any:
     from kernel.simulation_version import affected_by
     from kernel.persistence.db import kernel_db
     from kernel.memory.semantic_memory import semantic_memory
     from kernel.memory.memory_engine import memory_engine
+    pins_sha = default_pins_sha()
+
+    def _out(ids: List[str]):
+        if with_report:
+            return {"invalidated": ids, "default_pins_sha": pins_sha}
+        return ids
+
     try:
         from kernel.simulator_registry import sim_topic
         topic = sim_topic(simulator)
@@ -69,11 +109,11 @@ def mark_stale_findings(simulator: str, new_version_id: str) -> List[str]:
     if not new_ver:
         new_ver = kernel_db.load_simulation_version(new_version_id)
     if not new_ver:
-        return []
+        return _out([])
     new_concepts = new_ver.get("affected_concepts", []) or []
     if not new_concepts:
         logger.info(f"validity: {simulator} {new_version_id} no affected concepts → no invalidation")
-        return []
+        return _out([])
     invalidated: List[str] = []
     for node in list(semantic_memory.search_by_topic(topic)):
         md = node.metadata or {}
@@ -101,6 +141,7 @@ def mark_stale_findings(simulator: str, new_version_id: str) -> List[str]:
             "simulator": simulator,
             "invalidated_by": new_version_id,
             "affected_concepts": new_concepts,
+            "default_pins_sha": pins_sha,
         }
         node.metadata["validity"] = new_validity
         node.metadata["observation"] = {**node.metadata.get("observation", {}), "validity": new_validity}
@@ -135,7 +176,7 @@ def mark_stale_findings(simulator: str, new_version_id: str) -> List[str]:
             CompressionEngine().recompute_consolidated(simulator, invalidated_ids=[], new_version_id=new_version_id)
         except Exception:
             pass
-    return invalidated
+    return _out(invalidated)
 
 
 def active_findings(simulator: str) -> List[Any]:

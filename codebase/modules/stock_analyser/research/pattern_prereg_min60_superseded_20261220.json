@@ -1,0 +1,23 @@
+{
+  "params": {
+    "min_history": 60,
+    "liquidity_lacs": 500,
+    "liquidity_window": 20,
+    "p1_base_sessions": 30,
+    "p1_max_range": 0.12,
+    "p1_vol_mult": 1.5,
+    "p1_vol_window": 20,
+    "p5_gap_min": 0.02,
+    "p5_hold_frac": 0.25,
+    "p5_confirm_bars": 3,
+    "p5_entry_lag": 3,
+    "time_stop_sessions": 15,
+    "cost_bps": 46,
+    "stress_bps": 92,
+    "placebo_seed": 7,
+    "placebo_twins": 100
+  },
+  "params_sha": "00412a866024cf48d994e0a54243885fae23fff2633fa3777666de86f4d32ab1",
+  "detector_sha": "3e21a310258ad149",
+  "created": "2026-12-19T17:37:46.233519+00:00"
+}
